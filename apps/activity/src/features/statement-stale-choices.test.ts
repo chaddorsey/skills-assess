@@ -52,7 +52,7 @@ describe("plan 026 S3: an open card's choices follow the record after any studen
     expect(card!.card.shown()!.points).toEqual([started.seq]);
     expect(card!.card.shown()!.runs).toEqual([]);
     expect(optionValues()).toContain(`point:${started.seq}`);
-    expect(app.textContent).toContain("Run 1, stopped at 1:05 [draft]");
+    expect(app.textContent).toContain("Run 1, stopped at 1:05"); // plan 028 AP: was "… [draft]" (W16-title-stopped approved)
 
     // An event that changes no choice (an add while paused) redraws nothing away.
     r.appendStreamEvent(ev("OrganismsAdded", { species: "plants", count: 1, tick: 1200, phase: "paused" }));

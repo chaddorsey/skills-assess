@@ -59,7 +59,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-001: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-001"
+   }
   },
   {
    "id": "ST-E-002",
@@ -115,7 +120,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-002: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-002"
+   }
   },
   {
    "id": "ST-E-004",
@@ -205,7 +215,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-004: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-004"
+   }
   },
   {
    "id": "ST-E-005",
@@ -268,7 +283,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-005: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-005"
+   }
   },
   {
    "id": "ST-E-006",
@@ -324,7 +344,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-006: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-006"
+   }
   },
   {
    "id": "ST-E-007",
@@ -413,7 +438,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-007: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-007"
+   }
   },
   {
    "id": "ST-E-008",
@@ -495,7 +525,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-008: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-008"
+   }
   },
   {
    "id": "ST-E-010",
@@ -560,7 +595,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-010: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-010"
+   }
   },
   {
    "id": "ST-E-011",
@@ -622,7 +662,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-011: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-011"
+   }
   },
   {
    "id": "ST-E-012",
@@ -694,7 +739,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-012: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-012"
+   }
   },
   {
    "id": "ST-E-013",
@@ -752,7 +802,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-013: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-013"
+   }
   },
   {
    "id": "ST-E-014",
@@ -807,7 +862,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-014: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-014"
+   }
   },
   {
    "id": "ST-E-015",
@@ -893,7 +953,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-015: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-015"
+   }
   },
   {
    "id": "ST-E-016",
@@ -982,7 +1047,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-016: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-016"
+   }
   },
   {
    "id": "ST-E-017",
@@ -1042,7 +1112,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-017: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-017"
+   }
   },
   {
    "id": "ST-E-018",
@@ -1121,7 +1196,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-018: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-018"
+   }
   },
   {
    "id": "ST-E-019",
@@ -1184,7 +1264,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-019: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-019"
+   }
   },
   {
    "id": "ST-E-020",
@@ -1255,7 +1340,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-020: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-020"
+   }
   },
   {
    "id": "ST-E-021",
@@ -1392,7 +1482,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-022: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-022"
+   }
   },
   {
    "id": "ST-E-023",
@@ -1448,7 +1543,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-023: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-023"
+   }
   },
   {
    "id": "ST-E-024",
@@ -1515,7 +1615,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-024: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-024"
+   }
   },
   {
    "id": "ST-E-026",
@@ -1604,7 +1709,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-026: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-026"
+   }
   },
   {
    "id": "ST-E-027",
@@ -1665,7 +1775,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-027: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-027"
+   }
   },
   {
    "id": "ST-E-028",
@@ -1728,7 +1843,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-028: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-028"
+   }
   },
   {
    "id": "ST-E-029",
@@ -1799,7 +1919,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-029: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-029"
+   }
   },
   {
    "id": "ST-E-030",
@@ -1848,7 +1973,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-030: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-030"
+   }
   },
   {
    "id": "ST-E-031",
@@ -1903,7 +2033,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-031: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-031"
+   }
   },
   {
    "id": "ST-E-032",
@@ -1972,7 +2107,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-032: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-032"
+   }
   },
   {
    "id": "ST-E-033",
@@ -2027,7 +2167,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-033: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-033"
+   }
   },
   {
    "id": "ST-E-034",
@@ -2110,7 +2255,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-034: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-034"
+   }
   },
   {
    "id": "ST-E-035",
@@ -2164,7 +2314,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-035: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-035"
+   }
   },
   {
    "id": "ST-E-036",
@@ -2217,7 +2372,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-036: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-036"
+   }
   },
   {
    "id": "ST-E-037",
@@ -2280,7 +2440,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-037: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-037"
+   }
   },
   {
    "id": "ST-E-038",
@@ -2370,7 +2535,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-038: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-038"
+   }
   },
   {
    "id": "ST-E-039",
@@ -2432,7 +2602,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-039: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-039"
+   }
   },
   {
    "id": "ST-E-040",
@@ -2494,7 +2669,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-040: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-040"
+   }
   },
   {
    "id": "ST-E-042",
@@ -2551,7 +2731,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-042: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-042"
+   }
   },
   {
    "id": "ST-E-043",
@@ -2616,7 +2801,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-043: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-043"
+   }
   },
   {
    "id": "ST-E-045",
@@ -2712,7 +2902,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-045: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-045"
+   }
   },
   {
    "id": "ST-E-046",
@@ -2783,7 +2978,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-046: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-046"
+   }
   },
   {
    "id": "ST-E-047",
@@ -2876,7 +3076,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-047: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-047"
+   }
   },
   {
    "id": "ST-E-048",
@@ -2949,7 +3154,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-048: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-048"
+   }
   },
   {
    "id": "ST-E-049",
@@ -3006,7 +3216,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-049: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-049"
+   }
   }
  ],
  "about": [
@@ -3015,37 +3230,62 @@
    "about": "procedure",
    "node": "K-LP-E-R1",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false,
-   "nodeWas": "K-LP-E-P1"
+   "reviewed_by_owner": true,
+   "nodeWas": "K-LP-E-P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-003: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-003"
+   }
   },
   {
    "id": "ST-E-009",
    "about": "representation",
    "node": "K-LP-E-P2",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-009: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-009"
+   }
   },
   {
    "id": "ST-E-025",
    "about": "representation",
    "node": "K-LP-E-P2",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-025: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-025"
+   }
   },
   {
    "id": "ST-E-044",
    "about": "procedure",
    "node": "MC-X-single-run",
    "nodeKind": "misconception",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-044: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-044"
+   }
   },
   {
    "id": "ST-E-050",
    "about": "procedure",
    "node": "K-LP-E-R1",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false,
-   "nodeWas": "K-LP-E-P1"
+   "reviewed_by_owner": true,
+   "nodeWas": "K-LP-E-P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-050: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-050"
+   }
   }
  ]
 }

@@ -2,26 +2,28 @@
 // `docs/pedagogy/store/authored/questions-evo.json`. Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 028, unit SQ (was plan 023 D8's four investigation questions i1 to i4): Evolution Readiness's central questions,
-// one per real Concord activity (a1 to a10), every one PROPOSED, NOT APPROVED (plan 023 D3): shown only with drafts=1
-// (the curriculum lists `questions` in `drafts`). `text` is what a student sees; the full real question (teacherText)
-// stays in the authored table. Pages are the page table's (packages/contracts/src/sims/evolution-readiness-page-table.ts).
+// one per real Concord activity (a1 to a10). Plan 028, unit AP: every one APPROVED by the owner (the rulings of plan 028
+// sections 8a and 8b; docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md). `text` is what a student sees; the full real
+// question (teacherText) stays in the authored table. Pages are the page table's
+// (packages/contracts/src/sims/evolution-readiness-page-table.ts).
 
 import type { CentralQuestionRow } from "./questions-flood";
 
-// A central question row whose words are proposed (CentralQuestionRow's status is "approved").
+// A central question row whose words are proposed (CentralQuestionRow's status is "approved"). Kept for a later
+// proposed row; no row here is one.
 export type ProposedCentralQuestionRow = Omit<CentralQuestionRow, "status"> & { readonly status: "proposed" };
 
-export const EVO_QUESTIONS: readonly ProposedCentralQuestionRow[] = [
-  {"id":"CQ-E-a1","activity":"a1","text":"What do plants need to live?","status":"proposed","pages":["a1p3","a1p4"]},
-  {"id":"CQ-E-a2","activity":"a2","text":"Do all plant and animal “babies” look exactly like their parents?","status":"proposed","pages":["a2p2","a2p7"]},
-  {"id":"CQ-E-a3","activity":"a3","text":"How might differences in the offspring be related to its chances of survival in the same environment?","status":"proposed","pages":["a3p2","a3p5"]},
-  {"id":"CQ-E-a4","activity":"a4","text":"How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?","status":"proposed","pages":["a4p2","a4p3"]},
-  {"id":"CQ-E-a5","activity":"a5","text":"Are there ways that plants or animals can be different that you cannot easily see?","status":"proposed","pages":["a5p2","a5p4"]},
-  {"id":"CQ-E-a6","activity":"a6","text":"What is an ecosystem? What does \"competition for resources\" mean?","status":"proposed","pages":["a6p2","a6p4"]},
-  {"id":"CQ-E-a7","activity":"a7","text":"How does a change in the environment affect the different plants and animals living in that environment?","status":"proposed","pages":["a7p3","a7p5"]},
-  {"id":"CQ-E-a8","activity":"a8","text":"What does \"natural selection\" mean? How can a population shift when the environment changes?","status":"proposed","pages":["a8p4","a8p6"]},
-  {"id":"CQ-E-a9","activity":"a9","text":"What adaptation helps the rabbits avoid being eaten by predators?","status":"proposed","pages":["a9p4","a9p5"]},
-  {"id":"CQ-E-a10","activity":"a10","text":"How can changes in an ecosystem cause plants and animals to evolve?","status":"proposed","pages":["a10p5"]},
+export const EVO_QUESTIONS: readonly CentralQuestionRow[] = [
+  {"id":"CQ-E-a1","activity":"a1","text":"What do plants need to live?","status":"approved","pages":["a1p3","a1p4"]},
+  {"id":"CQ-E-a2","activity":"a2","text":"Do all plant and animal “babies” look exactly like their parents?","status":"approved","pages":["a2p2","a2p7"]},
+  {"id":"CQ-E-a3","activity":"a3","text":"How might differences in the offspring be related to its chances of survival in the same environment?","status":"approved","pages":["a3p2","a3p5"]},
+  {"id":"CQ-E-a4","activity":"a4","text":"How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?","status":"approved","pages":["a4p2","a4p3"]},
+  {"id":"CQ-E-a5","activity":"a5","text":"Are there ways that plants or animals can be different that you cannot easily see?","status":"approved","pages":["a5p2","a5p4"]},
+  {"id":"CQ-E-a6","activity":"a6","text":"What is an ecosystem? What does \"competition for resources\" mean?","status":"approved","pages":["a6p2","a6p4"]},
+  {"id":"CQ-E-a7","activity":"a7","text":"How does a change in the environment affect the different plants and animals living in that environment?","status":"approved","pages":["a7p3","a7p5"]},
+  {"id":"CQ-E-a8","activity":"a8","text":"What does \"natural selection\" mean? How can a population shift when the environment changes?","status":"approved","pages":["a8p4","a8p6"]},
+  {"id":"CQ-E-a9","activity":"a9","text":"What adaptation helps the rabbits avoid being eaten by predators?","status":"approved","pages":["a9p4","a9p5"]},
+  {"id":"CQ-E-a10","activity":"a10","text":"How can changes in an ecosystem cause plants and animals to evolve?","status":"approved","pages":["a10p5"]},
 ];
 
 // Every non-open curriculum page -> its real activity (each in exactly one).

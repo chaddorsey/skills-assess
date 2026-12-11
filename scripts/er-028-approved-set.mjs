@@ -228,12 +228,15 @@ export function build() {
 const NOT_APPLIED = {
   'SW-E-036': 'the owner edited its statement ST-E-036 ("In this model, each rabbit eats only the grass that matches its size."); this sign wording restates the OLD wording, so its meaning is no longer its statement\'s (the row\'s own flag: "If edited, sign wording SW-E-036 must follow")',
   'R-er-card': null, 'R-er-parameters': null, // applied as a record only; see applyOf
+  'CL-ST-E-021': 'the owner\'s edit (reveal-evo.json ST-E-021: comparison "runs", minimumRuns 2, one run with the mountains raised slowly and one fast) cannot be entered as data: an Evolution Readiness "runs" comparison must vary a setting of ER_SETTING_IDS (scripts/pedagogy-reveal.mjs checkEvoReveal: "compares runs and varies nothing"), and no setting records how fast the mountains rose (`mountain-height` is the last height chosen; apps/activity/src/sims/evolution-readiness/facts/settings.ts). Entering it needs a new reader (a "how fast the mountains rose" setting), which is new work for the owner to order; the record and its reveal entry stay proposed',
 };
 function applyOf(r) {
   if (Object.hasOwn(NOT_APPLIED, r.id) && NOT_APPLIED[r.id]) return { apply: false, why: NOT_APPLIED[r.id] };
   if (/^KE-E-\d+$/.test(r.id)) return { apply: false, why: 'knowledge edges carry no row id to mark (KE-E-nn are positions in the list, and the list was re-derived by unit SQ part 4); several join learning points unit RC rebuilt (C5, C6, C9, C11, C14, R1), so what an edge means is not what the owner approved' };
   if (/^LP-E-/.test(r.id)) return r.current.state === 'identical' ? { apply: false, why: 'the owner\'s ruling (plan 028 section 8a point 6) replaced the learning points with the real curriculum\'s; unit AP approves only points whose text is verbatim from the real big ideas (basis verbatim), and this point\'s basis is not verbatim (unit RC\'s rebuild: paraphrase or ours)' } : { apply: false, why: `text differs from what the owner approved (${r.current.state})` };
   if (r.section === 'situations') return { apply: 'record', storeRow: r.id, why: 'applied as a record only (the sheet and the header of situations.ts): the situations member also holds unit SI\'s six nudge rows, which the owner has not seen, so the member stays in drafts' };
+  if (/^MC-E-/.test(r.id) && (r.current.state === 'identical' || r.current.state === 'identical-after-rename')) return { apply: 'record', storeRow: r.id, why: 'a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception\'s status' };
+  if (r.id === 'DE-E-ND1') return { apply: 'record', storeRow: r.id, why: 'a record only: dependencies-evo.json `notPushedDown` items carry no id and are checked whole against the derivation (scripts/pedagogy-dependencies.mjs checkEvoDependencies), so no mark can be put on the item' };
   if (r.id === 'CL-map-paths') return { apply: 'record', storeRow: r.id, why: 'the generated map and paths follow the rows; recorded in the sheet and the generated headers' };
   const s = r.current.state;
   if (s === 'identical' || s === 'identical-after-rename' || (s === 'not-comparable' && r.id === 'ST-E-051')) {
@@ -263,7 +266,10 @@ export function sheet(b) {
     if (r.apply === false) continue;
     const ans = answers[r.id];
     const how = r.how.startsWith('inherited') ? 'approve (approved with the section)' : ans ? `${ans.choice}${ans.edit ? `, "${ans.edit}"` : ''}` : r.how;
-    const page = r.storeRow && r.storeRow !== r.id ? ` — the owner's page row ${r.id}, ${r.current.state === 'identical-after-rename' ? 'page id renamed (PAGE-IDS.json)' : r.section === 'pictures' ? 'picture and alt text carried unchanged to this row by unit SQ (oldRowId)' : 'same item'}` : '';
+    // The owner's page row by its old page id is written "for provisional <id>" (scripts/er-028-rename-pages.mjs skips
+    // an id after the word "provisional"; the marks quote these lines into evo stores it checks).
+    const pageRow = /^TOUR-/.test(r.id) ? `TOUR for provisional ${r.id.slice(5)}` : r.id;
+    const page = r.storeRow && r.storeRow !== r.id ? ` — the owner's page row ${pageRow}, ${r.current.state === 'identical-after-rename' ? 'page id renamed (PAGE-IDS.json)' : r.section === 'pictures' ? 'picture and alt text carried unchanged to this row by unit SQ (oldRowId)' : 'same item'}` : '';
     const ruled = RULED_STATEMENTS[r.id] ? ` — approved; wording set by the owner's Concord-precedence ruling of 2026-12-10, shown to the owner on the next review page: "${r.text}"` : '';
     const rec = r.apply === 'record' ? ' — a record only (no store field)' : '';
     L.push(`- row ${r.storeRow}: ${how}${ruled}${page}${rec} (2026-12-10)`);
@@ -277,6 +283,29 @@ export function sheet(b) {
   return `${L.join('\n')}\n`;
 }
 
+// Plan 028, unit AP: fill the owner's statement sheet (docs/pedagogy/review/evo-statements.md, generated blank by plan
+// 023 and never regenerated over) from the approved set: the Date line, and per row the decision (`approve`, or `edit`
+// with the owner's words or the ruling's), and the reviewer (the owner, as the flood sheet names him). Run once with
+// --fill-statements; it refuses a sheet that is already filled.
+export const EVO_SHEET = 'docs/pedagogy/review/evo-statements.md';
+export const REVIEWER = 'Chad Dorsey';
+export function fillStatements(b, text) {
+  if (!/^Date: *$/m.test(text)) throw new Error(`${EVO_SHEET}: the Date line is already filled`);
+  const by = new Map(b.rows.filter((r) => /^ST-E-\d{3}$/.test(r.id)).map((r) => [r.id, r]));
+  let n = 0;
+  const out = text.replace(/^Date: *$/m, 'Date: 2026-12-10').split('\n').map((line) => {
+    const m = /^\| (ST-E-\d{3}) \|/.exec(line);
+    if (!m) return line;
+    const r = by.get(m[1]);
+    if (!r || r.apply !== true) throw new Error(`${m[1]}: in the sheet but not applied by unit AP`);
+    if (!line.endsWith('|  |  |  |')) throw new Error(`${m[1]}: the decision cells are not blank`);
+    const edit = r.text !== r.seen;
+    n++;
+    return `${line.slice(0, -'|  |  |  |'.length)}| ${edit ? 'edit' : 'approve'} | ${edit ? r.text.replace(/\|/g, '\\|') : ''} | ${REVIEWER} |`;
+  });
+  return { text: out.join('\n'), n };
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const built = build();
@@ -284,6 +313,13 @@ if (isMain) {
   const sheetText = sheet(built);
   const file = path.join(ROOT, OUT);
   const sheetFile = path.join(ROOT, SHEET);
+  if (process.argv.includes('--fill-statements')) {
+    const f = path.join(ROOT, EVO_SHEET);
+    const { text: filled, n } = fillStatements(built, readFileSync(f, 'utf8'));
+    writeFileSync(f, filled);
+    console.log(`filled ${n} statement rows of ${EVO_SHEET}`);
+    process.exit(0);
+  }
   if (process.argv.includes('--check')) {
     let bad = 0;
     if (!existsSync(file) || readFileSync(file, 'utf8') !== text) { console.error(`${OUT} is not what scripts/er-028-approved-set.mjs writes`); bad++; }

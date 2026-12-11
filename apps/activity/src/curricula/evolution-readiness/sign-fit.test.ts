@@ -52,7 +52,9 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
     expect(EVO_PROPOSED_STATEMENTS).toHaveLength(49);
     const ids = new Set<string>(EVO_PROPOSED_STATEMENTS.map((s) => s.id));
     expect(Object.keys(EVO_SIGN_WORDINGS).every((id) => ids.has(id))).toBe(true);
-    expect(EVO_SIGN_WORDINGS).toEqual(Object.fromEntries(authored.signWordings.map((w) => [w.for, w.words])));
+    // Plan 028, unit AP (named edit; was every authored sign wording): only the owner-approved ones are in the table;
+    // SW-E-036 restates ST-E-036's old wording (the owner edited the statement) and stays proposed.
+    expect(EVO_SIGN_WORDINGS).toEqual(Object.fromEntries(authored.signWordings.filter((w) => w.approved).map((w) => [w.for, w.words])));
   });
 
   it("what a sign reads for each of the 49 statements (its sign wording, else its card wording) fits every sibling's board", () => {
@@ -66,9 +68,11 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
     expect(authored.proposals.flatMap((p) => problems(p.id, p.words))).toEqual([]);
   });
 
-  it("every card wording without a sign wording fits as it is: 44 statements", () => {
+  // Plan 028, unit AP (named edit; was 44): ST-E-036 has no sign wording now, and its edited card wording ("In this
+  // model, …") begins with a capital the metrics hold, so it is measured and fits: 45.
+  it("every card wording without a sign wording fits as it is: 45 statements", () => {
     const plain = EVO_PROPOSED_STATEMENTS.filter((s) => !(s.id in EVO_SIGN_WORDINGS));
-    expect(plain).toHaveLength(44);
+    expect(plain).toHaveLength(45);
     expect(plain.flatMap((s) => problems(s.id, s.words))).toEqual([]);
   });
 
@@ -82,13 +86,16 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
     for (const w of authored.signWordings) expect(w.words, w.id).not.toBe(card.get(w.for));
   });
 
-  it("the curriculum reads them, as drafts: triads and statements.signWordings; nothing approved", () => {
+  // Plan 028, unit AP (named edit; was "as drafts ... nothing approved": both members in drafts, every item approved
+  // false): every triad, four sign wordings and the proposal PROP-E-R1 are approved by the owner, and `triads` and
+  // `statements` are out of drafts; SW-E-036 is the one item still proposed.
+  it("the curriculum reads them, approved: triads and statements.signWordings; only SW-E-036 still proposed", () => {
     expect(erCurriculum.triads).toBe(EVO_TRIADS);
     expect(erCurriculum.statements!.signWordings).toBe(EVO_SIGN_WORDINGS);
-    expect(ER_DRAFT_MEMBERS).toContain("triads");
-    expect(ER_DRAFT_MEMBERS).toContain("statements");
+    expect(ER_DRAFT_MEMBERS).not.toContain("triads");
+    expect(ER_DRAFT_MEMBERS).not.toContain("statements");
     expect(authored.status).toBe("PROPOSED");
-    expect([...authored.triads, ...authored.signWordings, ...authored.proposals].every((x) => x.approved === false)).toBe(true);
+    expect([...authored.triads, ...authored.signWordings, ...authored.proposals].filter((x) => x.approved !== true).map((x) => x.id)).toEqual(["SW-E-036"]);
   });
 
   it("each triad of the table: three signs, one target, a rival, a companion; a statement sign is in the table", () => {
@@ -108,15 +115,16 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
 
   // The reason for the five sign wordings (see the header). A pin of a measurement: if it fails because the metrics now
   // hold these capitals, the card wordings can be measured and the sign wordings may be withdrawn (plan 023, BG of EC6).
-  it("the card wordings the check cannot measure are exactly the five with a sign wording (no captured width for G, E, L, B)", () => {
+  // Plan 028, unit AP (named edit; was five, with ST-E-036 "Each rabbit eats …"): ST-E-036's edited wording begins
+  // "In this model", which the metrics measure; the four left each have an approved sign wording.
+  it("the card wordings the check cannot measure are exactly the four with a sign wording (no captured width for G, L, B)", () => {
     const unmeasured = EVO_PROPOSED_STATEMENTS.filter((s) => onEveryBoard(s.words).error !== null).map((s) => `${s.id} ${onEveryBoard(s.words).error!.replace(/ at [\d.]+ px$/, "")}`);
     expect(unmeasured).toEqual([
       'ST-E-030 sign-length metrics: no width for "G"',
       'ST-E-035 sign-length metrics: no width for "G"',
-      'ST-E-036 sign-length metrics: no width for "E"',
       'ST-E-039 sign-length metrics: no width for "L"',
       'ST-E-043 sign-length metrics: no width for "B"',
     ]);
-    expect(Object.keys(EVO_SIGN_WORDINGS)).toEqual(["ST-E-030", "ST-E-035", "ST-E-036", "ST-E-039", "ST-E-043"]);
+    expect(Object.keys(EVO_SIGN_WORDINGS)).toEqual(["ST-E-030", "ST-E-035", "ST-E-039", "ST-E-043"]);
   });
 });

@@ -62,7 +62,6 @@ import {
   EVO_SIGN_WORDINGS,
   EVO_STARTER_WORDS,
   EVO_TRIADS,
-  type CentralQuestionRow,
   type Curriculum,
   type CurriculumDraft,
   type CurriculumQuestions,
@@ -76,7 +75,16 @@ export const ER_CURRICULUM_ID = "evolution-readiness-000";
 
 // Plan 023 D3: the content members, every one PROPOSED.
 // Plan 028, unit RC (was: the list ending at "context"): "resources", the resource cards this unit drafts.
-export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
+// Sign-off 2026-12-10 (plan 028 unit AP; docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, docs/completion/028-AP.md;
+// was ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context",
+// "resources"]): the owner approved every statement (ST-E-041 dropped; ST-E-051 entered), every triad, every sentence
+// starter row and every central question (the real ones, by the rulings of plan 028 sections 8a and 8b), so
+// `statements`, `triads`, `starters` and `questions` leave the list. Still drafts: `claims` (CL-ST-E-021's edit needs a
+// reader no one has built, and dependency edge DE-E-15 has no approval: the owner answered "use the curriculum's
+// resources instead"), `wording` and `context` (rows the owner has not seen: W5, W6, W17, W-CQ-bring-here, the ten real
+// decks), `glosses`, `situations` (unit SI's nudge rows, unseen) and `resources`. A word row shows by its own status
+// (features/scaffold-words.ts), so an approved row of a member still listed here shows without drafts=1.
+export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["claims", "wording", "glosses", "situations", "context", "resources"];
 
 // Plan 023, unit EC9, best guess BG39, REMOVED by plan 028 unit QK (the owner's DEC-bg39 yes, 2026-12-10;
 // docs/completion/028-QK.md). EC9 keyed the questions member `a101` … `a104` because evidence/question.ts then accepted
@@ -85,32 +93,24 @@ export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["statements", "tria
 // member is keyed by the REAL activity a1 … a10, which evidence/question.ts always accepted, and its regex is main's
 // again (/^a\d+$/).
 
-// K16 (EC8, by BG20; keyed by real activity since plan 028 SQ): the ten PROPOSED central questions, one per real
-// activity (the question feature's "activity"), every non-open page's activity, the two open pages, the controls' words (rows
-// W-CQ-*) and the PROPOSED keyword table for the chips. The shared row type says status "approved" (it is flood's generated type, which
-// this plan does not edit); the rows here say "proposed" (contracts ProposedCentralQuestionRow), so they are read
-// through a cast, here and nowhere else. No reader of `rows` shows a row because of that field except the context
-// deck's last card (features/context.ts resolveDeck), which rightly leaves a proposed question out.
+// K16 (EC8, by BG20; keyed by real activity since plan 028 SQ): the ten central questions, one per real activity (the
+// question feature's "activity"), every non-open page's activity, the open pages, the controls' words (rows W-CQ-*) and
+// the keyword table for the chips. Plan 028, unit AP: every question and every keyword variable APPROVED by the owner,
+// so the rows are flood's type and are read with no cast (was `EVO_QUESTIONS as unknown as readonly
+// CentralQuestionRow[]`, the rows then "proposed"). The W-CQ-* words show by their own status.
 export const ER_QUESTIONS_MEMBER: CurriculumQuestions = {
-  rows: EVO_QUESTIONS as unknown as readonly CentralQuestionRow[],
+  rows: EVO_QUESTIONS,
   pages: EVO_QUESTION_PAGES,
   open: EVO_QUESTION_OPEN_PAGES,
   wording: { prefix: "W-CQ-", rows: EVO_QUESTION_WORDS },
   variables: EVO_QUESTION_VARIABLES,
 };
 
-// Plan 023, unit EC9, best guess BG40 (plan 023 section 5): features/question.ts does not read a curriculum's `drafts`
-// (shared code this plan does not edit), so a PROPOSED question would show with question=1 alone. The member is
-// therefore present only when the page's address carries drafts=1 (the rule of features/scaffold-words.ts `draftsOn`,
-// restated here so this data module imports no feature), decided ONCE, when this module loads. With no page location
-// (Node: the generators, `curriculumParts`, the capability pins), it is present. `globalThis.location` is read (not
-// the page global by name): this module is reached by the claims machinery's import graph, which may name no DOM
-// global (src/actions/import-graph.test.ts); the read is of the address only, once.
-export function erQuestionsShownAt(search: string | null): boolean {
-  return search === null || new URLSearchParams(search).get("drafts") === "1";
-}
-const LOADED_AT: string | null = (globalThis as { location?: { search?: unknown } }).location?.search === undefined ? null : String((globalThis as { location: { search: unknown } }).location.search);
-export const ER_QUESTIONS_SHOWN: boolean = erQuestionsShownAt(LOADED_AT);
+// Plan 023, unit EC9, best guess BG40, REMOVED by plan 028 unit AP (the owner's DEC-drafts-guards yes, 2026-12-10; the
+// questions approved): the questions member was present only when the page's address carried drafts=1
+// (`erQuestionsShownAt`, `ER_QUESTIONS_SHOWN`), because features/question.ts reads no curriculum's `drafts`. With every
+// question approved the member is always present, as flood's is. The page tours' own guard moved to
+// sims/evolution-readiness/scripts.ts (BG44).
 
 // Plan 025, unit RP7 (K13): a model step is 54.5 ms of model time (the same constant as
 // sims/evolution-readiness/run-record.ts ER_MS_PER_TICK, restated here so this data module imports no simulation
@@ -135,14 +135,15 @@ export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: Er
   // K12: "Next page" follows the real order of activities; a10p8 and a10p9 (open exploration) stand alone (plan 028 SQ:
   // a10p5 carries activity 10's question and is in the order).
   pageOrder: [...ER_PAGE_ORDER],
-  // K2: the PROPOSED statements (in `drafts`), words and pages as the generated table has them.
+  // K2: the statements, words and pages as the generated table has them. Plan 028 AP: APPROVED by the owner (the table
+  // is built from approved-statements-evo.json; its export names keep "PROPOSED"), and out of `drafts`.
   // Plan 023, unit EC6 (was `signWordings: {}`): the PROPOSED sign wordings (contracts EVO_SIGN_WORDINGS, generated from
   // triads-evo.json): what a sibling's sign reads for a statement whose card wording the fit check cannot place.
   // Plan 028, unit FX (D-fix-triads): with triads=1 the card and the triads read this same table (was: flood's
   // FLOOD_TRIAD_STATEMENTS, so no evo triad could be posed and the card refused ST-E-001).
   statements: { table: EVO_PROPOSED_STATEMENTS, ids: EVO_PROPOSED_STATEMENT_IDS, signWordings: EVO_SIGN_WORDINGS, triadTable: EVO_PROPOSED_STATEMENTS },
-  // K3 (plan 023, unit EC6): the PROPOSED triad bank (in `drafts`): a target claim, a rival and a companion per triad,
-  // "approved" false on every one (contracts EVO_TRIADS, generated from triads-evo.json).
+  // K3 (plan 023, unit EC6): the triad bank: a target claim, a rival and a companion per triad (contracts EVO_TRIADS,
+  // generated from triads-evo.json). Plan 028 AP: every triad APPROVED by the owner, and out of `drafts`.
   triads: EVO_TRIADS,
   // K4 (plan 023, unit EC5): the PROPOSED claims map and paths (in `drafts`), generated from claims-, reveal-,
   // dependencies- and triads-evo.json, read with the "er-fold" set (claims/curriculum.ts CLAIMS_READINGS).
@@ -158,9 +159,9 @@ export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: Er
   starters: { prefix: "W-ST-", rows: EVO_STARTER_WORDS },
   // K7 (EC8): the glosses (./glosses.ts, generated): none, because no scientist's word is used (plan 023 section 2.3).
   glosses: ER_GLOSSES,
-  // K16 (EC8): ER_QUESTIONS_MEMBER above, only where the questions are shown (EC9, BG40; was the member itself, with
-  // `rows: EVO_QUESTIONS` and `pages: EVO_QUESTION_PAGES`, keyed a1 … a10 since plan 028 SQ).
-  ...(ER_QUESTIONS_SHOWN ? { questions: ER_QUESTIONS_MEMBER } : {}),
+  // K16 (EC8): ER_QUESTIONS_MEMBER above, keyed a1 … a10 since plan 028 SQ. Plan 028 AP (was `...(ER_QUESTIONS_SHOWN ?
+  // { questions: ER_QUESTIONS_MEMBER } : {})`, BG40): always present, the questions being approved.
+  questions: ER_QUESTIONS_MEMBER,
   // K17 (EC8): the context slides (./context.ts, generated): one deck per investigation and one for the open pages.
   context: ER_CONTEXT,
   // K8 (plan 028, unit RC; was absent): the resource cards and the "About this model" note (./resources.ts), PROPOSED

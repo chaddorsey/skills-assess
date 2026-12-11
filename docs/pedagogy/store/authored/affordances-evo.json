@@ -76,7 +76,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The whole field exists on all 21 pages; the named parts differ by model (regions.ts), and one tour per affordance plays on every page it lists."
+   "bestGuessWhy": "The whole field exists on all 21 pages; the named parts differ by model (regions.ts), and one tour per affordance plays on every page it lists.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row AF-field: approve (approved with the section) (2026-12-10)",
+    "row": "AF-field"
+   }
   },
   {
    "id": "graph",
@@ -128,7 +134,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "It is the one graph control a graph claim's page has."
+   "bestGuessWhy": "It is the one graph control a graph claim's page has.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row AF-graph: approve (approved with the section) (2026-12-10)",
+    "row": "AF-graph"
+   }
   },
   {
    "id": "message",
@@ -163,7 +175,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "Nothing to point at."
+   "bestGuessWhy": "Nothing to point at.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row AF-message: approve (approved with the section) (2026-12-10)",
+    "row": "AF-message"
+   }
   },
   {
    "id": "rain",
@@ -219,7 +237,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The menu does nothing until OK is pressed."
+   "bestGuessWhy": "The menu does nothing until OK is pressed.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row AF-rain: approve (approved with the section) (2026-12-10)",
+    "row": "AF-rain"
+   }
   },
   {
    "id": "dam",
@@ -271,7 +295,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "Building the dam is the act the investigation starts from; a8p6 opens with the dam built."
+   "bestGuessWhy": "Building the dam is the act the investigation starts from; a8p6 opens with the dam built.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row AF-dam: approve (approved with the section) (2026-12-10)",
+    "row": "AF-dam"
+   }
   },
   {
    "id": "removed",
@@ -329,7 +359,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "Two buttons show the idea; four would be a long tour."
+   "bestGuessWhy": "Two buttons show the idea; four would be a long tour.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row AF-removed: approve (approved with the section) (2026-12-10)",
+    "row": "AF-removed"
+   }
   }
  ],
  "pageTours": [
@@ -370,7 +406,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a1p3: approve (approved with the section) — the owner's page row TOUR for provisional a1p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a1p3"
+   }
   },
   {
    "page": "a1p4",
@@ -414,7 +456,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a1p4: approve (approved with the section) — the owner's page row TOUR for provisional a1p3, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a1p4"
+   }
   },
   {
    "page": "a2p2",
@@ -458,7 +506,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a2p2: approve (approved with the section) — the owner's page row TOUR for provisional a2p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a2p2"
+   }
   },
   {
    "page": "a2p7",
@@ -502,7 +556,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a2p7: approve (approved with the section) — the owner's page row TOUR for provisional a2p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a2p7"
+   }
   },
   {
    "page": "a3p2",
@@ -591,7 +651,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a3p5: approve (approved with the section) — the owner's page row TOUR for provisional a3p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a3p5"
+   }
   },
   {
    "page": "a4p2",
@@ -635,7 +701,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a4p2: approve (approved with the section) — the owner's page row TOUR for provisional a3p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a4p2"
+   }
   },
   {
    "page": "a4p3",
@@ -684,7 +756,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a4p3: approve (approved with the section) — the owner's page row TOUR for provisional a4p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a4p3"
+   }
   },
   {
    "page": "a5p2",
@@ -733,7 +811,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a5p2: approve (approved with the section) — the owner's page row TOUR for provisional a5p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a5p2"
+   }
   },
   {
    "page": "a5p4",
@@ -777,7 +861,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a5p4: approve (approved with the section) — the owner's page row TOUR for provisional a5p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a5p4"
+   }
   },
   {
    "page": "a6p2",
@@ -821,7 +911,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a6p2: approve (approved with the section) — the owner's page row TOUR for provisional a6p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a6p2"
+   }
   },
   {
    "page": "a6p4",
@@ -865,7 +961,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a6p4: approve (approved with the section) — the owner's page row TOUR for provisional a6p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a6p4"
+   }
   },
   {
    "page": "a7p3",
@@ -914,7 +1016,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a7p3: approve (approved with the section) — the owner's page row TOUR for provisional a7p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a7p3"
+   }
   },
   {
    "page": "a7p5",
@@ -953,7 +1061,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a7p5: approve (approved with the section) — the owner's page row TOUR for provisional a7p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a7p5"
+   }
   },
   {
    "page": "a8p4",
@@ -997,7 +1111,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a8p4: approve (approved with the section) — the owner's page row TOUR for provisional a8p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a8p4"
+   }
   },
   {
    "page": "a8p6",
@@ -1036,7 +1156,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a8p6: approve (approved with the section) — the owner's page row TOUR for provisional a8p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a8p6"
+   }
   },
   {
    "page": "a9p4",
@@ -1070,7 +1196,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a9p4: approve (approved with the section) — the owner's page row TOUR for provisional a9p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a9p4"
+   }
   },
   {
    "page": "a9p5",
@@ -1114,7 +1246,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a9p5: approve (approved with the section) — the owner's page row TOUR for provisional a9p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a9p5"
+   }
   },
   {
    "page": "a10p5",
@@ -1158,7 +1296,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a10p5: approve (approved with the section) — the owner's page row TOUR for provisional a10p1, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a10p5"
+   }
   },
   {
    "page": "a10p8",
@@ -1202,7 +1346,13 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a10p8: approve (approved with the section) — the owner's page row TOUR for provisional a10p2, page id renamed (PAGE-IDS.json) (2026-12-10)",
+    "row": "TOUR-a10p8"
+   }
   },
   {
    "page": "a10p9",
@@ -1254,12 +1404,22 @@
   {
    "row": "gen-evo-drafts",
    "question": "Until you approve this sheet, the affordance tours play only with drafts=1 (the curriculum's claims member is proposed); the page tours play with tour=1 alone, as the Lab's page tours did while proposed (affordance-tours-lab.md, general row 1).",
-   "bestGuess": "approve"
+   "bestGuess": "approve",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row gen-evo-drafts: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "row": "gen-evo-stop",
    "question": "A tour stops at the student's first act on the model: the acts are the adapter's `studentActs` (contracts ER_STUDENT_ACTS, plan 022 ER3; features/tour.ts `isStudentAct`), so pressing Play, adding seeds or steering stops it.",
-   "bestGuess": "approve"
+   "bestGuess": "approve",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row gen-evo-stop: approve (approved with the section) (2026-12-10)"
+   }
   }
  ]
 }

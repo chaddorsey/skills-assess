@@ -10,14 +10,18 @@
     "a1p4"
    ],
    "text": "What do plants need to live?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "paraphrase",
    "paraphraseOf": "What do they need to live?",
    "textWhy": "The owner's decision (plan 028 section 8b): \"The five sentences as posed by your suggestions are good.\" The suggestion changed the real \"they\" (no antecedent when the sentence stands alone) to \"plants\".",
    "teacherText": "How are plants in deserts and forests alike and how are they different? What do they need to live? How does that relate to why they look different?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:6313"
+   "locator": "te:E:6313",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a1: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a2",
@@ -27,12 +31,16 @@
     "a2p7"
    ],
    "text": "Do all plant and animal “babies” look exactly like their parents?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "Do all plant and animal “babies” look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:6136"
+   "locator": "te:E:6136",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a2: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a3",
@@ -42,12 +50,16 @@
     "a3p5"
    ],
    "text": "How might differences in the offspring be related to its chances of survival in the same environment?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "How would you describe variation? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:6315"
+   "locator": "te:E:6315",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a3: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a4",
@@ -57,7 +69,7 @@
     "a4p3"
    ],
    "text": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "textWhy": "The owner's decision (plan 028 section 8b): the FULL real question, over the 118-character bar (131 characters) by the owner's decision; recorded in ownerReadingException.",
    "teacherText": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
@@ -70,6 +82,10 @@
     "locator": "section 8b",
     "quote": "a4 **the full real question**",
     "note": "22 words, 131 characters: over the 118-character bar of plan 023 D9 by the owner's decision (plan 028 section 8b). The only question exempt from the bar; scripts/pedagogy-check.mjs line E2 and its test hold it to this one text."
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a4: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
    }
   },
   {
@@ -80,12 +96,16 @@
     "a5p4"
    ],
    "text": "Are there ways that plants or animals can be different that you cannot easily see?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "Do all plant and animal \"babies\" look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment? Are there ways that plants or animals can be different that you cannot easily see?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:6317"
+   "locator": "te:E:6317",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a5: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a6",
@@ -95,12 +115,16 @@
     "a6p4"
    ],
    "text": "What is an ecosystem? What does \"competition for resources\" mean?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "What is an ecosystem? What does \"competition for resources\" mean?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:5884"
+   "locator": "te:E:5884",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a6: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a7",
@@ -110,12 +134,16 @@
     "a7p5"
    ],
    "text": "How does a change in the environment affect the different plants and animals living in that environment?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "How does a change in the environment affect the different plants and animals living in that environment?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:6319"
+   "locator": "te:E:6319",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a7: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a8",
@@ -125,12 +153,16 @@
     "a8p6"
    ],
    "text": "What does \"natural selection\" mean? How can a population shift when the environment changes?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "What does \"natural selection\" mean? How can a population shift when the environment changes?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:5918"
+   "locator": "te:E:5918",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a8: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a9",
@@ -140,12 +172,16 @@
     "a9p5"
    ],
    "text": "What adaptation helps the rabbits avoid being eaten by predators?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "What adaptation helps the rabbits avoid being eaten by predators?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
-   "locator": "te:E:6321"
+   "locator": "te:E:6321",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a9: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   },
   {
    "id": "CQ-E-a10",
@@ -154,7 +190,7 @@
     "a10p5"
    ],
    "text": "How can changes in an ecosystem cause plants and animals to evolve?",
-   "status": "proposed",
+   "status": "approved",
    "textBasis": "verbatim",
    "teacherText": "How can changes in an ecosystem cause plants and animals to evolve?",
    "basis": "verbatim",
@@ -165,7 +201,11 @@
     "a10p8",
     "a10p9"
    ],
-   "pagesNote": "Real activity 10's model pages are a10p5, a10p8 and a10p9; a10p8 and a10p9 (the open model) are the curriculum's open pages, where the student writes a question or chooses one of these ten (plan 028 SQ brief: \"the open exploration page is a10p9 (free play) with a10p8\"), so this question is fixed on a10p5 only."
+   "pagesNote": "Real activity 10's model pages are a10p5, a10p8 and a10p9; a10p8 and a10p9 (the open model) are the curriculum's open pages, where the student writes a question or chooses one of these ten (plan 028 SQ brief: \"the open exploration page is a10p9 (free play) with a10p8\"), so this question is fixed on a10p5 only.",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CQ-E-a10: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+   }
   }
  ],
  "open": {

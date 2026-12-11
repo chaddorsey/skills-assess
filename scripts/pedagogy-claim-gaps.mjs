@@ -50,6 +50,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
 import { SIMS as CLAIM_SIMS, loadContext as loadClaimsContext } from './pedagogy-claims.mjs';
 import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+import { evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: the owner's mark (evo guards)
 
 export const SIMS = {
   'wildfire-model': { ...CLAIM_SIMS['wildfire-model'], gaps: 'docs/pedagogy/store/authored/gaps-wildfire.json', gapSheet: 'docs/pedagogy/review/gaps-wildfire.md', letter: 'W' },
@@ -501,7 +502,9 @@ export function checkEvoGaps(doc, ctx) {
     if (!EVO_GAP_KINDS.includes(g.kind)) e(`${g.id} kind ${g.kind} is not one of ${EVO_GAP_KINDS.join(', ')}`);
     else if (JSON.stringify(g.evidence) !== JSON.stringify(d[g.kind])) e(`${g.id} evidence ${JSON.stringify(g.evidence)} is not what the data gives (${JSON.stringify(d[g.kind])})`);
     if (!MARKS.includes(g.recommendation?.mark)) e(`${g.id} recommendation mark is not one of ${MARKS.join(', ')}`);
-    if (g.owner !== null) e(`${g.id} owner is not null (only the owner marks a gap)`);
+    // Plan 028, unit AP (the owner's DEC-guards yes): a gap the owner approved carries the mark and owner { answer,
+    // mark } with the recommendation's mark ("approve means later", the page's section text). Old value: owner null.
+    if (g.owner !== null && !(evoOwnerMarked(g) && g.owner?.answer === 'approve' && g.owner?.mark === g.recommendation?.mark)) e(`${g.id} owner is not null, nor the owner's approval of its recommendation with the mark (only the owner marks a gap)`);
     for (const k of ['missing', 'authoring']) if (typeof g[k] !== 'string' || !g[k].trim()) e(`${g.id} has no ${k}`);
   });
   for (const k of EVO_GAP_KINDS) {

@@ -3,9 +3,8 @@
 // (`evolution.ts`). Do not edit by hand: change the inputs and rerun the script.
 //
 // Plan 023, unit EC6: the family dispute triads of Evolution Readiness, in file order, signs in the authored order.
-// PROPOSED, NOT APPROVED (plan 023 D3: "approved" is false on every triad; reviewed by no owner): the curriculum
-// lists `triads` in `drafts`, so the poser reads them only with drafts=1. A sign with `proposed: true` holds a
-// proposal, which is in no statement table: the poser refuses it.
+// Plan 028, unit AP: every triad APPROVED by the owner (2026-12-10, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md).
+// A sign with `proposed: true` holds a proposal, which is in no statement table: the poser refuses it.
 
 import type { TriadRow } from "./triads";
 

@@ -463,7 +463,9 @@ test('evo: the repository file passes; 26 triads serve all 44 claim records; SIM
   assert.deepEqual(doc.noTriad, []);
   assert.deepEqual([...new Set(doc.triads.flatMap((t) => t.serves))].sort(), [...ctx.claims.keys()].sort());
   assert.equal(doc.status, 'PROPOSED');
-  assert.ok(doc.triads.every((t) => t.approved === false));
+  // Plan 028, unit AP (was: every triad approved false): every triad approved by the owner, with the mark.
+  const { evoOwnerMarked } = await import('./pedagogy-scaffold-wording.mjs');
+  assert.ok(doc.triads.every((t) => t.approved === true && evoOwnerMarked(t)));
   for (const t of doc.triads) {
     const st = t.positions.map((p) => p.stance);
     assert.equal(st.filter((x) => x === 'target').length, 1, t.id);
@@ -514,15 +516,16 @@ test('evo: the check catches an unserved claim, a copied wording, a wrong truth,
   has(checkEvoTriads(d, ctx), /fits.pages names "a2p9", not a evo page/);
 });
 
-test('evo: the rules of plan 023 D3 and D9: nothing approved, a target a rival and a companion, the reading bar, no "evolve" or "adapt"', async () => {
+test('evo: the rules of plan 023 D3 and D9: nothing approved without the owner\'s mark, a target a rival and a companion, the reading bar, no "evolve" or "adapt"', async () => {
   const { EVO_TRIADS, EVO_SIGN_BAR, loadEvoContext, checkEvoTriads } = await import('./pedagogy-triads.mjs');
   assert.deepEqual(EVO_SIGN_BAR, { maxWords: 25, maxChars: 118 });
   const ctx = loadEvoContext();
   const fresh = () => JSON.parse(readRoot(EVO_TRIADS.triads));
 
+  // Plan 028, unit AP (was: approved true refused): approved without the owner's mark is refused.
   let d = fresh();
-  d.triads[0].approved = true;
-  has(checkEvoTriads(d, ctx), /TR-E-01: "approved" must be false/);
+  delete d.triads[0].approvedBy;
+  has(checkEvoTriads(d, ctx), /TR-E-01: "approved" must be false, or true with the owner's mark/);
   d = fresh();
   delete d.triads[3].approved;
   has(checkEvoTriads(d, ctx), /TR-E-04: "approved" must be false/);
@@ -538,9 +541,10 @@ test('evo: the rules of plan 023 D3 and D9: nothing approved, a target a rival a
   Object.assign(t.positions[1], { statement: 'ST-E-030', stance: 'beside', truth: true, endsAt: 'confirms-target', reveal: 'ST-E-030', signWords: { source: 'signWording', id: 'SW-E-030' } });
   has(checkEvoTriads(d, ctx), /TR-E-26: wants a rival \(a sign with stance against\)/);
 
+  // Plan 028, unit AP (was: SW-E-030 set approved; it now is, with the mark): SW-E-036 (still proposed) set approved.
   d = fresh();
-  d.signWordings[0].approved = true;
-  has(checkEvoTriads(d, ctx), /SW-E-030: "approved" must be false/);
+  d.signWordings.find((w) => w.id === 'SW-E-036').approved = true;
+  has(checkEvoTriads(d, ctx), /SW-E-036: "approved" must be false/);
   d = fresh();
   d.signWordings[0].words = Array.from({ length: 26 }, () => 'grass').join(' ') + '.';
   has(checkEvoTriads(d, ctx), /SW-E-030: 26 words, more than 25/);

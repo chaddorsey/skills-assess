@@ -13,7 +13,13 @@
     "grass",
     "flower"
    ],
-   "why": "\"plant\" also matches \"plants\" and \"planting\". Grass is the plant of the animal pages."
+   "why": "\"plant\" also matches \"plants\" and \"planting\". Grass is the plant of the animal pages.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-plants: approve (2026-12-10)",
+    "row": "QV-plants"
+   }
   },
   {
    "variable": "rabbits",
@@ -21,7 +27,13 @@
     "rabbit",
     "bunn"
    ],
-   "why": "\"bunn\" matches \"bunny\" and \"bunnies\"."
+   "why": "\"bunn\" matches \"bunny\" and \"bunnies\".",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-rabbits: approve (2026-12-10)",
+    "row": "QV-rabbits"
+   }
   },
   {
    "variable": "hawks",
@@ -29,14 +41,26 @@
     "hawk",
     "bird"
    ],
-   "why": "The hawk is the only bird in these models."
+   "why": "The hawk is the only bird in these models.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-hawks: approve (2026-12-10)",
+    "row": "QV-hawks"
+   }
   },
   {
    "variable": "foxes",
    "stems": [
     "fox"
    ],
-   "why": "Matches \"fox\" and \"foxes\"."
+   "why": "Matches \"fox\" and \"foxes\".",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-foxes: approve (2026-12-10)",
+    "row": "QV-foxes"
+   }
   },
   {
    "variable": "removed",
@@ -48,7 +72,13 @@
     "without",
     "gone"
    ],
-   "why": "How a student says a kind is taken out. \"take away\" also matches \"takes away\" and \"taken away\"."
+   "why": "How a student says a kind is taken out. \"take away\" also matches \"takes away\" and \"taken away\".",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-removed: approve (2026-12-10)",
+    "row": "QV-removed"
+   }
   },
   {
    "variable": "seed-type",
@@ -56,7 +86,13 @@
     "seed",
     "pack"
    ],
-   "why": "The seed packs. A question about \"kinds of plants\" names plants, and the student adds this chip."
+   "why": "The seed packs. A question about \"kinds of plants\" names plants, and the student adds this chip.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-seed-type: approve (2026-12-10)",
+    "row": "QV-seed-type"
+   }
   },
   {
    "variable": "place",
@@ -70,7 +106,13 @@
     "sun",
     "shade"
    ],
-   "why": "Where a plant grows is how a student changes its light: the boxes and the field differ in light from place to place. \"carr\" matches \"carry\" and \"carried\". \"where\" and \"place\" are left out: they are in many questions that are not about moving a plant."
+   "why": "Where a plant grows is how a student changes its light: the boxes and the field differ in light from place to place. \"carr\" matches \"carry\" and \"carried\". \"where\" and \"place\" are left out: they are in many questions that are not about moving a plant.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-place: approve (2026-12-10)",
+    "row": "QV-place"
+   }
   },
   {
    "variable": "mountain-height",
@@ -81,7 +123,13 @@
     "high",
     "hill"
    ],
-   "why": "The mountain height buttons."
+   "why": "The mountain height buttons.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-mountain-height: approve (2026-12-10)",
+    "row": "QV-mountain-height"
+   }
   },
   {
    "variable": "rain",
@@ -91,7 +139,13 @@
     "storm",
     "water"
    ],
-   "why": "\"water\" is read as rain; a question about the dam names the dam through \"dam\" or \"river\"."
+   "why": "\"water\" is read as rain; a question about the dam names the dam through \"dam\" or \"river\".",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-rain: approve (2026-12-10)",
+    "row": "QV-rain"
+   }
   },
   {
    "variable": "dam",
@@ -102,7 +156,13 @@
     "dries",
     "dried"
    ],
-   "why": "\"dam\" also matches \"damage\" and \"damp\"; the student confirms the chips. \"dry\" alone is left out: a dry year is rain."
+   "why": "\"dam\" also matches \"damage\" and \"damp\"; the student confirms the chips. \"dry\" alone is left out: a dry year is rain.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-dam: approve (2026-12-10)",
+    "row": "QV-dam"
+   }
   },
   {
    "variable": "speed",
@@ -110,7 +170,13 @@
     "speed",
     "slider"
    ],
-   "why": "The model's speed slider. \"fast\" and \"slow\" are left out: a student uses them for how quickly a place changes, which is the mountains."
+   "why": "The model's speed slider. \"fast\" and \"slow\" are left out: a student uses them for how quickly a place changes, which is the mountains.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-speed: approve (2026-12-10)",
+    "row": "QV-speed"
+   }
   },
   {
    "variable": "steering",
@@ -120,7 +186,13 @@
     "turn",
     "direction"
    ],
-   "why": "The arrow buttons that move the rabbit."
+   "why": "The arrow buttons that move the rabbit.",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row QV-steering: approve (2026-12-10)",
+    "row": "QV-steering"
+   }
   }
  ]
 }

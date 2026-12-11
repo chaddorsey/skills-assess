@@ -34,6 +34,7 @@ import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
 import { SIMS as CLAIM_SIMS, vocabularyOf, tableRows } from './pedagogy-claims.mjs';
 import { REVEAL_SIMS, displaysOf } from './pedagogy-reveal.mjs';
 import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+import { evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: the owner's mark (evo guards)
 
 export const DEP_SIMS = {
   'wildfire-model': {
@@ -716,6 +717,11 @@ export function checkEvoDependencies(doc, ctx) {
   const e = (m) => errs.push(`G4 evo: ${m}`);
   if (doc.status !== 'PROPOSED') e(`status is ${JSON.stringify(doc.status)}, not PROPOSED`);
   if (doc.reviewed_by_owner !== false) e('reviewed_by_owner is not false');
+  // Plan 028, unit AP (G-CL; the owner's DEC-guards yes, 2026-12-10): a record may be reviewed by the owner when it
+  // carries the owner's mark (evoOwnerMarked; approvedBy names docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md). The
+  // file stays PROPOSED with reviewed_by_owner false: the marks are per item. Old value: reviewed_by_owner false on
+  // every record.
+  for (const x of [...(doc.experiences ?? []), ...(doc.edges ?? [])]) if (x.reviewed_by_owner !== undefined && !(x.reviewed_by_owner === true && evoOwnerMarked(x))) e(`${x.id} reviewed_by_owner is set without the owner's mark`);
   const ids = new Set(ctx.claims.map((c) => c.id));
   const exp = doc.experiences ?? [];
   if (JSON.stringify(exp.map((x) => x.id)) !== JSON.stringify(EVO_EXPERIENCES)) e(`experiences are ${exp.map((x) => x.id).join(', ')}, not ${EVO_EXPERIENCES.join(', ')}`);

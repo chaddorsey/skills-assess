@@ -1081,8 +1081,8 @@
     "state": "identical",
     "text": "Plants last when the mountains rise slowly and die out when they rise fast. (TRUE in the model)"
    },
-   "apply": true,
-   "storeRow": "CL-ST-E-021"
+   "apply": false,
+   "why": "the owner's edit (reveal-evo.json ST-E-021: comparison \"runs\", minimumRuns 2, one run with the mountains raised slowly and one fast) cannot be entered as data: an Evolution Readiness \"runs\" comparison must vary a setting of ER_SETTING_IDS (scripts/pedagogy-reveal.mjs checkEvoReveal: \"compares runs and varies nothing\"), and no setting records how fast the mountains rose (`mountain-height` is the last height chosen; apps/activity/src/sims/evolution-readiness/facts/settings.ts). Entering it needs a new reader (a \"how fast the mountains rose\" setting), which is new work for the owner to order; the record and its reveal entry stay proposed"
   },
   {
    "id": "CL-ST-E-022",
@@ -1680,8 +1680,9 @@
     "state": "identical",
     "text": "Learning-point edge \"K-LP-E-R1 requires K-LP-E-P2\" is not carried down to claims."
    },
-   "apply": true,
-   "storeRow": "DE-E-ND1"
+   "apply": "record",
+   "storeRow": "DE-E-ND1",
+   "why": "a record only: dependencies-evo.json `notPushedDown` items carry no id and are checked whole against the derivation (scripts/pedagogy-dependencies.mjs checkEvoDependencies), so no mark can be put on the item"
   },
   {
    "id": "DE-E-ND2",
@@ -4294,8 +4295,9 @@
     "state": "identical",
     "text": "The biggest plant, the one with the biggest leaves, is the best plant and grows best wherever it is put (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-biggest-grows-best"
+   "apply": "record",
+   "storeRow": "MC-E-biggest-grows-best",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-more-is-better",
@@ -4307,8 +4309,9 @@
     "state": "identical",
     "text": "More of a good thing is better for every plant: the more light or water it gets, the better it grows (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-more-is-better"
+   "apply": "record",
+   "storeRow": "MC-E-more-is-better",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-individual-changes-to-fit",
@@ -4320,8 +4323,9 @@
     "state": "identical",
     "text": "A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the place, because it needs to (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-individual-changes-to-fit"
+   "apply": "record",
+   "storeRow": "MC-E-individual-changes-to-fit",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-alive-means-right-place",
@@ -4333,8 +4337,9 @@
     "state": "identical",
     "text": "If a plant stays alive somewhere, that place gives it all it needs, so it will flower there too (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-alive-means-right-place"
+   "apply": "record",
+   "storeRow": "MC-E-alive-means-right-place",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-one-kind-all-same",
@@ -4346,8 +4351,9 @@
     "state": "identical",
     "text": "All the plants of one kind, or all the young of one plant, are the same as each other (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-one-kind-all-same"
+   "apply": "record",
+   "storeRow": "MC-E-one-kind-all-same",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-young-get-what-they-need",
@@ -4359,8 +4365,9 @@
     "state": "identical",
     "text": "Young plants come with the build they need for the place where they grow; a difference from the parent appears because it is needed (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-young-get-what-they-need"
+   "apply": "record",
+   "storeRow": "MC-E-young-get-what-they-need",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-one-meal-lasts",
@@ -4372,8 +4379,9 @@
     "state": "identical",
     "text": "Once an animal has eaten it stays fed; hunger is not something that keeps coming back (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-one-meal-lasts"
+   "apply": "record",
+   "storeRow": "MC-E-one-meal-lasts",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-animals-share-fairly",
@@ -4385,8 +4393,9 @@
     "state": "identical",
     "text": "Animals of one kind share their food and leave enough for each other, so none of them goes short (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-animals-share-fairly"
+   "apply": "record",
+   "storeRow": "MC-E-animals-share-fairly",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-biggest-eats-all",
@@ -4398,8 +4407,9 @@
     "state": "identical",
     "text": "The biggest animal is the best off: it can eat whatever the smaller ones eat and more (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-biggest-eats-all"
+   "apply": "record",
+   "storeRow": "MC-E-biggest-eats-all",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-looks-do-not-matter",
@@ -4411,8 +4421,9 @@
     "state": "identical",
     "text": "How an animal looks, such as the color of its fur, makes no difference to whether it is caught and eaten (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-looks-do-not-matter"
+   "apply": "record",
+   "storeRow": "MC-E-looks-do-not-matter",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "MC-E-field-keeps-balance",
@@ -4424,8 +4435,9 @@
     "state": "identical",
     "text": "The living things of a field keep themselves in balance: hunters take just enough, and no kind dies out (our wording)"
    },
-   "apply": true,
-   "storeRow": "MC-E-field-keeps-balance"
+   "apply": "record",
+   "storeRow": "MC-E-field-keeps-balance",
+   "why": "a record only: scripts/pedagogy-graphs.mjs copies every misconception node whole into the shared generated store docs/pedagogy/store/misconceptions.json, so a mark on the node would change that shared file; no runtime code reads a misconception's status"
   },
   {
    "id": "KE-E-01",

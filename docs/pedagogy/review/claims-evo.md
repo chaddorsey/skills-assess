@@ -122,7 +122,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-036 (knowledge, interaction)
 
-> Each rabbit eats grass of its own size and leaves the rest.
+> In this model, each rabbit eats only the grass that matches its size.
 
 - Node: K-LP-E-C3. Pages: a7p5.
 - Relation: Each rabbit eats only the grass of its own size. Causes: none named; outcome: `animals-survive`; direction: none.
@@ -134,7 +134,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-037 (misconception, condition)
 
-> The biggest rabbit can eat all three kinds of grass.
+> In this model, the biggest rabbit can eat all three kinds of grass.
 
 - Node: MC-E-biggest-eats-all. Pages: a7p5.
 - Relation: The biggest rabbit eats every kind of grass (the misconception). Causes: none named; outcome: `animals-survive`; direction: none.
@@ -163,7 +163,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-010 (knowledge, mechanism)
 
-> Almost all the plants die in winter. Their kind lives on through the seeds they drop.
+> Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop.
 
 - Node: K-LP-E-C5. Pages: a2p2, a3p5, a4p2, a5p4.
 - Relation: Winter kills nearly every plant; the kind goes on in the seeds they dropped. Causes: none named; outcome: `plants-survive`; direction: none; condition: in winter.
@@ -284,7 +284,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-024 (knowledge, whole)
 
-> One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.
+> In the model, no plant or animal changes its leaf size, roots or fur color. The group changes over many years.
 
 - Node: K-LP-E-C8. Pages: a4p3, a8p4, a9p5.
 - Relation: No one organism changes its leaf size, roots or fur color; the group's mix changes. Causes: none named; outcome: `trait-mix`; direction: none; condition: over many years.
@@ -310,7 +310,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-038 (misconception, effect)
 
-> A grass plant changes its roots when the water in the ground changes.
+> In the model, a short grass plant changes into tall grass when the water in the ground changes.
 
 - Node: MC-E-individual-changes-to-fit. Pages: a8p4, a8p6.
 - Relation: A grass plant changes its roots when the ground water changes (the misconception). Causes: `dam`; outcome: none named; direction: none.
@@ -323,7 +323,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-045 (misconception, effect)
 
-> White rabbits turn brown when the snow melts.
+> In the model, a white rabbit turns brown when the snow melts.
 
 - Node: MC-E-individual-changes-to-fit. Pages: a9p5.
 - Relation: White rabbits turn brown as the snow melts (the misconception). Causes: none named; outcome: none named; direction: none; condition: when the snow melts.
@@ -408,7 +408,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-021 (knowledge, condition)
 
-> When a place changes slowly, the living things there can last. When it changes fast, they can die out.
+> When a place changes slowly, a kind of plant there can last. When it changes fast, the kind can die out.
 
 - Node: K-LP-E-C10. Pages: a4p3.
 - Relation: Plants last when the mountains rise slowly and die out when they rise fast. Causes: `mountain-height`; outcome: `plants-survive`; direction: depends; condition: how fast the mountains rise.
@@ -505,7 +505,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-040 (knowledge, effect)
 
-> When the water comes back, grass with small roots grows below the dam again.
+> When the water comes back, short and medium grass grow below the dam again.
 
 - Node: K-LP-E-C13. Pages: a8p6.
 - Relation: With the water back, small-root grass grows below the dam again. Causes: `dam`; outcome: `trait-mix`; direction: increases.

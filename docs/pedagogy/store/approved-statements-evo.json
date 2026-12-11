@@ -1,0 +1,396 @@
+{
+ "rows": [
+  {
+   "id": "ST-E-001",
+   "decision": "approve",
+   "original": "A plant needs the right amount of light to make flowers.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-002",
+   "decision": "approve",
+   "original": "The same kind of seed can grow well in one box and die in another.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-003",
+   "decision": "approve",
+   "original": "To find a seed's best box, plant that same kind of seed in every box.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-004",
+   "decision": "approve",
+   "original": "A plant that stays alive in a box will make flowers there.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-005",
+   "decision": "approve",
+   "original": "Different kinds of seed grow best in different boxes.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-006",
+   "decision": "approve",
+   "original": "The bigger a plant's leaves, the less light it needs to make flowers.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-007",
+   "decision": "approve",
+   "original": "The plant with the biggest leaves grows best in every place.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-008",
+   "decision": "approve",
+   "original": "The more light or water a plant gets, the better it grows.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-009",
+   "decision": "approve",
+   "original": "A tall bar on the graph means many plants of that kind made flowers.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-010",
+   "decision": "edit",
+   "original": "Almost all the plants die in winter. Their kind lives on through the seeds they drop.",
+   "new_wording": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-011",
+   "decision": "approve",
+   "original": "A plant that makes no flower leaves no young for the next year.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-012",
+   "decision": "approve",
+   "original": "Most young plants have the same leaf size as their parent.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-013",
+   "decision": "approve",
+   "original": "A plant keeps the same root size when it is moved to a new box.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-014",
+   "decision": "approve",
+   "original": "A few young plants have leaves a bit bigger or smaller than their parent's.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-015",
+   "decision": "approve",
+   "original": "All the young of one plant are just like each other.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-016",
+   "decision": "approve",
+   "original": "A plant in the wrong light changes its leaf size to fit.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-017",
+   "decision": "approve",
+   "original": "A plant keeps the same leaf size all its life.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-018",
+   "decision": "approve",
+   "original": "Young plants get the leaf size they need for the spot where they grow.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-019",
+   "decision": "approve",
+   "original": "A young plant that differs from its parent can grow well where the parent would wilt.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-020",
+   "decision": "approve",
+   "original": "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-021",
+   "decision": "edit",
+   "original": "When a place changes slowly, the living things there can last. When it changes fast, they can die out.",
+   "new_wording": "When a place changes slowly, a kind of plant there can last. When it changes fast, the kind can die out.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-022",
+   "decision": "approve",
+   "original": "Young plants with new leaf sizes show up because the light has changed and the plants need them.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-023",
+   "decision": "approve",
+   "original": "A few young plants have a new leaf size even when the light stays the same.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-024",
+   "decision": "edit",
+   "original": "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.",
+   "new_wording": "In the model, no plant or animal changes its leaf size, roots or fur color. The group changes over many years.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-025",
+   "decision": "approve",
+   "original": "Counting all the plants or animals shows a change that looking at one cannot show.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-026",
+   "decision": "approve",
+   "original": "A plant in the wrong box changes its roots to fit that box.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-027",
+   "decision": "approve",
+   "original": "Roots can decide where a plant grows well, even when the leaves look the same.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-028",
+   "decision": "approve",
+   "original": "A rabbit that goes too long without grass to eat will die.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-029",
+   "decision": "approve",
+   "original": "A rabbit that has eaten once will not get hungry again.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-030",
+   "decision": "approve",
+   "original": "Grass that a rabbit eats is gone from the field.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-031",
+   "decision": "approve",
+   "original": "When more rabbits come to a field, there is less grass for each one.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-032",
+   "decision": "approve",
+   "original": "Rabbits leave grass for each other, so every rabbit gets enough.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-033",
+   "decision": "approve",
+   "original": "How much rain falls decides which kinds of grass grow well.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-034",
+   "decision": "approve",
+   "original": "Rain helps or hurts every grass plant in the same way.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-035",
+   "decision": "approve",
+   "original": "Grass plants are not all alike. Some are small and some are big.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-036",
+   "decision": "edit",
+   "original": "Each rabbit eats grass of its own size and leaves the rest.",
+   "new_wording": "In this model, each rabbit eats only the grass that matches its size.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-037",
+   "decision": "edit",
+   "original": "The biggest rabbit can eat all three kinds of grass.",
+   "new_wording": "In this model, the biggest rabbit can eat all three kinds of grass.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-038",
+   "decision": "edit",
+   "original": "A grass plant changes its roots when the water in the ground changes.",
+   "new_wording": "In the model, a short grass plant changes into tall grass when the water in the ground changes.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-039",
+   "decision": "approve",
+   "original": "Less water changes the grass first. Then the new mix of grass changes the rabbits.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-040",
+   "decision": "edit",
+   "original": "When the water comes back, grass with small roots grows below the dam again.",
+   "new_wording": "When the water comes back, short and medium grass grow below the dam again.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-042",
+   "decision": "approve",
+   "original": "On snow, a hawk catches brown rabbits more easily than white rabbits.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-043",
+   "decision": "approve",
+   "original": "Brown rabbits and white rabbits are just as easy for a hawk to catch.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-044",
+   "decision": "approve",
+   "original": "One hunt is enough to tell which rabbits a hawk catches most.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-045",
+   "decision": "edit",
+   "original": "White rabbits turn brown when the snow melts.",
+   "new_wording": "In the model, a white rabbit turns brown when the snow melts.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-046",
+   "decision": "approve",
+   "original": "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-047",
+   "decision": "approve",
+   "original": "A field keeps itself in balance, so no kind of animal there dies out.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-048",
+   "decision": "approve",
+   "original": "Hawks die out when there are no rabbits for them to eat.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-049",
+   "decision": "approve",
+   "original": "Taking away one kind of living thing changes how many there are of the others.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  },
+  {
+   "id": "ST-E-050",
+   "decision": "approve",
+   "original": "To find out what one kind does, change that kind and keep the rest the same.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-10"
+  }
+ ]
+}

@@ -42,6 +42,9 @@ const PAGE_ORDER = ["a1p3", "a1p4", "a2p2", "a2p7", "a3p2", "a3p5", "a4p2", "a4p
 // Plan 023 D3: the content members, every one PROPOSED.
 // Plan 028, unit RC (named edit; was the list ending at "context"): and "resources", the PROPOSED resource cards.
 const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
+// Plan 028, unit AP (the owner's sign-off of 2026-12-10, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md): the content
+// members the owner approved whole, now out of `drafts`.
+const APPROVED_MEMBERS: readonly CurriculumMember[] = ["statements", "triads", "starters", "questions"];
 
 describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROVISIONAL", () => {
   it("has 21 rows with section 2.1's ids, incarnations and open flags, each provisional", () => {
@@ -82,13 +85,15 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
   // line, title "every content member it has is in drafts, ..."): `opening` (contracts EVO_OPENING) is the one content
   // member the owner approved (2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md rows D-opening-captions,
   // D-opening-know, D-opening-wonder), so it is present and NOT in drafts.
-  it("every content member it has is in drafts except the approved opening, and drafts names every content member of D3", () => {
+  // Plan 028, unit AP (named edit; was: every present content member but the opening in drafts, and drafts = D3_CONTENT):
+  // statements, triads, starters and questions are approved and out of drafts (APPROVED_MEMBERS); the rest of D3 stays.
+  it("every content member it has is in drafts except the approved opening and the members approved on 2026-12-10, and drafts names the rest of D3", () => {
     const drafts = erCurriculum.drafts ?? [];
     const present = CURRICULUM_MEMBERS.filter((m) => (erCurriculum as unknown as Record<string, unknown>)[m] !== undefined);
     expect(present).toContain("opening");
     expect(drafts.includes("opening")).toBe(false);
-    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder" && m !== "opening")) expect([m, drafts.includes(m)]).toEqual([m, true]);
-    expect([...drafts].sort()).toEqual([...D3_CONTENT].sort());
+    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder" && m !== "opening")) expect([m, drafts.includes(m)]).toEqual([m, !APPROVED_MEMBERS.includes(m)]);
+    expect([...drafts].sort()).toEqual(D3_CONTENT.filter((m) => !APPROVED_MEMBERS.includes(m)).sort());
     expect(ER_DRAFT_MEMBERS).toBe(drafts);
   });
 

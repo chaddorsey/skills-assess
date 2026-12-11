@@ -33,6 +33,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
+import { evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: the owner's mark (evo guards)
 
 export const DEFAULT_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-affordances.ts');
 export const SHEET_OUT = path.join(ROOT, 'docs', 'pedagogy', 'review', 'affordance-tours.md');
@@ -702,6 +703,13 @@ export function checkEvo(file, reveal, readFile = readRoot) {
     checkEvoOptions(`page tour ${t.page}`, t, errs);
   }
   for (const g of file.general ?? []) if (!g.row || !g.question || !g.bestGuess) errs.push(`EC9 evo: general ${g.row ?? '?'} needs row, question and bestGuess`);
+  // Plan 028, unit AP (the owner's DEC-guards yes, 2026-12-10): an affordance, page tour or general row may carry the
+  // owner's mark (status "approved" and approvedBy, evoOwnerMarked); nothing else may say it is approved. The file stays
+  // PROPOSED and unreviewed: the marks are per item.
+  for (const x of [...file.affordances, ...pageTours, ...(file.general ?? [])]) {
+    if (x.status === undefined && x.approvedBy === undefined) continue;
+    if (x.status !== 'approved' || !evoOwnerMarked(x, readFile)) errs.push(`EC9 evo ${x.id ?? x.page ?? x.row}: status ${JSON.stringify(x.status)} without the owner's mark`);
+  }
   return errs;
 }
 
@@ -745,6 +753,10 @@ export function renderEvo(b) {
   L.push('export const EVO_PAGE_TOURS: { readonly [script: string]: string } = {');
   for (const t of b.file.pageTours) L.push(`  ${JSON.stringify(t.script)}: ${JSON.stringify(`${t.tour.join('\n')}\n`)},`);
   L.push('};', '');
+  // Plan 028, unit AP (the owner's DEC-drafts-guards yes): the page tours the owner approved (status "approved" with the
+  // mark), by script name. sims/evolution-readiness/scripts.ts plays these without drafts=1 and the others only with it.
+  L.push('// Plan 028, unit AP: the page tours the owner approved (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), by script.');
+  L.push(`export const EVO_PAGE_TOURS_APPROVED: readonly string[] = ${JSON.stringify(b.file.pageTours.filter((t) => t.status === 'approved').map((t) => t.script))};`, '');
   return L.join('\n');
 }
 

@@ -311,23 +311,27 @@ describe("the replay query, the digest, continuation, model time, the instance's
 describe("the card's lines (BG2) and the replay view", () => {
   const reading = { counts: { rabbits: { total: 12, by: {} }, hawks: { total: 2, by: {} } }, settings: { mountains1: true, mountains5: false, "water-level-select": "Most" } };
 
-  it("the rows are this curriculum's drafts (K14)", () => {
+  // Plan 028, unit AP (named edits; was: the rows drafts, and the lines "[draft]" with drafts=1, none without): the
+  // owner approved the W16 rows (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), so the lines show unmarked, with and
+  // without drafts=1.
+  it("the rows are this curriculum's, approved by the owner (K14)", () => {
     for (const id of ["W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-title-run"]) {
-      expect([id, EVO_SCAFFOLD_WORDS.find((r) => r.id === id)?.status]).toEqual([id, "draft"]);
+      expect([id, EVO_SCAFFOLD_WORDS.find((r) => r.id === id)?.status]).toEqual([id, "approved"]);
     }
   });
 
-  it("a reading in the data gives the setup and outcome lines with drafts=1, marked [draft]; none without", () => {
-    expect(erCardSetup({ tick: 0, phase: "setup", state: reading }, "?drafts=1")).toEqual([
-      "At the start: 2 hawks, 12 rabbits [draft]",
-      "Settings at the start: mountains1, water-level-select Most [draft]",
-    ]);
-    expect(erCardSetup({ tick: 0, phase: "setup", state: reading }, "")).toEqual([]);
+  it("a reading in the data gives the setup and outcome lines, unmarked, with and without drafts=1", () => {
+    for (const search of ["?drafts=1", ""]) {
+      expect(erCardSetup({ tick: 0, phase: "setup", state: reading }, search)).toEqual([
+        "At the start: 2 hawks, 12 rabbits",
+        "Settings at the start: mountains1, water-level-select Most",
+      ]);
+    }
     expect(erCardSetup({ tick: 0, phase: "setup" }, "?drafts=1")).toEqual([]);
     const o = erReadingOf({ by: "student", tick: 40, phase: "running", ...reading });
     expect(o).not.toBeNull();
-    expect(erOutcomeWords(o!, "?drafts=1")).toBe("At the stop: 2 hawks, 12 rabbits [draft]");
-    expect(erOutcomeWords(o!, "")).toBe("");
+    expect(erOutcomeWords(o!, "?drafts=1")).toBe("At the stop: 2 hawks, 12 rabbits");
+    expect(erOutcomeWords(o!, "")).toBe("At the stop: 2 hawks, 12 rabbits");
     // A saved `state` piece (the model state itself) is a reading too.
     expect(erReadingOf(stateOf("grass-variation", { grass: 3 }))?.counts).toEqual([["grass", 3]]);
     // Today's stop data carries none.
@@ -390,23 +394,25 @@ describe("the card's lines (BG2) and the replay view", () => {
     const titleOf = (search: string, stopData: unknown, sim: unknown = { key: "evolution-readiness" }): string =>
       withSearch(search, () => cardModel(stream(stopData), moment, null, context(sim)).title);
 
-    it("S1: through cardModel, a paused save is titled by the member with drafts=1, and by the shared words without", () => {
-      expect(titleOf("?drafts=1", { by: "student", tick: 56, phase: "running" })).toBe("Run 1, stopped at 0:03 [draft]");
-      // The plan's own example tick: 55 x 54.5 ms = 2997.5 ms, whole seconds rounded down.
-      expect(titleOf("?drafts=1", { by: "student", tick: 55, phase: "running" })).toBe("Run 1, stopped at 0:02 [draft]");
-      // A stop with no tick (a stream logged before plan 025 RP1).
-      expect(titleOf("?drafts=1", { by: "student" })).toBe("Run 1, stopped [draft]");
-      // Without drafts=1 none of this curriculum's draft words is shown: the shared title.
-      expect(titleOf("", { by: "student", tick: 56, phase: "running" })).toBe("Moment in run 1");
-      expect(titleOf("", { by: "student", tick: 55, phase: "running" })).toBe("Moment in run 1");
+    // Plan 028, unit AP (named edit; was "… titled by the member with drafts=1 ([draft]), and by the shared words
+    // without"): W16-title-stopped and W16-stopped-no-time are approved, so the member titles it, unmarked, either way.
+    it("S1: through cardModel, a paused save is titled by the member, unmarked, with and without drafts=1", () => {
+      for (const search of ["?drafts=1", ""]) {
+        expect(titleOf(search, { by: "student", tick: 56, phase: "running" })).toBe("Run 1, stopped at 0:03");
+        // The plan's own example tick: 55 x 54.5 ms = 2997.5 ms, whole seconds rounded down.
+        expect(titleOf(search, { by: "student", tick: 55, phase: "running" })).toBe("Run 1, stopped at 0:02");
+        // A stop with no tick (a stream logged before plan 025 RP1).
+        expect(titleOf(search, { by: "student" })).toBe("Run 1, stopped");
+      }
     });
 
     it("S1: the time is the statement card's for the same stop; a member with no `title` keeps the shared title", () => {
       for (let tick = 0; tick <= 2000; tick++) expect([tick, erClock(tick * ER_MS_PER_TICK)]).toEqual([tick, stopPointTime(tick, ER_MS_PER_TICK)]);
-      expect(erCardTitle({ n: 1, kind: "moment", stopData: { tick: 1200 } }, "?drafts=1")).toBe("Run 1, stopped at 1:05 [draft]");
-      expect(erCardTitle({ n: 2, kind: "run", stopData: null }, "?drafts=1")).toBe("Run 2 [draft]");
+      // Plan 028 AP (was "… [draft]", and null without drafts=1): the W16 titles are approved.
+      expect(erCardTitle({ n: 1, kind: "moment", stopData: { tick: 1200 } }, "?drafts=1")).toBe("Run 1, stopped at 1:05");
+      expect(erCardTitle({ n: 2, kind: "run", stopData: null }, "?drafts=1")).toBe("Run 2");
       expect(erCardTitle({ n: null, kind: "moment", stopData: { tick: 56 } }, "?drafts=1")).toBeNull();
-      expect(erCardTitle({ n: 1, kind: "moment", stopData: { tick: 56 } }, "")).toBeNull();
+      expect(erCardTitle({ n: 1, kind: "moment", stopData: { tick: 56 } }, "")).toBe("Run 1, stopped at 0:03");
       // Flood's member has no `title` (the default simulation here): the shared words, with drafts=1 too.
       const flood = cardModel(
         [
@@ -431,8 +437,9 @@ describe("the card's lines (BG2) and the replay view", () => {
         expect(erPositionWords(1.5, 10, search)).toBe("1:30 of 10:00");
       }
       expect(erRunRecord.positionWords!(0.2, 0.55)).toBe("0:12 of 0:33");
-      // Every other row of this curriculum is still a draft (the owner's approval covers this row only).
-      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "draft").map((w) => w.id)).toEqual(["W16-film-time"]);
+      // Plan 028, unit AP (was: only W16-film-time not a draft): every W15 and W16 row is approved now; the curriculum's
+      // other rows (W5, W6, W17: new since the owner's review) are drafts.
+      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "draft").map((w) => w.id).sort()).toEqual(["W15-ended-early", "W15-stopped", "W16-film-time", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-stopped-no-time", "W16-title-run", "W16-title-stopped"]);
     });
   });
 });

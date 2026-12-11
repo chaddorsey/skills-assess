@@ -125,15 +125,30 @@ test('evo: proposed ST-E- rows only, sorted, pages mapped to the page table (oth
   assert.equal(ts, evo.renderEvo(evo.buildTable(evoProposed(), evoStatements, evoIds, 'evo')));
 });
 
-test('evo: an approve or edit row is an error (plan 023 D3), and so is an original that differs from the store', () => {
-  for (const d of ['approve', 'edit', 'drop', '']) assert.throws(() => evo.buildTable(evoProposed(d), evoStatements, evoIds, 'evo'), /is not "proposed"/);
+// Plan 028, unit AP (was: "an approve or edit row is an error (plan 023 D3)", every decision but proposed threw): the
+// owner's decisions build the table (approve and edit enter, drop is left out); a decision that is neither, and an
+// input mixing proposed rows with the owner's decisions, are errors.
+test('evo: the owner\'s approve, edit and drop build the table; another decision, a mixed input and an original that differs from the store are errors', () => {
+  for (const d of ['agree', '']) assert.throws(() => evo.buildTable(evoProposed(d), evoStatements, evoIds, 'evo'), /neither "proposed" nor the owner's approve, edit or drop/);
+  for (const d of ['approve', 'edit', 'drop']) assert.throws(() => evo.buildTable(evoProposed(d), evoStatements, evoIds, 'evo'), /mixes proposed rows and the owner's decisions/);
+  const owner = { rows: [
+    { id: 'ST-E-001', decision: 'edit', original: evoStatements.statements[0].text, new_wording: 'New words.', reviewer: 'x' },
+    { id: 'ST-E-002', decision: 'drop', original: evoStatements.statements[1].text, new_wording: null, reviewer: 'x' },
+  ] };
+  const rows = evo.buildTable(owner, evoStatements, evoIds, 'evo');
+  assert.deepEqual(rows.map((r) => [r.id, r.words]), [['ST-E-001', 'New words.']]);
+  assert.match(evo.renderEvo(rows, true), /every one APPROVED by the owner/);
   const p = evoProposed();
   p.rows[1].original = 'changed';
   assert.throws(() => evo.buildTable(p, evoStatements, evoIds, 'evo'), /differs from statements\.json/);
 });
 
+// Plan 028, unit AP (was: generated from EVO_PROPOSED): the committed table is generated from the owner's decisions,
+// approved-statements-evo.json, which `defaultsOf('evo')` now names.
 test('evo: the committed evolution.ts is what the generator writes; with no proposed file the table is empty', async () => {
-  const want = await evo.generate(evo.EVO_PROPOSED, DEFAULT_STATEMENTS, 'evo');
+  assert.equal(evo.defaultsOf('evo').approved, evo.EVO_APPROVED);
+  const want = await evo.generate(evo.EVO_APPROVED, DEFAULT_STATEMENTS, 'evo');
+  assert.match(want, /every one APPROVED by the owner/);
   assert.equal(readFileSync(evo.EVO_OUT, 'utf8'), want);
   assert.equal(await evo.generate(path.join(tmp(), 'absent.json'), DEFAULT_STATEMENTS, 'evo'), evo.renderEvo([]));
   assert.ok(evo.MODULES.includes('evo'));

@@ -67,7 +67,8 @@ describe("plan 025 RP7: the stop point on the statement card (a1p3, one run paus
     expect(stopPointOf({ statementAcceptsStopPoint: { msPerTick: 54.5, rows: { timed: "x" } } })).toBeNull();
     expect(stopPointOf(null)).toBeNull();
     expect(ER_STOP_POINT.msPerTick).toBe(ER_MS_PER_TICK);
-    for (const id of [ER_STOP_POINT.rows.timed, ER_STOP_POINT.rows.untimed]) expect([id, EVO_SCAFFOLD_WORDS.find((w) => w.id === id)?.status]).toEqual([id, "draft"]);
+    // Plan 028, unit AP (named edit; was "draft"): W16-title-stopped and W16-stopped-no-time approved by the owner.
+    for (const id of [ER_STOP_POINT.rows.timed, ER_STOP_POINT.rows.untimed]) expect([id, EVO_SCAFFOLD_WORDS.find((w) => w.id === id)?.status]).toEqual([id, "approved"]);
     expect(stopPointTime(1200, 54.5)).toBe("1:05");
     expect(stopPointTime(0, 54.5)).toBe("0:00");
     expect(stopPointTime(184, 54.5)).toBe("0:10");
@@ -92,10 +93,12 @@ describe("plan 025 RP7: the stop point on the statement card (a1p3, one run paus
     expect(shown.points).toEqual([startedSeq]);
     // The choices exactly as the card builds them (completed runs: none; then the option `unfinishedRun`).
     const choices = memberStopPointRun(ON, erCurriculum, ER_STOP_POINT, erRunLifecycle, erRunPhases)(r.entries(), posed!.posedSeq);
-    expect(choices).toEqual({ run: 1, number: 1, label: "Run 1, stopped at 1:05 [draft]", description: "", point: { startedSeq, atSeq: stopSeq } });
+    // Plan 028 AP: the label was "… [draft]" (W16-title-stopped is approved now).
+    expect(choices).toEqual({ run: 1, number: 1, label: "Run 1, stopped at 1:05", description: "", point: { startedSeq, atSeq: stopSeq } });
     expect(citationRefs([choiceValue(choices!)], [choices!])).toEqual([{ kind: "runPoint", startedSeq, atSeq: stopSeq }]);
     // The label is on the card's picker.
-    expect(app.textContent).toContain("Run 1, stopped at 1:05 [draft]");
+    expect(app.textContent).toContain("Run 1, stopped at 1:05"); // plan 028 AP: was "… [draft]"
+    expect(app.textContent).not.toContain("[draft]");
   });
 
   it("the latest Stop of the open run is the point; a resumed run keeps it; a Reset (the run completed) leaves no point", () => {
@@ -106,7 +109,7 @@ describe("plan 025 RP7: the stop point on the statement card (a1p3, one run paus
     const second = r.appendStreamEvent(ev("ModelStopped", { by: "student", tick: 2400, phase: "running" }))!;
     expect(openStopPoint(r.entries(), erRunPhases)).toEqual({ startedSeq, atSeq: second.seq });
     const at = memberStopPointRun(ON, erCurriculum, ER_STOP_POINT, erRunLifecycle, erRunPhases)(r.entries(), second.seq + 1);
-    expect(at?.label).toBe("Run 1, stopped at 2:10 [draft]");
+    expect(at?.label).toBe("Run 1, stopped at 2:10"); // plan 028 AP: was "… [draft]"
     r.appendStreamEvent(ev("ModelReset", { tick: 2400, phase: "paused" }));
     expect(openStopPoint(r.entries(), erRunPhases)).toBeNull();
     expect(memberStopPointRun(ON, erCurriculum, ER_STOP_POINT, erRunLifecycle, erRunPhases)(r.entries(), second.seq + 1)).toBeNull();
@@ -116,7 +119,8 @@ describe("plan 025 RP7: the stop point on the statement card (a1p3, one run paus
     const r = erRecord();
     const { startedSeq, stopSeq } = pausedRun(r, { by: "student" });
     const c = memberStopPointRun(ON, erCurriculum, ER_STOP_POINT, erRunLifecycle, erRunPhases)(r.entries(), stopSeq + 1);
-    expect(c).toEqual({ run: 1, number: 1, label: "Run 1, stopped [draft]", description: "", point: { startedSeq, atSeq: stopSeq } });
+    // Plan 028 AP: the label was "… [draft]" (W16-stopped-no-time is approved now).
+    expect(c).toEqual({ run: 1, number: 1, label: "Run 1, stopped", description: "", point: { startedSeq, atSeq: stopSeq } });
   });
 
   it("a run the model stopped is a completed run, not a stop point", () => {
@@ -137,15 +141,17 @@ describe("plan 025 RP7: the stop point on the statement card (a1p3, one run paus
   });
 });
 
-describe("plan 025 RP7: without drafts=1 no draft wording is shown (K14)", () => {
-  it("the card does not mount on this curriculum, and the stop point's label is not given", () => {
+// Plan 028, unit AP (named edit; was "without drafts=1 no draft wording is shown": the card did not mount, refused
+// "proposed, not approved", and no label): the statements are approved and out of `drafts`, and the W16 labels are
+// approved, so without drafts=1 the card mounts and the stop point is labelled, unmarked.
+describe("plan 025 RP7: without drafts=1 the approved card and label are shown (K14; plan 028 AP)", () => {
+  it("the card mounts on this curriculum without drafts=1, and the stop point's label is given, unmarked", () => {
     const r = erRecord();
     const { stopSeq } = pausedRun(r);
     const c = ctx();
-    expect(mountFloodStatement(c, r, PAGE, NO_DRAFTS)).toBeNull();
-    expect((c.debug as Record<string, unknown>).statementsRefused).toMatch(/proposed, not approved \(shown only with drafts=1\)/);
-    expect(memberStopPointRun(NO_DRAFTS, erCurriculum, ER_STOP_POINT, erRunLifecycle, erRunPhases)(r.entries(), stopSeq + 1)).toBeNull();
-    expect(app.textContent).not.toContain("stopped");
+    expect(mountFloodStatement(c, r, PAGE, NO_DRAFTS)).not.toBeNull();
+    expect((c.debug as Record<string, unknown>).statementsRefused).toBeUndefined();
+    expect(memberStopPointRun(NO_DRAFTS, erCurriculum, ER_STOP_POINT, erRunLifecycle, erRunPhases)(r.entries(), stopSeq + 1)?.label).toBe("Run 1, stopped at 1:05");
     expect(app.textContent).not.toContain("[draft]");
   });
 });

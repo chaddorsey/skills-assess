@@ -24,7 +24,14 @@
     "mark": "later",
     "why": "Method statements are posed as statements; the claims map does not need them."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-01: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "GAP-E-02",
@@ -72,7 +79,14 @@
     "mark": "later",
     "why": "Truth is the model's (BG9); whether a fake mechanism is acceptable for fourth graders is the owner's call."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-03: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "GAP-E-04",
@@ -120,7 +134,14 @@
     "mark": "later",
     "why": "Waits on plan 022 ER3 (plan 023 section 6.4)."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-04: approve (approved with the section) (2026-12-10)"
+   }
   }
  ]
 }

@@ -603,10 +603,16 @@ export function checkEvoStore(name, doc, readFile = null) {
   const walk = (v, at) => {
     if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
     if (!v || typeof v !== 'object') return;
-    const marked = readFile !== null && v.status === 'approved' && scaffoldWording.evoOwnerApproval(v, readFile) === null;
+    // Plan 028, unit AP (the owner's DEC-guards yes, 2026-12-10): the exception covers any item carrying the owner's
+    // mark, whatever field its store uses for "approved" (status "approved" or "APPROVED …", approved true,
+    // reviewed_by_owner true, an approval record). Old value: only `status === 'approved'` items, and only the keys
+    // approvedBy and status.
+    const markedItem = (x) => readFile !== null && x?.approvedBy !== undefined && scaffoldWording.evoOwnerApproval(x, readFile) === null;
+    // A list record (triads-evo.json `experienceMapping`) approved as a whole: every entry carries the mark.
+    const marked = markedItem(v) || (Array.isArray(v.entries) && v.entries.length > 0 && v.entries.every(markedItem) && v.approval !== undefined);
     for (const [k, x] of Object.entries(v)) {
       const here = `${at}.${k}`;
-      if (marked && (k === 'approvedBy' || k === 'status')) continue;
+      if (marked && ['approvedBy', 'status', 'approved', 'reviewed_by_owner', 'approval'].includes(k)) continue;
       if (k === 'reviewed_by_owner' && x !== false) errs.push(`E1: ${name} ${here} is ${JSON.stringify(x)} (only false: plan 023 D3)`);
       if (k === 'approved' && x === true) errs.push(`E1: ${name} ${here} is true (plan 023 D3)`);
       if (k === 'approvedBy') errs.push(`E1: ${name} ${here}: only the owner approves (plan 023 D3)`);

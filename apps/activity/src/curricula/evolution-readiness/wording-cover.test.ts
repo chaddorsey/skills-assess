@@ -89,21 +89,27 @@ const VARIABLES = ER_STARTER_VOCABULARY.variables.map((v) => v.id);
 // Plan 026, unit S2 (the owner's decision of 2026-12-10; was: every row a draft): the rows the owner has approved, by
 // id (each names its sheet in the store; scripts/pedagogy-scaffold-wording.mjs evoOwnerApproval checks it). Every
 // other row is a draft.
-const OWNER_APPROVED: readonly string[] = ["W16-film-time"];
+// Plan 028, unit AP (named edit; was ["W16-film-time"]): + every row unit AP marked from the owner's answers of
+// 2026-12-10 (docs/completion/028-AP-approved.json: the applied rows whose store row is a wording row), 76 in all.
+const AP_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string }[] }).rows
+  .filter((r) => r.apply === true && typeof r.storeRow === "string" && /^W/.test(r.storeRow)).map((r) => r.storeRow!);
+const OWNER_APPROVED: readonly string[] = ["W16-film-time", ...AP_APPROVED];
 describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
   it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
     for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, OWNER_APPROVED.includes(r.id) ? "approved" : "draft", null, false]);
-    expect(ids(ALL_ROWS.filter((r) => r.status !== "draft"))).toEqual(OWNER_APPROVED);
+    expect(ids(ALL_ROWS.filter((r) => r.status !== "draft")).sort()).toEqual([...OWNER_APPROVED].sort());
+    expect(OWNER_APPROVED).toHaveLength(76);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
-  it("the members the curriculum names are these tables, and each is in drafts", () => {
+  // Plan 028, unit AP (named edit; was "... and each is in drafts", all five): starters and questions left drafts.
+  it("the members the curriculum names are these tables; wording, glosses and context are in drafts, starters and questions are not", () => {
     expect(erCurriculum.wording).toBe(EVO_SCAFFOLD_WORDS);
     expect(erCurriculum.starters).toEqual({ prefix: "W-ST-", rows: EVO_STARTER_WORDS });
     expect(erCurriculum.questions!.wording).toEqual({ prefix: "W-CQ-", rows: EVO_QUESTION_WORDS });
     expect(erCurriculum.context).toBe(ER_CONTEXT);
     expect(erCurriculum.glosses).toBe(ER_GLOSSES);
-    for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) expect([m, erCurriculum.drafts!.includes(m)]).toEqual([m, true]);
+    for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) expect([m, erCurriculum.drafts!.includes(m)]).toEqual([m, m !== "starters" && m !== "questions"]);
   });
 });
 
@@ -169,8 +175,9 @@ describe("the sentence starter and the keyword table follow EC7's starter vocabu
     expect(ER_STARTER_VOCABULARY.outcomes).toHaveLength(7);
     expect(EVO_STARTER_WORDS.find((r) => r.id === "W-ST-sentence")!.text).toMatch(/\{variable\}.*\{outcome\}.*\{direction\}/);
   });
-  it("question-variables-evo: PROPOSED, one entry per starter variable in its order, every stem lower-case words, none twice", () => {
-    expect(EVO_QUESTION_VARIABLES.status).toBe("PROPOSED");
+  // Plan 028, unit AP (named edit; was PROPOSED): every variable approved by the owner (rows QV-*), so the table is APPROVED.
+  it("question-variables-evo: APPROVED, one entry per starter variable in its order, every stem lower-case words, none twice", () => {
+    expect(EVO_QUESTION_VARIABLES.status).toBe("APPROVED");
     expect(EVO_QUESTION_VARIABLES.variables.map((v) => v.variable)).toEqual(VARIABLES);
     const stems = EVO_QUESTION_VARIABLES.variables.flatMap((v) => v.stems);
     for (const v of EVO_QUESTION_VARIABLES.variables) expect(v.stems.length).toBeGreaterThan(0);

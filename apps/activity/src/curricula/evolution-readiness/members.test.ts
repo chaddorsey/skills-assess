@@ -28,7 +28,7 @@ import { starterOffer, starterSentence } from "../../features/words-box";
 import { ER_STARTER_VOCABULARY } from "../../sims/evolution-readiness/starter-vocabulary";
 import { curriculumParts } from "../parts";
 import { erAttachedAdapter } from "./attached";
-import { ER_QUESTIONS_SHOWN, erCurriculum } from "./index";
+import { erCurriculum } from "./index"; // Plan 028 AP: ER_QUESTIONS_SHOWN removed (BG40 is gone)
 
 // Plan 023, unit EC9 (BG40): the address the modules load under (see the header). Runs before the imports above.
 vi.hoisted(() => window.history.replaceState(null, "", "/?question=1&context=1&starters=1&glosses=1&drafts=1"));
@@ -74,11 +74,15 @@ describe("the members' shape", () => {
     expect(parts.wording).toHaveLength(73);
     expect(parts.wording!.filter((r) => !/^W[56]-evo-/.test(r.id) && !/^W17-/.test(r.id))).toHaveLength(9);
   });
-  it("every word member is refused by draftMembersRefusal without drafts=1, and not with it", () => {
-    for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) {
+  // Plan 028, unit AP (named edit; was: all five word members refused without drafts=1): `starters` and `questions`
+  // left `drafts` (every row approved by the owner, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md); `wording`,
+  // `glosses` and `context` hold rows the owner has not seen and are still refused.
+  it("every word member still in drafts is refused by draftMembersRefusal without drafts=1, and not with it; starters and questions are not", () => {
+    for (const m of ["wording", "glosses", "context"] as const) {
       expect(draftMembersRefusal(erCurriculum, [m], NO_DRAFTS, `${m}=1`)).toMatch(/proposed, not approved \(shown only with drafts=1\)/);
       expect(draftMembersRefusal(erCurriculum, [m], DRAFTS, `${m}=1`)).toBeNull();
     }
+    for (const m of ["starters", "questions"] as const) expect(draftMembersRefusal(erCurriculum, [m], NO_DRAFTS, `${m}=1`)).toBeNull();
   });
 });
 
@@ -106,41 +110,46 @@ describe("K16 questions: the question feature", () => {
   // Plan 028, unit QK (DEC-bg39; was "... one entry (activity a104) is recorded"): evidence/question.ts accepts i1 … i4,
   // so the entry names the investigation itself.
   // Plan 028, unit SQ (was "(activity i4)", the investigation): a4p3's real activity is a4.
-  it("GAP 1 closed: on a page with a fixed question, with drafts=1, the band shows the question and one entry (activity a4) is recorded", () => {
-    expect(ER_QUESTIONS_SHOWN).toBe(true);
+  // Plan 028, unit AP (was: with drafts=1, and `expect(ER_QUESTIONS_SHOWN).toBe(true)`): the question is approved and
+  // BG40 is gone, so the band shows it without drafts=1.
+  it("GAP 1 closed: on a page with a fixed question, without drafts=1, the band shows the question and one entry (activity a4) is recorded", () => {
     const record = newRecord("a4p3");
-    mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p3", search: DRAFTS, debug: {} });
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p3", search: NO_DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("activity");
     expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "a4")!.text);
     expect(sets(record)).toHaveLength(1);
     expect(sets(record)[0]).toMatchObject({ activity: "a4" });
   });
   // Plan 028, unit SQ (was "the four questions", on a10p5, which now has activity 10's fixed question): a10p9.
-  it("with drafts=1, an open page shows the draft controls, marked, and the ten questions to choose from", () => {
+  // Plan 028, unit AP (named edit; was "with drafts=1, an open page shows the draft controls, marked": "Save [draft]",
+  // data-wording "draft", the link and chips marked [draft]): the W-CQ-* rows are approved, so the controls show
+  // unmarked, with or without drafts=1.
+  it("with drafts=1, an open page shows the approved controls, unmarked, and the ten questions to choose from", () => {
     const record = newRecord("a10p9");
     mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p9", search: DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("open");
     const input = q("cq-input") as HTMLInputElement;
     expect(input.placeholder).toBe("What do you want to find out?");
-    expect(q("cq-save")!.textContent).toBe("Save [draft]");
-    expect(q("cq-save")!.dataset.wording).toBe("draft");
-    expect(q("cq-choose-link")!.textContent).toBe("Not sure? Pick a question to work on [draft]");
+    expect(q("cq-save")!.textContent).toBe("Save");
+    expect(q("cq-save")!.dataset.wording).toBeUndefined();
+    expect(q("cq-choose-link")!.textContent).toBe("Not sure? Pick a question to work on");
     expect([...document.querySelectorAll('[data-testid="cq-choice"]')].map((b) => b.textContent)).toEqual(EVO_QUESTIONS.map((r) => r.text));
-    // The chips: one per variable of the keyword table, in the starter vocabulary's order, each a draft.
+    // The chips: one per variable of the keyword table, in the starter vocabulary's order, each approved.
     const chips = [...document.querySelectorAll<HTMLElement>('[data-testid="cq-var"]')];
     expect(chips.map((b) => b.dataset.variable)).toEqual(ER_STARTER_VOCABULARY.variables.map((v) => v.id));
-    expect(chips.every((b) => b.dataset.wording === "draft")).toBe(true);
-    expect(chips[4]!.textContent).toBe("which kind I take away [draft]");
+    expect(chips.every((b) => b.dataset.wording === undefined)).toBe(true);
+    expect(chips[4]!.textContent).toBe("which kind I take away");
   });
-  it("without drafts=1, an open page shows none of the controls' words: no prompt, no Save, no link, no chips", () => {
-    const record = newRecord("a10p8");
-    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p8", search: NO_DRAFTS, debug: {} });
-    expect((q("cq-input") as HTMLInputElement | null)?.placeholder ?? "").toBe("");
-    expect(q("cq-save")).toBeNull();
-    expect(q("cq-choose-link")).toBeNull();
-    expect(q("cq-choices")).toBeNull();
-    expect(document.querySelectorAll('[data-testid="cq-var"]')).toHaveLength(0);
-    expect(document.body.textContent).not.toMatch(/find out|Pick a question|What do plants need/); // plan 028 SQ (was "Why does a plant", the withdrawn CQ-E-i1)
+  // Plan 028, unit AP (named edit; was "without drafts=1, an open page shows none of the controls' words: no prompt, no
+  // Save, no link, no chips"): the controls and the questions are approved, so without drafts=1 they all show.
+  it("without drafts=1, an open page shows the controls' words and the ten questions", () => {
+    const record = newRecord("a10p9");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p9", search: NO_DRAFTS, debug: {} });
+    expect((q("cq-input") as HTMLInputElement).placeholder).toBe("What do you want to find out?");
+    expect(q("cq-save")!.textContent).toBe("Save");
+    expect(q("cq-choose-link")!.textContent).toBe("Not sure? Pick a question to work on");
+    expect(document.querySelectorAll('[data-testid="cq-var"]')).toHaveLength(12);
+    expect(document.body.textContent).not.toMatch(/\[draft\]/);
   });
   it("with drafts=1, a written question on an open page is recorded and its chips start pressed from the keyword table", () => {
     const record = newRecord("a10p8");
@@ -171,8 +180,12 @@ describe("K16 questions: the question feature", () => {
   // `questions` is proposed", whose two lines are kept: the shared feature still does not read `drafts`). The guard is
   // this plan's own index.ts: loaded under an address without drafts=1 the curriculum has no questions member, so
   // question=1 shows no question's words; with both, it does.
-  it("GAP 2 closed: with question=1 and no drafts=1, no question text is in the document; with both, it is", async () => {
-    expect(draftMembersRefusal(erCurriculum, ["questions"], NO_DRAFTS, "question=1")).not.toBeNull();
+  // Plan 028, unit AP (named edit; was "GAP 2 closed: with question=1 and no drafts=1, no question text is in the
+  // document": the member absent without drafts=1, BG40). The questions are approved and BG40 is removed (the owner's
+  // DEC-drafts-guards yes): loaded under an address without drafts=1 the curriculum HAS its questions member, and the
+  // band shows the question. The shared feature still reads no `drafts` (the two lines kept).
+  it("BG40 removed: with question=1 and no drafts=1, the questions member is present and the band shows the question", async () => {
+    expect(draftMembersRefusal(erCurriculum, ["questions"], NO_DRAFTS, "question=1")).toBeNull();
     const source = readFileSync(resolve(process.cwd(), "src/features/question.ts"), "utf8");
     expect(source).not.toMatch(/draftMembersRefusal|draftsOn|\.drafts\b/);
     const load = async (search: string) => {
@@ -182,13 +195,12 @@ describe("K16 questions: the question feature", () => {
     };
     try {
       const bare = await load(NO_DRAFTS);
-      expect(bare.questions).toBeUndefined();
-      for (const page of ["a4p3", "a10p9"]) {
-        const debug: Record<string, unknown> = {};
-        expect(mountQuestion({ root, curriculum: bare, record: newRecord(page), page, search: NO_DRAFTS, debug })).toBeNull();
-        expect(debug.questionRefused).toMatch(/has no questions member/);
-      }
-      for (const r of EVO_QUESTIONS) expect(document.body.textContent).not.toContain(r.text);
+      expect(bare.questions).toBeDefined();
+      mountQuestion({ root, curriculum: bare, record: newRecord("a4p3"), page: "a4p3", search: NO_DRAFTS, debug: {} });
+      expect(document.body.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "a4")!.text);
+      document.body.innerHTML = "";
+      document.body.append(root);
+      root.innerHTML = "";
       const full = await load(DRAFTS);
       expect(full.questions).toBeDefined();
       mountQuestion({ root, curriculum: full, record: newRecord("a4p3"), page: "a4p3", search: DRAFTS, debug: {} });
@@ -200,10 +212,13 @@ describe("K16 questions: the question feature", () => {
 });
 
 describe("K6 starters: the sentence starter's offer", () => {
-  it("null without drafts=1 (every row is a draft); with it, the vocabulary's choices in fourth-grade words, marked draft", () => {
-    expect(starterOffer(ER_STARTER_VOCABULARY, erCurriculum.starters as never, NO_DRAFTS)).toBeNull();
+  // Plan 028, unit AP (named edit; was "null without drafts=1 (every row is a draft) ... marked draft"): every W-ST row
+  // is approved, so the offer is there without drafts=1, unmarked; W-ST-outcome-trait-mix reads the owner's edit.
+  it("without drafts=1 the offer is there (every row approved), the vocabulary's choices in fourth-grade words, not marked draft", () => {
+    expect(starterOffer(ER_STARTER_VOCABULARY, erCurriculum.starters as never, NO_DRAFTS)).not.toBeNull();
     const o = starterOffer(ER_STARTER_VOCABULARY, erCurriculum.starters as never, DRAFTS)!;
-    expect(o.draft).toBe(true);
+    expect(o.draft).toBe(false);
+    expect(o.outcomes.map((c) => c.text)).toContain("the number of one size or color");
     expect(o.variables).toHaveLength(12);
     expect(o.outcomes).toHaveLength(7);
     expect(o.directions.map((c) => c.text)).toEqual(["go up", "go down", "stay the same"]);
@@ -223,27 +238,29 @@ describe("K6 starters: the sentence starter's offer", () => {
 });
 
 describe("K17 context: the decks as they may be shown", () => {
-  it("without drafts=1 no deck has a slide; with it every deck shows all its slides, each word a draft", () => {
+  // Plan 028, unit AP (named edit): each deck now ends on its approved question (with drafts=1); the slides' words
+  // are still drafts (the ten real decks are new since the owner's review), so without drafts=1 no deck has a slide.
+  it("without drafts=1 no deck has a slide; with it every deck shows all its slides, each word a draft, then its approved question", () => {
     const member = erCurriculum.context!;
     for (const deck of member.decks) {
       expect([deck.id, slideCount(resolveDeck(deck, member, erCurriculum, NO_DRAFTS, false))]).toEqual([deck.id, 0]);
       const slides = resolveDeck(deck, member, erCurriculum, DRAFTS, false);
       expect([deck.id, slideCount(slides)]).toEqual([deck.id, deck.slides.length]);
-      for (const s of slides) {
+      for (const s of slides.filter((x) => x.kind === "slide")) {
         expect(s.title!.draft).toBe(true);
         expect(s.sentences.length).toBeGreaterThan(0);
         expect(s.sentences.every((x) => x.draft)).toBe(true);
       }
-      // The last card is the activity's question only once it is approved: a proposed question is left out.
-      expect(slides.every((s) => s.kind === "slide")).toBe(true);
+      // The last card is the activity's question once it is approved (was: every card a slide, the questions proposed).
+      expect(slides.at(-1)).toMatchObject({ id: `${deck.id}-question`, kind: "question" });
     }
   });
   // Plan 028, unit QK (DEC-bg39 yes, docs/completion/028-QK.md): each activity deck's `question` key names a row of the
   // questions member, so the deck can end on its question once that question is approved. Before QK the rows were keyed
   // "a101" … "a104" (plan 023 BG39) and no deck found its row. Plan 028, unit SQ (was keys "i1" … "i4", deck er-i1 and
   // "Why does a plant grow well in one place and not in another?"): ten decks keyed by real activity a1 … a10.
-  it("QK: every activity deck's question key names a row of the questions member (present with drafts=1)", () => {
-    expect(ER_QUESTIONS_SHOWN).toBe(true);
+  // Plan 028, unit AP (was "(present with drafts=1)" and `expect(ER_QUESTIONS_SHOWN).toBe(true)`): always present.
+  it("QK: every activity deck's question key names a row of the questions member", () => {
     const member = erCurriculum.context!;
     const activityDecks = member.decks.filter((d) => d.kind === "activity");
     expect(activityDecks.map((d) => d.question)).toEqual(Array.from({ length: 10 }, (_, i) => `a${i + 1}`));
@@ -251,23 +268,29 @@ describe("K17 context: the decks as they may be shown", () => {
       expect([deck.id, erCurriculum.questions!.rows.find((r) => r.activity === deck.question)?.id]).toEqual([deck.id, `CQ-E-${deck.question}`]);
     }
   });
+  // Plan 028, unit AP (named edit): the questions ARE approved now (the curriculum itself), and the rule is kept: the
+  // same curriculum with its rows set back to proposed does not end on the question.
   it("QK: with its question approved, deck er-a1 on a1p3 ends on that question; while proposed it does not (the rule is kept)", () => {
     const member = erCurriculum.context!;
     const deck = member.decks.find((d) => d.id === "er-a1")!;
     expect(deck.page).toBe("a1p3");
-    const proposed = resolveDeck(deck, member, erCurriculum, DRAFTS, false, "a1p3");
+    const asProposed = { ...erCurriculum, questions: { ...erCurriculum.questions!, rows: erCurriculum.questions!.rows.map((r) => ({ ...r, status: "proposed" })) } } as unknown as typeof erCurriculum;
+    const proposed = resolveDeck(deck, member, asProposed, DRAFTS, false, "a1p3");
     expect(proposed.at(-1)!.kind).toBe("slide");
-    // The same curriculum with its question rows approved (as unit AP will make them): the row is found by "a1".
-    const approved = { ...erCurriculum, questions: { ...erCurriculum.questions!, rows: erCurriculum.questions!.rows.map((r) => ({ ...r, status: "approved" as const })) } };
+    const approved = erCurriculum;
+    expect(approved.questions!.rows.every((r) => r.status === "approved")).toBe(true);
     const slides = resolveDeck(deck, member, approved, DRAFTS, false, "a1p3");
     expect(slides.at(-1)).toMatchObject({ id: "er-a1-question", kind: "question" });
     expect(slides.at(-1)!.sentences[0]).toEqual({ text: "What do plants need to live?", draft: false });
     expect(slideCount(slides)).toBe(deck.slides.length);
   });
-  it("the controls' words are drafts too", () => {
+  // Plan 028, unit AP (named edit; was "the controls' words are drafts too": no Back or Next without drafts=1): the
+  // five deck controls W-CX-back, next, dot, reopen and question-title are approved, so they show without drafts=1.
+  it("the controls' words are approved: shown with and without drafts=1", () => {
     const w = stepperWords(erCurriculum.context!, erCurriculum, DRAFTS);
     expect(JSON.stringify(w)).toMatch(/Back/);
-    expect(JSON.stringify(stepperWords(erCurriculum.context!, erCurriculum, NO_DRAFTS))).not.toMatch(/Back|Next/);
+    expect(JSON.stringify(stepperWords(erCurriculum.context!, erCurriculum, NO_DRAFTS))).toMatch(/Back/);
+    expect(JSON.stringify(stepperWords(erCurriculum.context!, erCurriculum, NO_DRAFTS))).toMatch(/Next/);
   });
 });
 
@@ -276,10 +299,12 @@ describe("K7 glosses and K5 wording", () => {
     expect(erCurriculum.glosses).toEqual([]);
     expect(glossesReadFacts(erCurriculum.glosses as never)).toBe(false);
   });
-  it("the curriculum's own rows are read before the common ones, only with drafts=1; other common rows still read", () => {
-    expect(scaffoldWording("W15-stopped", NO_DRAFTS, erCurriculum.wording)).toBeNull();
-    expect(scaffoldWording("W15-stopped", DRAFTS, erCurriculum.wording)).toEqual({ text: "Run {n}, stopped early: {setup}", draft: true });
-    expect(scaffoldWordingVariant("W15-ended-early", DRAFTS, erCurriculum)).toEqual({ text: "Run {n}, ended early: {setup}", draft: true, row: "W15-ended-early" });
+  // Plan 028, unit AP (named edit; was "... only with drafts=1", W15 rows drafts): W15-stopped and W15-ended-early are
+  // approved, so they are read with and without drafts=1, unmarked.
+  it("the curriculum's own rows are read before the common ones, with or without drafts=1 once approved; other common rows still read", () => {
+    expect(scaffoldWording("W15-stopped", NO_DRAFTS, erCurriculum.wording)).toEqual({ text: "Run {n}, stopped early: {setup}", draft: false });
+    expect(scaffoldWording("W15-stopped", DRAFTS, erCurriculum.wording)).toEqual({ text: "Run {n}, stopped early: {setup}", draft: false });
+    expect(scaffoldWordingVariant("W15-ended-early", DRAFTS, erCurriculum)).toEqual({ text: "Run {n}, ended early: {setup}", draft: false, row: "W15-ended-early" });
     expect(unfinishedRunLabel("stopped", { n: 2, at: 3, length: 10, setup: "20 rabbits" }, DRAFTS, erCurriculum)!.text).toBe("Run 2, stopped early: 20 rabbits");
     expect(scaffoldWording("W1-why-prompt", NO_DRAFTS, erCurriculum.wording)).toEqual({ text: "Why?", draft: false });
   });

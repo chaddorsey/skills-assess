@@ -59,5 +59,7 @@ export const EVO_CLAIM_PATHS: ClaimPaths = {
   ],
   "noTriad": [],
   "experienceMapping": [
+    {"name":"ran-the-model","targets":["EXP-E-ran"]},
+    {"name":"used-the-info-tool","targets":[]},
   ],
 };

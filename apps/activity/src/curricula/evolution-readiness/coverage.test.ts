@@ -141,10 +141,12 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
 // Plan 028, unit SQ (docs/completion/028-SQ.md; was "the four central questions", CQ-E-i1 … CQ-E-i4, 18 ordered pages,
 // open pages a10p5, a10p8, a10p9): the ten real questions, one per real activity.
 describe("Evolution Readiness: the ten real central questions (plan 028 SQ)", () => {
-  it("CQ-E-a1 … CQ-E-a10, PROPOSED, each ordered page in exactly one activity's question, the two open pages", () => {
+  // Plan 028, unit AP (named edit; was "PROPOSED", every row "proposed"): the file stays PROPOSED; every row is
+  // approved with the owner's mark (rulings of plan 028 sections 8a, 8b; the record sheet names each row).
+  it("CQ-E-a1 … CQ-E-a10, approved by the owner, each ordered page in exactly one activity's question, the two open pages", () => {
     expect(questions.status).toBe("PROPOSED");
     expect(questions.questions.map((q) => q.id)).toEqual(Array.from({ length: 10 }, (_, i) => `CQ-E-a${i + 1}`));
-    for (const q of questions.questions) expect(q.status, q.id).toBe("proposed");
+    for (const q of questions.questions) expect([q.id, q.status, (q as { approvedBy?: { sheet: string } }).approvedBy?.sheet]).toEqual([q.id, "approved", "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md"]);
     for (const page of ER_PAGE_ORDER) {
       expect(questions.questions.filter((q) => q.pages.includes(page)).length, page).toBe(1);
     }

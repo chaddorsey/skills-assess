@@ -1306,16 +1306,31 @@ export function evoStrings(doc) {
 // Evolution Readiness row may be `approved` only with the owner's mark on record: `approvedBy.sheet` is a file under
 // docs/completion/ that exists and names the row ("row <id>:"), and `approvedBy.answer` names it too. Null when the
 // mark is there; else why not. scripts/pedagogy-check.mjs line E1 applies the same rule.
+//
+// Plan 028, unit AP (the owner's DEC-record-sheet yes and DEC-guards yes, 2026-12-10;
+// docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md): the same rule serves every evo store whose items are objects. An
+// item's own name is its `id`, or else its `page` (a page tour) or `name` (an experience-mapping entry). Where the
+// owner's page names the item by another row id (claim record ST-E-001 is page row CL-ST-E-001; page tour a1p3 is
+// TOUR-a1p3; affordance field is AF-field; keyword-table variable plants is QV-plants), `approvedBy.row` names that
+// row, and it must end with the item's own name (`id`, `page`, `name`, `variable` or, for a general question of the
+// tours sheet, `row`).
+// Old value: `typeof r.id !== 'string'` refused every item without an `id`, and the row was always `r.id`.
 export function evoOwnerApproval(r, readFile = readRoot) {
   const by = r?.approvedBy;
-  if (!r || typeof r.id !== 'string' || !by || typeof by.sheet !== 'string' || typeof by.answer !== 'string') return 'no approvedBy naming the sheet and the answer';
+  const own = r && (typeof r.id === 'string' ? r.id : typeof r.page === 'string' ? r.page : typeof r.name === 'string' ? r.name : typeof r.variable === 'string' ? r.variable : typeof r.row === 'string' ? r.row : null);
+  if (!r || own === null || !by || typeof by.sheet !== 'string' || typeof by.answer !== 'string') return 'no approvedBy naming the sheet and the answer';
+  const row = by.row === undefined ? own : by.row;
+  if (typeof row !== 'string' || !(row === own || row.endsWith(`-${own}`))) return `its approvedBy.row "${by.row}" does not end with "${own}"`;
   if (!/^docs\/completion\/[\w.-]+\.md$/.test(by.sheet)) return `its sheet "${by.sheet}" is not a file of docs/completion/`;
-  if (!by.answer.includes(`row ${r.id}:`)) return `its answer does not name "row ${r.id}:"`;
+  if (!by.answer.includes(`row ${row}:`)) return `its answer does not name "row ${row}:"`;
   let text;
   try { text = readFile(by.sheet); } catch { return `its sheet ${by.sheet} is not there`; }
-  if (typeof text !== 'string' || !text.includes(`row ${r.id}:`)) return `its sheet ${by.sheet} does not name "row ${r.id}:"`;
+  if (typeof text !== 'string' || !text.includes(`row ${row}:`)) return `its sheet ${by.sheet} does not name "row ${row}:"`;
   return null;
 }
+// Plan 028, unit AP: an item carries the owner's mark (approvedBy passes evoOwnerApproval). Every evo guard that
+// refuses an approved item (approved true, reviewed_by_owner true, status approved) lets a marked item through.
+export const evoOwnerMarked = (r, readFile = readRoot) => r?.approvedBy !== undefined && evoOwnerApproval(r, readFile) === null;
 
 export function checkEvoTable(doc, readFile = readRoot) {
   const errs = [];

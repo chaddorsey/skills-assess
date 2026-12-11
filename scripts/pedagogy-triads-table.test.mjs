@@ -89,7 +89,8 @@ test('evo: triads-evo.ts is what the generator writes (two runs, identical bytes
   assert.equal(a, readFileSync(EVO_OUT, 'utf8'));
   assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(DEFAULT_OUT));
   assert.deepEqual(checkEvoCommitted(), []);
-  assert.match(a, /PROPOSED, NOT APPROVED \(plan 023 D3/);
+  // Plan 028, unit AP (was: PROPOSED, NOT APPROVED (plan 023 D3)): every triad approved by the owner.
+  assert.match(a, /every triad APPROVED by the owner/);
   const doc = JSON.parse(read(EVO_TRIADS.triads));
   const rows = buildEvo();
   assert.deepEqual(rows, doc.triads.map((t) => ({
@@ -100,7 +101,7 @@ test('evo: triads-evo.ts is what the generator writes (two runs, identical bytes
   assert.ok(rows.every((r) => /^TR-E-\d{2}$/.test(r.id) && /^ST-E-\d{3}$/.test(r.target)));
   // The one proposal sign (the poser refuses it): TR-E-07's rival.
   assert.deepEqual(rows.flatMap((r) => r.signs.filter((s) => s.proposed).map((s) => `${r.id} ${s.ref}`)), ['TR-E-07 PROP-E-R1']);
-  assert.equal(renderEvo(rows), a);
+  assert.equal(renderEvo(rows, true), a);
 });
 
 test('evo: an approved triad, a sign outside the ST-E table and a stale committed table are refused', async () => {
@@ -112,7 +113,8 @@ test('evo: an approved triad, a sign outside the ST-E table and a stale committe
     f(doc);
     return JSON.stringify(doc);
   };
-  assert.throws(() => buildEvo(swap((d) => { d.triads[0].approved = true; })), /evo triad TR-E-01: "approved" is not false/);
+  // Plan 028, unit AP (was: approved true threw): approved without the owner's mark throws.
+  assert.throws(() => buildEvo(swap((d) => { delete d.triads[0].approvedBy; })), /evo triad TR-E-01: "approved" is not false, nor true with the owner's mark/);
   assert.throws(() => buildEvo(swap((d) => { d.triads[0].positions[1].statement = 'ST-F-001'; })), /evo triad TR-E-01 sign 2: ST-F-001 is not in the approved statement table/);
   assert.match(checkEvoCommitted(swap((d) => { d.triads.pop(); })).join('\n'), /triads-evo\.ts differs from what the generator writes/);
 });

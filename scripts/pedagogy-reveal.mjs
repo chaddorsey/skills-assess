@@ -28,6 +28,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
 import { vocabularyOf, SIMS as CLAIM_SIMS } from './pedagogy-claims.mjs';
 import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+import { evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: the owner's mark (evo guards)
 
 export const REVEAL_SIMS = {
   'wildfire-model': { short: 'wildfire', name: 'Wildfire', reveal: 'docs/pedagogy/store/authored/reveal-wildfire.json', sheet: 'docs/pedagogy/review/reveal-wildfire.md' },
@@ -818,6 +819,11 @@ export function checkEvoReveal(doc, ctx) {
   const e = (m) => errs.push(`G3 evo: ${m}`);
   if (doc.status !== 'PROPOSED') e(`status is ${JSON.stringify(doc.status)}, not PROPOSED`);
   if (doc.reviewed_by_owner !== false) e('reviewed_by_owner is not false');
+  // Plan 028, unit AP (G-CL; the owner's DEC-guards yes, 2026-12-10): a record may be reviewed by the owner when it
+  // carries the owner's mark (evoOwnerMarked; approvedBy names docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md). The
+  // file stays PROPOSED with reviewed_by_owner false: the marks are per item. Old value: reviewed_by_owner false on
+  // every record.
+  for (const x of doc.entries ?? []) if (x.reviewed_by_owner !== undefined && !(x.reviewed_by_owner === true && evoOwnerMarked(x))) e(`${x.id} reviewed_by_owner is set without the owner's mark`);
   const claims = ctx.claims.claims ?? [];
   const ids = (doc.entries ?? []).map((x) => x.id);
   if (JSON.stringify(ids) !== JSON.stringify(claims.map((c) => c.id))) e(`the entries' ids (${ids.length}) are not the claim records' ids in order (${claims.length})`);

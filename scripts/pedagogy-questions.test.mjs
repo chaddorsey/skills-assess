@@ -127,7 +127,10 @@ test('CQ-E: ten proposed rows on the page table\'s real activities pass; the 19 
 test('CQ-E: approved status, a missing activity, wrong pages, a forbidden word, approvedBy, an investigation key and missing provenance each fail', () => {
   const bad = (f) => { const d = fullEvo(); f(d); return evoMod.checkEvoQuestions(d); };
   assert.match(bad((d) => { d.status = 'APPROVED'; }).join('\n'), /not PROPOSED/);
-  assert.match(bad((d) => { d.questions[0].status = 'approved'; }).join('\n'), /is not proposed/);
+  // Plan 028, unit AP (was: /is not proposed/): an approved row needs the owner's mark; with it, it passes.
+  assert.match(bad((d) => { d.questions[0].status = 'approved'; }).join('\n'), /"approved" without the owner's mark/);
+  assert.match(bad((d) => { d.questions[0].status = 'agreed'; }).join('\n'), /is not proposed/);
+  assert.deepEqual(bad((d) => { d.questions[0].status = 'approved'; d.questions[0].approvedBy = { sheet: 'docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md', answer: 'row CQ-E-a1: approved' }; }), []);
   assert.match(bad((d) => { d.questions.pop(); }).join('\n'), /9 questions/);
   assert.match(bad((d) => { d.questions[1].pages = d.questions[1].pages.slice(1); }).join('\n'), /are not the page table's non-open pages of a2/);
   assert.match(bad((d) => { d.questions[2].text = 'Which rabbit is wrong?'; d.questions[2].teacherText = 'Which rabbit is wrong?'; }).join('\n'), /forbidden word "wrong"/);
@@ -141,17 +144,20 @@ test('CQ-E: approved status, a missing activity, wrong pages, a forbidden word, 
 });
 
 // Plan 023, unit EC8: Evolution Readiness's keyword table.
-test('EC8: question-variables-evo.json passes its checks, is PROPOSED, has one entry per starter variable, and its output is what the generator writes', () => {
+test('EC8: question-variables-evo.json passes its checks, is PROPOSED with every variable marked approved by the owner, has one entry per starter variable, and its output is what the generator writes', () => {
   const vars = JSON.parse(read(evoMod.EVO_VARIABLES_AUTHORED));
   const vocabulary = evoMod.evoStarterVariables();
   assert.deepEqual(vocabulary, ['plants', 'rabbits', 'hawks', 'foxes', 'removed', 'seed-type', 'place', 'mountain-height', 'rain', 'dam', 'speed', 'steering']);
   assert.deepEqual(evoMod.checkEvoVariables(vars, vocabulary), []);
   assert.equal(vars.status, 'PROPOSED');
+  // Plan 028, unit AP: every variable carries the owner's mark (rows QV-*), so the generated table says APPROVED.
+  assert.ok(vars.variables.every((v) => v.status === 'approved' && v.approvedBy.row === `QV-${v.variable}`));
   assert.deepEqual(vars.variables.map((v) => v.variable), vocabulary);
   for (const v of vars.variables) for (const s of v.stems) assert.match(s, /^[a-z0-9]+( [a-z0-9]+)*$/);
   assert.equal(evoMod.buildEvo().varsTs, read(evoMod.EVO_VARIABLES_TS_OUT));
   assert.equal(evoMod.buildEvo().varsTs, evoMod.buildEvo().varsTs);
-  assert.match(read(evoMod.EVO_VARIABLES_TS_OUT), /status: "PROPOSED"/);
+  // Plan 028, unit AP (was: /status: "PROPOSED"/).
+  assert.match(read(evoMod.EVO_VARIABLES_TS_OUT), /status: "APPROVED"/);
   assert.deepEqual(checkCommitted(), []);
 });
 
@@ -162,4 +168,6 @@ test('EC8: the keyword table\'s check refuses an APPROVED status, a missing vari
   assert.match(bad((d) => { d.variables.pop(); }), /are not the starter vocabulary/);
   assert.match(bad((d) => { d.variables[0].stems.push('Grass seed'); }), /is not lower-case words/);
   assert.match(bad((d) => { d.variables[1].stems.push('fox'); }), /stem "fox" appears twice/);
+  // Plan 028, unit AP: a variable approved without the owner's mark is refused.
+  assert.match(bad((d) => { delete d.variables[2].approvedBy; }), /hawks: status "approved" without the owner's mark/);
 });

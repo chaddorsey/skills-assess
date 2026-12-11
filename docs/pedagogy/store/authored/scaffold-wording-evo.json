@@ -61,7 +61,11 @@
    "flag": "label",
    "text": "Run {n}, stopped early: {setup}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W15-stopped: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W15-ended-early",
@@ -73,7 +77,11 @@
    "flag": "label",
    "text": "Run {n}, ended early: {setup}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W15-ended-early: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-start-field",
@@ -85,7 +93,11 @@
    "flag": "label",
    "text": "At the start: {counts}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-start-field: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-start-settings",
@@ -97,7 +109,11 @@
    "flag": "label",
    "text": "Settings at the start: {settings}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-start-settings: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-stop-counts",
@@ -109,7 +125,11 @@
    "flag": "label",
    "text": "At the stop: {counts}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-stop-counts: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-title-stopped",
@@ -121,7 +141,11 @@
    "flag": "title",
    "text": "Run {n}, stopped at {time}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-title-stopped: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-stopped-no-time",
@@ -133,7 +157,11 @@
    "flag": "label",
    "text": "Run {n}, stopped",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-stopped-no-time: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-title-run",
@@ -145,7 +173,11 @@
    "flag": "title",
    "text": "Run {n}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-title-run: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W16-film-time",
@@ -1050,7 +1082,11 @@
    "flag": "label",
    "text": "Or start from a sentence",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-legend: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-choose",
@@ -1062,7 +1098,11 @@
    "flag": "label",
    "text": "choose…",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-choose: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-slot-variable",
@@ -1074,7 +1114,11 @@
    "flag": "label",
    "text": "If I change",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-slot-variable: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-slot-outcome",
@@ -1086,7 +1130,11 @@
    "flag": "label",
    "text": "then",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-slot-outcome: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-slot-direction",
@@ -1098,7 +1146,11 @@
    "flag": "label",
    "text": "will",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-slot-direction: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-sentence",
@@ -1110,7 +1162,11 @@
    "flag": "sentence",
    "text": "If I change {variable}, then {outcome} will {direction}.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-sentence: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-plants",
@@ -1122,7 +1178,11 @@
    "flag": "label",
    "text": "how many plants I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-plants: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-rabbits",
@@ -1134,7 +1194,11 @@
    "flag": "label",
    "text": "how many rabbits I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-rabbits: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-hawks",
@@ -1146,7 +1210,11 @@
    "flag": "label",
    "text": "how many hawks I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-hawks: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-foxes",
@@ -1158,7 +1226,11 @@
    "flag": "label",
    "text": "how many foxes I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-foxes: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-removed",
@@ -1170,7 +1242,11 @@
    "flag": "label",
    "text": "which kind I take away",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-removed: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-seed-type",
@@ -1182,7 +1258,11 @@
    "flag": "label",
    "text": "which seeds I plant",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-seed-type: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-place",
@@ -1194,7 +1274,11 @@
    "flag": "label",
    "text": "where I put a plant",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-place: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-mountain-height",
@@ -1206,7 +1290,11 @@
    "flag": "label",
    "text": "how tall the mountains are",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-mountain-height: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-rain",
@@ -1218,7 +1306,11 @@
    "flag": "label",
    "text": "how much rain falls",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-rain: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-dam",
@@ -1230,7 +1322,11 @@
    "flag": "label",
    "text": "the dam",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-dam: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-speed",
@@ -1242,7 +1338,11 @@
    "flag": "label",
    "text": "how fast the model runs",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-speed: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-variable-steering",
@@ -1254,7 +1354,11 @@
    "flag": "label",
    "text": "where I steer",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-variable-steering: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-flowers",
@@ -1266,7 +1370,11 @@
    "flag": "label",
    "text": "the number of flowers",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-flowers: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-plant-health",
@@ -1278,7 +1386,11 @@
    "flag": "label",
    "text": "the number of healthy plants",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-plant-health: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-plants-survive",
@@ -1290,7 +1402,11 @@
    "flag": "label",
    "text": "the number of plants that live",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-plants-survive: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-animals-survive",
@@ -1302,7 +1418,11 @@
    "flag": "label",
    "text": "the number of animals that live",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-animals-survive: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-rabbits-caught",
@@ -1314,7 +1434,11 @@
    "flag": "label",
    "text": "the number of rabbits caught",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-rabbits-caught: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-population",
@@ -1326,7 +1450,11 @@
    "flag": "label",
    "text": "the number of one kind",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-population: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-outcome-trait-mix",
@@ -1336,9 +1464,13 @@
    "b": "",
    "source": "Starter outcome \"trait-mix\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the count of one kind by leaf size, root size, body size or fur color in the model's state.",
    "flag": "label",
-   "text": "the number with one size or color",
+   "text": "the number of one size or color",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-outcome-trait-mix: edit, \"the number of one size or color\" (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-direction-increase",
@@ -1350,7 +1482,11 @@
    "flag": "label",
    "text": "go up",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-direction-increase: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-direction-decrease",
@@ -1362,7 +1498,11 @@
    "flag": "label",
    "text": "go down",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-direction-decrease: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-ST-direction-stay-the-same",
@@ -1374,7 +1514,11 @@
    "flag": "label",
    "text": "stay the same",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-ST-direction-stay-the-same: approve (approved with the section) (2026-12-10)"
+   }
   }
  ],
  "_aboutQuestionWords": "The words of the central question's controls on the two open pages (EVO_QUESTION_WORDS; the curriculum's `questions.wording`, prefix W-CQ-). One chip row W-CQ-vars-<id> for each variable of question-variables-evo.json. The four questions themselves are questions-evo.json's.",
@@ -1389,7 +1533,11 @@
    "flag": "question",
    "text": "What do you want to find out?",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-write: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-choose-link",
@@ -1401,7 +1549,11 @@
    "flag": "label",
    "text": "Not sure? Pick a question to work on",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-choose-link: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-save",
@@ -1413,7 +1565,11 @@
    "flag": "label",
    "text": "Save",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-save: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-change",
@@ -1425,7 +1581,11 @@
    "flag": "label",
    "text": "Change question",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-change: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-earlier",
@@ -1437,7 +1597,11 @@
    "flag": "label",
    "text": "Questions from before",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-earlier: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-prompt",
@@ -1449,7 +1613,11 @@
    "flag": "question",
    "text": "What will you change to find out?",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-prompt: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-plants",
@@ -1461,7 +1629,11 @@
    "flag": "label",
    "text": "how many plants I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-plants: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-rabbits",
@@ -1473,7 +1645,11 @@
    "flag": "label",
    "text": "how many rabbits I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-rabbits: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-hawks",
@@ -1485,7 +1661,11 @@
    "flag": "label",
    "text": "how many hawks I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-hawks: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-foxes",
@@ -1497,7 +1677,11 @@
    "flag": "label",
    "text": "how many foxes I add",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-foxes: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-removed",
@@ -1509,7 +1693,11 @@
    "flag": "label",
    "text": "which kind I take away",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-removed: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-seed-type",
@@ -1521,7 +1709,11 @@
    "flag": "label",
    "text": "which seeds I plant",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-seed-type: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-place",
@@ -1533,7 +1725,11 @@
    "flag": "label",
    "text": "where I put a plant",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-place: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-mountain-height",
@@ -1545,7 +1741,11 @@
    "flag": "label",
    "text": "how tall the mountains are",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-mountain-height: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-rain",
@@ -1557,7 +1757,11 @@
    "flag": "label",
    "text": "how much rain falls",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-rain: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-dam",
@@ -1569,7 +1773,11 @@
    "flag": "label",
    "text": "the dam",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-dam: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-speed",
@@ -1581,7 +1789,11 @@
    "flag": "label",
    "text": "how fast the model runs",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-speed: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-steering",
@@ -1593,7 +1805,11 @@
    "flag": "label",
    "text": "where I steer",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-steering: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-vars-save",
@@ -1605,7 +1821,11 @@
    "flag": "label",
    "text": "Save",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-vars-save: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CQ-bring-here",
@@ -1636,7 +1856,11 @@
    "flag": "label",
    "text": "Show me this is not true:",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-PW-heading: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-PW-evidence-heading",
@@ -1648,7 +1872,11 @@
    "flag": "label",
    "text": "Your evidence",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-PW-evidence-heading: approve (approved with the section) (2026-12-10)"
+   }
   }
  ],
  "_aboutContext": "The words of the context slides (EVO_CONTEXT_WORDS): the five controls, then each slide's title and sentences, then the alt text of its picture (W-CX-<slide>-alt; read by screen readers, not shown). Plan 028, unit SQ (docs/completion/028-SQ.md; was plan 023 EC8's words for five decks er-i1 … er-i4 and er-open, all dropped): the titles and sentences are the REAL Concord pages' (docs/pedagogy/review/evo-real-2026-12-10/decks-real.json, unit QD): `basis` verbatim (one paraphrase, W-CX-a8-1-s1, with `paraphraseOf`), `realSource` and `locator` (the real page, A<activity>P<page>). An alt row of a reused still is ours, carried unchanged from the old row named in `oldRowId` (the owner approved those under the old ids on 2026-12-10); an alt row of a photo is ours, drafted from unit MEDIA's description. Every row a draft.",
@@ -1663,7 +1891,11 @@
    "flag": "label",
    "text": "Back",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-back: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-next",
@@ -1675,7 +1907,11 @@
    "flag": "label",
    "text": "Next",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-next: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-dot",
@@ -1687,7 +1923,11 @@
    "flag": "label",
    "text": "Slide {n} of {m}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-dot: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-reopen",
@@ -1699,7 +1939,11 @@
    "flag": "label",
    "text": "Read the start again",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-reopen: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-question-title",
@@ -1711,7 +1955,11 @@
    "flag": "label",
    "text": "Our question",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-question-title: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a1-1-title",
@@ -1827,10 +2075,14 @@
    "flag": "label",
    "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i1-1-alt",
-   "oldRowId": "W-CX-i1-1-alt"
+   "oldRowId": "W-CX-i1-1-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-2-alt: approve — the owner's page row PIC-i1-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a1-3-title",
@@ -1887,10 +2139,14 @@
    "flag": "label",
    "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i1-2-alt",
-   "oldRowId": "W-CX-i1-2-alt"
+   "oldRowId": "W-CX-i1-2-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-3-alt: approve — the owner's page row PIC-i1-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a2-1-title",
@@ -1992,10 +2248,14 @@
    "flag": "label",
    "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i2-1-alt",
-   "oldRowId": "W-CX-i2-1-alt"
+   "oldRowId": "W-CX-i2-1-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-2-alt: approve — the owner's page row PIC-i2-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a2-3-title",
@@ -2337,10 +2597,14 @@
    "flag": "label",
    "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i4-1-alt",
-   "oldRowId": "W-CX-i4-1-alt"
+   "oldRowId": "W-CX-i4-1-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-3-alt: approve — the owner's page row PIC-i4-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a5-1-title",
@@ -2442,10 +2706,14 @@
    "flag": "label",
    "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i1-4-alt",
-   "oldRowId": "W-CX-i1-4-alt"
+   "oldRowId": "W-CX-i1-4-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-2-alt: approve — the owner's page row PIC-i1-4, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a5-3-title",
@@ -2547,10 +2815,14 @@
    "flag": "label",
    "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i3-1-alt",
-   "oldRowId": "W-CX-i3-1-alt"
+   "oldRowId": "W-CX-i3-1-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-1-alt: approve — the owner's page row PIC-i3-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a6-2-title",
@@ -2607,10 +2879,14 @@
    "flag": "label",
    "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i3-2-alt",
-   "oldRowId": "W-CX-i3-2-alt"
+   "oldRowId": "W-CX-i3-2-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-2-alt: approve — the owner's page row PIC-i3-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a6-3-title",
@@ -2952,10 +3228,14 @@
    "flag": "label",
    "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i4-2-alt",
-   "oldRowId": "W-CX-i4-2-alt"
+   "oldRowId": "W-CX-i4-2-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-2-alt: approve — the owner's page row PIC-i4-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a8-3-title",
@@ -3116,10 +3396,14 @@
    "flag": "label",
    "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i3-3-alt",
-   "oldRowId": "W-CX-i3-3-alt"
+   "oldRowId": "W-CX-i3-3-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-2-alt: approve — the owner's page row PIC-i3-3, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a9-3-title",
@@ -3176,10 +3460,14 @@
    "flag": "label",
    "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-i4-3-alt",
-   "oldRowId": "W-CX-i4-3-alt"
+   "oldRowId": "W-CX-i4-3-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-3-alt: approve — the owner's page row PIC-i4-3-v2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a10-1-title",
@@ -3236,10 +3524,14 @@
    "flag": "label",
    "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-open-1-alt",
-   "oldRowId": "W-CX-open-1-alt"
+   "oldRowId": "W-CX-open-1-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-1-alt: approve — the owner's page row PIC-open-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a10-2-title",
@@ -3296,10 +3588,14 @@
    "flag": "label",
    "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-open-3-alt",
-   "oldRowId": "W-CX-open-3-alt"
+   "oldRowId": "W-CX-open-3-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-2-alt: approve — the owner's page row PIC-open-3, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   },
   {
    "id": "W-CX-a10-3-title",
@@ -3401,10 +3697,14 @@
    "flag": "label",
    "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
    "locator": "W-CX-open-2-alt",
-   "oldRowId": "W-CX-open-2-alt"
+   "oldRowId": "W-CX-open-2-alt",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-4-alt: approve — the owner's page row PIC-open-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+   }
   }
  ],
  "_aboutContextDecks": "Plan 028, unit SQ (was: one deck per plan 023 investigation and one for the open pages): one deck per REAL activity (er-a1 … er-a10, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json), on the activity's first model page in the page table, re-openable on all of the activity's model pages (open ones included), ending on the activity's central question (`question` a<n>) once that is approved. A slide holds a still of the model (source \"model\", served from apps/activity/public/context/evolution-readiness/, plan 028 unit PIC), or one open public-domain photo alone (source \"open\", `<name>-photo.jpg`, plan 028 unit MEDIA; only on an introduction slide that had no picture, plan 028 section 8e), with its alt row W-CX-<slide>-alt; or no picture (picture null) and a needsPicture saying what a still would show, OWED to the owner (plan 028 section 8 point 7: decks ship with pictures; a later capture pass, PIC2).",
