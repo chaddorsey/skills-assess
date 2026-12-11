@@ -470,7 +470,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     // Plan 021, unit T2: the gate, for the debug handle's changeMyMind (dispatched as source script).
     // Plan 030 EA (R5-covered = fix): with intro on, on a page of the intro scope, where the layout says the family stands
     // (`introFamilySlots`, Evolution Readiness's); otherwise null (slotsOver, as before).
-    const introPlace = (adapter.layout as { readonly introFamilySlots?: { readonly left: number; readonly right: number } }).introFamilySlots;
+    const introPlace = (adapter.layout as { readonly introFamilySlots?: { readonly left: number; readonly right: number; readonly hand?: "R" | "L" } }).introFamilySlots;
     const scopeList = adapter.curriculum ? introScopeListOf(adapter.curriculum) : undefined;
     const familyPlace = introOn(search) && introPlace !== undefined && scopeList !== undefined && introScopePages(scopeList).includes(page.id) ? introPlace : null;
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam, (request) => actions.dispatcher.dispatch(request), familyPlace)));

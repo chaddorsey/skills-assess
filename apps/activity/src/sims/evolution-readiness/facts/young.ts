@@ -25,9 +25,10 @@
 //    plant never flowered between two readings is not in it.
 //  - ST-E-013, 016, 017 (one plant's root or leaf size before and after a move, or early and late): the state counts
 //    sizes and holds no organism's identity; the reveal reads them with the info tool (events), not the state.
+//    Plan 030 ER2 (EA-E-inspect = fund): now read over the info tool's records, ./inspect.ts.
 //  - ST-E-019 ("A young plant that differs from its parent can grow well where the parent would wilt"): needs leaf size
-//    and health together per box; the state counts each trait apart, and three-sunlight's places are not recorded (the
-//    shell records places only on the five-sunlight models: row EA-E-places-three).
+//    and health together per box; the state counts each trait apart. Plan 030 ER2 (EA-E-places-three = fund): the shell
+//    now records three-sunlight's places; read in ./young-places.ts.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { deriveErFacts, type ErRunFacts, type ErStateAt } from "./fold";
 import { shownPagesOf } from "./shown";

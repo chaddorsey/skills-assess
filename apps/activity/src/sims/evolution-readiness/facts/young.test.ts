@@ -71,12 +71,14 @@ describe("plan 030 EA: evo's arc port (arc-reader.ts)", () => {
     const a2p2 = ["ST-E-006", "ST-E-007", "ST-E-010", "ST-E-011", "ST-E-012", "ST-E-051"];
     const a2p7 = ["ST-E-011", "ST-E-012", "ST-E-013", "ST-E-014", "ST-E-015", "ST-E-016", "ST-E-017", "ST-E-018", "ST-E-019"];
     expect(a2p2.filter((id) => erArcReads(id, "a2p2"))).toEqual(["ST-E-010", "ST-E-012", "ST-E-051"]);
-    expect(a2p7.filter((id) => erArcReads(id, "a2p7"))).toEqual(["ST-E-012", "ST-E-014", "ST-E-015", "ST-E-018"]);
+    // Plan 030 ER2 (named edit; was 012, 014, 015, 018): + 013, 016, 017 (./inspect.ts), 019 (./young-places.ts).
+    expect(a2p7.filter((id) => erArcReads(id, "a2p7"))).toEqual(["ST-E-012", "ST-E-013", "ST-E-014", "ST-E-015", "ST-E-016", "ST-E-017", "ST-E-018", "ST-E-019"]);
   });
   it("canTell: a statement off the page's reveal pages -> true (not shown, by the reveal); on them with no reader -> false", () => {
     expect(erArcCanTell("ST-E-001", "a3p2")).toBe(true);
     expect(erArcCanTell("ST-E-011", "a3p2")).toBe(false);
-    expect(erArcCanTell("ST-E-019", "a3p2")).toBe(false);
+    // Plan 030 ER2 (named edit; was false): ST-E-019 has a reader on a3p2 now (./young-places.ts).
+    expect(erArcCanTell("ST-E-019", "a3p2")).toBe(true);
     expect(erArcCanTell("ST-E-014", "a3p2")).toBe(true);
     expect(erArcCanTell("ST-E-006", "a2p2")).toBe(false);
     expect(erArcCanTell("ST-E-006", "a1p4")).toBe(true);
@@ -86,7 +88,9 @@ describe("plan 030 EA: evo's arc port (arc-reader.ts)", () => {
     const r = record("a2p7", [[{ "5": 1 }, { "5": 5, "4": 1, "6": 1 }]]);
     const reading = erArcReading(r, "a2p7", startOf(r, "a2p7"));
     expect([...reading.shown].sort()).toEqual(["ST-E-012", "ST-E-014", "ST-E-015"]);
-    expect(reading.canTell("ST-E-013")).toBe(false);
+    // Plan 030 ER2 (named edit; was ST-E-013, which has a reader now): ST-E-011 has none.
+    expect(reading.canTell("ST-E-013")).toBe(true);
+    expect(reading.canTell("ST-E-011")).toBe(false);
   });
   it("an unknown start reads nothing", () => {
     const r = record("a2p7", [[{ "5": 1 }, { "5": 5, "4": 1, "6": 1 }]]);

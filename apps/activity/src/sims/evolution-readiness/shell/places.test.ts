@@ -44,7 +44,8 @@ describe("shell/run.js places() (plan 030 EP)", () => {
         { place: 8, kind: "1", total: 1, flowers: 0, mature: 1, healthy: 0 },
       ],
     });
-    for (const m of ["five-sunlight-one-plant", "five-sunlight-three-plants"]) expect(make(m, env).hook.places()).not.toBeNull();
+    // Plan 030 ER2 (EA-E-places-three = fund): three-sunlight (a2p7, a3p2) too.
+    for (const m of ["five-sunlight-one-plant", "five-sunlight-three-plants", "three-sunlight"]) expect(make(m, env).hook.places()).not.toBeNull();
   });
   it("is null for another model and for no environment", () => {
     const env = { date: 1, season: null, _isRunning: false, agents: agents() };

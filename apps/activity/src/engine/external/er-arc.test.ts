@@ -61,15 +61,19 @@ function world(page: string, arc = true, cards = false) {
     t = Math.max(t, to);
   };
   const model = MODEL_OF.get(page)!;
-  const state = (sizes: Sizes, running: boolean) => ({ model, date: t, season: "summer", running, counts: { "varied plants": { total: Object.values(sizes).reduce((a, b) => a + b, 0), by: { size: sizes } } }, settings: {} });
+  // Plan 030 ER2: optionally with three-sunlight's per-box places (shell/run.js places()).
+  const state = (sizes: Sizes, running: boolean, places?: readonly unknown[]) => ({ model, date: t, season: "summer", running, counts: { "varied plants": { total: Object.values(sizes).reduce((a, b) => a + b, 0), by: { size: sizes } } }, settings: {}, ...(places ? { places: { by: "sunlight", kind: "size", cells: places } } : {}) });
   const ev = (name: string, data: Record<string, unknown> = {}) => {
     until(t + 1000);
     r.appendStreamEvent({ name, data, at: t });
   };
   // One run: Start at `first`, Pause at `end`; then a Reset (the next run starts afresh).
-  const run = (first: Sizes, end: Sizes) => {
+  // Plan 030 ER2: `between`, student events before the Pause (the info tool's AgentInspected, AgentCarried); `places`, the
+  // end reading's per-box places.
+  const run = (first: Sizes, end: Sizes, between: readonly [string, Record<string, unknown>][] = [], places?: readonly unknown[]) => {
     ev("ModelStarted", { tick: 0, phase: "setup", state: state(first, true) });
-    ev("ModelStopped", { by: "student", tick: 80, phase: "running", state: state(end, false) });
+    for (const [name, data] of between) ev(name, data);
+    ev("ModelStopped", { by: "student", tick: 80, phase: "running", state: state(end, false, places) });
   };
   const reset = () => ev("ModelReset", {});
   // Play again after a pause (a resume of the same run, by the fold) and Pause: another close of the run.
@@ -145,9 +149,10 @@ describe("plan 030 EA: R-adapt on evo (stage 2)", () => {
     w.quiet();
     expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
   });
-  it("a2p7: a statement with no reader there (ST-E-013) never gets the point", () => {
+  // Plan 030 ER2 (named edit; was ST-E-013, which has a reader on a2p7 now, facts/inspect.ts): ST-E-011 has none.
+  it("a2p7: a statement with no reader there (ST-E-011) never gets the point", () => {
     const w = world("a2p7");
-    w.answer("ST-E-013", "agree");
+    w.answer("ST-E-011", "agree");
     w.run({ "5": 1 }, SCRIPTED);
     w.quiet();
     expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
@@ -212,5 +217,57 @@ describe("plan 030 EA: R-author on evo (stage 3)", () => {
     b.run({ "5": 1 }, { "5": 1 });
     b.quiet();
     expect(b.carried).toEqual([]);
+  });
+});
+
+// Plan 030 ER2 (the owner's round-6 EA-E-places-three = fund, EA-E-inspect = fund): the new readers through the same rows
+// path. three-sunlight's young after the size-4 young and one size-5 young are carried to the bright box (light 7).
+describe("plan 030 ER2: the new readers on the arc", () => {
+  const c = (place: number, kind: string, total: number, flowers: number, healthy: number) => ({ place, kind, total, flowers, mature: total, healthy });
+  const MOVED = [c(7, "4", 1, 1, 1), c(7, "5", 1, 0, 0), c(6, "5", 3, 3, 3), c(6, "6", 1, 0, 0)];
+  const look = (x: number, y: number, age: number): [string, Record<string, unknown>] => ["AgentInspected", { species: "varied plants", properties: { gen: 2, size: 4, "root size": 5, age, health: 1 }, at: { x, y } }];
+  it("a2p7: ST-E-019 answered, a later run shows it again (size 4 flowers at light 7, where size 5 wilts) -> the point at 'Test this' of its card", () => {
+    const w = world("a2p7");
+    w.run({ "5": 1 }, SCRIPTED, [], MOVED);
+    w.quiet();
+    w.answer("ST-E-019", "agree");
+    w.reset();
+    w.run({ "5": 1 }, SCRIPTED, [], MOVED);
+    w.quiet();
+    expect(w.carried).toContain("R-adapt page:test-this ST-E-019");
+  });
+  it("a2p7: ST-E-019 answered, the later run's size 4 stays in the parent's box -> no point", () => {
+    const w = world("a2p7");
+    w.run({ "5": 1 }, SCRIPTED, [], MOVED);
+    w.quiet();
+    w.answer("ST-E-019", "agree");
+    w.reset();
+    w.run({ "5": 1 }, SCRIPTED, [], [c(6, "5", 5, 5, 5), c(6, "4", 1, 0, 0), c(6, "6", 1, 0, 0)]);
+    w.quiet();
+    expect(w.carried.filter((x) => x.startsWith("R-adapt"))).toEqual([]);
+  });
+  it("a2p7: ST-E-017 answered, a later run inspects one plant twice, older, same leaf size -> the point at 'Test this' of its card", () => {
+    const w = world("a2p7");
+    w.run({ "5": 1 }, SCRIPTED, [look(200, 230, 45), look(200, 230, 50)]);
+    w.quiet();
+    w.answer("ST-E-017", "agree");
+    w.reset();
+    w.run({ "5": 1 }, SCRIPTED, [look(200, 230, 45), look(200, 230, 52)]);
+    w.quiet();
+    expect(w.carried).toContain("R-adapt page:test-this ST-E-017");
+  });
+  it("a3p2: ST-E-019 held (was 'cannot tell', which stopped the point): a run that does not show it -> the point at the words box", () => {
+    const w = world("a3p2");
+    w.answer("ST-E-019", "agree");
+    w.run({ "5": 1 }, { "5": 1 });
+    w.quiet();
+    expect(w.carried).toEqual(["R-author page:words"]);
+  });
+  it("a3p2: ST-E-017 held and the run shows it (one plant inspected twice) -> no point at the words box", () => {
+    const w = world("a3p2");
+    w.answer("ST-E-017", "agree");
+    w.run({ "5": 1 }, { "5": 1 }, [look(200, 230, 45), look(200, 230, 52)]);
+    w.quiet();
+    expect(w.carried).toEqual([]);
   });
 });
