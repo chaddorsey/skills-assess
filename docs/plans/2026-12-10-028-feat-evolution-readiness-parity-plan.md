@@ -309,3 +309,58 @@ dashboard's six (`DB-*`), the intro-triad questions not yet asked (`IT-*`), the 
 ten decks, opening questions, learning points, photo placements, resource cards, glosses, nudges, two small words.
 Owed to the page when their units finish: unit AP's rows, unit PIC2's stills, plan 029's flood intro triads.
 Read the answers with the artifact database tool (`db_list`, collection `answers`).
+
+## 8h. The owner's round-2 answers (read 2026-12-10 about 23:45 EST)
+
+All 109 documents are in `docs/pedagogy/review/answers-2026-12-10-evo-round-2/responses.json` (untracked in the main
+checkout until a unit commits it); the rows as the owner saw them are
+`docs/pedagogy/review/evo-round-2-2026-12-10/extra-sections.json`. Of 270 rows: 86 answered singly, 183 approved by
+a section's "approve the unflagged rows", 1 without a choice (`OPQ-know`, note "Already responded about these
+above", which refers to `O-opening-slots` = three).
+
+**Decisions.** All nine `C-*` calls confirmed, including **`C-merge` = yes: merge `er-028` into `main` once its
+gates and browser run are green.** `O-prompts` yes (carry the real pages' prompts as flood does). `O-opening-slots`
+= three (add a third answer box: a change to the opening type shared with wildfire and flood; their behaviour must
+not change). `O-rabbit-photo` out. `O-dock` leave. `O-suggest` leave. `O-balance-card` keep. `O-measure` yes
+(overnight). Dashboard: `DB-1` no (not yet: bring a per-descriptor list), `DB-2` no (the six shared descriptors that
+fired apply as they are), `DB-3` yes (keep the setting groups), `DB-4` no (no statements compete), `DB-5` yes (evo in
+the wildfire and flood dashboards' links), `DB-6` yes. Intro triads (plan 029): `IT-verdict` no, `IT-discount` yes,
+`IT-budget` yes, `IT-wildfire` yes (build readers), `IT-evo` yes, `IT-lab-cb` yes, `IT-picker` none, `IT-unknown`
+no, `IF-budget` exempt (the intro triad goes through even when the visit's moves are used up), `IF-1` approve, `IF-3`
+approved with its section, **`IF-2` rejected**: "The first statement doesn't work on Activity 1 where the gauges
+aren't visible especially -- let's find a triad that works for this activity."
+
+**Wording.** Approved by section: the clip, the ten questions, the ten decks, learning points, cards, glosses,
+nudges, the two small words, the second set of stills, unit AP's sections. Edits: `CQ-E-a4` student form → "How
+might differences in offspring relate to chances of survival during big changes in the environment?" (103
+characters: the reading exception of section 8b is no longer needed); `AP-ST-E-040` → "When the water comes back,
+small and medium grass grow below the dam again."; `W-CX-a8-1-s1` → "In this activity, you will explore how adding a
+dam to an ecosystem affects the plants and animals there."; `card:passed-down` → "Leaf size is passed down from a
+parent plant to its young. Features passed down like this are called inherited traits.". Rejected: `AP-DE-E-15`
+(drop the edge), `AP-SW-E-036` (withdraw the sign wording), `W-CX-a4-3-s2` with the note "Find an image" (meaning
+not clear: the row is a sentence), and the fifteen `<slide>-picture` rows "(no picture)" with the note "Find an
+image", which the orchestrator reads as: no slide stays text-only. Fourteen of those slides have the stills the owner
+approved in section `stills-2`; **a3-1 still needs an image.** `AP-CL-ST-E-021` approve: the mountain claim needs a
+reader that tells a slow rise from a fast one (new work).
+
+**Open with the owner after this reading:** what `IF-2`'s note asks (IF-2 is posed on activity 3; IF-1, approved, is
+the one on activity 1 and holds the statement the note names); what "Find an image" on `W-CX-a4-3-s2` means; whether
+ST-E-038 ("a short grass plant changes into tall grass") should say small and big, to match the owner's "small and
+medium" in ST-E-040; an image for slide a3-1 (a photo needs the owner's yes per file).
+
+## 8i. The owner on the four open points and the opening (2026-12-10 about 23:55 EST, in chat)
+
+Verbatim: *"Wait -- the third answer box should not happen if it changes a shared convention; make this whatever is
+shared across all. 1) Both if they can't be shown -- we want intro triads to be achievable. But to be clear, the
+intro triad concept is something we want to fade after a few pages -- it should return to our prior paradigm after
+the first couple pages -- we want to scaffold students to begin to adapt given claims and then ultimately get them
+soon to creating their own claims after that. Adjust activity / triad paradigms following the first activity across
+simulation types accordingly. 2) That was a slip. 3) Make it match the legend/provided text to avoid confusion.
+4) Find an image for that one too."*
+
+So: **the opening keeps two answer boxes** (the shared form; `O-opening-slots` = three is withdrawn; the first box
+holds the first real question, the second the other two, as unit SQ built it). `W-CX-a4-3-s2` is approved (the
+rejection was a slip). ST-E-038 and ST-E-040 use the words the model itself shows the student for the grass (its
+chart legend and labels): the applying unit reads them from the model and uses exactly those. Slide a3-1 gets an
+image: candidates are found and shown to the owner for a yes per file. Intro triads: see plan 029, section "Owner's
+second direction".
