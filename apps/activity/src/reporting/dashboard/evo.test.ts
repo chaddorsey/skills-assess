@@ -16,7 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { EVO_PROPOSED_STATEMENTS, type EvidenceEntry, type StreamEvent } from "@hazbot/contracts";
-import { readCtRuleSet } from "@hazbot/reporting";
+import { readCtRuleSet, type EvidenceItem } from "@hazbot/reporting";
 import { createRecord } from "../../evidence/record";
 import { createMemoryStore } from "../../evidence/store";
 import { exportJsonl, parseJsonl } from "../../evidence/export";
@@ -25,8 +25,9 @@ import { deriveRunCores } from "../../evidence/runs";
 import { streamEvents } from "../../curricula/evolution-readiness/streams.testkit";
 import { erRunLifecycle } from "../../sims/evolution-readiness/run-lifecycle";
 import { ER_SIM } from "../../sims/evolution-readiness/reporting/extractor";
-import { buildDashboard, EVO_DRAFT_NOTE, EVO_MOVES_NOTE, EVO_NOT_MEASURED } from "./model";
-import { DASHBOARD_SIMS, ER_NOT_WEIGHED, isDashboardSim, offerFor, runLive } from "./pipeline";
+import { buildDashboard, EVO_MOVES_NOTE, EVO_NOT_MEASURED, EVO_WEIGHED_NOTE } from "./model";
+import { DASHBOARD_SIMS, erWeighable, isDashboardSim, isWeighed, offerFor, plan020Switches, runLive } from "./pipeline";
+import { erOffer } from "../../sims/evolution-readiness/reporting/offers";
 import { renderChooser, renderDashboard, SIM_LABEL } from "./view";
 
 // jsdom's import.meta.url is not a file URL here, so paths are resolved from the file's own path (as draft-view.test.ts).
@@ -88,18 +89,45 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
     expect(SIM_LABEL["evolution-readiness"]).toBe("Evolution Readiness");
   });
 
-  it("gives no offer, so no page is rated and `rate` is never called", () => {
-    expect(() => offerFor("evolution-readiness", "a7p3", [])).toThrow(ER_NOT_WEIGHED);
+  // Plan 028, unit SB (named edit; was "gives no offer, so no page is rated and `rate` is never called": offerFor threw
+  // ER_NOT_WEIGHED, every page had offer null and that problem, ratings [] and profile []): the evo dashboard offer.
+  it("SB: gives each page its offer (erOffer), so the pages are rated by the rules", () => {
+    expect(isWeighed("evolution-readiness")).toBe(true);
+    expect(offerFor("evolution-readiness", "a7p3", [])).toEqual(erOffer("a7p3"));
     const live = runLive(entries(), "evolution-readiness", RULES);
     expect(live.problem).toBeNull();
     expect(live.pages.map((p) => p.page)).toEqual(["a7p3", "a1p4"]); // plan 028 INT2: was provisional a1p2, provisional a7p1, provisional a1p3
+    // Plan 028, unit SB2 (named edit; was `toEqual(erOffer(p.page))`): the offer also takes the question/notebook/
+    // counterclaim guess from the record (`plan020Switches`), which the owner's DB1-* notebook rows said applying them
+    // needs. The fixture's a7p3 holds a claim card (a `thinking` entry with `claim`), so its offer has `notebook: true`.
+    expect(live.pages.map((p) => [p.page, p.offer?.notebook ?? false, p.offer?.question ?? null])).toEqual([["a7p3", true, null], ["a1p4", false, null]]);
     for (const p of live.pages) {
-      expect(p.offer).toBeNull();
-      expect(p.offerProblem).toBe(ER_NOT_WEIGHED);
+      expect(p.offer).toEqual({ ...erOffer(p.page), ...plan020Switches(p.page, entries()) });
+      expect(p.offerProblem).toBeNull();
       expect(p.extractProblem).toBeNull();
     }
-    expect(live.ratings).toEqual([]);
-    expect(live.profile).toEqual([]);
+    // Measured 2026-12-11 on the fixture: 27 ratings (9 critical-thinking indicators x 2 pages + the simulation scope),
+    // 18 profile entries; the levels below.
+    expect(live.ratings).toHaveLength(27);
+    expect(live.profile).toHaveLength(18);
+    const levels = live.ratings.flatMap((r) => (r.state === "level" ? [`${r.scope.kind === "activity" ? r.scope.activity.page : "sim"} ${r.indicator} ${r.level}`] : []));
+    expect(levels).toEqual(["a1p4 1.2 Exploring", "a7p3 1.2 Exploring", "a7p3 1.3 Exploring", "a7p3 3.2 Analyzing", "sim 1.2 Exploring", "sim 1.3 Exploring", "sim 3.2 Analyzing"]);
+  });
+
+  // Plan 028, unit SB (the owner's DB-1 "Not yet: bring me a list"): only the six applied descriptors are weighed.
+  // Plan 028, unit SB2 (named edit; was false for ran-pair-differing-in-one-variable, repeated-a-set-up,
+  // revised-a-stance-after-a-run and made-a-claim-after-investigating): the owner's round-3 DB1-* rows apply 27 more
+  // (all "apply-as-it-is"), so those are weighed; one never asked (it needs flood's own reader) is still not.
+  it("SB2: an item of a descriptor not applied to Evolution Readiness is not weighed (DB-1; round 3)", () => {
+    const live = runLive(entries(), "evolution-readiness", RULES);
+    const one = live.items[0]!;
+    expect(erWeighable(one)).toBe(true);
+    for (const d of ["revised-a-stance-after-a-run", "opened-a-gauge", "ran-zones-differing-in-one-variable"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(false);
+    for (const d of ["ran-pair-differing-in-one-variable", "repeated-a-set-up", "made-a-claim-after-investigating", "wondered-about-a-statement", "disagreed-with-a-counterclaim-citing-a-run"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(true);
+    for (const d of ["ran-a-set-up", "opened-the-graph", "paused-a-run-midway", "cited-runs-for-a-statement", "cited-a-run-in-the-thinking-box", "gave-a-reason-for-a-stance"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(true);
+    // Every rating's basis rests on weighable items only.
+    const byId = new Map(live.items.map((i) => [i.id, i]));
+    for (const r of live.ratings) for (const b of r.basis) expect(erWeighable(byId.get(b)!), b).toBe(true);
   });
 
   it("shows exactly the extractor's items, page by page", () => {
@@ -109,22 +137,35 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
     expect(v.problems).toEqual([]);
     const direct = live.pages.flatMap((p) => p.items.map((i) => i.id));
     expect(direct.length).toBeGreaterThan(0);
-    expect(new Set([...v.frameworks.flatMap((f) => f.indicators.flatMap((i) => i.items.map((x) => x.id))), ...v.recorded.map((i) => i.id), ...v.draft.map((d) => d.item.id)])).toEqual(new Set(direct));
-    expect(v.pages.map((p) => [p.page, p.offered, p.items])).toEqual(live.pages.map((p) => [p.page, false, p.items.length]));
+    expect(new Set([...v.frameworks.flatMap((f) => f.indicators.flatMap((i) => i.items.map((x) => x.id))), ...v.recorded.map((i) => i.id), ...v.draft.map((d) => d.item.id), ...v.evo!.unweighed])).toEqual(new Set(direct));
+    // Plan 028, unit SB (named edit; was `false` for every page): every page has an offer now.
+    expect(v.pages.map((p) => [p.page, p.offered, p.items])).toEqual(live.pages.map((p) => [p.page, true, p.items.length]));
   });
 
-  it("gives no level and no chance: every indicator is unrated and the view says why", () => {
+  // Plan 028, unit SB (named edit; was "gives no level and no chance: every indicator is unrated and the view says why":
+  // every indicator's level and ratingState null and every page state "no-offer"; note EVO_DRAFT_NOTE).
+  it("SB: levels where the six descriptors give them; the two sections still not measured say why", () => {
     const v = buildDashboard(entries(), "evolution-readiness", RULES, NOW);
-    for (const f of v.frameworks)
-      for (const i of f.indicators) {
-        expect(i.level, i.key).toBeNull();
-        expect(i.ratingState, i.key).toBeNull();
-        expect(i.pages.every((p) => p.state === "no-offer" && p.level === null), i.key).toBe(true);
-      }
+    const ct = v.frameworks.find((f) => f.hasLevels)!;
+    // Plan 028, unit SB2 (named edit; was "no-opportunity" for 1.1, 2.2, 4.1 and 4.2): with the 27 DB1-* descriptors
+    // applied, the statement descriptors give 1.1, 2.2, 4.1 and 4.2 a chance on these pages, and the fixture has no item
+    // for them, so they read "not enough evidence". The three levels are unchanged.
+    expect(ct.indicators.map((i) => `${i.id}:${i.level?.level ?? i.ratingState}`)).toEqual([
+      "1.1:not-enough-evidence",
+      "1.2:Exploring",
+      "1.3:Exploring",
+      "2.1:no-opportunity",
+      "2.2:not-enough-evidence",
+      "3.1:no-opportunity",
+      "3.2:Analyzing",
+      "4.1:not-enough-evidence",
+      "4.2:not-enough-evidence",
+    ]);
     expect(v.evo).not.toBeNull();
-    expect(v.evo!.note).toBe(EVO_DRAFT_NOTE);
+    expect(v.evo!.weighed).toBe(true);
+    expect(v.evo!.unweighed).toEqual([]);
+    expect(v.evo!.note).toBe(EVO_WEIGHED_NOTE);
     expect(v.evo!.notMeasured).toBe(EVO_NOT_MEASURED);
-    expect(v.evo!.notMeasured.map((n) => n.section)).toEqual(["rules", "levels", "systems", "needs-model", "claims", "linked"]);
     expect(v.claims).toBeNull();
     expect(v.policy).toBeNull();
     expect(v.movesNote).toBe(EVO_MOVES_NOTE);
@@ -164,22 +205,23 @@ describe("Evolution Readiness's page, rendered", () => {
     return root;
   }
 
-  it("never shows a level, a ladder or a chance; every unmeasured section says so with its reason", () => {
+  // Plan 028, unit SB (named edit; was "never shows a level, a ladder or a chance; every unmeasured section says so with
+  // its reason": no ladder, glance, systems band, level or indicator tile; five not-measured boxes (levels, systems,
+  // needs-model, claims, linked); the rule-set cell "Not applied. <ER_NOT_WEIGHED>."; 15 per-indicator rows all "not
+  // weighed"): weighed, the page is wildfire's and flood's, with Evolution Readiness's own sections after it.
+  it("SB: shows the levels as wildfire's and flood's pages do, and its own sections after them", () => {
     const root = render(entries());
     expect(root.querySelector("h1")!.textContent).toBe("Researcher dashboard: Evolution Readiness (evolution-readiness)");
-    expect(root.querySelector('[data-testid="dash-evo-note"]')!.textContent).toBe(EVO_DRAFT_NOTE);
-    expect(root.querySelector(".ladder")).toBeNull();
-    expect(root.querySelector('[data-testid="dash-glance"]')).toBeNull();
-    expect(root.querySelector('[data-testid="dash-systems"]')).toBeNull();
-    expect(root.querySelector('[data-testid="dash-level"]')).toBeNull();
-    expect(root.querySelector('[data-testid="dash-indicator"]')).toBeNull();
+    expect(root.querySelector('[data-testid="dash-evo-note"]')!.textContent).toBe(EVO_WEIGHED_NOTE);
+    expect(root.querySelector('[data-testid="dash-glance"]')).not.toBeNull();
+    expect(root.querySelector('[data-testid="dash-systems"]')).not.toBeNull();
+    expect(root.querySelector('[data-testid="dash-rules"]')!.textContent).toMatch(/^ct-rules version 3: /);
+    expect(root.querySelectorAll('[data-testid="dash-indicator"]').length).toBeGreaterThan(0);
     const nm = [...root.querySelectorAll('[data-testid="dash-not-measured"]')];
-    expect(nm.map((n) => n.getAttribute("data-section"))).toEqual(["levels", "systems", "needs-model", "claims", "linked"]);
+    expect(nm.map((n) => n.getAttribute("data-section"))).toEqual(["claims", "linked"]);
     for (const n of nm) expect(n.textContent).toMatch(/^.*Not measured for Evolution Readiness yet/);
-    expect(root.querySelector('[data-testid="dash-rules"]')!.textContent).toBe(`Not applied. ${ER_NOT_WEIGHED}.`);
-    const rows = [...root.querySelectorAll('[data-testid="dash-evo-indicator"]')];
-    expect(rows).toHaveLength(15);
-    for (const r of rows) expect(r.lastElementChild!.textContent).toBe("not weighed");
+    expect(root.querySelectorAll('[data-testid="dash-evo-indicator"]')).toHaveLength(0);
+    expect(root.querySelector('[data-testid="dash-evo-unweighed-none"]')).not.toBeNull();
     expect([...root.querySelectorAll(".sims a")].map((a) => a.textContent)).toEqual(["Wildfire", "Flood", "Evolution Readiness"]);
     // Plan 028 INT2 (the fixture without the dropped page's entry; was 5 and 11): the run-input rows and the items pinned above.
     expect(root.querySelectorAll('[data-testid="dash-evo-input"]')).toHaveLength(3);
