@@ -9,26 +9,24 @@
 // does. The shelf is not mounted (main.ts mounts it); its "Save this run" control is stood in for by one enabled button
 // with the shelf's test id, and a save is the `saved` entry the shelf appends.
 //
-// The walk: run 1 (a three-day storm: it shows ST-F-001 and ST-F-002) closes -> R-intro-runs points at Start; run 2 (a
-// one-day storm: it shows ST-F-032, a TRUE sign of IF-1) closes -> R-intro-save is raised pointing at page:save-run;
+// The walk (round 3): run 1 (a Long storm, the page's run: it shows ST-F-002, ST-F-009, ST-F-032) closes -> R-intro-runs
+// points at Start (the run flooded); run 2 (the same: ST-F-032 is a TRUE sign of IF-4) closes -> R-intro-save is raised
+// pointing at page:save-run;
 // the student saves run 2 inside the quiet interval -> the save point drops; at the quiet moment, with no run open ->
 // ONE showSigns with IF-1's three ideas, its support keyed "intro:IF-1:run:<session>:<run 2's start>", ahead of the run's
 // R-card. In each run the student moves the time slider (an attention signal), so no display point takes the run's
 // second move (see the budget test below for what happens when one does).
 import { FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, type ActionRequest, type EvidenceEntry } from "@hazbot/contracts";
-// Plan 029 round 2 (named edit of this branch's own test; docs/completion/029-R2.md): the authored rows IF-1, IF-2,
-// IF-3 are WITHDRAWN, so flood's K18 member is empty and intro=1 is refused on flood. The mechanism is tested here on a
-// FIXTURE row put in the generated table's place (the curriculum reads INTRO_TRIADS at import): IF-X1, a1, signs
-// ST-F-002 / ST-F-009 / ST-F-032 (the nearest a1p7 row of round 2's search: it would be achievable only if G3's
-// short-storm hold on ST-F-009 and ST-F-032 were lifted; it is NOT in the authored file). Was: flood's PROPOSED IF-1.
-vi.mock("@hazbot/contracts", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@hazbot/contracts")>()),
-  INTRO_TRIADS: [{ id: "IF-X1", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [false, false, true] }],
-}));
+// Plan 029 round 3 (named edit of this branch's own test; docs/completion/029-R3.md Q1): the walk runs on the REAL row,
+// flood's authored IF-4 (PROPOSED: ST-F-002 / ST-F-009 / ST-F-032, a1), read from the generated INTRO_TRIADS, with no
+// fixture row: the owner's R2-Q1 lifted the short-storm hold on ST-F-009 and ST-F-032, so both runs are the run a1p7
+// tells the student to make, a Long (three-day) storm. Was (round 2): a vi.mock of INTRO_TRIADS with fixture row IF-X1
+// (the same signs), run 2 a one-day storm. Round 3, Q3: one case for the runs point at a prescribed setting.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { EvidenceRecord } from "../evidence/record";
 import { recordSignPick } from "../evidence/sign-pick";
 import { HEAVY_LONG, LiveRecord, curveSeries } from "../engine/external/flood-situations.testkit";
+import { INTRO_TRIADS } from "@hazbot/contracts";
 import { floodAdapter } from "../sims/flooding-model/adapter";
 import { createSurface } from "../surface";
 import type { Actions } from "./actions";
@@ -97,12 +95,12 @@ function page(search: string) {
     return r.record.append({ kind: "saved", item: `run:walk:${startedSeq}`, itemKind: "run", sessionId: "walk", startedSeq, pausedSeq: null, page: PAGE, pieces: ["picture"], reproducible: false, reason: "fixture", assistance: "unaided", supportSeq: null } as never);
   };
   // A run the student watches (a time-slider move during it: an attention signal), then its natural end.
-  const run = (storm: number, restart = true) => {
+  const run = (storm: number, restart = true, setup: { rain?: string } = {}, series = LONG) => {
     sync();
     if (restart && starts().length > 0) r.restart();
-    r.start({ storm });
+    r.start({ storm, ...setup });
     r.ev("TimeSliderChanged", { value: 10 });
-    r.end(LONG);
+    r.end(series);
     sync();
   };
   return { r, g, ctx, card, chooser, debug, decisions, starts, closes, save, run, quiet, sync };
@@ -114,7 +112,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
   it("run 1 -> R-intro-runs at Start; run 2 -> R-intro-save at page:save-run; a save drops it; quiet -> ONE showSigns with IF-1's ideas, keyed by the saved run; not twice", async () => {
     const p = page(INTRO);
     expect(p.debug.introRefused).toBeUndefined();
-    expect(p.debug.intro.rows).toEqual(["IF-X1"]);
+    expect(p.debug.intro.rows).toEqual(["IF-4"]);
 
     // Run 1 closes: the runs point, delivered at the quiet moment (a wordless lookAt + pointAt at Start).
     p.run(3);
@@ -123,7 +121,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(pointsAt(p.r.entries())).toContain("start-stop-button");
 
     // Run 2 closes having shown ST-F-032: the save point is raised (pending: the quiet interval has not passed) ...
-    p.run(1);
+    p.run(3);
     const pending = (p.debug.floodChooser.status() as { pending: number }).pending;
     expect(pending).toBeGreaterThan(0);
     // ... and the student saves run 2 inside the quiet interval: dropped.
@@ -136,7 +134,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     await p.quiet(30_000);
     expect(showSigns(p.g)).toEqual([IF1]);
     const support = p.r.entries().find((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))!;
-    expect(support).toMatchObject({ kind: "support", decisionKey: `intro:IF-X1:run:walk:${run2}`, target: "ST-F-032", intent: "compare", ladderRung: 6, source: "rules", presenter: "sibling" });
+    expect(support).toMatchObject({ kind: "support", decisionKey: `intro:IF-4:run:walk:${run2}`, target: "ST-F-032", intent: "compare", ladderRung: 6, source: "rules", presenter: "sibling" });
     const show = p.g.requests.find((q) => q.action.type === "showSigns")!.action as unknown as { signs: { idea: string; text: string }[] };
     expect(show.signs.map((s) => s.text)).toEqual([FLOOD_SIGN_WORDINGS["ST-F-002"], FLOOD_STATEMENTS.find((s) => s.id === "ST-F-009")!.words, FLOOD_STATEMENTS.find((s) => s.id === "ST-F-032")!.words]);
     expect(p.decisions().some((d) => /^R-intro-triad:\d+ delivered$/.test(d))).toBe(true);
@@ -148,7 +146,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(p.r.entries().filter((e) => e.kind === "statement").at(-1)).toMatchObject({ statementId: "ST-F-032", supportSeq: support.seq, response: null });
 
     // Not twice: a further run and a further save: no second showSigns of IF-1.
-    p.run(1);
+    p.run(3);
     p.save(p.starts()[2]!);
     await p.quiet(60_000);
     expect(showSigns(p.g)).toEqual([IF1]);
@@ -159,10 +157,10 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     const p = page(INTRO);
     p.run(3);
     await p.quiet(30_000);
-    p.run(1);
+    p.run(3);
     p.save(p.starts()[1]!);
     // Run 3 starts at once and plays (the triad is due only once no run blocks a card).
-    p.r.restart().start({ storm: 1 });
+    p.r.restart().start({ storm: 3 });
     p.r.ev("TimeSliderChanged", { value: 10 });
     await p.quiet(40_000);
     expect(showSigns(p.g)).toEqual([]);
@@ -177,13 +175,33 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(p.debug.intro).toBeUndefined();
     p.run(3);
     await p.quiet(30_000);
-    p.run(1);
+    p.run(3);
     p.save(p.starts()[1]!);
     await p.quiet(30_000);
     expect(p.decisions().filter((d) => d.startsWith("R-intro"))).toEqual([]);
     expect(pointsAt(p.r.entries())).not.toContain("page:save-run");
     expect(p.r.entries().some((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))).toBe(false);
     expect(showSigns(p.g)).toEqual([]);
+    p.chooser.dispose();
+  });
+
+  // Plan 029 round 3, Q1: the row is the real authored one (no fixture), and intro=1 is no longer refused on flood.
+  it("the row is flood's authored IF-4 from the generated table, and intro=1 with drafts=1 mounts on a1p7", () => {
+    expect(INTRO_TRIADS.map((r) => [r.id, r.signs, r.status, r.pages])).toEqual([["IF-4", IF1, "PROPOSED", ["a1p7"]]]);
+    const p = page(INTRO);
+    expect(p.debug.introRefused).toBeUndefined();
+    expect(p.debug.intro.rows).toEqual(["IF-4"]);
+  });
+
+  // Plan 029 round 3, Q3 (the owner's R2-Q3): a run at the load values that floods nothing -> the runs point is at the
+  // Amount of Rain control (a1p7 prescribes heavy rain), wordless, not at Start.
+  it("a run that flooded nothing (medium rain, medium storm): the runs point is at Amount of Rain, not Start", async () => {
+    const p = page(INTRO);
+    p.run(2, true, { rain: "medium" }, curveSeries({ from: 0, peakHour: 1, until: 2, peak: 0 }, 337));
+    await p.quiet(30_000);
+    expect(p.decisions()).toContain(`R-intro-runs:${p.closes()[0]} delivered`);
+    expect(pointsAt(p.r.entries())).toEqual(["rain-intensity"]);
+    expect(p.g.requests.some((q) => q.action.type === "say" || q.action.type === "setPrompt")).toBe(false);
     p.chooser.dispose();
   });
 
@@ -197,7 +215,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     const p = page(INTRO);
     p.run(3);
     await p.quiet(30_000);
-    p.run(1);
+    p.run(3);
     // The student waits: run 2's card and the save point are delivered (the save point at page:save-run).
     await p.quiet(30_000);
     expect(pointsAt(p.r.entries())).toContain("page:save-run");

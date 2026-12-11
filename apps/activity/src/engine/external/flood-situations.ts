@@ -113,6 +113,7 @@ import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot"
 // Plan 029, unit U7: the intro sequence's shared pure predicates and flood's reader port.
 import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introShown, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
 import { floodIntroReader } from "../../sims/flooding-model/facts/intro-reader";
+import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
@@ -240,7 +241,9 @@ export const FLOOD_QUESTION_ROW: FloodSituationRow = { id: "R-question", situati
 //  - R-intro-runs (B3.1): at a run's close (its series in, as R-suggest's), when the page's closed runs are at most N
 //    (INTRO_RUNS_N = 3, the owner's B9 Q2) and the save nudge is not raised: a WORDLESS point at Start (the anchor
 //    R-first-run points at). A move (it counts against the run's moves and the visit's cap: B9 Q5b's default), priority
-//    6 (as R-first-run), dropped if the student starts a run first.
+//    6 (as R-first-run), dropped if the student starts a run first. Round 3 (the owner's R2-Q3): after a run whose series
+//    flooded nothing, the point is at the first setting the page prescribes (FLOOD_PAGE_TABLE `prescribed`) that the run
+//    did not use, at that setting's anchor (evidence/intro-sequence.ts introRunsPoint; the candidate's `points`).
 //  - R-intro-save (B3.2): at a run's close, when nothing is saved from the page, from run N - 1, and the closing run
 //    supports a TRUE sign of a row of the page (INTRO_SAVE_COUNTS, B9 Q5's second half, the orchestrator's default), or
 //    after run N + 1 anyway (B9 Q5 (i), decided), at most twice per activity: a WORDLESS point at the save control (page
@@ -828,7 +831,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       supports: settledSigns(rows, introReader(seen, pc.page, pc.startedSeq, null), INTRO_SAVE_COUNTS).length > 0,
     });
     if (nudge === "R-intro-save") add(out, make(FLOOD_INTRO_SAVE_ROW, null, e, pc.page, { points: [INTRO_SAVE_ANCHOR] }));
-    else if (nudge === "R-intro-runs") add(out, make(FLOOD_INTRO_RUNS_ROW, null, e, pc.page, { points: ["start-stop-button"] }));
+    // Plan 029 round 3 (the owner's R2-Q3): after a run that flooded nothing, at the setting the page prescribes that the
+    // run did not use (sims/flooding-model/facts/intro-runs-point.ts); otherwise at Start, as before.
+    else if (nudge === "R-intro-runs") add(out, make(FLOOD_INTRO_RUNS_ROW, null, e, pc.page, { points: [floodIntroRunsPoint(seen, pc.page, pc.startedSeq, pc.seq, "start-stop-button")] }));
     // A triad still owed after a save (held back by the budget or a run): offered again at this close.
     if (!done && saved > 0) introTriadCandidate(e, pc.page, out);
   };

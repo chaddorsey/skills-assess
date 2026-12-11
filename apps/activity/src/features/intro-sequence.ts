@@ -7,7 +7,8 @@
 // option `intro`, mounted by features/engine.ts). Family-neutral: it is given the record, the page's single gate, the
 // page's intro poser (features/statement-family.ts createIntroTriadPoser), the page's rows and reader port, the start
 // control's anchor, and the document. Nothing here writes a word:
-//  - R-intro-runs: through the gate, source `rules`: lookAt, then pointAt, the start control's anchor; after
+//  - R-intro-runs: through the gate, source `rules`: lookAt, then pointAt, the start control's anchor (round 3, the
+//    owner's R2-Q3: or the anchor its candidate names, a prescribed setting after a run that flooded nothing); after
 //    INTRO_POINT_HOLD_MS Hazbot goes home. Wordless (no `say`, no `setPrompt`).
 //  - R-intro-save: the same at the page anchor `page:save-run` ("Save this run"), only while that control is on the page
 //    and enabled (the save window is open); else refused (false), and the scheduler records the refusal.
@@ -44,7 +45,8 @@ export interface IntroPresented {
 
 export interface IntroPresenter {
   // Carries a delivered intro candidate out; false when it could not be shown now.
-  present(row: IntroRowId, decisionKey: string): boolean;
+  // Plan 029 round 3 (the owner's R2-Q3): `point` is the anchor R-intro-runs points at (its candidate's; default Start).
+  present(row: IntroRowId, decisionKey: string, point?: string): boolean;
   // What it carried (ids only), for the debug handle.
   carried(): readonly IntroPresented[];
   // The latest intro triad's showing, as the poser holds it.
@@ -139,14 +141,14 @@ export function createIntroPresenter(o: {
   };
 
   return {
-    present(row, decisionKey) {
+    present(row, decisionKey, at) {
       if (row === "R-intro-triad") return presentTriad(decisionKey);
       if (row === "R-intro-save") {
         const el = doc.querySelector<HTMLButtonElement>(INTRO_SAVE_SELECTOR);
         if (el === null || el.disabled || el.hidden) return false;
         point(INTRO_SAVE_ANCHOR);
-      } else point(o.startAnchor);
-      log.push({ row, decisionKey, at: row === "R-intro-save" ? INTRO_SAVE_ANCHOR : o.startAnchor });
+      } else point(at ?? o.startAnchor);
+      log.push({ row, decisionKey, at: row === "R-intro-save" ? INTRO_SAVE_ANCHOR : (at ?? o.startAnchor) });
       return true;
     },
     carried: () => log.map((x) => ({ ...x })),

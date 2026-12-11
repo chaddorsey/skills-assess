@@ -932,7 +932,7 @@ function mountIntroPresenter(
     startAnchor: FLOOD_FIRST_RUN_TARGET.id,
   });
   ctx.debug.intro = { rows: rows.map((r) => r.id), carried: () => presenter.carried(), showing: () => plain(presenter.showing()) };
-  return { situations, present: (row, key) => presenter.present(row, key) };
+  return { situations, present: (row, key, point) => presenter.present(row, key, point) };
 }
 
 export const mountFloodChooser = mountSituations;

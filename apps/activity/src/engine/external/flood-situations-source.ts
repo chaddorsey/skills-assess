@@ -149,7 +149,9 @@ export interface FloodQuestionPresenter {
 export interface FloodIntroPresenter {
   readonly situations: FloodIntroSituations;
   // Carries a delivered intro candidate out; false when it could not be shown now.
-  present(row: "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey: string): boolean;
+  // Plan 029 round 3: `point`, the anchor a nudge's candidate names (its `points[0]`: R-intro-runs may point at a
+  // prescribed setting after a run that flooded nothing, the owner's R2-Q3).
+  present(row: "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey: string, point?: string): boolean;
 }
 
 // One decision as the debug handle and the inspector show it: ids, closed words and numbers only.
@@ -257,7 +259,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     // Plan 021, OX4: the question point is the page's to carry (Hazbot at the question field, wordless).
     if (c.row === "R-question") return opts.questionPoint !== undefined && opts.questionPoint.present(decisionKey);
     // Plan 029, U8: the intro rows are the page's intro presenter's to carry.
-    if (isIntroRow(c.row)) return opts.intro !== undefined && opts.intro.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey);
+    if (isIntroRow(c.row)) return opts.intro !== undefined && opts.intro.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey, c.points[0]);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;

@@ -205,6 +205,37 @@ export function introNudgeAtClose(s: IntroCloseState, n: number = INTRO_RUNS_N):
   return null;
 }
 
+// ---- Plan 029 round 3 (the owner's R2-Q3, 2026-12-11, "yes": "Should the intro nudge after a run that flooded nothing
+// point (wordless) at the Amount of Rain or Storm Duration control the page tells them to set, instead of at Start?";
+// docs/completion/029-R3.md Q3): WHERE R-intro-runs points. Family-neutral: the family's port says whether the closing
+// run showed nothing (flood: its series never above 1 acre), what the page prescribes (flood: the page table's
+// `prescribed`, the source the authoring check's IT13 reads), the values the run used, and the anchor of a setting
+// (flood: its G14 affordance's anchor target). The point goes to the first prescribed setting, in the page's order,
+// whose value the run did not use and that has an anchor; otherwise (the run showed something, or that is unknown, or
+// the run used every prescribed value, or the page prescribes nothing) to Start, as before.
+export interface IntroPrescribedSetting {
+  readonly setting: string;
+  readonly values: readonly string[];
+}
+export function introRunsPoint(o: {
+  // true: the run showed nothing; false or null (no series): not known to have shown nothing.
+  readonly showedNothing: boolean | null;
+  readonly prescribed: readonly IntroPrescribedSetting[];
+  // The run's own value of each setting (null: not recorded).
+  readonly used: Readonly<Record<string, string | null>>;
+  readonly anchorOf: (setting: string) => string | null;
+  readonly start: string;
+}): string {
+  if (o.showedNothing !== true) return o.start;
+  for (const p of o.prescribed) {
+    const v = o.used[p.setting] ?? null;
+    if (v !== null && p.values.includes(v)) continue;
+    const a = o.anchorOf(p.setting);
+    if (a !== null) return a;
+  }
+  return o.start;
+}
+
 // Save nudges delivered on `page`: the `pointAt` actions at the save control's page anchor there.
 export const INTRO_SAVE_ANCHOR = "page:save-run";
 export function saveNudgesOn(entries: readonly EvidenceEntry[], page: string): number {
