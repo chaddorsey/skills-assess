@@ -20,7 +20,7 @@ const MODEL_OF = new Map<string, string>(ER_PAGE_TABLE.map((r) => [r.id, r.incar
 type Sizes = Record<string, number>;
 const SCRIPTED: Sizes = { "5": 5, "4": 1, "6": 1 };
 
-function world(page: string, arc = true) {
+function world(page: string, arc = true, cards = false) {
   let t = 1_000_000;
   const timers: { at: number; fn: () => void; live: boolean }[] = [];
   const r = createRecord({ store: createMemoryStore([], "evolution-readiness"), now: () => t, sessionId: "er-arc", runLifecycle: erRunLifecycle });
@@ -41,11 +41,14 @@ function world(page: string, arc = true) {
     record: r,
     reader: createErSituationsReader(ER_SITUATION_ROWS),
     defaults: ER_SCAFFOLD_DEFAULTS,
-    poser: { whyNot: () => "no card in this test", pose: () => null },
+    // With `cards`, the ordinary card (R-er-card) is posed and recorded in `carried` as "card <id>".
+    poser: cards
+      ? { whyNot: () => null, pose: (id: string, supportSeq: number) => (carried.push(`card ${id}`), { statementId: id, posedSeq: r.append({ kind: "statement", statementId: id, presenter: "activity", words: id, response: null, supportSeq } as never).seq }) }
+      : { whyNot: () => "no card in this test", pose: () => null },
     dispatch: () => undefined,
     schedule,
     now: () => t,
-    ...(arc ? { arc: { situations: { pageOrder: ER_PAGE_ORDER, stages: ARC_STAGES_DEFAULT, testFromIds: STATEMENT_FROM_IDS, reader: erArcReading }, holds: new Set(["R-er-card", "R-er-revisit"]), present } } : {}),
+    ...(arc ? { arc: { situations: { pageOrder: ER_PAGE_ORDER, stages: ARC_STAGES_DEFAULT, testFromIds: STATEMENT_FROM_IDS, reader: erArcReading }, holds: new Set(["R-er-card", "R-er-revisit"]), holdMs: 10_000, present } } : {}),
   });
   const until = (to: number) => {
     for (;;) {
@@ -69,6 +72,11 @@ function world(page: string, arc = true) {
     ev("ModelStopped", { by: "student", tick: 80, phase: "running", state: state(end, false) });
   };
   const reset = () => ev("ModelReset", {});
+  // Play again after a pause (a resume of the same run, by the fold) and Pause: another close of the run.
+  const resume = (sizes: Sizes) => {
+    ev("ModelStarted", { tick: 81, phase: "running", state: state(sizes, true) });
+    ev("ModelStopped", { by: "student", tick: 90, phase: "running", state: state(sizes, false) });
+  };
   // (An Agree or Disagree citing no run is refused by the record itself: evidence/record.ts statementProblem.)
   const answer = (id: string, response: "agree" | "disagree") => {
     until(t + 1000);
@@ -80,7 +88,7 @@ function world(page: string, arc = true) {
     r.append(planTestClaim(r.entries(), { text: `My words about ${id}.`, from: id }, STATEMENT_FROM_IDS)!);
   };
   const decisions = () => src.decisions().filter((d) => d.row === "R-adapt" || d.row === "R-author").map((d) => `${d.row} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
-  return { r, carried, run, reset, answer, adapt, decisions, quiet: (ms = 60_000) => until(t + ms), entries: (): readonly EvidenceEntry[] => r.entries() };
+  return { r, carried, run, reset, resume, answer, adapt, decisions, quiet: (ms = 60_000) => until(t + ms), entries: (): readonly EvidenceEntry[] => r.entries() };
 }
 
 describe("plan 030 EA: the stages of evo's pages (the default boundaries on ER_PAGE_ORDER)", () => {
@@ -101,6 +109,24 @@ describe("plan 030 EA: R-adapt on evo (stage 2)", () => {
     expect(w.carried).toContain("R-adapt page:test-this ST-E-014");
     expect(w.decisions()).toContain("R-adapt delivered");
   });
+  it("an ordinary card raised at a later close of the same run waits until the point is made and held", () => {
+    const w = world("a2p7", true, true);
+    w.run({ "5": 1 }, SCRIPTED);
+    w.quiet();
+    w.answer("ST-E-014", "agree");
+    w.reset();
+    const before = w.carried.length;
+    w.run({ "5": 1 }, SCRIPTED);
+    w.resume(SCRIPTED);
+    w.quiet(5_000);
+    const now = w.carried.slice(before);
+    w.quiet();
+    const all = w.carried.slice(before);
+    expect(all[0]).toBe("R-adapt page:test-this ST-E-014");
+    // No card within the point's hold.
+    expect(now.filter((c) => c.startsWith("card "))).toEqual([]);
+  });
+
   it("a later run that does not show it: no point", () => {
     const w = world("a2p7");
     w.run({ "5": 1 }, SCRIPTED);

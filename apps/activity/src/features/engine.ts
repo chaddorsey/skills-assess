@@ -41,7 +41,7 @@ import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedPro
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodArcPresenter, type FloodIntroPresenter, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
 // Plan 030 Part C: the arc after the intro pages.
-import { createArcPresenter } from "./arc";
+import { ARC_POINT_HOLD_MS, createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
 import { testFromIdsOf } from "../evidence/claims";
 // Plan 030, unit U8: the intro sequence (only with intro=1).
@@ -786,7 +786,7 @@ function mountRowsSituations(
   const arcP = reader.introCloses !== undefined && arcReader !== undefined ? mountArcPresenter(ctx, actions, search, null) : null;
   const rowsArc =
     arcP !== null && arcReader !== undefined
-      ? { situations: { ...arcP.situations, reader: arcReader }, holds: ROWS_INTRO_HOLDS, present: (row: "R-adapt" | "R-author", key: string, anchor: string, statement: string | null) => arcP.present(row, key, anchor, statement) }
+      ? { situations: { ...arcP.situations, reader: arcReader }, holds: ROWS_INTRO_HOLDS, holdMs: ARC_POINT_HOLD_MS, present: (row: "R-adapt" | "R-author", key: string, anchor: string, statement: string | null) => arcP.present(row, key, anchor, statement) }
       : null;
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),

@@ -124,6 +124,10 @@ test("EA a2p7 (intro on): a later run shows again the answered ST-E-014 -> R-ada
   note("arc", await page.evaluate(() => ({ arc: (window as any).__hazbot.arc?.stages ?? null, refused: (window as any).__hazbot.arcRefused ?? null, claimTest: Boolean((window as any).__hazbot.claimTest), claimTestRefused: (window as any).__hazbot.claimTestRefused ?? null })));
   await plant(page, MIDDLE_Y);
   await growYoung(page);
+  // Run 1's own card (R-er-card, due after the quiet interval) is decided first, so it does not replace ST-E-014's card
+  // later (measured in it030ea3: it did, posing ST-E-011 over it).
+  await expect.poll(async () => (await decisions(page)).some((d) => /^R-er-card /.test(d)), { timeout: 60_000, intervals: [1000] }).toBe(true);
+  await page.waitForTimeout(1500);
   // The card for ST-E-014 (through a sibling's sign when the page has a family), answered Agree citing run 1.
   const why = await page.evaluate(() => (window as any).__hazbot.statement.whyNot("ST-E-014"));
   note("whyNot ST-E-014", why);
