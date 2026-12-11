@@ -18,7 +18,8 @@ describe("plan 030 EA: slotsBetween", () => {
   });
   it("evo's layout names the fractions; every slot is at or right of the panel's middle", () => {
     // Measured in the browser (EA, it030ea2): at 0.58 the croc's and the rabbit's signs overlapped on a1p4; 0.5 spreads them.
-    expect(erLayout.introFamilySlots).toEqual({ left: 0.5, right: 0.96 });
+    // Plan 030 ER2 (named edit; was { left: 0.5, right: 0.96 }): every sign in the right hand (screen left of the body).
+    expect(erLayout.introFamilySlots).toEqual({ left: 0.5, right: 0.96, hand: "R" });
     for (const p of slotsBetween(SIM, 3, erLayout.introFamilySlots.left, erLayout.introFamilySlots.right)) expect(p.x).toBeGreaterThanOrEqual(SIM.x + SIM.width / 2);
   });
 });

@@ -1,0 +1,1317 @@
+{
+ "about": "Plan 030 ER2: the record of e2e/ea1-evo-arc.spec.ts's ER2-a walk on a2p7 (intro=1), a real recorded run: places on three-sunlight, the information tool's inspections with `at`, two carries; read by sims/evolution-readiness/facts/er2-recorded.test.ts. Written only with HAZBOT_EA1_WRITE=1.",
+ "page": "a2p7",
+ "entries": [
+  {
+   "seq": 1,
+   "at": 1797027298635,
+   "rung": null,
+   "kind": "session",
+   "sessionId": "306b73d3-daf3-4b4e-9885-bcbc8fee5d37",
+   "persisted": true,
+   "sim": "evolution-readiness"
+  },
+  {
+   "seq": 2,
+   "at": 1797027298635,
+   "rung": "a2p7",
+   "kind": "rung",
+   "enteredRung": "a2p7"
+  },
+  {
+   "seq": 3,
+   "at": 1797027298712,
+   "rung": "a2p7",
+   "kind": "question-set",
+   "source": "activity",
+   "activity": "a2",
+   "text": null
+  },
+  {
+   "seq": 4,
+   "at": 1797027298905,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelLoaded",
+   "data": {
+    "model": "three-sunlight",
+    "seed": 1070025288,
+    "build": "er/867018e+5+022-ER2",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 5,
+   "at": 1797027299176,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "add-seeds"
+    }
+   }
+  },
+  {
+   "seq": 6,
+   "at": 1797027299176,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "add-seeds"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "at": 1797027299177,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pulse",
+    "anchor": "add-seeds"
+   }
+  },
+  {
+   "seq": 8,
+   "at": 1797027302781,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 9,
+   "at": 1797027302782,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "carry"
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "at": 1797027302782,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "carry"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1797027302782,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pulse",
+    "anchor": "carry"
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797027304008,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 13,
+   "at": 1797027304009,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797027304009,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1797027304059,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "three-sunlight",
+     "date": 0,
+     "season": "spring",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "5": 1
+        },
+        "root size": {
+         "5": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 16,
+   "at": 1797027311283,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "model",
+    "state": {
+     "model": "three-sunlight",
+     "date": 129,
+     "season": "summer",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 6,
+        "kind": "4",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 4,
+        "flowers": 4,
+        "mature": 4,
+        "healthy": 4
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 128,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 17,
+   "at": 1797027311290,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 18,
+   "at": 1797027311296,
+   "rung": "a2p7",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "moveTo",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 19,
+   "at": 1797027311296,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "MessageShown",
+   "data": {
+    "text": "Two of the new plants are wilted.\nUse the Information Tool to look at the plants more closely.\nDo all the plants have the same leaf size?",
+    "tick": 129,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 20,
+   "at": 1797027311360,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "MessageClosed",
+   "data": {
+    "tick": 129,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 21,
+   "at": 1797027311360,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "three-sunlight",
+     "date": 129,
+     "season": "summer",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 6,
+        "kind": "4",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 4,
+        "flowers": 4,
+        "mature": 4,
+        "healthy": 4
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 129,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 22,
+   "at": 1797027311542,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "three-sunlight",
+     "date": 132,
+     "season": "summer",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 6,
+        "kind": "4",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 4,
+        "flowers": 4,
+        "mature": 4,
+        "healthy": 4
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 132,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 23,
+   "at": 1797027311576,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ToolSelected",
+   "data": {
+    "tool": "info",
+    "tick": 133,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 24,
+   "at": 1797027311576,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentInspected",
+   "data": {
+    "species": "varied plants",
+    "properties": {
+     "min offspring": 1,
+     "max offspring": 3,
+     "min offspring distance": 10,
+     "max offspring distance": 40,
+     "health": 0.95,
+     "is immortal": true,
+     "resource deficit": 0,
+     "resource consumption rate": 1,
+     "age": 49,
+     "has flowers": false,
+     "is seed": false,
+     "can seed": true,
+     "chance of flowering": 1,
+     "size": 4,
+     "root size": 5,
+     "gen": 2,
+     "complete": false
+    },
+    "at": {
+     "x": 495,
+     "y": 229
+    },
+    "tick": 133,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 25,
+   "at": 1797027311724,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ToolSelected",
+   "data": {
+    "tool": "carry",
+    "tick": 134,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 26,
+   "at": 1797027311892,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentCarried",
+   "data": {
+    "species": "varied plants",
+    "from": {
+     "x": 495,
+     "y": 229
+    },
+    "to": {
+     "x": 200,
+     "y": 97
+    },
+    "tick": 134,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 27,
+   "at": 1797027312175,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentCarried",
+   "data": {
+    "species": "varied plants",
+    "from": {
+     "x": 250,
+     "y": 227
+    },
+    "to": {
+     "x": 420,
+     "y": 97
+    },
+    "tick": 134,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 28,
+   "at": 1797027312309,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ToolSelected",
+   "data": {
+    "tool": "info",
+    "tick": 134,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 29,
+   "at": 1797027312309,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentInspected",
+   "data": {
+    "species": "varied plants",
+    "properties": {
+     "min offspring": 1,
+     "max offspring": 3,
+     "min offspring distance": 10,
+     "max offspring distance": 40,
+     "health": 1,
+     "is immortal": true,
+     "resource deficit": 0,
+     "resource consumption rate": 1,
+     "age": 50,
+     "has flowers": true,
+     "is seed": false,
+     "can seed": true,
+     "chance of flowering": 1,
+     "size": 5,
+     "root size": 4,
+     "gen": 2,
+     "complete": false
+    },
+    "at": {
+     "x": 420,
+     "y": 97
+    },
+    "tick": 134,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 30,
+   "at": 1797027312393,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "three-sunlight",
+     "date": 134,
+     "season": "summer",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 7,
+        "kind": "4",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 7,
+        "kind": "5",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 3,
+        "flowers": 3,
+        "mature": 3,
+        "healthy": 3
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 134,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 31,
+   "at": 1797027313243,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "three-sunlight",
+     "date": 149,
+     "season": "fall",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 7,
+        "kind": "4",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 7,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 3,
+        "flowers": 3,
+        "mature": 3,
+        "healthy": 3
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 149,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 32,
+   "at": 1797027313276,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentInspected",
+   "data": {
+    "species": "varied plants",
+    "properties": {
+     "min offspring": 1,
+     "max offspring": 3,
+     "min offspring distance": 10,
+     "max offspring distance": 40,
+     "health": 1,
+     "is immortal": true,
+     "resource deficit": 0,
+     "resource consumption rate": 1,
+     "age": 65,
+     "has flowers": true,
+     "is seed": false,
+     "can seed": true,
+     "chance of flowering": 1,
+     "size": 4,
+     "root size": 5,
+     "gen": 2,
+     "complete": false
+    },
+    "at": {
+     "x": 200,
+     "y": 97
+    },
+    "tick": 149,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 33,
+   "at": 1797027313459,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentInspected",
+   "data": {
+    "species": "varied plants",
+    "properties": {
+     "min offspring": 1,
+     "max offspring": 3,
+     "min offspring distance": 10,
+     "max offspring distance": 40,
+     "health": 0.95,
+     "is immortal": true,
+     "resource deficit": 0,
+     "resource consumption rate": 1,
+     "age": 66,
+     "has flowers": false,
+     "is seed": false,
+     "can seed": true,
+     "chance of flowering": 1,
+     "size": 5,
+     "root size": 4,
+     "gen": 2,
+     "complete": false
+    },
+    "at": {
+     "x": 420,
+     "y": 97
+    },
+    "tick": 150,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 34,
+   "at": 1797027313641,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "three-sunlight",
+     "date": 150,
+     "season": "fall",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 7,
+        "kind": "4",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 7,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 3,
+        "flowers": 3,
+        "mature": 3,
+        "healthy": 3
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 150,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 35,
+   "at": 1797027314093,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "three-sunlight",
+     "date": 158,
+     "season": "fall",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 7,
+        "kind": "4",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 7,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 3,
+        "flowers": 3,
+        "mature": 3,
+        "healthy": 3
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 158,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 36,
+   "at": 1797027314141,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "AgentInspected",
+   "data": {
+    "species": "varied plants",
+    "properties": {
+     "min offspring": 1,
+     "max offspring": 3,
+     "min offspring distance": 10,
+     "max offspring distance": 40,
+     "health": 0.95,
+     "is immortal": true,
+     "resource deficit": 0,
+     "resource consumption rate": 1,
+     "age": 74,
+     "has flowers": false,
+     "is seed": false,
+     "can seed": true,
+     "chance of flowering": 1,
+     "size": 5,
+     "root size": 4,
+     "gen": 2,
+     "complete": false
+    },
+    "at": {
+     "x": 420,
+     "y": 97
+    },
+    "tick": 158,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 37,
+   "at": 1797027314326,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "three-sunlight",
+     "date": 159,
+     "season": "fall",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 7,
+        "kind": "4",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 7,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 3,
+        "flowers": 3,
+        "mature": 3,
+        "healthy": 3
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 159,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 38,
+   "at": 1797027314775,
+   "rung": "a2p7",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "three-sunlight",
+     "date": 167,
+     "season": "winter",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "4": 1,
+         "5": 4,
+         "6": 1
+        },
+        "root size": {
+         "4": 2,
+         "5": 4
+        },
+        "has flowers": {
+         "true": 4,
+         "false": 2
+        },
+        "health band": {
+         "high": 4,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 7,
+        "kind": "4",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 7,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 3,
+        "flowers": 3,
+        "mature": 3,
+        "healthy": 3
+       },
+       {
+        "place": 6,
+        "kind": "6",
+        "total": 1,
+        "flowers": 0,
+        "mature": 1,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 167,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  }
+ ]
+}

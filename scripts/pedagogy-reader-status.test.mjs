@@ -23,8 +23,9 @@ test('U2: flood is computable exactly where reveal-flood.json has a seenEnough c
 
 test('U2: the Lab, evo and wildfire sets exactly', () => {
   assert.deepEqual(sorted(table.lab.computable), ['ST-F-034', 'ST-F-035', 'ST-F-043', 'ST-F-044']);
-  // Plan 030 EA (named edit): + ST-E-014, 015 (facts/young.ts).
-  assert.deepEqual(sorted(table['evolution-readiness'].computable), ['ST-E-001', 'ST-E-002', 'ST-E-004', 'ST-E-005', 'ST-E-006', 'ST-E-007', 'ST-E-008', 'ST-E-014', 'ST-E-015', 'ST-E-021', 'ST-E-022', 'ST-E-023', 'ST-E-031', 'ST-E-035']);
+  // Plan 030 EA (named edit): + ST-E-014, 015 (facts/young.ts). Plan 030 ER2 (named edit): + ST-E-013, 016, 017
+  // (facts/inspect.ts), 019 (facts/young-places.ts).
+  assert.deepEqual(sorted(table['evolution-readiness'].computable), ['ST-E-001', 'ST-E-002', 'ST-E-004', 'ST-E-005', 'ST-E-006', 'ST-E-007', 'ST-E-008', 'ST-E-013', 'ST-E-014', 'ST-E-015', 'ST-E-016', 'ST-E-017', 'ST-E-019', 'ST-E-021', 'ST-E-022', 'ST-E-023', 'ST-E-031', 'ST-E-035']);
   assert.equal(statusOf(table, 'evolution-readiness', 'ST-E-051'), 'approximate');
   assert.deepEqual(sorted(table['wildfire-model'].computable), []);
   assert.equal(statusOf(table, 'evolution-readiness', 'ST-E-024'), 'approximate');

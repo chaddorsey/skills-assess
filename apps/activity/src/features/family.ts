@@ -140,7 +140,10 @@ export type FamilyGate = (request: ActionRequest) => { readonly accepted: Promis
 
 // Plan 030 EA (R5-covered = fix): `place`, where the slots spread (slotsBetween) on this page; null or absent: slotsOver,
 // exactly as before. main.ts passes the layout's `introFamilySlots` only with intro on and on a page of the intro scope.
-export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string, gate?: FamilyGate, place?: { readonly left: number; readonly right: number } | null): Promise<Family> {
+// Plan 030 ER2 (R5-covered = fix, the overlap EA saw and did not fix): `place.hand`, when given, the hand every sibling
+// holds a stagger or focus sign in (instead of the outer hand), so all boards stand on the same side of their bodies and
+// neighbours are a slot gap apart; the edge rule below still turns a board inward that would run off the screen.
+export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string, gate?: FamilyGate, place?: { readonly left: number; readonly right: number; readonly hand?: Hand } | null): Promise<Family> {
   const ids = parseFamily(value);
   const hazbot = await hazbotReady;
   const surface: Surface = ctx.surface;
@@ -218,7 +221,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   const cellPx = (c: FamilyCharacter) => SIGN_DEFAULTS.cellSize * c.screenUnitPixels;
   const signFor = (i: number, text: string, layout: SignLayout, addressed: boolean) => {
     const c = members[i]!;
-    let hand: Hand = layout === "plain" && !addressed ? c.defaultHand : outerHand(i);
+    let hand: Hand = layout === "plain" && !addressed ? c.defaultHand : (place?.hand ?? outerHand(i));
     if (layout === "plain" && !addressed) {
       const r = c.produceSign({ text, hand });
       signLayouts[i] = r.layout ? { cols: r.layout.cols, rows: r.layout.rows, px: r.layout.px, overflow: r.layout.overflow } : null;
