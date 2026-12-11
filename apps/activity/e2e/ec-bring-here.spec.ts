@@ -66,14 +66,15 @@ for (const open of ["a10p9"]) {
     expect(await page.evaluate(() => (window as any).__hazbot.claimCardsRefused ?? null)).toBeNull();
     expect(errors).toEqual([]);
 
-    // 3. Past activities: the a1p3 card, with Bring here (a draft, marked).
+    // 3. Past activities: the a1p3 card, with Bring here (plan 028 AP2, named edit: approved in round 2, unmarked; was a
+    // draft, "Bring here [draft]").
     await page.getByTestId("notebook-tab-claims").click();
     await expect(page.getByTestId("claim-past")).toBeVisible();
     await page.getByTestId("claim-past-summary").click();
     const pastCard = page.locator('[data-testid="claim-past-card"][data-claim="claim-1"]');
     await expect(pastCard).toBeVisible();
     const bring = pastCard.getByTestId("claim-bring-here");
-    await expect(bring).toHaveText("Bring here [draft]");
+    await expect(bring).toHaveText("Bring here");
     await shoot(page, `${open}-1-past-card`);
 
     // 4. Bring here: a new I think card on the open page, from claim-1, no evidence.

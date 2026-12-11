@@ -100,12 +100,16 @@ test("a1p4: no deck of its own; Read the start again puts er-a1 up, and Start Ex
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a1p3 without drafts=1: no deck, and the refusal says why", async ({ page }) => {
+// Plan 028, unit AP2 (named edit; was "a1p3 without drafts=1: no deck, and the refusal says why", `contextRefused` "no
+// slide of er-a1 may be shown here (its words are drafts ...)" and no deck): the owner approved the ten decks in round
+// 2, so without drafts=1 the deck goes up with every slide and its question, nothing marked draft, nothing refused.
+test("a1p3 without drafts=1: the deck goes up with all its slides and its question, nothing marked draft", async ({ page }) => {
   test.setTimeout(LOAD_MS + 30_000);
   await boot(page, "/?sim=evolution-readiness&page=a1p3&context=1");
-  await page.waitForFunction(() => (window as any).__hazbot?.contextRefused !== undefined, undefined, { timeout: 30_000 });
-  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe("context=1: no slide of er-a1 may be shown here (its words are drafts: drafts=1 shows them)");
-  expect(await page.getByTestId("context").count()).toBe(0);
+  await expect(page.getByTestId("context")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("context-dot")).toHaveCount(4);
+  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused ?? null)).toBeNull();
+  expect(await page.getByTestId("context").innerText()).not.toContain("[draft]");
 });
 
 // Plan 028, unit SQ: the photo on an introduction slide (a1-1, the greenhouse) is the figure's only image, source "open".

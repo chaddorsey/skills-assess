@@ -56,12 +56,13 @@ afterEach(() => {
 describe("question=1: parsing; absent without the switch", () => {
   // Plan 020, unit PA2 (named edit; was "...and in no defaults profile", every profile without `question`): the owner's
   // fix 5 puts question=1 in flood's profile; wildfire's and the Lab's still do not list it.
-  it("on only for exactly question=1, and in flood's defaults profile only", () => {
+  // Plan 028, unit AP2 (named edit; was "in flood's defaults profile only"): and Evolution Readiness's.
+  it("on only for exactly question=1, and in flood's and Evolution Readiness's defaults profiles only", () => {
     expect(QUESTION_PARAM).toBe("question");
     expect(questionOn("?question=1")).toBe(true);
     for (const s of ["", "?", "?question=0", "?question=", "?questions=1"]) expect(questionOn(s)).toBe(false);
     for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
-      if (sim === "flooding-model") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
+      if (sim === "flooding-model" || sim === "evolution-readiness") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
       else expect(rows.map(([k]) => k), sim).not.toContain("question");
     }
   });

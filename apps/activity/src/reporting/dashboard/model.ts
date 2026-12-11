@@ -226,8 +226,10 @@ export interface DashboardView {
 
 // ---- Plan 028, unit DB: Evolution Readiness (docs/completion/028-DB.md) -----------------------------------------
 
+// Plan 028, unit AP2 (was: "Evolution Readiness is a draft curriculum: its statements, claims, questions, wording and
+// situations are PROPOSED and reach a student only with drafts=1."): the owner approved its content in two rounds.
 export const EVO_DRAFT_NOTE =
-  "First version (plan 028, unit DB). Evolution Readiness is a draft curriculum: its statements, claims, questions, wording and situations are PROPOSED and reach a student only with drafts=1. This page shows what its reporting extractor makes of the record. Nothing is weighed: no level, no rating and no profile is given, and none is guessed.";
+  "First version (plan 028, unit DB). Evolution Readiness's content is approved by the owner and reaches a student without drafts=1 (plan 028 unit AP2). This page shows what its reporting extractor makes of the record. Nothing is weighed: no level, no rating and no profile is given, and none is guessed.";
 export const EVO_MOVES_NOTE =
   "Evolution Readiness has no causal policy (only wildfire's pages have one), so there is no evaluation to show. Below: every move Hazbot made or had refused, as the record holds it, with its decision key and what came of it.";
 export const EVO_UNWEIGHED_WORDS = "not weighed";

@@ -32,7 +32,9 @@ const LOAD_MS = 180_000;
 const NUDGE_MS = 90_000;
 const SHOTS = new URL("../../../docs/completion/028-SI-shots/", import.meta.url);
 const ADDRESS = (page: string, extra = "") => `/?sim=evolution-readiness&page=${page}&claims=1&statements=1&tiers=1&situations=1&drafts=1${extra}`;
-const WORDS = (id: string): string => `${EVO_SCAFFOLD_WORDS.find((r) => r.id === id)!.text} [draft]`;
+// Plan 028, unit AP2 (named edit; was "... [draft]"): the owner approved the W17 rows in round 2, so a bubble is the
+// row's words, unmarked (the address keeps drafts=1, which shows an approved row as it is).
+const WORDS = (id: string): string => `${EVO_SCAFFOLD_WORDS.find((r) => r.id === id)!.text}`;
 const STATEMENT = (id: string): string => EVO_PROPOSED_STATEMENTS.find((s) => s.id === id)!.words;
 const T0 = Date.now();
 const step = (name: string): void => console.log(`SI-STEP ${Math.round((Date.now() - T0) / 1000)}s ${name}`);
@@ -274,7 +276,8 @@ test("a7p5: two root sizes; the card's ST-E-035 answered; after a Reset a new ru
   expect(d.claim).toBe("ST-E-035");
   await expect(speech(page)).toHaveText(WORDS("W17-revisit"), { timeout: 30_000 });
   await shoot(page, "revisit-1.png");
-  await expect(speech(page)).toHaveText(`\u201c${STATEMENT("ST-E-035")}\u201d [draft]`, { timeout: 30_000 });
+  // Plan 028, unit AP2 (named edit; was "... [draft]"): the statement's bubble is marked only as its row is.
+  await expect(speech(page)).toHaveText(`\u201c${STATEMENT("ST-E-035")}\u201d`, { timeout: 30_000 });
   await shoot(page, "revisit-2.png");
   expect(errors).toEqual([]);
   expect(networkGuard.violations).toEqual([]);
