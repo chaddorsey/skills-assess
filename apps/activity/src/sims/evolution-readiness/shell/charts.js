@@ -441,6 +441,7 @@
     drawLegend(f, "bars");
     out.push("</svg>");
     el.innerHTML = out.join("");
+    applyHighlight(el, entry);
   }
 
   // ---- drawing a line chart from its store entry -----------------------------------------------
@@ -524,6 +525,7 @@
     state.plotH = f.plotH;
     state.count = entry.series.length;
     state.size = entry.width + "x" + entry.height;
+    applyHighlight(el, entry);
   }
 
   // One more sample per series with the scale unchanged: extend the lines instead of rebuilding
@@ -547,7 +549,117 @@
       dots[s].setAttribute("cx", x);
       dots[s].setAttribute("cy", y);
     }
+    applyHighlight(el, entry);
     return true;
+  }
+
+  // ---- Hazbot's highlight (plan 028, unit GR) -----------------------------------------------------
+  // What Hazbot marks: one named series (SERIES' keys), over its whole drawing or over the samples (a line's) or
+  // rows (a bar chart's) `from`..`to`. Renderer state only, like `state` above: NEVER in the store, so it is in no
+  // snapshot, no saved run and no replay; it touches no model state and logs nothing. It is drawn by the chart
+  // itself, as a halo UNDER the series' own marks (`.er-halo`, charts.css), and is laid again after every draw, so
+  // a redraw keeps it. Every chart on the page that draws the series is marked (the two dam halves both draw
+  // `rabbits` and `grass`). A line sample i's position is `axis.x.min + i * axis.x.interval` (as graph.ts counts
+  // hours); a bar's is its row.
+  var HIGHLIGHT = null;
+
+  function inRange(at) {
+    return (HIGHLIGHT.from === undefined || at >= HIGHLIGHT.from) && (HIGHLIGHT.to === undefined || at <= HIGHLIGHT.to);
+  }
+
+  // Lays the halo of the highlighted series in one chart's drawing (and removes any old one). Returns how many
+  // marks it laid a halo under.
+  function applyHighlight(el, entry) {
+    var svg = el && el.querySelector ? el.querySelector("svg") : null;
+    if (!svg) return 0;
+    var old = svg.querySelectorAll(".er-halo");
+    for (var o = 0; o < old.length; o++) old[o].parentNode.removeChild(old[o]);
+    if (!HIGHLIGHT || !entry || !entry.series) return 0;
+    var marked = 0;
+    for (var s = 0; s < entry.series.length; s++) {
+      var sr = entry.series[s];
+      if (sr.name !== HIGHLIGHT.series) continue;
+      if (entry.kind === "line") {
+        var line = svg.querySelector('polyline.er-line[data-series="' + s + '"]');
+        if (!line) continue;
+        var pts = (line.getAttribute("points") || "").trim().split(/\s+/).filter(function (p) { return p.length > 0; });
+        var keep = [];
+        var k = 0;
+        for (var i = 0; i < sr.values.length && k < pts.length; i++) {
+          if (!isFinite(sr.values[i])) continue;
+          if (inRange(entry.axis.x.min + i * entry.axis.x.interval)) keep.push(pts[k]);
+          k++;
+        }
+        if (keep.length === 0) continue;
+        // One sample: the round cap of a zero-length line draws it as a dot.
+        if (keep.length === 1) keep.push(keep[0]);
+        var halo = document.createElementNS(SVG_NS, "polyline");
+        halo.setAttribute("class", "er-halo er-halo-line");
+        halo.setAttribute("data-series", String(s));
+        halo.setAttribute("points", keep.join(" "));
+        halo.setAttribute("style", "stroke:var(" + sr.token + ")");
+        line.parentNode.insertBefore(halo, line);
+        marked++;
+      } else {
+        var bars = svg.querySelectorAll('rect.er-bar[data-series="' + s + '"]');
+        for (var b = 0; b < bars.length; b++) {
+          var bar = bars[b];
+          if (!inRange(Number(bar.getAttribute("data-row")))) continue;
+          var x = Number(bar.getAttribute("x"));
+          var y = Number(bar.getAttribute("y"));
+          var w = Number(bar.getAttribute("width"));
+          var h = Number(bar.getAttribute("height"));
+          var ring = document.createElementNS(SVG_NS, "rect");
+          ring.setAttribute("class", "er-halo er-halo-bar");
+          ring.setAttribute("data-series", String(s));
+          ring.setAttribute("data-row", bar.getAttribute("data-row"));
+          ring.setAttribute("x", String(round(x - 4)));
+          ring.setAttribute("y", String(round(y - 4)));
+          ring.setAttribute("width", String(round(w + 8)));
+          ring.setAttribute("height", String(round(h + 4)));
+          ring.setAttribute("style", "fill:var(" + (bar.getAttribute("data-token") || sr.token) + ")");
+          bar.parentNode.insertBefore(ring, bar);
+          marked++;
+        }
+      }
+    }
+    return marked;
+  }
+
+  // The chart elements the store knows, with their entries.
+  function eachChart(fn) {
+    var total = 0;
+    for (var c = 0; c < STORE.charts.length; c++) {
+      var el = document.getElementById(STORE.charts[c].id);
+      if (el) total += fn(el, STORE.charts[c]);
+    }
+    return total;
+  }
+
+  // `spec`: {series: <SERIES key>, from?: number, to?: number}, or null to clear. Returns how many marks are
+  // haloed now (0 when the series is not drawn now: then nothing is kept, so a later draw marks nothing either);
+  // -1 when the spec is malformed (nothing changes).
+  function highlightGraph(spec) {
+    if (spec === null || spec === undefined) {
+      HIGHLIGHT = null;
+      eachChart(applyHighlight);
+      return 0;
+    }
+    if (typeof spec !== "object" || typeof spec.series !== "string" || !Object.prototype.hasOwnProperty.call(SERIES, spec.series)) return -1;
+    var from = spec.from;
+    var to = spec.to;
+    if ((from !== undefined && !isFinite(from)) || (to !== undefined && !isFinite(to))) return -1;
+    HIGHLIGHT = { series: spec.series };
+    if (from !== undefined) HIGHLIGHT.from = Number(from);
+    if (to !== undefined) HIGHLIGHT.to = Number(to);
+    var marked = eachChart(applyHighlight);
+    if (marked === 0) HIGHLIGHT = null;
+    return marked;
+  }
+
+  // What is highlighted now, as plain data, or null.
+  function highlighted() {
+    return HIGHLIGHT ? JSON.parse(JSON.stringify(HIGHLIGHT)) : null;
   }
 
   // ---- google.visualization.DataTable ------------------------------------------------------
@@ -752,5 +864,9 @@
   // It is read in the frame by sim-host's `readErGraph` / `erGraphRead`
   // (packages/sim-host/src/sims/evolution-readiness/graph.ts), which is the contract. ER4 built
   // this shape beside ER1's charts; since ER8 the store is the charts' own.
-  window.hazbotGraph = { get: snapshot };
+  //
+  // Plan 028, unit GR (reverses plan 022 K11 "Graph control, highlight: not built"): `highlight(spec)` and
+  // `highlighted()`, called by sim-host's `erGraphControl` (packages/sim-host/src/sims/evolution-readiness/
+  // graph-control.ts) when Hazbot marks a series. See `highlightGraph` above.
+  window.hazbotGraph = { get: snapshot, highlight: highlightGraph, highlighted: highlighted };
 })(window, document);

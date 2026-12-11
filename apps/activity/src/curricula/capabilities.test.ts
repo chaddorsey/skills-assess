@@ -534,3 +534,20 @@ describe("plan 019 F7: Connected Bio against the checklists", () => {
     expect(FEATURES.filter((f) => row[f].status === "part")).toEqual(["inspector"]);
   });
 });
+
+// Plan 028, unit GR (the owner's D-graph = yes, 2026-12-10; reverses plan 022 K11 "Graph control, highlight: absent").
+// The Evolution Readiness adapter gains `graphControl`. No row of `capabilitiesOf` reads that member (the graph actions
+// are gated in the actions layer, features/actions.ts CAPABILITY_NEEDS / capabilityRefusals, not by a feature row), so
+// the evolution-readiness row above is unchanged; this link pins that by taking the member away. The flip itself (the
+// five graph actions: all refused naming graphControl before GR; none refused with no page given after it; the
+// per-page refusals) is pinned where the actions are, in sims/evolution-readiness/graph-control.test.ts (jsdom: the
+// actions layer imports sim-host, which this node-run file cannot). A separate block, so that other units' links in
+// the chain above merge beside it.
+describe("plan 028 GR: evolution-readiness's graph control", () => {
+  it("changes no capability row (the row with and without graphControl is the same)", () => {
+    const er = SIMS["evolution-readiness"]!;
+    expect(er.graphControl).toBeDefined();
+    const { graphControl: _g, ...without } = er;
+    expect(capabilitiesOf(er)).toEqual(capabilitiesOf(without as typeof er));
+  });
+});

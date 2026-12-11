@@ -200,16 +200,33 @@ const hasCapability = (sim: SimAdapter, capability: SurfaceCapability): boolean 
 const CAMERA_WRITES: readonly ActionType[] = ["view", "restoreView"];
 export const hasReadOnlyCamera = (sim: SimAdapter): boolean => isRecord(sim.camera) && sim.camera.readOnly === true;
 
+// Plan 028, unit GR: a simulation whose graphControl member has `refusals(page)` (Evolution Readiness's,
+// sims/evolution-readiness/graph-control.ts) refuses some graph actions on some pages, saying why: the pages whose
+// model draws no chart, and the range control it has none of. Absent (wildfire's patch descriptor): nothing.
+export const graphRefusals = (sim: SimAdapter, page: string | undefined): { readonly [T in ActionType]?: string } => {
+  if (page === undefined || !isRecord(sim.graphControl) || typeof sim.graphControl.refusals !== "function") return {};
+  const out = (sim.graphControl.refusals as (page: string) => unknown)(page);
+  return isRecord(out) ? (out as { readonly [T in ActionType]?: string }) : {};
+};
+
 // The refusing realisers for the page's simulation: one per action type whose
 // capability it lacks; none for wildfire. Handed to the dispatcher as
-// replacements of the default table's entries.
-export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
+// replacements of the default table's entries. Plan 028, unit GR: `page`
+// (optional; mountActions gives it) adds the graph control's own refusals
+// on that page (`graphRefusals`).
+export function capabilityRefusals(sim: SimAdapter, page?: string): Partial<RealiserTable> {
   const table: Partial<Record<ActionType, Realiser>> = {};
+  const byPage = graphRefusals(sim, page);
   for (const type of Object.keys(CAPABILITY_NEEDS) as ActionType[]) {
     const missing = (CAPABILITY_NEEDS[type] ?? []).filter((c) => !hasCapability(sim, c));
     if (missing.length === 0) {
       if (CAMERA_WRITES.includes(type) && hasReadOnlyCamera(sim)) {
         const reason = `${type} is refused: the simulation "${sim.key}" has a read-only camera, which Hazbot does not move`;
+        table[type] = () => ({ ok: false, reason });
+      }
+      const why = byPage[type];
+      if (typeof why === "string") {
+        const reason = `${type} is refused: on the page "${page}" ${why}`;
         table[type] = () => ({ ok: false, reason });
       }
       continue;
@@ -874,6 +891,8 @@ export function mountActions(
   const simGraph: RealiserPorts["simGraph"] = {
     open: () => bridge.graph.open(),
     close: () => bridge.graph.close(),
+    // Plan 028, unit GR: the simulation's own echo names, when its graph control gives them (null for Evolution Readiness).
+    ...(bridge.graph.echoes !== undefined ? { echoes: bridge.graph.echoes } : {}),
     settled: graphSettled,
     // From the graph as drawn now: the whole line, or the hours of its
     // steepest drawn stretch (the same stretch `graph{steepest}` points at).
@@ -927,7 +946,7 @@ export function mountActions(
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort };
-  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: companion?.vocabulary ?? sim.vocabulary, ...(companion ? { inView: (action: Action) => companion.inView(action) } : {}) });
+  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim, rungId), vocabulary: companion?.vocabulary ?? sim.vocabulary, ...(companion ? { inView: (action: Action) => companion.inView(action) } : {}) });
 
   // For tests: issue a request and read the record, as plain data.
   ctx.debug.dispatch = async (request: unknown): Promise<{ accepted: DispatchOutcome; completed: DispatchOutcome }> => {
