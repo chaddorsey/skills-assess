@@ -53,6 +53,7 @@ import { INSPECTOR_CSS } from "./style";
 import { renderGenericRuns, renderIdeas, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
 import { pageSearch } from "../../defaults";
 import { acrossRunWordsFor } from "../engine-words";
+import { claimReadingFor } from "../cards-switch";
 
 export interface InspectorDeps {
   readonly record: {
@@ -419,7 +420,9 @@ export function mountInspector(deps: InspectorDeps): Inspector {
         const live = engineOn() ? deps.engine!.fired() : null;
         // Plan 020, unit AP2: the words the live engine has on a page compared across runs (features/engine-words.ts).
         const words = acrossRunWordsFor(pageSearch());
-        const explained = es.length === 0 ? null : selected === "now" ? explainAt(es, ctx.now, live, words) : explainBefore(es, selected, words);
+        // Plan 020, unit WF5: the claim-card reading the live engine has (cards=1).
+        const reading = claimReadingFor(pageSearch());
+        const explained = es.length === 0 ? null : selected === "now" ? explainAt(es, ctx.now, live, words, reading) : explainBefore(es, selected, words, reading);
         renderPolicy(panel, ctx, {
           points,
           selected,

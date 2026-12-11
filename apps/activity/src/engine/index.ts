@@ -147,6 +147,13 @@ export interface EngineOptions {
   // compared across runs (policy/causal.ts AcrossRunWords), given by features/engine.ts from the approved W-EN-W rows.
   // Absent (every caller before AP2 and every test that does not name it), the policy is exactly as before.
   readonly acrossRunWords?: AcrossRunWords;
+  // Plan 020, unit WF5 (docs/completion/020-WF5.md; the review sheet docs/pedagogy/review/wildfire-engine-claim-cards-
+  // 2026-12-11.md, WE-1, WE-2 B, WE-3 B, WE-5 B, WE-6 B, approved by the owner 2026-12-11): how the rules read the
+  // claim cards. "page" (the default; every caller before WF5): every `think` version on the page is one standing
+  // claim, exactly as before (020-WF3, engine/wf3.test.ts). "cards": card by card (engine/state/cards.ts), given by
+  // features/engine.ts with `cards=1` (CARDS_PARAM). A page without claim cards reads the same either way. General:
+  // any simulation the causal engine is mounted for gets it.
+  readonly claimReading?: "page" | "cards";
   // Plan 009, unit M2: true while the page is busy with a wordless tour
   // (features/tour.ts). While it is, the engine starts nothing, asks nothing
   // and poses nothing (evaluate does nothing), and refuses an external start
@@ -282,7 +289,15 @@ export function createEngine(opts: EngineOptions): Engine {
   const read = () => {
     const entries = record.entries();
     const facts = deriveFacts(entries, page);
-    const state = opts.statements ? deriveState(entries, facts, page, opts.statements.statements, opts.statements.nodes) : deriveState(entries, facts, page);
+    // Plan 020, WF5: the cards reading only when asked for; without it the calls are exactly as before.
+    const reading = opts.claimReading === "cards" ? ({ claimReading: "cards" } as const) : null;
+    const state = opts.statements
+      ? reading
+        ? deriveState(entries, facts, page, opts.statements.statements, opts.statements.nodes, reading)
+        : deriveState(entries, facts, page, opts.statements.statements, opts.statements.nodes)
+      : reading
+        ? deriveState(entries, facts, page, undefined, undefined, reading)
+        : deriveState(entries, facts, page);
     const signals = policySignals(entries, page);
     return { entries, facts, state, signals };
   };

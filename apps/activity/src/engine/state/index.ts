@@ -1,5 +1,6 @@
 import { WILDFIRE_IDEA_NODES, type EvidenceEntry, type Facts, type IdeaNodeRow, type LearnerState, type StudentEventEntry, type ThinkingEntry } from "@hazbot/contracts";
 import { upgradeEntry } from "../../evidence/upgrade";
+import { cardReading, pageThinking } from "./cards";
 import { claimState } from "./claim";
 import { evidenceIndex, evidenceItems } from "./evidence";
 import { ideaState, type StatementTable } from "./ideas";
@@ -28,32 +29,49 @@ export { mergeAcrossPages } from "./merge";
 // `ideas` (state/ideas.ts); not given, it has no `ideas` key. With a table the
 // `shown-by` items of unit T5 are derived too, from the facts and `nodes` (the
 // generated node table by default; state/shown-by.ts); without one they are not.
+//
+// `options.claimReading` (plan 020, unit WF5; docs/completion/020-WF5.md): "page" (the default; every caller before
+// WF5) reads every `think` version on the page as one standing claim, exactly as before. "cards" reads the page's
+// claim cards card by card (state/cards.ts): on a page that holds a card version the state gets `cards`, and the claim
+// and the process notes read only the page's own cards (WE-6) through it. On a page without a card version it is
+// exactly "page".
+export interface DeriveStateOptions {
+  readonly claimReading?: "page" | "cards";
+}
+
 export function deriveState(
   entries: readonly EvidenceEntry[],
   facts: Facts,
   rung: string | null,
   table?: StatementTable,
   nodes: readonly IdeaNodeRow[] = WILDFIRE_IDEA_NODES,
+  options: DeriveStateOptions = {},
 ): LearnerState {
   if (facts.rung !== rung) throw new Error(`deriveState: facts are for rung ${String(facts.rung)}, not ${String(rung)}`);
-  const mine = entries.map(upgradeEntry).filter((e) => rung === null || e.rung === rung);
+  const all = entries.map(upgradeEntry);
+  const mine = all.filter((e) => rung === null || e.rung === rung);
   const events = mine.filter((e): e is StudentEventEntry => e.kind === "student-event");
   const thinking = mine.filter((e): e is ThinkingEntry => e.kind === "thinking");
   const inquiry = inquiryOf(rung);
+  // Plan 020, WF5: null unless claimReading is "cards" and the page holds a card version.
+  const cards = options.claimReading === "cards" ? cardReading(all, facts, rung) : null;
+  const read = cards === null ? thinking : pageThinking(thinking, cards);
 
   const state: Omit<LearnerState, "evidence"> = {
     rung,
     inquiry,
     targetVariable: facts.targetVariable,
-    process: processState(facts, events, thinking, inquiry),
+    process: processState(facts, events, read, inquiry, cards ?? undefined),
     reasoning: reasoningState(facts, thinking),
-    claim: claimState(facts, thinking),
+    claim: claimState(facts, read),
     noticing: noticingState(facts, mine),
     help: { supports: facts.supports, elicitations: facts.elicitations },
   };
   const withEvidence = { ...state, evidence: evidenceItems(evidenceIndex(state), mine) };
+  // Plan 020, WF5: `cards` exists only with the cards reading on a page with cards; otherwise the key is absent.
+  const withCards = cards === null ? withEvidence : { ...withEvidence, cards };
   // `ideas` exists only when a statement table is given (plan 007 amendment
   // 13): without one the key is absent, not undefined, and the state is what
   // it was before.
-  return table === undefined ? withEvidence : { ...withEvidence, ideas: ideaState(mine, table, shownByHits(facts, mine, nodes)) };
+  return table === undefined ? withCards : { ...withCards, ideas: ideaState(mine, table, shownByHits(facts, mine, nodes)) };
 }

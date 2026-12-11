@@ -97,7 +97,8 @@ export function recentDecisions(entries: readonly EvidenceEntry[], page: string 
 // holds ids, statuses, seqs, pages, stamps, kinds and polarities: no
 // student's words (a Wonder's prediction text stays in the record).
 export function snapshotState(state: LearnerState, withIdeas = false): SnapshotState {
-  const { ideas, ...kept } = state;
+  // Plan 020, unit WF5: `cards` (the per-card reading, claimReading "cards") is not part of the snapshot either.
+  const { ideas, cards: _cards, ...kept } = state;
   const out = { ...kept, evidence: state.evidence.map(({ name, ...rest }) => ({ ...rest, event: name })) };
   return withIdeas && ideas !== undefined ? { ...out, ideas } : out;
 }

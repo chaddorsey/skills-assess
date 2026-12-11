@@ -1,4 +1,5 @@
 import {
+  type CardReadingState,
   INVESTIGATION_GAPS,
   PROCESS_FACTS,
   PROCESS_PHASES,
@@ -14,6 +15,7 @@ import {
   type StudentEventEntry,
   type ThinkingEntry,
 } from "@hazbot/contracts";
+import { lookedAgainAfter } from "./cards";
 import { isPrediction } from "./claim";
 import { runSeqs, sortedSeqs } from "./seqs";
 import { citedRunNumbers } from "../../evidence/refs"; // Plan 016, unit L6c (b): run numbers by kind
@@ -29,6 +31,8 @@ export function processState(
   events: readonly StudentEventEntry[],
   thinking: readonly ThinkingEntry[],
   inquiry: InquiryType | null,
+  // Plan 020, unit WF5: the page's cards read card by card (state/cards.ts); absent, every note is as before.
+  cards?: CardReadingState,
 ): ProcessState {
   const target = facts.targetVariable;
   const runs = facts.runs;
@@ -54,7 +58,11 @@ export function processState(
     "alternative-held": thinking.filter((t) => t.box === "maybe").map((t) => t.seq),
     // A version saved after a run that completed since the previous version
     // on this page: the version and the ends of those runs.
-    "claim-revised-after-run": sortedSeqs(
+    // Plan 020, WF5 (WE-3 B, WE-2 B): with the cards reading, a revision is an edit of the same card after new
+    // evidence, as reporting's revised-a-claim-after-new-evidence names it: the version and the run ends and
+    // attachment entries between it and the card's previous version. A new card, "Make this a Claim" and "Still
+    // investigating" are not revisions.
+    "claim-revised-after-run": cards ? sortedSeqs(cards.moves.filter((m) => m.descriptor === "revised-a-claim-after-new-evidence").flatMap((m) => [m.seq, ...m.evidenceSeqs])) : sortedSeqs(
       think.flatMap((t, i) => {
         // A kept version (plan amendment 19) is the claim looked at again and
         // NOT revised; it clears `claim-not-revisited` below and is not a revision.
@@ -64,13 +72,16 @@ export function processState(
       }),
     ),
     // The version, and the end of each cited run that exists on the page.
-    "run-cited": sortedSeqs(
-      think.flatMap((t) => {
+    // Plan 020, WF5 (WE-5 B): with the cards reading, a run of this page attached to one of the page's cards is cited
+    // too: the attachment entry and the run's end.
+    "run-cited": sortedSeqs([
+      ...think.flatMap((t) => {
         const cited = citedRunNumbers(t.evidence);
         if (cited.length === 0) return [];
         return [t.seq, ...cited.flatMap((n) => endOf(n) ?? [])];
       }),
-    ),
+      ...(cards ? cards.moves.filter((m) => m.kind === "attached" && m.run !== null).flatMap((m) => [m.seq, ...m.evidenceSeqs]) : []),
+    ]),
   };
 
   const phases = {} as { [P in ProcessPhase]: ProcessObservation[] };
@@ -83,14 +94,14 @@ export function processState(
   return {
     phases,
     abandonedRuns: facts.abandoned.map((a) => a.startedSeq),
-    investigation: inquiry === "causal" ? causalInvestigation(facts, think) : null,
+    investigation: inquiry === "causal" ? causalInvestigation(facts, think, cards) : null,
   };
 }
 
 // The causal success definition: a completed fair test of the page's target,
 // predicted beforehand, its graph seen, and the claim stated and returned to
 // after it. Each missing part is a named gap with the entries that show it.
-export function causalInvestigation(facts: Facts, think: readonly ThinkingEntry[]): CausalInvestigationState {
+export function causalInvestigation(facts: Facts, think: readonly ThinkingEntry[], cards?: CardReadingState): CausalInvestigationState {
   const runs = facts.runs;
   const fair = runs.filter((r) => r.fairTest.fair === true);
   const undeterminedRuns = runs.filter((r) => r.fairTest.fair === null);
@@ -125,7 +136,9 @@ export function causalInvestigation(facts: Facts, think: readonly ThinkingEntry[
     gaps["claim-not-stated"] = [];
   } else if (fair.length > 0) {
     const firstFairEnd = fair[0]!.endedSeq;
-    if (!think.some((t) => t.seq > firstFairEnd)) gaps["claim-not-revisited"] = sortedSeqs([think.at(-1)!.seq, firstFairEnd]);
+    // Plan 020, WF5: with the cards reading, returned to as row 5 reads it (state/cards.ts lookedAgainAfter).
+    const revisited = cards ? lookedAgainAfter(cards, fair[0]!) !== null : think.some((t) => t.seq > firstFairEnd);
+    if (!revisited) gaps["claim-not-revisited"] = sortedSeqs([think.at(-1)!.seq, firstFairEnd]);
   }
 
   const list: InvestigationGap[] = (Object.keys(INVESTIGATION_GAPS) as InvestigationGapName[])
