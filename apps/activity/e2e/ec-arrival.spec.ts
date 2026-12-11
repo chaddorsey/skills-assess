@@ -40,7 +40,11 @@ test("a10p9, a fresh record: no deck at load, the re-open control in the questio
   await expect(band.getByTestId("context-reopen")).toBeVisible({ timeout: 30_000 });
   expect(await page.getByTestId("context").count()).toBe(0);
   expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a10p9" of "evolution-readiness"');
-  expect(await page.evaluate(() => (window as any).__hazbot.pageChange.status())).toMatchObject({ page: "a10p9", next: null, shown: false, blocked: "no-next-page" });
+  // Plan 028 FIN: polled. In queue run fin1 `__hazbot.pageChange` was still undefined here (the test failed at once on
+  // `.status` of undefined, 1.1 s after the load); the location and the context's status are printed for a reader.
+  console.log("ARRIVAL-AT-LOAD", JSON.stringify(await page.evaluate(() => ({ href: location.href, pageChange: Boolean((window as any).__hazbot?.pageChange), context: (window as any).__hazbot?.context?.status?.() ?? null }))));
+  await expect.poll(() => page.evaluate(() => (window as any).__hazbot.pageChange?.status() ?? null), { timeout: 30_000, intervals: [250] }).toMatchObject({ page: "a10p9", next: null, shown: false, blocked: "no-next-page" });
+  expect(await page.getByTestId("context").count()).toBe(0);
   expect(await page.getByTestId("page-change-next").count()).toBe(0);
   await page.mouse.move(2, 2);
   await page.screenshot({ path: new URL("ec-arrival-1-open-page.png", SHOTS).pathname });

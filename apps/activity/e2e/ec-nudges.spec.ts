@@ -13,7 +13,10 @@
 //     W17-control-mountains (the card of the run is posed too).
 //  3. a1p4: seeds, Play, Pause with the plants' counts changed and Make graph never pressed: R-er-display points at
 //     make-graph and says W17-display.
-//  4. a10p5 with question=1: a run started with no question: R-er-question says W17-question.
+//  4. a10p9 with question=1: a run started with no question: R-er-question says W17-question. (Plan 028 FIN: was a10p5,
+//     which unit SQ made an activity page carrying CQ-E-a10, so its band sets the question at load (a `question-set`
+//     entry, the row's dropWhen) and R-er-question, raised only on open pages (ER_QUESTION_NUDGE_PAGES), never came;
+//     measured in queue run fin1. a10p9 is the one open page; same toolbar.)
 //  5. a7p5: two root sizes of grass, Play, Pause; the card poses ST-E-035 and the student agrees citing the stop;
 //     Reset, the two grasses again, Play, Pause: R-er-revisit says W17-revisit, then the statement in a second bubble.
 //  6. a4p2, nothing planted: Play, Pause (card ST-E-010, answered), Reset, Play, Pause (card ST-E-012, answered),
@@ -232,11 +235,11 @@ test("a1p4: seeds, a run whose counts changed, the graph never opened: Hazbot po
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a10p5 with question=1: a run started with no question: Hazbot says the question words", async ({ page, networkGuard }) => {
+test("a10p9 with question=1: a run started with no question: Hazbot says the question words", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim } = await boot(page, ADDRESS("a10p5", "&question=1"));
+  const { sim } = await boot(page, ADDRESS("a10p9", "&question=1"));
   await expect(page.getByTestId("central-question")).toBeVisible({ timeout: 30_000 });
   for (const testid of ["add-grass", "add-rabbits"]) await press(page, sim, testid, "OrganismsAdded");
   await press(page, sim, "play", "ModelStarted");
