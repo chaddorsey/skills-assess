@@ -1,0 +1,290 @@
+{
+  "_about": "Hand-written review flags for the Evolution Readiness sign-off (2026-12-10), read by build-items.mjs beside this file. Keyed by the row ids build-items.mjs gives (statements ST-E-*, claims CL-ST-E-*, dependency edges DE-E-*, triads TR-E-*, sign wordings SW-E-*, the proposal PROP-E-R1, wording rows W-*). A row named here gets this flag, recommendation and suggested wording; every other row gets flag null and recommend approve. Written by an agent (Claude Opus 5.5) after reading every row against the model rules quoted in the stores, the agent review docs/pedagogy/review/evo-statements-agent-review.md, and elementary life science. Not the owner's approval. `sequence` and `decisions` are hand-written rows (no store holds them).",
+  "rows": {
+    "ST-E-010": {
+      "flag": "Science: real trees and most garden plants live through winter. A fourth grader can read this as a fact about all plants. It is true in the model only (these plants live one year; agent review round 2). Its proposed rival PROP-E-R1 (triad TR-E-07) has the same problem the other way round.",
+      "recommend": "edit",
+      "suggested": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop."
+    },
+    "ST-E-021": {
+      "flag": "Wording: 'the living things there can last' can be read as each plant lasting by changing itself, the individual-change misconception that BG8 avoids. What lasts is the kind, through young that differ. Its reveal entry is also doubtful (see CL-ST-E-021).",
+      "recommend": "edit",
+      "suggested": "When a place changes slowly, a kind of plant there can last. When it changes fast, the kind can die out."
+    },
+    "ST-E-024": {
+      "flag": "Science: real animals such as snowshoe hares and arctic foxes do change fur color with the seasons (they molt). Schools often teach this in grades 2 to 4. As worded, the statement is false outside the model. It is true in the model, where fur color is set only at birth.",
+      "recommend": "edit",
+      "suggested": "In the model, no plant or animal changes its leaf size, roots or fur color. The group changes over many years.",
+      "dependsOn": [
+        "DEC-in-the-model"
+      ]
+    },
+    "ST-E-036": {
+      "flag": "Science: a rabbit eating only grass 'of its own size' is a rule of this model (desert.coffee: a rabbit's prey is grass whose roots equal its size). Real rabbits do not eat that way, so as worded it teaches the model's shortcut as a fact. Its misconception partner ST-E-037 is what is true of real rabbits. If edited, sign wording SW-E-036 must follow.",
+      "recommend": "edit",
+      "suggested": "In this model, each rabbit eats only the grass that matches its size.",
+      "dependsOn": [
+        "DEC-in-the-model"
+      ]
+    },
+    "ST-E-037": {
+      "flag": "Science: this is false only by the model's rule (ST-E-036). A real big rabbit can eat any of the grasses, so a student who answers from real life is marked wrong. Edit it to match ST-E-036, or drop both and triad TR-E-22.",
+      "recommend": "edit",
+      "suggested": "In this model, the biggest rabbit can eat all three kinds of grass.",
+      "dependsOn": [
+        "ST-E-036",
+        "DEC-in-the-model"
+      ]
+    },
+    "ST-E-038": {
+      "flag": "Science: real plants do grow longer roots in drier ground, and elementary science teaches that roots grow toward water. The statement is false only in the model, where root size is set at birth. A student who answers from real knowledge is marked wrong. Triads TR-E-15, TR-E-17 and TR-E-18 use it as their rival.",
+      "recommend": "edit",
+      "suggested": "In the model, a grass plant changes its roots when the water in the ground changes.",
+      "dependsOn": [
+        "DEC-in-the-model"
+      ]
+    },
+    "ST-E-045": {
+      "flag": "Science, highest risk: real snowshoe hares do turn from white to brown when the snow melts (a seasonal molt). This misconception statement is TRUE of real hares and false only in the model, where fur color is set at birth. BG9 also applies: the model adds brown rabbits itself, which a student can read as rabbits turning brown. Triads TR-E-16 and TR-E-24 use it as their rival.",
+      "recommend": "edit",
+      "suggested": "In the model, a white rabbit turns brown when the snow melts.",
+      "dependsOn": [
+        "DEC-in-the-model",
+        "DEC-bg9"
+      ]
+    },
+    "ST-E-046": {
+      "flag": "BG9: once more than half the snow is gone, the model adds brown rabbits itself (hawk-rabbit-evolution.coffee l.184-191, commented 'faking here'). So part of 'more brown rabbits are left' is not caused by hawks. The science is right, but a run overstates it. Approve with BG9 accepted, or drop.",
+      "recommend": "approve",
+      "dependsOn": [
+        "DEC-bg9"
+      ]
+    },
+    "ST-E-047": {
+      "flag": "BG9: on a10p1 the model makes rabbits nearly invisible to hawks once fewer than 40 are left (chance of being seen 0.001) and tops up the grass. So runs look balanced more often than the rules alone would make them, and a student may see this misconception 'confirmed'. The agent review already removed a9p2, where the model's top-ups made it true. Approve only if BG9 is accepted.",
+      "recommend": "approve",
+      "dependsOn": [
+        "DEC-bg9"
+      ]
+    },
+    "ST-E-040": {
+      "flag": "Truth rests on reading the rules and was never seen in a run (both the authors and the reviewer doubted it): small-root grass must reseed from the north side, up to 200 px away. Worth one look at a8p2 with drafts=1 before you approve.",
+      "recommend": "approve"
+    },
+    "CL-ST-E-021": {
+      "flag": "Reveal: the entry says one run settles it, within the run (minimumRuns 1). But 'slowly vs fast' compares two runs, one with the mountains raised slowly and one fast. One run shows only one of the model's two end messages ('...grew slowly...' or '...changed too quickly').",
+      "recommend": "edit",
+      "suggested": "reveal-evo.json ST-E-021: comparison \"runs\", minimumRuns 2 (one run with the mountains raised slowly, one fast); minimumRunsReason says so."
+    },
+    "DE-E-15": {
+      "flag": "Order runs backwards against the pages. ST-E-030 (a6p1, a6p2: eaten grass is gone) is set to come after ST-E-031 (a6p2 only: more rabbits, less grass each). This was carried down mechanically from the learning-point edge 'K-LP-E-C15 requires K-LP-E-C11'. ST-E-030 is the simpler, earlier idea.",
+      "recommend": "reject"
+    },
+    "TR-E-07": {
+      "flag": "Cannot be posed as it stands. Its rival is PROP-E-R1, which is in no statement table, and the poser refuses a proposal sign until you enter it as a statement (BG42). Approving the triad is harmless (the poser keeps refusing it) but it does nothing until PROP-E-R1 is entered (decision DEC-prop-e-r1).",
+      "recommend": "approve",
+      "dependsOn": [
+        "PROP-E-R1",
+        "DEC-prop-e-r1"
+      ]
+    },
+    "PROP-E-R1": {
+      "flag": "Science: 'the same plants live through the winter and flower again' is TRUE of real perennials (trees, tulips, most garden plants), as the drafting agent's own note says. It is marked false because it is false in this model. If it is ever entered as a statement, scope it to the field. Entering it means a new statement ST-E-051 with a claim record, a reveal entry and pages (APPLY.md).",
+      "recommend": "edit",
+      "suggested": "The plants in this field live through the winter and make flowers again the next year.",
+      "dependsOn": [
+        "DEC-prop-e-r1"
+      ]
+    },
+    "W-ST-outcome-trait-mix": {
+      "flag": "Awkward in its sentence: 'If I change the dam, then the number with one size or color will go up.'",
+      "recommend": "edit",
+      "suggested": "the number of one size or color"
+    }
+  },
+  "dependsOnRows": {
+    "TR-E-15": [
+      "ST-E-038"
+    ],
+    "TR-E-16": [
+      "ST-E-045",
+      "ST-E-024"
+    ],
+    "TR-E-17": [
+      "ST-E-038"
+    ],
+    "TR-E-18": [
+      "ST-E-038"
+    ],
+    "TR-E-22": [
+      "ST-E-036",
+      "ST-E-037"
+    ],
+    "TR-E-24": [
+      "ST-E-045",
+      "ST-E-046"
+    ],
+    "TR-E-25": [
+      "ST-E-047"
+    ],
+    "TR-E-26": [
+      "ST-E-047"
+    ],
+    "TR-E-14": [
+      "ST-E-021"
+    ],
+    "TR-E-13": [
+      "ST-E-024"
+    ],
+    "SW-E-036": [
+      "ST-E-036"
+    ],
+    "CL-ST-E-010": [
+      "ST-E-010"
+    ],
+    "CL-ST-E-024": [
+      "ST-E-024"
+    ],
+    "CL-ST-E-036": [
+      "ST-E-036"
+    ],
+    "CL-ST-E-037": [
+      "ST-E-037"
+    ],
+    "CL-ST-E-038": [
+      "ST-E-038"
+    ],
+    "CL-ST-E-045": [
+      "ST-E-045"
+    ]
+  },
+  "sequence": [
+    {
+      "id": "SEQ-activities",
+      "text": "Accept the ten activities of Horwitz et al. (2013), in the paper's order, as the curriculum (BG1).",
+      "context": "No Concord export is on this machine (docs/sims/evolution-readiness/inputs/STATE.json says ABSENT). The paper could not be fetched (BG21), so titles and order come from a web reading. Activities 1 to 10: The Virtual Greenhouse, The Virtual Field, Mystery Plant Adaptation, Changes in the Environment, Mystery Plant Mystery, The Virtual Ecosystem, Variations and Adaptations, Natural Selection, Predators and Prey, Experiment with Ecosystems."
+    },
+    {
+      "id": "SEQ-page-models",
+      "text": "Accept the page-to-model mapping: 21 pages, one model each (BG2; table in curriculum-provisional.json).",
+      "context": "Confidence is high everywhere except activity 3, whose two pages (a3p1 field-one-plant-one-sunlight, a3p2 field-one-plant-variation) are medium. Page ids are a<activity>p<ordinal>; the ordinal is the model's place in the upstream index, not a real page number."
+    },
+    {
+      "id": "SEQ-investigations",
+      "text": "Accept four investigations plus open exploration, one central question each (BG3; 023-PLANNING question 2).",
+      "context": "i1 Right plant, right place: a1p1, a1p2, a1p3, a5p1. i2 Parents and young: a2p1, a2p2, a3p1, a3p2, a5p2. i3 Eat and be eaten: a6p1, a6p2, a7p1, a7p2, a9p1. i4 When a place changes: a4p1, a4p2, a8p1, a8p2, a9p2. Open: a10p1, a10p2. The other choice was ten questions, one per activity."
+    },
+    {
+      "id": "SEQ-next-page",
+      "text": "Accept the 'Next page' order a1p1 → a9p2 (19 pages, the paper's order), with the two open pages a10p1 and a10p2 standing alone (K12).",
+      "context": "The question band changes as the pages move between investigations (for example a4p1 is i4, between i2's a3p2 and i1's a5p1)."
+    },
+    {
+      "id": "SEQ-left-out",
+      "text": "Leave the three models outside the sequence (dam-plants, hawk-rabbit-snow, hawk-rabbit-brown) without curriculum pages (BG4; 023-PLANNING question 5).",
+      "context": "They stay simulation pages, reachable by sim URL."
+    },
+    {
+      "id": "SEQ-final",
+      "text": "Accept the 21-page sequence as final: drop '(PROVISIONAL sequence; no Concord export)' from the curriculum title and mark curriculum-provisional.json final.",
+      "context": "apps/activity/src/curricula/evolution-readiness/index.ts erCurriculum.title. A later export can still be compared with node scripts/er-curriculum-reconcile.mjs. 'Final' means you accept the reconstruction, not that it matches Concord."
+    },
+    {
+      "id": "SEQ-id",
+      "text": "Keep the curriculum id evolution-readiness-000 (D1: 000 says Concord's sequence number is not known).",
+      "context": "A later number is a one-line change to ER_CURRICULUM_ID. Saved student records carry this id, so changing it after students use it splits their records."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-record-sheet",
+      "text": "May the applying session record your answers on this page as the sheet that approves each row (a file under docs/completion/ that names every approved row as 'row <id>:'), for every section, not only wording?",
+      "context": "Plan 026 set this rule for wording rows only (docs/completion/026-OWNER-ANSWERS-2026-12-10.md, your answer 'a; yes'). Statements, triads, claims and questions have their own approval fields (APPLY.md says which).",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-guards",
+      "text": "May the applying session change the plan 023 D3 guards (the scripts and tests that refuse any approved Evolution Readiness row) so approved rows pass?",
+      "context": "Plan 026 asked you this for wording alone, because the guards were your D3 rule. Approving statements, triads, questions and the rest needs the same kind of edit in those scripts and tests; APPLY.md names them.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-in-the-model",
+      "text": "Scope statements whose truth holds only in the model with 'In the model' / 'In this model' / 'in this field' (ST-E-010, 024, 036, 037, 038, 045 and PROP-E-R1, wording in their rows)?",
+      "context": "Real hares molt, real roots grow toward water, real trees live through winter, and real rabbits are not fussy about grass size. Wildfire has the precedent 'Every kind of vegetation in the model can burn.' Left as they are: ST-E-013, 016, 017, 026 (leaf and root size there means the seed pack's size, which the student sets). Say no to keep every statement as it is.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-bg9",
+      "text": "Keep claims the model settles with a faked mechanism (BG9): ST-E-028, 042, 043, 045, 046, 047, each flagged model-mechanism-differs?",
+      "context": "The faked mechanisms: the hawk catches a white rabbit on a coin flip (a9p1); the steered rabbit's death is scripted (a6p1); the model adds brown rabbits itself (a9p2); hidden population controls (a10p1). The real science is right for 028, 042, 043, 046. 045 and 047 are flagged in their rows. GAP-E-03 is the same question.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-run-over",
+      "text": "Count a run as over when the student pauses it, the model stops it, or the student resets it, so the statement card can come after a pause (BG28, BG43)?",
+      "context": "The situations reader counts a pause as closing a run; the live statement card waits for 'run completed'. On 14 of 24 recorded streams the reader's first card comes before any completed run, so the browser test presses Pause, then Reset. Yes keeps the reader's rule, and the card's rule must then be made to match (a code change). No means the card comes only after Reset or the model's own stop.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-drafts-guards",
+      "text": "When the questions and the page tours are approved, remove their drafts=1-only guards so they show without drafts=1 (BG40, BG44)?",
+      "context": "index.ts erQuestionsShownAt / ER_QUESTIONS_SHOWN and sims/evolution-readiness/scripts.ts hold them back today, because features/question.ts and features/tour-mount.ts do not read a curriculum's drafts list. Approval without removing these guards changes nothing a student sees.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-bg39",
+      "text": "Fix the question key mismatch so each context deck can end on its approved central question: allow the one-line edit to apps/activity/src/evidence/question.ts (accept i1 to i4 as question activities) and remove the a101 to a104 mapping (BG39)?",
+      "context": "Found while writing APPLY.md: features/context.ts resolveDeck looks up a deck's question by activity 'i1' to 'i4', but the questions member's rows carry 'a101' to 'a104' (curricula/evolution-readiness/index.ts ER_QUESTIONS_MEMBER). So no Evolution Readiness deck ever ends on its question, approved or not. Saying no leaves that, unless the applying session maps the deck keys to a101 to a104 inside the curriculum's own files (no shared edit), which also works.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-sign-wordings",
+      "text": "Keep the five sign wordings SW-E-030, 035, 036, 039, 043 rather than capturing the capitals G, E, L, B in a browser so the card wordings can be measured (BG42)?",
+      "context": "They exist only because the sign fit check has no width for those capitals. Each says the same as its statement, with the words in another order.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-prop-e-r1",
+      "text": "Enter PROP-E-R1 as a new statement now (ST-E-051, with a claim record, a reveal entry and pages), so triad TR-E-07 can be posed?",
+      "context": "TR-E-07 is the only triad on the life cycle (LP-E-C5), and nothing else in the bank is a rival of ST-E-010. Entering it is new authoring: about six stores and a reviewed statement. Recommended: not today. TR-E-07 stays refused by the poser and harms nothing. Its wording is in row PROP-E-R1 for later.",
+      "recommend": "no"
+    },
+    {
+      "id": "DEC-text-only-decks",
+      "text": "If the slide pictures are not ready, ship the five context decks text-only?",
+      "context": "All 16 slides have picture null. Without drafts=1 the '[needs picture]' placeholder is hidden (features/context.ts slideEl), so a student sees title and sentences only. Each deck's last card ('Our question') shows only once its central question is approved (features/context.ts resolveDeck), and even then only after the key mismatch of DEC-bg39 is fixed.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-state-layer",
+      "text": "Approve the claims although no reader yet computes the 14 that depend on population or trait mix (BG27, GAP-E-04)?",
+      "context": "Since 2026-12-10 the facts fold reads live model state (branch er-facts-state, not merged), but no claim reader uses it yet: ST-E-010, 012, 018, 020, 022, 023, 024, 030, 031, 035, 039, 040, 046 and 049 cannot be shown as seen in a student's runs until a reader is built. The words and truths do not depend on this.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-foxes",
+      "text": "Accept that no claim has foxes as a cause, so on a10p2 choosing the 'foxes' chip poses no fox claim first (EC9's failed line, BG43)?",
+      "context": "a10p1's model has no foxes; a10p2's does. Taking a kind away ('removed') does pose ST-E-049 first. A fox claim would be new authoring.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-reading-bar",
+      "text": "Keep grade 4 as the reader and the bar (at most 25 words and 118 characters; mean index at most 4.74) (BG5; 023-PLANNING question 3)?",
+      "context": "Every statement, question and wording row meets it (agent review; pedagogy-reading.mjs). Words such as species, offspring, extinct, environment, population, trait, predator, prey, evolve and adapt are kept out of our words.",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-bg8",
+      "text": "Keep the rule that our words never say one plant or animal 'evolves' or 'adapts', while the model's own messages (which say 'the plants could evolve') stay word for word (BG8)?",
+      "context": "The models' message strings are upstream's and are not changed (plan 023 section 4).",
+      "recommend": "yes"
+    },
+    {
+      "id": "DEC-learning-basis",
+      "text": "Accept the learning points as our reading of the paper (basis 'inferred'; the paper's text could not be saved, BG21), and leave out the project's offline classroom activities (BG11)?",
+      "context": "Once someone saves the paper's text, the learning points can be rebased word for word.",
+      "recommend": "yes"
+    }
+  ]
+}

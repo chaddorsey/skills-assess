@@ -1,0 +1,510 @@
+{
+ "read": "2026-12-10, after 23:56 UTC, by the orchestrator (Claude Fable 5.2) with the artifact database tool",
+ "source": "the owner's private review page https://claude.ai/artifact/Txy9G3jEXWrKHXE9Tpx5Ta (slug da5e1c8a-f804-4766-9b31-54e1877b89dd), collection answers; all 161 documents. Row wording: docs/pedagogy/review/evo-out-of-draft-2026-12-10/items.json and extra-sections.json. A document section--<id> with approve-unflagged approves every row of that section that has no flag, no custom choices and no answer of its own. Rows of sections 'real' (R-*) have no answer on the page: the owner's chat rule below governs them.",
+ "ownerInChat": "Approved the rest of the sign-off document. The documents and curriculum from the Concord site take precedence; in any cases where they augment or clarify, use the responses from that HTML page.",
+ "answers": {
+  "CQ-E-i1": {
+   "choice": "approve"
+  },
+  "CQ-E-i2": {
+   "choice": "approve"
+  },
+  "CQ-E-i3": {
+   "choice": "approve"
+  },
+  "CQ-E-i4": {
+   "choice": "approve"
+  },
+  "CQ-E-open": {
+   "choice": "approve"
+  },
+  "QV-dam": {
+   "choice": "approve"
+  },
+  "QV-foxes": {
+   "choice": "approve"
+  },
+  "QV-hawks": {
+   "choice": "approve"
+  },
+  "QV-mountain-height": {
+   "choice": "approve"
+  },
+  "QV-place": {
+   "choice": "approve"
+  },
+  "QV-plants": {
+   "choice": "approve"
+  },
+  "QV-rabbits": {
+   "choice": "approve"
+  },
+  "QV-rain": {
+   "choice": "approve"
+  },
+  "QV-removed": {
+   "choice": "approve"
+  },
+  "QV-seed-type": {
+   "choice": "approve"
+  },
+  "QV-speed": {
+   "choice": "approve"
+  },
+  "QV-steering": {
+   "choice": "approve"
+  },
+  "D-027-message-box": {
+   "choice": "yes"
+  },
+  "D-defaults": {
+   "choice": "yes"
+  },
+  "D-dock-overlap": {
+   "choice": "yes"
+  },
+  "D-fix-triads": {
+   "choice": "yes"
+  },
+  "D-graph": {
+   "choice": "yes"
+  },
+  "D-merge-027": {
+   "choice": "yes"
+  },
+  "D-opening-build": {
+   "choice": "yes"
+  },
+  "D-situations": {
+   "choice": "yes"
+  },
+  "D-change-my-mind": {
+   "choice": "no",
+   "note": "Keep this on the table for later on"
+  },
+  "D-dashboard": {
+   "choice": "first"
+  },
+  "D-fix-open-page": {
+   "choice": "both"
+  },
+  "D-ladder-fade": {
+   "choice": "after"
+  },
+  "D-modal-scope": {
+   "choice": "slides"
+  },
+  "D-opening-footage": {
+   "choice": "open"
+  },
+  "D-paused-card": {
+   "choice": "paused"
+  },
+  "D-picture-source": {
+   "choice": "photos"
+  },
+  "D-resources": {
+   "choice": "mine"
+  },
+  "D-opening-captions": {
+   "choice": "approve"
+  },
+  "D-opening-know": {
+   "choice": "approve"
+  },
+  "D-opening-wonder": {
+   "choice": "approve"
+  },
+  "DEC-bg39": {
+   "choice": "yes"
+  },
+  "DEC-bg8": {
+   "choice": "yes"
+  },
+  "DEC-bg9": {
+   "choice": "yes"
+  },
+  "DEC-drafts-guards": {
+   "choice": "yes"
+  },
+  "DEC-foxes": {
+   "choice": "yes"
+  },
+  "DEC-guards": {
+   "choice": "yes"
+  },
+  "DEC-in-the-model": {
+   "choice": "yes"
+  },
+  "DEC-learning-basis": {
+   "choice": "yes"
+  },
+  "DEC-prop-e-r1": {
+   "choice": "yes"
+  },
+  "DEC-reading-bar": {
+   "choice": "yes"
+  },
+  "DEC-record-sheet": {
+   "choice": "yes"
+  },
+  "DEC-run-over": {
+   "choice": "yes"
+  },
+  "DEC-sign-wordings": {
+   "choice": "yes"
+  },
+  "DEC-state-layer": {
+   "choice": "no",
+   "note": "I think a reader is being or has been built -- compute these."
+  },
+  "DEC-text-only-decks": {
+   "choice": "no"
+  },
+  "DL-OPV-1": {
+   "choice": "yes"
+  },
+  "DL-OPV-3": {
+   "choice": "yes"
+  },
+  "DL-OPV-5": {
+   "choice": "yes"
+  },
+  "DL-OPV-7": {
+   "choice": "yes"
+  },
+  "DL-PH-i1-1-1": {
+   "choice": "yes"
+  },
+  "DL-PH-i2-2-1": {
+   "choice": "yes"
+  },
+  "DL-PH-i2-2-2": {
+   "choice": "yes"
+  },
+  "DL-PH-i3-1-1": {
+   "choice": "yes"
+  },
+  "DL-PH-i3-1-2": {
+   "choice": "yes"
+  },
+  "DL-PH-i3-3-1": {
+   "choice": "yes"
+  },
+  "DL-PH-i3-3-2": {
+   "choice": "yes"
+  },
+  "DL-PH-i4-1-1": {
+   "choice": "yes"
+  },
+  "DL-PH-i4-1-2": {
+   "choice": "yes"
+  },
+  "DL-PH-i4-2-1": {
+   "choice": "yes"
+  },
+  "DL-PH-i4-2-2": {
+   "choice": "yes"
+  },
+  "PIC-i1-1": {
+   "choice": "approve"
+  },
+  "PIC-i1-2": {
+   "choice": "approve"
+  },
+  "PIC-i1-3": {
+   "choice": "approve"
+  },
+  "PIC-i1-4": {
+   "choice": "approve"
+  },
+  "PIC-i2-1": {
+   "choice": "approve"
+  },
+  "PIC-i2-2": {
+   "choice": "approve"
+  },
+  "PIC-i2-3": {
+   "choice": "approve"
+  },
+  "PIC-i3-1": {
+   "choice": "approve"
+  },
+  "PIC-i3-2": {
+   "choice": "approve"
+  },
+  "PIC-i3-3": {
+   "choice": "approve"
+  },
+  "PIC-i4-1": {
+   "choice": "approve"
+  },
+  "PIC-i4-2": {
+   "choice": "approve"
+  },
+  "PIC-i4-3-v2": {
+   "choice": "approve"
+  },
+  "PIC-open-1": {
+   "choice": "approve"
+  },
+  "PIC-open-2": {
+   "choice": "approve"
+  },
+  "PIC-open-3": {
+   "choice": "approve"
+  },
+  "PIC-i4-3": {
+   "choice": "reject"
+  },
+  "ST-E-001": {
+   "choice": "approve"
+  },
+  "ST-E-002": {
+   "choice": "approve"
+  },
+  "ST-E-003": {
+   "choice": "approve"
+  },
+  "ST-E-004": {
+   "choice": "approve"
+  },
+  "ST-E-005": {
+   "choice": "approve"
+  },
+  "ST-E-006": {
+   "choice": "approve"
+  },
+  "ST-E-007": {
+   "choice": "approve"
+  },
+  "ST-E-008": {
+   "choice": "approve"
+  },
+  "ST-E-009": {
+   "choice": "approve"
+  },
+  "ST-E-010": {
+   "choice": "edit",
+   "edit": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop."
+  },
+  "ST-E-011": {
+   "choice": "approve"
+  },
+  "ST-E-012": {
+   "choice": "approve"
+  },
+  "ST-E-013": {
+   "choice": "approve"
+  },
+  "ST-E-014": {
+   "choice": "approve"
+  },
+  "ST-E-015": {
+   "choice": "approve"
+  },
+  "ST-E-016": {
+   "choice": "approve"
+  },
+  "ST-E-017": {
+   "choice": "approve"
+  },
+  "ST-E-018": {
+   "choice": "approve"
+  },
+  "ST-E-019": {
+   "choice": "approve"
+  },
+  "ST-E-020": {
+   "choice": "approve"
+  },
+  "ST-E-021": {
+   "choice": "edit",
+   "edit": "When a place changes slowly, a kind of plant there can last. When it changes fast, the kind can die out."
+  },
+  "ST-E-022": {
+   "choice": "approve"
+  },
+  "ST-E-023": {
+   "choice": "approve"
+  },
+  "ST-E-024": {
+   "choice": "edit",
+   "edit": "In the model, no plant or animal changes its leaf size, roots or fur color. The group changes over many years."
+  },
+  "ST-E-025": {
+   "choice": "approve"
+  },
+  "ST-E-026": {
+   "choice": "approve"
+  },
+  "ST-E-027": {
+   "choice": "approve"
+  },
+  "ST-E-028": {
+   "choice": "approve"
+  },
+  "ST-E-029": {
+   "choice": "approve"
+  },
+  "ST-E-030": {
+   "choice": "approve"
+  },
+  "ST-E-031": {
+   "choice": "approve"
+  },
+  "ST-E-032": {
+   "choice": "approve"
+  },
+  "ST-E-033": {
+   "choice": "approve"
+  },
+  "ST-E-034": {
+   "choice": "approve"
+  },
+  "ST-E-035": {
+   "choice": "approve"
+  },
+  "ST-E-036": {
+   "choice": "edit",
+   "edit": "In this model, each rabbit eats only the grass that matches its size."
+  },
+  "ST-E-037": {
+   "choice": "edit",
+   "edit": "In this model, the biggest rabbit can eat all three kinds of grass."
+  },
+  "ST-E-038": {
+   "choice": "edit",
+   "edit": "In the model, a grass plant changes its roots when the water in the ground changes."
+  },
+  "ST-E-039": {
+   "choice": "approve"
+  },
+  "ST-E-040": {
+   "choice": "approve"
+  },
+  "ST-E-041": {
+   "choice": "reject"
+  },
+  "ST-E-042": {
+   "choice": "approve"
+  },
+  "ST-E-043": {
+   "choice": "approve"
+  },
+  "ST-E-044": {
+   "choice": "approve"
+  },
+  "ST-E-045": {
+   "choice": "edit",
+   "edit": "In the model, a white rabbit turns brown when the snow melts."
+  },
+  "ST-E-046": {
+   "choice": "approve"
+  },
+  "ST-E-047": {
+   "choice": "approve"
+  },
+  "ST-E-048": {
+   "choice": "approve"
+  },
+  "ST-E-049": {
+   "choice": "approve"
+  },
+  "ST-E-050": {
+   "choice": "approve"
+  },
+  "PROP-E-R1": {
+   "choice": "edit",
+   "edit": "The plants in this field live through the winter and make flowers again the next year."
+  },
+  "W-ST-outcome-trait-mix": {
+   "choice": "edit",
+   "edit": "the number of one size or color"
+  },
+  "CL-ST-E-021": {
+   "choice": "edit",
+   "edit": "reveal-evo.json ST-E-021: comparison \"runs\", minimumRuns 2 (one run with the mountains raised slowly, one fast); minimumRunsReason says so."
+  },
+  "DE-E-15": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-activities": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-final": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-id": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-left-out": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-next-page": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-page-models": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead."
+  },
+  "SEQ-investigations": {
+   "choice": "edit",
+   "edit": "Curriculum resources found -- use those instead. Also include an open exploration."
+  },
+  "TR-E-07": {
+   "choice": "approve"
+  },
+  "section--affordances": {
+   "choice": "approve-unflagged"
+  },
+  "section--claims": {
+   "choice": "approve-unflagged"
+  },
+  "section--context": {
+   "choice": "approve-unflagged"
+  },
+  "section--dependencies": {
+   "choice": "approve-unflagged"
+  },
+  "section--gaps": {
+   "choice": "approve-unflagged"
+  },
+  "section--glosses": {
+   "choice": "approve-unflagged"
+  },
+  "section--learning": {
+   "choice": "approve-unflagged"
+  },
+  "section--pictures": {
+   "choice": "approve-unflagged"
+  },
+  "section--plan": {
+   "choice": "approve-unflagged"
+  },
+  "section--question-words": {
+   "choice": "approve-unflagged"
+  },
+  "section--sequence": {
+   "choice": "approve-unflagged"
+  },
+  "section--situations": {
+   "choice": "approve-unflagged"
+  },
+  "section--starters": {
+   "choice": "approve-unflagged"
+  },
+  "section--triads": {
+   "choice": "approve-unflagged"
+  },
+  "section--wording": {
+   "choice": "approve-unflagged"
+  }
+ }
+}

@@ -1,0 +1,193 @@
+# Plan 028 — Evolution Readiness: out of draft, pictures, an opening, and parity with wildfire and flood
+
+Written 2026-12-10 by the orchestrator (Claude Fable 5.2) in `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main` at
+`9d9d44df`. This file governs the work it names. It was written from five read-only inventories made the same day;
+their findings are summarised here with the file that proves each. Nothing in it has been approved by the owner
+except where a line says so.
+
+## 1. What the owner asked (2026-12-10, in chat)
+
+1. Images and/or videos for all the modal pages of Evolution Readiness ("evo"): where it stands, and a plan to find or
+   build and incorporate them.
+2. Whether evo has an opening video and set of questions.
+3. What is left to bring evo to parity with the wildfire and flood feature set.
+4. What the owner must review, on an HTML page, so that evo is "out of draft completely".
+
+## 2. Where things stand (measured 2026-12-10 on `main` at `9d9d44df`)
+
+- **Modal pages.** The pages with a picture slot are the context slides: 5 decks, 16 slides, generated into
+  `apps/activity/src/curricula/evolution-readiness/context.ts` from
+  `docs/pedagogy/store/authored/scaffold-wording-evo.json` (`contextDecks`). **0 of 16 have a picture**; each has
+  `picture: null` and a `needsPicture` line naming the still it wants. Flood has 22 slides, all 22 with pictures
+  (`apps/activity/src/curricula/geo-flood-678/context.ts`, files in `apps/activity/public/context/flood/`, provenance in
+  `apps/activity/public/context/SOURCES.md`). The schema (`packages/contracts/src/context.ts`) has no video field. The
+  models' own message boxes (about 45 strings, `docs/completion/022-PLANNING.md` lines 358-456) have no picture slot.
+- **Opening.** Evo has none: no `opening` member, no clip, no know/wonder questions. `OPENING_IDS` in
+  `packages/contracts/src/opening.ts` is the closed list `["wildfire-opening","flood-opening"]`. Evo has 4 central
+  questions (`CQ-E-i1` to `CQ-E-i4`, `docs/pedagogy/store/authored/questions-evo.json`), all proposed. The "film" of
+  plans 025 and 026 is the replay viewer, not an opening.
+- **Draft state.** `ER_DRAFT_MEMBERS` (`apps/activity/src/curricula/evolution-readiness/index.ts:69`) lists all nine
+  content members: statements, triads, claims, wording, starters, glosses, situations, questions, context. Everything
+  shows only with `drafts=1`. One wording row is approved (`W16-film-time`).
+- **Not on `main`.** Branch `evolution-readiness-after-reset` (plan 027, 11 commits) is finished and unmerged; a trial
+  merge conflicts in `apps/activity/e2e/ec-evidence.spec.ts` and `docs/sims/README.md`. Its open question: whether the
+  shell should close an open model message box at Reset (the one model that replays 19 of 20 times).
+- **The main checkout cannot run evo.** `apps/activity/public/sim/` (git-ignored) has no `evolution-readiness` or `lab`
+  bundle here; built copies are in `/Users/chaddorsey/.hazbot-worktrees/evo-after-reset/apps/activity/public/sim/`.
+- **Parity gaps** (evidence in section 5): no defaults profile; 1 situation row against flood's about 14; no teacher
+  dashboard; Change my mind, the ladder, the fade and Hazbot on the open page are hard-wired to flood's tables; no
+  resource cards; the facts state layer reads nothing live (BG27); no evo browser spec for the notebook, the family,
+  context decks or next page; no browser run was ever made on the merged `main`.
+
+## 3. The owner's page
+
+`https://claude.ai/artifact/Txy9G3jEXWrKHXE9Tpx5Ta` (slug `da5e1c8a-f804-4766-9b31-54e1877b89dd`, private to the
+owner). Source: `docs/pedagogy/review/evo-out-of-draft-2026-12-10/page/` (`template.html`, `build-page.mjs`), rows from
+`../items.json` (built by `../build-items.mjs`) and `../extra-sections.json` (the decisions of section 4 below).
+Answers are read with the artifact database tools: collection `answers`, document id = row id, fields `choice`,
+`note`, `edit`, `at`. A document `section--<section id>` with `choice: "approve-unflagged"` approves every row of that
+section that has no flag, no custom choices and no answer of its own. How an approval is applied to the stores is in
+`docs/pedagogy/review/evo-out-of-draft-2026-12-10/APPLY.md`. An approval is entered only from an answer read from that
+collection; no agent marks anything approved on its own judgment.
+
+## 4. Decisions that are the owner's (row ids on the page)
+
+`D-merge-027`, `D-027-message-box`, `D-modal-scope`, `D-picture-source`, `D-opening-build`, `D-opening-footage`,
+`D-opening-captions`, `D-opening-know`, `D-opening-wonder`, `D-defaults`, `D-situations`, `D-dashboard`,
+`D-change-my-mind`, `D-ladder-fade`, `D-resources`, `D-graph`. A unit marked "needs D-…" does not start until that
+row is answered.
+
+## 5. Units
+
+Each unit works in its own worktree under `/Users/chaddorsey/.hazbot-worktrees/`, commits on its own branch, and
+writes `docs/completion/028-<unit>.md`. Nothing merges into `main` and nothing is pushed without the owner's word.
+The orchestrator verifies each unit by running its tests before reporting it done.
+
+**Wave 1 — started 2026-12-10, no decision needed**
+
+| Unit | Branch / worktree | What | Done when |
+|---|---|---|---|
+| PIC | `er-pictures` | A still for each of the 16 context slides, captured from our own redrawn models on the flood pattern (`apps/activity/e2e/cx1-capture.skip.ts`), files in `apps/activity/public/context/evolution-readiness/`, an alt row `W-CX-<slide>-alt` each (draft), a section in `apps/activity/public/context/SOURCES.md` | 16 slides have `picture` non-null in the generated `context.ts`; `node scripts/pedagogy-check.mjs` exits 0; one screenshot per deck in `docs/completion/028-PIC-shots/` |
+| FS | `er-facts-state` | BG27: the facts state reader (`apps/activity/src/sims/evolution-readiness/facts/state-read.ts`) reads `state` from ModelStarted/Stopped/Reset events | a test that failed before passes; `git diff --exit-code -- fixtures/` exits 0 or every change is explained |
+| BR | `er-specs` | A browser check of the notebook, family, context decks, next page, bring-here and arrival on evo pages; a spec for each that works; a diagnosis for each that does not | `docs/completion/028-BR.md` holds the table; each new spec passes twice through `tools/e2e/run-queue.sh` |
+| RV | (main checkout, new files only) | The review rows and `APPLY.md` | `items.json` exists; the page is republished with it |
+
+**Wave 2 — each waits on the row named**
+
+| Unit | Needs | What | Shared files (sequence these) |
+|---|---|---|---|
+| M27 | `D-merge-027` | Merge `evolution-readiness-after-reset` into `main`; with `D-027-message-box` = yes, the Reset fix and its queue run | `ec-evidence.spec.ts` (BR must not edit it) |
+| AP | the content sections of the page | Apply approvals per `APPLY.md`: statuses, regenerate tables, drop approved members from `ER_DRAFT_MEMBERS`, update the tests that pin the draft state | the evo wording store; `index.ts` |
+| OP | `D-opening-build`, `-footage`, `-captions`, `-know`, `-wonder` | `evo-opening.mp4` and poster in `apps/activity/public/opening/` with a SOURCES table; `EVO_OPENING` and the id in `packages/contracts/src/opening.ts`; `opening:` on the evo curriculum; the pinned tests (`curricula/curricula.test.ts`) | `opening.ts`, `index.ts`, `capabilities.test.ts` |
+| DF | `D-defaults`, after AP | An evo entry in `apps/activity/src/defaults.ts` | `capabilities.test.ts` |
+| SI | `D-situations`, after PIC (same wording store) | Evo situation rows on flood's pattern (first run, display, suggest, revisit, question, triad) in `curricula/evolution-readiness/situations.ts` and `engine/external/er-situations-reader.ts`, with draft words that return to the page | the evo wording store |
+| DB | `D-dashboard` | Evo in `DASHBOARD_SIMS` (`reporting/dashboard/pipeline.ts:35`), `model.ts`, `view.ts`; first version shows what the extractor produces now | reporting only |
+
+**Wave 3 — after SI, each waits on its row**: Change my mind for evo (`D-change-my-mind`; `features/change-my-mind.ts:357`
+refuses any table but `FLOOD_STATEMENTS`), the ladder and the fade (`D-ladder-fade`), Hazbot on the open page
+(`engine/external/open-hazbot.ts:38`), resource cards (`D-resources`), Hazbot opening the graph (`D-graph`), and the
+shared-code workarounds BG39, BG40, BG44. Every unit that edits code flood uses re-checks flood's pins (replay sha1
+and H2 in `docs/completion/023-FINAL.md`).
+
+**Found by unit FS (2026-12-10; `docs/completion/028-FS.md` on branch `er-facts-state`, head `da49eec7`; the
+orchestrator re-ran the facts tests there: 7 files, 57 passed, `tsc` exit 0).** The facts fold now reads live state,
+but nothing uses it yet: 14 of the 44 claims in `EVO_CLAIM_MAP` read `population` or `trait-mix` (ST-E-010, 012, 018,
+020, 022, 023, 024, 030, 031, 035, 039, 040, 046, 049) and no reader computes those; the only evo experience reader
+is `EXP-E-ran`. A unit **CR** (claim readers for population and trait mix) belongs in wave 2, before SI, and edits
+shared claims code (`claims/runs.ts`, `claims/state.ts`, `claims/experiences.ts`), so it re-checks flood's pins. FS's
+test entries are hand-built in the shell's shape; no fixture recorded after plan 025 RP8 is on disk.
+
+**Found by unit BR (2026-12-10; `docs/completion/028-BR.md` on branch `er-specs`, head `f6171883`; queue summaries
+there: the six existing evo specs pass unedited on the merged tree, 30 tests; four new specs `ec-notebook`,
+`ec-context`, `ec-nextpage`, `ec-arrival` pass twice).** Works on evo: notebook, claim cards, context decks (the deck
+mounts alone with no opening), next page, arrival. Broken, each a unit **FX** item waiting on its row:
+- Triads (`D-fix-triads`): with `triads=1` no triad is posed and the statement card stops too;
+  `apps/activity/src/features/flood-statement.ts` lines 592, 741, 812 hard-code `FLOOD_TRIAD_STATEMENTS`. Fix: an
+  optional `statements.triadTable`, read `?? FLOOD_TRIAD_STATEMENTS`. Rejected: `table === FLOOD_STATEMENTS ? …`,
+  because the Lab's table is `LAB_STATEMENTS` and its triads would change.
+- Open page (`D-fix-open-page`): a10p1 with `notebook=1` throws `scaffoldWords: no wording row W-CQ-bring-here`
+  (main.ts:345 → flood-words.ts:124); everything mounted after that line is missing. Fix: a draft row in the evo
+  wording store (after PIC, same file), optionally a guard at flood-words.ts:124.
+- A paused run's saved card says "Still running" (`saved-runs.ts:131`) (`D-paused-card`).
+- The docked claim card covers the page title and the top box's sun marker on evo pages (`D-dock-overlap`).
+- Not looked into: `facts=1` is refused on every evo page ("not of flood's record-fold shape"); on a2p1 without the
+  notebook the words box is cut off.
+
+**Found by unit TE (2026-12-10; `docs/completion/028-TE.md` on branch `er-teacher`, head `0dd199ee`).** The owner
+gave the source in chat ("The Evolution Readiness activities are at https://learn.concord.org/evolution. There is a
+full Teacher Edition as well."), which the orchestrator took as lifting plan 023's R1 for anonymous, read-only
+reading. Now on that branch: the ten real activities (`docs/sims/evolution-readiness/inputs/concord-activity-*.json`,
+ids 8221, 8222, 8228, 8234, 8248, 8249, 8250, 8254, 8255, 8256; 85 pages, 21 model embeds, 103 questions, 168 Teacher
+Edition items), 21 teacher documents as text, `RECONCILE.md`, `TEACHER-EDITION.md`, `PAGES.md`. Results: of our 49
+statements 40 agree, 7 agree with a doubt (ST-E-010, 018, 022, 038, 040, 044, 047), 2 are not covered (045, 050),
+0 contradicted. Reconcile: same 16, moved 3, missing 2 (a1p2, a4p2), new 2. The real unit has no investigations (10
+activities in order, each with a discovery question), 35 reading pages we do not show, and opens with a read-aloud
+book, not a video. One script test fails on that branch by design
+(`scripts/er-curriculum-reconcile.test.mjs:40`: `STATE.json` is now PRESENT while `curriculum-provisional.json` is
+not `FROM-EXPORT`); it is fixed by the unit that rebuilds the sequence. The owner's choices are rows `R-structure`,
+`R-pages`, `R-grass-words`, `R-need-language`, `R-opening`, `R-resource-cards`, `R-learning-points`, `R-vocabulary`,
+`R-tests` on the page; a unit **SQ** (rebuild the sequence from the export) waits on `R-structure` and `R-pages` and
+must land before AP applies the sequence, question and context sections. The pre- and post-test need a signed-in
+teacher: the owner exports them to `docs/sims/evolution-readiness/inputs/concord-assessment-<n>.json`.
+
+**PIC, after the owner's review:** 15 stills approved, i4-3 retaken as a pair (`er-pictures` head `f3443a8c`; row
+`PIC-i4-3-v2`). The alt rows stay draft: the D3 guard (`evoOwnerApproval`) needs a sheet naming each row as
+`row <id>:`; unit AP writes that sheet from the page's answers (`DEC-record-sheet` = yes) and flips them.
+
+## 6. Rejected, with the reason
+
+- **Copying the original Concord images.** Plan 022 K12 forbids it; none is on disk (`upstream/` holds no evo clone).
+- **Generated illustrations.** No key or tooling is configured, any use is new spending, and they would not match
+  the flat style of our art.
+- **Pictures in the model message boxes**, unless `D-modal-scope` says otherwise: no slot exists; it needs a new
+  upstream patch.
+- **A video in a context slide.** The slide schema has no video field; the opening is where a clip goes.
+
+## 7. Bail out and report — do not decide
+
+Any spending; any push or deploy; a merge into `main`; marking anything approved without an answer read from the
+page; a change that moves wildfire's or flood's pins; downloading media without `D-picture-source` or
+`D-opening-footage` allowing it.
+
+## 8. After the owner's full review (2026-12-10, about 23:56 UTC)
+
+**The record.** All 161 answers are in `docs/pedagogy/review/answers-2026-12-10-evo/responses.json` (uncommitted in
+the main checkout until unit INT commits it). Every content section is answered. The rows of section "real" (`R-*`)
+were not answered on the page; the owner ruled in chat instead: *"Approved the rest of the sign-off document. The
+documents and curriculum from the Concord site take precedence; in any cases where they augment or clarify, use the
+responses from that HTML page."* The seven `SEQ-*` rows read "Curriculum resources found -- use those instead", and
+`SEQ-investigations` adds "Also include an open exploration."
+
+**How the orchestrator reads that rule (its interpretation; where a line below is wrong, the owner corrects it):**
+1. `R-structure`, `R-pages`: the page sequence, order, titles and page set are the real unit's (the ten activities in
+   `docs/sims/evolution-readiness/inputs/concord-activity-*.json` and `ACTIVITY-ORDER.json` on branch `er-teacher`):
+   drop a1p2 and a4p2, add the second uses of `three-sunlight` and `super-model-foxes-open`, move
+   `field-one-plant-one-sunlight` to open "Changes in the Environment". An open exploration stays (the real activity
+   10, "Experiment with Ecosystems", with its free-play page).
+2. The four central questions `CQ-E-i1`…`i4` and `CQ-E-open` were approved on the page after the real materials were
+   on it, so they stand as the owner's additions. They stay attached to the same model pages they were approved for;
+   "investigation" survives only as the name of a question's group of pages, not as the order of the unit. The five
+   intro decks stay with their question and mount on the first page, in the real order, of that group.
+3. `R-grass-words`: the real texts say short, medium and tall grass and never grass roots. ST-E-038 (edited by the
+   owner to "In the model, a grass plant changes its roots when the water in the ground changes.") and ST-E-040
+   (approved as drafted) are applied as answered; a reworded form using the real terms is drafted and returned to
+   the owner as two new rows. Not applied silently.
+4. `R-need-language`: ST-E-018 and ST-E-022 were approved as drafted with the flag in view; they stay false.
+5. `R-opening`: the owner approved the four clips for download after the row was on the page; the clip and the
+   approved captions and know/wonder questions stand. The real wonder questions are not used.
+6. `R-resource-cards`, `R-vocabulary`, `R-learning-points`: drafted from the real materials (unit RC); the drafts
+   return to the owner. `D-resources` = "mine" is met by these materials.
+7. `DEC-state-layer` = no ("compute these"): unit CR. `DEC-prop-e-r1` = yes: PROP-E-R1 is entered as ST-E-051 with
+   the owner's wording. `DEC-text-only-decks` = no: decks ship with their pictures.
+
+**Units from here.** All on an integration branch `er-028` (worktree `/Users/chaddorsey/.hazbot-worktrees/er-028`),
+never on `main` directly; the merge of `er-028` into `main` is the owner's word.
+- **INT**: `er-028` from `main`; merge `er-facts-state`, `er-specs`, `er-question-key`, `er-pictures`, `er-opening`,
+  `er-dashboard`, `er-teacher`, and later `er-fixes`, `er-nudges`, `er-graph`, `er-media`, `er-cards` and (once unit
+  M27 has landed it on `main`) `main` itself; commit the answers record; gates N and F green after each merge.
+- **MEDIA** (`er-media`): download exactly the files answered yes (`DL-OPV-1, 3, 5, 7`; `DL-PH-i1-1-1, i2-2-1,
+  i2-2-2, i3-1-1, i3-1-2, i3-3-1, i3-3-2, i4-1-1, i4-1-2, i4-2-1, i4-2-2`), build `evo-opening.mp4` and its poster,
+  add photos beside the stills, SOURCES tables, credits.
+- **RC** (`er-cards`): resource cards, glosses and learning points drafted from the real materials; review rows.
+- **SQ** (on `er-028`, after INT's first pass): rebuild the sequence from the export per point 1 and 2.
+- **AP** (on `er-028`, after SQ): apply the answers per `APPLY.md`; then **DF** (defaults profile, `D-defaults`).
