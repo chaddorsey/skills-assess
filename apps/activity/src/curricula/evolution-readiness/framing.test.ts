@@ -10,7 +10,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveDeck } from "../../features/context";
 import { approvedCaptions, captionPlacement, captionedTours } from "../../features/tour-captions";
-import { erScriptsAt } from "../../sims/evolution-readiness/scripts";
+import { erScripts } from "../../sims/evolution-readiness/scripts";
 import { ER_CONTEXT, ER_CONTEXT_DECKS, ER_FRAMING } from "./context";
 import { erCurriculum } from "./index";
 
@@ -76,7 +76,7 @@ describe("plan 028 LO: the real pages' prompts as evo framing rows", () => {
   });
 
   it("captions: each at a control its page's tour rings; none is shown while every row is a draft, so every tour is byte-identical", () => {
-    const scripts = erScriptsAt("?drafts=1");
+    const scripts = erScripts;
     for (const [page, list] of Object.entries(ER_FRAMING.tourCaptions)) {
       const text = scripts[`tour-${page}`]!;
       expect([page, captionPlacement(text, list).notRung]).toEqual([page, []]);
@@ -88,7 +88,7 @@ describe("plan 028 LO: the real pages' prompts as evo framing rows", () => {
   });
 
   it("once a caption row is approved (simulated here; only the owner's mark does it), its line follows the first ring of its control", () => {
-    const scripts = erScriptsAt(null);
+    const scripts = erScripts;
     const approved = { ...ER_CONTEXT, wording: ER_CONTEXT.wording.map((r) => (r.id === "W-FR-E-a8p4-cap-dam" ? { ...r, status: "approved" as const } : r)) };
     const out = captionedTours(scripts, approved);
     const lines = out.scripts["tour-a8p4"]!.split("\n");
