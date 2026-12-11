@@ -41,6 +41,10 @@ const FRAME_PATH = "/sim/flooding-model/index.html";
 // bounds are 2 minutes each and no test can sit for hours.
 const LOAD_MS = 120_000;
 const RUN_MS = 120_000;
+// BR4 (named edit; were LOAD_MS + 60 s, LOAD_MS + RUN_MS + 120 s, LOAD_MS + 3 RUN_MS + 300 s = 13 min, LOAD_MS + 2 RUN_MS
+// + 120 s): every test is held to a hard 5 minutes, the limit for any browser test on this machine (an arc-walk that
+// hung for over two hours blocked every session's queue; 030-BR.md). br3b ran all five tests in 5.5 min together.
+const TEST_MS = 300_000;
 // Round 4: flood's top-ranked row IF-5; APPROVED by the owner ("Owner's answers on round 4"), so drafts=1 is not needed.
 // BR (named edit, after the merge of main 500903c8): the a1p7 URLs carry opening=0, since plan 028 OG shows the opening
 // by default on a family's first activity page with the profile on (docs/completion/028-OG.md), as ec-defaults does.
@@ -50,7 +54,8 @@ const RUN_MS = 120_000;
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
 // BR2 (named edit; was 030-BR-shots/, kept as BR's record): this unit's pictures.
-const SHOTS = new URL("../../../docs/completion/030-BR3-shots/", import.meta.url);
+// BR4 (named edit; was 030-BR3-shots/, kept as BR3's record): this unit's pictures.
+const SHOTS = new URL("../../../docs/completion/030-BR4-shots/", import.meta.url);
 const shot = async (page: Page, name: string) => {
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: new URL(name, SHOTS).pathname });
@@ -115,7 +120,7 @@ test.use({ viewport: { width: 1440, height: 900 } });
 // Round 3: IF-4 is authored, so intro=1 (with drafts=1) mounts on flood; on a2p6, past the two-page scope, nothing of the
 // sequence is decided after a run (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later").
 test("it1 a1p7: intro=1 mounts with flood's rows (IF-5 first)", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 60_000);
+  test.setTimeout(TEST_MS);
   await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0&intro=1");
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
@@ -123,7 +128,7 @@ test("it1 a1p7: intro=1 mounts with flood's rows (IF-5 first)", async ({ page })
 });
 
 test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", async ({ page }) => {
-  test.setTimeout(LOAD_MS + RUN_MS + 120_000);
+  test.setTimeout(TEST_MS);
   await page.goto("/?sim=flooding-model&page=a2p6&defaults=on&intro=1");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
@@ -141,7 +146,7 @@ test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", as
 });
 
 test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (IF-5, two Long storms)", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 3 * RUN_MS + 300_000);
+  test.setTimeout(TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0&intro=1");
@@ -246,7 +251,7 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
 // BR: with intro off (flood's profile, no intro=1) none of the sequence happens on a1p7: after two Long runs no R-intro
 // decision, no point at the save button, no intro signs.
 test("it1 a1p7 with intro off: two runs, nothing of the intro sequence", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 2 * RUN_MS + 120_000);
+  test.setTimeout(TEST_MS);
   await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
@@ -268,7 +273,7 @@ test("it1 a1p7 with intro off: two runs, nothing of the intro sequence", async (
 
 // BR: Evolution Readiness (on its real curriculum since the merge of main) has no intro rows: intro=1 is refused, stated.
 test("it1 evo a1p3: intro=1 is refused with a stated reason", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 60_000);
+  test.setTimeout(TEST_MS);
   await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&intro=1");
   await page.waitForFunction(() => typeof (window as any).__hazbot?.introRefused === "string", undefined, { timeout: LOAD_MS, polling: 1000 });
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused)).toMatch(/^intro=1 is refused: the curriculum "evolution-readiness[^"]*" has no intro triads \(K18\)/);

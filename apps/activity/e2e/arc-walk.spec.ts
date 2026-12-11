@@ -17,6 +17,12 @@
 // the spec cannot fix: in four Heavy/Long runs on a2p6 no statement card was posed, so there was nothing to answer and
 // no adapt point (docs/completion/030-BR.md).
 // BR2: pictures to docs/completion/030-BR2-shots/.
+// BR4 (named edit; the owner's BR3-adapt-cmm "count", docs/completion/030-BR4.md): on a2p6 run 2's moment of ST-F-010
+// (a misconception) opens a "Change my mind" session in place of its card (030-BR3.md). The walk now answers that session
+// the way a student would: it saves the run, attaches it, sends, and closes. The session then writes ONE disagree citing
+// that run, which is the adapt rule's first answer. Run 4's moment brings ST-F-010's card back (R-revisit, after the
+// revisit spacing), the walk agrees citing run 4, and the point at "Test this" follows. The wait for a card or a session
+// after each run is 30 s (the quiet interval is 20 s after the run's end). Pictures to docs/completion/030-BR4-shots/.
 import { mkdirSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -27,7 +33,7 @@ const TEST_MS = 300_000;
 const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const RUN_POLL_MS = 75_000;
-const SHOTS = new URL("../../../docs/completion/030-BR3-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-BR4-shots/", import.meta.url);
 const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : ""}`;
 const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 
@@ -125,13 +131,33 @@ test("arc page 3 (a2p6, stage 2): an answered statement shown again and re-answe
     const agree = page.getByTestId("statement-card").getByTestId("statement-agree");
     return (await agree.isVisible().catch(() => false)) && (await agree.isEnabled().catch(() => false));
   };
+  const sessionShown = async () => page.getByTestId("cmm-panel").isVisible().catch(() => false);
+  // BR4: answer an open "Change my mind" session citing the run just made: save it, attach it, Send, Close (bounded).
+  const answerSession = async (): Promise<string> => {
+    const save = page.getByTestId("saved-runs-save-run");
+    const savedBefore = (await record(page)).filter((e) => e.kind === "saved").length;
+    await clickCentre(page, save);
+    await expect.poll(async () => (await record(page)).filter((e) => e.kind === "saved").length, { timeout: STEP_MS }).toBe(savedBefore + 1);
+    const item = (await record(page)).filter((e) => e.kind === "saved").at(-1)!.item as string;
+    await page.getByTestId("cmm-attach-open").click({ timeout: STEP_MS });
+    await page.locator(`[data-testid="cmm-picker-check"][data-item="${item}"]`).check({ timeout: STEP_MS });
+    await page.getByTestId("cmm-picker-attach").click({ timeout: STEP_MS });
+    await page.getByTestId("cmm-send").click({ timeout: STEP_MS });
+    await page.screenshot({ path: new URL("09-cmm-session-answered.png", SHOTS).pathname });
+    // The rule responder answers a run with another move (reconsider or not-yet), so the panel is still up; Close ends it.
+    const close = page.getByTestId("cmm-close");
+    if (await close.isVisible().catch(() => false)) await close.click({ timeout: STEP_MS });
+    await expect(page.getByTestId("cmm-panel")).toHaveCount(0, { timeout: 30_000 });
+    const answer = (await record(page)).filter((e) => e.kind === "statement" && e.response !== null).at(-1);
+    return `session ${answer?.statementId ?? "none"} ${answer?.response ?? ""} citing ${JSON.stringify(answer?.evidence ?? [])}`;
+  };
   for (let k = 0; k < waters.length; k++) {
     if ((await pointsSince(page, enter)).includes("page:test-this")) break;
     await runToEnd(page, sim, "Heavy", "Long", waters[k]);
-    await expect.poll(agreeShown, { timeout: 35_000, intervals: [1000] }).toBe(true).catch(() => undefined);
-    note(`run ${k + 1}: answer`, await agreeOnCard(page));
+    await expect.poll(async () => (await agreeShown()) || (await sessionShown()), { timeout: 30_000, intervals: [1000] }).toBe(true).catch(() => undefined);
+    note(`run ${k + 1}: answer`, (await sessionShown()) ? await answerSession() : await agreeOnCard(page));
     if (k >= 3) await expect.poll(async () => pointsSince(page, enter), { timeout: 30_000, intervals: [1000] }).toContain("page:test-this").catch(() => undefined);
-    note(`run ${k + 1}: decisions`, (await decisions(page)).filter((d) => /^R-(card|revisit|adapt|triad|intro)/.test(d)));
+    note(`run ${k + 1}: decisions`, (await decisions(page)).filter((d) => /^R-(card|revisit|adapt|triad|intro|prove)/.test(d)));
     note(`run ${k + 1}: points`, await pointsSince(page, enter));
   }
   await page.screenshot({ path: new URL("10-adapt-page3-end.png", SHOTS).pathname });
