@@ -191,8 +191,6 @@ export interface FloodSituationsSourceStatus {
 export interface FloodSituationsSource {
   status(): FloodSituationsSourceStatus;
   decisions(): readonly FloodSourceDecision[];
-  // Plan 030 BR3 (diagnosis; read-only): the pending candidates and the gate each waits on.
-  gates(): unknown;
   dispose(): void;
 }
 
@@ -361,8 +359,6 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
       pending: scaffold.pending().length,
     }),
     decisions: () => JSON.parse(JSON.stringify(log)) as FloodSourceDecision[],
-    // Plan 030 BR3 (diagnosis; read-only): per pending candidate, the gate it waits on, and the clock now.
-    gates: () => JSON.parse(JSON.stringify({ now: opts.now(), nextDue: scaffold.nextDue(), pending: scaffold.gates() })) as unknown,
     dispose() {
       unsubscribe();
       cancel?.();

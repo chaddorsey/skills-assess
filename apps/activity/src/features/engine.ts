@@ -904,8 +904,6 @@ function mountFloodSituations(
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
     decisions: () => source.decisions(),
     status: () => plain({ source: "situations", ...source.status() }),
-    // Plan 030 BR3 (diagnosis; read-only): per pending candidate, the gate it waits on (flood-scheduler.ts gates).
-    gates: () => source.gates(),
     // Plan 018, L2: only with flood-ladder=1.
     ...(ladder ? { ladder: () => external.ladder() } : {}),
   };
