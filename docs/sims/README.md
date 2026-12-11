@@ -178,3 +178,118 @@ differ, this section is the current state for that branch.
 | Pinned references, not simulations | `lab-interactives-site` (`d1942de`), `lab-framework` (`concord-consortium/lab`, `79ef76b`) | In the lock, cloned on demand; `build-sim` refuses them as it refuses `coachmarks` |
 | Inventory, licences, curriculum | `docs/sims/lab/INVENTORY.md` (section 2: licences), `docs/sims/lab/CURRICULUM.md` | Written |
 | Adapter | `apps/activity/src/sims/lab/` (`?sim=lab&page=a2p5` or `a3p2`) | Pages, empty vocabulary, layout; no run lifecycle yet (unit L1) |
+
+## State after plan 022 (added 2026-12-09)
+
+Plan 022 (`docs/plans/2026-12-09-022-feat-evolution-readiness-sims-plan.md`, branch `evolution-readiness`) added the
+Evolution Readiness simulations: 24 incarnations (model pages) of one upstream repository. Where this section and an
+older one differ, this section is the current state for that branch.
+
+| What | Path | State on 2026-12-09 |
+|---|---|---|
+| Registry key | `evolution-readiness` (`ER_KEY` in `packages/contracts/src/sims/evolution-readiness.ts`; adapter `apps/activity/src/sims/evolution-readiness/adapter.ts`, pages `pages.json`, one per incarnation, `?sim=evolution-readiness&model=<id>`) | Registered before `lab`. Frozen interface: 24 incarnation ids, 12 events (`ER_EVENTS`), anchors, regions, graph series |
+| Lock entries | `upstream.lock.json`: `evolution-readiness` (`concord-consortium/populations-models`, `867018e52db0fbb886c4e8dc91b96006390d94c6`, built) and `populations-js` (`concord-consortium/populations.js`, `604c76a026d185f57f4151dce77db85dc4061508`, a reference only: no patches, not built) | Pinned. Cloned on demand into `upstream/evolution-readiness/` |
+| Patch series | `patches/evolution-readiness/` (4 since 2026-12-10, when `0004-rabbit-arrow-move.patch` fixed the steered rabbit models' arrow press; patched HEAD `7aa3c86aa1ec838da24beac4142c51866a7515e3`; was 3 at `3a035201093a679076fad25cb6ef3052e15519f9`; see `patches/README.md`) | `0001-no-own-logging.patch` removes the dam models' own iframe-phone `log` posts so the shell logs every incarnation with one vocabulary; `0002-redrawn-organisms.patch` points every organism image, scale, anchor, animation and add-button picture at our art (species files and the models' `imagePath` / `preload` lines); `0003-redrawn-environments.patch` does the same for backgrounds (environment files' `imgPath` / `winterImgPath`, the models' `preload`, `setBackground` and `_updateMountains` paths). `vendor.js` is never patched; no trait, def, rule, season or barrier changes |
+| Shell | `apps/activity/src/sims/evolution-readiness/shell/` | Our page around the unmodified upstream library: markup and styles (`shell.js`, `markup.js`, `shell.css`, `tokens.css`), the event log (`log.js`), the seed (`random.js`), the state hook `window.hazbotRun` (`run.js`), the redrawn charts and `window.hazbotGraph` (`charts.js`, `charts.css`, `charts-tokens.css`) and the sprite animation (`motion.js`). Bundle: `npm run build:sim -- evolution-readiness`; it copies nothing from the clone's `interactives/assets/` |
+| Art | `assets/evolution-readiness/` | `art/` (SVG sources and `art.json`, the list of art ids), generator `scripts/er-art.mjs`, `sprites/` (rendered PNGs, atlases and `sprites.json`, committed), `icons/` (12 SVG icons). Contact sheets: `scripts/er-sheets.mjs`; the owner's before/after page and the sheets: `docs/completion/022-sheets/index.html` |
+| Inventory and unit notes | `docs/sims/evolution-readiness/INVENTORY.md`, `docs/completion/022-ER0.md` ... `022-ER9.md` | Written |
+
+**Absent by decision (plan K11; each is an optional adapter member left absent, never stubbed):** saved runs and exact
+replay (`runCapture`, `runRecord`, `hazbotReplay`: three incarnations are driven by the pointer or keyboard in real time
+and a record format for 24 incarnations is a product decision; the seed, the state hook and the digests are the base a
+later plan needs); graph control and highlight (no panel to open, no per-cell hook); view control (2D, fixed view);
+predicates, engine, facts, curriculum, statements, tours and starter vocabulary (the parallel session's, plan section 6).
+
+**Left open for the owner:** seven incarnations are marked `reproducible: false` in `incarnations.json`
+(`rabbit-controllable`, `rabbit-controllable-multi`, `hawk-controllable`, `grass-rabbits-variation`,
+`dam-plants-rabbits-reverse`, `hawk-rabbit-snow`, `hawk-rabbit-brown`): each model's `window.onload` places its
+starting agents with draws that K9 leaves to the browser's own `Math.random` (`docs/completion/022-ER3.md`; plan
+section 13, "after ER3"). Drawing from the model's generator while `window.onload` runs would very likely fix it with
+no patch and no model change, but that is a fourth context added to K9's three, and K9 is a decision.
+
+## State after plan 023 (added 2026-12-09)
+
+Plan 023 (`docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md`, branch
+`evolution-readiness-curriculum`, which holds plan 022's branch merged at `ce5e2194`) added the Evolution Readiness
+**curriculum** on the wildfire and flood pattern. Everything it wrote is **PROPOSED, NOT APPROVED** and the page
+sequence is **PROVISIONAL** (no Concord export is on this machine: `docs/sims/evolution-readiness/inputs/STATE.json`
+says `ABSENT`). Nothing is merged into `main`. The owner's page is `docs/completion/023-review/index.html`; the close
+is `docs/completion/023-FINAL.md`.
+
+| What | Path | State on 2026-12-09 |
+|---|---|---|
+| Pages | `apps/activity/src/sims/evolution-readiness/pages.json` (45: plan 022's 24 model pages, then 21 curriculum pages `a1p1` … `a10p2`); table `packages/contracts/src/sims/evolution-readiness-page-table.ts`; sequence `docs/sims/evolution-readiness/curriculum-provisional.json` (10 activities, four investigations `i1` … `i4`, open exploration on `a10p1`, `a10p2`) | Reconstructed from the published paper's activity list; `node scripts/er-curriculum-reconcile.mjs` diffs it against an export placed in `inputs/` |
+| Curriculum object | `apps/activity/src/curricula/evolution-readiness/index.ts` (`evolution-readiness-000`), attached to the adapter through `sims/evolution-readiness/curriculum-members.ts` | Members: pages, statements (49), triads (26), claims (44, reading `er-fold`), wording, starters, glosses (none), questions (4; keyed `a101` … `a104`, plan 023 BG39), context, situations (one row). Every content member is in `drafts`: shown only with `drafts=1`. The questions member and the page tours are present only when the address carries `drafts=1` (BG40, BG44) |
+| Authored stores | `docs/pedagogy/store/authored/*-evo.json`, `lesson-evolution-readiness.json`, `docs/pedagogy/store/proposed-statements-evo.json` | Generated tables are files of their own in `packages/contracts/src/` (`statements/evolution.ts`, `questions-evo.ts`, `scaffold-words-evo.ts`, `question-variables-evo.ts`, `triads-evo.ts`, `sign-wordings-evo.ts`, `claims/claim-map-evo.ts`, `claim-paths-evo.ts`, `claim-affordances-evo.ts`); no flood, wildfire, Connected Bio or Lab table changed (checked by `scripts/er-additive.test.mjs` until the merge into `main`, then retired) |
+| Facts | `apps/activity/src/sims/evolution-readiness/facts/` (fold over the event stream), streams in `apps/activity/src/curricula/evolution-readiness/streams/` | Tested on plan 022's three captured streams unedited and on 21 synthetic ones |
+| Situations reader | `apps/activity/src/engine/external/er-situations-reader.ts` | One statement card each time a run closes. The reader counts a pause as closing a run; the live card waits for a completed run (plan 023 BG43) |
+| Reporting | `apps/activity/src/sims/evolution-readiness/reporting/` | Records are extracted and scored; not in the teacher dashboard, not weighed or replayed (plan 023 section 4, BG36) |
+| Review URL | `/?sim=evolution-readiness&page=<id>&drafts=1&…` (the 21 URLs are on the owner's page) | No defaults profile (D15): the URL carries every switch |
+| Browser specs | `apps/activity/e2e/ec-{pages,question,statements,open,tours}.spec.ts` | Run only through `tools/e2e/run-queue.sh`; results in `docs/completion/023-FINAL.md` |
+
+**Not built, by decision (plan 023 section 4):** an engine, the opening, resource cards, the ladder, `openPages`,
+companions, a defaults profile, Teacher Edition stores, the dashboard registration, curriculum pages for `dam-plants`,
+`hawk-rabbit-snow` and `hawk-rabbit-brown`.
+
+## State after plan 025 (added 2026-12-10)
+
+Plan 025 (`docs/plans/2026-12-10-025-feat-evolution-readiness-replay-and-saved-runs-plan.md`, branch
+`evolution-readiness-replay`, made from `main` at `88e78e345b57068129e0d7627a4817b81aec88ed`) gave Evolution Readiness
+exact replay and saved runs. **This section supersedes the "Absent by decision" paragraph of "State after plan 022"
+about saved runs and exact replay (`runCapture`, `runRecord`, `hazbotReplay`): all three now exist.** The close is
+`docs/completion/025-FINAL.md`; each unit's note is `docs/completion/025-RP0.md` ... `025-RP9.md`. All new
+student-facing wording is draft, shown only with `drafts=1`.
+
+| What | Path | State on 2026-12-10 |
+|---|---|---|
+| Recorder | `apps/activity/src/sims/evolution-readiness/shell/record.js` (loaded after `run.js`); `window.hazbotRun.record()` | One record per episode (a load or a Reset to the next): `{format: "er-record/1", model, seed, build, episode, start, inputs, ticks, hashEvery: 10, hashes, startHash, running, speed}`. Inputs are stamped with the model step they landed on; pointer moves only where they act, one per step; the speed slider is a viewing fact, not an input. An episode begun at a Reset carries `start {via: "reset", rng, settings}` and `start.leftover` |
+| Replayer | `shell/replay.js`: `window.hazbotReplay {ready, load, advance, ticks, read, id, used, reloadPage, checkpoint, restore}`, only in a frame opened with `replayMode=true` (`shell.js`) | Steps the model itself, applies each input at its tick inside `hazbotRandom.asInput`, compares every recorded hash and stops at the first that differs. A field input is dispatched against a fixed rectangle so a record replays at any frame scale. A `load` on a used page is refused; going back is a reload of the replay frame (BG9) |
+| Checkpoints | `shell/replay-checkpoints.js` (the ids whose page offers `checkpoint` and `restore`); proven by `e2e/er-replay-checkpoints.spec.ts` | 22 of 24 incarnations; not `five-water-three-plants` and `field-three-plants-breed-true` (DOM the model made is not in a snapshot). Elsewhere the viewer keeps none and seeks backward by reload |
+| Patch series | `patches/evolution-readiness/` is now **5** patches: `0005-hawk-timers-by-step.patch` makes the hawk's two `setTimeout` calls (wings 200 ms, the "+1" 1000 ms) counts of model steps (4 and 18). Patched HEAD `a85ed7897928aaa8131f97b1cc20c9a593dc3b6e` (pin `867018e52db0fbb886c4e8dc91b96006390d94c6` + 5); build string `er/867018e+5+022-ER2` | The "Patch series" row of "State after plan 022" is left as written there (4); this row is the current state. `vendor.js` is still never patched |
+| Host hook and adapter members | `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`erRunHook`, `ErRunRecord`, `packErRun`, `unpackErRun`); `apps/activity/src/sims/evolution-readiness/run-record.ts` (`erRunRecord`), `replay-view.ts`; wired in `adapter.ts` as `runCapture` and `runRecord` | The capability `saved-runs` is available for `evolution-readiness` (`apps/activity/src/curricula/capabilities.test.ts`). A save is `reproducible: false`, with a reason, when `incarnations.json` has `replay` not `exact`, or has `replayAfterReset` not `exact` and the run began at a Reset |
+| Replay results | `fixtures/evolution-readiness/replay-matrix.json`; `apps/activity/src/sims/evolution-readiness/incarnations.json` fields `replay`, `replayRewind`, `replayAfterReset`, `replayCheckpoints` and their evidence lines; `shell/replay-matrix.test.ts` holds them to each other | `replay` exact on all 24 incarnations at seed 7; `replayRewind` exact on 24; `replayAfterReset` `none` on 7 in `incarnations.json` (6 in the matrix file; `docs/completion/025-FINAL.md` says why); `replayCheckpoints` true on 22 |
+| Stop point on the statement card | `apps/activity/src/features/flood-statement.ts` (`stopPointOf`, `openStopPoint`, `memberStopPointRun`); the member flag `statementAcceptsStopPoint` in `apps/activity/src/curricula/evolution-readiness/index.ts` | A run the student has paused and not reset is accepted, and the card's choice is that run "as far as the stop", cited as `{kind: "runPoint", startedSeq, atSeq}`. Flood's, the Lab's and wildfire's cards are unchanged. This replaces plan 023 BG43's workaround |
+| Saving | `apps/activity/src/evidence/saved.ts` (`START_NAMES` and `STOP_NAMES` gained `ModelStarted` and `ModelStopped`); `apps/activity/src/features/saved-runs.ts` (`momentStateOf`); `erRunRecord.momentState` | The owner's two answers at RP8 (2026-12-10, "1-yes; 2-state"). A save during a pause is a `moment` with pieces `picture`, `state`, `replay`; the attach control ties it to a claim with a stance; the viewer plays and seeks it and its `checked` entry says `exact` |
+| Log | `shell/log.js`; `packages/contracts/src/sims/evolution-readiness.ts` (`ER_EVENTS`, now 13) | Every event carries `tick` and `phase` (`setup`, `running` or `paused`); `FieldPressed {x, y}` for a field press no other event names; `ModelStarted`, `ModelStopped` and `ModelReset` carry `state` (BG3). `SHELL_VERSION` stays `022-ER2`; `PATCH_COUNT` is 5 |
+| Interventions | `apps/activity/src/sims/evolution-readiness/facts/interventions.ts` (`classifyIntervention`), `facts/fold.ts` (`ErFacts.interventions`); `reporting/extractor.ts` `erRunInterventions(record)` | Five classes: `setup`, `intervention`, `paused-change`, `tool`, `steer`. The count per run is a second reader beside the extractor, not a field on its items |
+| Browser specs | `apps/activity/e2e/er-replay.spec.ts` (with `er-replay-inputs.ts`), `er-replay-checkpoints.spec.ts`, `ec-evidence.spec.ts`; `ec-statements.spec.ts` no longer presses Reset | Run only through `tools/e2e/run-queue.sh`; results in `docs/completion/025-FINAL.md` |
+
+**Not realised, for the owner:** a card's title for a paused save ("Run {n}, stopped at {time}", BG1) and the viewer's
+time as minutes and seconds (K13) each need an edit to shared code the plan does not name
+(`features/saved-runs.ts` `cardModel`; `features/replay.ts` `hourOf`). Touch input on the field in a replay and engines
+other than Chromium were not tested.
+
+## State after plan 026 (added 2026-12-10)
+
+Plan 026 (`docs/plans/2026-12-10-026-feat-evolution-readiness-card-title-film-time-and-picker-plan.md`, branch
+`evolution-readiness-shared-edits`) closed three gaps plan 025 left in shared code, each through an optional hook that
+only Evolution Readiness supplies. Wildfire, flood and the Lab take the paths they took before. The close is
+`docs/completion/026-FINAL.md`.
+
+| What | Path | State on 2026-12-10 |
+|---|---|---|
+| A saved card's own title | `SimRunCard.title?` in `apps/activity/src/evidence/run-record.ts`; asked first by `cardModel` in `apps/activity/src/features/saved-runs.ts`; supplied by `erRunRecord.card.title` (`erCardTitle`) in `apps/activity/src/sims/evolution-readiness/run-record.ts` | A paused save reads "Run {n}, stopped at {time}" (draft row `W16-title-stopped`, shown with `drafts=1`), the same words and the same time rule as the statement card's choice for that stop. Without `drafts=1`, or for a member with no `title`, the shared "Moment in run {n}" |
+| The film's clock | `SimRunRecord.positionWords?` in `evidence/run-record.ts`; asked first by `apps/activity/src/features/replay.ts`; supplied by `erRunRecord.positionWords` (`erPositionWords`) | "{time} of {total}", minutes and seconds (row `W16-film-time`, **approved by the owner 2026-12-10**, the only approved row of this curriculum; shown with and without `drafts=1`). It read "Hour 0 of 0" before. Other simulations: "Hour h of H" as before |
+| An open statement card follows the record | `apps/activity/src/features/statement.ts`, the record's subscriber | A card mounted with an `unfinishedRun` option is redrawn after any student event of the page's frame that changed its choices (it was a list of flood's and wildfire's event names, `CUTS`, now removed). After a Reset here, the "stopped at" choice is gone |
+| How a row of this curriculum is approved | `evoOwnerApproval` in `scripts/pedagogy-scaffold-wording.mjs`; used by `checkEvoTable` and by `scripts/pedagogy-check.mjs` line E1 | Status `approved` only with `approvedBy.sheet` naming a file under `docs/completion/` that exists and contains "row <id>:" (and `approvedBy.answer` containing it). The one sheet so far: `docs/completion/026-OWNER-ANSWERS-2026-12-10.md`. Everything else of plan 023 D3 stands |
+
+## State after plan 027 (added 2026-12-10)
+
+Plan 027 (`docs/plans/2026-12-10-027-fix-evolution-readiness-replay-after-reset-plan.md`, branch
+`evolution-readiness-after-reset`, made from `main` at `22c8193e`; merged into `main` on the owner's word by plan 028
+unit M27, `docs/completion/028-M27.md`) measured, diagnosed and fixed the replay of Evolution Readiness runs that begin at a Reset. The close
+is `docs/completion/027-FINAL.md`; each unit's note is `docs/completion/027-AR0.md` ... `027-AR5.md`. **This section
+supersedes the "Replay results" row of "State after plan 025" where it says `replayAfterReset` is `none` on 7.**
+
+| What | Path | State on 2026-12-10 |
+|---|---|---|
+| Measurement of runs begun at a Reset | `apps/activity/e2e/er-replay-after-reset.spec.ts` (run only through `tools/e2e/run-queue.sh`; `HAZBOT_ER_AR_WRITE=1` writes the fixture); `fixtures/evolution-readiness/after-reset-matrix.json` (`er-after-reset-matrix/1`) | 20 runs per model at seed 7, Reset at tick 60+7k, while running on even k and after Stop on odd k. 23 of 24 models are exact on 20 of 20; `field-three-plants-breed-true` is 19 of 20 |
+| Manifest rule | `apps/activity/src/sims/evolution-readiness/incarnations.json` `replayAfterReset`; `shell/after-reset-matrix.test.ts` | `exact` only at 20 of 20 in the fixture; otherwise `none` with the count and the cause in `replayEvidence`. `none` on one id: `field-three-plants-breed-true` (a model message box left open across the Reset; removing it is an owner's decision, `027-FINAL.md`) |
+| Cached Gaussian draw | `shell/record.js` (`gaussianOf`, `start.gaussian`), `shell/replay.js` (`toStart`, `setGaussian`), `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`ErRunStart.gaussian`) | An episode begun at a Reset records the library's cached second Gaussian draw when there is one; the replayer restores it before its Reset. The record format is still `er-record/1`; the state hash is unchanged; records saved under plan 025 load as before |
+| Info popup at a Reset | `shell/record.js` (`closeInfoPopup`, `watchReset`, `inField`) | The shell closes and removes the info popup at every Reset, on recording and replay pages (the owner's decision D7: the one change a student sees). A press on the popup's canvas is not a field press |
+| Graph comparison (diagnostic) | `shell/replay.js` (`describeGraph`, `diffGraphs`, `describePage`); `shell/graph-diff.test.ts`; `apps/activity/e2e/er-replay-after-reset-diff.mjs` | Used by AR2 to name the differing state; not used at run time |
+| Product test | `apps/activity/e2e/ec-evidence.spec.ts` | a10p1: a save after a Reset is `reproducible: true` and its film checks `exact`. a2p1: a save after a Reset is `reproducible: false` with its reason and no Replay |
+
+Unchanged: five patches in `patches/evolution-readiness/`, `vendor.js` unpatched, build string `er/867018e+5+022-ER2`,
+`replay` and `replayRewind` exact on all 24, `replayCheckpoints` false on the same two ids, the replay sha1
+`63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`.

@@ -1,0 +1,12 @@
+{"name":"ModelLoaded","data":{"model":"grass-variation","seed":114,"build":"er/867018e+1+022-ER2"},"at":1796952300000}
+{"name":"ControlChanged","data":{"id":"water-level-select","value":"Most"},"at":1796952302600}
+{"name":"ControlChanged","data":{"id":"rain-ok","value":"Ok"},"at":1796952303500}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":60,"button":"add-1"},"at":1796952305300}
+{"name":"ModelStarted","data":{},"at":1796952306800}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796952348800}
+{"name":"ModelReset","data":{},"at":1796952352300}
+{"name":"ControlChanged","data":{"id":"water-level-select","value":"Least"},"at":1796952354700}
+{"name":"ControlChanged","data":{"id":"rain-ok","value":"Ok"},"at":1796952355600}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":60,"button":"add-1"},"at":1796952357300}
+{"name":"ModelStarted","data":{},"at":1796952358800}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796952401800}

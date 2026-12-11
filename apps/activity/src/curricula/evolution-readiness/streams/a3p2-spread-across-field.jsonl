@@ -1,0 +1,11 @@
+{"name":"ModelLoaded","data":{"model":"field-one-plant-variation","seed":109,"build":"er/867018e+1+022-ER2"},"at":1796951300000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":10,"button":"add-1"},"at":1796951302000}
+{"name":"ModelStarted","data":{},"at":1796951303500}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951355500}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796951357100}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":5,"size":5}},"at":1796951359000}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":5,"size":7}},"at":1796951360700}
+{"name":"ToolSelected","data":{"tool":"none"},"at":1796951361800}
+{"name":"ModelStarted","data":{},"at":1796951362700}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951423700}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":5,"size":8}},"at":1796951425800}

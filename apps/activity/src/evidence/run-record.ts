@@ -104,6 +104,11 @@ export interface SimRunCard<Outcome = unknown> {
   // from that page's own "Run n". Null when its words may not be shown there (a draft without drafts=1); absent, a
   // saved run of this simulation is never offered on another simulation's card.
   choiceLabel?(n: number): string | null;
+  // Plan 026, unit S1 (optional): this simulation's own title for a saved item's card, in place of the shared "Run n"
+  // and "Moment in run n" (features/saved-runs.ts cardModel). `n`: the run's started number, null when the lifecycle
+  // gave it none; `stopData`: the data of a moment's stop entry (null for a run). Null or "": the shared title
+  // stands (the words may not be shown, or the simulation has none for this case). Absent: as before.
+  title?(info: { readonly n: number | null; readonly kind: "run" | "moment"; readonly stopData: unknown }): string | null;
   // Plan 020, unit RN1 (optional): the rich card face (evidence/run-card-face.ts), drawn only behind notebook=1 and when
   // its words may be shown (features/run-cards.ts). Absent: the card is as before.
   readonly face?: RunCardFace;
@@ -129,6 +134,10 @@ export interface SimRunRecord<Read extends SimRunRead = any, Piece extends RunPi
   // What the headless check reports of the state reached, beside the digest.
   checkFacts(state: unknown): { readonly [key: string]: unknown };
   readonly card: SimRunCard;
+  // Plan 026, unit S2 (optional): the film's position words from the model minutes at the tick shown and at the last
+  // tick (`tickMinutes`), in place of the shared "Hour h of H" (features/replay.ts). Null or "": the shared words
+  // stand. Absent: as before.
+  positionWords?(minutesAt: number, minutesLast: number): string | null;
   // Plan 019, unit N3 (optional): the replay as the simulation, with its own tabs to flip.
   readonly replayView?: SimReplayView<Read>;
 }

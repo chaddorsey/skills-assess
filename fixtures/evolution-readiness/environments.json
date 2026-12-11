@@ -1,0 +1,328 @@
+{
+  "dam": {
+    "registers": "environments/dam",
+    "columns": 50,
+    "rows": 50,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": [
+      30,
+      30,
+      15,
+      10
+    ],
+    "barriers": [
+      [
+        0,
+        247,
+        500,
+        20
+      ]
+    ],
+    "ruleCount": 4
+  },
+  "desert": {
+    "registers": "environments/desert",
+    "columns": 45,
+    "rows": 45,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": null,
+    "barriers": [],
+    "ruleCount": 3
+  },
+  "grass-field": {
+    "registers": "environments/grass-field",
+    "columns": 45,
+    "rows": 45,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": null,
+    "barriers": [],
+    "ruleCount": 0
+  },
+  "open": {
+    "registers": "environments/open",
+    "columns": 50,
+    "rows": 50,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": null,
+    "barriers": [],
+    "ruleCount": 0
+  },
+  "snow": {
+    "registers": "environments/snow",
+    "columns": 45,
+    "rows": 45,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": null,
+    "barriers": null,
+    "ruleCount": 0
+  },
+  "sunlight-3-flowerboxes": {
+    "registers": "environments/sunlight-3-flowerboxes",
+    "columns": 58,
+    "rows": 49,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": [
+      30,
+      30,
+      15,
+      10
+    ],
+    "barriers": [
+      [
+        0,
+        0,
+        95,
+        490
+      ],
+      [
+        545,
+        0,
+        40,
+        490
+      ],
+      [
+        0,
+        0,
+        580,
+        65
+      ],
+      [
+        0,
+        130,
+        580,
+        70
+      ],
+      [
+        0,
+        260,
+        580,
+        70
+      ],
+      [
+        0,
+        400,
+        580,
+        90
+      ]
+    ],
+    "ruleCount": 2
+  },
+  "sunlight-field": {
+    "registers": "environments/sunlight-field",
+    "columns": 60,
+    "rows": 70,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": [
+      30,
+      30,
+      15,
+      10
+    ],
+    "barriers": [
+      [
+        0,
+        0,
+        70,
+        700
+      ]
+    ],
+    "ruleCount": 4
+  },
+  "sunlight-flowerboxes": {
+    "registers": "environments/sunlight-flowerboxes",
+    "columns": 58,
+    "rows": 52,
+    "wrap": {
+      "eastWest": true,
+      "northSouth": true
+    },
+    "seasonLengths": null,
+    "barriers": [
+      [
+        0,
+        0,
+        95,
+        520
+      ],
+      [
+        540,
+        0,
+        40,
+        580
+      ],
+      [
+        0,
+        0,
+        580,
+        60
+      ],
+      [
+        0,
+        105,
+        580,
+        50
+      ],
+      [
+        0,
+        200,
+        580,
+        45
+      ],
+      [
+        0,
+        295,
+        580,
+        45
+      ],
+      [
+        0,
+        390,
+        580,
+        40
+      ],
+      [
+        0,
+        470,
+        580,
+        50
+      ]
+    ],
+    "ruleCount": 3
+  },
+  "sunlight-mountain": {
+    "registers": "environments/sunlight-mountain",
+    "columns": 60,
+    "rows": 52,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": [
+      30,
+      30,
+      20,
+      5
+    ],
+    "barriers": [
+      [
+        0,
+        0,
+        39,
+        520
+      ],
+      [
+        561,
+        0,
+        39,
+        520
+      ]
+    ],
+    "ruleCount": 4
+  },
+  "water-field": {
+    "registers": "environments/water-field",
+    "columns": 70,
+    "rows": 74,
+    "wrap": {
+      "eastWest": false,
+      "northSouth": false
+    },
+    "seasonLengths": [
+      30,
+      30,
+      15,
+      10
+    ],
+    "barriers": [
+      [
+        0,
+        670,
+        700,
+        70
+      ]
+    ],
+    "ruleCount": 4
+  },
+  "water-flowerboxes": {
+    "registers": "environments/water-flowerboxes",
+    "columns": 52,
+    "rows": 58,
+    "wrap": {
+      "eastWest": true,
+      "northSouth": true
+    },
+    "seasonLengths": null,
+    "barriers": [
+      [
+        0,
+        0,
+        520,
+        35
+      ],
+      [
+        0,
+        465,
+        520,
+        115
+      ],
+      [
+        0,
+        35,
+        18,
+        430
+      ],
+      [
+        100,
+        35,
+        18,
+        430
+      ],
+      [
+        200,
+        35,
+        18,
+        430
+      ],
+      [
+        300,
+        35,
+        18,
+        430
+      ],
+      [
+        400,
+        35,
+        18,
+        430
+      ],
+      [
+        500,
+        35,
+        20,
+        430
+      ]
+    ],
+    "ruleCount": 3
+  }
+}

@@ -88,3 +88,34 @@ test('the approved experience mapping is copied into the table; a proposed one i
   assert.throws(() => buildPaths('flooding-model', 'flood', as('approved', 'EXP-F-no-such')), /EXP-F-no-such is not an experience or skill/);
   assert.equal(readFileSync(DEFAULT_OUT, 'utf8'), render(build()));
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's paths (claim-paths-evo.ts) ------------------------------------------
+test('evo: claim-paths-evo.ts is what the generator writes (two runs, identical bytes); no edge gates; claim-paths.ts unchanged by it', async () => {
+  const { EVO_PATHS_OUT, buildEvoPaths, checkEvoCommitted } = await import('./pedagogy-claims-paths-table.mjs');
+  const d = mkdtempSync(path.join(tmpdir(), 'claim-paths-evo-'));
+  run(path.join(d, 'a.ts'));
+  run(path.join(d, 'b.ts'));
+  assert.equal(readFileSync(path.join(d, 'a.evo.ts'), 'utf8'), readFileSync(path.join(d, 'b.evo.ts'), 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.evo.ts'), 'utf8'), readFileSync(EVO_PATHS_OUT, 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.ts'), 'utf8'), readFileSync(DEFAULT_OUT, 'utf8'));
+  assert.deepEqual(checkEvoCommitted(), []);
+  const p = buildEvoPaths();
+  assert.ok(p.edges.length > 0);
+  assert.ok(p.edges.every((e) => e.gates === false && e.strength === 'order-only'));
+  // Plan 023, unit EC6 (was: assert.deepEqual(p.triads, []), while triads-evo.json was empty): the 26 triads of
+  // triads-evo.json, every one with its target on a sign; a sign may read a PROPOSED sign wording (triadsOf's
+  // `proposedSignWordings`, passed by buildEvoPaths only); every claim record is served, so noTriad is empty.
+  assert.equal(p.triads.length, 26);
+  assert.ok(p.triads.every((t) => /^TR-E-\d{2}$/.test(t.id) && /^ST-E-\d{3}$/.test(t.target) && t.positions.length === 3 && !t.retired && !t.withoutTarget));
+  assert.ok(p.triads.some((t) => t.positions.some((x) => x.signWords === 'sign-wording')));
+  assert.deepEqual(p.noTriad, []);
+  assert.deepEqual(p.experienceMapping, []);
+});
+
+test('evo (EC6): a proposed sign wording is refused for every table but Evolution Readiness\'s', async () => {
+  const { triadsOf } = await import('./pedagogy-claims-paths-table.mjs');
+  const doc = { signWordings: [{ id: 'SW-E-030', for: 'ST-E-030', approved: false }], triads: [{ id: 'TR-E-99', target: { statement: 'ST-E-030' }, positions: [{ statement: 'ST-E-030', stance: 'target', endsAt: 'confirms-target', signWords: { source: 'signWording', id: 'SW-E-030' } }] }] };
+  assert.throws(() => triadsOf('flood', doc), /sign wording SW-E-030 is not approved/);
+  assert.equal(triadsOf('evo', doc, { proposedSignWordings: true })[0].positions[0].signWords, 'sign-wording');
+  assert.throws(() => triadsOf('evo', { ...doc, signWordings: [] }, { proposedSignWordings: true }), /sign wording SW-E-030 is not approved/);
+});

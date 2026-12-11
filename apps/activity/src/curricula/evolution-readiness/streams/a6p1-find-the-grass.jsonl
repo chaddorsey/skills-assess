@@ -1,0 +1,12 @@
+{"name":"ModelLoaded","data":{"model":"rabbit-controllable","seed":111,"build":"er/867018e+1+022-ER2"},"at":1796952000000}
+{"name":"ModelStarted","data":{},"at":1796952001500}
+{"name":"ControlChanged","data":{"id":"right","value":"right"},"at":1796952002300}
+{"name":"ControlChanged","data":{"id":"right","value":"right"},"at":1796952002700}
+{"name":"ControlChanged","data":{"id":"up","value":"up"},"at":1796952003400}
+{"name":"ControlChanged","data":{"id":"up","value":"up"},"at":1796952003700}
+{"name":"ControlChanged","data":{"id":"left","value":"left"},"at":1796952004600}
+{"name":"ControlChanged","data":{"id":"down","value":"down"},"at":1796952005800}
+{"name":"ControlChanged","data":{"id":"right","value":"right"},"at":1796952006800}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796952036800}
+{"name":"MessageShown","data":{"text":"Congratulations! Your bunny was able to find enough food to live!"},"at":1796952036900}
+{"name":"MessageClosed","data":{},"at":1796952040900}

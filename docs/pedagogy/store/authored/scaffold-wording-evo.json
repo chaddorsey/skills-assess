@@ -1,0 +1,1609 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), unit EC8, \"the words of the scaffolding\": the interface wording rows of the Evolution Readiness curriculum, written for grade 4 (plan 023 section 2.3, best guesses BG5 and BG8). PROPOSED (plan 023 D3): every row is \"status\": \"draft\"; nothing here is approved by the owner, and every curriculum member that reads it is in the curriculum's `drafts`, so a student sees none of it without drafts=1. node scripts/pedagogy-scaffold-wording.mjs checks this file (every row a draft; W0's row rules; the decks) and writes packages/contracts/src/statements/scaffold-words-evo.ts, apps/activity/src/curricula/evolution-readiness/context.ts and the two owner's sheets named below; never edit those by hand. Row ids keep flood's forms (W-CQ-*, W-ST-*, W-CX-*, W-PW-*, W<n>-*) because the common features read them by those ids.",
+ "status": "PROPOSED",
+ "sim": "evolution-readiness",
+ "date": "2026-12-09",
+ "sheet": "docs/pedagogy/review/scaffold-wording-evo.md",
+ "contextSheet": "docs/pedagogy/review/activity-context-evo.md",
+ "conventions": [
+  "a is the draft cell: exactly one quoted string, the row's words. text is that string; parts is empty.",
+  "b is the alternative for the owner (often flood's own words); it is shown to no student.",
+  "Every status is \"draft\". Only the owner's marks change a status (plan 023 D3).",
+  "Every text is at most 25 words and 118 characters (plan 023 D9): node scripts/pedagogy-reading.mjs --max-words 25 --max-chars 118 on this file.",
+  "None of the words species, offspring, extinct, environment, population, trait, predator or prey is used (plan 023 section 2.3); glosses-evo.json and its check hold that."
+ ],
+ "sections": [
+  {
+   "id": "W15",
+   "title": "A run stopped before its end, in the evidence picker",
+   "sourceColumn": "Source",
+   "gapColumn": false,
+   "intro": "The curriculum's own rows for two common rows whose words count days. Read before the common rows on an Evolution Readiness page."
+  },
+  {
+   "id": "W16",
+   "title": "A saved run on the shelf: its card lines and its title; a stopped run in the evidence picker",
+   "sourceColumn": "Source",
+   "gapColumn": false,
+   "intro": "Plan 025, unit RP6 (BG1, BG2, K14). The card lines of a saved Evolution Readiness run (apps/activity/src/sims/evolution-readiness/run-record.ts, erCardSetup and the outcome line), and the two titles BG1 drafts. Shown only with drafts=1, marked [draft], as the Lab marks its run card rows. The titles are not read yet: the shelf makes every title in shared code (features/saved-runs.ts runTitle, momentTitle), which this plan does not edit. Plan 025, unit RP7 (K4, K13): the evidence picker of a statement card offers the open run as far as the student's latest Stop (features/flood-statement.ts memberStopPointRun, through the curriculum's statementAcceptsStopPoint): its label is W16-title-stopped when the Stop's entry carries a tick, W16-stopped-no-time when it does not."
+  }
+ ],
+ "_aboutRows": "The curriculum's K5 `wording` member (EVO_SCAFFOLD_WORDS). The situations rows pose statement cards, whose words are the common rows W1-*, W2-* and W3-* (scaffold-wording-common.json: \"Why?\", \"Skip\", \"None of these\", \"What do you think now?\" and the rest; approved, and plain enough for grade 4), so they are not repeated here. Only the two common rows that say \"day {d}\" have a row of this curriculum's own.",
+ "rows": [
+  {
+   "id": "W15-stopped",
+   "section": "W15",
+   "where": "The evidence picker of a statement card on an Evolution Readiness page, for a run the student stopped or the model cut short (features/scaffold-words.ts unfinishedRunLabel reads the curriculum's own row before the common one).",
+   "a": "\"Run {n}, stopped early: {setup}\"",
+   "b": "\"Run {n}, stopped at year {d} of {length}: {setup}\" (only if every model counted years)",
+   "source": "The common row W15-stopped, \"Run {n}, stopped at day {d} of {length}: {setup}\" (flood counts days). These models count seasons, years or seconds, by model, so the draft names no unit.",
+   "flag": "label",
+   "text": "Run {n}, stopped early: {setup}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W15-ended-early",
+   "section": "W15",
+   "where": "The evidence picker of a statement card on an Evolution Readiness page, for a run the student stopped or the model cut short (features/scaffold-words.ts unfinishedRunLabel reads the curriculum's own row before the common one).",
+   "a": "\"Run {n}, ended early: {setup}\"",
+   "b": "\"Run {n}, ended at year {d} of {length}: {setup}\" (only if every model counted years)",
+   "source": "The common row W15-ended-early, \"Run {n}, ended at day {d} of {length}: {setup}\". As W15-stopped.",
+   "flag": "label",
+   "text": "Run {n}, ended early: {setup}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-start-field",
+   "section": "W16",
+   "where": "The card of a saved run on the shelf, on an Evolution Readiness page: its first setup line, what was on the field at the first Start (BG2). {counts} is a list such as \"12 rabbits, 2 hawks\", each name as the model writes it.",
+   "a": "\"At the start: {counts}\"",
+   "b": "\"On the field at the start: {counts}\"",
+   "source": "Plan 025 BG2. Read from the data of the run's first ModelStarted when it carries a state reading (counts); the shell logs none there yet, so the line is not shown until one is logged.",
+   "flag": "label",
+   "text": "At the start: {counts}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-start-settings",
+   "section": "W16",
+   "where": "The card of a saved run on the shelf, on an Evolution Readiness page: its second setup line, the page controls' values at the first Start (BG2). {settings} lists each control by its id: a checked radio by its id alone, any other control as \"id value\".",
+   "a": "\"Settings at the start: {settings}\"",
+   "b": "\"Controls at the start: {settings}\"",
+   "source": "Plan 025 BG2. As W16-start-field (the reading's settings). The controls are named by their page ids until the owner gives them names.",
+   "flag": "label",
+   "text": "Settings at the start: {settings}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-stop-counts",
+   "section": "W16",
+   "where": "The card of a saved run or stop point on the shelf, on an Evolution Readiness page: its outcome line, what was on the field at the stop (BG2). {counts} as in W16-start-field.",
+   "a": "\"At the stop: {counts}\"",
+   "b": "\"When it stopped: {counts}\"",
+   "source": "Plan 025 BG2. Read from the stop's or end's entry data, or the saved state, when it carries a state reading (counts); RP8 (BG3) writes one at every stop.",
+   "flag": "label",
+   "text": "At the stop: {counts}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-title-stopped",
+   "section": "W16",
+   "where": "The title of a run saved while it was paused, on the shelf (BG1; the store's kind is moment); and, since plan 025 unit RP7, the evidence picker's label for the open run as far as the student's latest Stop of it (K4; cited as a runPoint). {time} is the elapsed model time at the stop, the Stop's tick times 54.5 ms, as minutes and seconds written m:ss, e.g. 1:05 (K13). As a title: not read yet (see the section).",
+   "a": "\"Run {n}, stopped at {time}\"",
+   "b": "\"Run {n}, paused at {time}\"",
+   "source": "Plan 025 BG1. The shared title is \"Moment in run {n}\" (features/saved-runs.ts momentTitle): the word moment on a student's only way to save a run would mislead.",
+   "flag": "title",
+   "text": "Run {n}, stopped at {time}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-stopped-no-time",
+   "section": "W16",
+   "where": "The evidence picker's label for the open run as far as the student's latest Stop of it (plan 025 RP7, K4), when the Stop's entry carries no tick (a stream logged before plan 025 RP1), so no time can be shown.",
+   "a": "\"Run {n}, stopped\"",
+   "b": "\"Run {n}, up to the stop\"",
+   "source": "Plan 025 RP7. W16-title-stopped without its time: the same words, so the two labels read alike.",
+   "flag": "label",
+   "text": "Run {n}, stopped",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-title-run",
+   "section": "W16",
+   "where": "The title of a run saved after Reset or after the model stopped it, on the shelf (BG1; the store's kind is run). Not read yet: see the section.",
+   "a": "\"Run {n}\"",
+   "b": "\"Run {n}, ended\"",
+   "source": "Plan 025 BG1. The same words as the shared title (features/saved-runs.ts runTitle).",
+   "flag": "title",
+   "text": "Run {n}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W16-film-time",
+   "section": "W16",
+   "where": "The film of a saved Evolution Readiness run (the replay viewer): the position line under the scrubber, and the scrubber's spoken value. {time} is the model time at the tick shown and {total} the model time at the last tick, each as minutes and seconds (m:ss, whole seconds rounded down; 54.5 ms a tick, plan 025 K13). The shared words are \"Hour {h} of {H}\" (features/replay.ts positionWords), which read \"Hour 0 of 0\" for a run of under a minute.",
+   "a": "\"{time} of {total}\"",
+   "b": "\"{time} / {total}\"",
+   "source": "Plan 026 D5. The owner's mark of 2026-12-10 (docs/completion/026-OWNER-ANSWERS-2026-12-10.md); it covers this row only.",
+   "flag": "label",
+   "text": "{time} of {total}",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/026-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-film-time: choice a, \"{time} of {total}\" (asked as \"0:12 of 0:33\"; answered \"approve the wording\")"
+   }
+  }
+ ],
+ "_aboutStarters": "The curriculum's K6 `starters` member (EVO_STARTER_WORDS, prefix W-ST-): the box's six lines, then one row for every id of ER_STARTER_VOCABULARY (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts: 12 variables, 7 outcomes, 3 directions) and for no other id (wording-cover.test.ts).",
+ "starters": [
+  {
+   "id": "W-ST-legend",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the heading of the starter, under the text box.",
+   "a": "\"Or start from a sentence\"",
+   "b": "",
+   "source": "Flood's approved row W-ST-legend, \"Or start from a sentence\" (docs/pedagogy/store/authored/scaffold-wording-flood.json, starters).",
+   "flag": "label",
+   "text": "Or start from a sentence",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-choose",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the empty first choice of each of the three lists.",
+   "a": "\"choose…\"",
+   "b": "",
+   "source": "Flood's approved row W-ST-choose, \"choose…\" (docs/pedagogy/store/authored/scaffold-wording-flood.json, starters).",
+   "flag": "label",
+   "text": "choose…",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-slot-variable",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the words before the first list (what the student changes).",
+   "a": "\"If I change\"",
+   "b": "\"If I increase\" (flood's)",
+   "source": "Flood's form, \"If I increase {variable}, then {outcome} will {direction}.\" Not used: half of these variables are a choice (which seeds, the dam), not an amount, so \"increase\" does not fit them.",
+   "flag": "label",
+   "text": "If I change",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-slot-outcome",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the word before the second list (what is counted).",
+   "a": "\"then\"",
+   "b": "",
+   "source": "Flood's approved row W-ST-slot-outcome, \"then\" (docs/pedagogy/store/authored/scaffold-wording-flood.json, starters).",
+   "flag": "label",
+   "text": "then",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-slot-direction",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the word before the third list (which way it goes).",
+   "a": "\"will\"",
+   "b": "",
+   "source": "Flood's approved row W-ST-slot-direction, \"will\" (docs/pedagogy/store/authored/scaffold-wording-flood.json, starters).",
+   "flag": "label",
+   "text": "will",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-sentence",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the sentence the three choices make, saved with the student's words.",
+   "a": "\"If I change {variable}, then {outcome} will {direction}.\"",
+   "b": "\"When I change {variable}, {outcome} will {direction}.\"",
+   "source": "Flood's form, \"If I increase {variable}, then {outcome} will {direction}.\" Not used: half of these variables are a choice (which seeds, the dam), not an amount, so \"increase\" does not fit them.",
+   "flag": "sentence",
+   "text": "If I change {variable}, then {outcome} will {direction}.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-plants",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how many plants I add\"",
+   "b": "",
+   "source": "Starter variable \"plants\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the number of plants (seeds or grass) the student adds.",
+   "flag": "label",
+   "text": "how many plants I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-rabbits",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how many rabbits I add\"",
+   "b": "",
+   "source": "Starter variable \"rabbits\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the number of rabbits the student adds.",
+   "flag": "label",
+   "text": "how many rabbits I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-hawks",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how many hawks I add\"",
+   "b": "",
+   "source": "Starter variable \"hawks\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the number of hawks the student adds.",
+   "flag": "label",
+   "text": "how many hawks I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-foxes",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how many foxes I add\"",
+   "b": "",
+   "source": "Starter variable \"foxes\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the number of foxes the student adds (a10p2 only).",
+   "flag": "label",
+   "text": "how many foxes I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-removed",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"which kind I take away\"",
+   "b": "",
+   "source": "Starter variable \"removed\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the kinds the student removes with a remove button (a10p1, a10p2).",
+   "flag": "label",
+   "text": "which kind I take away",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-seed-type",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"which seeds I plant\"",
+   "b": "",
+   "source": "Starter variable \"seed-type\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the seed packs the student plants from.",
+   "flag": "label",
+   "text": "which seeds I plant",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-place",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"where I put a plant\"",
+   "b": "",
+   "source": "Starter variable \"place\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the box or spot a plant is planted in or carried to.",
+   "flag": "label",
+   "text": "where I put a plant",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-mountain-height",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how tall the mountains are\"",
+   "b": "",
+   "source": "Starter variable \"mountain-height\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the mountain height buttons (a4p1, a4p2).",
+   "flag": "label",
+   "text": "how tall the mountains are",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-rain",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how much rain falls\"",
+   "b": "",
+   "source": "Starter variable \"rain\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the rain choice Most, Medium or Least (a7p1).",
+   "flag": "label",
+   "text": "how much rain falls",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-dam",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"the dam\"",
+   "b": "",
+   "source": "Starter variable \"dam\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the Build and Remove the Dam buttons (a8p1, a8p2).",
+   "flag": "label",
+   "text": "the dam",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-speed",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"how fast the model runs\"",
+   "b": "",
+   "source": "Starter variable \"speed\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the speed slider.",
+   "flag": "label",
+   "text": "how fast the model runs",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-variable-steering",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+   "a": "\"where I steer\"",
+   "b": "",
+   "source": "Starter variable \"steering\" (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; facts/settings.ts): the arrow buttons that move the rabbit (a6p1, a6p2).",
+   "flag": "label",
+   "text": "where I steer",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-flowers",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number of flowers\"",
+   "b": "",
+   "source": "Starter outcome \"flowers\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the model's messages about plants that made flowers, and the flower bars of the graph.",
+   "flag": "label",
+   "text": "the number of flowers",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-plant-health",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number of healthy plants\"",
+   "b": "",
+   "source": "Starter outcome \"plant-health\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the model's messages about plants that wilted or grew well.",
+   "flag": "label",
+   "text": "the number of healthy plants",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-plants-survive",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number of plants that live\"",
+   "b": "",
+   "source": "Starter outcome \"plants-survive\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the model's messages about plants that lived or died out.",
+   "flag": "label",
+   "text": "the number of plants that live",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-animals-survive",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number of animals that live\"",
+   "b": "",
+   "source": "Starter outcome \"animals-survive\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the model's messages about rabbits, hawks or foxes that lived or died out.",
+   "flag": "label",
+   "text": "the number of animals that live",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-rabbits-caught",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number of rabbits caught\"",
+   "b": "",
+   "source": "Starter outcome \"rabbits-caught\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the hawk hunt's count of rabbits caught (a9p1).",
+   "flag": "label",
+   "text": "the number of rabbits caught",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-population",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number of one kind\"",
+   "b": "",
+   "source": "Starter outcome \"population\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the count of one kind of plant or animal in the model's state.",
+   "flag": "label",
+   "text": "the number of one kind",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-outcome-trait-mix",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+   "a": "\"the number with one size or color\"",
+   "b": "",
+   "source": "Starter outcome \"trait-mix\" (starter-vocabulary.ts; facts/verdicts.ts, facts/state-read.ts): the count of one kind by leaf size, root size, body size or fur color in the model's state.",
+   "flag": "label",
+   "text": "the number with one size or color",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-direction-increase",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the third list.",
+   "a": "\"go up\"",
+   "b": "\"increase\" (flood's)",
+   "source": "Direction \"increase\" (contracts FRAME_DIRECTIONS). \"go up\" and \"go down\" are a fourth grader's words for a count.",
+   "flag": "label",
+   "text": "go up",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-direction-decrease",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the third list.",
+   "a": "\"go down\"",
+   "b": "\"decrease\" (flood's)",
+   "source": "Direction \"decrease\" (contracts FRAME_DIRECTIONS). \"go up\" and \"go down\" are a fourth grader's words for a count.",
+   "flag": "label",
+   "text": "go down",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-ST-direction-stay-the-same",
+   "section": "W-ST",
+   "where": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the third list.",
+   "a": "\"stay the same\"",
+   "b": "\"stay the same\" (flood's)",
+   "source": "Direction \"stay-the-same\" (contracts FRAME_DIRECTIONS). \"go up\" and \"go down\" are a fourth grader's words for a count.",
+   "flag": "label",
+   "text": "stay the same",
+   "parts": [],
+   "status": "draft"
+  }
+ ],
+ "_aboutQuestionWords": "The words of the central question's controls on the two open pages (EVO_QUESTION_WORDS; the curriculum's `questions.wording`, prefix W-CQ-). One chip row W-CQ-vars-<id> for each variable of question-variables-evo.json. The four questions themselves are questions-evo.json's.",
+ "questionWords": [
+  {
+   "id": "W-CQ-write",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the text field's prompt (its placeholder and name).",
+   "a": "\"What do you want to find out?\"",
+   "b": "\"What question are you exploring?\" (flood's approved words, the owner's own)",
+   "source": "Flood's W-CQ-write. \"exploring\" is replaced by \"find out\", which the chips' prompt also uses.",
+   "flag": "question",
+   "text": "What do you want to find out?",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-choose-link",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the link under the field that opens the four questions of the investigations.",
+   "a": "\"Not sure? Pick a question to work on\"",
+   "b": "\"Not sure? Choose a question to investigate\" (flood's approved words, the owner's own)",
+   "source": "Flood's W-CQ-choose-link. \"investigate\" is replaced by \"work on\".",
+   "flag": "label",
+   "text": "Not sure? Pick a question to work on",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-save",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button that saves the written question.",
+   "a": "\"Save\"",
+   "b": "",
+   "source": "Flood's W-CQ-save, \"Save\".",
+   "flag": "label",
+   "text": "Save",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-change",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button beside the question in force.",
+   "a": "\"Change question\"",
+   "b": "",
+   "source": "Flood's W-CQ-change, \"Change question\".",
+   "flag": "label",
+   "text": "Change question",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-earlier",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the heading over the student's earlier questions (not read by features/question.ts at the base; kept with flood's list).",
+   "a": "\"Questions from before\"",
+   "b": "\"Earlier questions\" (flood's draft)",
+   "source": "Flood's W-CQ-earlier.",
+   "flag": "label",
+   "text": "Questions from before",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-prompt",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the line over the chips, after the student saves a written question.",
+   "a": "\"What will you change to find out?\"",
+   "b": "",
+   "source": "Flood's W-CQ-vars-prompt, the same words.",
+   "flag": "question",
+   "text": "What will you change to find out?",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-plants",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"plants\".",
+   "a": "\"how many plants I add\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-plants (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how many plants I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-rabbits",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"rabbits\".",
+   "a": "\"how many rabbits I add\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-rabbits (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how many rabbits I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-hawks",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"hawks\".",
+   "a": "\"how many hawks I add\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-hawks (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how many hawks I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-foxes",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"foxes\".",
+   "a": "\"how many foxes I add\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-foxes (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how many foxes I add",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-removed",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"removed\".",
+   "a": "\"which kind I take away\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-removed (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "which kind I take away",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-seed-type",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"seed-type\".",
+   "a": "\"which seeds I plant\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-seed-type (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "which seeds I plant",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-place",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"place\".",
+   "a": "\"where I put a plant\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-place (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "where I put a plant",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-mountain-height",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"mountain-height\".",
+   "a": "\"how tall the mountains are\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-mountain-height (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how tall the mountains are",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-rain",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"rain\".",
+   "a": "\"how much rain falls\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-rain (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how much rain falls",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-dam",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"dam\".",
+   "a": "\"the dam\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-dam (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "the dam",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-speed",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"speed\".",
+   "a": "\"how fast the model runs\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-speed (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "how fast the model runs",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-steering",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"steering\".",
+   "a": "\"where I steer\"",
+   "b": "",
+   "source": "The same words as the starter row W-ST-variable-steering (flood's chips reuse its starter rows in the same way).",
+   "flag": "label",
+   "text": "where I steer",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CQ-vars-save",
+   "section": "W-CQ",
+   "where": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button that saves the chips.",
+   "a": "\"Save\"",
+   "b": "",
+   "source": "Flood's W-CQ-vars-save, \"Save\".",
+   "flag": "label",
+   "text": "Save",
+   "parts": [],
+   "status": "draft"
+  }
+ ],
+ "_aboutNotebook": "Empty by decision (best guess, docs/completion/023-EC8.md): the notebook reads the common table NOTEBOOK_WORDS for every simulation (features/notebook.ts, features/run-cards.ts take no curriculum rows), so every flood id W-NB-* is supplied by it. Its run-card rows (W-NB-rc-*) name flood's settings and graphs; Evolution Readiness has no saved runs (plan 022), so none is drafted.",
+ "notebook": [],
+ "_aboutClaimCards": "Empty by decision (the same best guess): the claim cards read the common table CLAIM_CARD_WORDS for every simulation (features/claim-cards.ts), so every flood id W-CL-* is supplied by it.",
+ "claimCards": [],
+ "_aboutProve": "Drafts for the two rows of flood's \"Prove me wrong\" card (EVO_PROVE_WORDS). Not mounted: features/prove.ts reads flood's table and flood's statements only.",
+ "prove": [
+  {
+   "id": "W-PW-heading",
+   "section": "W-PW",
+   "where": "The heading of the card that poses a claim for the student to test against (flood's features/prove.ts; not mounted for Evolution Readiness, which has no counterclaim table yet).",
+   "a": "\"Show me this is not true:\"",
+   "b": "\"Prove me wrong:\" (the owner's own heading on flood; approved there only as the owner's words, because \"wrong\" is on the forbidden list)",
+   "source": "Flood's W-PW-heading. A draft row may not hold a forbidden word (scripts/pedagogy-scaffold-wording.mjs FORBIDDEN), so the draft says it another way.",
+   "flag": "label",
+   "text": "Show me this is not true:",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-PW-evidence-heading",
+   "section": "W-PW",
+   "where": "The heading over the runs the student gives on that card.",
+   "a": "\"Your evidence\"",
+   "b": "\"What you saw\"",
+   "source": "Flood's W-PW-evidence-heading, \"Your evidence\"; the claim cards say \"Evidence\" too.",
+   "flag": "label",
+   "text": "Your evidence",
+   "parts": [],
+   "status": "draft"
+  }
+ ],
+ "_aboutContext": "The words of the context slides (EVO_CONTEXT_WORDS): the five controls, then each slide's title and sentences. `contextDecks` says which slide shows which rows; context.ts is generated from it.",
+ "context": [
+  {
+   "id": "W-CX-back",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: the button to the slide before.",
+   "a": "\"Back\"",
+   "b": "",
+   "source": "Flood's W-CX-back, \"Back\".",
+   "flag": "label",
+   "text": "Back",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-next",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: the button to the next slide.",
+   "a": "\"Next\"",
+   "b": "",
+   "source": "Flood's W-CX-next, \"Next\".",
+   "flag": "label",
+   "text": "Next",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-dot",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: the name of each dot under the slides.",
+   "a": "\"Slide {n} of {m}\"",
+   "b": "",
+   "source": "Flood's W-CX-dot, \"Slide {n} of {m}\".",
+   "flag": "label",
+   "text": "Slide {n} of {m}",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-reopen",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: the button on a page that opens its slides again.",
+   "a": "\"Read the start again\"",
+   "b": "\"Introduction\" (flood's)",
+   "source": "Flood's W-CX-reopen. \"Introduction\" is a long word for grade 4.",
+   "flag": "label",
+   "text": "Read the start again",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-question-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: the title of a deck's last card, over the investigation's question (shown only once the question is approved: features/context.ts resolveDeck).",
+   "a": "\"Our question\"",
+   "b": "",
+   "source": "Flood's W-CX-question-title, \"Our question\".",
+   "flag": "label",
+   "text": "Our question",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1, its title.",
+   "a": "\"The greenhouse\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "The greenhouse",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-1-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1, sentence 1.",
+   "a": "\"This greenhouse has five flower boxes.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "This greenhouse has five flower boxes.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-1-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1, sentence 2.",
+   "a": "\"Each box gets a different amount of light.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Each box gets a different amount of light.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, its title.",
+   "a": "\"Seed packs\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Seed packs",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-2-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, sentence 1.",
+   "a": "\"You have packs of seeds to plant in the boxes.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "You have packs of seeds to plant in the boxes.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-2-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, sentence 2.",
+   "a": "\"Seeds from different packs can grow into different plants.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Seeds from different packs can grow into different plants.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3, its title.",
+   "a": "\"Watch them grow\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Watch them grow",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-3-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3, sentence 1.",
+   "a": "\"Plant your seeds. Then start the model.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Plant your seeds. Then start the model.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-3-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3, sentence 2.",
+   "a": "\"Watch what happens to the plants in each box.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Watch what happens to the plants in each box.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-4-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 4, its title.",
+   "a": "\"Later: water\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Later: water",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-4-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 4, sentence 1.",
+   "a": "\"On a later page, the boxes get different amounts of water.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "On a later page, the boxes get different amounts of water.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1, its title.",
+   "a": "\"A big field\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "A big field",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-1-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1, sentence 1.",
+   "a": "\"Now you plant seeds in a big field.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Now you plant seeds in a big field.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-1-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1, sentence 2.",
+   "a": "\"In some fields, one side gets more light than the other.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "In some fields, one side gets more light than the other.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, its title.",
+   "a": "\"A year goes by\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "A year goes by",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-2-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, sentence 1.",
+   "a": "\"Time passes in this model. Spring turns into summer, then fall, then winter.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Time passes in this model. Spring turns into summer, then fall, then winter.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-2-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, sentence 2.",
+   "a": "\"Watch what the plants do in each season.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Watch what the plants do in each season.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3, its title.",
+   "a": "\"Parents and young\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Parents and young",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-3-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3, sentence 1.",
+   "a": "\"Plants can drop seeds. New plants grow from the seeds.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Plants can drop seeds. New plants grow from the seeds.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-3-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3, sentence 2.",
+   "a": "\"The plant that drops a seed is the parent. The new plants are its young.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "The plant that drops a seed is the parent. The new plants are its young.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, its title.",
+   "a": "\"A rabbit in a field\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "A rabbit in a field",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-1-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, sentence 1.",
+   "a": "\"This field has grass and one rabbit.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "This field has grass and one rabbit.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-1-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, sentence 2.",
+   "a": "\"You move the rabbit with the arrow buttons.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "You move the rabbit with the arrow buttons.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2, its title.",
+   "a": "\"The hunger bar\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "The hunger bar",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-2-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2, sentence 1.",
+   "a": "\"A bar shows how hungry the rabbit is.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "A bar shows how hungry the rabbit is.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-2-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2, sentence 2.",
+   "a": "\"Watch the bar as the rabbit moves around the field.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Watch the bar as the rabbit moves around the field.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, its title.",
+   "a": "\"More to come\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "More to come",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-3-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, sentence 1.",
+   "a": "\"Later pages add more rabbits, different kinds of grass, and rain.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Later pages add more rabbits, different kinds of grass, and rain.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-3-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, sentence 2.",
+   "a": "\"On one page, you are a hawk that hunts rabbits.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "On one page, you are a hawk that hunts rabbits.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1, its title.",
+   "a": "\"Places change\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Places change",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-1-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1, sentence 1.",
+   "a": "\"The place where plants and animals live can change.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "The place where plants and animals live can change.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-1-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1, sentence 2.",
+   "a": "\"Mountains can rise. A dam can hold back water. Snow can melt.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Mountains can rise. A dam can hold back water. Snow can melt.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, its title.",
+   "a": "\"You make the change\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "You make the change",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-2-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, sentence 1.",
+   "a": "\"On these pages, you change the place.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "On these pages, you change the place.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-2-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, sentence 2.",
+   "a": "\"You can make mountains taller, build a dam, or watch the snow melt.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "You can make mountains taller, build a dam, or watch the snow melt.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, its title.",
+   "a": "\"Many years\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Many years",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-3-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, sentence 1.",
+   "a": "\"These models run for many years.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "These models run for many years.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-3-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, sentence 2.",
+   "a": "\"Watch what happens to the living things as the years go by.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Watch what happens to the living things as the years go by.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, its title.",
+   "a": "\"Your own test\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Your own test",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-1-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, sentence 1.",
+   "a": "\"Here you choose what to test.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Here you choose what to test.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-1-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, sentence 2.",
+   "a": "\"You can add grass, rabbits and hawks. One page has foxes too.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "You can add grass, rabbits and hawks. One page has foxes too.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-1-body-3",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, sentence 3.",
+   "a": "\"You can also take a kind away.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "You can also take a kind away.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, its title.",
+   "a": "\"Start with a question\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "Start with a question",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-2-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, sentence 1.",
+   "a": "\"First, write a question you want to answer.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "First, write a question you want to answer.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-2-body-2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, sentence 2.",
+   "a": "\"Then choose what you will change to find out.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "Then choose what you will change to find out.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 3, its title.",
+   "a": "\"The graph\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "flag": "title",
+   "text": "The graph",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-open-3-body-1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 3, sentence 1.",
+   "a": "\"A graph shows how many there are of each kind as time goes by.\"",
+   "b": "",
+   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "flag": "sentence",
+   "text": "A graph shows how many there are of each kind as time goes by.",
+   "parts": [],
+   "status": "draft"
+  }
+ ],
+ "_aboutContextDecks": "One deck per investigation (plan 023 section 2.1), on the investigation's first page in the page order, re-openable on all its pages, ending on its central question once that is approved; and one deck for the two open pages (on a10p1; re-openable on both). No picture is held (picture null; needsPicture says what a still would show, to the owner only).",
+ "contextDecks": [
+  {
+   "id": "er-i1",
+   "kind": "activity",
+   "page": "a1p1",
+   "question": "i1",
+   "reopenOn": [
+    "a1p1",
+    "a1p2",
+    "a1p3",
+    "a5p1"
+   ],
+   "slides": [
+    {
+     "id": "i1-1",
+     "title": "W-CX-i1-1-title",
+     "sentences": [
+      "W-CX-i1-1-body-1",
+      "W-CX-i1-1-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the greenhouse model with its five boxes"
+    },
+    {
+     "id": "i1-2",
+     "title": "W-CX-i1-2-title",
+     "sentences": [
+      "W-CX-i1-2-body-1",
+      "W-CX-i1-2-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the seed packs beside the boxes"
+    },
+    {
+     "id": "i1-3",
+     "title": "W-CX-i1-3-title",
+     "sentences": [
+      "W-CX-i1-3-body-1",
+      "W-CX-i1-3-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of plants growing in the boxes"
+    },
+    {
+     "id": "i1-4",
+     "title": "W-CX-i1-4-title",
+     "sentences": [
+      "W-CX-i1-4-body-1"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the five water boxes"
+    }
+   ]
+  },
+  {
+   "id": "er-i2",
+   "kind": "activity",
+   "page": "a2p1",
+   "question": "i2",
+   "reopenOn": [
+    "a2p1",
+    "a2p2",
+    "a3p1",
+    "a3p2",
+    "a5p2"
+   ],
+   "slides": [
+    {
+     "id": "i2-1",
+     "title": "W-CX-i2-1-title",
+     "sentences": [
+      "W-CX-i2-1-body-1",
+      "W-CX-i2-1-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the field model"
+    },
+    {
+     "id": "i2-2",
+     "title": "W-CX-i2-2-title",
+     "sentences": [
+      "W-CX-i2-2-body-1",
+      "W-CX-i2-2-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the field in winter"
+    },
+    {
+     "id": "i2-3",
+     "title": "W-CX-i2-3-title",
+     "sentences": [
+      "W-CX-i2-3-body-1",
+      "W-CX-i2-3-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of a plant with young plants near it"
+    }
+   ]
+  },
+  {
+   "id": "er-i3",
+   "kind": "activity",
+   "page": "a6p1",
+   "question": "i3",
+   "reopenOn": [
+    "a6p1",
+    "a6p2",
+    "a7p1",
+    "a7p2",
+    "a9p1"
+   ],
+   "slides": [
+    {
+     "id": "i3-1",
+     "title": "W-CX-i3-1-title",
+     "sentences": [
+      "W-CX-i3-1-body-1",
+      "W-CX-i3-1-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the rabbit model with its arrow buttons"
+    },
+    {
+     "id": "i3-2",
+     "title": "W-CX-i3-2-title",
+     "sentences": [
+      "W-CX-i3-2-body-1",
+      "W-CX-i3-2-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the hunger bar"
+    },
+    {
+     "id": "i3-3",
+     "title": "W-CX-i3-3-title",
+     "sentences": [
+      "W-CX-i3-3-body-1",
+      "W-CX-i3-3-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the hawk model"
+    }
+   ]
+  },
+  {
+   "id": "er-i4",
+   "kind": "activity",
+   "page": "a4p1",
+   "question": "i4",
+   "reopenOn": [
+    "a4p1",
+    "a4p2",
+    "a8p1",
+    "a8p2",
+    "a9p2"
+   ],
+   "slides": [
+    {
+     "id": "i4-1",
+     "title": "W-CX-i4-1-title",
+     "sentences": [
+      "W-CX-i4-1-body-1",
+      "W-CX-i4-1-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the mountain model"
+    },
+    {
+     "id": "i4-2",
+     "title": "W-CX-i4-2-title",
+     "sentences": [
+      "W-CX-i4-2-body-1",
+      "W-CX-i4-2-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the dam model"
+    },
+    {
+     "id": "i4-3",
+     "title": "W-CX-i4-3-title",
+     "sentences": [
+      "W-CX-i4-3-body-1",
+      "W-CX-i4-3-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the snow model with its graph"
+    }
+   ]
+  },
+  {
+   "id": "er-open",
+   "kind": "open",
+   "page": "a10p1",
+   "question": null,
+   "reopenOn": [
+    "a10p1",
+    "a10p2"
+   ],
+   "slides": [
+    {
+     "id": "open-1",
+     "title": "W-CX-open-1-title",
+     "sentences": [
+      "W-CX-open-1-body-1",
+      "W-CX-open-1-body-2",
+      "W-CX-open-1-body-3"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the open model with its add and remove buttons"
+    },
+    {
+     "id": "open-2",
+     "title": "W-CX-open-2-title",
+     "sentences": [
+      "W-CX-open-2-body-1",
+      "W-CX-open-2-body-2"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the question band"
+    },
+    {
+     "id": "open-3",
+     "title": "W-CX-open-3-title",
+     "sentences": [
+      "W-CX-open-3-body-1"
+     ],
+     "picture": null,
+     "needsPicture": "a still of the open model's graph"
+    }
+   ]
+  }
+ ],
+ "_aboutGlosses": "The words of the glosses (EVO_GLOSS_WORDS, rows W4-E-*). Empty: none of the eight scientist's words is used, so no gloss exists (glosses-evo.json).",
+ "glosses": []
+}

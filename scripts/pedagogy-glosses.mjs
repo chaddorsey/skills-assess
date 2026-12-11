@@ -196,7 +196,9 @@ export function build(readFile = readRoot) {
 
 export function run(readFile = readRoot, root = ROOT) {
   const { input, ts, sheet } = build(readFile);
-  const out = [[TS_OUT, ts], [input.doc.sheet, sheet]];
+  // Plan 023, unit EC8: and Evolution Readiness's two outputs (was: `[[TS_OUT, ts], [input.doc.sheet, sheet]]`).
+  const evo = buildEvo(readFile);
+  const out = [[TS_OUT, ts], [input.doc.sheet, sheet], [EVO_TS_OUT, evo.ts], [evo.input.doc.sheet, evo.sheet]];
   for (const [f, t] of out) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
@@ -216,6 +218,183 @@ export function checkCommitted(readFile = readRoot) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`F3: ${f} differs from what the generator writes (rerun node scripts/pedagogy-glosses.mjs)`);
+  }
+  // Plan 023, unit EC8: Evolution Readiness's outputs (was: `return errs;` here).
+  return [...errs, ...checkEvoCommitted(readFile)];
+}
+
+// ---- Plan 023, unit EC8: the Evolution Readiness glosses ----------------------------------------------------------
+//
+// Plan 023 section 2.3 and unit EC8: a gloss introduces a scientist's word, and one is present IF AND ONLY IF the word
+// occurs in a statement, a central question or a wording row. The list of words is the plan's (EVO_GLOSS_WORDS_LIST).
+// Inputs (read, never written): docs/pedagogy/store/authored/glosses-evo.json (PROPOSED, reviewed_by_owner false) and
+// the three files it names: the wording table (its `glosses` rows W4-E-* are the glosses' words; every other row is
+// counted), statements-evo.json and questions-evo.json.
+// Outputs: apps/activity/src/curricula/evolution-readiness/glosses.ts (ER_GLOSSES, the curriculum's K7 member, in
+// flood's GlossSpec shape) and the owner's sheet the file names.
+// Fails if: the file is not PROPOSED with reviewed_by_owner false; `words` is not the plan's list, in order, each with
+// the plain word used instead; a word that occurs has no gloss, or a gloss's word does not occur (or is not on the
+// list, or has two glosses); a gloss's rows are not W4-E rows of the wording table, each used once; its anchor is not
+// an Evolution Readiness anchor or its event not an Evolution Readiness event; it has no best guess; a W4-E row is
+// used by no gloss.
+export const EVO_AUTHORED = 'docs/pedagogy/store/authored/glosses-evo.json';
+export const EVO_TS_OUT = 'apps/activity/src/curricula/evolution-readiness/glosses.ts';
+export const EVO_GLOSS_ROW = /^W4-E-[a-z0-9-]+$/;
+export const EVO_GLOSS_WORDS_LIST = ['species', 'offspring', 'extinct', 'environment', 'population', 'trait', 'predator', 'prey'];
+const { ER_ANCHORS, ER_EVENTS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
+// The lists of the wording table whose rows a student could read, the gloss rows left out (they hold the word by design).
+const EVO_COUNTED_LISTS = ['rows', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context'];
+
+export function loadEvo(readFile = readRoot) {
+  const doc = JSON.parse(readFile(EVO_AUTHORED));
+  return { doc, wording: JSON.parse(readFile(doc.wording)), statements: JSON.parse(readFile(doc.statements)), questions: JSON.parse(readFile(doc.questions)) };
+}
+
+// Where a word occurs (it, or a longer word beginning with it, at a word boundary; any case): [{in, id, text}].
+export function evoOccurrences(word, { wording, statements, questions }) {
+  const re = new RegExp(`\\b${word}`, 'i');
+  const out = [];
+  for (const s of statements.statements ?? []) if (re.test(String(s.text ?? ''))) out.push({ in: 'statement', id: s.id, text: s.text });
+  for (const q of questions.questions ?? []) if (re.test(String(q.text ?? ''))) out.push({ in: 'question', id: q.id, text: q.text });
+  for (const k of EVO_COUNTED_LISTS) for (const r of wording[k] ?? []) for (const t of [r.text, ...(r.parts ?? [])]) if (typeof t === 'string' && re.test(t)) out.push({ in: 'wording row', id: r.id, text: t });
+  return out;
+}
+
+export function checkEvoGlosses(input, { anchors = Object.keys(ER_ANCHORS), events = ER_EVENTS } = {}) {
+  const { doc, wording } = input;
+  const errs = [];
+  const e = (m) => errs.push(`EC8: ${m}`);
+  if (doc.sim !== 'evolution-readiness') e(`sim "${doc.sim}" is not evolution-readiness`);
+  if (doc.status !== 'PROPOSED' || doc.reviewed_by_owner !== false) e(`status ${doc.status} with reviewed_by_owner ${doc.reviewed_by_owner}: PROPOSED with false (plan 023 D3)`);
+  if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/')) e(`sheet "${doc.sheet}" is not under docs/pedagogy/review/`);
+  const words = (doc.words ?? []).map((w) => w.word);
+  if (JSON.stringify(words) !== JSON.stringify(EVO_GLOSS_WORDS_LIST)) e(`words ${JSON.stringify(words)} are not the plan's list ${JSON.stringify(EVO_GLOSS_WORDS_LIST)}`);
+  for (const w of doc.words ?? []) if (typeof w.plain !== 'string' || !w.plain) e(`${w.word}: no plain word`);
+  const rows = new Map((Array.isArray(wording.glosses) ? wording.glosses : []).map((r) => [r.id, r]));
+  const glosses = Array.isArray(doc.glosses) ? doc.glosses : [];
+  if (!Array.isArray(doc.glosses)) e('glosses is not a list');
+  const ids = new Set();
+  const used = new Set();
+  const glossed = new Set();
+  for (const g of glosses) {
+    const id = g.id;
+    if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) e(`gloss id "${id}" is not lower-case words`);
+    if (ids.has(id)) e(`gloss ${id} appears twice`);
+    ids.add(id);
+    if (!EVO_GLOSS_WORDS_LIST.includes(g.word)) e(`${id}: word "${g.word}" is not on the plan's list`);
+    if (glossed.has(g.word)) e(`${id}: a second gloss for "${g.word}"`);
+    glossed.add(g.word);
+    if (!Array.isArray(g.rows) || g.rows.length === 0) e(`${id}: no rows`);
+    for (const r of g.rows || []) {
+      if (!EVO_GLOSS_ROW.test(r)) e(`${id}: row ${r} is not W4-E-<name>`);
+      else if (!rows.has(r)) e(`${id}: row ${r} is not in ${doc.wording} (glosses)`);
+      if (used.has(r)) e(`${id}: row ${r} is used by two glosses`);
+      used.add(r);
+    }
+    if (!anchors.includes(g.anchor)) e(`${id}: anchor ${g.anchor} is not an Evolution Readiness anchor`);
+    const w = g.when || {};
+    if (typeof w.event !== 'string' || !events.includes(w.event)) e(`${id}: when.event "${w.event}" is not an Evolution Readiness event`);
+    for (const k of Object.keys(w)) if (!['event', 'field', 'values'].includes(k)) e(`${id}: when.${k} is not read`);
+    if (typeof g.bestGuess !== 'string' || !g.bestGuess) e(`${id}: no best guess`);
+    if (g.owner !== undefined) e(`${id}: an owner mark on a PROPOSED file`);
+  }
+  for (const r of rows.keys()) if (!used.has(r)) e(`row ${r} is used by no gloss`);
+  // The rule: a gloss if and only if the word occurs.
+  for (const word of EVO_GLOSS_WORDS_LIST) {
+    const n = evoOccurrences(word, input).length;
+    if (n > 0 && !glossed.has(word)) e(`"${word}" occurs ${n} time(s) (first: ${evoOccurrences(word, input)[0].id}) and has no gloss`);
+    if (n === 0 && glossed.has(word)) e(`"${word}" has a gloss and occurs in no statement, question or wording row`);
+  }
+  if (doc.review !== undefined) e('a review record on a PROPOSED file');
+  return errs;
+}
+
+export function renderEvoTs({ doc }) {
+  const line = (g) => `  ${JSON.stringify({ id: g.id, lines: g.rows.map((row) => ({ row })), anchor: g.anchor, when: g.when })},`;
+  return [
+    '// GENERATED by `node scripts/pedagogy-glosses.mjs` from',
+    `// \`${EVO_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 023, unit EC8: the Evolution Readiness curriculum\'s `glosses` member (K7), PROPOSED (plan 023 D3). A gloss',
+    '// introduces a scientist\'s word (species, offspring, extinct, environment, population, trait, predator, prey), and is',
+    '// present if and only if the word occurs in a statement, a central question or a wording row. The statements and',
+    `// rows use the plain word, so the table holds ${doc.glosses.length} gloss(es). Each line would name a wording row W4-E-* of`,
+    '// contracts EVO_GLOSS_WORDS.',
+    '// Data only: this file imports a type and nothing else.',
+    '',
+    'import type { GlossSpec } from "../geo-flood-678/glosses";',
+    '',
+    'export const ER_GLOSSES: readonly GlossSpec[] = [',
+    ...doc.glosses.map(line),
+    '];',
+    '',
+  ].join('\n');
+}
+
+export function renderEvoSheet(input) {
+  const { doc, wording } = input;
+  const rows = new Map((wording.glosses ?? []).map((r) => [r.id, r]));
+  const L = [
+    `# Evolution Readiness glosses: review sheet (plan 023, unit EC8), generated ${doc.date}`,
+    '',
+    `**Generated** by \`node scripts/pedagogy-glosses.mjs\` from \`${EVO_AUTHORED}\`, the rows W4-E-* of \`${doc.wording}\``,
+    `(its \`glosses\`), \`${doc.statements}\` and \`${doc.questions}\`. Do not edit by hand: the owner's marks are entered in the`,
+    'authored files and the sheet is generated again.',
+    '',
+    '**Status: PROPOSED;** reviewed by the owner: no.',
+    '',
+    '**The rule** (plan 023 section 2.3, unit EC8): the words a fourth grader uses come first; a scientist\'s word is',
+    'introduced by a gloss, never assumed. A gloss is present if and only if its word occurs in a statement, a central',
+    'question or a wording row.',
+    '',
+    '## The eight words',
+    '',
+    '| Scientist\'s word | The plain word used instead | Times it occurs | Gloss |',
+    '|---|---|---|---|',
+    ...doc.words.map((w) => `| ${w.word} | ${cell(w.plain)} | ${evoOccurrences(w.word, input).length} | ${doc.glosses.find((g) => g.word === w.word)?.id ?? 'none'} |`),
+    '',
+    `**Result:** ${doc.glosses.length} gloss(es).`,
+    '',
+    '**How to answer.** To bring a scientist\'s word in, write it on the `- **Owner:**` line below with the place a student',
+    'should first meet it; a gloss row is then drafted for that word. A line left blank keeps the plain words only.',
+    '',
+    '- **Owner:**',
+    '',
+  ];
+  for (const g of doc.glosses) {
+    const w = g.when.field ? `${g.when.event} with a \`${g.when.field}\` key` : g.when.event;
+    L.push('---', '', `## ${g.id} ("${g.word}")`, '', `- **When:** the student's first ${w} in a page visit.`, `- **Where:** beside anchor \`${g.anchor}\`.`);
+    for (const id of g.rows) {
+      const r = rows.get(id);
+      L.push(`- **Row** \`${id}\` (${r.status}). ${r.where}`, `  - **A:** ${r.a}`, `  - **B:** ${r.b || '(none)'}`, '  - **C:** drop (no gloss here).');
+    }
+    L.push(`- **Best guess:** ${g.bestGuess}`, '- **Owner:**', '');
+  }
+  L.push('---', '', '## Not built (for the record)', '', '| What | Why not |', '|---|---|');
+  for (const n of doc.notBuilt || []) L.push(`| ${cell(n.what)} | ${cell(n.why)} |`);
+  L.push('');
+  return L.join('\n');
+}
+
+export function buildEvo(readFile = readRoot) {
+  const input = loadEvo(readFile);
+  const errs = checkEvoGlosses(input);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return { input, ts: renderEvoTs(input), sheet: renderEvoSheet(input) };
+}
+
+export function checkEvoCommitted(readFile = readRoot) {
+  let out;
+  try {
+    out = buildEvo(readFile);
+  } catch (err) {
+    return String(err.message).split('\n');
+  }
+  const errs = [];
+  for (const [f, t] of [[EVO_TS_OUT, out.ts], [out.input.doc.sheet, out.sheet]]) {
+    let have = null;
+    try { have = readFile(f); } catch { /* missing */ }
+    if (have !== t) errs.push(`EC8: ${f} differs from what the generator writes (rerun node scripts/pedagogy-glosses.mjs)`);
   }
   return errs;
 }

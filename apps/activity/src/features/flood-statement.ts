@@ -97,7 +97,15 @@
 //    of each companion (`companionItemChoices`), labelled by that simulation's member (`card.choiceLabel`: the Lab's
 //    draft row W-CH-lab-run) and cited as `{kind: "item", item}`. A companion whose label may not be shown (a draft
 //    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
+//  - Plan 025, unit RP7 (plan 025 section 6, K4, K13): on a curriculum that asks for it
+//    (the curriculum object's own property `statementAcceptsStopPoint`, read by `stopPointOf`; a member flag: Evolution
+//    Readiness; the contracts `Curriculum` type is not changed), the open run's STOP POINT
+//    (the run as far as the student's latest Stop of it) stands where amendment 11 asks for a completed run
+//    (`firstRunRefusesBy`), and the picker offers it through the existing `unfinishedRun` option as one choice cited
+//    `{kind: "runPoint", startedSeq, atSeq}` (`memberStopPointRun`). Old behaviour, kept for every curriculum without
+//    the flag (flood, the Lab face): amendment 11 is met only by a completed run, and a member curriculum's picker
+//    offers its completed runs only.
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle, type SimRunPhases } from "@hazbot/contracts";
 import { deriveRunCores, shownCitedNumbers, startedRunNumbers } from "../evidence/runs";
 import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
@@ -112,7 +120,7 @@ import { floodRunOpen } from "../sims/flooding-model/run-open";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
-import { draftMembersRefusal, unfinishedRunLabel, type UnfinishedRunKind } from "./scaffold-words";
+import { draftMembersRefusal, scaffoldWording, unfinishedRunLabel, type UnfinishedRunKind } from "./scaffold-words";
 import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
@@ -436,10 +444,102 @@ export interface PoseMembers {
   readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
   readonly pausedPastPeak?: (entries: readonly EvidenceEntry[]) => boolean;
   readonly runLifecycle: SimRunLifecycle;
+  // Plan 025, unit RP7: the simulation's run phase (contracts `SimRunPhases`), present only when the page's curriculum
+  // asks for stop points (its property `statementAcceptsStopPoint`, `stopPointOf`) and the adapter has a `runPhase`. Absent
+  // (flood's table never builds PoseMembers; the Lab face sets no flag), the rules are exactly as before.
+  readonly stopPoint?: SimRunPhases;
+}
+
+// Plan 025, unit RP7: what the stop point's picker label needs from the curriculum, declared here (plan 025 section 6
+// names this file only; the contracts `Curriculum` type is not changed). `msPerTick`: model time per step in
+// milliseconds (the stop's time is its entry's `data.tick` times this, shown as minutes and seconds, K13). `rows.timed`:
+// a wording row with `{n}` (the run's started number) and `{time}`; `rows.untimed`: one with `{n}` only, for a stop
+// whose entry carries no `tick`. Both rows are read as any card row is (the curriculum's table, then the common one; a
+// draft only with drafts=1).
+export interface CurriculumStopPoint {
+  readonly msPerTick: number;
+  readonly rows: { readonly timed: string; readonly untimed: string };
+}
+
+// Plan 025, unit RP7: the curriculum's stop-point flag: its optional property `statementAcceptsStopPoint` when that has
+// the shape above, else null (flood's, the Lab face's and wildfire's curricula have none: the card is as before).
+export function stopPointOf(curriculum: unknown): CurriculumStopPoint | null {
+  if (typeof curriculum !== "object" || curriculum === null) return null;
+  const v = (curriculum as { readonly statementAcceptsStopPoint?: unknown }).statementAcceptsStopPoint;
+  if (typeof v !== "object" || v === null) return null;
+  const { msPerTick, rows } = v as { readonly msPerTick?: unknown; readonly rows?: unknown };
+  if (typeof msPerTick !== "number" || !Number.isFinite(msPerTick) || msPerTick <= 0 || typeof rows !== "object" || rows === null) return null;
+  const { timed, untimed } = rows as { readonly timed?: unknown; readonly untimed?: unknown };
+  return typeof timed === "string" && typeof untimed === "string" ? { msPerTick, rows: { timed, untimed } } : null;
+}
+
+// Plan 025, unit RP7 (K4: "the evidence unit is the stop point"): the open run's latest STOP, read through the
+// simulation's run phase over the page's own entries before `beforeSeq` (companion frames are not read): the run that
+// is open (running or paused) and the entry that began its latest pause (`SimRunPhase.pausedSeq`: a second stop while
+// paused keeps the first). Null when no run is open, or the open run was never paused by the student. A run that
+// ended (completed: it is offered as a completed run; abandoned: a load, a page change) has no open stop point.
+export function openStopPoint(entries: readonly EvidenceEntry[], phases: SimRunPhases, beforeSeq: number = Number.POSITIVE_INFINITY): { readonly startedSeq: number; readonly atSeq: number } | null {
+  const tracker = phases.create();
+  let point: { startedSeq: number; atSeq: number } | null = null;
+  for (const e of entries) {
+    if (e.seq >= beforeSeq) break;
+    if (e.kind === "session") {
+      tracker.newSession();
+      point = null;
+      continue;
+    }
+    if (e.kind !== "student-event" || e.frame !== undefined) continue;
+    const p = tracker.observe(e.name, e.data, e.seq);
+    if (p.phase === "paused" && p.startedSeq !== null && p.pausedSeq !== null) point = { startedSeq: p.startedSeq, atSeq: p.pausedSeq };
+    else if (p.phase !== "running" || (point !== null && p.startedSeq !== point.startedSeq)) point = null;
+  }
+  return point;
+}
+
+// Plan 025, unit RP7 (K13): elapsed model time as minutes and seconds ("m:ss"), from a step count and the model time
+// per step. Whole seconds, rounded down.
+export function stopPointTime(tick: number, msPerTick: number): string {
+  const s = Math.floor((tick * msPerTick) / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+// Plan 025, unit RP7 (K4, K13; section 6 of plan 025): the card's `unfinishedRun` option on a curriculum that accepts
+// stop points: the run OPEN when the card was posed at `posedSeq`, as far as its latest Stop before the posing, as one
+// choice cited `{kind: "runPoint", startedSeq, atSeq}` (atSeq: that Stop's entry). Null when there is none, or when
+// that run has since completed (it is then offered as a completed run, by its number, as flood's `floodUnfinishedRun`
+// does). `n` is the run's started number (evidence/runs.ts `startedRunNumbers`), as the completed runs' labels. The
+// label is the curriculum's row `rows.timed` with `{time}` from the Stop entry's `data.tick` (`stopPointTime`), or
+// `rows.untimed` when the entry carries no tick; null when the words may not be shown (a draft without drafts=1).
+export function memberStopPointRun(
+  search: string,
+  curriculum: Pick<Curriculum, "wording">,
+  stop: CurriculumStopPoint,
+  runLifecycle: SimRunLifecycle,
+  phases: SimRunPhases,
+): (entries: readonly EvidenceEntry[], posedSeq: number) => RunChoice | null {
+  return (entries, posedSeq) => {
+    const point = openStopPoint(entries, phases, posedSeq);
+    if (point === null) return null;
+    if (deriveRunCores(entries, runLifecycle).some(({ core }) => core.startedSeq === point.startedSeq)) return null;
+    const n = startedRunNumbers(entries, runLifecycle).get(point.startedSeq);
+    if (n === undefined) return null;
+    const at = entries.find((e) => e.seq === point.atSeq);
+    const data = at !== undefined && at.kind === "student-event" ? at.data : null;
+    const tick = typeof data === "object" && data !== null ? (data as { tick?: unknown }).tick : undefined;
+    const timed = typeof tick === "number" && Number.isFinite(tick) && tick >= 0;
+    const w = scaffoldWording(timed ? stop.rows.timed : stop.rows.untimed, search, curriculum.wording ?? null);
+    if (w === null) return null;
+    const text = w.text.replace(/\{(n|time)\}/g, (_, k: string) => (k === "n" ? String(n) : stopPointTime(tick as number, stop.msPerTick)));
+    return { run: n, number: n, label: w.draft ? `${text} [draft]` : text, description: "", point };
+  };
 }
 
 function firstRunRefusesBy(entries: readonly EvidenceEntry[], rules: FloodPoseRules, m: PoseMembers): boolean {
   if (rules.beforeFirstRun || deriveRunCores(entries, m.runLifecycle).length > 0) return false;
+  // Plan 025, unit RP7 (K4): on a curriculum that accepts stop points (`m.stopPoint`), the open run's stop point stands
+  // where amendment 11 asks for a completed run. Absent `m.stopPoint` (flood, the Lab face), this line does nothing and
+  // the rule is exactly as before (was: the completed-run test above, then the pause allowance below, only).
+  if (m.stopPoint !== undefined && openStopPoint(entries, m.stopPoint) !== null) return false;
   return !(rules.pauseLiftsFirstRun === true && rules.pausedPastPeak === true && m.pausedPastPeak?.(entries) === true);
 }
 
@@ -630,15 +730,26 @@ export function mountFloodStatement(
   const triadBank = triadBankOf(curriculum, page, curriculumOf);
   // Plan 016, unit L5: on a curriculum whose statement table is not flood's (the Lab face), the posing rules and the
   // run choices read that simulation's members (PoseMembers); flood's table keeps flood's rules, unchanged.
+  // Plan 025, unit RP7: with the curriculum's flag `statementAcceptsStopPoint` (Evolution Readiness only) and the
+  // adapter's run phase, the members carry `stopPoint` (was: the object below without it, for every curriculum).
+  const stopFlag = stopPointOf(curriculum);
   const members: PoseMembers | undefined =
-    statements.table === FLOOD_STATEMENTS || adapter.runLifecycle === undefined ? undefined : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle };
+    statements.table === FLOOD_STATEMENTS || adapter.runLifecycle === undefined
+      ? undefined
+      : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle, ...(stopFlag !== null && adapter.runPhase !== undefined ? { stopPoint: adapter.runPhase } : {}) };
   const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
   const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
     runChoices,
     // Plan 020, unit PA4: the paused or cut run that raised the card, on flood's own table (not the Lab face's: its
     // members give no run length or pause day, and its cards are not posed at a pause).
-    ...(members === undefined ? { unfinishedRun: floodUnfinishedRun(search, curriculum) } : {}),
+    // Plan 025, unit RP7 (was: `...(members === undefined ? { unfinishedRun: floodUnfinishedRun(search, curriculum) } :
+    // {})`): on a curriculum that accepts stop points, the open run as far as its latest Stop (`memberStopPointRun`).
+    ...(members === undefined
+      ? { unfinishedRun: floodUnfinishedRun(search, curriculum) }
+      : members.stopPoint !== undefined && stopFlag !== null
+        ? { unfinishedRun: memberStopPointRun(search, curriculum, stopFlag, members.runLifecycle, members.stopPoint) }
+        : {}),
     // Plan 018, I2: only with ask=1.
     // Plan 019, unit G2d (the common-framework rule): whether a run can bear on the statement is read over the page's
     // curriculum's claims map (statement-mount.ts `bearsOnRunsIn`), so the Lab face's card reads the Lab's map (where

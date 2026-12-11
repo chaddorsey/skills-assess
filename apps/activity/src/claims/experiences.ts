@@ -36,6 +36,7 @@ import { deriveState } from "../engine/state/index";
 import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
 import { deriveLabFacts } from "../sims/lab/facts/fold";
+import { deriveErFacts, type ErFacts } from "../sims/evolution-readiness/facts/fold"; // Plan 023, unit EC7
 import { pagesOf, recordSim } from "./runs";
 import { readingOf } from "./curriculum";
 
@@ -92,6 +93,13 @@ interface Ctx {
   readonly flood: readonly FloodPage[];
   // Plan 016, unit L5: the Lab water model's pages ("lab-fold"); empty for the other sets.
   readonly lab?: readonly LabPage[];
+  // Plan 023, unit EC7: Evolution Readiness's pages ("er-fold"); empty for the other sets.
+  readonly er?: readonly ErPage[];
+}
+interface ErPage {
+  readonly page: string;
+  readonly facts: ErFacts;
+  readonly events: readonly StudentEventEntry[];
 }
 interface LabPage {
   readonly page: string;
@@ -288,8 +296,11 @@ export function deriveExperiences(entries0: readonly EvidenceEntry[], map: Claim
         : [],
     flood: reading === "flood-fold" ? order.map((page) => ({ page, facts: deriveFloodFacts(entries, page), events: eventsOf(page) })) : [],
     lab: reading === "lab-fold" ? order.map((page) => ({ page, facts: deriveLabFacts(entries, page), events: eventsOf(page) })) : [],
+    // Plan 023, unit EC7: the "er-fold" pages.
+    er: reading === "er-fold" ? order.map((page) => ({ page, facts: deriveErFacts(entries, page), events: eventsOf(page) })) : [],
   };
-  const readers = reading === "wildfire-fold" ? WILDFIRE_READERS : reading === "lab-fold" ? LAB_READERS : FLOOD_READERS;
+  // Plan 023, unit EC7: the "er-fold" branch (was: `reading === "lab-fold" ? LAB_READERS : FLOOD_READERS`).
+  const readers = reading === "wildfire-fold" ? WILDFIRE_READERS : reading === "lab-fold" ? LAB_READERS : reading === "er-fold" ? ER_READERS : FLOOD_READERS;
   return {
     sim: map.sim,
     pages: order,
@@ -331,5 +342,15 @@ const LAB_READERS: Readonly<Record<string, Reader>> = {
   "EXP-F-lab-saw-pavement-standing": labMoment("ST-F-035"),
 };
 
+// Plan 023, unit EC7: Evolution Readiness's experiences, read from its facts fold (sims/evolution-readiness/facts/fold.ts).
+// One so far, the closed runs (paused by the student, or completed); the curriculum's dependencies (unit EC5) name the
+// rest, and their readers are added here as they are named.
+const ER_READERS: Readonly<Record<string, Reader>> = {
+  "EXP-E-ran": (ctx) => ({
+    pieces: (ctx.er ?? []).flatMap((p) => p.facts.runs.filter((r) => r.closed && r.endedSeq !== null).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq!], r.run))),
+  }),
+};
+
 // The readers, for the test that every experience G4 marks `today` has one.
-export const EXPERIENCE_READER_IDS: readonly string[] = [...Object.keys(WILDFIRE_READERS), ...Object.keys(FLOOD_READERS), ...Object.keys(LAB_READERS)];
+// Plan 023, unit EC7: + ER_READERS (was: `[...Object.keys(WILDFIRE_READERS), ...Object.keys(FLOOD_READERS), ...Object.keys(LAB_READERS)]`).
+export const EXPERIENCE_READER_IDS: readonly string[] = [...Object.keys(WILDFIRE_READERS), ...Object.keys(FLOOD_READERS), ...Object.keys(LAB_READERS), ...Object.keys(ER_READERS)];

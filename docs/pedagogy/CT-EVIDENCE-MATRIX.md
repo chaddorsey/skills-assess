@@ -28,15 +28,15 @@ Statements by claim kind, per simulation. A statement is counted under every sim
 | Wildfire | 12 | 6 | 2 | 11 | 0 | 23 | 54 |
 | Flood | 11 | 6 | 5 | 8 | 1 | 11 | 42 |
 | Connected Bio | 9 | 5 | 0 | 22 | 2 | 17 | 55 |
-| All statements (each once) | 32 | 17 | 7 | 43 | 3 | 48 | 150 |
+| All statements (each once) | 52 | 29 | 9 | 51 | 5 | 53 | 199 |
 
-**Unclassified: 48 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
+**Unclassified: 53 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
 
 | About | Count | Statements | What that means |
 |---|---:|---|---|
-| procedure | 15 | ST-C-015, ST-C-041, ST-C-043, ST-F-007, ST-W-002, ST-W-004, ST-W-005, ST-W-009, ST-W-017, ST-W-030, ST-W-032, ST-W-043, ST-X-001, ST-X-002, ST-X-005 | How to compare, what can be inferred from a set of runs, or how many runs are enough. |
+| procedure | 18 | ST-C-015, ST-C-041, ST-C-043, ST-E-003, ST-E-044, ST-E-050, ST-F-007, ST-W-002, ST-W-004, ST-W-005, ST-W-009, ST-W-017, ST-W-030, ST-W-032, ST-W-043, ST-X-001, ST-X-002, ST-X-005 | How to compare, what can be inferred from a set of runs, or how many runs are enough. |
 | variation | 12 | ST-C-007, ST-C-037, ST-C-038, ST-C-039, ST-F-037, ST-F-038, ST-F-039, ST-F-041, ST-W-031, ST-W-034, ST-W-035, ST-X-006 | Chance and variation between repeat trials of one set-up, or how large a sample must be. |
-| representation | 5 | ST-C-040, ST-F-003, ST-W-019, ST-W-040, ST-X-003 | How to read a graph or what a representation (a graph, a Punnett square) shows. |
+| representation | 7 | ST-C-040, ST-E-009, ST-E-025, ST-F-003, ST-W-019, ST-W-040, ST-X-003 | How to read a graph or what a representation (a graph, a Punnett square) shows. |
 | model-limits | 4 | ST-F-025, ST-W-042, ST-W-047, ST-X-004 | Whether what the model shows holds for the real world; what the model leaves out. |
 | risk-and-consequence | 2 | ST-F-022, ST-W-033 | What risk is made of (likelihood and what there is to lose) and who a hazard harms; the models compute water or fire, not harm. Could be read as interaction claims (two factors decide risk together) if the owner prefers. |
 | certainty-and-decision | 2 | ST-F-018, ST-F-024 | Stating how sure one is, or deciding what to do under uncertainty. |

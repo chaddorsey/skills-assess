@@ -233,3 +233,23 @@ test('closed gaps: four still closed, three reopened, and what the check require
   // the sheet says what closed each
   assert.match(renderSheet(docOf(F), ctxF), /\*\*Closed on 2026-12-03 by ST-F-032\.\*\*/);
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's gaps (checkEvoGaps) ------------------------------------------------
+test('evo: every gap is what the data gives; the check catches evidence that drifts and an owner mark', async () => {
+  const { EVO_GAPS, checkEvoGaps, loadEvoContext, deriveEvo } = await import('./pedagogy-claim-gaps.mjs');
+  const ctx = loadEvoContext();
+  const d = JSON.parse(readRoot(EVO_GAPS.gaps));
+  assert.deepEqual(checkEvoGaps(d, ctx), []);
+  assert.deepEqual(d.gaps.find((g) => g.kind === 'about-group').evidence, deriveEvo(ctx)['about-group']);
+  const bad = (f) => { const x = JSON.parse(readRoot(EVO_GAPS.gaps)); f(x); return checkEvoGaps(x, ctx); };
+  has(bad((x) => { x.gaps[0].evidence.statements.pop(); }), /is not what the data gives/);
+  has(bad((x) => { x.gaps[0].owner = 'later'; }), /owner is not null/);
+  has(bad((x) => { x.gaps[0].id = 'GAP-E-9'; }), /is not GAP-E-01/);
+});
+
+test('evo: the sheet is generated twice to identical bytes and equals the committed file', async () => {
+  const { EVO_GAPS } = await import('./pedagogy-claim-gaps.mjs');
+  const a = run({ write: false }), b = run({ write: false });
+  assert.equal(a.sheets[EVO_GAPS.sim], b.sheets[EVO_GAPS.sim]);
+  assert.equal(a.sheets[EVO_GAPS.sim], readRoot(EVO_GAPS.gapSheet));
+});

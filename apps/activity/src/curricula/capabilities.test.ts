@@ -366,6 +366,75 @@ export const afterDF3: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 022, unit ER2 (named edit, P11: "capabilities.test.ts (a row for the key)"; was: no row). The Evolution
+// Readiness row at ER2: the bridge, Hazbot, the family and the actions on its anchors (contracts ER_ANCHORS) are
+// on-capable; it has no scripts, no engine, no curriculum (the parallel session's, plan 022 section 6), no facts, no run
+// phase or run record, no page switch and no defaults profile entry. The four keys above (KEYS, TODAY, the after-*
+// tables) are the retrofit's own record and are kept as they were; this row is pinned beside them. ER3 and ER4 change it
+// by named edits.
+export const afterER2EvolutionReadiness: Capabilities = {
+  bridge: ON,
+  hazbot: ON,
+  actions: ON,
+  family: ON,
+  scripts: no("scripts"),
+  opening: no("curriculum.opening"),
+  "page-tour": no("scripts tour-<page>"),
+  "affordance-tour": no("curriculum.claims"),
+  "causal-engine": no("engine"),
+  "thinking-frames": no("engine"),
+  "engine-statement-card": no("engine"),
+  // Plan 022, unit ER3 (named edit, "capabilities.test.ts (the key's row)"; was: no("runRecord", "runPhase")): ER3
+  // declares runPhase (K11); runRecord stays absent (saved runs are not in plan 022).
+  "saved-runs": no("runRecord"),
+  "page-change": no("curriculum.pageOrder"),
+  "statement-card": no("curriculum.statements", "facts"),
+  "engine-triads-signs": no("engine"),
+  resources: no("curriculum.resources", "facts"),
+  situations: no("curriculum.situations", "curriculum.claims", "facts"),
+  "wordless-ladder": no("curriculum.ladder", "facts"),
+  "facts-tiers": no("facts"),
+  "words-box": no("facts"),
+  glosses: no("curriculum.glosses", "facts"),
+  claims: no("curriculum.claims"),
+  wording: no("curriculum.wording"),
+  "open-page": no("pages.behindSwitch"),
+  inspector: part("engine"),
+  defaults: no("defaults profile entry"),
+  companion: no("curriculum.companions"),
+};
+
+// Plan 023, unit EC9 (named row, plan 023 section 8 EC9; was `afterER2EvolutionReadiness` in the test below): the row
+// after section 6.3's edits attach the curriculum (`curriculum`, `facts`, `starterVocabulary`, `scripts`). Measured on
+// the merged tree (no `triads` member yet: EC6 runs in parallel). Every `no` names a member plan 023 section 4 leaves
+// out (opening, resources, ladder, companions, `openPages` -> pages.behindSwitch), one plan 022 never builds (engine,
+// runRecord), or the defaults profile, which this plan does not edit.
+export const afterEC9EvolutionReadiness: Capabilities = {
+  ...afterER2EvolutionReadiness,
+  scripts: ON,
+  "page-tour": ON,
+  "affordance-tour": ON,
+  "page-change": ON,
+  "statement-card": ON,
+  resources: no("curriculum.resources"),
+  situations: ON,
+  "wordless-ladder": no("curriculum.ladder"),
+  "facts-tiers": ON,
+  "words-box": ON,
+  glosses: ON,
+  claims: ON,
+  wording: ON,
+};
+
+// Plan 025, unit RP6 (named edit, plan 025 section 6: "capabilities.test.ts and the pins plan 023 BG12 lists: the
+// Evolution Readiness row: `saved-runs` becomes available"; was `afterEC9EvolutionReadiness` in the two tests below):
+// RP6 declares `runCapture` and `runRecord` (apps/activity/src/sims/evolution-readiness/run-record.ts), so the row is
+// `afterEC9EvolutionReadiness` except saved-runs, which was no("runRecord") and is ON.
+export const afterRP6EvolutionReadiness: Capabilities = {
+  ...afterEC9EvolutionReadiness,
+  "saved-runs": ON,
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -394,14 +463,31 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
     for (const k of KEYS) expect(Object.keys(afterRetrofit[k])).toEqual([...FEATURES]);
   });
 
-  it("covers exactly the registry's four simulations", () => {
-    expect(Object.keys(SIMS).sort()).toEqual([...KEYS].sort());
+  // Plan 022, unit ER2 (named edit, P11; was: it("covers exactly the registry's four simulations") with
+  // `toEqual([...KEYS].sort())`): the registry's five, the four of KEYS and evolution-readiness.
+  it("covers exactly the registry's five simulations (the four of KEYS, and evolution-readiness)", () => {
+    expect(Object.keys(SIMS).sort()).toEqual([...KEYS, "evolution-readiness"].sort());
   });
 
   it("pins today's statuses for wildfire-model", () => pinsToday(0));
   it("pins today's statuses for flooding-model", () => pinsToday(1));
   it("pins today's statuses for connected-bio-spaces", () => pinsToday(2));
   it("pins today's statuses for lab", () => pinsToday(3));
+  // Plan 022, unit ER2 (named edit, P11; was: no test): the Evolution Readiness row, status and missing.
+  // Plan 023, unit EC9 (named row; was `afterER2EvolutionReadiness` in both lines): `afterEC9EvolutionReadiness`.
+  // Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness` in both lines): `afterRP6EvolutionReadiness`.
+  it("pins today's statuses for evolution-readiness", () => {
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterRP6EvolutionReadiness]);
+    expect(Object.keys(afterRP6EvolutionReadiness)).toEqual([...FEATURES]);
+  });
+  // Plan 023, unit EC9: the row pinned feature by feature (the "Done when" line: each feature on, or off with its
+  // missing list). Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness[f]` and the title "evolution-readiness
+  // after EC9, row by row"): `afterRP6EvolutionReadiness[f]`; and saved-runs is available (RP6's "Done when").
+  it("evolution-readiness after RP6, row by row", () => {
+    const now = capabilitiesOf(SIMS["evolution-readiness"]!);
+    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterRP6EvolutionReadiness[f]]);
+    expect(now["saved-runs"]).toEqual(ON);
+  });
 
   it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {
     for (const [i, key] of KEYS.entries()) {

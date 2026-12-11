@@ -31,5 +31,13 @@
   "lab-framework": {
     "url": "https://github.com/concord-consortium/lab.git",
     "commit": "79ef76bbc0f8cae65b8593a7ada969878c580305"
+  },
+  "evolution-readiness": {
+    "url": "https://github.com/concord-consortium/populations-models.git",
+    "commit": "867018e52db0fbb886c4e8dc91b96006390d94c6"
+  },
+  "populations-js": {
+    "url": "https://github.com/concord-consortium/populations.js.git",
+    "commit": "604c76a026d185f57f4151dce77db85dc4061508"
   }
 }

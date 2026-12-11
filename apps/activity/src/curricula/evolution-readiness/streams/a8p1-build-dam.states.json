@@ -1,0 +1,74 @@
+{
+  "_about": "Plan 023, unit EC7 (decision D6, layer 2): states of the model read during the stream beside this file, in plan 022 K10's documented shape (window.hazbotRun.modelState(): {model, date, season, running, counts: {<species>: {total, by: {<trait>: {<value>: n}}}}, settings}). SYNTHETIC: plan 022 ER3 (the state hook and how a state enters the record) was not committed when this was written. `after` is the 0-based index of the stream line after which the state was read. streams.test.ts checks every state reads (facts/state-read.ts) and every index is in the stream.",
+  "stream": "a8p1-build-dam.jsonl",
+  "states": [
+    {
+      "after": 4,
+      "state": {
+        "model": "dam-plants-rabbits",
+        "date": 184,
+        "season": null,
+        "running": true,
+        "counts": {
+          "fast plants": {
+            "total": 140,
+            "by": {
+              "roots": {
+                "1": 47,
+                "2": 46,
+                "3": 47
+              }
+            }
+          },
+          "rabbits": {
+            "total": 40,
+            "by": {
+              "size": {
+                "1": 14,
+                "2": 13,
+                "3": 13
+              }
+            }
+          }
+        },
+        "settings": {
+          "water": 10
+        }
+      }
+    },
+    {
+      "after": 7,
+      "state": {
+        "model": "dam-plants-rabbits",
+        "date": 1900,
+        "season": null,
+        "running": false,
+        "counts": {
+          "fast plants": {
+            "total": 210,
+            "by": {
+              "roots": {
+                "1": 8,
+                "2": 41,
+                "3": 161
+              }
+            }
+          },
+          "rabbits": {
+            "total": 35,
+            "by": {
+              "size": {
+                "1": 2,
+                "2": 7,
+                "3": 26
+              }
+            }
+          }
+        },
+        "settings": {
+          "water": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "note": "Switches as unit EC9's note gives them (docs/completion/023-EC9.md, \"Review URLs\"); drafts=1 is on every URL. Plan 025 BG6 (unit RP8): attach=1 (the common attach control, features/attach-control.ts) and notebook=1 (the notebook, features/notebook.ts) added to both lists; no defaults profile is added.",
+  "activity": [
+    "question=1",
+    "context=1",
+    "starters=1",
+    "glosses=1",
+    "claims=1",
+    "statements=1",
+    "facts=1",
+    "tiers=1",
+    "situations=1",
+    "triads=1",
+    "family=1",
+    "tour=1",
+    "attach=1",
+    "notebook=1"
+  ],
+  "open": [
+    "question=1",
+    "context=1",
+    "starters=1",
+    "claims=1",
+    "statements=1",
+    "facts=1",
+    "tiers=1",
+    "situations=1",
+    "triads=1",
+    "family=1",
+    "attach=1",
+    "notebook=1"
+  ]
+}

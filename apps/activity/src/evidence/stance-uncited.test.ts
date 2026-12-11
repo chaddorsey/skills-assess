@@ -36,7 +36,13 @@ describe("every existing fixture round-trips through the parser byte for byte", 
   // fixtures/lab/log-stream-a3p2.jsonl, which round-trip below like every other fixture.
   // Plan 016, unit L3 (named edit, plan 016 6b.3 L3 amendment 1): was "there are 31 of them (29 at f16c110, + 2 lab
   // fixtures at 529050e)" with toHaveLength(31); L3 added fixtures/claims-map/companion-synthetic.jsonl.
-  it("there are 32 of them (29 at f16c110, + 2 lab fixtures at 529050e, + 1 companion fixture at L3)", () => expect(all).toHaveLength(32));
+  // Plan 022, unit ER2 (named edit, P11: "stance-uncited.test.ts (32 -> 35)"): was "there are 32 of them (29 at f16c110,
+  // + 2 lab fixtures at 529050e, + 1 companion fixture at L3)" with toHaveLength(32); ER2 adds the three captured streams
+  // fixtures/evolution-readiness/log-stream-{five-sunlight-one-plant,hawk-rabbit-evolution,dam-plants-rabbits}.jsonl.
+  // Plan 022, unit ER3 (named edit: "stance-uncited.test.ts (35 -> 37)"): was "there are 35 of them (..., + 3 Evolution
+  // Readiness streams at ER2)" with toHaveLength(35); ER3 adds the two run streams er-seeded captures,
+  // fixtures/evolution-readiness/runs-start-{reset,model-stop}.jsonl.
+  it("there are 37 of them (29 at f16c110, + 2 lab fixtures at 529050e, + 1 companion fixture at L3, + 3 Evolution Readiness streams at ER2, + 2 run streams at ER3)", () => expect(all).toHaveLength(37));
   for (const u of all) {
     it(u.pathname.split("/fixtures/")[1]!, () => {
       const t = readFileSync(u, "utf8");

@@ -24,6 +24,7 @@ import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFacts } from "../engine/facts/index";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
 import { deriveLabFacts } from "../sims/lab/facts/fold";
+import { deriveErFacts } from "../sims/evolution-readiness/facts/fold"; // Plan 023, unit EC7
 import { pageIdsOf, readingOf } from "./curriculum";
 
 export type RunValue = string | number | null;
@@ -163,6 +164,23 @@ function labPage(page: string, entries: readonly EvidenceEntry[], bySeq: Readonl
     }));
 }
 
+// Plan 023, unit EC7 ("er-fold"): each closed run of an Evolution Readiness page (the facts fold,
+// sims/evolution-readiness/facts/fold.ts: a run paused by the student or completed by the model or a reset; best guess
+// EC7-2), with the fold's one value per setting id (facts/settings.ts ER_SETTING_IDS) as its global settings. `places`
+// holds where the student carried organisms to (`AgentCarried.to`), for "used" and "at another place". A running or
+// abandoned run is not a run here.
+export function erPage(page: string, entries: readonly EvidenceEntry[], bySeq: ReadonlyMap<number, EvidenceEntry>): RunView[] {
+  return deriveErFacts(entries, page)
+    .runs.filter((r) => r.closed && r.endedSeq !== null)
+    .map((r) => ({
+      ref: refOf(page, r.run, r.startedSeq, r.endedSeq!, bySeq),
+      global: new Map<string, RunValue>(Object.entries(r.settings.values)),
+      zones: [],
+      places: new Map<string, readonly string[]>([["place", [...new Set(r.settings.carried.flatMap((c) => (c.to === null ? [] : [JSON.stringify([c.to.x, c.to.y])])))].sort()]]),
+      windSpeedModel: null,
+    }));
+}
+
 // Every page of the record (entries' `rung`, in order of first student event)
 // that the simulation's page table covers, with its completed runs.
 export function readRecord(sim: ClaimMapSim, entries0: readonly EvidenceEntry[]): RecordRead {
@@ -180,7 +198,8 @@ export function readRecord(sim: ClaimMapSim, entries0: readonly EvidenceEntry[])
     }
     const events = entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
     const reading = readingOf(sim);
-    pages.push({ page, events, runs: reading === "wildfire-fold" ? wildfirePage(page, entries, bySeq, events) : reading === "lab-fold" ? labPage(page, entries, bySeq) : floodPage(page, entries, bySeq) });
+    // Plan 023, unit EC7: the "er-fold" branch (was: `reading === "lab-fold" ? labPage(page, entries, bySeq) : floodPage(page, entries, bySeq)`).
+    pages.push({ page, events, runs: reading === "wildfire-fold" ? wildfirePage(page, entries, bySeq, events) : reading === "lab-fold" ? labPage(page, entries, bySeq) : reading === "er-fold" ? erPage(page, entries, bySeq) : floodPage(page, entries, bySeq) });
   }
   return { sim, entries, bySeq, pages, pagesNotInTable };
 }

@@ -291,6 +291,12 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   // too. Only a run the lifecycle did not open (no number) keeps the clock-time title.
   const startedN = startedRunNumbers(entries, lifecycle).get(saved.startedSeq);
   const runText = startedN !== undefined ? runTitle(startedN) : completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
+  // Plan 026, unit S1: the simulation's own title when its member gives one (evidence/run-record.ts `SimRunCard.title`);
+  // a member without `title`, or one that answers null or "", keeps the shared title (old value: always the shared).
+  const ownTitle = (kind: "run" | "moment", stopData: unknown): string | null => {
+    const t = member?.card.title?.({ n: startedN ?? completed?.core.run ?? null, kind, stopData });
+    return typeof t === "string" && t !== "" ? t : null;
+  };
   const setup = member ? [...member.card.setup(start?.kind === "student-event" ? start.data : null)] : [];
   const hasState = state !== null && state !== undefined;
   const base = { item: saved.item, itemKind: saved.itemKind, page: saved.page, pageLabel: c.pageLabel(saved.page), setup, hasState };
@@ -303,7 +309,7 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
     return {
       ...base,
       status: "moment",
-      title: momentTitle(runText),
+      title: ownTitle("moment", stop?.kind === "student-event" ? stop.data : null) ?? momentTitle(runText),
       kindLabel: SAVED_RUNS_WORDS.moment,
       burned: !out ? "" : o ? out.words(o, "moment") : SAVED_RUNS_WORDS.noEndState,
       graph: out ? out.graph(o) : null,
@@ -318,7 +324,7 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   return {
     ...base,
     status,
-    title: runText,
+    title: ownTitle("run", null) ?? runText,
     kindLabel,
     burned: status === "running" || !out ? "" : outcome ? out.words(outcome, status) : SAVED_RUNS_WORDS.noEndState,
     graph: status === "running" || !out ? null : (hasState ? out.graphFromState(state) : null) ?? out.graph(outcome),
@@ -484,6 +490,14 @@ export async function replayPieceOf(
     engine: browserEngine(userAgent),
   });
   return { piece, status };
+}
+
+// Plan 025, unit RP8: the state reading a moment is saved with, from its stop entry's data, by the member's optional
+// `momentState` (read structurally: evidence/run-record.ts is not edited; only Evolution Readiness's member has one,
+// sims/evolution-readiness/run-record.ts). Null for a member without it, or when the data carries no reading.
+export function momentStateOf(member: SimRunRecord | null, stopData: unknown): unknown {
+  const read = (member as { readonly momentState?: unknown } | null)?.momentState;
+  return typeof read === "function" ? ((read as (d: unknown) => unknown)(stopData) ?? null) : null;
 }
 
 // Plan 019, unit N3: the live page's display state during the run (evidence/run-record.ts `RunDisplayState`), by
@@ -1255,7 +1269,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const { held, heldMoment } = src;
     const heldPicture = kind === "moment" ? (heldMoment?.pausedSeq === pausedSeq ? heldMoment.picture : null) : held?.startedSeq === target.startedSeq ? held.picture : null;
     const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture(src);
-    const state = kind === "run" && held?.startedSeq === target.startedSeq ? held.state : null;
+    // Plan 025, unit RP8 (the owner's decision of 2026-12-10, docs/completion/025-RP8.md): a moment has a `state`
+    // piece when the simulation's member reads one from the stop entry's data (`momentStateOf`); no other member
+    // does, so flood's, wildfire's and the Lab's moments keep the pieces they had.
+    const stopData = pausedSeq === null ? null : (entries.find((e) => e.seq === pausedSeq) as { data?: unknown } | undefined)?.data;
+    const state = kind === "run" ? (held?.startedSeq === target.startedSeq ? held.state : null) : momentStateOf(member, stopData);
     // The run's record and model state, read at the press (V7).
     const runRead = run ? run.read() : null;
     const build = run ? run.build() : null;

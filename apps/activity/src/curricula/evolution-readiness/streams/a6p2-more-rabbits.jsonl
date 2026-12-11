@@ -1,0 +1,10 @@
+{"name":"ModelLoaded","data":{"model":"rabbit-controllable-multi","seed":113,"build":"er/867018e+1+022-ER2"},"at":1796952200000}
+{"name":"ModelStarted","data":{},"at":1796952201500}
+{"name":"ControlChanged","data":{"id":"up","value":"up"},"at":1796952202300}
+{"name":"ControlChanged","data":{"id":"up","value":"up"},"at":1796952202900}
+{"name":"ControlChanged","data":{"id":"right","value":"right"},"at":1796952203800}
+{"name":"ControlChanged","data":{"id":"down","value":"down"},"at":1796952205300}
+{"name":"ControlChanged","data":{"id":"left","value":"left"},"at":1796952206400}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796952246400}
+{"name":"MessageShown","data":{"text":"The bunny died because it was not able to find enough food to live!<br/>"},"at":1796952246500}
+{"name":"MessageClosed","data":{},"at":1796952252500}

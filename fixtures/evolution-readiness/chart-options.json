@@ -1,0 +1,1554 @@
+{
+  "about": "Plan 022, unit ER8. What each Evolution Readiness model passes to its chart library on set-up, recorded by scripts/er-chart-options.mjs from the compiled models (unpatched pin; no browser). Read by shell/charts.test.ts. Do not edit by hand.",
+  "pin": "867018e52db0fbb886c4e8dc91b96006390d94c6",
+  "incarnations": {
+    "five-sunlight-three-plants-graph": {
+      "graph": "bars",
+      "model": "models/five-sunlight-three-plants-graph.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of Flowers",
+            "hAxis": {
+              "title": "Plant Type (Leaf Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 500,
+            "height": 400
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Leaf Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Flowers",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #5942BF"
+            ],
+            [
+              "2",
+              0,
+              "color: #904078"
+            ],
+            [
+              "3",
+              0,
+              "color: #904078"
+            ],
+            [
+              "4",
+              0,
+              "color: #904078"
+            ],
+            [
+              "5",
+              0,
+              "color: #904078"
+            ],
+            [
+              "6",
+              0,
+              "color: #904078"
+            ],
+            [
+              "7",
+              0,
+              "color: #904078"
+            ],
+            [
+              "8",
+              0,
+              "color: #904078"
+            ],
+            [
+              "9",
+              0,
+              "color: #D34441"
+            ],
+            [
+              "10",
+              0,
+              "color: #D34441"
+            ]
+          ]
+        }
+      ]
+    },
+    "five-water-three-plants": {
+      "graph": "bars",
+      "model": "models/five-water-three-plants.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of Flowers",
+            "hAxis": {
+              "title": "Plant Type (Root Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 450,
+            "height": 360
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Root Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Flowers",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #888"
+            ],
+            [
+              "2",
+              0,
+              "color: #888"
+            ],
+            [
+              "3",
+              0,
+              "color: #888"
+            ],
+            [
+              "4",
+              0,
+              "color: #888"
+            ],
+            [
+              "5",
+              0,
+              "color: #888"
+            ],
+            [
+              "6",
+              0,
+              "color: #888"
+            ],
+            [
+              "7",
+              0,
+              "color: #888"
+            ],
+            [
+              "8",
+              0,
+              "color: #888"
+            ],
+            [
+              "9",
+              0,
+              "color: #888"
+            ],
+            [
+              "10",
+              0,
+              "color: #888"
+            ]
+          ]
+        }
+      ]
+    },
+    "field-three-plants-breed-true": {
+      "graph": "bars",
+      "model": "models/field-three-plants-breed-true.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of Flowers",
+            "hAxis": {
+              "title": "Plant Type (Leaf Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 500,
+            "height": 400
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Leaf Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Flowers",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #5942BF"
+            ],
+            [
+              "2",
+              0,
+              "color: #904078"
+            ],
+            [
+              "3",
+              0,
+              "color: #904078"
+            ],
+            [
+              "4",
+              0,
+              "color: #904078"
+            ],
+            [
+              "5",
+              0,
+              "color: #904078"
+            ],
+            [
+              "6",
+              0,
+              "color: #904078"
+            ],
+            [
+              "7",
+              0,
+              "color: #904078"
+            ],
+            [
+              "8",
+              0,
+              "color: #904078"
+            ],
+            [
+              "9",
+              0,
+              "color: #D34441"
+            ],
+            [
+              "10",
+              0,
+              "color: #D34441"
+            ]
+          ]
+        }
+      ]
+    },
+    "field-one-plant-variation": {
+      "graph": "bars",
+      "model": "models/field-one-plant-variation.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of Flowers",
+            "hAxis": {
+              "title": "Plant Type (Leaf Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 500,
+            "height": 400
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Leaf Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Flowers",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #5942BF"
+            ],
+            [
+              "2",
+              0,
+              "color: #5F42B8"
+            ],
+            [
+              "3",
+              0,
+              "color: #65429F"
+            ],
+            [
+              "4",
+              0,
+              "color: #73419E"
+            ],
+            [
+              "5",
+              0,
+              "color: #874084"
+            ],
+            [
+              "6",
+              0,
+              "color: #904078"
+            ],
+            [
+              "7",
+              0,
+              "color: #9F416B"
+            ],
+            [
+              "8",
+              0,
+              "color: #B5435A"
+            ],
+            [
+              "9",
+              0,
+              "color: #C84349"
+            ],
+            [
+              "10",
+              0,
+              "color: #D34441"
+            ]
+          ]
+        }
+      ]
+    },
+    "field-water-one-plant-variation": {
+      "graph": "bars",
+      "model": "models/field-water-one-plant-variation.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of Flowers",
+            "hAxis": {
+              "title": "Plant Type (Root Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 500,
+            "height": 400
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Root Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Flowers",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #888"
+            ],
+            [
+              "2",
+              0,
+              "color: #888"
+            ],
+            [
+              "3",
+              0,
+              "color: #888"
+            ],
+            [
+              "4",
+              0,
+              "color: #888"
+            ],
+            [
+              "5",
+              0,
+              "color: #888"
+            ],
+            [
+              "6",
+              0,
+              "color: #888"
+            ],
+            [
+              "7",
+              0,
+              "color: #888"
+            ],
+            [
+              "8",
+              0,
+              "color: #888"
+            ],
+            [
+              "9",
+              0,
+              "color: #888"
+            ],
+            [
+              "10",
+              0,
+              "color: #888"
+            ]
+          ]
+        }
+      ]
+    },
+    "rabbit-controllable": {
+      "graph": "line",
+      "model": "models/rabbit-controllable.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "LabGrapher",
+          "element": "graph",
+          "options": {
+            "title": "Number of plants in field",
+            "xlabel": "Time (s)",
+            "ylabel": "Number of plants",
+            "xmax": 30,
+            "xmin": 0,
+            "ymax": 80,
+            "ymin": 0,
+            "xTickCount": 15,
+            "yTickCount": 8,
+            "xFormatter": "2d",
+            "yFormatter": "2d",
+            "realTime": false,
+            "fontScaleRelativeToParent": true,
+            "sampleInterval": 0.0545,
+            "dataType": "samples"
+          }
+        }
+      ]
+    },
+    "rabbit-controllable-multi": {
+      "graph": "line",
+      "model": "models/rabbit-controllable-multi.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "LabGrapher",
+          "element": "graph",
+          "options": {
+            "title": "Number of plants in field",
+            "xlabel": "Time (s)",
+            "ylabel": "Number of plants",
+            "xmax": 100,
+            "xmin": 0,
+            "ymax": 140,
+            "ymin": 0,
+            "xTickCount": 20,
+            "yTickCount": 7,
+            "xFormatter": "2d",
+            "yFormatter": "2d",
+            "realTime": false,
+            "fontScaleRelativeToParent": true,
+            "sampleInterval": 0.0545,
+            "dataType": "samples"
+          }
+        }
+      ]
+    },
+    "hawk-controllable": {
+      "graph": "line",
+      "model": "models/hawk-controllable.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "LabGrapher",
+          "element": "graph",
+          "options": {
+            "title": "Number of rabbits",
+            "xlabel": "Time (s)",
+            "ylabel": "Number of rabbits",
+            "xmax": 20,
+            "xmin": 0,
+            "ymax": 80,
+            "ymin": 0,
+            "xTickCount": 15,
+            "yTickCount": 8,
+            "xFormatter": "2d",
+            "yFormatter": "2d",
+            "realTime": false,
+            "fontScaleRelativeToParent": true,
+            "sampleInterval": 0.0545,
+            "dataType": "samples",
+            "dataColors": [
+              [
+                153,
+                153,
+                153
+              ],
+              [
+                153,
+                85,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "hawk-rabbit-evolution": {
+      "graph": "line",
+      "model": "models/hawk-rabbit-evolution.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "LabGrapher",
+          "element": "graph",
+          "options": {
+            "title": "Number of rabbits",
+            "xlabel": "Time (s)",
+            "ylabel": "Number of rabbits",
+            "xmax": 100,
+            "xmin": 0,
+            "ymax": 50,
+            "ymin": 0,
+            "xTickCount": 10,
+            "yTickCount": 10,
+            "xFormatter": "2d",
+            "yFormatter": "2d",
+            "realTime": false,
+            "fontScaleRelativeToParent": true,
+            "sampleInterval": 0.0545,
+            "dataType": "samples",
+            "dataColors": [
+              [
+                153,
+                153,
+                153
+              ],
+              [
+                153,
+                85,
+                0
+              ],
+              [
+                255,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "mountain-sunlight-variation": {
+      "graph": "bars",
+      "model": "models/mountain-sunlight-variation.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of flowers",
+            "hAxis": {
+              "title": "Plant Type (Leaf Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 500,
+            "height": 400
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Leaf Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #5942BF"
+            ],
+            [
+              "2",
+              0,
+              "color: #5F42B8"
+            ],
+            [
+              "3",
+              0,
+              "color: #65429F"
+            ],
+            [
+              "4",
+              0,
+              "color: #73419E"
+            ],
+            [
+              "5",
+              0,
+              "color: #874084"
+            ],
+            [
+              "6",
+              0,
+              "color: #904078"
+            ],
+            [
+              "7",
+              0,
+              "color: #9F416B"
+            ],
+            [
+              "8",
+              0,
+              "color: #B5435A"
+            ],
+            [
+              "9",
+              0,
+              "color: #C84349"
+            ],
+            [
+              "10",
+              0,
+              "color: #D34441"
+            ]
+          ]
+        }
+      ]
+    },
+    "mountain-sunlight-variation-chart": {
+      "graph": "bars",
+      "model": "models/mountain-sunlight-variation.js",
+      "setup": "setupChart",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Number of flowers",
+            "hAxis": {
+              "title": "Plant Type (Leaf Size)"
+            },
+            "vAxis": {
+              "title": "Flowers",
+              "minValue": 0,
+              "maxValue": 10,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 500,
+            "height": 400
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant Type (Leaf Size)",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              0,
+              "color: #5942BF"
+            ],
+            [
+              "2",
+              0,
+              "color: #5F42B8"
+            ],
+            [
+              "3",
+              0,
+              "color: #65429F"
+            ],
+            [
+              "4",
+              0,
+              "color: #73419E"
+            ],
+            [
+              "5",
+              0,
+              "color: #874084"
+            ],
+            [
+              "6",
+              0,
+              "color: #904078"
+            ],
+            [
+              "7",
+              0,
+              "color: #9F416B"
+            ],
+            [
+              "8",
+              0,
+              "color: #B5435A"
+            ],
+            [
+              "9",
+              0,
+              "color: #C84349"
+            ],
+            [
+              "10",
+              0,
+              "color: #D34441"
+            ]
+          ]
+        }
+      ]
+    },
+    "grass-variation": {
+      "graph": "bars",
+      "model": "models/grass-variation.js",
+      "setup": "setupCharts",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart",
+          "options": {
+            "title": "Grass",
+            "hAxis": {
+              "title": "Grass types"
+            },
+            "vAxis": {
+              "title": "Number of plants",
+              "minValue": 0,
+              "maxValue": 50,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #008800"
+            ]
+          ]
+        }
+      ]
+    },
+    "dam-plants-rabbits": {
+      "graph": "bars",
+      "model": "models/dam-plants-rabbits.js",
+      "setup": "setupCharts",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart1",
+          "options": {
+            "title": "Rabbits and plants in top of the field",
+            "vAxis": {
+              "title": "Number of organisms",
+              "minValue": 0,
+              "maxValue": 30,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "hAxis": {
+              "title": "Organisms"
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of rabbits",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #b77738",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #6b5021",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #4c190a",
+              0,
+              "color: #008800"
+            ]
+          ]
+        },
+        {
+          "library": "ColumnChart",
+          "element": "chart2",
+          "options": {
+            "title": "Rabbits and plants in bottom of the field",
+            "vAxis": {
+              "title": "Number of organisms",
+              "minValue": 0,
+              "maxValue": 30,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "hAxis": {
+              "title": "Organisms"
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of rabbits",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #b77738",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #6b5021",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #4c190a",
+              0,
+              "color: #008800"
+            ]
+          ]
+        }
+      ]
+    },
+    "dam-plants-rabbits-reverse": {
+      "graph": "bars",
+      "model": "models/dam-plants-rabbits-reverse.js",
+      "setup": "setupCharts",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart1",
+          "options": {
+            "title": "Rabbits and plants in top of the field",
+            "vAxis": {
+              "title": "Number of organisms",
+              "minValue": 0,
+              "maxValue": 30,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "hAxis": {
+              "title": "Organisms"
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of rabbits",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #b77738",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #6b5021",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #4c190a",
+              0,
+              "color: #008800"
+            ]
+          ]
+        },
+        {
+          "library": "ColumnChart",
+          "element": "chart2",
+          "options": {
+            "title": "Rabbits and plants in bottom of the field",
+            "vAxis": {
+              "title": "Number of organisms",
+              "minValue": 0,
+              "maxValue": 30,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "hAxis": {
+              "title": "Organisms"
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of rabbits",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #b77738",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #6b5021",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #4c190a",
+              0,
+              "color: #008800"
+            ]
+          ]
+        }
+      ]
+    },
+    "super-model-foxes-open": {
+      "graph": "line",
+      "model": "models/super-model-foxes-open.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "LabGrapher",
+          "element": "graph",
+          "options": {
+            "title": "Number of organisms",
+            "xlabel": "Time (s)",
+            "ylabel": "Number of organisms",
+            "xmax": 100,
+            "xmin": 0,
+            "ymax": 50,
+            "ymin": 0,
+            "xTickCount": 10,
+            "yTickCount": 10,
+            "xFormatter": "2d",
+            "yFormatter": "2d",
+            "realTime": false,
+            "fontScaleRelativeToParent": true,
+            "sampleInterval": 0.0545,
+            "dataType": "samples",
+            "dataColors": [
+              [
+                0,
+                170,
+                0
+              ],
+              [
+                153,
+                153,
+                187
+              ],
+              [
+                163,
+                31,
+                5
+              ],
+              [
+                222,
+                183,
+                9
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "super-model-no-foxes": {
+      "graph": "line",
+      "model": "models/super-model-no-foxes.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "LabGrapher",
+          "element": "graph",
+          "options": {
+            "title": "Number of organisms",
+            "xlabel": "Time (s)",
+            "ylabel": "Number of organisms",
+            "xmax": 30,
+            "xmin": 0,
+            "ymax": 50,
+            "ymin": 0,
+            "xTickCount": 10,
+            "yTickCount": 10,
+            "xFormatter": "2d",
+            "yFormatter": "2d",
+            "realTime": false,
+            "fontScaleRelativeToParent": true,
+            "sampleInterval": 0.0545,
+            "dataType": "samples",
+            "dataColors": [
+              [
+                0,
+                170,
+                0
+              ],
+              [
+                153,
+                153,
+                187
+              ],
+              [
+                163,
+                31,
+                5
+              ],
+              [
+                222,
+                183,
+                9
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "dam-plants": {
+      "graph": "bars",
+      "model": "models/dam-plants.js",
+      "setup": "setupCharts",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart1",
+          "options": {
+            "title": "Plants in top half of the field",
+            "hAxis": {
+              "title": "Plant types"
+            },
+            "vAxis": {
+              "title": "Number of plants",
+              "minValue": 0,
+              "maxValue": 50,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #008800"
+            ]
+          ]
+        },
+        {
+          "library": "ColumnChart",
+          "element": "chart2",
+          "options": {
+            "title": "Plants in bottom half of the field",
+            "hAxis": {
+              "title": "Plant types"
+            },
+            "vAxis": {
+              "title": "Number of plants",
+              "minValue": 0,
+              "maxValue": 50,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Plant types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of plants",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Small",
+              0,
+              "color: #00FF00"
+            ],
+            [
+              "Medium",
+              0,
+              "color: #00CC00"
+            ],
+            [
+              "Big",
+              0,
+              "color: #008800"
+            ]
+          ]
+        }
+      ]
+    },
+    "hawk-rabbit-snow": {
+      "graph": "bars",
+      "model": "models/hawk-rabbit-snow.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart1",
+          "options": {
+            "title": "Rabbits in the field",
+            "hAxis": {
+              "title": "Rabbit types"
+            },
+            "vAxis": {
+              "title": "Number of rabbits",
+              "minValue": 0,
+              "maxValue": 20,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Rabbit types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of rabbits",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Brown",
+              0,
+              "color: #904f10"
+            ],
+            [
+              "White",
+              0,
+              "color: #c5c4c3"
+            ]
+          ]
+        }
+      ]
+    },
+    "hawk-rabbit-brown": {
+      "graph": "bars",
+      "model": "models/hawk-rabbit-brown.js",
+      "setup": "setupGraph",
+      "charts": [
+        {
+          "library": "ColumnChart",
+          "element": "chart1",
+          "options": {
+            "title": "Rabbits remaining",
+            "hAxis": {
+              "title": "Rabbit types"
+            },
+            "vAxis": {
+              "title": "Number of rabbits",
+              "minValue": 0,
+              "maxValue": 20,
+              "gridlines": {
+                "count": 6
+              }
+            },
+            "legend": {
+              "position": "none"
+            },
+            "width": 300,
+            "height": 250
+          },
+          "columns": [
+            {
+              "type": "string",
+              "label": "Rabbit types",
+              "role": null
+            },
+            {
+              "type": "number",
+              "label": "Number of rabbits",
+              "role": null
+            },
+            {
+              "type": "string",
+              "label": "",
+              "role": "style"
+            }
+          ],
+          "rows": [
+            [
+              "Brown",
+              2,
+              "color: #904f10"
+            ],
+            [
+              "Sandy",
+              5,
+              "color: #f2b05e"
+            ],
+            [
+              "White",
+              14,
+              "color: #c5c4c3"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

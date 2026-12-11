@@ -685,6 +685,93 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
   mut((x) => { x.engineDrafts = {}; }, /engineDrafts is not a list/);
 });
 
+// Plan 023, unit EC8: the Evolution Readiness wording (a document of its own; flood's tests above are unchanged).
+const evoW = await import('./pedagogy-scaffold-wording.mjs');
+const evoDoc = () => JSON.parse(read(evoW.EVO_AUTHORED));
+
+test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with every row a draft, and its four outputs are what the generator writes (twice, identical bytes)', () => {
+  const d = evoDoc();
+  assert.deepEqual(evoW.checkEvoTable(d), []);
+  assert.equal(d.status, 'PROPOSED');
+  const rows = evoW.EVO_LISTS.flatMap(([key]) => d[key]);
+  assert.ok(rows.length > 90);
+  // Plan 026, unit S2 (was: every row a draft and no `approvedBy` anywhere): the one row the owner has approved
+  // carries the owner's mark (evoOwnerApproval); every other row is a draft with no `approvedBy`.
+  for (const r of rows) {
+    if (r.id === 'W16-film-time') { assert.equal(r.status, 'approved', r.id); assert.equal(evoW.evoOwnerApproval(r), null); }
+    else { assert.equal(r.status, 'draft', r.id); assert.equal(r.approvedBy, undefined, r.id); }
+  }
+  const a = evoW.buildEvo();
+  const b = evoW.buildEvo();
+  for (const k of ['ts', 'contextTs', 'sheet', 'contextSheet']) assert.equal(a[k], b[k], k);
+  for (const [f, t] of evoW.evoOutputs(a)) assert.equal(read(f), t, f);
+  assert.deepEqual(evoW.checkEvoCommitted(), []);
+  assert.deepEqual(evoW.evoOutputs(a).map(([f]) => f), [
+    'packages/contracts/src/statements/scaffold-words-evo.ts',
+    'apps/activity/src/curricula/evolution-readiness/context.ts',
+    'docs/pedagogy/review/scaffold-wording-evo.md',
+    'docs/pedagogy/review/activity-context-evo.md',
+  ]);
+});
+
+test('EC8: every student-facing string is within 25 words and 118 characters; the sheets leave the owner\'s cells blank', () => {
+  const d = evoDoc();
+  const strings = evoW.evoStrings(d);
+  assert.equal(strings.length, evoW.EVO_LISTS.reduce((n, [key]) => n + d[key].length, 0));
+  for (const s of strings) assert.ok(s.trim().split(/\s+/).length <= 25 && s.length <= 118, s);
+  const { sheet, contextSheet } = evoW.buildEvo();
+  const lines = sheet.split('\n').filter((l) => /^\| W/.test(l));
+  assert.equal(lines.length, strings.length);
+  // Plan 026, unit S2 (was: every line ends '| draft | |'): the rows the owner has approved, by id; every other row
+  // is a draft, and every row's last cell (the owner's) is blank.
+  const APPROVED = ['W16-film-time'];
+  for (const l of lines) assert.ok(l.endsWith(APPROVED.some((id) => l.startsWith(`| ${id} |`)) ? '| approved | |' : '| draft | |'), l.slice(0, 40));
+  assert.deepEqual(evoW.EVO_LISTS.flatMap(([key]) => d[key]).filter((r) => r.status !== 'draft').map((r) => r.id), APPROVED);
+  const slides = d.contextDecks.reduce((n, deck) => n + deck.slides.length, 0);
+  assert.equal(contextSheet.split('\n').filter((l) => l === '- **Owner:**').length, slides);
+  assert.equal(/approved by|APPROVED/.test(sheet + contextSheet), false);
+});
+
+test('EC8: one deck per investigation, on its first page, and one for the open pages', () => {
+  const d = evoDoc();
+  assert.deepEqual(d.contextDecks.map((x) => [x.id, x.kind, x.page, x.question]), [
+    ['er-i1', 'activity', 'a1p1', 'i1'], ['er-i2', 'activity', 'a2p1', 'i2'], ['er-i3', 'activity', 'a6p1', 'i3'], ['er-i4', 'activity', 'a4p1', 'i4'], ['er-open', 'open', 'a10p1', null],
+  ]);
+});
+
+test('EC8: the check refuses an approved row, a row over the reading bar, a forbidden word, a missing chip, a missing or misplaced deck, and an unknown slide row', () => {
+  const bad = (f) => { const d = evoDoc(); f(d); return evoW.checkEvoTable(d).join('\n'); };
+  assert.match(bad((d) => { d.status = 'APPROVED'; }), /not PROPOSED/);
+  // Plan 026, unit S2 (was: any approved row refused, /status "approved" is not draft/): an approved row is refused
+  // unless it carries the owner's mark: a sheet under docs/completion/ that exists and names the row.
+  const sheet = 'docs/completion/026-OWNER-ANSWERS-2026-12-10.md';
+  const approve = (by) => (d) => { d.starters[0].status = 'approved'; d.starters[0].approvedBy = by; };
+  assert.match(bad(approve({ sheet: 'x', answer: 'y' })), /W-ST-legend: status "approved" without the owner's mark: its sheet "x" is not a file of docs\/completion\//);
+  assert.match(bad(approve({ sheet: '../outside.md', answer: 'row W-ST-legend: a' })), /is not a file of docs\/completion\//);
+  assert.match(bad(approve({ sheet, answer: 'choice a' })), /W-ST-legend: status "approved" without the owner's mark: its answer does not name "row W-ST-legend:"/);
+  assert.match(bad(approve({ sheet: 'docs/completion/no-such-sheet.md', answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/no-such-sheet.md is not there/);
+  // The real sheet names row W16-film-time only: it approves no other row.
+  assert.match(bad(approve({ sheet, answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/026-OWNER-ANSWERS-2026-12-10.md does not name "row W-ST-legend:"/);
+  assert.match(bad((d) => { d.starters[0].status = 'approved'; }), /W-ST-legend: approved with no approvedBy|without the owner's mark: no approvedBy/);
+  assert.match(bad((d) => { d.starters[0].status = 'approved-reuse'; }), /W-ST-legend: status "approved-reuse" is not draft/);
+  assert.equal(evoW.evoOwnerApproval(evoDoc().rows.find((r) => r.id === 'W16-film-time')), null);
+  assert.match(bad((d) => { const t = Array(27).fill('word').join(' '); d.context[5].text = t; d.context[5].a = `"${t}"`; }), /reading bar \(plan 023 D9\): 27 words/);
+  assert.match(bad((d) => { const t = `${'a'.repeat(119)}`; d.prove[1].text = t; d.prove[1].a = `"${t}"`; }), /119 characters/);
+  assert.match(bad((d) => { d.prove[0].text = 'Prove me wrong:'; d.prove[0].a = '"Prove me wrong:"'; }), /forbidden word "wrong"/);
+  assert.match(bad((d) => { d.questionWords = d.questionWords.filter((r) => r.id !== 'W-CQ-vars-foxes'); }), /chip rows/);
+  assert.match(bad((d) => { d.contextDecks.pop(); }), /0 open decks/);
+  assert.match(bad((d) => { d.contextDecks[2].page = 'a7p1'; }), /is not i3's first page/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].sentences.push('W-CX-nope'); }), /W-CX-nope is not a context row/);
+  assert.match(bad((d) => { d.contextDecks[0].slides.pop(); }), /is shown by no slide/);
+  assert.match(bad((d) => { d.rows[0].text = 'Something else'; }), /text and parts are not what the draft cell holds/);
+});
+
+test('EC8: flood\'s, wildfire\'s and the common outputs are not among the Evolution Readiness outputs, and build() still returns flood\'s', () => {
+  const evoFiles = evoW.evoOutputs(evoW.buildEvo()).map(([f]) => f);
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, doc().sheet]) assert.equal(evoFiles.includes(f), false, f);
+  assert.equal(build().ts, read(TS_OUT));
+});
+
 // Plan 020, unit AP2 (docs/completion/020-AP2.md): the owner's decisions review, round 2 (2026-12-09, verbatim, plan
 // 020's last section). W-CQ-earlier approved; the place of "On: <question>" (W-CL-on under an earlier question, plan 021
 // OX2) confirmed, recorded on W-CL-on's placesConfirmed; the check refuses a confirmed place on a non-approved row or

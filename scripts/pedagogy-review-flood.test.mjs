@@ -122,3 +122,20 @@ test('no flood test touches the real wildfire sheet, the wildfire store or the f
   readSheet(path.join(d, 's.md'), path.join(d, 'o.json'), 'flood');
   assert.deepEqual(real.map((p) => existsSync(p) && readFileSync(p, 'utf8')), before);
 });
+
+// Plan 023, unit EC2: `--module evo`: the owner's sheet for Evolution Readiness (ST-E- rows, blank decisions) and its
+// reader's own output file.
+test('evo: the sheet holds only ST-E- rows, says PROPOSED and names its reader; the reader writes approved-statements-evo.json', async () => {
+  const { statements } = buildRows('evo');
+  assert.ok(statements.every((s) => s.id.startsWith('ST-E-')));
+  const t = renderSheet(buildRows('evo'), 'evo');
+  assert.match(t, /^# Evolution Readiness statement review sheet/);
+  assert.match(t, /PROPOSED/);
+  assert.match(t, /node scripts\/pedagogy-review-read\.mjs --module evo/);
+  const r = await import('./pedagogy-review-read.mjs');
+  assert.match(r.defaultOut('evo'), /approved-statements-evo\.json$/);
+  const s = await import('./pedagogy-review-sheet.mjs');
+  assert.match(s.defaultSheet('evo'), /review\/evo-statements\.md$/);
+  assert.equal(s.ID_RE.evo.test('ST-E-001'), true);
+  assert.equal(s.ID_RE.evo.test('ST-F-001'), false);
+});

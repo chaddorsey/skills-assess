@@ -574,6 +574,122 @@ add('G8 claim-paths.ts: the generated claims-paths table is what the generator w
 const G14 = await import('./pedagogy-affordances.mjs');
 add('G14 affordances-wildfire.json and affordances-flood.json: every G3 item has one affordance, a wordless tour on its own targets or a stated reason; claim-affordances.ts and affordance-tours.md are what the generator writes', () => has(STORE, 'authored', 'affordances-wildfire.json') || has(STORE, 'authored', 'affordances-flood.json'), () => G14.checkCommitted());
 
+// ---- Plan 023, unit EC2: Evolution Readiness's stores (new lines; the 21 lines above are unchanged) ----------------
+// The curriculum's authored stores (plan 023 D2), every one PROPOSED (D3): only the owner approves, and no store of
+// this curriculum may say otherwise. Later units fill the lists; the lines stay.
+export const EVO_STORES = ['lesson-evolution-readiness', 'misconceptions-evo', 'knowledge-edges-evo', 'statements-evo', 'claims-evo', 'reveal-evo',
+  'dependencies-evo', 'gaps-evo', 'triads-evo', 'affordances-evo', 'questions-evo', 'question-variables-evo', 'scaffold-wording-evo',
+  // Plan 023, unit EC8: the glosses store (was: the list ended at 'scaffold-wording-evo').
+  'glosses-evo'].map((n) => `${n}.json`);
+// The reading bar of plan 023 D9 (fixed from wildfire's and flood's tables at 30e055d; scripts/pedagogy-reading.test.mjs).
+export const EVO_READING_BAR = { maxWords: 25, maxChars: 118, maxMean: 4.74 };
+const { checkList: readingCheck } = await import('./pedagogy-reading.mjs');
+// Plan 023, unit EC8: the three generators whose Evolution Readiness checks line E8 runs.
+const scaffoldWording = await import('./pedagogy-scaffold-wording.mjs');
+const glossesScript = await import('./pedagogy-glosses.mjs');
+const questionsScript = await import('./pedagogy-questions.mjs');
+const { ER_PAGE_TABLE } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
+
+// E1: one store's document. Errors name the file and the path of the offending field.
+// Plan 026, unit S2 (the owner's decision of 2026-12-10): one exception, the same rule as
+// scripts/pedagogy-scaffold-wording.mjs `evoOwnerApproval`: a row that is `approved` with the owner's mark on record (a
+// sheet under docs/completion/ that exists and names the row) is not an E1 problem. Old value: every `approvedBy` and
+// every status beginning "approved" was one. `readFile` null (a call that gives none): no exception at all.
+export function checkEvoStore(name, doc, readFile = null) {
+  const errs = [];
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return [`E1: ${name} is not an object`];
+  if (doc.status !== 'PROPOSED') errs.push(`E1: ${name} status is "${doc.status}", not PROPOSED`);
+  if (typeof doc._about !== 'string' || !doc._about.trim()) errs.push(`E1: ${name} has no _about`);
+  const walk = (v, at) => {
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
+    if (!v || typeof v !== 'object') return;
+    const marked = readFile !== null && v.status === 'approved' && scaffoldWording.evoOwnerApproval(v, readFile) === null;
+    for (const [k, x] of Object.entries(v)) {
+      const here = `${at}.${k}`;
+      if (marked && (k === 'approvedBy' || k === 'status')) continue;
+      if (k === 'reviewed_by_owner' && x !== false) errs.push(`E1: ${name} ${here} is ${JSON.stringify(x)} (only false: plan 023 D3)`);
+      if (k === 'approved' && x === true) errs.push(`E1: ${name} ${here} is true (plan 023 D3)`);
+      if (k === 'approvedBy') errs.push(`E1: ${name} ${here}: only the owner approves (plan 023 D3)`);
+      if (k === 'status' && typeof x === 'string' && /^approved/i.test(x)) errs.push(`E1: ${name} ${here} is "${x}" (plan 023 D3)`);
+      if (k === 'decision' && (x === 'approve' || x === 'edit')) errs.push(`E1: ${name} ${here} is "${x}" (plan 023 D3)`);
+      walk(x, here);
+    }
+  };
+  walk(doc, '');
+  return errs;
+}
+
+// E2: statement and question ids, their pages in the page table, and the reading bar.
+export function checkEvoReading(statements, questions, table = ER_PAGE_TABLE, bar = EVO_READING_BAR) {
+  const errs = [];
+  const ids = new Set(table.map((r) => r.id));
+  const seen = new Set();
+  for (const s of statements.statements || []) {
+    if (!/^ST-E-\d{3}$/.test(s.id ?? '')) errs.push(`E2: statement id "${s.id}" is not ST-E-<nnn>`);
+    if (seen.has(s.id)) errs.push(`E2: statement id ${s.id} appears twice`);
+    seen.add(s.id);
+    if (typeof s.text !== 'string' || !s.text.trim()) errs.push(`E2: ${s.id} has no text`);
+    for (const p of s.pages || []) {
+      const m = /^lesson:E:(.+)$/.exec(p);
+      if (!m || !ids.has(m[1])) errs.push(`E2: ${s.id} page "${p}" is not lesson:E:<a page of the Evolution Readiness page table>`);
+    }
+  }
+  const texts = (statements.statements || []).map((s) => s.text).filter((t) => typeof t === 'string');
+  for (const e of readingCheck(texts, bar).errs) errs.push(`E2: statements-evo.json: ${e}`);
+  const qs = (questions.questions || []).map((q) => q.text).filter((t) => typeof t === 'string');
+  for (const e of readingCheck(qs, { maxWords: bar.maxWords, maxChars: bar.maxChars }).errs) errs.push(`E2: questions-evo.json: ${e}`);
+  return errs;
+}
+
+add('E1 lesson-evolution-readiness.json and the -evo.json stores: each present and PROPOSED; nothing approved by the owner (no reviewed_by_owner true, approved status, approve or edit decision)', () => has(STORE, 'authored', 'lesson-evolution-readiness.json'), () => {
+  const errs = [];
+  for (const n of EVO_STORES) {
+    if (!has(STORE, 'authored', n)) { errs.push(`E1: authored/${n} is missing`); continue; }
+    try { errs.push(...checkEvoStore(n, readJson(path.join(STORE, 'authored', n)), (f) => readFileSync(path.join(ROOT, f), 'utf8'))); } catch (e) { errs.push(`E1: ${n} does not parse: ${e.message}`); }
+  }
+  if (has(STORE, 'proposed-statements-evo.json')) errs.push(...checkEvoStore('proposed-statements-evo.json', readJson(path.join(STORE, 'proposed-statements-evo.json'))));
+  return errs;
+});
+
+// Plan 023, unit EC8: the words of the scaffolding (a new line; each generator's own checks, and its outputs current).
+add('E8 scaffold-wording-evo.json, question-variables-evo.json and glosses-evo.json: every row a draft and within the reading bar of plan 023 D9; the chips and the keyword table are the starter variables; one context deck per investigation and one for the open pages; a gloss if and only if its word occurs; the generated tables and sheets are current', () => has(STORE, 'authored', 'glosses-evo.json'), () => [
+  ...scaffoldWording.checkEvoCommitted(),
+  ...glossesScript.checkEvoCommitted(),
+  ...questionsScript.checkCommitted().filter((x) => x.startsWith('EC8: ')),
+]);
+
+add('E2 statements-evo.json and questions-evo.json: ids, pages in the Evolution Readiness page table, and the reading bar of plan 023 D9 (each at most 25 words and 118 characters; the statements\' mean index at most 4.74)', () => has(STORE, 'authored', 'statements-evo.json'), () =>
+  checkEvoReading(readJson(path.join(STORE, 'authored', 'statements-evo.json')),
+    has(STORE, 'authored', 'questions-evo.json') ? readJson(path.join(STORE, 'authored', 'questions-evo.json')) : { questions: [] }));
+
+// ---- Plan 023, unit EC5: Evolution Readiness's claim records, reveal, gaps, dependencies and the two generated tables
+// (six new lines; the 23 lines above are unchanged). Each names its -evo file and runs that script's evo check.
+const EC1 = await import('./pedagogy-claims.mjs');
+const EC3 = await import('./pedagogy-reveal.mjs');
+add('G1 claims-evo.json: one claim record or about entry per statement of EVO_PROPOSED_STATEMENTS; kinds, nodes, vocabulary and counterparts match the data; every true or false record settled in the model by a quote found in a saved input; BG9 flags; nothing approved', () => has(STORE, 'authored', 'claims-evo.json'), () =>
+  EC1.checkEvoClaims(readJson(path.join(ROOT, EC1.EVO_CLAIMS.claims)), EC1.loadEvoContext()));
+add('G3 reveal-evo.json: one entry per claim record; layer (events or state); settings, events, controls, series and regions in the Evolution Readiness vocabulary; pages among the 21 and as the page offers derive', () => has(STORE, 'authored', 'reveal-evo.json'), () =>
+  EC3.checkEvoReveal(readJson(path.join(ROOT, EC3.EVO_REVEAL.reveal)), EC3.loadEvoRevealContext()));
+add('G2 gaps-evo.json: each gap derived from the claim and reveal records; ids, marks, no owner mark; no forbidden word', () => has(STORE, 'authored', 'gaps-evo.json'), () =>
+  G2.checkEvoGaps(readJson(path.join(ROOT, G2.EVO_GAPS.gaps)), G2.loadEvoContext()));
+add('G4 dependencies-evo.json: the learning-point edges carried to claims, every one order-only; the experience EXP-E-ran has a reader; no cycle; no forbidden word', () => has(STORE, 'authored', 'dependencies-evo.json'), () =>
+  G4.checkEvoDependencies(readJson(path.join(ROOT, G4.EVO_DEPS.deps)), G4.loadEvoContext()));
+add('G6 claim-map-evo.ts: the generated Evolution Readiness claims map is what the generator writes from claims-, reveal- and dependencies-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map-evo.ts'), () => G6.checkEvoCommitted());
+add('G8 claim-paths-evo.ts: the generated Evolution Readiness paths table is what the generator writes from dependencies-, triads- and claims-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths-evo.ts'), () => G8.checkEvoCommitted());
+// Plan 023, unit EC9 (a new line; G14's line above keeps its text): Evolution Readiness's affordances and page tours.
+add('G14 affordances-evo.json: every G3 item of reveal-evo.json has one affordance, a wordless tour on targets every page it lists draws (ER_ANCHORS_BY_MODEL, the region field) or a stated reason; one page tour per curriculum page ending goHome; PROPOSED; claim-affordances-evo.ts and affordance-tours-evo.md are what the generator writes', () => has(STORE, 'authored', 'affordances-evo.json'), () => G14.checkEvoCommitted());
+
+// Plan 023, unit EC6: the family's triads and sign wordings of Evolution Readiness (one new line; the lines above are
+// unchanged). The old G13 line iterates G13.SIMS, which Evolution Readiness does not join; this line runs checkTriads
+// through the curriculum's own context, the rules only it has, and the two generated tables' currency.
+const G13T = await import('./pedagogy-triads-table.mjs');
+const G13S = await import('./pedagogy-sign-wordings-table.mjs');
+add('G13 triads-evo.json: every claim record served by a triad or given a reason; each triad a target, a rival and a companion, "approved" false; statement ids in the table and never copied; the disagree rule; truth as G1; no sign in the first person; the mechanism rule; sign wordings and proposals PROPOSED, within the reading bar of plan 023 D9, shown to no student; triads-evo.ts and sign-wordings-evo.ts are what the generators write', () => has(STORE, 'authored', 'triads-evo.json'), () => [
+  ...G13.checkEvoTriads(readJson(path.join(ROOT, G13.EVO_TRIADS.triads)), G13.loadEvoContext()),
+  ...G13T.checkEvoCommitted(),
+  ...G13S.checkEvoCommitted(),
+]);
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

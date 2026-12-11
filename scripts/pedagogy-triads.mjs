@@ -184,7 +184,9 @@ export const forbiddenIn = (t) => FORBIDDEN.filter((w) => new RegExp(`\\b${w}\\b
 // Every check of unit G13 on one simulation's authored file. Returns a list of errors.
 export function checkTriads(doc, ctx) {
   const errs = [];
-  const S = SIMS[ctx.sim];
+  // Plan 023, unit EC6 (was: `const S = SIMS[ctx.sim];`): a context may carry its own record (`info`), so Evolution
+  // Readiness is checked by this same function without joining SIMS (the old G13 line iterates SIMS).
+  const S = ctx.info ?? SIMS[ctx.sim];
   const e = (m) => errs.push(`G13 ${S.short}: ${m}`);
   if (doc.sim !== ctx.sim) e(`sim is "${doc.sim}", want "${ctx.sim}"`);
   const triads = doc.triads || [], proposals = doc.proposals || [], none = doc.noTriad || [];
@@ -463,7 +465,7 @@ export function checkExperienceMapping(doc, ctx) {
     if (hasTargets === (x.noCounterpart !== undefined)) { e(`${x.name} must have exactly one of targets or noCounterpart`); continue; }
     if (hasTargets) {
       if (!x.targets.length) e(`${x.name} has an empty targets list`);
-      for (const id of x.targets) if (!ctx.g4.has(id)) e(`${x.name} names ${id}, not an experience or skill of ${SIMS[ctx.sim].deps}`);
+      for (const id of x.targets) if (!ctx.g4.has(id)) e(`${x.name} names ${id}, not an experience or skill of ${(ctx.info ?? SIMS[ctx.sim]).deps}`);
       if (new Set(x.targets).size !== x.targets.length) e(`${x.name} names a target twice`);
     } else if (typeof x.noCounterpart !== 'string' || !x.noCounterpart.trim()) e(`${x.name} has no counterpart and gives no reason`);
     if (!x.why || !String(x.why).trim()) e(`${x.name} gives no why`);
@@ -551,7 +553,7 @@ export function summarize(doc, ctx) {
 }
 
 export function renderSheet(doc, ctx) {
-  const S = SIMS[ctx.sim];
+  const S = ctx.info ?? SIMS[ctx.sim]; // Plan 023, unit EC6 (was: SIMS[ctx.sim])
   const words = (id) => ctx.table.get(id)?.words ?? '(not in the table)';
   const props = new Map((doc.proposals || []).map((p) => [p.id, p]));
   const sum = summarize(doc, ctx);
@@ -694,6 +696,110 @@ export function renderSheet(doc, ctx) {
   return L.join('\n');
 }
 
+// ---- Plan 023, unit EC6: Evolution Readiness (new; wildfire's and flood's code paths, sheets and SIMS are unchanged) ----
+// The family's triads and sign wordings of docs/pedagogy/store/authored/triads-evo.json, checked by `checkTriads`
+// itself (through a context that carries its own record, `info`) and by the rules below that only this curriculum has.
+// Kept out of SIMS on purpose: the old line "G13 triads-wildfire.json and triads-flood.json" iterates SIMS, and
+// pedagogy-check.mjs has a new line "G13 triads-evo.json" (the EVO_CLAIMS precedent of unit EC5).
+//
+// What differs from wildfire and flood, and why:
+//  - every statement is PROPOSED (plan 023 D3): the "approved table" of the context is the generated table
+//    packages/contracts/src/statements/evolution.ts, whose rows have decision "proposed" in
+//    docs/pedagogy/store/proposed-statements-evo.json; a sign names one by id, its words are never copied;
+//  - the claim records (claims-evo.json) hold no `systems` entries, so a triad lists none;
+//  - pages are the 21 of the curriculum page table; settings are ER_SETTING_IDS (the facts fold's);
+//  - the sign-length snapshot (plan 008's, measured in the browser) holds no Evolution Readiness statement, so every
+//    statement is "unmeasured" in `signFit`; the fit itself is asserted in Node by
+//    apps/activity/src/curricula/evolution-readiness/sign-fit.test.ts.
+export const EVO_TRIADS = {
+  sim: 'evolution-readiness', short: 'evo', name: 'Evolution Readiness', prefix: 'E',
+  triads: 'docs/pedagogy/store/authored/triads-evo.json',
+  claims: 'docs/pedagogy/store/authored/claims-evo.json',
+  approved: 'docs/pedagogy/store/proposed-statements-evo.json',
+  table: 'packages/contracts/src/statements/evolution.ts',
+  sheet: 'docs/pedagogy/review/triads-evo.md',
+  reveal: 'docs/pedagogy/store/authored/reveal-evo.json',
+  deps: 'docs/pedagogy/store/authored/dependencies-evo.json',
+  pages: 'packages/contracts/src/sims/evolution-readiness-page-table.ts',
+  settings: 'apps/activity/src/sims/evolution-readiness/facts/settings.ts',
+};
+// The reading bar of plan 023 D9 for one string (the table mean is the statement table's, not a sign's).
+export const EVO_SIGN_BAR = { maxWords: 25, maxChars: 118 };
+// Plan 023 section 2.3, BG8: our words never say "evolve" or "adapt".
+export const EVO_BARRED_WORDS = /\b(evolv\w*|evolution\w*|adapt\w*)\b/i;
+
+export function loadEvoContext(readFile = readRoot) {
+  const s = EVO_TRIADS;
+  const json = (f) => JSON.parse(readFile(f));
+  const table = tableRows(readFile(s.table));
+  const proposed = new Set((json(s.approved).rows || []).filter((r) => r.decision === 'proposed').map((r) => r.id));
+  const claimsDoc = json(s.claims);
+  const reveal = json(s.reveal);
+  const deps = json(s.deps);
+  const pages = [...new Set([...readFile(s.pages).matchAll(/\bid: "(a\d+p\d+)"/g)].map((m) => m[1]))];
+  return {
+    sim: s.sim, info: s,
+    // "Approved" in checkTriads' sense is "in this curriculum's statement table": here every row is PROPOSED.
+    approved: new Set([...table.keys()].filter((id) => proposed.has(id))), table,
+    claims: new Map((claimsDoc.claims || []).map((c) => [c.id, { ...c, systems: c.systems || [] }])),
+    about: new Map((claimsDoc.about || []).map((a) => [a.id, a])),
+    reveal: new Map((reveal.entries || []).map((r) => [r.id, r])),
+    g4: new Map([...(deps.experiences || []), ...(deps.skills || [])].map((x) => [x.id, { plain: x.plain, detectable: x.detectable }])),
+    pages, settings: arrayStrings(constBody(readFile(s.settings), 'ER_SETTING_IDS')),
+    signs: new Map(),
+  };
+}
+
+const wordCount = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+
+// checkTriads, and the rules of plan 023, unit EC6 ("Done when"). Returns a list of errors, each beginning "G13 evo:".
+export function checkEvoTriads(doc, ctx) {
+  const errs = checkTriads(doc, ctx);
+  const e = (m) => errs.push(`G13 evo: ${m}`);
+  if (doc.status !== 'PROPOSED') e(`status is "${doc.status}", not PROPOSED (plan 023 D3)`);
+  if (doc.reviewed_by_owner !== false) e('reviewed_by_owner must be false (plan 023 D3)');
+  for (const t of doc.triads || []) {
+    if (t.approved !== false) e(`${t.id}: "approved" must be false (plan 023 D3: only the owner approves)`);
+    if (t.retired !== undefined) e(`${t.id}: a proposed triad is not retired; take it out`);
+    if (t.withoutTarget !== undefined) e(`${t.id}: every Evolution Readiness triad puts its target on a sign`);
+    const st = (t.positions || []).map((p) => p.stance);
+    if (st.filter((x) => x === 'target').length !== 1) e(`${t.id}: wants exactly one target sign`);
+    if (!st.some((x) => x === 'against')) e(`${t.id}: wants a rival (a sign with stance against)`);
+    if (st.length === 3 && st.filter((x) => x !== 'target').length !== 2) e(`${t.id}: wants a target, a rival and a companion`);
+    if ((t.systems || []).length) e(`${t.id}: lists systems entries, but the Evolution Readiness claim records hold none`);
+  }
+  for (const w of [...(doc.signWordings || []), ...(doc.proposals || [])]) {
+    if (w.approved !== false) e(`${w.id}: "approved" must be false (plan 023 D3)`);
+    const text = String(w.words ?? '');
+    if (wordCount(text) > EVO_SIGN_BAR.maxWords) e(`${w.id}: ${wordCount(text)} words, more than ${EVO_SIGN_BAR.maxWords} (plan 023 D9)`);
+    if (text.length > EVO_SIGN_BAR.maxChars) e(`${w.id}: ${text.length} characters, more than ${EVO_SIGN_BAR.maxChars} (plan 023 D9)`);
+    if (EVO_BARRED_WORDS.test(text)) e(`${w.id}: the words say "${EVO_BARRED_WORDS.exec(text)[0]}" (plan 023 section 2.3, BG8)`);
+  }
+  for (const w of doc.signWordings || []) {
+    const m = /^ST-E-(\d{3})$/.exec(w.for || '');
+    if (m && w.id !== `SW-E-${m[1]}`) e(`${w.id}: the sign wording of ${w.for} is named SW-E-${m[1]}`);
+  }
+  return errs;
+}
+
+// The owner's sheet: renderSheet's body under a heading of its own (every wording here is PROPOSED), then the
+// experience mapping (wildfire's and flood's are on a sheet of their own, which this curriculum does not join).
+export function renderEvoSheet(doc, ctx) {
+  const S = EVO_TRIADS;
+  const L = renderSheet(doc, ctx).split('\n');
+  L[0] = '# Family dispute triads: Evolution Readiness (plan 023, unit EC6)';
+  L[2] = `Generated by \`node scripts/pedagogy-triads.mjs\` from \`${S.triads}\`. Do not edit by hand. **Everything here is PROPOSED, NOT APPROVED (plan 023 D3)**: the triads, the sign wordings, the proposals, and the statements themselves, whose words are quoted from \`${S.table}\` at render time (that table is generated from \`${S.approved}\`, every row reviewed by an agent and by no owner). Where this sheet's fixed words say "approved statement" or "the table", read "a statement of that PROPOSED table". The curriculum lists \`triads\` and \`statements\` in \`drafts\`, so nothing here is shown to a student without drafts=1. Not reviewed by the owner.`;
+  const m = doc.experienceMapping || {};
+  L.push('## Experience names against the dependency store (PROPOSED, NOT APPROVED)', '');
+  L.push(`Drafted ${m.date}. ${m.asked}`, '');
+  L.push('| Triad name | Its words | Id(s) in `' + S.deps + '` | Why | Owner |', '|---|---|---|---|---|');
+  for (const x of m.entries || []) {
+    L.push(`| \`${x.name}\` | ${cell((doc.experiences || {})[x.name]?.words ?? '')} | ${x.targets ? x.targets.map((id) => `\`${id}\``).join(' or ') : `no counterpart: ${cell(x.noCounterpart)}`} | ${cell(x.why)} | approve \\| change: |`);
+  }
+  L.push('');
+  return L.join('\n');
+}
+
 export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
   const errors = [], sheets = {}, pairs = [];
   for (const sim of Object.keys(SIMS)) {
@@ -703,8 +809,21 @@ export function run({ check = false, readFile = readRoot, write = true, outDir =
     if (!check) sheets[sim] = renderSheet(doc, ctx);
     pairs.push([doc, ctx]);
   }
+  // Plan 023, unit EC6: Evolution Readiness's file, checked and printed beside the two (its own context and rules).
+  let evoSheet = null;
+  {
+    const ctx = loadEvoContext(readFile);
+    const doc = JSON.parse(readFile(EVO_TRIADS.triads));
+    errors.push(...checkEvoTriads(doc, ctx));
+    if (!check) evoSheet = renderEvoSheet(doc, ctx);
+  }
   const mapping = check ? null : renderMappingSheet(pairs);
   if (!check && write && !errors.length) {
+    {
+      const out = outDir ? path.join(outDir, path.basename(EVO_TRIADS.sheet)) : path.join(ROOT, EVO_TRIADS.sheet);
+      mkdirSync(path.dirname(out), { recursive: true });
+      writeFileSync(out, evoSheet);
+    }
     for (const [sim, text] of Object.entries(sheets)) {
       const out = outDir ? path.join(outDir, path.basename(SIMS[sim].sheet)) : path.join(ROOT, SIMS[sim].sheet);
       mkdirSync(path.dirname(out), { recursive: true });
@@ -713,7 +832,7 @@ export function run({ check = false, readFile = readRoot, write = true, outDir =
     const out = outDir ? path.join(outDir, path.basename(MAPPING_SHEET)) : path.join(ROOT, MAPPING_SHEET);
     writeFileSync(out, mapping);
   }
-  return { errors, sheets, mapping };
+  return { errors, sheets, mapping, evoSheet };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -721,5 +840,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { errors } = run({ check });
   for (const m of errors) console.error(m);
   if (errors.length) { console.error(`pedagogy-triads: ${errors.length} error(s)`); process.exit(1); }
-  console.log(check ? 'pedagogy-triads: check ok' : `pedagogy-triads: check ok; wrote ${[...Object.values(SIMS).map((s) => s.sheet), MAPPING_SHEET].join(', ')}`);
+  console.log(check ? 'pedagogy-triads: check ok' : `pedagogy-triads: check ok; wrote ${[...Object.values(SIMS).map((s) => s.sheet), MAPPING_SHEET, EVO_TRIADS.sheet].join(', ')}`);
 }

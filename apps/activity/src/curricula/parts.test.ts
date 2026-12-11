@@ -80,7 +80,13 @@ describe("curriculumParts", () => {
 
   it("accepts the three curricula and every adapter's curriculum", () => {
     for (const c of [wildfireCurriculum, floodCurriculum, cbioCurriculum]) expect(curriculumParts(c)).not.toBeNull();
-    for (const adapter of Object.values(SIMS)) expect(curriculumParts(adapter.curriculum, adapter)).not.toBeNull();
+    // Plan 022, unit ER2 (named edit added by the owner 2026-12-09; was: every adapter in SIMS, with no skip): an adapter
+    // whose `curriculum` member is absent (evolution-readiness: the parallel session's member, plan 022 section 6) is
+    // skipped; every adapter that declares one must still give parts.
+    for (const adapter of Object.values(SIMS)) {
+      if (!("curriculum" in adapter) || adapter.curriculum === undefined) continue;
+      expect(curriculumParts(adapter.curriculum, adapter)).not.toBeNull();
+    }
   });
 });
 

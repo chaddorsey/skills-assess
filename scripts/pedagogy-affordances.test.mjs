@@ -182,3 +182,51 @@ test('Lab: the checks are not blind', () => {
   assert.match(broken((x) => x.review.general.pop()), /APPROVED with no owner answer for general row gen-lab-stop/);
   assert.match(broken((x) => { x.reviewed_by_owner = false; }), /want PROPOSED and false, or APPROVED and true/);
 });
+
+// Plan 023, unit EC9: Evolution Readiness's block (affordances-evo.json, PROPOSED).
+import { EVO, EVO_OUT, EVO_SHEET_OUT, checkEvo, checkEvoCommitted, runEvo } from './pedagogy-affordances.mjs';
+
+test('Evolution Readiness: two runs write identical bytes, the committed table and sheet are what the generator writes, and the others are untouched', () => {
+  const d = mkdtempSync(path.join(tmpdir(), 'affordances-evo-'));
+  runEvo(path.join(d, 'a.ts'), path.join(d, 'a.md'));
+  runEvo(path.join(d, 'b.ts'), path.join(d, 'b.md'));
+  assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(path.join(d, 'b.ts')));
+  assert.deepEqual(readFileSync(path.join(d, 'a.md')), readFileSync(path.join(d, 'b.md')));
+  assert.equal(readFileSync(path.join(d, 'a.ts'), 'utf8'), readFileSync(EVO_OUT, 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.md'), 'utf8'), readFileSync(EVO_SHEET_OUT, 'utf8'));
+  assert.deepEqual(checkEvoCommitted(), []);
+  assert.deepEqual(checkCommitted(), []);
+  assert.ok(!SIMS.some((s) => s.sim === EVO.sim));
+});
+
+test('Evolution Readiness: the authored file passes, is PROPOSED and not reviewed; every G3 item has one affordance; one page tour per curriculum page ending goHome', () => {
+  const file = json('docs/pedagogy/store/authored/affordances-evo.json');
+  const reveal = json('docs/pedagogy/store/authored/reveal-evo.json');
+  assert.deepEqual(checkEvo(file, reveal), []);
+  assert.equal(file.status, 'PROPOSED');
+  assert.equal(file.reviewed_by_owner, false);
+  assert.deepEqual(new Set(file.affordances.map((a) => a.id)), g3Items(reveal));
+  assert.equal(file.pageTours.length, 21);
+  for (const t of file.pageTours) assert.deepEqual(t.tour.slice(-2), ['clearPulse', 'goHome']);
+  for (const a of file.affordances) assert.ok(Array.isArray(a.tour) ? a.tour.at(-1) === 'goHome' : typeof a.noTour === 'string', a.id);
+  assert.ok(file.affordances.every((a) => !('needs' in a)));
+});
+
+test('Evolution Readiness: the checks are not blind', () => {
+  const file = json('docs/pedagogy/store/authored/affordances-evo.json');
+  const reveal = json('docs/pedagogy/store/authored/reveal-evo.json');
+  const broken = (f) => {
+    const x = clone(file);
+    f(x);
+    return checkEvo(x, reveal).join('\n');
+  };
+  assert.match(broken((x) => x.affordances.find((a) => a.id === 'rain').pages.push('a1p1')), /water-level-select is not drawn on a1p1/);
+  assert.match(broken((x) => x.affordances.find((a) => a.id === 'dam').tour.splice(0, 0, 'lookAt anchor:no-such-anchor')), /no-such-anchor is not in ER_ANCHORS/);
+  assert.match(broken((x) => x.pageTours[0].tour.splice(0, 0, 'lookAt region:flowerbox-1:0')), /region flowerbox-1 is not on every incarnation/);
+  assert.match(broken((x) => x.pageTours.pop()), /want one per curriculum page/);
+  assert.match(broken((x) => (x.pageTours[0].script = 'tour-a1p2')), /script tour-a1p2, want tour-a1p1/);
+  assert.match(broken((x) => x.pageTours[0].tour.pop()), /does not end clearPulse, goHome/);
+  assert.match(broken((x) => (x.affordances[0].needs = '022 ER4')), /field: needs "022 ER4"; the merged adapter has regions and graphRead/);
+  assert.match(broken((x) => (x.affordances[0].bestGuess = 'Z')), /field: the best guess "Z" is not one of its options/);
+  assert.match(broken((x) => { x.reviewed_by_owner = true; }), /want PROPOSED and false, or APPROVED and true/);
+});
