@@ -90,4 +90,4 @@ export const EVO_PAGE_TOURS: { readonly [script: string]: string } = {
 };
 
 // Plan 028, unit AP: the page tours the owner approved (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), by script.
-export const EVO_PAGE_TOURS_APPROVED: readonly string[] = ["tour-a1p3","tour-a1p4","tour-a2p2","tour-a2p7","tour-a3p5","tour-a4p2","tour-a4p3","tour-a5p2","tour-a5p4","tour-a6p2","tour-a6p4","tour-a7p3","tour-a7p5","tour-a8p4","tour-a8p6","tour-a9p4","tour-a9p5","tour-a10p5","tour-a10p8"];
+export const EVO_PAGE_TOURS_APPROVED: readonly string[] = ["tour-a1p3","tour-a1p4","tour-a2p2","tour-a2p7","tour-a3p2","tour-a3p5","tour-a4p2","tour-a4p3","tour-a5p2","tour-a5p4","tour-a6p2","tour-a6p4","tour-a7p3","tour-a7p5","tour-a8p4","tour-a8p6","tour-a9p4","tour-a9p5","tour-a10p5","tour-a10p8","tour-a10p9"];

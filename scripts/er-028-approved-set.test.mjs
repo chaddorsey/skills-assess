@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, build2, sheet, OUT, OUT2, SHEET, renamePages, LEGEND_038 } from './er-028-approved-set.mjs';
+import { build, build2, build3, sheet, OUT, OUT2, OUT3, SHEET, renamePages, LEGEND_038 } from './er-028-approved-set.mjs';
 import { apply, approvedItems } from './er-028-apply-marks.mjs';
 import { evoOwnerApproval } from './pedagogy-scaffold-wording.mjs';
 
@@ -14,7 +14,9 @@ const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const ap = JSON.parse(read(OUT));
 // Plan 028, unit AP2: and round 2's approved set (was: round 1 only).
 const ap2 = JSON.parse(read(OUT2));
-const applied = new Set([...ap.rows, ...ap2.rows].filter((r) => r.apply === true).map((r) => r.storeRow));
+// Plan 028, unit AP2-approve (named edit; was rounds 1 and 2): and round 3's, the owner's chat approval of 2026-12-11.
+const ap3 = JSON.parse(read(OUT3));
+const applied = new Set([...ap.rows, ...ap2.rows, ...ap3.rows].filter((r) => r.apply === true).map((r) => r.storeRow));
 // Approved before plan 028 (plan 026 S2, docs/completion/026-OWNER-ANSWERS-2026-12-10.md): the one row not in this set.
 const BEFORE = new Set(['W16-film-time']);
 
@@ -24,7 +26,10 @@ test('AP: 028-AP-approved.json and the record sheet are what the script builds f
   // Plan 028, unit AP2 (named edit; was `sheet(b)`): the sheet holds both rounds; round 2's set is its own file.
   const b2 = build2();
   assert.equal(`${JSON.stringify(b2, null, 1)}\n`, read(OUT2));
-  assert.equal(sheet(b, b2), read(SHEET));
+  // Plan 028, unit AP2-approve (named edit; was `sheet(b, b2)`): the sheet holds round 3 too.
+  const b3 = build3();
+  assert.equal(`${JSON.stringify(b3, null, 1)}\n`, read(OUT3));
+  assert.equal(sheet(b, b2, b3), read(SHEET));
   // Every row the owner answered approve or edit on a content section is in the set, the set's rows, rejected rows
   // and superseded rows are disjoint, and every `row <id>:` line of the sheet names an applied (or record-only) row.
   const ids = (xs) => xs.map((r) => r.id);
@@ -33,7 +38,7 @@ test('AP: 028-AP-approved.json and the record sheet are what the script builds f
   assert.ok(b.notApproved.some((r) => r.id === 'ST-E-041' && /rejected/.test(r.why)));
   assert.ok(b.notApproved.some((r) => r.id === 'DE-E-15' && /instruction/.test(r.why)));
   const lines = [...read(SHEET).matchAll(/^- row ([^:]+): /gm)].map((m) => m[1]);
-  const marked = new Set([...b.rows, ...b2.rows].filter((r) => r.apply === true || r.apply === 'record').map((r) => r.storeRow));
+  const marked = new Set([...b.rows, ...b2.rows, ...b3.rows].filter((r) => r.apply === true || r.apply === 'record').map((r) => r.storeRow));
   assert.deepEqual(lines.filter((id) => !marked.has(id)), []);
   assert.equal(new Set(lines).size, lines.length);
 });
@@ -99,4 +104,19 @@ test('AP: the stores the owner\'s record does not reach carry no mark (glosses, 
 test('AP: the page-id rename used for "identical after the rename" is PAGE-IDS.json\'s mapping, and a dropped page is not a rename', () => {
   assert.deepEqual(renamePages('Page tour on a1p1 and a10p2.'), { text: 'Page tour on a1p3 and a10p8.', pure: true });
   assert.equal(renamePages('on a1p2').pure, false);
+});
+
+// Plan 028, unit AP2-approve: round 3 is the owner's chat approval of 2026-12-11, "I approve the alt text and page
+// tours.": exactly the three rows of docs/completion/028-AP2-rows.json, applied as written there, and nothing else.
+test('AP3: round 3 approves exactly W-CX-a3-1-alt, TOUR-a3p2 and TOUR-a10p9, with the owner\'s words, and marks them', () => {
+  assert.deepEqual(ap3.rows.map((r) => r.storeRow), ['W-CX-a3-1-alt', 'TOUR-a3p2', 'TOUR-a10p9']);
+  assert.ok(ap3.rows.every((r) => r.apply === true && /I approve the alt text and page tours\./.test(r.how)));
+  const rows = JSON.parse(read('docs/completion/028-AP2-rows.json')).sections.flatMap((s) => s.rows);
+  for (const r of ap3.rows) assert.equal(r.text, rows.find((x) => x.id === r.id).text, r.id);
+  const lines = read(SHEET).split('\n');
+  for (const id of ap3.rows.map((r) => r.storeRow)) assert.ok(lines.some((l) => l.startsWith(`- row ${id}: approve`) && l.includes('(2026-12-11)')), id);
+  const w = JSON.parse(read('docs/pedagogy/store/authored/scaffold-wording-evo.json'));
+  assert.equal(w.context.find((r) => r.id === 'W-CX-a3-1-alt').status, 'approved');
+  const t = JSON.parse(read('docs/pedagogy/store/authored/affordances-evo.json')).pageTours;
+  assert.deepEqual(t.filter((x) => x.status !== 'approved').map((x) => x.page), []);
 });
