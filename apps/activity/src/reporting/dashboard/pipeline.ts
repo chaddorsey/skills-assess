@@ -39,13 +39,15 @@ export const DASHBOARD_LEARNER = "this-browser";
 export const DASHBOARD_SIMS = [WILDFIRE_SIM, FLOOD_SIM, ER_SIM] as const;
 export type DashboardSim = (typeof DASHBOARD_SIMS)[number];
 export const isDashboardSim = (s: string): s is DashboardSim => (DASHBOARD_SIMS as readonly string[]).includes(s);
-// Plan 028, unit DB: the simulations whose records the rules weigh. Evolution Readiness is not one: no descriptor of
-// packages/reporting descriptors.ts names it in `sims`, so `rate` refuses its items (docs/completion/023-EC10.md,
-// "Measured"); registering it is the owner's decision.
+// Plan 028, unit DB: the simulations whose records the rules weigh. Evolution Readiness is not one (docs/completion/
+// 023-EC10.md, "Measured"). Plan 028, unit AP2 (the owner's DB-2 "Apply all as they are" and DB-1 "Not yet: bring me a
+// list"): six shared descriptors now name it in `sims` (packages/reporting descriptors.ts), but no activity offer is
+// built for it, so the dashboard still weighs none of its items. Was: "no reporting descriptor is registered for this
+// simulation (packages/reporting descriptors.ts `sims`), so the rules would refuse its items".
 export const WEIGHED_SIMS: readonly DashboardSim[] = [WILDFIRE_SIM, FLOOD_SIM];
 export const isWeighed = (sim: DashboardSim): boolean => WEIGHED_SIMS.includes(sim);
 export const ER_NOT_WEIGHED =
-  "Evolution Readiness is not weighed yet: no reporting descriptor is registered for this simulation (packages/reporting descriptors.ts `sims`), so the rules would refuse its items";
+  "Evolution Readiness is not weighed yet: six shared reporting descriptors are registered for it (packages/reporting descriptors.ts `sims`), but no activity offer is built for it, so the rules weigh none of its items";
 
 const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor, [ER_SIM]: erExtractor };
 

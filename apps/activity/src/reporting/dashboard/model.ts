@@ -245,7 +245,7 @@ export const EVO_NOT_MEASURED: readonly EvoNotMeasured[] = [
   {
     section: "levels",
     title: "Critical thinking levels",
-    reason: `Not measured for Evolution Readiness yet: no provisional level is given. ${ER_NOT_WEIGHED}. Which descriptors apply to Evolution Readiness, and whether its items are weighed, is the owner's decision (docs/completion/028-DB.md).`,
+    reason: `Not measured for Evolution Readiness yet: no provisional level is given. ${ER_NOT_WEIGHED}. The owner applied six shared descriptors to it as they are (round 2, DB-2) and asked for a list before any other (DB-1); weighing waits on an offer for it (docs/completion/028-AP2.md).`,
   },
   {
     section: "systems",

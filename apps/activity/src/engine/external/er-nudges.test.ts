@@ -104,12 +104,13 @@ describe("the rows' tables", () => {
     for (const r of ER_PAGE_TABLE) expect(ER_ANCHORS_BY_MODEL[r.incarnation as keyof typeof ER_ANCHORS_BY_MODEL]).toContain("play");
     expect(ER_QUESTION_NUDGE_PAGES).toEqual(ER_PAGE_TABLE.filter((r) => r.open).map((r) => r.id)); // plan 028 SQ (was `r.investigation === "open"`)
   });
-  it("every words row a nudge names is a draft row of the curriculum's table; at most 25 words and 118 characters; no `evolve` or `adapt`", () => {
+  // Plan 028, unit AP2 (named edit; was "is a draft row", status "draft"): the owner approved the eleven W17 rows in round 2.
+  it("every words row a nudge names is an approved row of the curriculum's table; at most 25 words and 118 characters; no `evolve` or `adapt`", () => {
     const named = [...NUDGES.flatMap((r) => (r.words === null ? [] : [r.words])), ...ER_CONTROL_NUDGES.map((n) => n.words)];
     expect(new Set(named).size).toBe(11);
     for (const id of named) {
       const w = EVO_SCAFFOLD_WORDS.find((r) => r.id === id);
-      expect([id, w?.status]).toEqual([id, "draft"]);
+      expect([id, w?.status]).toEqual([id, "approved"]);
       const text = w!.text ?? "";
       expect(text).not.toBe("");
       expect(text.split(/\s+/).length).toBeLessThanOrEqual(25);

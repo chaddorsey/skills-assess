@@ -110,7 +110,10 @@ test('evo: sign-wordings-evo.ts is what the generator writes (two runs, identica
   const doc = JSON.parse(read(EVO_TRIADS.triads));
   assert.deepEqual(rows.map((r) => [r.id, r.words, r.from]), doc.signWordings.filter((w) => w.approved === true).map((w) => [w.for, w.words, w.id]));
   assert.deepEqual(rows.map((r) => r.id), ['ST-E-030', 'ST-E-035', 'ST-E-039', 'ST-E-043']);
-  assert.equal(doc.signWordings.find((w) => w.id === 'SW-E-036').approved, false);
+  // Plan 028, unit AP2 (named edit; was: SW-E-036 present, approved false): the owner rejected it in round 2; it is
+  // withdrawn (triads-evo.json withdrawnSignWordings) and in no table.
+  assert.equal(doc.signWordings.find((w) => w.id === 'SW-E-036'), undefined);
+  assert.equal(doc.withdrawnSignWordings.find((w) => w.id === 'SW-E-036').approved, false);
   const cards = tableRows(read(EVO_TRIADS.table));
   for (const r of rows) {
     assert.deepEqual(firstPersonIn(r.words), [], r.id);

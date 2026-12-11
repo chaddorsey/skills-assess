@@ -1264,6 +1264,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-021: approve — the owner's page row AP-CL-ST-E-021 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-021"
    }
   },
   {
@@ -2918,6 +2924,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-051: approve — the owner's page row AP-CL-ST-E-051 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-051"
    }
   }
  ]

@@ -91,13 +91,16 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
   // Plan 028, unit AP (named edit; was "as drafts ... nothing approved": both members in drafts, every item approved
   // false): every triad, four sign wordings and the proposal PROP-E-R1 are approved by the owner, and `triads` and
   // `statements` are out of drafts; SW-E-036 is the one item still proposed.
-  it("the curriculum reads them, approved: triads and statements.signWordings; only SW-E-036 still proposed", () => {
+  // Plan 028, unit AP2 (named edit; was "only SW-E-036 still proposed", ["SW-E-036"]): the owner rejected SW-E-036 in
+  // round 2 (row AP-SW-E-036), so it is withdrawn (triads-evo.json `withdrawnSignWordings`) and every item left is approved.
+  it("the curriculum reads them, approved: triads and statements.signWordings; SW-E-036 withdrawn by the owner", () => {
     expect(erCurriculum.triads).toBe(EVO_TRIADS);
     expect(erCurriculum.statements!.signWordings).toBe(EVO_SIGN_WORDINGS);
     expect(ER_DRAFT_MEMBERS).not.toContain("triads");
     expect(ER_DRAFT_MEMBERS).not.toContain("statements");
     expect(authored.status).toBe("PROPOSED");
-    expect([...authored.triads, ...authored.signWordings, ...authored.proposals].filter((x) => x.approved !== true).map((x) => x.id)).toEqual(["SW-E-036"]);
+    expect([...authored.triads, ...authored.signWordings, ...authored.proposals].filter((x) => x.approved !== true).map((x) => x.id)).toEqual([]);
+    expect(authored.signWordings.map((w) => w.id)).toEqual(["SW-E-030", "SW-E-035", "SW-E-039", "SW-E-043"]);
   });
 
   it("each triad of the table: three signs, one target, a rival, a companion; a statement sign is in the table", () => {

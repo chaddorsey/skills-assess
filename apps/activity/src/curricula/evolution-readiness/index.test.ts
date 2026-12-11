@@ -45,7 +45,9 @@ const PAGE_ORDER = ["a1p3", "a1p4", "a2p2", "a2p7", "a3p2", "a3p5", "a4p2", "a4p
 const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
 // Plan 028, unit AP (the owner's sign-off of 2026-12-10, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md): the content
 // members the owner approved whole, now out of `drafts`.
-const APPROVED_MEMBERS: readonly CurriculumMember[] = ["statements", "triads", "starters", "questions"];
+// Plan 028, unit AP2 (named edit; was ["statements", "triads", "starters", "questions"]): round 2 approved the rest, so
+// every D3 member is out of `drafts` (docs/completion/028-AP2.md).
+const APPROVED_MEMBERS: readonly CurriculumMember[] = D3_CONTENT;
 
 describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROVISIONAL", () => {
   it("has 21 rows with section 2.1's ids, incarnations and open flags, each provisional", () => {

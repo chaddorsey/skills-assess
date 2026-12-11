@@ -122,7 +122,8 @@ describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
       ["R-er-first-run", 6, false, "reach"],
       ["R-er-question", 6, false, "reach"],
     ]);
-    expect(erCurriculum.drafts).toContain("situations");
+    // Plan 028, unit AP2 (named edit; was `toContain("situations")`): the owner approved the nudges in round 2.
+    expect(erCurriculum.drafts).not.toContain("situations");
   });
 
   it("its triggers: page entered; a run started, ended at a pause, started again at the resume, ended at the model's stop; cut by a load; a stance", () => {

@@ -8,6 +8,11 @@
 // W17 words), W-CQ-bring-here, the two new page tours (a3p2, a10p9). `claims` stays in drafts too: CL-ST-E-021's edit
 // needs a reader no one has built, dependency edge DE-E-15 has no approval, and ST-E-051's claim record is new
 // (docs/completion/028-AP.md, "Left draft").
+//
+// Plan 028, unit AP2 (the owner's round-2 answers, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md "Round 2";
+// docs/completion/028-AP2.md): every member leaves drafts. Named edits below, each with its old value; the second
+// describe now says what still waits on the owner: the alt text of slide a3-1's new photo (a draft row: the photo
+// shows with alt="" without drafts=1) and the two page tours never shown to the owner (a3p2, a10p9).
 import { EVO_PAGE_TOURS, EVO_PAGE_TOURS_APPROVED, EVO_PROPOSED_STATEMENTS, EVO_QUESTIONS, EVO_SCAFFOLD_WORDS, type StreamEvent } from "@hazbot/contracts";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createRecord, type EvidenceRecord } from "../../evidence/record";
@@ -48,9 +53,11 @@ function erRecord(page = PAGE): EvidenceRecord {
 }
 
 describe("plan 028 AP: without drafts=1, the approved members show", () => {
-  it("drafts names only the members with rows the owner has not approved", () => {
-    expect([...ER_DRAFT_MEMBERS].sort()).toEqual(["claims", "context", "glosses", "resources", "situations", "wording"]);
-    for (const m of ["statements", "triads", "starters", "questions"] as const) expect([m, draftMembersRefusal(erCurriculum, [m], BARE, `${m}=1`)]).toEqual([m, null]);
+  // Plan 028, unit AP2 (named edit; was ["claims", "context", "glosses", "resources", "situations", "wording"] and the
+  // four approved members): drafts is empty, and no member is refused.
+  it("drafts names no member: every member's rows are approved (round 2)", () => {
+    expect([...ER_DRAFT_MEMBERS]).toEqual([]);
+    for (const m of ["statements", "triads", "starters", "questions", "claims", "situations", "context", "resources", "wording", "glosses"] as const) expect([m, draftMembersRefusal(erCurriculum, [m], BARE, `${m}=1`)]).toEqual([m, null]);
   });
 
   it("the statement card mounts and poses an approved statement in the owner's words after a run", () => {
@@ -74,8 +81,10 @@ describe("plan 028 AP: without drafts=1, the approved members show", () => {
     expect(EVO_PROPOSED_STATEMENTS).toHaveLength(50);
     expect(words("ST-E-041")).toBeUndefined();
     expect(words("ST-E-010")).toBe("Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop.");
-    expect(words("ST-E-038")).toBe("In the model, a short grass plant changes into tall grass when the water in the ground changes.");
-    expect(words("ST-E-040")).toBe("When the water comes back, short and medium grass grow below the dam again.");
+    // Plan 028, unit AP2 (named edit; was "... a short grass plant changes into tall grass ..." and "... short and medium
+    // grass ..."): the model's chart words (the owner, plan 028 section 8i point 3) and the owner's round-2 edit.
+    expect(words("ST-E-038")).toBe("In the model, a small grass plant changes into big grass when the water in the ground changes.");
+    expect(words("ST-E-040")).toBe("When the water comes back, small and medium grass grow below the dam again.");
     expect(words("ST-E-036")).toBe("In this model, each rabbit eats only the grass that matches its size.");
     expect(words("ST-E-051")).toBe("The plants in this field live through the winter and make flowers again the next year.");
   });
@@ -112,19 +121,37 @@ describe("plan 028 AP: without drafts=1, the approved members show", () => {
   });
 });
 
-describe("plan 028 AP: without drafts=1, every member or row the owner has not seen stays hidden", () => {
-  it("claims, situations (the nudges), context (the decks) and resources are refused", () => {
-    for (const m of ["claims", "situations", "context", "resources"] as const) expect([m, draftMembersRefusal(erCurriculum, [m], BARE, `${m}=1`)]).toEqual([m, expect.stringMatching(/proposed, not approved \(shown only with drafts=1\)/)]);
-  });
-
-  it("no deck has a slide: the ten real decks' words are drafts", () => {
+// Plan 028, unit AP2 (named edit; was "every member or row the owner has not seen stays hidden": claims, situations,
+// context and resources refused; no deck has a slide; no card and no nudge has words; W-CQ-bring-here a draft).
+describe("plan 028 AP2: without drafts=1, the round-2 members show, and only what waits on the owner stays hidden", () => {
+  it("every deck shows all its slides and ends on its question, with no word marked draft", () => {
     const member = erCurriculum.context!;
-    for (const deck of member.decks) expect([deck.id, slideCount(resolveDeck(deck, member, erCurriculum, BARE, false))]).toEqual([deck.id, 0]);
+    for (const deck of member.decks) {
+      const slides = resolveDeck(deck, member, erCurriculum, BARE, false);
+      expect([deck.id, slideCount(slides)]).toEqual([deck.id, deck.slides.length]);
+      for (const s of slides) {
+        expect([deck.id, s.id, s.title?.draft ?? false, s.sentences.some((x) => x.draft)]).toEqual([deck.id, s.id, false, false]);
+      }
+      expect(slides.at(-1)!.kind).toBe("question");
+    }
   });
 
-  it("no resource card and no nudge has words; W-CQ-bring-here and the Paused-era rows are drafts", () => {
-    for (const c of ER_RESOURCES.filter((o): o is ResourceCard => o.kind === "card")) expect([c.id, cardLines(c, BARE, EVO_SCAFFOLD_WORDS)]).toEqual([c.id, null]);
-    for (const r of EVO_SCAFFOLD_WORDS.filter((x) => /^W17-|^W5-|^W6-/.test(x.id))) expect([r.id, scaffoldWording(r.id, BARE, erCurriculum.wording)]).toEqual([r.id, null]);
-    expect(erCurriculum.questions!.wording!.rows.find((r) => r.id === "W-CQ-bring-here")!.status).toBe("draft");
+  it("slide a3-1 shows its photo; its alt text, a draft, is left out without drafts=1 (alt \"\") and marked with it", () => {
+    const deck = erCurriculum.context!.decks.find((d) => d.id === "er-a3")!;
+    const a31 = resolveDeck(deck, erCurriculum.context!, erCurriculum, BARE, false).find((s) => s.id === "a3-1")!;
+    expect(a31.picture!.images).toEqual(["/context/evolution-readiness/a3-1-photo.jpg"]);
+    expect(a31.alt).toBeNull();
+    const withDrafts = resolveDeck(deck, erCurriculum.context!, erCurriculum, `${BARE}&drafts=1`, false).find((s) => s.id === "a3-1")!;
+    expect(withDrafts.alt).toEqual({ text: "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.", draft: true });
+  });
+
+  it("every resource card and the note have their words; every nudge has its words; Bring here and the cards are unmarked", () => {
+    for (const c of ER_RESOURCES.filter((o): o is ResourceCard => o.kind === "card")) {
+      const lines = cardLines(c, BARE, EVO_SCAFFOLD_WORDS);
+      expect([c.id, lines !== null]).toEqual([c.id, true]);
+    }
+    for (const r of EVO_SCAFFOLD_WORDS.filter((x) => /^W17-|^W5-|^W6-/.test(x.id))) expect([r.id, scaffoldWording(r.id, BARE, erCurriculum.wording)]).toEqual([r.id, { text: r.text, draft: false }]);
+    expect(scaffoldWording("W5-evo-passed-down-1", BARE, erCurriculum.wording)!.text).toBe("Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits.");
+    expect(erCurriculum.questions!.wording!.rows.find((r) => r.id === "W-CQ-bring-here")!.status).toBe("approved");
   });
 });

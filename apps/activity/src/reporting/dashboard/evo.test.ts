@@ -199,12 +199,14 @@ describe("Evolution Readiness's page, rendered", () => {
     expect([...root.querySelectorAll("li a")].map((a) => a.getAttribute("href"))).toEqual(["?sim=wildfire-model", "?sim=flooding-model", "?sim=evolution-readiness"]);
   });
 
-  it("wildfire's and flood's pages keep their two links", () => {
+  // Plan 028, unit AP2 (named edit; was "wildfire's and flood's pages keep their two links", ["Wildfire", "Flood"]): the
+  // owner's round-2 DB-5 = yes, so their pages link to Evolution Readiness too.
+  it("wildfire's and flood's pages link to all three simulations", () => {
     for (const sim of ["wildfire-model", "flooding-model"] as const) {
       const root = document.createElement("main");
       document.body.replaceChildren(root);
       renderDashboard(root, buildDashboard([], sim, RULES, NOW), { updatedAt: NOW, why: "test" });
-      expect([...root.querySelectorAll(".sims a")].map((a) => a.textContent)).toEqual(["Wildfire", "Flood"]);
+      expect([...root.querySelectorAll(".sims a")].map((a) => a.textContent)).toEqual(["Wildfire", "Flood", "Evolution Readiness"]);
       expect(buildDashboard([], sim, RULES, NOW).evo).toBeNull();
     }
   });

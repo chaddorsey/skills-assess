@@ -3,6 +3,9 @@
 // common resource mechanism (features/resources.ts). Every row is a draft, so with resources=1 alone nothing renders;
 // with resources=1 and drafts=1 a card arrives in the tray, marked [draft], after a run ends on one of its pages.
 // SYNTHETIC records only.
+// Plan 028, unit AP2 (named edits below, each with its old value): the owner approved the cards and the note in round 2
+// (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, "Round 2"; card "passed-down" with the owner's edit), so
+// `resources` left drafts: with resources=1 alone a card arrives, unmarked.
 import { ER_CURRICULUM_PAGE_IDS, EVO_PROPOSED_STATEMENT_IDS, EVO_SCAFFOLD_WORDS, type ActionRequest, type StreamEvent } from "@hazbot/contracts";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createRecord } from "../../evidence/record";
@@ -54,19 +57,21 @@ function mountEr(page: string, search: string) {
 const trayTitles = () => [...app.querySelectorAll<HTMLElement>('[data-testid="resource-card"]')].map((b) => b.textContent);
 
 describe("plan 028 RC: the Evolution Readiness resource table", () => {
-  it("is the curriculum's resources member, in drafts; 15 cards and one note", () => {
+  // Plan 028, unit AP2 (named edit; was "in drafts", `toContain("resources")`).
+  it("is the curriculum's resources member, out of drafts; 15 cards and one note", () => {
     expect(erCurriculum.resources).toBe(ER_RESOURCES);
-    expect(ER_DRAFT_MEMBERS).toContain("resources");
+    expect(ER_DRAFT_MEMBERS).not.toContain("resources");
     expect(cards).toHaveLength(15);
     expect(ER_RESOURCES.filter((o) => o.kind === "note")).toHaveLength(1);
     expect(ER_RESOURCES.filter((o) => o.kind === "dispute")).toHaveLength(0);
   });
 
-  it("names only draft rows of the curriculum's wording table; pages and statements are the curriculum's", () => {
+  // Plan 028, unit AP2 (named edit; was "names only draft rows", status "draft").
+  it("names only approved rows of the curriculum's wording table; pages and statements are the curriculum's", () => {
     const rows = new Map(EVO_SCAFFOLD_WORDS.map((r) => [r.id, r]));
     for (const o of [...cards, note]) {
       const named = o.kind === "card" ? [o.titleRow, ...o.textRows] : [o.titleRow, ...o.lineRows];
-      for (const id of named) expect([id, rows.get(id)?.status]).toEqual([id, "draft"]);
+      for (const id of named) expect([id, rows.get(id)?.status]).toEqual([id, "approved"]);
     }
     for (const c of cards) {
       expect(c.media ?? []).toEqual([]);
@@ -79,15 +84,15 @@ describe("plan 028 RC: the Evolution Readiness resource table", () => {
     }
   });
 
-  it("without drafts=1 no card and not the note can show; with drafts=1 each shows whole, every line marked draft", () => {
-    for (const c of cards) expect([c.id, cardLines(c, "?resources=1", EVO_SCAFFOLD_WORDS)]).toEqual([c.id, null]);
-    expect(noteLines(note, "?resources=1", EVO_SCAFFOLD_WORDS)).toBeNull();
-    for (const c of cards) {
-      const w = cardLines(c, "?resources=1&drafts=1", EVO_SCAFFOLD_WORDS)!;
+  // Plan 028, unit AP2 (named edit; was "without drafts=1 no card and not the note can show; with drafts=1 each shows
+  // whole, every line marked draft").
+  it("with or without drafts=1 each card and the note show whole, no line marked draft", () => {
+    for (const search of ["?resources=1", "?resources=1&drafts=1"]) for (const c of cards) {
+      const w = cardLines(c, search, EVO_SCAFFOLD_WORDS)!;
       expect(w.lines).toHaveLength(c.textRows.length);
-      expect([w.title, ...w.lines].every((l) => l.draft)).toBe(true);
+      expect([w.title, ...w.lines].every((l) => !l.draft)).toBe(true);
     }
-    const n = noteLines(note, "?resources=1&drafts=1", EVO_SCAFFOLD_WORDS)!;
+    const n = noteLines(note, "?resources=1", EVO_SCAFFOLD_WORDS)!;
     expect(n.title.text).toBe("About this model");
     expect(n.lines).toHaveLength(6);
   });
@@ -101,20 +106,14 @@ describe("plan 028 RC: the Evolution Readiness resource table", () => {
     expect(resourcesDue(b.record.entries(), "a6p2", ER_RESOURCES, { lifecycle: erRunLifecycle }).due).toEqual([]);
   });
 
-  it("mounted with resources=1 alone, nothing renders even after a run ends", async () => {
+  // Plan 028, unit AP2 (named edit; was "mounted with resources=1 alone, nothing renders even after a run ends" and
+  // "mounted with resources=1 and drafts=1, ... marked [draft]"): resources=1 alone brings the card, unmarked.
+  it("mounted with resources=1 alone, a run's end on a1p3 brings the card, unmarked, ushered by Hazbot", async () => {
     const m = mountEr("a1p3", "?resources=1");
     m.run();
     await m.h.idle();
     expect(m.debug.resourcesRefused).toBeUndefined();
-    expect(app.querySelector('[data-testid="resource-tray"]')).toBeNull();
-    expect(trayTitles()).toEqual([]);
-  });
-
-  it("mounted with resources=1 and drafts=1, a run's end on a1p3 brings the card, marked [draft], ushered by Hazbot", async () => {
-    const m = mountEr("a1p3", "?resources=1&drafts=1");
-    m.run();
-    await m.h.idle();
-    expect(trayTitles()).toEqual(["Plants for shade and plants for sun [draft]"]);
+    expect(trayTitles()).toEqual(["Plants for shade and plants for sun"]);
     expect(app.dataset.tray).toBe("flood");
     expect(m.requests.map((r) => r.action.type)).toEqual(["lookAt", "moveTo", "pointAt"]);
   });

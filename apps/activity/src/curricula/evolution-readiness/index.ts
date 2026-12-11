@@ -85,7 +85,23 @@ export const ER_CURRICULUM_ID = "evolution-readiness-000";
 // resources instead"), `wording` and `context` (rows the owner has not seen: W5, W6, W17, W-CQ-bring-here, the ten real
 // decks), `glosses`, `situations` (unit SI's nudge rows, unseen) and `resources`. A word row shows by its own status
 // (features/scaffold-words.ts), so an approved row of a member still listed here shows without drafts=1.
-export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["claims", "wording", "glosses", "situations", "context", "resources"];
+// Round 2 (plan 028 unit AP2; docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md "Round 2", docs/completion/028-AP2.md; was
+// ["claims", "wording", "glosses", "situations", "context", "resources"]): every row each of the six shows is now
+// approved by the owner, so all six leave the list, member by member:
+//  - `claims`: CL-ST-E-021 approved as it is (the slow-versus-fast-rise reader is owed work), DE-E-15 dropped by the
+//    owner, ST-E-051's claim record approved; every claim record, reveal entry, edge, triad and sign wording is
+//    approved (SW-E-036 withdrawn by the owner). The two page tours never shown to the owner (a3p2, a10p9) keep their
+//    own drafts=1 guard (sims/evolution-readiness/scripts.ts, BG44).
+//  - `wording`: every row (W15, W16, the cards' W5 and W6, the nudges' W17) approved.
+//  - `glosses`: the member holds no gloss (./glosses.ts is empty); the twelve approved vocabulary glosses of unit RC are
+//    not wired (docs/completion/028-AP2.md).
+//  - `situations`: R-er-card and R-er-parameters (round 1) and the six nudge rows with their words (round 2, section
+//    "What Hazbot says in six nudges").
+//  - `context`: the ten decks' rows, the stills and photos; ONE row is a draft, the alt text of slide a3-1's new photo
+//    (W-CX-a3-1-alt): without drafts=1 the photo shows with alt="" (features/context.ts, as flood's one draft alt did).
+//    The owner ruled that no slide stays text-only (plan 028 section 8i, point 4).
+//  - `resources`: the fifteen cards and the note, approved (card:passed-down with the owner's edit).
+export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = [];
 
 // Plan 023, unit EC9, best guess BG39, REMOVED by plan 028 unit QK (the owner's DEC-bg39 yes, 2026-12-10;
 // docs/completion/028-QK.md). EC9 keyed the questions member `a101` … `a104` because evidence/question.ts then accepted

@@ -77,12 +77,13 @@ describe("the members' shape", () => {
   // Plan 028, unit AP (named edit; was: all five word members refused without drafts=1): `starters` and `questions`
   // left `drafts` (every row approved by the owner, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md); `wording`,
   // `glosses` and `context` hold rows the owner has not seen and are still refused.
-  it("every word member still in drafts is refused by draftMembersRefusal without drafts=1, and not with it; starters and questions are not", () => {
-    for (const m of ["wording", "glosses", "context"] as const) {
-      expect(draftMembersRefusal(erCurriculum, [m], NO_DRAFTS, `${m}=1`)).toMatch(/proposed, not approved \(shown only with drafts=1\)/);
+  // Plan 028, unit AP2 (named edit; was: wording, glosses and context refused without drafts=1): round 2 approved every
+  // row they show (one draft alt row aside, which features/context.ts leaves out), so no word member is refused.
+  it("no word member is refused by draftMembersRefusal, with or without drafts=1", () => {
+    for (const m of ["wording", "glosses", "context", "starters", "questions"] as const) {
+      expect(draftMembersRefusal(erCurriculum, [m], NO_DRAFTS, `${m}=1`)).toBeNull();
       expect(draftMembersRefusal(erCurriculum, [m], DRAFTS, `${m}=1`)).toBeNull();
     }
-    for (const m of ["starters", "questions"] as const) expect(draftMembersRefusal(erCurriculum, [m], NO_DRAFTS, `${m}=1`)).toBeNull();
   });
 });
 
@@ -241,16 +242,17 @@ describe("K6 starters: the sentence starter's offer", () => {
 describe("K17 context: the decks as they may be shown", () => {
   // Plan 028, unit AP (named edit): each deck now ends on its approved question (with drafts=1); the slides' words
   // are still drafts (the ten real decks are new since the owner's review), so without drafts=1 no deck has a slide.
-  it("without drafts=1 no deck has a slide; with it every deck shows all its slides, each word a draft, then its approved question", () => {
+  // Plan 028, unit AP2 (named edit; was "without drafts=1 no deck has a slide; with it ... each word a draft"): the
+  // owner approved the ten decks in round 2, so every deck shows all its slides with or without drafts=1, no word a draft.
+  it("with or without drafts=1 every deck shows all its slides, no word a draft, then its approved question", () => {
     const member = erCurriculum.context!;
-    for (const deck of member.decks) {
-      expect([deck.id, slideCount(resolveDeck(deck, member, erCurriculum, NO_DRAFTS, false))]).toEqual([deck.id, 0]);
-      const slides = resolveDeck(deck, member, erCurriculum, DRAFTS, false);
+    for (const deck of member.decks) for (const search of [NO_DRAFTS, DRAFTS]) {
+      const slides = resolveDeck(deck, member, erCurriculum, search, false);
       expect([deck.id, slideCount(slides)]).toEqual([deck.id, deck.slides.length]);
       for (const s of slides.filter((x) => x.kind === "slide")) {
-        expect(s.title!.draft).toBe(true);
+        expect(s.title!.draft).toBe(false);
         expect(s.sentences.length).toBeGreaterThan(0);
-        expect(s.sentences.every((x) => x.draft)).toBe(true);
+        expect(s.sentences.every((x) => !x.draft)).toBe(true);
       }
       // The last card is the activity's question once it is approved (was: every card a slide, the questions proposed).
       expect(slides.at(-1)).toMatchObject({ id: `${deck.id}-question`, kind: "question" });

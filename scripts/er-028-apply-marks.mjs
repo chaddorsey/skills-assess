@@ -21,6 +21,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const A = 'docs/pedagogy/store/authored';
 export const SHEET = 'docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md';
 const APPROVED = 'docs/completion/028-AP-approved.json';
+// Plan 028, unit AP2: round 2's approved set (scripts/er-028-approved-set.mjs build2), applied after round 1, so a row
+// answered in both rounds carries its round-2 line (the sheet holds one line per store row).
+const APPROVED2 = 'docs/completion/028-AP2-approved.json';
 const DATE = '2026-12-10';
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -35,6 +38,8 @@ const STORES = {
   questions: `${A}/questions-evo.json`, variables: `${A}/question-variables-evo.json`, claims: `${A}/claims-evo.json`,
   reveal: `${A}/reveal-evo.json`, deps: `${A}/dependencies-evo.json`, gaps: `${A}/gaps-evo.json`, triads: `${A}/triads-evo.json`,
   wording: `${A}/scaffold-wording-evo.json`, afford: `${A}/affordances-evo.json`,
+  // Plan 028, unit AP2: the twelve vocabulary glosses of unit RC (authored, not wired: docs/completion/028-AP2.md).
+  glosses: `${A}/glosses-evo.proposed-2026-12-10.json`,
 };
 
 // Where each applied row's item is, and how its "approved" field is set. Returns [storeKey, item, set] or null.
@@ -42,7 +47,20 @@ function locate(docs, r) {
   const id = r.storeRow;
   const by = (list, f) => (list ?? []).find(f) ?? null;
   const w = docs.wording;
-  if (/^CQ-E-a\d+$/.test(id)) return ['questions', by(docs.questions.questions, (q) => q.id === id), (x) => { x.status = 'approved'; }];
+  // Plan 028, unit AP2 (was: status only): the owner's round-2 edit of a question's student form replaces its text; the
+  // real question stays as teacherText; the form is then a paraphrase of it, and an owner reading exception that named
+  // the old text is removed (CQ-E-a4: 103 characters, inside the bar).
+  if (/^CQ-E-a\d+$/.test(id)) return ['questions', by(docs.questions.questions, (q) => q.id === id), (x) => {
+    x.status = 'approved';
+    if (r.store === "questions" && r.text && r.text !== r.seen && x.text !== r.text) {
+      x.textBefore = x.text;
+      x.text = r.text;
+      x.textBasis = 'paraphrase';
+      x.paraphraseOf = x.teacherText;
+      x.textWhy = `The owner's edit in round 2 (${SHEET}, row ${id}): the student form, a paraphrase of the real question (teacherText). Was: the full real question by the owner's decision of plan 028 section 8b, with an owner reading exception (131 characters); the edit is ${r.text.length} characters, inside the bar, so the exception is removed.`;
+      delete x.ownerReadingException;
+    }
+  }];
   if (/^QV-/.test(id)) return ['variables', by(docs.variables.variables, (v) => `QV-${v.variable}` === id), (x) => { x.status = 'approved'; }];
   if (/^CL-ST-E-/.test(id)) {
     const sid = id.slice(3);
@@ -69,6 +87,7 @@ function locate(docs, r) {
   if (/^AF-/.test(id)) return ['afford', by(docs.afford.affordances, (a) => `AF-${a.id}` === id), (x) => { x.status = 'approved'; }];
   if (/^TOUR-/.test(id)) return ['afford', by(docs.afford.pageTours, (t) => `TOUR-${t.page}` === id), (x) => { x.status = 'approved'; }];
   if (/^gen-evo-/.test(id)) return ['afford', by(docs.afford.general, (g) => g.row === id), (x) => { x.status = 'approved'; }];
+  if (/^GL-E-/.test(id)) return ['glosses', by(docs.glosses.glosses, (g) => g.id === id), (x) => { x.status = 'approved'; }];
   if (/^W/.test(id)) {
     const row = [...w.rows, ...w.prove, ...w.starters, ...w.questionWords, ...w.context].find((x) => x.id === id) ?? null;
     return ['wording', row, (x) => { x.status = 'approved'; if (r.text !== r.seen && r.text) { x.text = r.text; } }];
@@ -81,12 +100,13 @@ const ownOf = (x) => x.id ?? x.page ?? x.name ?? x.variable ?? x.row;
 
 export function apply({ write = true } = {}) {
   const ap = JSON.parse(read(APPROVED));
+  const ap2 = JSON.parse(read(APPROVED2));
   const lines = sheetLines();
   const docs = Object.fromEntries(Object.entries(STORES).map(([k, f]) => [k, JSON.parse(read(f))]));
   const problems = [];
   const marked = new Set();
-  for (const r of ap.rows) {
-    if (r.apply !== true || /^ST-E-/.test(r.id)) continue; // statements: the sheet and the reader (pedagogy-review-read.mjs)
+  for (const r of [...ap.rows, ...ap2.rows]) {
+    if (r.apply !== true || /^ST-E-/.test(r.storeRow ?? r.id)) continue; // statements: the sheet and the reader (pedagogy-review-read.mjs)
     const loc = locate(docs, r);
     if (!loc || !loc[1]) { problems.push(`${r.id} (${r.storeRow}): no store item found`); continue; }
     const [key, item, set] = loc;

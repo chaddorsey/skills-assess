@@ -324,10 +324,10 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-038 (misconception, effect)
 
-> In the model, a short grass plant changes into tall grass when the water in the ground changes.
+> In the model, a small grass plant changes into big grass when the water in the ground changes.
 
 - Node: MC-E-individual-changes-to-fit. Pages: a8p4, a8p6.
-- Relation: A grass plant changes its roots when the ground water changes (the misconception). Causes: `dam`; outcome: none named; direction: none.
+- Relation: A small grass plant changes into big grass when the ground water changes (the misconception). Causes: `dam`; outcome: none named; direction: none.
   - The dam's water sets survival and growth only; roots are set at birth.
 - True in the model: **false**. Evidence:
   - `agent.set 'chance of survival', (1 - (dryness * 0.2))` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md; interactives/environments/dam.coffee lines 29-38)
@@ -519,10 +519,10 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 ### ST-E-040 (knowledge, effect)
 
-> When the water comes back, short and medium grass grow below the dam again.
+> When the water comes back, small and medium grass grow below the dam again.
 
 - Node: K-LP-E-C13. Pages: a8p6.
-- Relation: With the water back, small-root grass grows below the dam again. Causes: `dam`; outcome: `trait-mix`; direction: increases.
+- Relation: With the water back, small and medium grass grow below the dam again. Causes: `dam`; outcome: `trait-mix`; direction: increases.
   - True by the rules, not a run (EC3, EC4): removing the dam removes the barrier, the water returns to 10, and grass seeds land up to 200 px away.
 - True in the model: **true**. Evidence:
   - `@env.setBarriers []` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; interactives/models/dam-plants-rabbits-reverse.coffee lines 195-195)

@@ -57,7 +57,14 @@
     "mark": "later",
     "why": "P2 is a representation point the statements already pose; the new points await the statements unit (plan 028 SQ: LP-E-P1 was dropped, its statements re-pointed to LP-E-R1)."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-02: approve — the owner's page row AP-GAP-E-02 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GAP-E-03",

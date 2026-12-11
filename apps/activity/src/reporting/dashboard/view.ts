@@ -7,7 +7,7 @@
 // (a drawer on wide screens, a full-width sheet under 900 px), kept open and in place across the 2 s live refresh.
 import { append, h, type Child } from "../../features/inspector/dom";
 import { elapsed } from "../../features/inspector/model";
-import { DASHBOARD_SIMS, WEIGHED_SIMS, type DashboardSim } from "./pipeline";
+import { DASHBOARD_SIMS, type DashboardSim } from "./pipeline";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
 import { FORM_WORDS, INQUIRY_NOTE, REVISION_WORDS, SOURCE_WORDS, type InquiryClaim, type InquiryQuestion, type InquiryView } from "./inquiry";
 import { DRAFT_NOTE, EVO_UNWEIGHED_WORDS, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type EvoNotMeasured, type EvoSection, type EvoView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
@@ -899,9 +899,10 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
   const focusKey = root.contains(document.activeElement) ? (document.activeElement as HTMLElement).getAttribute("data-key") : null;
   const out: Child[] = [];
   const sims = h("nav", { class: "sims", "aria-label": "Simulation" }, "Simulation:");
-  // Plan 028, unit DB: wildfire's and flood's dashboards keep their two links (WEIGHED_SIMS, unchanged); whether they
-  // link to Evolution Readiness too is the owner's (docs/completion/028-DB.md). Evolution Readiness's links to all three.
-  for (const s of v.evo === null ? WEIGHED_SIMS : DASHBOARD_SIMS) sims.append(h("a", { href: `?sim=${s}`, "aria-current": s === v.sim ? "page" : undefined }, SIM_LABEL[s]));
+  // Plan 028, unit AP2 (the owner's round-2 answer DB-5 = yes: "Add \"Evolution Readiness\" to the simulation links on
+  // the wildfire and flood dashboards"; was `v.evo === null ? WEIGHED_SIMS : DASHBOARD_SIMS`, unit DB): every dashboard
+  // links to all three simulations.
+  for (const s of DASHBOARD_SIMS) sims.append(h("a", { href: `?sim=${s}`, "aria-current": s === v.sim ? "page" : undefined }, SIM_LABEL[s]));
   out.push(
     h(
       "div",

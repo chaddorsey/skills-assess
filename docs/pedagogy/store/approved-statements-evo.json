@@ -300,7 +300,7 @@
    "id": "ST-E-038",
    "decision": "edit",
    "original": "A grass plant changes its roots when the water in the ground changes.",
-   "new_wording": "In the model, a short grass plant changes into tall grass when the water in the ground changes.",
+   "new_wording": "In the model, a small grass plant changes into big grass when the water in the ground changes.",
    "reviewer": "Chad Dorsey",
    "date": "2026-12-10"
   },
@@ -316,7 +316,7 @@
    "id": "ST-E-040",
    "decision": "edit",
    "original": "When the water comes back, grass with small roots grows below the dam again.",
-   "new_wording": "When the water comes back, short and medium grass grow below the dam again.",
+   "new_wording": "When the water comes back, small and medium grass grow below the dam again.",
    "reviewer": "Chad Dorsey",
    "date": "2026-12-10"
   },

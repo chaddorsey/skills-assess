@@ -205,9 +205,13 @@
    "flag": "fact",
    "text": "Plants for shade and plants for sun",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A1P2"
+   "locator": "A1P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-shade-and-sun-title: approve (approved with the section) — the owner's page row card:shade-and-sun (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-shade-and-sun-1",
@@ -219,9 +223,13 @@
    "flag": "fact",
    "text": "Some plants, like the hosta, have big leaves and grow best in shady places.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A1P2 \"Plants: Growing in the wild\", text"
+   "locator": "A1P2 \"Plants: Growing in the wild\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-shade-and-sun-1: approve (approved with the section) — the owner's page row card:shade-and-sun (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-shade-and-sun-2",
@@ -233,9 +241,13 @@
    "flag": "fact",
    "text": "Other plants, like artemisia, have very thin leaves and grow best in sunny places.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A1P2 \"Plants: Growing in the wild\", text"
+   "locator": "A1P2 \"Plants: Growing in the wild\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-shade-and-sun-2: approve (approved with the section) — the owner's page row card:shade-and-sun (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-passed-down-title",
@@ -247,23 +259,32 @@
    "flag": "fact",
    "text": "Passed down from parent to young",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A2P4"
+   "locator": "A2P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-passed-down-title: approve (the owner edited another row of card:passed-down; this row's words are unchanged) — the owner's page row card:passed-down (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-passed-down-1",
    "section": "W5",
    "where": "Line 1 of the resource card \"passed-down\" (resources=1, drafts=1), offered after the first run that ends on a2p2 or on a Wonder on ST-E-012. Real page A2P4. R2P4 follows R2P2, which is our a2p2 (same model, field-three-plants-breed-true).",
-   "a": "\"Leaf size is passed down from a parent plant to its young.\"",
-   "b": "Real words: Leaf size is a trait that is passed from a parent to its offspring.",
-   "source": "docs/pedagogy/evolution-readiness/PAGES.md, A2P4 \"Mystery plant leaves\", text (paraphrase)",
+   "a": "\"Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits.\"",
+   "b": "Real words: Leaf size is a trait that is passed from a parent to its offspring. Traits that are passed down from parent to offspring are called inherited traits.",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md, A2P4 \"Mystery plant leaves\", text (paraphrase); the owner's round-2 edit (row card:passed-down), the suggested wording of plan 028 unit RC",
    "flag": "fact",
-   "text": "Leaf size is passed down from a parent plant to its young.",
+   "text": "Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A2P4 \"Mystery plant leaves\", text"
+   "locator": "A2P4 \"Mystery plant leaves\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-passed-down-1: edit, \"Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits.\" — the owner's page row card:passed-down (round 2, 2026-12-11)"
+   },
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md"
   },
   {
    "id": "W5-evo-passed-down-2",
@@ -275,9 +296,13 @@
    "flag": "fact",
    "text": "Flower color is passed down from parent to young, too.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "te:E:5348 exemplar (A2P4)"
+   "locator": "te:E:5348 exemplar (A2P4)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-passed-down-2: approve (the owner edited another row of card:passed-down; this row's words are unchanged) — the owner's page row card:passed-down (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-puppies-title",
@@ -289,9 +314,13 @@
    "flag": "fact",
    "text": "Puppies from one family",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A2P5"
+   "locator": "A2P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-puppies-title: approve (approved with the section) — the owner's page row card:puppies (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-puppies-1",
@@ -303,9 +332,13 @@
    "flag": "fact",
    "text": "When plants or animals have babies in the real world, the babies do not look exactly the same.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A2P5 \"Variations: Puppies\", text"
+   "locator": "A2P5 \"Variations: Puppies\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-puppies-1: approve (approved with the section) — the owner's page row card:puppies (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-puppies-2",
@@ -317,9 +350,13 @@
    "flag": "fact",
    "text": "Puppies with the same mother and father can look different from each other.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A2P5 \"Variations: Puppies\", text"
+   "locator": "A2P5 \"Variations: Puppies\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-puppies-2: approve (approved with the section) — the owner's page row card:puppies (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-red-lettuce-title",
@@ -331,9 +368,13 @@
    "flag": "fact",
    "text": "How red lettuce was made",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A2P6"
+   "locator": "A2P6",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-red-lettuce-title: approve (approved with the section) — the owner's page row card:red-lettuce (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-red-lettuce-1",
@@ -345,9 +386,13 @@
    "flag": "fact",
    "text": "Imagine a farmer who liked red lettuce. Each time a lettuce plant was red, he saved its seeds and grew them.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A2P6 \"Variations: Lettuce plants\", text"
+   "locator": "A2P6 \"Variations: Lettuce plants\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-red-lettuce-1: approve (approved with the section) — the owner's page row card:red-lettuce (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-red-lettuce-2",
@@ -359,9 +404,13 @@
    "flag": "fact",
    "text": "This is how red leaf lettuce was bred.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A2P6 \"Variations: Lettuce plants\", text"
+   "locator": "A2P6 \"Variations: Lettuce plants\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-red-lettuce-2: approve (approved with the section) — the owner's page row card:red-lettuce (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-cactus-flytrap-title",
@@ -373,9 +422,13 @@
    "flag": "fact",
    "text": "Leaves for dry places and wet places",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A3P3"
+   "locator": "A3P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-cactus-flytrap-title: approve (approved with the section) — the owner's page row card:cactus-flytrap (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-cactus-flytrap-1",
@@ -387,9 +440,13 @@
    "flag": "fact",
    "text": "A cactus lives in the sunny, dry desert. Its leaves are spines that keep it from losing water.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A3P3 \"Adaptations: Other plants\", text"
+   "locator": "A3P3 \"Adaptations: Other plants\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-cactus-flytrap-1: approve (approved with the section) — the owner's page row card:cactus-flytrap (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-cactus-flytrap-2",
@@ -401,9 +458,13 @@
    "flag": "fact",
    "text": "A Venus flytrap lives in swamps with lots of bugs. Its leaves close when a bug lands on them.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A3P3 \"Adaptations: Other plants\", text"
+   "locator": "A3P3 \"Adaptations: Other plants\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-cactus-flytrap-2: approve (approved with the section) — the owner's page row card:cactus-flytrap (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-deep-wide-roots-title",
@@ -415,9 +476,13 @@
    "flag": "fact",
    "text": "Deep roots and wide roots",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A5P3"
+   "locator": "A5P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-deep-wide-roots-title: approve (approved with the section) — the owner's page row card:deep-wide-roots (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-deep-wide-roots-1",
@@ -429,9 +494,13 @@
    "flag": "fact",
    "text": "Plants in dry places, like the desert, often have deep roots that reach far down for water.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A5P3 \"Adaptations: Roots\", text"
+   "locator": "A5P3 \"Adaptations: Roots\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-deep-wide-roots-1: approve (approved with the section) — the owner's page row card:deep-wide-roots (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-deep-wide-roots-2",
@@ -443,9 +512,13 @@
    "flag": "fact",
    "text": "Plants in wet places, like swamps, often have shallow roots that spread out.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A5P3 \"Adaptations: Roots\", text"
+   "locator": "A5P3 \"Adaptations: Roots\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-deep-wide-roots-2: approve (approved with the section) — the owner's page row card:deep-wide-roots (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-darwins-finches-title",
@@ -457,9 +530,13 @@
    "flag": "fact",
    "text": "Darwin's finches",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A3P6"
+   "locator": "A3P6",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-darwins-finches-title: approve (approved with the section) — the owner's page row card:darwins-finches (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-darwins-finches-1",
@@ -471,9 +548,13 @@
    "flag": "fact",
    "text": "Charles Darwin saw birds called finches on different islands. Their beaks had different shapes.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A3P6 \"Adaptations: Animals\", text"
+   "locator": "A3P6 \"Adaptations: Animals\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-darwins-finches-1: approve (approved with the section) — the owner's page row card:darwins-finches (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-darwins-finches-2",
@@ -485,9 +566,13 @@
    "flag": "fact",
    "text": "Birds with beaks that fit the food on their island lived longer, had babies and passed on their beak shape.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A3P6 \"Adaptations: Animals\", text"
+   "locator": "A3P6 \"Adaptations: Animals\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-darwins-finches-2: approve (approved with the section) — the owner's page row card:darwins-finches (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-slow-and-fast-title",
@@ -499,9 +584,13 @@
    "flag": "fact",
    "text": "Slow changes and fast changes",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A4P1"
+   "locator": "A4P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-slow-and-fast-title: approve (approved with the section) — the owner's page row card:slow-and-fast (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-slow-and-fast-1",
@@ -513,9 +602,13 @@
    "flag": "fact",
    "text": "Deserts and mountains can take millions of years to form.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A4P1 \"Introduction: Changing environments\", text"
+   "locator": "A4P1 \"Introduction: Changing environments\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-slow-and-fast-1: approve (approved with the section) — the owner's page row card:slow-and-fast (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-slow-and-fast-2",
@@ -527,9 +620,13 @@
    "flag": "fact",
    "text": "Other changes are quick, like a river flooding after heavy rain, or people building a dam.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A4P1 \"Introduction: Changing environments\", text"
+   "locator": "A4P1 \"Introduction: Changing environments\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-slow-and-fast-2: approve (approved with the section) — the owner's page row card:slow-and-fast (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-dinosaurs-title",
@@ -541,9 +638,13 @@
    "flag": "fact",
    "text": "When the dinosaurs died out",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A4P9"
+   "locator": "A4P9",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-dinosaurs-title: approve (approved with the section) — the owner's page row card:dinosaurs (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-dinosaurs-1",
@@ -555,9 +656,13 @@
    "flag": "fact",
    "text": "Scientists believe that a long time ago, a giant meteor hit the Earth.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A4P9 \"Summary\", text"
+   "locator": "A4P9 \"Summary\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-dinosaurs-1: approve (approved with the section) — the owner's page row card:dinosaurs (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-dinosaurs-2",
@@ -569,9 +674,13 @@
    "flag": "fact",
    "text": "The Earth changed too quickly, and the dinosaurs could not live after the meteor.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A4P9 \"Summary\", text"
+   "locator": "A4P9 \"Summary\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-dinosaurs-2: approve (approved with the section) — the owner's page row card:dinosaurs (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-elephants-manatees-title",
@@ -583,9 +692,13 @@
    "flag": "fact",
    "text": "Elephants and manatees are related",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A4P8"
+   "locator": "A4P8",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-elephants-manatees-title: approve (approved with the section) — the owner's page row card:elephants-manatees (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-elephants-manatees-1",
@@ -597,9 +710,13 @@
    "flag": "fact",
    "text": "Did you know that elephants and manatees are related? They share a common ancestor that lived on land.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A4P8 \"Common ancestors: Elephants and manatees\", text"
+   "locator": "A4P8 \"Common ancestors: Elephants and manatees\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-elephants-manatees-1: approve (approved with the section) — the owner's page row card:elephants-manatees (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-elephants-manatees-2",
@@ -611,9 +728,13 @@
    "flag": "fact",
    "text": "Manatees even have toenails on their flippers!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A4P8 \"Common ancestors: Elephants and manatees\", text"
+   "locator": "A4P8 \"Common ancestors: Elephants and manatees\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-elephants-manatees-2: approve (approved with the section) — the owner's page row card:elephants-manatees (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-living-nonliving-title",
@@ -625,9 +746,13 @@
    "flag": "fact",
    "text": "Living and nonliving parts",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A7P1"
+   "locator": "A7P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-living-nonliving-title: approve (approved with the section) — the owner's page row card:living-nonliving (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-living-nonliving-1",
@@ -639,9 +764,13 @@
    "flag": "fact",
    "text": "A place has living parts, like plants and animals, and nonliving parts, like water and sun.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A7P7 \"Summary\", text (also A6P7, A7P1)"
+   "locator": "A7P7 \"Summary\", text (also A6P7, A7P1)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-living-nonliving-1: approve (approved with the section) — the owner's page row card:living-nonliving (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-living-nonliving-2",
@@ -653,9 +782,13 @@
    "flag": "fact",
    "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A7P1 \"Introduction\", text"
+   "locator": "A7P1 \"Introduction\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-living-nonliving-2: approve (approved with the section) — the owner's page row card:living-nonliving (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-why-dams-title",
@@ -667,9 +800,13 @@
    "flag": "fact",
    "text": "Why people build dams",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A8P4"
+   "locator": "A8P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-why-dams-title: approve (approved with the section) — the owner's page row card:why-dams (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-why-dams-1",
@@ -681,9 +818,13 @@
    "flag": "fact",
    "text": "People build dams across rivers for many reasons. For example, a dam can be used to get power from the water.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
-   "locator": "A8P4 \"Experiment: Building a dam\", text"
+   "locator": "A8P4 \"Experiment: Building a dam\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-why-dams-1: approve (approved with the section) — the owner's page row card:why-dams (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-why-dams-2",
@@ -695,9 +836,13 @@
    "flag": "fact",
    "text": "Sometimes dams do more harm than good to a place, and they are removed.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A8P6 \"Experiment: Removing the dam\", text"
+   "locator": "A8P6 \"Experiment: Removing the dam\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-why-dams-2: approve (approved with the section) — the owner's page row card:why-dams (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-food-energy-title",
@@ -709,9 +854,13 @@
    "flag": "fact",
    "text": "Food and energy",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P2"
+   "locator": "A9P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-food-energy-title: approve (approved with the section) — the owner's page row card:food-energy (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-food-energy-1",
@@ -723,9 +872,13 @@
    "flag": "fact",
    "text": "Grass uses energy from the sun to make its own food.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P2 \"Grassland Ecosystem\", text"
+   "locator": "A9P2 \"Grassland Ecosystem\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-food-energy-1: approve (approved with the section) — the owner's page row card:food-energy (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-food-energy-2",
@@ -737,9 +890,13 @@
    "flag": "fact",
    "text": "Rabbits get energy by eating grass. Hawks get energy by eating rabbits.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P2 \"Grassland Ecosystem\", text"
+   "locator": "A9P2 \"Grassland Ecosystem\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-food-energy-2: approve (approved with the section) — the owner's page row card:food-energy (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-food-energy-3",
@@ -751,9 +908,13 @@
    "flag": "fact",
    "text": "Real places also have mushrooms and worms that break down dead plants and animals.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P2 \"Grassland Ecosystem\", text"
+   "locator": "A9P2 \"Grassland Ecosystem\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-food-energy-3: approve (approved with the section) — the owner's page row card:food-energy (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-camouflage-title",
@@ -765,9 +926,13 @@
    "flag": "fact",
    "text": "Hiding by blending in",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P3"
+   "locator": "A9P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-camouflage-title: approve (approved with the section) — the owner's page row card:camouflage (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-camouflage-1",
@@ -779,9 +944,13 @@
    "flag": "fact",
    "text": "Fur or skin that helps an animal blend in with its surroundings is called camouflage.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P3 \"Predators and prey\", text"
+   "locator": "A9P3 \"Predators and prey\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-camouflage-1: approve (approved with the section) — the owner's page row card:camouflage (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-camouflage-2",
@@ -793,9 +962,13 @@
    "flag": "fact",
    "text": "Rabbits also stay safe with good hearing, small holes to hide in and fast running.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P3 \"Predators and prey\", text"
+   "locator": "A9P3 \"Predators and prey\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-camouflage-2: approve (approved with the section) — the owner's page row card:camouflage (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-more-eaten-than-hunters-title",
@@ -807,9 +980,13 @@
    "flag": "fact",
    "text": "Many more rabbits than hunters",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A10P8"
+   "locator": "A10P8",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-more-eaten-than-hunters-title: approve — the owner's page row card:more-eaten-than-hunters (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-more-eaten-than-hunters-1",
@@ -821,9 +998,13 @@
    "flag": "fact",
    "text": "In most balanced ecosystems, there are many more animals that get eaten than animals that hunt.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A10P8 \"The fox experiment\", text"
+   "locator": "A10P8 \"The fox experiment\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-more-eaten-than-hunters-1: approve — the owner's page row card:more-eaten-than-hunters (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W5-evo-more-eaten-than-hunters-2",
@@ -835,9 +1016,13 @@
    "flag": "fact",
    "text": "When a new kind of hunter moves in, the hunters already there may have trouble finding food.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A10P8 \"The fox experiment\", text"
+   "locator": "A10P8 \"The fox experiment\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W5-evo-more-eaten-than-hunters-2: approve — the owner's page row card:more-eaten-than-hunters (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-title",
@@ -849,9 +1034,13 @@
    "flag": "label",
    "text": "About this model",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "W6-W-title"
+   "locator": "W6-W-title",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-title: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-intro",
@@ -863,9 +1052,13 @@
    "flag": "fact",
    "text": "These models show plants and animals in a field. Some things are left out or made simple:",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A10P1 \"Introduction\", text"
+   "locator": "A10P1 \"Introduction\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-intro: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-no-decomposers",
@@ -877,9 +1070,13 @@
    "flag": "fact",
    "text": "No mushrooms or worms break down the dead plants and animals.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "A9P2 \"Grassland Ecosystem\", text"
+   "locator": "A9P2 \"Grassland Ecosystem\", text",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-no-decomposers: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-one-parent",
@@ -891,9 +1088,13 @@
    "flag": "fact",
    "text": "A plant here needs only one parent to make seeds.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "Guide to Mystery Plants, \"Mystery Plant Life Cycle\""
+   "locator": "Guide to Mystery Plants, \"Mystery Plant Life Cycle\"",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-one-parent: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-leaf-size",
@@ -905,9 +1106,13 @@
    "flag": "fact",
    "text": "Leaf size means how big the leaves are, not how many leaves a plant has.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "Guide to Mystery Plants, \"Leaf Size\""
+   "locator": "Guide to Mystery Plants, \"Leaf Size\"",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-leaf-size: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-few-left",
@@ -919,9 +1124,13 @@
    "flag": "fact",
    "text": "When only about three rabbits, hawks or foxes are left, that kind dies out.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "Guide to the Virtual Ecosystem, \"Reproduction\", \"Hawks\", \"Foxes\""
+   "locator": "Guide to the Virtual Ecosystem, \"Reproduction\", \"Hawks\", \"Foxes\"",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-few-left: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W6-evo-chance",
@@ -933,9 +1142,13 @@
    "flag": "fact",
    "text": "Chance plays a part, so two runs can turn out differently.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
-   "locator": "te:E:5936 teacherTip (A10P4)"
+   "locator": "te:E:5936 teacherTip (A10P4)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W6-evo-chance: approve (approved with the section) — the owner's page row note:about-model (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-first-run",
@@ -947,7 +1160,11 @@
    "flag": "sentence",
    "text": "Press Play to start the model. Then watch what happens.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-first-run: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-question",
@@ -959,7 +1176,11 @@
    "flag": "sentence",
    "text": "What do you want to find out? Write your question at the top.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-question: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-revisit",
@@ -971,7 +1192,11 @@
    "flag": "sentence",
    "text": "Look at your last run. What do you think now about this idea?",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-revisit: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-suggest",
@@ -983,7 +1208,11 @@
    "flag": "sentence",
    "text": "Try one more run to test your answer. Change one thing, then watch what happens.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-suggest: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-display",
@@ -995,7 +1224,11 @@
    "flag": "sentence",
    "text": "Press the graph button to see how the numbers changed in your run.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-display: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-control-mountains",
@@ -1007,7 +1240,11 @@
    "flag": "sentence",
    "text": "Try a new mountain height. Then run the model again.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-control-mountains: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-control-steer",
@@ -1019,7 +1256,11 @@
    "flag": "sentence",
    "text": "Press the arrow buttons to move the rabbit.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-control-steer: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-control-rain",
@@ -1031,7 +1272,11 @@
    "flag": "sentence",
    "text": "Try a different amount of rain. Then run the model again.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-control-rain: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-control-dam-build",
@@ -1043,7 +1288,11 @@
    "flag": "sentence",
    "text": "Try building the dam. Then run the model again.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-control-dam-build: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-control-dam-remove",
@@ -1055,7 +1304,11 @@
    "flag": "sentence",
    "text": "Try taking the dam away. Then run the model again.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-control-dam-remove: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W17-control-remove",
@@ -1067,7 +1320,11 @@
    "flag": "sentence",
    "text": "Try taking away one kind of living thing. Then run the model again.",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W17-control-remove: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   }
  ],
  "_aboutStarters": "The curriculum's K6 `starters` member (EVO_STARTER_WORDS, prefix W-ST-): the box's six lines, then one row for every id of ER_STARTER_VOCABULARY (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts: 12 variables, 7 outcomes, 3 directions) and for no other id (wording-cover.test.ts).",
@@ -1837,7 +2094,11 @@
    "flag": "label",
    "text": "Bring here",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CQ-bring-here: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   }
  ],
  "_aboutNotebook": "Empty by decision (best guess, docs/completion/023-EC8.md): the notebook reads the common table NOTEBOOK_WORDS for every simulation (features/notebook.ts, features/run-cards.ts take no curriculum rows), so every flood id W-NB-* is supplied by it. Its run-card rows (W-NB-rc-*) name flood's settings and graphs; Evolution Readiness has no saved runs (plan 022), so none is drafted.",
@@ -1971,10 +2232,14 @@
    "flag": "title",
    "text": "Studying the natural world",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P1"
+   "locator": "A1P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-1-s1",
@@ -1986,10 +2251,14 @@
    "flag": "sentence",
    "text": "Have you ever wondered about the different plants and animals living all around you?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P1"
+   "locator": "A1P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-1-s2",
@@ -2001,10 +2270,14 @@
    "flag": "sentence",
    "text": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P1"
+   "locator": "A1P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-1-alt",
@@ -2016,9 +2289,13 @@
    "flag": "label",
    "text": "A photo of a large greenhouse full of yellow flowers.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "PH-i1-1-1 (USDA, public domain)"
+   "locator": "PH-i1-1-1 (USDA, public domain)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-1-alt: approve (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-2-title",
@@ -2030,10 +2307,14 @@
    "flag": "title",
    "text": "Growing healthy plants",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P3"
+   "locator": "A1P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-2-s1",
@@ -2045,10 +2326,14 @@
    "flag": "sentence",
    "text": "The box at the top has the most light and the box at the bottom has the least light.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P3"
+   "locator": "A1P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-2-s2",
@@ -2060,10 +2345,14 @@
    "flag": "sentence",
    "text": "A healthy plant grows a flower. Unhealthy plants are brown and wilted.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P3"
+   "locator": "A1P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-2-alt",
@@ -2081,7 +2370,7 @@
    "oldRowId": "W-CX-i1-1-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a1-2-alt: approve — the owner's page row PIC-i1-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a1-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2094,10 +2383,14 @@
    "flag": "title",
    "text": "Flower box challenge",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P4"
+   "locator": "A1P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-3-s1",
@@ -2109,10 +2402,14 @@
    "flag": "sentence",
    "text": "Now you have two new types of Mystery Plants with different size leaves.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P4"
+   "locator": "A1P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-3-s2",
@@ -2124,10 +2421,14 @@
    "flag": "sentence",
    "text": "Can you figure out where all three plants grow best?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A1P4"
+   "locator": "A1P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a1-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a1-3-alt",
@@ -2145,7 +2446,7 @@
    "oldRowId": "W-CX-i1-2-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a1-3-alt: approve — the owner's page row PIC-i1-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a1-3-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2158,10 +2459,14 @@
    "flag": "title",
    "text": "Studying plants in a field",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P1"
+   "locator": "A2P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-1-s1",
@@ -2173,10 +2478,14 @@
    "flag": "sentence",
    "text": "In this activity, you will grow Mystery Plants in the Virtual Field.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P1"
+   "locator": "A2P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-1-s2",
@@ -2188,10 +2497,14 @@
    "flag": "sentence",
    "text": "Mystery Plants can only live where the environment is right for them.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P1"
+   "locator": "A2P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-1-alt",
@@ -2203,9 +2516,13 @@
    "flag": "label",
    "text": "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a2-1"
+   "locator": "028-PIC2-placements.json, slide a2-1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-1-alt: approve (approved with the section) — the owner's page row PIC2-a2-1 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-2-title",
@@ -2217,10 +2534,14 @@
    "flag": "title",
    "text": "Growing seeds in a field",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P2"
+   "locator": "A2P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-2-s1",
@@ -2232,10 +2553,14 @@
    "flag": "sentence",
    "text": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P2"
+   "locator": "A2P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-2-s2",
@@ -2247,10 +2572,14 @@
    "flag": "sentence",
    "text": "Plant the three types of seeds where you think they will grow best.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P2"
+   "locator": "A2P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-2-alt",
@@ -2268,7 +2597,7 @@
    "oldRowId": "W-CX-i2-1-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a2-2-alt: approve — the owner's page row PIC-i2-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a2-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2281,10 +2610,14 @@
    "flag": "title",
    "text": "Variations: Mystery plants",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P7"
+   "locator": "A2P7",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-3-s1",
@@ -2296,10 +2629,14 @@
    "flag": "sentence",
    "text": "Let's look at variation in our Mystery Plants.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P7"
+   "locator": "A2P7",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-3-s2",
@@ -2311,10 +2648,14 @@
    "flag": "sentence",
    "text": "There are only three flower boxes this time and you have only one seed in your packet!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A2P7"
+   "locator": "A2P7",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a2-3-alt",
@@ -2326,9 +2667,13 @@
    "flag": "label",
    "text": "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a2-3"
+   "locator": "028-PIC2-placements.json, slide a2-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a2-3-alt: approve (approved with the section) — the owner's page row PIC2-a2-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-1-title",
@@ -2340,10 +2685,14 @@
    "flag": "title",
    "text": "Plants have variations",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P1"
+   "locator": "A3P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-1-s1",
@@ -2355,10 +2704,14 @@
    "flag": "sentence",
    "text": "Some baby plants look like the parent plant and some look a little bit different.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P1"
+   "locator": "A3P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-1-s2",
@@ -2370,10 +2723,28 @@
    "flag": "sentence",
    "text": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P1"
+   "locator": "A3P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
+  },
+  {
+   "id": "W-CX-a3-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a3-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1 (a draft): deck er-a3 (page a3p2), slide 1. Without drafts=1 the photo shows with an empty alt, as features/context.ts does for a draft alt row.",
+   "a": "\"A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit AP2 after looking at the photo (USDA ARS \"Collard Leaves\", public domain, https://commons.wikimedia.org/wiki/File:Collard_Leaves.jpg; apps/activity/public/context/SOURCES.md). Describes only what is visible. The photo stands alone on this introduction slide (plan 028 section 8e); the owner approved this one file (plan 028 section 8i, point 4).",
+   "flag": "label",
+   "text": "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "PH-a3-1-1 (USDA ARS, public domain)"
   },
   {
    "id": "W-CX-a3-2-title",
@@ -2385,10 +2756,14 @@
    "flag": "title",
    "text": "The Virtual Greenhouse",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P2"
+   "locator": "A3P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-2-s1",
@@ -2400,10 +2775,14 @@
    "flag": "sentence",
    "text": "Let's start with a parent plant with thin leaves.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P2"
+   "locator": "A3P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-2-s2",
@@ -2415,10 +2794,14 @@
    "flag": "sentence",
    "text": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P2"
+   "locator": "A3P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-2-alt",
@@ -2430,9 +2813,13 @@
    "flag": "label",
    "text": "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a3-2"
+   "locator": "028-PIC2-placements.json, slide a3-2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-2-alt: approve (approved with the section) — the owner's page row PIC2-a3-2 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-3-title",
@@ -2444,10 +2831,14 @@
    "flag": "title",
    "text": "Variation Experiment",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P5"
+   "locator": "A3P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-3-s1",
@@ -2459,10 +2850,14 @@
    "flag": "sentence",
    "text": "In this experiment, the parent plant's seeds will scatter.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P5"
+   "locator": "A3P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-3-s2",
@@ -2474,10 +2869,14 @@
    "flag": "sentence",
    "text": "Some may land in an area with a different level of sunlight.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A3P5"
+   "locator": "A3P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-3-alt",
@@ -2489,9 +2888,13 @@
    "flag": "label",
    "text": "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a3-3"
+   "locator": "028-PIC2-placements.json, slide a3-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-3-alt: approve (approved with the section) — the owner's page row PIC2-a3-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-1-title",
@@ -2503,10 +2906,14 @@
    "flag": "title",
    "text": "Changing environments",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P1"
+   "locator": "A4P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-1-s1",
@@ -2518,10 +2925,14 @@
    "flag": "sentence",
    "text": "Natural environmental changes can take a very long time.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P1"
+   "locator": "A4P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-1-s2",
@@ -2533,10 +2944,14 @@
    "flag": "sentence",
    "text": "Other environmental changes can be quick, like when a river floods because of heavy rain.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P1"
+   "locator": "A4P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-1-alt",
@@ -2548,9 +2963,13 @@
    "flag": "label",
    "text": "A photo of white wildflowers in a meadow below a snowy mountain.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "PH-i4-1-2 (NPS, Mount Rainier, public domain)"
+   "locator": "PH-i4-1-2 (NPS, Mount Rainier, public domain)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-1-alt: approve (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-2-title",
@@ -2562,10 +2981,14 @@
    "flag": "title",
    "text": "Same level of sunlight",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P2"
+   "locator": "A4P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-2-s1",
@@ -2577,10 +3000,14 @@
    "flag": "sentence",
    "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P2"
+   "locator": "A4P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-2-s2",
@@ -2592,10 +3019,14 @@
    "flag": "sentence",
    "text": "Your challenge: Find out why some of the offspring plants are wilted.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P2"
+   "locator": "A4P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-2-alt",
@@ -2607,9 +3038,13 @@
    "flag": "label",
    "text": "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a4-2"
+   "locator": "028-PIC2-placements.json, slide a4-2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-2-alt: approve (approved with the section) — the owner's page row PIC2-a4-2 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-3-title",
@@ -2621,10 +3056,14 @@
    "flag": "title",
    "text": "Mountain range",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P3"
+   "locator": "A4P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-3-s1",
@@ -2636,10 +3075,14 @@
    "flag": "sentence",
    "text": "What will happen to the Mystery Plants as the mountains get higher and higher?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A4P3"
+   "locator": "A4P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-3-s2",
@@ -2651,11 +3094,15 @@
    "flag": "sentence",
    "text": "Click the button for “Mountain height” to watch the mountains grow",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A4P3",
-   "typography": "The real text has straight double quotes (\"Click the button for \"Mountain height\" to watch the mountains grow\"); written with curly quotes because a draft cell (wordsOfCell, scripts/pedagogy-scaffold-wording.mjs) cannot hold a straight double quote. No word changed."
+   "typography": "The real text has straight double quotes (\"Click the button for \"Mountain height\" to watch the mountains grow\"); written with curly quotes because a draft cell (wordsOfCell, scripts/pedagogy-scaffold-wording.mjs) cannot hold a straight double quote. No word changed.",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a4-3-s2: approve — the owner in chat after round 2 (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 2): \"That was a slip.\" (the rejection of W-CX-a4-3-s2, noted \"Find an image\", was a slip) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a4-3-alt",
@@ -2673,7 +3120,7 @@
    "oldRowId": "W-CX-i4-1-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a4-3-alt: approve — the owner's page row PIC-i4-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a4-3-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2686,10 +3133,14 @@
    "flag": "title",
    "text": "The Discovery",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P1"
+   "locator": "A5P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-1-s1",
@@ -2701,10 +3152,14 @@
    "flag": "sentence",
    "text": "Scientists just made a new discovery!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P1"
+   "locator": "A5P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-1-s2",
@@ -2716,10 +3171,14 @@
    "flag": "sentence",
    "text": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P1"
+   "locator": "A5P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-1-alt",
@@ -2731,9 +3190,13 @@
    "flag": "label",
    "text": "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a5-1"
+   "locator": "028-PIC2-placements.json, slide a5-1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-1-alt: approve (approved with the section) — the owner's page row PIC2-a5-1 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-2-title",
@@ -2745,10 +3208,14 @@
    "flag": "title",
    "text": "The Virtual Greenhouse",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P2"
+   "locator": "A5P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-2-s1",
@@ -2760,10 +3227,14 @@
    "flag": "sentence",
    "text": "The box on the left has the least amount of water in the soil and the box on the right has the most water.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P2"
+   "locator": "A5P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-2-s2",
@@ -2775,10 +3246,14 @@
    "flag": "sentence",
    "text": "Your challenge: Find out where each plant grows best.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P2"
+   "locator": "A5P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-2-alt",
@@ -2796,7 +3271,7 @@
    "oldRowId": "W-CX-i1-4-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a5-2-alt: approve — the owner's page row PIC-i1-4, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a5-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2809,10 +3284,14 @@
    "flag": "title",
    "text": "Research challenge",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P4"
+   "locator": "A5P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-3-s1",
@@ -2824,10 +3303,14 @@
    "flag": "sentence",
    "text": "The new Mystery Plant seeds are rare and cost $1 each.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P4"
+   "locator": "A5P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-3-s2",
@@ -2839,10 +3322,14 @@
    "flag": "sentence",
    "text": "Plant seeds by clicking on the seed packet and then clicking inside the field.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A5P4"
+   "locator": "A5P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a5-3-alt",
@@ -2854,9 +3341,13 @@
    "flag": "label",
    "text": "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a5-3"
+   "locator": "028-PIC2-placements.json, slide a5-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a5-3-alt: approve (approved with the section) — the owner's page row PIC2-a5-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-1-title",
@@ -2868,10 +3359,14 @@
    "flag": "title",
    "text": "What is an ecosystem?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P1"
+   "locator": "A6P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-1-s1",
@@ -2883,10 +3378,14 @@
    "flag": "sentence",
    "text": "An ecosystem is a place where plants and animals live together in the same environment.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P1"
+   "locator": "A6P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-1-s2",
@@ -2898,10 +3397,14 @@
    "flag": "sentence",
    "text": "You will help a rabbit survive in the field by finding plants to eat!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P1"
+   "locator": "A6P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-1-alt",
@@ -2919,7 +3422,7 @@
    "oldRowId": "W-CX-i3-1-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a6-1-alt: approve — the owner's page row PIC-i3-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a6-1-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2932,10 +3435,14 @@
    "flag": "title",
    "text": "Feeding your rabbit",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P2"
+   "locator": "A6P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-2-s1",
@@ -2947,10 +3454,14 @@
    "flag": "sentence",
    "text": "Just like you, rabbits get hungry. Animals must eat to survive.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P2"
+   "locator": "A6P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-2-s2",
@@ -2962,10 +3473,14 @@
    "flag": "sentence",
    "text": "Your challenge: Keep your rabbit alive for 30 seconds.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P2"
+   "locator": "A6P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-2-alt",
@@ -2983,7 +3498,7 @@
    "oldRowId": "W-CX-i3-2-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a6-2-alt: approve — the owner's page row PIC-i3-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a6-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -2996,10 +3511,14 @@
    "flag": "title",
    "text": "Competition for resources",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P4"
+   "locator": "A6P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-3-s1",
@@ -3011,10 +3530,14 @@
    "flag": "sentence",
    "text": "An entire population of rabbits will now join your rabbit in the field.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P4"
+   "locator": "A6P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-3-s2",
@@ -3026,10 +3549,14 @@
    "flag": "sentence",
    "text": "All the rabbits in the population are competing for the same food.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A6P4"
+   "locator": "A6P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a6-3-alt",
@@ -3041,9 +3568,13 @@
    "flag": "label",
    "text": "A green field of grass with six white rabbits. One rabbit has a red ring around it.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a6-3"
+   "locator": "028-PIC2-placements.json, slide a6-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a6-3-alt: approve (approved with the section) — the owner's page row PIC2-a6-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-1-title",
@@ -3055,10 +3586,14 @@
    "flag": "title",
    "text": "Changes in the weather",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P1"
+   "locator": "A7P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-1-s1",
@@ -3070,10 +3605,14 @@
    "flag": "sentence",
    "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P1"
+   "locator": "A7P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-1-s2",
@@ -3085,10 +3624,14 @@
    "flag": "sentence",
    "text": "Changes in the weather can include changes in the amount of rainfall.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P1"
+   "locator": "A7P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-1-alt",
@@ -3100,9 +3643,13 @@
    "flag": "label",
    "text": "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a7-1"
+   "locator": "028-PIC2-placements.json, slide a7-1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-1-alt: approve (approved with the section) — the owner's page row PIC2-a7-1 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-2-title",
@@ -3114,10 +3661,14 @@
    "flag": "title",
    "text": "Variations in grass",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P2"
+   "locator": "A7P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-2-s1",
@@ -3129,10 +3680,14 @@
    "flag": "sentence",
    "text": "Grass A is short. Grass B is medium height. Grass C is a taller grass.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P2"
+   "locator": "A7P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-2-s2",
@@ -3144,10 +3699,14 @@
    "flag": "sentence",
    "text": "They are different sizes and grow best with different amounts of water.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P2"
+   "locator": "A7P2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-2-alt",
@@ -3159,9 +3718,13 @@
    "flag": "label",
    "text": "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a7-2"
+   "locator": "028-PIC2-placements.json, slide a7-2",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-2-alt: approve (approved with the section) — the owner's page row PIC2-a7-2 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-3-title",
@@ -3173,10 +3736,14 @@
    "flag": "title",
    "text": "Rainfall and plant growth",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P3"
+   "locator": "A7P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-3-s1",
@@ -3188,10 +3755,14 @@
    "flag": "sentence",
    "text": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P3"
+   "locator": "A7P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-3-s2",
@@ -3203,10 +3774,14 @@
    "flag": "sentence",
    "text": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P3"
+   "locator": "A7P3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-3-alt",
@@ -3218,9 +3793,13 @@
    "flag": "label",
    "text": "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a7-3"
+   "locator": "028-PIC2-placements.json, slide a7-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-3-alt: approve (approved with the section) — the owner's page row PIC2-a7-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-4-title",
@@ -3232,10 +3811,14 @@
    "flag": "title",
    "text": "Feeding rabbits",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P5"
+   "locator": "A7P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-4-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-4-s1",
@@ -3247,10 +3830,14 @@
    "flag": "sentence",
    "text": "The rabbits in the Virtual Ecosystem are hungry!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P5"
+   "locator": "A7P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-4-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-4-s2",
@@ -3262,10 +3849,14 @@
    "flag": "sentence",
    "text": "Your challenge: Find the grass each rabbit likes the best.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A7P5"
+   "locator": "A7P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-4-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a7-4-alt",
@@ -3277,9 +3868,13 @@
    "flag": "label",
    "text": "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a7-4"
+   "locator": "028-PIC2-placements.json, slide a7-4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a7-4-alt: approve (approved with the section) — the owner's page row PIC2-a7-4 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-1-title",
@@ -3291,26 +3886,34 @@
    "flag": "title",
    "text": "Natural Selection",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P1"
+   "locator": "A8P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-1-s1",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 1, sentence 1.",
-   "a": "\"In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.\"",
+   "a": "\"In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there.\"",
    "b": "",
-   "source": "The real Concord page A8P1, a paraphrase (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json): The real sentence is 21 words and 121 characters (3 over the 118-character bar). One word, \"living\", is dropped; every fact is kept and none added.",
+   "source": "The real Concord page A8P1, a paraphrase (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json): The real sentence is 21 words and 121 characters (3 over the 118-character bar). One word, \"living\", is dropped; every fact is kept and none added. Round 2 (plan 028 unit AP2): the owner's edit, \"the Virtual Ecosystem\" -> \"an ecosystem\".",
    "flag": "sentence",
-   "text": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.",
+   "text": "In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A8P1",
-   "paraphraseOf": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals living there."
+   "paraphraseOf": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals living there.",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-1-s1: edit, \"In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there.\" (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-1-s2",
@@ -3322,10 +3925,14 @@
    "flag": "sentence",
    "text": "Will some members of the grass and rabbit populations be able to survive this change?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P1"
+   "locator": "A8P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-1-alt",
@@ -3337,9 +3944,13 @@
    "flag": "label",
    "text": "A photo of a beaver dam of sticks holding back a pond.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "PH-i4-2-1 (Courtney Celley, USFWS, public domain)"
+   "locator": "PH-i4-2-1 (Courtney Celley, USFWS, public domain)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-1-alt: approve (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-2-title",
@@ -3351,10 +3962,14 @@
    "flag": "title",
    "text": "Building a dam",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P4"
+   "locator": "A8P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-2-s1",
@@ -3366,10 +3981,14 @@
    "flag": "sentence",
    "text": "By changing the water flow, a dam can affect the amount of water in an environment.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P4"
+   "locator": "A8P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-2-s2",
@@ -3381,10 +4000,14 @@
    "flag": "sentence",
    "text": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P4"
+   "locator": "A8P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-2-alt",
@@ -3402,7 +4025,7 @@
    "oldRowId": "W-CX-i4-2-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a8-2-alt: approve — the owner's page row PIC-i4-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a8-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -3415,10 +4038,14 @@
    "flag": "title",
    "text": "Removing the dam",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P6"
+   "locator": "A8P6",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-3-s1",
@@ -3430,10 +4057,14 @@
    "flag": "sentence",
    "text": "Sometimes dams do more harm than good to an environment and they are removed.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P6"
+   "locator": "A8P6",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-3-s2",
@@ -3445,10 +4076,14 @@
    "flag": "sentence",
    "text": "In the next experiment, you will remove the dam.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A8P6"
+   "locator": "A8P6",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a8-3-alt",
@@ -3460,9 +4095,13 @@
    "flag": "label",
    "text": "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a8-3"
+   "locator": "028-PIC2-placements.json, slide a8-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a8-3-alt: approve (approved with the section) — the owner's page row PIC2-a8-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-1-title",
@@ -3474,10 +4113,14 @@
    "flag": "title",
    "text": "Predators and Prey",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P1"
+   "locator": "A9P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-1-s1",
@@ -3489,10 +4132,14 @@
    "flag": "sentence",
    "text": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P1"
+   "locator": "A9P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-1-s2",
@@ -3504,10 +4151,14 @@
    "flag": "sentence",
    "text": "Unfortunately for the rabbits, there are also hawks living in their field!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P1"
+   "locator": "A9P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-1-alt",
@@ -3519,9 +4170,13 @@
    "flag": "label",
    "text": "A photo of a red-tailed hawk flying in a blue sky.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "PH-i3-3-1 (Dana Shellhorn, USFWS, public domain)"
+   "locator": "PH-i3-3-1 (Dana Shellhorn, USFWS, public domain)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-1-alt: approve (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-2-title",
@@ -3533,10 +4188,14 @@
    "flag": "title",
    "text": "Hunting for prey",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P4"
+   "locator": "A9P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-2-s1",
@@ -3548,10 +4207,14 @@
    "flag": "sentence",
    "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P4"
+   "locator": "A9P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-2-s2",
@@ -3563,10 +4226,14 @@
    "flag": "sentence",
    "text": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P4"
+   "locator": "A9P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-2-alt",
@@ -3584,7 +4251,7 @@
    "oldRowId": "W-CX-i3-3-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a9-2-alt: approve — the owner's page row PIC-i3-3, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a9-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -3597,10 +4264,14 @@
    "flag": "title",
    "text": "Hunting in a changing environment",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P5"
+   "locator": "A9P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-3-s1",
@@ -3612,10 +4283,14 @@
    "flag": "sentence",
    "text": "The environment is warming up. Watch what happens as there is less snow over time.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P5"
+   "locator": "A9P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-3-s2",
@@ -3627,10 +4302,14 @@
    "flag": "sentence",
    "text": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A9P5"
+   "locator": "A9P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a9-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a9-3-alt",
@@ -3648,7 +4327,7 @@
    "oldRowId": "W-CX-i4-3-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a9-3-alt: approve — the owner's page row PIC-i4-3-v2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a9-3-alt: approve (round 2, 2026-12-11)"
    }
   },
   {
@@ -3661,10 +4340,14 @@
    "flag": "title",
    "text": "Experiment with Ecosystems",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P1"
+   "locator": "A10P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-1-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-1-s1",
@@ -3676,10 +4359,14 @@
    "flag": "sentence",
    "text": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P1"
+   "locator": "A10P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-1-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-1-s2",
@@ -3691,10 +4378,14 @@
    "flag": "sentence",
    "text": "In this activity, you will set up your own experiments using the Virtual Ecosystem model.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P1"
+   "locator": "A10P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-1-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-1-alt",
@@ -3712,7 +4403,7 @@
    "oldRowId": "W-CX-open-1-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a10-1-alt: approve — the owner's page row PIC-open-1, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a10-1-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -3725,10 +4416,14 @@
    "flag": "title",
    "text": "The missing grass experiment",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P4"
+   "locator": "A10P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-2-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-2-s1",
@@ -3740,10 +4435,14 @@
    "flag": "sentence",
    "text": "What will happen to the hawk population if the grass is removed from the field?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P4"
+   "locator": "A10P4",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-2-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-2-s2",
@@ -3755,10 +4454,14 @@
    "flag": "sentence",
    "text": "Your challenge: Run the model and test your hypothesis",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P5"
+   "locator": "A10P5",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-2-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-2-alt",
@@ -3776,7 +4479,7 @@
    "oldRowId": "W-CX-open-3-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a10-2-alt: approve — the owner's page row PIC-open-3, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a10-2-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -3789,10 +4492,14 @@
    "flag": "title",
    "text": "The fox experiment",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P7"
+   "locator": "A10P7",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-3-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-3-s1",
@@ -3804,10 +4511,14 @@
    "flag": "sentence",
    "text": "Hawks and foxes both eat rabbits.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P7"
+   "locator": "A10P7",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-3-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-3-s2",
@@ -3819,10 +4530,14 @@
    "flag": "sentence",
    "text": "Your challenge: Determine if both hawks and foxes can survive in the field together.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P8"
+   "locator": "A10P8",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-3-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-3-alt",
@@ -3834,9 +4549,13 @@
    "flag": "label",
    "text": "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "028-PIC2-placements.json, slide a10-3"
+   "locator": "028-PIC2-placements.json, slide a10-3",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-3-alt: approve (approved with the section) — the owner's page row PIC2-a10-3 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-4-title",
@@ -3848,10 +4567,14 @@
    "flag": "title",
    "text": "Your own experiment",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P9"
+   "locator": "A10P9",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-4-title: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-4-s1",
@@ -3863,10 +4586,14 @@
    "flag": "sentence",
    "text": "Do you have your own questions about the Virtual Ecosystem?",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P9"
+   "locator": "A10P9",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-4-s1: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-4-s2",
@@ -3878,10 +4605,14 @@
    "flag": "sentence",
    "text": "Think about what you would like to test. Play with the model and see what you learn!",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
-   "locator": "A10P9"
+   "locator": "A10P9",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a10-4-s2: approve (approved with the section) (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a10-4-alt",
@@ -3899,7 +4630,7 @@
    "oldRowId": "W-CX-open-2-alt",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row W-CX-a10-4-alt: approve — the owner's page row PIC-open-2, picture and alt text carried unchanged to this row by unit SQ (oldRowId) (2026-12-10)"
+    "answer": "row W-CX-a10-4-alt: approve (approved with the section) (round 2, 2026-12-11)"
    }
   }
  ],
@@ -4032,12 +4763,17 @@
     {
      "id": "a3-1",
      "title": "W-CX-a3-1-title",
+     "alt": "W-CX-a3-1-alt",
      "sentences": [
       "W-CX-a3-1-s1",
       "W-CX-a3-1-s2"
      ],
-     "picture": null,
-     "needsPicture": "A parent plant and its young with different leaf sizes (the real page shows a student looking at a garden, pl_34_observe_garden.png, not held)."
+     "picture": {
+      "source": "open",
+      "images": [
+       "/context/evolution-readiness/a3-1-photo.jpg"
+      ]
+     }
     },
     {
      "id": "a3-2",

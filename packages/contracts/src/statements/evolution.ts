@@ -309,7 +309,7 @@ export const EVO_PROPOSED_STATEMENTS = [
   },
   {
     id: "ST-E-038",
-    words: "In the model, a short grass plant changes into tall grass when the water in the ground changes.",
+    words: "In the model, a small grass plant changes into big grass when the water in the ground changes.",
     nodeId: "MC-E-individual-changes-to-fit",
     nodeKind: "misconception",
     pages: ["a8p4", "a8p6"],
@@ -325,7 +325,7 @@ export const EVO_PROPOSED_STATEMENTS = [
   },
   {
     id: "ST-E-040",
-    words: "When the water comes back, short and medium grass grow below the dam again.",
+    words: "When the water comes back, small and medium grass grow below the dam again.",
     nodeId: "K-LP-E-C13",
     nodeKind: "knowledge",
     pages: ["a8p6"],

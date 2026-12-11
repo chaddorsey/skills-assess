@@ -102,7 +102,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a3-1-title`: "Plants have variations"
 - `W-CX-a3-1-s1`: "Some baby plants look like the parent plant and some look a little bit different."
 - `W-CX-a3-1-s2`: "Variations in size of leaves mean that the offspring can live with different amounts of sunlight."
-- **Picture:** none held. Needs: A parent plant and its young with different leaf sizes (the real page shows a student looking at a garden, pl_34_observe_garden.png, not held)..
+- **Picture:** `/context/evolution-readiness/a3-1-photo.jpg` (an open photo).
+- `W-CX-a3-1-alt` (alt text): "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes."
 - **Owner:**
 
 ### Slide a3-2: The Virtual Greenhouse
@@ -278,7 +279,7 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 ### Slide a8-1: Natural Selection
 
 - `W-CX-a8-1-title`: "Natural Selection"
-- `W-CX-a8-1-s1`: "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there."
+- `W-CX-a8-1-s1`: "In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there."
 - `W-CX-a8-1-s2`: "Will some members of the grass and rabbit populations be able to survive this change?"
 - **Picture:** `/context/evolution-readiness/i4-2-photo.jpg` (an open photo).
 - `W-CX-a8-1-alt` (alt text): "A photo of a beaver dam of sticks holding back a pond."

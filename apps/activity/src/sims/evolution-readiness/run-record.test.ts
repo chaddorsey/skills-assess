@@ -439,7 +439,9 @@ describe("the card's lines (BG2) and the replay view", () => {
       expect(erRunRecord.positionWords!(0.2, 0.55)).toBe("0:12 of 0:33");
       // Plan 028, unit AP (was: only W16-film-time not a draft): every W15 and W16 row is approved now; the curriculum's
       // other rows (W5, W6, W17: new since the owner's review) are drafts.
-      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "draft").map((w) => w.id).sort()).toEqual(["W15-ended-early", "W15-stopped", "W16-film-time", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-stopped-no-time", "W16-title-run", "W16-title-stopped"]);
+      // Plan 028, unit AP2 (named edit; was the nine W15 and W16 rows): round 2 approved the rest (W5, W6, W17), so no
+      // row of the curriculum's own table is a draft.
+      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "approved").map((w) => w.id)).toEqual([]);
     });
   });
 });

@@ -181,8 +181,11 @@ test('E2 (plan 028 SQ): an owner reading exception exempts exactly its text, onl
   const rootRead = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
   const store = JSON.parse(rootRead('docs/pedagogy/store/authored/questions-evo.json'));
   assert.deepEqual(checkEvoReading(none, store, ER_PAGE_TABLE, EVO_READING_BAR, rootRead), []);
-  assert.deepEqual(store.questions.filter((x) => x.ownerReadingException).map((x) => x.id), ['CQ-E-a4']);
-  assert.match(checkEvoReading(none, store).join('\n'), /131 characters/);
+  // Plan 028, unit AP2 (named edit; was ['CQ-E-a4'] and, without a reader, /131 characters/): the owner edited CQ-E-a4's
+  // student form in round 2 to 103 characters, so its exception is removed and no question needs one; the mechanism
+  // stays (the synthetic cases above).
+  assert.deepEqual(store.questions.filter((x) => x.ownerReadingException).map((x) => x.id), []);
+  assert.deepEqual(checkEvoReading(none, store), []);
 });
 
 // Plan 023, unit EC5: six new lines name the -evo files, after the 23 lines before them, which print unchanged (the

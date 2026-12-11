@@ -235,10 +235,10 @@ test('evo: the committed claims-evo.json passes; one record or about entry per s
   // owner's mark, and every record but ST-E-021 (its edit needs a reader) and ST-E-051 (new) has it
   // (docs/completion/028-AP.md).
   const { evoOwnerMarked } = await import('./pedagogy-scaffold-wording.mjs');
+  // Plan 028, unit AP2 (named edit; was: ST-E-021 and ST-E-051 reviewed_by_owner false): the owner approved both in
+  // round 2 (rows AP-CL-ST-E-021, AP-CL-ST-E-051), so every record carries the owner's mark.
   for (const r of d.claims) {
-    // ST-E-051: entered by unit AP (PROP-E-R1); its claim record is unit AP's authoring, which the owner has not seen.
-    if (r.id === 'ST-E-021' || r.id === 'ST-E-051') assert.equal(r.reviewed_by_owner, false);
-    else assert.ok(r.reviewed_by_owner === true && evoOwnerMarked(r), r.id);
+    assert.ok(r.reviewed_by_owner === true && evoOwnerMarked(r), r.id);
     if (r.trueInModel === true || r.trueInModel === false) {
       const x = r.truth.evidence.filter((e) => e.settles === 'model');
       assert.ok(x.length > 0, r.id);

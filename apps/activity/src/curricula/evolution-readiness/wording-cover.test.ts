@@ -93,23 +93,31 @@ const VARIABLES = ER_STARTER_VOCABULARY.variables.map((v) => v.id);
 // 2026-12-10 (docs/completion/028-AP-approved.json: the applied rows whose store row is a wording row), 76 in all.
 const AP_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string }[] }).rows
   .filter((r) => r.apply === true && typeof r.storeRow === "string" && /^W/.test(r.storeRow)).map((r) => r.storeRow!);
-const OWNER_APPROVED: readonly string[] = ["W16-film-time", ...AP_APPROVED];
+// Plan 028, unit AP2 (named edit; was ["W16-film-time", ...AP_APPROVED], 76): + every wording row unit AP2 marked from
+// the owner's round-2 answers (docs/completion/028-AP2-approved.json), counted once. Every row is approved but one: the
+// alt text of slide a3-1's new photo (W-CX-a3-1-alt), a draft for the owner.
+const AP2_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP2-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string; store?: string }[] }).rows
+  .filter((r) => r.apply === true && r.store === "wording").map((r) => r.storeRow!);
+const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED])];
 describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
   it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
     for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, OWNER_APPROVED.includes(r.id) ? "approved" : "draft", null, false]);
     expect(ids(ALL_ROWS.filter((r) => r.status !== "draft")).sort()).toEqual([...OWNER_APPROVED].sort());
-    expect(OWNER_APPROVED).toHaveLength(76);
+    expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length - 1);
+    expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual(["W-CX-a3-1-alt"]);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
   // Plan 028, unit AP (named edit; was "... and each is in drafts", all five): starters and questions left drafts.
-  it("the members the curriculum names are these tables; wording, glosses and context are in drafts, starters and questions are not", () => {
+  // Plan 028, unit AP2 (named edit; was "wording, glosses and context are in drafts, starters and questions are not"):
+  // none of the five is in drafts.
+  it("the members the curriculum names are these tables; none of them is in drafts", () => {
     expect(erCurriculum.wording).toBe(EVO_SCAFFOLD_WORDS);
     expect(erCurriculum.starters).toEqual({ prefix: "W-ST-", rows: EVO_STARTER_WORDS });
     expect(erCurriculum.questions!.wording).toEqual({ prefix: "W-CQ-", rows: EVO_QUESTION_WORDS });
     expect(erCurriculum.context).toBe(ER_CONTEXT);
     expect(erCurriculum.glosses).toBe(ER_GLOSSES);
-    for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) expect([m, erCurriculum.drafts!.includes(m)]).toEqual([m, m !== "starters" && m !== "questions"]);
+    for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) expect([m, erCurriculum.drafts!.includes(m)]).toEqual([m, false]);
   });
 });
 
@@ -150,7 +158,8 @@ describe("flood's row ids at B0 (0007ba9) are covered: the same id here, or a co
     // Plan 028, unit INT2 (merge of RC and SI): SI's list (+ ...W17) applied to the rows RC keeps.
     const resourceRows = EVO_SCAFFOLD_WORDS.filter((r) => /^W[56]-evo-/.test(r.id));
     expect(resourceRows).toHaveLength(53);
-    for (const r of resourceRows) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id), r.status]).toEqual([r.id, false, "draft"]);
+    // Plan 028, unit AP2 (named edit; was "draft"): the owner approved the cards and the note in round 2.
+    for (const r of resourceRows) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id), r.status]).toEqual([r.id, false, "approved"]);
     expect(ids(EVO_SCAFFOLD_WORDS.filter((r) => !/^W[56]-evo-/.test(r.id)))).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run", "W16-film-time", ...W17]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W16-") || x.id.startsWith("W17-"))) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)]).toEqual([r.id, false]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W15-"))) {
@@ -192,7 +201,11 @@ const ROOT = resolve(process.cwd(), "../..");
 const authored = <T,>(f: string): T => JSON.parse(readFileSync(resolve(ROOT, "docs/pedagogy/store/authored", f), "utf8")) as T;
 const REAL_SOURCE = /^docs\/(pedagogy|inputs\/teacher)\/evolution-readiness\//;
 const isReal = (basis: unknown, source: unknown): boolean => (basis === "verbatim" || basis === "paraphrase") && typeof source === "string" && REAL_SOURCE.test(source);
-const REAL_ROW_IDS = new Set(authored<{ context: { id: string; basis?: string; realSource?: string }[] }>("scaffold-wording-evo.json").context.filter((r) => isReal(r.basis, r.realSource)).map((r) => r.id));
+// Plan 028, unit AP2 (named edit; was the `context` list only): every list the generator counts (scripts/pedagogy-
+// glosses.mjs EVO_COUNTED_LISTS reads `rows` too), so the owner's round-2 edit of the card "passed-down" (row
+// W5-evo-passed-down-1, a paraphrase of the real page A2P4, "inherited traits"; its gloss GL-E-inherited-trait approved
+// in the same round) is the real curriculum's words, as the generator reads it.
+const REAL_ROW_IDS = new Set(Object.values(authored<Record<string, unknown>>("scaffold-wording-evo.json")).filter((v): v is { id: string; basis?: string; realSource?: string }[] => Array.isArray(v)).flat().filter((r) => typeof r?.id === "string" && isReal(r.basis, r.realSource)).map((r) => r.id));
 const REAL_QUESTION_IDS = new Set(authored<{ questions: { id: string; textBasis?: string; source?: string }[] }>("questions-evo.json").questions.filter((q) => isReal(q.textBasis, q.source)).map((q) => q.id));
 
 describe("glosses: one per scientist's word that occurs in OUR words, and no other", () => {
@@ -213,7 +226,8 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
     expect(EVO_PROPOSED_STATEMENTS).toHaveLength(50);
     expect(EVO_QUESTIONS).toHaveLength(10);
     expect(REAL_QUESTION_IDS.size).toBe(10); // a1's paraphrase is of the real text too (textBasis paraphrase, source the TE)
-    expect(REAL_ROW_IDS.size).toBe(96); // 32 titles and 64 sentences of decks-real.json
+    // Plan 028, unit AP2 (named edit; was 96): + W5-evo-passed-down-1 (the owner's edit, a paraphrase of A2P4).
+    expect(REAL_ROW_IDS.size).toBe(97); // 32 titles and 64 sentences of decks-real.json, and one card line
     expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - REAL_ROW_IDS.size);
   });
   it("a gloss is present if and only if its word occurs", () => {
@@ -231,7 +245,9 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
   it("the real words that hold one of the eight words are named (unglossed; listed in docs/completion/028-SQ.md)", () => {
     const realStrings = [...EVO_QUESTIONS.filter((q) => REAL_QUESTION_IDS.has(q.id)).map((q) => q.text), ...stringsOf(ALL_ROWS.filter((r) => REAL_ROW_IDS.has(r.id)))];
     const found = SCIENTISTS_WORDS.filter((w) => realStrings.some((s) => new RegExp(`\\b${w}`, "i").test(s)));
-    expect(found).toEqual(["offspring", "environment", "population", "predator", "prey"]);
+    // Plan 028, unit AP2 (named edit; was the five without "trait"): + "trait", in the card line W5-evo-passed-down-1
+    // ("inherited traits", the owner's round-2 edit); its gloss GL-E-inherited-trait is approved but not wired.
+    expect(found).toEqual(["offspring", "environment", "population", "trait", "predator", "prey"]);
   });
   it("our words never say that one plant or animal evolves or adapts (BG8): the words are not used at all", () => {
     for (const s of stringsOf(ALL_ROWS)) expect(s).not.toMatch(/\b(evolv|adapt)/i);
@@ -264,12 +280,14 @@ describe("context: one deck per real activity", () => {
   });
   // Plan 028, unit SQ (was: every slide a model still): 13 slides keep a still of the same model, 14 more got one in plan 028
   // unit PIC2-WIRE, 4 introduction slides hold one open public-domain photo alone, and 1 (a3-1) is text-only (picture null, needsPicture).
-  it("pictures: 27 model stills, 4 photos alone on introduction slides, 1 text-only slide that says what it needs", () => {
+  // Plan 028, unit AP2 (named edit; was "4 photos ... 1 text-only slide", [27, 4, 1], a3-1 text-only): slide a3-1 shows the
+  // open photo the owner approved (plan 028 section 8i, point 4), so no slide is text-only.
+  it("pictures: 27 model stills, 5 photos alone on introduction slides, no text-only slide", () => {
     const slides = ER_CONTEXT_DECKS.flatMap((d) => d.slides);
     const model = slides.filter((s) => s.picture?.source === "model");
     const open = slides.filter((s) => s.picture?.source === "open");
     const none = slides.filter((s) => s.picture === null);
-    expect([model.length, open.length, none.length]).toEqual([27, 4, 1]);
+    expect([model.length, open.length, none.length]).toEqual([27, 5, 0]);
     for (const s of [...model, ...open]) {
       expect([s.id, s.alt, s.needsPicture, s.sentences.length > 0]).toEqual([s.id, `W-CX-${s.id}-alt`, undefined, true]);
       for (const src of s.picture!.images) expect(src).toMatch(/^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/);
@@ -278,13 +296,13 @@ describe("context: one deck per real activity", () => {
     for (const s of model) for (const src of s.picture!.images) expect(src).not.toMatch(/-photo\.jpg$/);
     expect(open.map((s) => [s.id, s.picture!.images])).toEqual([
       ["a1-1", ["/context/evolution-readiness/i1-1-photo.jpg"]],
+      ["a3-1", ["/context/evolution-readiness/a3-1-photo.jpg"]],
       ["a4-1", ["/context/evolution-readiness/i4-1-photo.jpg"]],
       ["a8-1", ["/context/evolution-readiness/i4-2-photo.jpg"]],
       ["a9-1", ["/context/evolution-readiness/i3-3-photo.jpg"]],
     ]);
-    for (const s of open) expect(s.picture!.credit).toBeUndefined(); // all four are public domain (SOURCES.md)
-    expect(none.map((s) => s.id)).toEqual(["a3-1"]);
-    for (const s of none) expect([s.id, typeof s.needsPicture, s.alt]).toEqual([s.id, "string", undefined]);
+    for (const s of open) expect(s.picture!.credit).toBeUndefined(); // all five are public domain (SOURCES.md)
+    expect(none.map((s) => s.id)).toEqual([]);
   });
 });
 

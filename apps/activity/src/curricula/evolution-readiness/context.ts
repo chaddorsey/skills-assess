@@ -45,7 +45,7 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a3p2",
     slides: [
-      {"id":"a3-1","title":"W-CX-a3-1-title","sentences":["W-CX-a3-1-s1","W-CX-a3-1-s2"],"picture":null,"needsPicture":"A parent plant and its young with different leaf sizes (the real page shows a student looking at a garden, pl_34_observe_garden.png, not held)."},
+      {"id":"a3-1","title":"W-CX-a3-1-title","alt":"W-CX-a3-1-alt","sentences":["W-CX-a3-1-s1","W-CX-a3-1-s2"],"picture":{"source":"open","images":["/context/evolution-readiness/a3-1-photo.jpg"]}},
       {"id":"a3-2","title":"W-CX-a3-2-title","alt":"W-CX-a3-2-alt","sentences":["W-CX-a3-2-s1","W-CX-a3-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a2-3.jpg"]}},
       {"id":"a3-3","title":"W-CX-a3-3-title","alt":"W-CX-a3-3-alt","sentences":["W-CX-a3-3-s1","W-CX-a3-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a3-3.jpg"]}},
     ],

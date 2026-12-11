@@ -139,15 +139,6 @@
    }
   },
   {
-   "id": "SW-E-036",
-   "for": "ST-E-036",
-   "words": "A rabbit eats grass of its own size and leaves the rest.",
-   "status": "PROPOSED, NOT APPROVED: a draft of how ST-E-036 reads on a sibling's sign; shown to no student without drafts=1; the statement card keeps the card wording",
-   "approved": false,
-   "shownToStudents": false,
-   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"E\", and the captured widths hold no capital E (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes."
-  },
-  {
    "id": "SW-E-039",
    "for": "ST-E-039",
    "words": "With less water, the grass changes first. Then the new mix of grass changes the rabbits.",
@@ -181,6 +172,20 @@
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
     "answer": "row SW-E-043: approve (approved with the section) (2026-12-10)"
+   }
+  }
+ ],
+ "withdrawnSignWordings": [
+  {
+   "id": "SW-E-036",
+   "for": "ST-E-036",
+   "words": "A rabbit eats grass of its own size and leaves the rest.",
+   "approved": false,
+   "shownToStudents": false,
+   "withdrawn": {
+    "date": "2026-12-11",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, round 2, row AP-SW-E-036: reject (the row's recommendation: withdraw it; ST-E-036's edited wording fits the signs as it is). Withdrawn by plan 028 unit AP2; TR-E-22's ST-E-036 position now reads the table (the card wording)."
    }
   }
  ],
@@ -1062,7 +1067,7 @@
    "notes": [],
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row TR-E-07: approve (2026-12-10)"
+    "answer": "row TR-E-07: approve (approved with the section) — the owner's page row AP-TR-E-07 (round 2, 2026-12-11)"
    }
   },
   {
@@ -2869,8 +2874,7 @@
      "reveal": "ST-E-036",
      "leadsTo": "Bolstering it means watching which grass each rabbit eats. A small rabbit eats small grass and passes the rest, and so for each size.",
      "signWords": {
-      "source": "signWording",
-      "id": "SW-E-036"
+      "source": "table"
      }
     },
     {

@@ -273,18 +273,6 @@
    }
   },
   {
-   "id": "DE-E-15",
-   "from": "ST-E-030",
-   "to": "ST-E-031",
-   "kind": "conceptual",
-   "basis": "inferred",
-   "strength": "order-only",
-   "reasoning": "The learning-point edge K-LP-E-C15 requires K-LP-E-C11 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
-   "pushedDown": {
-    "lpEdge": "K-LP-E-C15 requires K-LP-E-C11"
-   }
-  },
-  {
    "id": "DE-E-16",
    "from": "ST-E-031",
    "to": "ST-E-001",
@@ -327,6 +315,15 @@
   {
    "lpEdge": "K-LP-E-R1 requires K-LP-E-P2",
    "why": "K-LP-E-P2 has no claim record (its statements are about entries)"
+  }
+ ],
+ "ownerDropped": [
+  {
+   "id": "DE-E-15",
+   "lpEdge": "K-LP-E-C15 requires K-LP-E-C11",
+   "from": "ST-E-030",
+   "to": "ST-E-031",
+   "why": "Dropped by the owner: docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, round 2, row AP-DE-E-15: reject (the row's recommendation: drop it; it is order-only and runs backwards against the real pages, which show ST-E-030 on a6p2 before ST-E-031 on a6p4). Removed by plan 028 unit AP2."
   }
  ]
 }

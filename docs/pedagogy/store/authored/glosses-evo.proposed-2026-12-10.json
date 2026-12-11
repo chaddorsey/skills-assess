@@ -7,7 +7,7 @@
    "id": "GL-E-inherited-trait",
    "word": "inherited trait",
    "text": "Inherited trait: a feature, like leaf size, that is passed down from a parent to its young.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A2P4 \"Mystery plant leaves\", text",
@@ -18,13 +18,17 @@
    ],
    "first_on_our_pages": [
     "a2p2"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-inherited-trait: approve (approved with the section) — the owner's page row gloss:inherited-trait (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-variation",
    "word": "variation",
    "text": "Variation: the differences between living things of one kind, like young that do not look just like their parents.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A2P6 \"Variations: Lettuce plants\", text",
@@ -39,13 +43,17 @@
    ],
    "first_on_our_pages": [
     "a2p7"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-variation: approve (approved with the section) — the owner's page row gloss:variation (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-adaptation",
    "word": "adaptation",
    "text": "Adaptation: a trait that a kind of plant or animal has that helps it live in its place, like the spines of a cactus.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A3P3 \"Adaptations: Other plants\" and A9P3 \"Predators and prey\", text",
@@ -68,13 +76,17 @@
     "a3p5",
     "a5p2",
     "a9p4"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-adaptation: approve — the owner's page row gloss:adaptation (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-ecosystem",
    "word": "ecosystem",
    "text": "Ecosystem: a place where plants and animals live together, with nonliving parts like sun, rain and water.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A6P1 \"Introduction: What is an ecosystem?\" and A7P1 \"Introduction\", text",
@@ -87,13 +99,17 @@
    ],
    "first_on_our_pages": [
     "a6p2"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-ecosystem: approve (approved with the section) — the owner's page row gloss:ecosystem (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-competition",
    "word": "competition",
    "text": "Competition: when living things need the same food and there is not enough for all of them.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A6P4 \"Competition for resources\" and A6P5 \"Limited resources\", text",
@@ -112,13 +128,17 @@
    ],
    "first_on_our_pages": [
     "a6p4"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-competition: approve (approved with the section) — the owner's page row gloss:competition (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-producer",
    "word": "producer",
    "text": "Producer: a living thing, like grass, that makes its own food using energy from the sun.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A9P2 \"Grassland Ecosystem\", text",
@@ -129,13 +149,17 @@
    ],
    "first_on_our_pages": [
     "a9p4"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-producer: approve (approved with the section) — the owner's page row gloss:producer (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-consumer",
    "word": "consumer",
    "text": "Consumer: an animal, like a rabbit or a hawk, that eats other living things for energy.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A9P2 \"Grassland Ecosystem\", text",
@@ -145,13 +169,17 @@
    ],
    "first_on_our_pages": [
     "a9p4"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-consumer: approve (approved with the section) — the owner's page row gloss:consumer (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-camouflage",
    "word": "camouflage",
    "text": "Camouflage: fur or skin that helps an animal blend in with its place, like a white rabbit on snow.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A9P3 \"Predators and prey\", text",
@@ -162,13 +190,17 @@
    ],
    "first_on_our_pages": [
     "a9p4"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-camouflage: approve (approved with the section) — the owner's page row gloss:camouflage (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-natural-selection",
    "word": "natural selection",
    "text": "Natural selection: living things with a helpful trait live through a change and have more young, so the trait spreads.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A8P5 \"Who Survived?\", text (also A8P3)",
@@ -180,13 +212,17 @@
    ],
    "first_on_our_pages": [
     "a8p4"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-natural-selection: approve (approved with the section) — the owner's page row gloss:natural-selection (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-common-ancestor",
    "word": "common ancestor",
    "text": "Common ancestor: an older kind of living thing that two newer kinds both came from.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A4P7 \"Common ancestors: Mystery Plants\" and A4P8, text",
@@ -197,13 +233,17 @@
    ],
    "first_on_our_pages": [
     "a4p3"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-common-ancestor: approve (approved with the section) — the owner's page row gloss:common-ancestor (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-extinction",
    "word": "extinction",
    "text": "Extinction: when a kind of plant or animal dies out, so that none of that kind is left.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A4P1 \"Introduction: Changing environments\", text",
@@ -217,13 +257,17 @@
    ],
    "first_on_our_pages": [
     "a4p3"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-extinction: approve (approved with the section) — the owner's page row gloss:extinction (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GL-E-hypothesis",
    "word": "hypothesis",
    "text": "Hypothesis: a guess about how the world works, which you can test.",
-   "status": "draft",
+   "status": "approved",
    "basis": "paraphrase",
    "source": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A10P1 \"Introduction\", text (also A10P3, A10P4, A10P7)",
@@ -236,7 +280,11 @@
    ],
    "first_on_our_pages": [
     "a10p5"
-   ]
+   ],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GL-E-hypothesis: approve (approved with the section) — the owner's page row gloss:hypothesis (round 2, 2026-12-11)"
+   }
   }
  ]
 }

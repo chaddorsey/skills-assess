@@ -27,9 +27,12 @@ learning-point edge of `knowledge-edges-evo.json` carried to the first claim rec
 | DE-E-12 | ST-E-039 | ST-E-033 | K-LP-E-C13 requires K-LP-E-C12 | |
 | DE-E-13 | ST-E-042 | ST-E-014 | K-LP-E-C14 requires K-LP-E-C7 | |
 | DE-E-14 | ST-E-042 | ST-E-019 | K-LP-E-C14 requires K-LP-E-C9 | |
-| DE-E-15 | ST-E-030 | ST-E-031 | K-LP-E-C15 requires K-LP-E-C11 | |
 | DE-E-16 | ST-E-031 | ST-E-001 | K-LP-E-C11 requires K-LP-E-C1 | |
 
 ## Learning-point edges not carried down
 
 - K-LP-E-R1 requires K-LP-E-P2: K-LP-E-P2 has no claim record (its statements are about entries).
+
+## Dropped by the owner
+
+- DE-E-15 (K-LP-E-C15 requires K-LP-E-C11): Dropped by the owner: docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, round 2, row AP-DE-E-15: reject (the row's recommendation: drop it; it is order-only and runs backwards against the real pages, which show ST-E-030 on a6p2 before ST-E-031 on a6p4). Removed by plan 028 unit AP2.

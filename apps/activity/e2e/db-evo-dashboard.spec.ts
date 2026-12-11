@@ -26,7 +26,9 @@ const LOAD_MS = 180_000;
 const SIM = '[data-testid="sim-frame"]';
 const A10P1 = "/?sim=evolution-readiness&page=a10p5&drafts=1";
 // pipeline.ts ER_NOT_WEIGHED.
-const NOT_WEIGHED = "Evolution Readiness is not weighed yet: no reporting descriptor is registered for this simulation";
+// Plan 028, unit AP2 (named edit; the owner's DB-2): was "Evolution Readiness is not weighed yet: no reporting descriptor
+// is registered for this simulation".
+const NOT_WEIGHED = "Evolution Readiness is not weighed yet: six shared reporting descriptors are registered for it";
 const entries = readFileSync(FIXTURE, "utf8")
   .split("\n")
   .filter((l) => l.trim() !== "")

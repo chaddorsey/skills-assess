@@ -198,3 +198,16 @@ its talons, and share-alike; PH-i4-1-1 "20050420MountHelenaSnowline" (CC BY-SA 4
 `ef2965542039de02832a33e9770321b782a6e262`): reads as a dusted hill, the snow line is not something a grade-4 student
 would see, and share-alike; PH-i4-2-2 "Small dam - geograph.org.uk - 8292722" (CC BY-SA 2.0, TCExplorer;
 `0663318e9665a7f47de79d7b2acc9eaf155f7b1f`): the dam is a small block half hidden under trees.
+
+## Evolution Readiness: the photo of slide a3-1 (plan 028, unit AP2)
+
+The owner, after round 2 (plan 028 section 8i, point 4, of slide a3-1): "Find an image for that one too." One file was
+found and approved by the owner (plan 028 section 8i: a photo needs the owner's yes per file;
+`docs/pedagogy/review/evo-round-2-2026-12-10/a3-1-photo-candidates.json`, candidate PH-a3-1-1). Fetched and scaled by the
+orchestrator (original sha1 below; the slide-sized file is 900x781, sha1 `725fcd9e9a8b39325805deb2ecb608244632f024`);
+placed alone on slide a3-1 by unit AP2. Public domain, so no `credit` line. Its alt row `W-CX-a3-1-alt` is a draft
+until the owner approves it.
+
+| File | Slide | Source page | Author | Licence (as stated on the page) | sha1 of the download | How made |
+|---|---|---|---|---|---|---|
+| `evolution-readiness/a3-1-photo.jpg` | a3-1 | https://commons.wikimedia.org/wiki/File:Collard_Leaves.jpg | Ann Perry, USDA Agricultural Research Service ("Collard Leaves", ARS photo D1080-1, 2008) | Public domain: work of a U.S. federal government employee prepared as part of official duties (the page also carries the Public Domain Mark 1.0) | `aae0cdaa4223a9f7e417138c3cd38f596d662177` | scaled from the 1734x1506 original to 900 px wide (900x781), JPEG |

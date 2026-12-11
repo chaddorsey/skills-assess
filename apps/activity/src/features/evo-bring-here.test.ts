@@ -39,10 +39,12 @@ beforeEach(() => {
 const mount = (r: EvidenceRecord, page: string) => mountFloodWords({ sim: SIMS["evolution-readiness"] as never, surface: createSurface(app), debug: {} as any }, r, page, on(page));
 
 describe("plan 028 FX fix 2: Bring here on Evolution Readiness's open pages", () => {
-  it("evo's question words carry W-CQ-bring-here: flood's words, a draft", () => {
+  // Plan 028, unit AP2 (named edit; was "..., a draft", status "draft"): the owner approved it in round 2 (section "Two
+  // small words"), so it is flood's row as it is.
+  it("evo's question words carry W-CQ-bring-here: flood's words, approved", () => {
     const flood = FLOOD_QUESTION_WORDS.find((x) => x.id === "W-CQ-bring-here")!;
     const evo = EVO_QUESTION_WORDS.find((x) => x.id === "W-CQ-bring-here");
-    expect(evo).toEqual({ ...flood, status: "draft" });
+    expect(evo).toEqual({ ...flood, status: "approved" });
     expect(evo!.text).toBe("Bring here");
   });
 
@@ -50,13 +52,14 @@ describe("plan 028 FX fix 2: Bring here on Evolution Readiness's open pages", ()
   // since SQ, so Bring here (an open page's control) is checked on the two open pages a10p8 and a10p9.
   // Plan 028, unit AP (named edit; was ["a10p8", "a10p9"]): a10p8 carries CQ-E-a10 since AP; the one open page is a10p9.
   for (const page of ["a10p9"]) {
-    it(`${page} with notebook=1: the mount does not throw; a past claim offers "Bring here [draft]" and the press brings it`, () => {
+    // Plan 028, unit AP2 (named edit; was "Bring here [draft]"): the row is approved, so the button is unmarked.
+    it(`${page} with notebook=1: the mount does not throw; a past claim offers "Bring here" and the press brings it`, () => {
       const r = withPast(page);
       const w = mount(r, page);
       expect(w).not.toBeNull();
       const button = app.querySelector<HTMLButtonElement>('[data-testid="claim-past-card"][data-claim="claim-1"] [data-testid="claim-bring-here"]');
       expect(button).not.toBeNull();
-      expect(button!.textContent).toBe("Bring here [draft]");
+      expect(button!.textContent).toBe("Bring here");
       const n = r.entries().length;
       button!.click();
       expect(r.entries().slice(n)).toEqual([expect.objectContaining({ kind: "thinking", rung: page, claim: "claim-2", form: "think", from: "claim-1", text: PAST, evidence: [] })]);

@@ -20,7 +20,7 @@
    "locator": "te:E:6313",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a1: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a1: approve (round 2, 2026-12-11)"
    }
   },
   {
@@ -39,7 +39,7 @@
    "locator": "te:E:6136",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a2: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a2: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -58,7 +58,7 @@
    "locator": "te:E:6315",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a3: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a3: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -68,25 +68,20 @@
     "a4p2",
     "a4p3"
    ],
-   "text": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
+   "text": "How might differences in offspring relate to chances of survival during big changes in the environment?",
    "status": "approved",
-   "textBasis": "verbatim",
-   "textWhy": "The owner's decision (plan 028 section 8b): the FULL real question, over the 118-character bar (131 characters) by the owner's decision; recorded in ownerReadingException.",
+   "textBasis": "paraphrase",
+   "textWhy": "The owner's edit in round 2 (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, row CQ-E-a4): the student form, a paraphrase of the real question (teacherText). Was: the full real question by the owner's decision of plan 028 section 8b, with an owner reading exception (131 characters); the edit is 103 characters, inside the bar, so the exception is removed.",
    "teacherText": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
    "basis": "verbatim",
    "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
    "locator": "te:E:6137",
-   "ownerReadingException": {
-    "text": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
-    "source": "docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md",
-    "locator": "section 8b",
-    "quote": "a4 **the full real question**",
-    "note": "22 words, 131 characters: over the 118-character bar of plan 023 D9 by the owner's decision (plan 028 section 8b). The only question exempt from the bar; scripts/pedagogy-check.mjs line E2 and its test hold it to this one text."
-   },
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a4: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
-   }
+    "answer": "row CQ-E-a4: edit, \"How might differences in offspring relate to chances of survival during big changes in the environment?\" (round 2, 2026-12-11)"
+   },
+   "textBefore": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
+   "paraphraseOf": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?"
   },
   {
    "id": "CQ-E-a5",
@@ -104,7 +99,7 @@
    "locator": "te:E:6317",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a5: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a5: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -123,7 +118,7 @@
    "locator": "te:E:5884",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a6: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a6: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -142,7 +137,7 @@
    "locator": "te:E:6319",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a7: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a7: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -161,7 +156,7 @@
    "locator": "te:E:5918",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a8: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a8: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -180,7 +175,7 @@
    "locator": "te:E:6321",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a9: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a9: approve (approved with the section) (round 2, 2026-12-11)"
    }
   },
   {
@@ -205,7 +200,7 @@
    "pagesNote": "Real activity 10's model pages are a10p5, a10p8 and a10p9; a10p8 and a10p9 (the open model) are the curriculum's open pages, where the student writes a question or chooses one of these ten (plan 028 SQ brief: \"the open exploration page is a10p9 (free play) with a10p8\"), so this question is fixed on a10p5 only.",
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row CQ-E-a10: the owner's chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: \"The five sentences as posed by your suggestions are good.\"; a4 the full real question) (2026-12-10)"
+    "answer": "row CQ-E-a10: approve (round 2, 2026-12-11)"
    }
   }
  ],

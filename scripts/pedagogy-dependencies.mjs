@@ -689,16 +689,23 @@ export function renderSheet(doc, ctx) {
 export const EVO_DEPS = { sim: 'evolution-readiness', short: 'evo', name: 'Evolution Readiness', deps: 'docs/pedagogy/store/authored/dependencies-evo.json', claims: 'docs/pedagogy/store/authored/claims-evo.json', knowledgeEdges: 'docs/pedagogy/store/authored/knowledge-edges-evo.json', sheet: 'docs/pedagogy/review/dependencies-evo.md' };
 export const EVO_EXPERIENCES = ['EXP-E-ran'];
 
-export function deriveEvoEdges(kEdges, claims) {
+// Plan 028, unit AP2 (the owner's round-2 answer AP-DE-E-15 = reject, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md):
+// an edge the owner dropped (`ownerDropped`, each `{ id, lpEdge, why }` of dependencies-evo.json) is not carried down;
+// it keeps its id's place, so the edges after it keep theirs (DE-E-16 stays DE-E-16). Old value: no `ownerDropped`
+// argument; every learning-point edge whose two nodes have a claim record was carried down.
+export function deriveEvoEdges(kEdges, claims, ownerDropped = []) {
   const first = (node) => claims.find((c) => c.node === node)?.id ?? null;
-  const edges = [], notPushedDown = [];
+  const edges = [], notPushedDown = [], dropped = [];
+  const droppedBy = new Map(ownerDropped.map((d) => [d.lpEdge, d]));
   for (const k of kEdges) {
     const lpEdge = `${k.from} requires ${k.to}`;
     const from = first(k.from), to = first(k.to);
     if (!from || !to) { notPushedDown.push({ lpEdge, why: `${!from ? k.from : k.to} has no claim record (its statements are about entries)` }); continue; }
-    edges.push({ id: `DE-E-${String(edges.length + 1).padStart(2, '0')}`, from, to, lpEdge });
+    const id = `DE-E-${String(edges.length + dropped.length + 1).padStart(2, '0')}`;
+    if (droppedBy.has(lpEdge)) { dropped.push({ id, lpEdge }); continue; }
+    edges.push({ id, from, to, lpEdge });
   }
-  return { edges, notPushedDown };
+  return { edges, notPushedDown, dropped };
 }
 
 export function loadEvoContext(readFile = readRoot) {
@@ -733,7 +740,11 @@ export function checkEvoDependencies(doc, ctx) {
       if (s.kind === 'event' && !ctx.events.includes(s.name)) e(`${x.id} shownBy event ${s.name} is not in ER_EVENTS`);
     }
   }
-  const want = deriveEvoEdges(ctx.kEdges, ctx.claims);
+  const want = deriveEvoEdges(ctx.kEdges, ctx.claims, doc.ownerDropped ?? []);
+  // Plan 028, unit AP2: each owner-dropped edge names the id and learning-point edge the derivation would have given it.
+  const gotDropped = (doc.ownerDropped ?? []).map((x) => ({ id: x.id, lpEdge: x.lpEdge }));
+  if (JSON.stringify(gotDropped) !== JSON.stringify(want.dropped)) e(`ownerDropped ${JSON.stringify(gotDropped)} is not the dropped edges as derived ${JSON.stringify(want.dropped)}`);
+  for (const x of doc.ownerDropped ?? []) if (typeof x.why !== 'string' || !/row [A-Z]/.test(x.why)) e(`ownerDropped ${x.id}: its why does not name the owner's answer row`);
   const got = (doc.edges ?? []).map((x) => ({ id: x.id, from: x.from, to: x.to, lpEdge: x.pushedDown?.lpEdge }));
   if (JSON.stringify(got) !== JSON.stringify(want.edges)) e(`the edges are not the learning-point edges carried to the first claim on each node (deriveEvoEdges: ${want.edges.length})`);
   if (JSON.stringify(doc.notPushedDown ?? []) !== JSON.stringify(want.notPushedDown)) e('notPushedDown is not what deriveEvoEdges leaves out');
@@ -775,6 +786,11 @@ export function renderEvoSheet(doc, ctx) {
   L.push('');
   for (const x of doc.notPushedDown) L.push(`- ${x.lpEdge}: ${x.why}.`);
   if (!doc.notPushedDown.length) L.push('None.');
+  // Plan 028, unit AP2: the edges the owner dropped (dependencies-evo.json `ownerDropped`).
+  if ((doc.ownerDropped ?? []).length) {
+    L.push('', '## Dropped by the owner', '');
+    for (const x of doc.ownerDropped) L.push(`- ${x.id} (${x.lpEdge}): ${x.why}`);
+  }
   L.push('');
   return L.join('\n');
 }

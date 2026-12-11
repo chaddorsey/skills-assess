@@ -1408,7 +1408,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-021: approve — the owner's page row AP-CL-ST-E-021 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-021"
+   }
   },
   {
    "id": "ST-E-022",
@@ -2460,10 +2465,12 @@
     "outcome": null,
     "direction": null,
     "condition": null,
-    "plain": "A grass plant changes its roots when the ground water changes (the misconception).",
+    "plain": "A small grass plant changes into big grass when the ground water changes (the misconception).",
     "notes": [
      "The dam's water sets survival and growth only; roots are set at birth."
-    ]
+    ],
+    "plainBefore": "A grass plant changes its roots when the ground water changes (the misconception).",
+    "plainWhy": "plan 028 unit AP2: teacher-side words follow the statement's round-2 words, the model's chart labels Small, Medium, Big (the owner, plan 028 section 8i: \"Make it match the legend/provided text to avoid confusion.\")"
    },
    "trueInModel": false,
    "truth": {
@@ -2622,10 +2629,12 @@
     "outcome": "trait-mix",
     "direction": "increases",
     "condition": null,
-    "plain": "With the water back, small-root grass grows below the dam again.",
+    "plain": "With the water back, small and medium grass grow below the dam again.",
     "notes": [
      "True by the rules, not a run (EC3, EC4): removing the dam removes the barrier, the water returns to 10, and grass seeds land up to 200 px away."
-    ]
+    ],
+    "plainBefore": "With the water back, small-root grass grows below the dam again.",
+    "plainWhy": "plan 028 unit AP2: teacher-side words follow the statement's round-2 words, the model's chart labels Small, Medium, Big (the owner, plan 028 section 8i: \"Make it match the legend/provided text to avoid confusion.\")"
    },
    "trueInModel": true,
    "truth": {
@@ -3300,7 +3309,12 @@
     "relation": "reading: plan 028 unit AP, from the owner's words and the model rules ST-E-010 quotes",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-051: approve — the owner's page row AP-CL-ST-E-051 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-051"
+   }
   }
  ],
  "about": [

@@ -17,7 +17,7 @@ export const EVO_QUESTIONS: readonly CentralQuestionRow[] = [
   {"id":"CQ-E-a1","activity":"a1","text":"What do plants need to live?","status":"approved","pages":["a1p3","a1p4"]},
   {"id":"CQ-E-a2","activity":"a2","text":"Do all plant and animal “babies” look exactly like their parents?","status":"approved","pages":["a2p2","a2p7"]},
   {"id":"CQ-E-a3","activity":"a3","text":"How might differences in the offspring be related to its chances of survival in the same environment?","status":"approved","pages":["a3p2","a3p5"]},
-  {"id":"CQ-E-a4","activity":"a4","text":"How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?","status":"approved","pages":["a4p2","a4p3"]},
+  {"id":"CQ-E-a4","activity":"a4","text":"How might differences in offspring relate to chances of survival during big changes in the environment?","status":"approved","pages":["a4p2","a4p3"]},
   {"id":"CQ-E-a5","activity":"a5","text":"Are there ways that plants or animals can be different that you cannot easily see?","status":"approved","pages":["a5p2","a5p4"]},
   {"id":"CQ-E-a6","activity":"a6","text":"What is an ecosystem? What does \"competition for resources\" mean?","status":"approved","pages":["a6p2","a6p4"]},
   {"id":"CQ-E-a7","activity":"a7","text":"How does a change in the environment affect the different plants and animals living in that environment?","status":"approved","pages":["a7p3","a7p5"]},

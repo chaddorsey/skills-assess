@@ -474,7 +474,9 @@ test('evo: the repository file passes; 26 triads serve all 45 claim records; SIM
     assert.ok(st.includes('against'), t.id);
     assert.ok(st.every((x) => ['target', 'against', 'beside', 'untestable'].includes(x)), t.id);
   }
-  assert.deepEqual(doc.signWordings.map((w) => [w.id, w.for]), [['SW-E-030', 'ST-E-030'], ['SW-E-035', 'ST-E-035'], ['SW-E-036', 'ST-E-036'], ['SW-E-039', 'ST-E-039'], ['SW-E-043', 'ST-E-043']]);
+  // Plan 028, unit AP2 (named edit; was the five with SW-E-036): the owner rejected SW-E-036 in round 2; it is withdrawn.
+  assert.deepEqual(doc.signWordings.map((w) => [w.id, w.for]), [['SW-E-030', 'ST-E-030'], ['SW-E-035', 'ST-E-035'], ['SW-E-039', 'ST-E-039'], ['SW-E-043', 'ST-E-043']]);
+  assert.deepEqual(doc.withdrawnSignWordings.map((w) => w.id), ['SW-E-036']);
   for (const w of [...doc.signWordings, ...doc.proposals]) assert.deepEqual(firstPersonIn(w.words), [], w.id);
 });
 
@@ -544,9 +546,10 @@ test('evo: the rules of plan 023 D3 and D9: nothing approved without the owner\'
   has(checkEvoTriads(d, ctx), /TR-E-26: wants a rival \(a sign with stance against\)/);
 
   // Plan 028, unit AP (was: SW-E-030 set approved; it now is, with the mark): SW-E-036 (still proposed) set approved.
+  // Plan 028, unit AP2 (named edit; was SW-E-036, withdrawn in round 2): an approved sign wording without its mark.
   d = fresh();
-  d.signWordings.find((w) => w.id === 'SW-E-036').approved = true;
-  has(checkEvoTriads(d, ctx), /SW-E-036: "approved" must be false/);
+  delete d.signWordings.find((w) => w.id === 'SW-E-039').approvedBy;
+  has(checkEvoTriads(d, ctx), /SW-E-039: "approved" must be false/);
   d = fresh();
   d.signWordings[0].words = Array.from({ length: 26 }, () => 'grass').join(' ') + '.';
   has(checkEvoTriads(d, ctx), /SW-E-030: 26 words, more than 25/);
