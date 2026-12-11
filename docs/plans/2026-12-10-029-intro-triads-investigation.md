@@ -991,3 +991,29 @@ ST-F-009 / ST-F-032, PROPOSED) passes IT1-IT14; `intro=1` (with drafts=1) mounts
 `docs/pedagogy/review/flood-new-claims-2026-12-11.md`, nothing entered. R2-Q3: the runs nudge points at the prescribed
 setting after a run that flooded nothing. R2-Q4: the Lab face counts flood's page order. Still open: the arc questions
 (C-*), R3-IF-3, IF-4's approval, the Q2 wordings.
+
+<!-- The two sections below were merged 2026-12-11 (round 4) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+
+## Owner's answers on the arc (read 2026-12-11 about 00:25 EST from the round-3 page, 6 documents)
+
+`C-stages` yes (intro triads on pages 1–2; adapting a given claim on pages 3–4; writing one's own claim from page
+5). `C-adapt` test-this (adapting means rewriting the statement in one's own words through "Test this").
+`C-point` yes (Hazbot points, wordlessly, at the adapt and write-your-own controls, within the move budget).
+`C-author-trigger` both (by page, or earlier after two unprompted adaptations). `C-wildfire` one-each (intro a2p3,
+adapt a2p4, write a2p5). `R3-IF-3` withdrawn (stays withdrawn). With R2-Q1…Q4 above, every question of round 3 is
+answered. Part C's units C-U1…C-U6 (in the copy of this plan on branch `intro-triads`) may be built, after round 3's
+unit (docs/completion/029-R3.md on that branch) has finished in the same worktree.
+
+## Owner's answers on round 3's results (2026-12-11, pasted into chat; the page's export read 06:12Z)
+
+`R3-effect` = **intro-only**: the lift of the short-storm condition applies only to intro triads on pages 1–2;
+ordinary flood statement cards behave as before round 3 (flood H2 pin back to
+`cdd032f38a140ade9ff38dda8ef67aef774323b3`). `IF-4` = change, with the note "Let's keep looking -- this is still a
+pretty weak triad."; on `R2-Q1` the note "See above -- lift condition but look for better triads, mainly for the
+first statement about one spot on the map, which is just pretty lame." So IF-4 is not approved: ST-F-002 ("Only one
+spot on the map will flood…") is to be replaced. New statements: `Q2-M1` "Even in a big storm, most of the land on
+the map stays dry.", `Q2-M2` "In this storm, the water covers only a small part of the map.", `Q2-G1` "The flood
+grows to its biggest size, then gets smaller.", `Q2-G2` "In this storm, the flooded area goes up and then comes back
+down.", `Q2-G3` "It has to rain for a while before the land starts to flood." are **approved** (wordings as
+written); `Q2-M3` rejected. `R2-Q2` commission, `R2-Q3` yes, `R2-Q4` later, and the arc answers (C-stages yes,
+C-adapt test-this, C-point yes, C-author-trigger both, C-wildfire one-each, R3-IF-3 withdrawn) as recorded above.
