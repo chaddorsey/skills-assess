@@ -47,7 +47,8 @@ import {
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
 import { recordSignPick } from "../evidence/sign-pick";
 import { createFamilyPort } from "./family-port";
-import { openStore } from "../evidence/store";
+// Plan 029, unit DU1: the record store is the current user's (users/seam.ts); without users=1, openStore as before.
+import { openRecordStore } from "../users/seam";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import { placeRingWhenPresent } from "./ring";
@@ -346,7 +347,7 @@ export function mountActions(
   // release is written after the event that caused it (docs/completion/U9.md).
   let assistHook: AssistHook | null = null;
   const record = createRecord({
-    store: openStore(undefined, ctx.sim.key),
+    store: openRecordStore(ctx.sim.key),
     assist: (subject) => assistHook?.(subject) ?? { assistance: "unaided", supportSeq: null },
     runLifecycle: ctx.sim.runLifecycle ?? null,
   });

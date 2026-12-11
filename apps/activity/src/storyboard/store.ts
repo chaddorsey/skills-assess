@@ -6,6 +6,7 @@
 // writes through to storage. A missing, unreadable or malformed stored value gives a fresh document with one empty
 // page; a storage that throws (private windows, blocked site data) is treated as empty and writes are dropped.
 import type { Block, CardBlock, ClaimBlock, DrawerItem, RunBlock, StoryPage, Storyboard } from "./types";
+import { userMarks } from "../users/seam";
 
 export const storyboardKey = (curriculum: string): string => `storyboard:${curriculum}`;
 
@@ -74,13 +75,8 @@ export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
 }
-const defaultStorage = (): StorageLike | null => {
-  try {
-    return globalThis.localStorage ?? null;
-  } catch {
-    return null;
-  }
-};
+// Plan 029, unit DU1: the current user's marks (users/seam.ts userMarks); without users=1, localStorage as before.
+const defaultStorage = (): StorageLike | null => userMarks();
 
 export function loadStoryboard(curriculum: string, storage: StorageLike | null = defaultStorage()): Storyboard {
   try {

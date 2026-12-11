@@ -15,7 +15,7 @@ import { createBridge, createLaraHost, type LaraHost, type RecordedMessage } fro
 import type { Rect, SimAdapter, StreamEvent, SurfaceId } from "@hazbot/contracts";
 import { createSurface, type Surface } from "./surface";
 import { bootSim, createSimFrame, showStartError } from "./sim-frame";
-import { simByKey } from "./sims/index";
+import { SIM_KEYS, simByKey } from "./sims/index";
 import { mountHazbot } from "./features/hazbot";
 import { mountActions, surfaceTables, type PageFamily } from "./features/actions";
 import { parseFamily } from "./features/family-port";
@@ -54,6 +54,8 @@ import { mountNotebook, notebookColumn } from "./features/notebook";
 import { loadStoryboard, storyboardOn } from "./storyboard/switch";
 import type { DrawerItem } from "./storyboard/types";
 import type { SimRunRecord } from "./features/run-record";
+// Plan 029, unit DU1.
+import { usersOn } from "./users/switch";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -98,7 +100,11 @@ const defaults = mergeDefaults(
 // family (features/dispute-switch.ts); without the switch the merged parameters are unchanged, byte for byte.
 const search = withDisputeFamily(defaults.search);
 setPageSearch(search);
-bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
+// Plan 029, unit DU1 (docs/plans/2026-12-10-029-feat-demo-users-and-shared-records-plan.md): with `users=1` (or a
+// `user=<id>` link), the page's user is chosen and installed (users/page.ts, users/seam.ts) BEFORE `begin` creates
+// any store, so every store below is that user's; then the user control. Without the switch `begin` runs at once,
+// exactly as before, and nothing of users/ beyond the switch's parsing is loaded. Debug: __hazbot.users.
+const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const checked = surfaceTables(adapter);
   if (!checked.ok) {
     showStartError(app, checked.problems.join(" "));
@@ -480,3 +486,5 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // question (the band's aside); without question=1 (or no band on the page) it stays on the simulation's header strip.
   if (contextReopen) void questionView?.then((v) => v && contextReopen.moveTo(v.aside()));
 });
+if (usersOn(search)) void import("./users/page").then((u) => u.startUsers("activity", addressSim.key, SIM_KEYS, begin));
+else begin();
