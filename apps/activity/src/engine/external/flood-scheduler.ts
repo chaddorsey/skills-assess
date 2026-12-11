@@ -303,6 +303,18 @@ export interface FloodScheduler {
   nextDue(): number | null;
   deliver(at: number, carry?: FloodCarry): readonly FloodDecision[];
   pending(): readonly FloodCandidate[];
+  // Plan 030 BR3 (diagnosis; read-only, the debug handle only): per pending candidate, what it waits on now.
+  gates(): readonly FloodPendingGate[];
+}
+
+// Plan 030 BR3: a pending candidate and the gate it waits on (`dueOf` taken apart). Nothing reads it to act.
+export interface FloodPendingGate {
+  readonly row: string;
+  readonly claim: string | null;
+  readonly page: string;
+  readonly at: number;
+  readonly due: number | null;
+  readonly gates: readonly string[];
 }
 
 // Plan 018, unit S2: carries a delivered candidate out on the page; true when it was, false when it was refused.
@@ -806,7 +818,27 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     return out;
   };
 
-  return { observe, add, nextDue, deliver, pending: () => pend.map((x) => x.c) };
+  // Plan 030 BR3 (diagnosis; read-only): why each pending candidate is not due yet, in `dueOf`'s own terms.
+  const gates = (): FloodPendingGate[] =>
+    pend.map((x) => {
+      const c = x.c;
+      const r = runOf(c.page);
+      const g: string[] = [];
+      if (c.page !== page) g.push(`not the visit's page (${page ?? "none"})`);
+      if (waitsForRun(c)) {
+        if (companionSpans && spanOpen) g.push("companion span open");
+        if (strictTriad(c) || isProve(c) || isArcPoint(c)) {
+          if (r.open) g.push("strict: a run is open (waits for its close)");
+        } else if (r.running) g.push("a run is running");
+        else if (r.open && !(dec.d8.pausedPastPeak && r.pastPeak)) g.push("a run is open (paused, not past the peak)");
+      }
+      if (isProve(c) && r.closedAt === 0) g.push("prove: no run of the page has closed");
+      g.push(`quiet: lastAct ${lastAct} + quietMs ${dec.d4.quietMs}`);
+      if (waitsForRun(c)) g.push(`run: unblockedAt ${r.unblockedAt}, closedAt ${r.closedAt}, open ${r.open}, running ${r.running}`);
+      if (quietHold !== null && quietHold.x === x) g.push(`held on the quiet interval until ${quietHold.until}`);
+      return { row: c.row, claim: c.claim, page: c.page, at: c.at, due: dueOf(x), gates: g };
+    });
+  return { observe, add, nextDue, deliver, pending: () => pend.map((x) => x.c), gates };
 }
 
 // ---- The three together: the scaffold trigger reader (T1), the situations and the scheduler.
@@ -823,6 +855,8 @@ export interface FloodScaffold {
   nextDue(): number | null;
   deliver(at: number, carry?: FloodCarry): readonly FloodDecision[];
   pending(): readonly FloodCandidate[];
+  // Plan 030 BR3 (diagnosis; read-only).
+  gates(): readonly FloodPendingGate[];
 }
 
 export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, FloodSchedulerOptions {
@@ -905,6 +939,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     nextDue: () => scheduler.nextDue(),
     deliver: (at, carry) => scheduler.deliver(at, carry),
     pending: () => scheduler.pending(),
+    gates: () => scheduler.gates(),
   };
 }
 
