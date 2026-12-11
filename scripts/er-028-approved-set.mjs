@@ -1,0 +1,301 @@
+#!/usr/bin/env node
+// Plan 028, unit AP: the set of Evolution Readiness ("evo") rows the owner approved on 2026-12-10, built by script from
+// the owner's record, never by hand, and compared with the stores as unit AP found them.
+//
+//   node scripts/er-028-approved-set.mjs          writes docs/completion/028-AP-approved.json
+//   node scripts/er-028-approved-set.mjs --check  exits 1 unless that file is what this script writes
+//
+// Inputs (all committed):
+//  - docs/pedagogy/review/answers-2026-12-10-evo/responses.json: the owner's 161 answers (`answers`).
+//  - docs/pedagogy/review/evo-out-of-draft-2026-12-10/items.json and extra-sections.json: every row as the owner saw it
+//    (text, section, flag); extra-sections.json `addFlags` adds flags to some items.json rows and is applied first.
+//  - The page's own rule for a row's answer (page/template.html `effective`): the row's own `choice` if set; else, if
+//    the row has no flag and no `choices` and its section's document `section--<id>` is `approve-unflagged`, approve
+//    (inherited); else no answer.
+//  - The owner's chat rulings quoted in docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md sections 8a,
+//    8b and 8e (the real curriculum's questions; ST-E-038 and ST-E-040 in unit RC's short/medium/tall wordings).
+//  - The stores AS UNIT AP FOUND THEM: read with `git show <BASE>:<path>` (BASE = er-028 at 84d38e37, the end of unit
+//    SQ), so the comparison is the same on every run, before and after unit AP edits the stores.
+//
+// Output: { base, rows: [{ id, section, how, seen, text, flag?, current: { state, text?, note? } }], notApproved: [...],
+// superseded: [...] }. `seen` is the text the owner saw; `text` is the text the owner approved (the edit, or `seen`).
+// `current.state`: "identical" (byte-identical today), "identical-after-rename" (identical once the page-id mapping of
+// docs/sims/evolution-readiness/PAGE-IDS.json is applied to `seen`), "differs" (with today's text), "gone" (no such row
+// today), "not-comparable" (no store text; `note` says what was checked instead).
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const BASE = '84d38e37';
+// The commit the owner's page (items.json) was built from (APPLY.md: main at 9d9d44df).
+export const SEEN_AT = '9d9d44df';
+export const OUT = 'docs/completion/028-AP-approved.json';
+const REVIEW = 'docs/pedagogy/review/evo-out-of-draft-2026-12-10';
+const A = 'docs/pedagogy/store/authored';
+
+const disk = (f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
+const atBase = (f) => JSON.parse(execFileSync('git', ['show', `${BASE}:${f}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }));
+const bytesAtBase = (f) => execFileSync('git', ['show', `${BASE}:${f}`], { cwd: ROOT, maxBuffer: 64 << 20 });
+const sha1 = (b) => createHash('sha1').update(b).digest('hex');
+
+// ---- the page-id rename (PAGE-IDS.json `mapping`, one simultaneous pass; a dropped page is not a pure rename) ----
+const PAGE_IDS = atBase('docs/sims/evolution-readiness/PAGE-IDS.json');
+const ID_RE = /\ba\d+p\d+\b/g;
+export function renamePages(text) {
+  let pure = true;
+  const out = text.replace(ID_RE, (m) => {
+    if (Object.hasOwn(PAGE_IDS.mapping, m)) return PAGE_IDS.mapping[m];
+    if (Object.hasOwn(PAGE_IDS.dropped, m)) pure = false;
+    return m;
+  });
+  return { text: out, pure };
+}
+
+// ---- the owner's record ----
+export function ownerRows() {
+  const items = disk(`${REVIEW}/items.json`);
+  const extra = disk(`${REVIEW}/extra-sections.json`);
+  const answers = disk('docs/pedagogy/review/answers-2026-12-10-evo/responses.json').answers;
+  const sections = [...extra.first, ...items.sections, ...extra.sections];
+  const rows = [];
+  for (const s of sections) {
+    const sec = answers[`section--${s.id}`]?.choice ?? null;
+    for (const r of s.rows) {
+      const flag = r.flag ?? extra.addFlags?.[r.id] ?? null;
+      const own = answers[r.id] ?? null;
+      let choice = null, how = null;
+      if (own) { choice = own.choice; how = `own answer: ${own.choice}`; }
+      else if (!flag && !r.choices && sec === 'approve-unflagged') { choice = 'approve'; how = 'inherited: section approve-unflagged'; }
+      rows.push({ id: r.id, section: s.id, seen: r.text, flag, choices: r.choices ?? null, choice, how, edit: own?.edit ?? null, note: own?.note ?? null });
+    }
+  }
+  return { rows, answers };
+}
+
+// Rows whose owner's "edit" is an instruction, not a wording: the row is not approved by it.
+const INSTRUCTION = /^Curriculum resources found/;
+// Decision and plan rows: answers that steer the work; they approve no store row.
+const isDecision = (r) => r.section === 'plan' || r.section === 'decisions' || r.section === 'downloads' || r.section === 'real' || r.section === 'sequence';
+
+// ---- today's text of a row (the stores at BASE), section by section, as build-items.mjs derived it ----
+function currentTexts() {
+  const st = atBase(`${A}/statements-evo.json`).statements;
+  const q = atBase(`${A}/questions-evo.json`);
+  const qv = atBase(`${A}/question-variables-evo.json`);
+  const claims = atBase(`${A}/claims-evo.json`);
+  const deps = atBase(`${A}/dependencies-evo.json`);
+  const gaps = atBase(`${A}/gaps-evo.json`);
+  const triads = atBase(`${A}/triads-evo.json`);
+  const w = atBase(`${A}/scaffold-wording-evo.json`);
+  const af = atBase(`${A}/affordances-evo.json`);
+  const lesson = atBase(`${A}/lesson-evolution-readiness.json`);
+  const mcs = atBase(`${A}/misconceptions-evo.json`);
+  const ke = atBase(`${A}/knowledge-edges-evo.json`);
+  const textOf = Object.fromEntries(st.map((s) => [s.id, s.text]));
+  const m = new Map();
+  for (const s of st) m.set(s.id, s.text);
+  for (const v of qv.variables) m.set(`QV-${v.variable}`, `Chip "${v.variable}" is named when a question contains: ${v.stems.join(', ')}`);
+  m.set('CQ-E-open', `Open pages ${q.open.pages.join(', ')}: no fixed question; the student writes a question (the default) or chooses one of the four above.`);
+  for (const c of claims.claims) m.set(`CL-${c.id}`, `${c.relation.plain} (${c.trueInModel ? 'TRUE' : 'FALSE'} in the model)`);
+  for (const a of claims.about) m.set(`CL-${a.id}`, `${a.id} is about ${a.about}, not a claim: no claim record, no reveal entry.`);
+  for (const e of deps.experiences) m.set(e.id, `Experience ${e.id}: ${e.plain}`);
+  for (const e of deps.edges) m.set(e.id, `${e.from} comes after ${e.to} (${e.strength}).`);
+  deps.notPushedDown.forEach((n, i) => m.set(`DE-E-ND${i + 1}`, `Learning-point edge "${n.lpEdge}" is not carried down to claims.`));
+  for (const g of gaps.gaps) m.set(g.id, `${g.missing}`);
+  const posText = (p) => { const id = p.statement ?? p.proposal; const words = textOf[id] ?? (triads.proposals.find((x) => x.id === id)?.words ?? ''); return `${p.stance}: ${id} "${words}"`; };
+  for (const t of triads.triads) m.set(t.id, t.positions.map(posText).join(' | '));
+  for (const x of triads.signWordings) m.set(x.id, x.words);
+  for (const p of triads.proposals) m.set(p.id, p.words);
+  for (const e of triads.experienceMapping.entries) m.set(`TXM-${e.name}`, e.targets ? `Triad experience "${e.name}" is ${e.targets.join(', ')}.` : `Triad experience "${e.name}" has no counterpart yet.`);
+  for (const list of [w.rows, w.prove, w.starters, w.questionWords, w.context]) for (const r of list) m.set(r.id, r.text);
+  for (const a of af.affordances) m.set(`AF-${a.id}`, `${a.name}: ${a.noTour ? 'no tour' : `tour ${a.options.find((o) => o.id === a.bestGuess)?.what ?? ''}`}`);
+  for (const t of af.pageTours) m.set(`TOUR-${t.page}`, `Page tour on ${t.page}: ${t.plain}`);
+  for (const g of af.general) m.set(g.row, g.question);
+  for (const p of lesson.learning_points) m.set(p.id, p.text);
+  for (const n of mcs.nodes) m.set(n.id, n.text);
+  const keTriples = new Set(ke.edges.map((e) => `${e.from} ${e.type} ${e.to}`));
+  return { m, keTriples, lesson, w };
+}
+
+// The pictures the owner approved (row PIC-<slide>: the still or stills and the alt text): the sha1 of each image the
+// page showed, and today's slide that carries the alt row under `oldRowId`.
+function pictureCheck(row, w) {
+  const items = disk(`${REVIEW}/extra-sections.json`).sections.find((s) => s.id === 'pictures').rows.find((r) => r.id === row.id);
+  const seenShas = items.images.map((u) => sha1(Buffer.from(u.split(',')[1], 'base64')));
+  const oldAlt = `W-CX-${row.id.replace(/^PIC-/, '').replace(/-v2$/, '')}-alt`;
+  const carried = w.context.find((r) => r.oldRowId === oldAlt);
+  if (!carried) return { state: 'gone', note: `no row today carries oldRowId ${oldAlt}` };
+  const slide = w.contextDecks.flatMap((d) => d.slides).find((s) => s.alt === carried.id);
+  const files = slide?.picture?.images ?? [];
+  const nowShas = files.map((f) => sha1(bytesAtBase(`apps/activity/public${f}`)));
+  const samePicture = nowShas.length === seenShas.length && nowShas.every((s, i) => s === seenShas[i]);
+  const sameText = carried.text === row.seen;
+  return {
+    state: sameText && samePicture ? 'identical' : 'differs',
+    text: carried.text,
+    row: carried.id,
+    note: `alt row ${carried.id} (oldRowId ${oldAlt}) on slide ${slide?.id ?? '?'}; picture ${files.join(' + ')} ${samePicture ? 'is byte-identical to' : 'DIFFERS from'} the still the owner saw (sha1 ${seenShas.map((s) => s.slice(0, 10)).join(', ')})`,
+  };
+}
+
+// Rows the owner approved on the page that a later ruling of the owner's replaced (plan 028 section 8a).
+const SUPERSEDED = {
+  'CQ-E-i1': 'withdrawn by the owner\'s ruling of plan 028 section 8a point 2 (the ten real questions CQ-E-a1 … a10 replace the four investigations\' questions); unit SQ removed the row',
+  'CQ-E-i2': 'as CQ-E-i1', 'CQ-E-i3': 'as CQ-E-i1', 'CQ-E-i4': 'as CQ-E-i1',
+  'CQ-E-open': 'plan 028 section 8a point 2: CQ-E-open stays only if activity 10 has no discovery question of its own; it has one (CQ-E-a10). The open pages keep write/choose; the row\'s text ("one of the four above") no longer describes them',
+  'D-opening-know': 'plan 028 section 8a point 5: the real unit\'s wonder questions replace the approved know and wonder questions (unit SQ part 3)',
+  'D-opening-wonder': 'as D-opening-know',
+  'GL-none': 'unit AP\'s brief, step 5: glosses are not approved by this unit (the real curriculum\'s glosses, unit RC, replace this section, plan 028 section 8a point 6)',
+};
+// The real curriculum's questions (plan 028 sections 8a, 8b): approved by the owner's chat rulings, not on the page.
+const RULED = [
+  ...['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10'].map((a) => ({ id: `CQ-E-${a}`, section: 'questions', how: 'the owner\'s chat rulings: plan 028 section 8a point 2 (the real discovery questions are the central questions) and section 8b (the student forms of a1 to a5: "The five sentences as posed by your suggestions are good."; a4 the full real question)' })),
+];
+// Statement wordings set by the owner's Concord-precedence ruling instead of the page's answer (plan 028 8a, 8e).
+export const RULED_STATEMENTS = {
+  'ST-E-038': { text: 'In the model, a short grass plant changes into tall grass when the water in the ground changes.', why: 'plan 028 section 8a point 3 and section 8e ("ST-E-038 and ST-E-040 take unit RC\'s short/medium/tall wordings"); docs/completion/028-RC.md section D' },
+  'ST-E-040': { text: 'When the water comes back, short and medium grass grow below the dam again.', why: 'as ST-E-038' },
+};
+
+export function build() {
+  const { rows } = ownerRows();
+  const { m, keTriples, lesson, w } = currentTexts();
+  const out = [], notApproved = [], superseded = [];
+  for (const r of rows) {
+    if (r.choice === null) { if (!isDecision(r)) notApproved.push({ id: r.id, section: r.section, why: r.flag ? 'flagged, and no answer of its own' : 'no answer' }); continue; }
+    if (SUPERSEDED[r.id]) { superseded.push({ id: r.id, section: r.section, how: r.how, seen: r.seen, why: SUPERSEDED[r.id] }); continue; }
+    if (isDecision(r)) continue;
+    if (r.choice === 'reject') { notApproved.push({ id: r.id, section: r.section, why: `rejected by the owner (${r.how})` }); continue; }
+    if (r.choice === 'edit' && INSTRUCTION.test(r.edit ?? '')) { notApproved.push({ id: r.id, section: r.section, why: `the owner's edit is an instruction, not a wording: "${r.edit}"`, seen: r.seen }); continue; }
+    const ruled = RULED_STATEMENTS[r.id];
+    const entry = { id: r.id, section: r.section, how: ruled ? `${r.how}; wording set by the owner's Concord-precedence ruling (${ruled.why})` : r.how, seen: r.seen, text: ruled ? ruled.text : (r.choice === 'edit' ? r.edit : r.seen) };
+    if (r.flag) entry.flag = r.flag;
+    // today's text
+    let current;
+    if (r.section === 'pictures') current = pictureCheck(r, w);
+    else if (/^KE-E-\d+$/.test(r.id)) {
+      const triple = r.seen;
+      current = keTriples.has(triple) ? { state: 'identical', note: 'the same edge (from, type, to) is in knowledge-edges-evo.json; KE-E ids are positions and are not stable' } : { state: 'gone', note: 'no edge with these ends and type today' };
+    } else if (r.id === 'LESSON-pages') {
+      // The row's words name only the count; what it approved is the page entries, as they stood when the owner saw
+      // them (main at 9d9d44df, the commit items.json was built from). Compared after the page-id rename.
+      const now = `Accept the lesson file's ${Object.keys(lesson.pages).length} page entries (each page's inquiry type and reason, learning points and background).`;
+      const then = JSON.parse(execFileSync('git', ['show', `${SEEN_AT}:${A}/lesson-evolution-readiness.json`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 })).pages;
+      const renamed = JSON.parse(renamePages(JSON.stringify(then)).text);
+      const same = (k) => JSON.stringify(renamed[k]) === JSON.stringify(lesson.pages[k]);
+      const changed = Object.keys(lesson.pages).filter((k) => !same(k));
+      current = changed.length === 0 && now === r.seen ? { state: 'identical', text: now } : { state: 'differs', text: now, note: `the words are the same but ${changed.length} of the ${Object.keys(lesson.pages).length} page entries differ from what the owner approved (rebuilt by unit RC on the real pages, swapped in by unit SQ part 4): ${changed.join(', ')}` };
+    } else if (r.id === 'CL-map-paths') current = { state: 'not-comparable', note: 'derived: the generated EVO_CLAIM_MAP and EVO_CLAIM_PATHS follow the claim, reveal, dependency and triad rows' };
+    else if (r.section === 'situations') current = { state: 'not-comparable', note: 'no store text: apps/activity/src/curricula/evolution-readiness/situations.ts (R-er-card in ER_SITUATION_ROWS; ER_SCAFFOLD_DEFAULTS = FLOOD_SCAFFOLD_DEFAULTS), checked by reading the code' };
+    else if (r.id.startsWith('CXD-')) current = { state: 'gone', note: 'unit SQ replaced the five decks with ten real decks (er-a1 … er-a10)' };
+    else if (r.id.startsWith('TOUR-')) {
+      const old = r.id.slice(5);
+      if (Object.hasOwn(PAGE_IDS.dropped, old)) current = { state: 'gone', note: `old page ${old} was dropped (PAGE-IDS.json dropped: its records re-homed to ${PAGE_IDS.dropped[old]})` };
+      else {
+        const neu = PAGE_IDS.mapping[old];
+        const now = m.get(`TOUR-${neu}`);
+        const ren = renamePages(r.seen);
+        current = now === undefined ? { state: 'gone' } : now === r.seen ? { state: 'identical', text: now } : (ren.pure && ren.text === now) ? { state: 'identical-after-rename', text: now, row: `TOUR-${neu}` } : { state: 'differs', text: now, row: `TOUR-${neu}` };
+      }
+    } else {
+      const now = m.get(r.id);
+      if (now === undefined) current = { state: 'gone' };
+      else if (now === r.seen) current = { state: 'identical', text: now };
+      else if (r.choice === 'edit' && now === r.edit) current = { state: 'identical', text: now, note: 'today\'s text is the owner\'s edit' };
+      else { const ren = renamePages(r.seen); current = ren.pure && ren.text === now ? { state: 'identical-after-rename', text: now } : { state: 'differs', text: now }; }
+    }
+    entry.current = current;
+    out.push(entry);
+  }
+  const qs = atBase(`${A}/questions-evo.json`).questions;
+  for (const x of RULED) {
+    const q = qs.find((y) => y.id === x.id);
+    out.push({ ...x, seen: null, text: q?.text ?? null, current: q ? { state: 'identical', text: q.text, note: `questions-evo.json as unit SQ wrote it: textBasis ${q.textBasis}, teacherText basis ${q.basis} (${q.locator})` } : { state: 'gone' } });
+  }
+  // PROP-E-R1 entered as statement ST-E-051 (the owner's DEC-prop-e-r1 yes and edit of PROP-E-R1; plan 028 section 8
+  // point 7). The new statement carries the owner's wording.
+  const prop = out.find((r) => r.id === 'PROP-E-R1');
+  if (prop) out.push({ id: 'ST-E-051', section: 'statements', how: 'entered from row PROP-E-R1 (own answer: edit) by row DEC-prop-e-r1 (own answer: yes)', seen: null, text: prop.text, current: { state: 'not-comparable', note: 'a new statement; unit AP enters it' } });
+  for (const r of out) Object.assign(r, applyOf(r));
+  return { base: BASE, seenAt: SEEN_AT, generatedBy: 'scripts/er-028-approved-set.mjs', rows: out, notApproved, superseded };
+}
+
+// Whether unit AP applies an approved row, and the store row that carries the mark. Rows whose text is today's (or
+// today's after the page-id rename) are applied, with the exceptions below; every other row stays draft or proposed.
+const NOT_APPLIED = {
+  'SW-E-036': 'the owner edited its statement ST-E-036 ("In this model, each rabbit eats only the grass that matches its size."); this sign wording restates the OLD wording, so its meaning is no longer its statement\'s (the row\'s own flag: "If edited, sign wording SW-E-036 must follow")',
+  'R-er-card': null, 'R-er-parameters': null, // applied as a record only; see applyOf
+};
+function applyOf(r) {
+  if (Object.hasOwn(NOT_APPLIED, r.id) && NOT_APPLIED[r.id]) return { apply: false, why: NOT_APPLIED[r.id] };
+  if (/^KE-E-\d+$/.test(r.id)) return { apply: false, why: 'knowledge edges carry no row id to mark (KE-E-nn are positions in the list, and the list was re-derived by unit SQ part 4); several join learning points unit RC rebuilt (C5, C6, C9, C11, C14, R1), so what an edge means is not what the owner approved' };
+  if (/^LP-E-/.test(r.id)) return r.current.state === 'identical' ? { apply: false, why: 'the owner\'s ruling (plan 028 section 8a point 6) replaced the learning points with the real curriculum\'s; unit AP approves only points whose text is verbatim from the real big ideas (basis verbatim), and this point\'s basis is not verbatim (unit RC\'s rebuild: paraphrase or ours)' } : { apply: false, why: `text differs from what the owner approved (${r.current.state})` };
+  if (r.section === 'situations') return { apply: 'record', storeRow: r.id, why: 'applied as a record only (the sheet and the header of situations.ts): the situations member also holds unit SI\'s six nudge rows, which the owner has not seen, so the member stays in drafts' };
+  if (r.id === 'CL-map-paths') return { apply: 'record', storeRow: r.id, why: 'the generated map and paths follow the rows; recorded in the sheet and the generated headers' };
+  const s = r.current.state;
+  if (s === 'identical' || s === 'identical-after-rename' || (s === 'not-comparable' && r.id === 'ST-E-051')) {
+    const storeRow = r.current.row ?? r.id;
+    return { apply: true, storeRow };
+  }
+  if (s === 'gone') return { apply: false, why: r.current.note ?? 'no such row today' };
+  return { apply: false, why: `today's text differs from what the owner approved${r.current.note ? ` (${r.current.note})` : ''}` };
+}
+
+// The record sheet (plan 023 D3, the owner's DEC-record-sheet yes): one line `- row <id>: …` per store row unit AP
+// marks approved, which is what scripts/pedagogy-scaffold-wording.mjs `evoOwnerApproval` reads. Rows not applied are
+// listed WITHOUT the "row <id>:" form, so no mark can cite them.
+export const SHEET = 'docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md';
+export function sheet(b) {
+  const { answers } = ownerRows();
+  const L = [];
+  L.push('# Evolution Readiness: the owner\'s approvals of 2026-12-10, as unit AP of plan 028 applied them', '');
+  L.push('GENERATED by `node scripts/er-028-approved-set.mjs` from the owner\'s record; do not edit by hand. Recorded by unit AP of plan 028 (Claude Opus 5.5) on 2026-12-10.', '');
+  L.push('**The owner\'s record.** `docs/pedagogy/review/answers-2026-12-10-evo/responses.json` (all 161 answers, read by the orchestrator from the owner\'s review page after 23:56 UTC on 2026-12-10); the rows as the owner saw them in `docs/pedagogy/review/evo-out-of-draft-2026-12-10/items.json` and `extra-sections.json`. A section document `approve-unflagged` approves every row of that section with no flag, no choices and no answer of its own (marked "(approved with the section)").', '');
+  L.push('**The owner in chat (2026-12-10), quoted in `docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md`:** "Approved the rest of the sign-off document. The documents and curriculum from the Concord site take precedence; in any cases where they augment or clarify, use the responses from that HTML page." (section 8); "Go with the overall curriculum\'s resources over my suggestions." (section 8a); "The five sentences as posed by your suggestions are good." (section 8b); "Do what\'s best -- your judgment on whatever works so we get finished most efficiently." (section 8e).', '');
+  L.push('**The decisions that allow this sheet and the guard edits:** row DEC-record-sheet: yes; row DEC-guards: yes; row DEC-drafts-guards: yes; row DEC-prop-e-r1: yes; row DEC-sign-wordings: yes; row DEC-state-layer: no — note: "I think a reader is being or has been built -- compute these." (unit CR built the readers, `docs/completion/028-CR.md`).', '');
+  L.push('## Decisions (no store row carries these)', '');
+  for (const [id, a] of Object.entries(answers)) if (/^(DEC|D)-/.test(id)) L.push(`- ${id}: ${a.choice}${a.note ? ` — note: "${a.note}"` : ''}`);
+  L.push('', '## Rows marked approved (one line per store row; the form `evoOwnerApproval` reads)', '');
+  for (const r of b.rows) {
+    if (r.apply === false) continue;
+    const ans = answers[r.id];
+    const how = r.how.startsWith('inherited') ? 'approve (approved with the section)' : ans ? `${ans.choice}${ans.edit ? `, "${ans.edit}"` : ''}` : r.how;
+    const page = r.storeRow && r.storeRow !== r.id ? ` — the owner's page row ${r.id}, ${r.current.state === 'identical-after-rename' ? 'page id renamed (PAGE-IDS.json)' : r.section === 'pictures' ? 'picture and alt text carried unchanged to this row by unit SQ (oldRowId)' : 'same item'}` : '';
+    const ruled = RULED_STATEMENTS[r.id] ? ` — approved; wording set by the owner's Concord-precedence ruling of 2026-12-10, shown to the owner on the next review page: "${r.text}"` : '';
+    const rec = r.apply === 'record' ? ' — a record only (no store field)' : '';
+    L.push(`- row ${r.storeRow}: ${how}${ruled}${page}${rec} (2026-12-10)`);
+  }
+  L.push('', '## Approved by the owner, NOT applied by unit AP (each stays draft or proposed; the reason is in `docs/completion/028-AP-approved.json`)', '');
+  for (const r of b.rows) if (r.apply === false) L.push(`- ${r.id} (${r.section}): ${r.why}`);
+  L.push('', '## Rejected or not approved', '');
+  for (const r of b.notApproved) L.push(`- ${r.id} (${r.section}): ${r.why}`);
+  L.push('', '## Approved on the page, then replaced by a ruling of the owner', '');
+  for (const r of b.superseded) L.push(`- ${r.id} (${r.section}): ${r.why}`);
+  return `${L.join('\n')}\n`;
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const built = build();
+  const text = `${JSON.stringify(built, null, 1)}\n`;
+  const sheetText = sheet(built);
+  const file = path.join(ROOT, OUT);
+  const sheetFile = path.join(ROOT, SHEET);
+  if (process.argv.includes('--check')) {
+    let bad = 0;
+    if (!existsSync(file) || readFileSync(file, 'utf8') !== text) { console.error(`${OUT} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
+    if (!existsSync(sheetFile) || readFileSync(sheetFile, 'utf8') !== sheetText) { console.error(`${SHEET} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
+    if (bad) process.exit(1);
+    console.log(`${OUT} and ${SHEET} are current`);
+  } else {
+    writeFileSync(file, text);
+    writeFileSync(sheetFile, sheetText);
+    const b = JSON.parse(text);
+    const by = {};
+    for (const r of b.rows) by[r.current.state] = (by[r.current.state] ?? 0) + 1;
+    console.log(`wrote ${OUT} and ${SHEET}: ${b.rows.length} approved rows (applied ${b.rows.filter((r) => r.apply === true).length}, as a record ${b.rows.filter((r) => r.apply === 'record').length}, not applied ${b.rows.filter((r) => r.apply === false).length}) (${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}); not approved ${b.notApproved.length}; superseded ${b.superseded.length}`);
+  }
+}
