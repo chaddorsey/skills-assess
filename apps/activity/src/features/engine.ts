@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal } from "./scaffold-words";
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
@@ -39,7 +39,11 @@ import { createWildfireSituationsSource, type WildfireSituationsMember } from ".
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
-import { createFloodSituationsSource, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+import { createFloodSituationsSource, type FloodIntroPresenter, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+// Plan 029, unit U8: the intro sequence (only with intro=1).
+import { createIntroPresenter, floodIntroReader, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
+import { draftsOn } from "./scaffold-words";
+import { deriveRunCores } from "../evidence/runs";
 import { fadeOn } from "../engine/external/flood-fade";
 // Plan 021, unit OX4.
 import { floodOpenMapSwitch } from "../engine/external/open-hazbot";
@@ -583,7 +587,7 @@ export function mountSituations(
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
-  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads" | "intro">> | null,
   // Plan 018, unit RC1: the page's resource offers (features/resources.ts, resources=1 only), scheduled by the
   // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
   resources: FloodResourcePresenter | null = null,
@@ -765,7 +769,7 @@ function mountFloodSituations(
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
-  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads" | "intro">> | null,
   resources: FloodResourcePresenter | null = null,
   // Plan 019, unit A7: the curriculum's situations parameters (the owner's D3 to D10) and whether the ladder mounts.
   decisions: FloodScaffoldDecisions = FLOOD_SCAFFOLD_DEFAULTS,
@@ -816,6 +820,9 @@ function mountFloodSituations(
         }
       : {}),
   };
+  // Plan 029, unit U8: the intro sequence, only with intro=1 (in no defaults profile) and its requirements met; a
+  // refusal is stated on `__hazbot.introRefused` and the chooser mounts without it, exactly as before.
+  const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView);
   const external = createFloodExternal({
     record: actions.record,
     dispatch: (request) => actions.dispatcher.dispatch(request),
@@ -855,6 +862,8 @@ function mountFloodSituations(
     ...(openView !== null && questionOn(search) && questionPlace(curriculumFor(ctx.sim)?.questions, curriculumFor(ctx.sim)?.id ?? null, openView.host).kind !== "none"
       ? { questionPoint: createQuestionPoint(document, (request) => actions.dispatcher.dispatch(request as never)) }
       : {}),
+     // Plan 029, U8: the intro sequence, only with intro=1 (mountIntroPresenter).
+    ...(intro !== null ? { intro } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
@@ -871,6 +880,56 @@ function mountFloodSituations(
       external.dispose();
     },
   };
+}
+
+// Plan 029, unit U8 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3.4; docs/completion/029-U1-U8.md): the
+// intro sequence's presenter for the flood situations (features/intro-sequence.ts createIntroPresenter), or null. Only
+// with intro=1. It needs: the card's intro poser (statements=1, triads=1 and a family: the intro triad is put up by the
+// family), a simulation with a saved-runs shelf (its adapter's runRecord and runPhase), the curriculum's intro rows
+// (K18), at least one of them posable (APPROVED, or PROPOSED with drafts=1), and not the open page (its view pages are
+// no activity's first model page). Otherwise the reason is on `__hazbot.introRefused` and nothing of it exists.
+// Debug: __hazbot.intro = { rows, carried(), showing() }.
+function mountIntroPresenter(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  search: string,
+  fs: Partial<Pick<FloodStatement, "intro">>,
+  decisions: FloodScaffoldDecisions,
+  pageNow: () => string,
+  openView: OpenView | null,
+): FloodIntroPresenter | null {
+  if (!introOn(search)) return null;
+  const refuse = (reason: string): null => {
+    ctx.debug.introRefused = `intro=1 is refused: ${reason}`;
+    console.warn(ctx.debug.introRefused);
+    return null;
+  };
+  if (fs.intro === undefined) return refuse("the intro triad is put up by the family: it needs triads=1 with family= (and statements=1)");
+  if (openView !== null) return refuse("the open page is no activity's first model page");
+  const adapter = resolveSim(ctx.sim);
+  if (adapter?.runRecord === undefined || adapter.runPhase === undefined) return refuse("this simulation has no saved-runs shelf (its adapter's runRecord and runPhase)");
+  const curriculum = curriculumFor(ctx.sim);
+  if (curriculum?.introTriads === undefined || curriculum.pageOrder === undefined) return refuse("the curriculum has no intro triads (K18) or no page order (K12)");
+  const rows = introEligibleRows(curriculum.introTriads, { drafts: draftsOn(search), memberIsDraft: curriculum.drafts?.includes("introTriads") === true });
+  if (rows.length === 0) return refuse(`the curriculum "${curriculum.id}" has its intro triads proposed, not approved (shown only with drafts=1)`);
+  const pageOrder = curriculum.pageOrder;
+  const questionPages = curriculum.questions?.pages;
+  const situations = { rows, pageOrder, ...(questionPages !== undefined ? { questionPages } : {}), reader: floodIntroReader, faded: (entries: readonly EvidenceEntry[]) => introFaded(entries, deriveRunCores(entries, adapter.runLifecycle).map((r) => r.core)) };
+  const presenter = createIntroPresenter({
+    record: actions.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request as never),
+    poser: fs.intro.poser,
+    page: pageNow,
+    rows: (p) => introRowsOn(rows, p, pageOrder, questionPages),
+    reader: floodIntroReader,
+    targetOk: (id) => fs.intro!.targetOk(id),
+    nodeKindOf: (id) => fs.intro!.nodeKindOf(id),
+    pausedPastPeak: decisions.d8.pausedPastPeak,
+    runOpen: (entries) => engineFreeFacts(adapter).facts?.runOpen(entries) ?? false,
+    startAnchor: FLOOD_FIRST_RUN_TARGET.id,
+  });
+  ctx.debug.intro = { rows: rows.map((r) => r.id), carried: () => presenter.carried(), showing: () => plain(presenter.showing()) };
+  return { situations, present: (row, key) => presenter.present(row, key) };
 }
 
 export const mountFloodChooser = mountSituations;

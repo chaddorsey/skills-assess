@@ -70,6 +70,10 @@
 //  - Plan 020, unit FD1: with the option `fade` (features/engine.ts: only with fade=1, in no profile), the scheduler
 //    suppresses an R-card whose claim a starter the student holds covers ("the student's own claim covers it";
 //    flood-scheduler.ts option `fade`, flood-fade.ts; docs/completion/020-FD1.md).
+//  - Plan 029, unit U8: with the option `intro` (features/engine.ts: only with intro=1, its requirements met), the
+//    situations raise the intro rows (flood-situations.ts FLOOD_INTRO_*_ROW) over the page's intro rows, and a delivered
+//    one is carried out by the page's intro presenter (`intro.present`: the wordless point at Start or at "Save this
+//    run", or the intro triad chosen by the saved run; features/intro-sequence.ts) instead of the flood external.
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
@@ -77,7 +81,7 @@ import { floodLadderTargetId } from "../ladder/flood-targets";
 import { floodFadeCovers } from "./flood-fade";
 import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
 import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodResourceOffers, type FloodScaffoldDriverOptions } from "./flood-scheduler";
-import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisionsInput } from "./flood-situations";
+import { isFloodStudentAct, isIntroRow, type FloodCandidate, type FloodIntroSituations, type FloodScaffoldDecisionsInput } from "./flood-situations";
 
 export interface FloodSituationsSourceOptions {
   readonly record: {
@@ -113,6 +117,8 @@ export interface FloodSituationsSourceOptions {
   readonly continuesVisit?: (e: EvidenceEntry) => boolean;
   // Plan 021, unit OX4 (with OX5's measurement): a companion's span read as a run (flood-scheduler.ts companionSpans).
   readonly companionSpans?: boolean;
+  // Plan 029, unit U8: the intro sequence (intro=1): the situations' intro option and the page's presenter. Absent: none.
+  readonly intro?: FloodIntroPresenter;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -137,6 +143,13 @@ export interface FloodProvePresenter {
 export interface FloodQuestionPresenter {
   // Hazbot looks and points at the question field, wordless; false when the field is not on the page now.
   present(decisionKey: string): boolean;
+}
+
+// Plan 029, unit U8: the intro sequence as the scaffold reads it (features/intro-sequence.ts createIntroPresenter).
+export interface FloodIntroPresenter {
+  readonly situations: FloodIntroSituations;
+  // Carries a delivered intro candidate out; false when it could not be shown now.
+  present(row: "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey: string): boolean;
 }
 
 // One decision as the debug handle and the inspector show it: ids, closed words and numbers only.
@@ -201,6 +214,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.questionPoint !== undefined ? { questionPoint: true } : {}),
     ...(opts.continuesVisit !== undefined ? { continuesVisit: opts.continuesVisit } : {}),
     ...(opts.companionSpans === true ? { companionSpans: true } : {}),
+    // Plan 029, U8: only with intro=1.
+    ...(opts.intro !== undefined ? { intro: opts.intro.situations } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
@@ -241,6 +256,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     if (c.row === "R-prove") return opts.prove !== undefined && c.claim !== null && opts.prove.present(c.claim, decisionKey);
     // Plan 021, OX4: the question point is the page's to carry (Hazbot at the question field, wordless).
     if (c.row === "R-question") return opts.questionPoint !== undefined && opts.questionPoint.present(decisionKey);
+    // Plan 029, U8: the intro rows are the page's intro presenter's to carry.
+    if (isIntroRow(c.row)) return opts.intro !== undefined && opts.intro.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;
