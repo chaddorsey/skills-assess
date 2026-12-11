@@ -1,0 +1,726 @@
+# Plan 029 (investigation): intro triads, a first-encounter claim scaffold for every family
+
+Date: 2026-12-10. Status: **INVESTIGATION AND PROPOSAL. Nothing is built, and nothing here is approved.** Part A
+describes the code as it stands, with a citation for each claim. Part B is a proposal. Every decision in Part B
+belongs to the owner (see B9). Any student-facing wording here is marked *illustration* and is not proposed text.
+
+Read against: main checkout `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, HEAD `a66eed0b`. Two worktrees
+were also read: `/Users/chaddorsey/.hazbot-worktrees/er-fixes` (commit `95e85049`) and
+`/Users/chaddorsey/.hazbot-worktrees/er-nudges`. Paths are relative to the main checkout unless they start with `/`.
+Evo's governing plan is `docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md` (untracked in main). Its
+§8f (lines 289-296) points here and defers evo's triad nudge until the posing rule in this document exists.
+
+## Summary
+
+Today a triad (three statements on three sibling signs) is never the first thing a student meets. On **flood** the
+situations raise a triad in place of a statement card only at a "seen-enough" moment, when the student had already
+seen one arm of the claim (path position P2 or P3). The earliest that can happen is the second past-the-peak moment on
+a page, so at least two runs. Flood also raises triads at "route steps", after two factor claims are attested. On
+**wildfire** a triad replaces the card only when the statement row has chosen a *knowledge* statement. The row poses
+one statement per page visit, and only after a run completed on that visit. A knowledge statement is chosen only
+beside a rival that was already posed. So the earliest wildfire triad is on the second visit to a page. On **evo** no
+row poses a triad at all, and on main the poser cannot even read evo's statement table (fixed on branch `er-fixes`
+only). The **Lab** face's two approved triads are in no rule's bank. **Connected Bio** has no statements, claims or
+triads in code.
+
+The authoring check, `scripts/pedagogy-triads.mjs`, forbids an all-true or all-false triad and requires a sign that
+pulls against the target. Evo's check additionally requires exactly one target, one rival and one companion. I
+confirmed by running the check that a three-true triad fails with three errors. Nothing at run time depends on one
+sign being "the false one": the statement card never judges an answer.
+
+The proposal: a separate **intro triad** class. It gets its own authored file, its own generated table, its own
+checks, and its own curriculum member (K18 `introTriads`), so that no existing triad rule changes. Each sign must be
+settled by ONE ordinary run on the page, by a reader that computes the result. Any truth mix is allowed, and at least one sign is a true statement that a default
+run can support.
+
+The owner's addendum (quoted below) governs timing. "Very early" means **after 2–3 exploratory runs and a saved run,
+not on arrival**. The proposed sequence, on the first model page of each activity:
+1. Family-neutral nudge rows get a new student to 2–3 runs.
+2. A save nudge comes right after a run whose facts already show an intro-eligible statement. This matters because
+   the save window closes at the next Start.
+3. The intro triad is chosen at pose time from approved rows: one that contains at least one statement the saved run
+   supports, by a computable reader evaluated over the record.
+4. The pick, then the student cites/attaches the run they already saved.
+
+Today:
+- No row counts runs toward a target.
+- No save nudge exists, beyond a status line when leaving a page.
+- The saved-runs plan's boundary is "nothing reacts to a save" (plan 005, R21). The owner's addendum changes that.
+- Triad selection is static: authored rows, first that fits.
+- Flood, Lab and evo readers can be folded from the record at pose time, cheaply. Wildfire has no claim reader.
+
+Existing statements give good candidates on flood (a1p7, a2p1, a3p4) and on wildfire (a2p5, a3p2). Wildfire has no
+claim-specific reader yet. Evo has only four statements with a computable reader, never three on one page. The Lab
+and Connected Bio need new statements.
+
+**The owner's direction (2026-12-10, verbatim):** "Definitely investigate the triad rule -- overall, we will be
+focusing on how we can incentivize claim generation by actually posing a triad very early on so the student can
+choose an idea to test or discuss early on; ideally this should be a triad with more "obvious" statements that
+incentivize thinking but make choosing a testable or discountable statement as straightforward as possible in the
+first encounter. Our goal is to scaffold the student into learning how to test claims and support them by attaching
+runs -- we may even consider having the triads provide statements that are all easily workable, including potentially
+three true statements -- this may require a different "intro triad" class of statement triads. This notion should be
+generalized and work across all types (wildfire, flood, evolution readiness, connectedbio)."
+
+**The owner's addendum (2026-12-10, verbatim; it governs timing):** "These intro triads should appear after the
+student has had a chance to test out the interface decently (Hazbot should nudge as needed to ensure 2-3 runs) and
+ideally collect some evidence that could support one of the triad statements already; after the student has tried 2-3
+runs, Hazbot should nudge the student to save a run -- this should ideally be a run that will support a
+statement--and then the intro triad should be teed up with at least one statement that can be supported by the run
+they have already saved."
+
+The earlier requirements still hold: one-run workable statements, three-true allowed, and general across wildfire,
+flood, Evolution Readiness and Connected Bio.
+
+---
+
+# PART A — How it works today (factual, cited)
+
+## A1. The data model
+
+### A1.1 Where triads live
+
+| Layer | File | What it holds |
+|---|---|---|
+| Authored (wildfire, flood) | `docs/pedagogy/store/authored/triads-wildfire.json`, `triads-flood.json` | `owner_rulings`, `conventions`, `kinds`, `stances`, `experiences`, `experienceMapping`, `proposals`, `signWordings`, `triads`, `noTriad`. Flood also has `labProposals` (the Lab face's TR-F-L1, TR-F-L2). Owner-reviewed 2026-12-03 (`review`, `owner_rulings`). |
+| Authored (evo) | `docs/pedagogy/store/authored/triads-evo.json` | Same shape; `status: "PROPOSED"`, `reviewed_by_owner: false`, every triad `approved: false` (plan 023 D3). |
+| Authored parts | `docs/pedagogy/store/authored/parts/triads-*.json` | Draft parts (not read by the generators below). |
+| Check + owner sheets | `scripts/pedagogy-triads.mjs` (`checkTriads`, `checkEvoTriads`, `run`) | Writes `docs/pedagogy/review/triads-{wildfire,flood,evo}.md` and `triad-experience-mapping.md`. Run by `scripts/pedagogy-check.mjs:551-557` (G13) and `:687` (evo). |
+| Generator | `scripts/pedagogy-triads-table.mjs` (`buildTriads`, lines 35-55) | Writes `packages/contracts/src/statements/triads.ts` (`WILDFIRE_TRIADS`, `FLOOD_TRIADS`), `triads-lab.ts` (`LAB_TRIADS`), `triads-evo.ts` (`EVO_TRIADS`). |
+| Contract type | `packages/contracts/src/statements/triads.ts` | `TriadSign { ref; stance: "target"\|"against"\|"beside"\|"untestable"; proposed }` and `TriadRow { id; kind; target; retired; signs }`. Ids and closed words only. Sign words come from the statement table or the sign-wording tables at posing. |
+| Curriculum member | `packages/contracts/src/curriculum.ts:134` | K3 `triads?: readonly TriadRow[]`. `drafts` (`:160-170`) lists members still PROPOSED; the poser refuses a draft member without `drafts=1`. |
+| Paths/menu copy | `scripts/pedagogy-claims-paths-table.mjs` → `packages/contracts/src/claims/claim-paths*.ts` | Each triad's positions, `endsAt`, `fits`. Read by `apps/activity/src/claims/menu.ts` and `packages/reporting/src/opinion.ts:24-30` (`untestableTriadsOf`: WILDFIRE_ and FLOOD_CLAIM_PATHS only). |
+
+### A1.2 Field meanings (authored triad)
+
+The definitions are in `triads-flood.json` `conventions`, `kinds` and `stances`.
+
+- **`target`** is the claim statement every sign's path leads back to.
+- **`positions[3]`** are the signs. Each has:
+  - `statement` (an approved id) or `proposal` (a `PROP-*` id), and `proposed`;
+  - `role`;
+  - `stance` (`target`, `against` = a rival, `beside` = compatible, `untestable`);
+  - `truth`: G1's `trueInModel` from `claims-<sim>.json`, i.e. `true`, `false`, `unknown`, `not-a-claim` or `not-testable`;
+  - `endsAt`, which follows the stance (`ENDS`, `scripts/pedagogy-triads.mjs:105`);
+  - `established` (whether G1 settles the path's result);
+  - `reveal` (a G3 entry of `reveal-<sim>.json`);
+  - `leadsTo` (one or two sentences);
+  - `signWords` (`table`, `proposal` or `signWording`);
+  - `mechanism` (only on a mechanism sign).
+- **`kind`** is one of 8 (`KINDS`, `:102`): `rival-pair-plus-third`, `two-rivals`, `three-conditions`, `interaction`, `whole-and-parts`, `fair-test`, `opinion`, `cannot-be-tested-here`.
+- **`fits`** holds `interest`, `holds`, `notYet` and `pages`. `fits.pages` must be pages where G3 `availableOn` offers `all` for every sign's reveal (`:379-382`).
+- The rest: `needs` (`"G15"` for an untestable sign), `serves`, `systems`, `signFit`, `responses`, `alternativeTo`, `retired`, `withoutTarget`.
+
+A **reveal entry** (`reveal-<sim>.json`, G3) says how a run shows a claim. Its fields are `comparison` (`within-run`,
+`runs`, `zones-or-runs`), `vary`, `hold`, `read`, **`minimumRuns`**, `minimumRunsReason`, `availableOn[{page, offers}]`
+and, on flood, `seenEnough` (A–E, `water-table-at-surface`; defined in `reveal-flood.json` conventions, line 24).
+`seeCounterpart` means "read through the counterpart's entry".
+
+### A1.3 Composition rules today (quoted, with where enforced)
+
+All of these are in `scripts/pedagogy-triads.mjs` `checkTriads` unless marked otherwise.
+
+1. **Three signs:** "has ${ps.length} positions, want 3" (`:273`). Distinct: "the same statement is on two signs" (`:275`).
+2. **Truth as G1:** "truth … differs from G1's record" (`:285`).
+3. **Stance/truth consistency:** "a position against the target is true in the model" (`:303`); "a ${p.stance} position is false in the model" for target/beside (`:306`); untestable needs `not-testable` (`:304-305`).
+4. **One target** (unless `withoutTarget`): "has N target positions, want 1 (or 0 with a withoutTarget note)" (`:348`). **The target must be true or unknown:** "the target must be true or unknown in the model" (`:357`).
+5. **THE DISAGREE RULE (blocks three true):**
+   - `if (tv.every((v) => v === true) || tv.every((v) => v === false)) te("all three statements are ${tv[0]} in the model: a dispute would have nothing to settle")` (`:368-369`).
+   - `if (!ps.some((p) => p.stance === 'against' || p.stance === 'untestable')) te('no position pulls against the target …')` (`:370`).
+   - Origin: plan 012 done-when, `docs/plans/2026-12-02-012-feat-claims-maps-and-moves-framework-plan.md:88-90`: "a test finds no triad whose three statements all sit on the same side (three true or three false, so a dispute would have nothing to settle) unless it is marked as an opinion triad". Pinned by `scripts/pedagogy-triads.test.mjs:78`.
+6. **Kind rules:** opinion needs an untestable sign; an untestable sign needs kind opinion or cannot-be-tested-here; three-conditions needs `cannotAllHold` (`:371-373`); untestable needs `needs: ["G15"]` (`:361`).
+7. **Mechanism rule:** a mechanism sign must be `refutable` (false, refuted by its own reveal) or `shown` (true, a G3 read shows it) (`:326-342`). This comes from the owner's ruling on TR-F-05, "Take out mechanism that can't be proven correct" (`triads-flood.json` `noTriad`).
+8. **No first person on a sign** (`:313-324`). The owner, 2026-12-03: "\"I picked\" doesn't work for family signs".
+9. **Pages:** `fits.pages` must offer every sign's reveal in full (`:377-382`).
+10. **Evo, additionally** (`checkEvoTriads`, `:756-783`):
+    - "wants exactly one target sign" (`:766`);
+    - "wants a rival (a sign with stance against)" (`:767`);
+    - "wants a target, a rival and a companion" (`:768`);
+    - every triad `approved: false` (`:762`);
+    - sign wording within `EVO_SIGN_BAR` words/characters and free of `EVO_BARRED_WORDS` (`:774-776`).
+11. **Generator** (`scripts/pedagogy-triads-table.mjs:37-54`): the kind must be in `KINDS`, the stance in `STANCES`, and the target in the approved table. A proposal sign is carried as `proposed: true`.
+12. **Run time** (`apps/activity/src/features/statement-family.ts:170-215`, `createTriadPoser`). `TRIAD_REFUSALS` (`:249`) are: `unknown-triad`, `retired`, `family-too-small` (never fewer signs than the triad has; owner 2026-12-06 "they don't degrade to two or one card"), `proposal-sign` (a sign not in the table given), `statement-refused` (the target must be a statement of this page; rivals pass `rivalWhyNot`), `run-open`, `dispatch-refused`.
+
+**What does NOT exist:**
+- No rule requires minimum runs, a computable reader, a shared variable or a shared page across a triad's signs (only `fits.pages` ⊆ the reveals' pages).
+- No rule anywhere at run time reads which sign is "the false one". The statement card "Nothing judges the reply" (`features/statement.ts:66-78`, I4 note at `:79-86`).
+- The pick's support intent is `rival` for a misconception and `compare` otherwise (`statement-family.ts:190-191`).
+
+**What would break with three TRUE statements (verified 2026-12-10).** I ran a scratch script (not in the repo) that
+calls `checkTriads` on `triads-flood.json`, with TR-F-05's rival ST-F-009 swapped for the true ST-F-033 as `beside`.
+It prints exactly:
+
+```
+G13 flood: TR-F-05: all three statements are true in the model: a dispute would have nothing to settle
+G13 flood: TR-F-05: no position pulls against the target (want an against or untestable position)
+G13 flood: TR-F-05: serves ST-F-009, which is neither its target nor on a sign
+```
+
+The third error is an artifact of the edit. The full list of what breaks:
+- The first two errors (`:369`, `:370`).
+- In evo, also `:767` and `:768`.
+- `pedagogy-check.mjs` fails, so the generator is not run.
+- The contract type allows it.
+- The poser and the card would show it without complaint: neither reads truth.
+- Downstream, `stance` would have to be `target`/`beside` only. That is meaningless for an intro triad, and `endsAt` would all be `confirms-target`.
+
+`node scripts/pedagogy-triads.mjs --check` on HEAD prints `pedagogy-triads: check ok`.
+
+## A2. The posing rule, per family
+
+### A2.1 Switches and profiles
+
+`apps/activity/src/defaults.ts`:
+- `triads=1` is in flood's profile (`:65`) and wildfire's (`:123`), both with `family=1`.
+- The Lab's profile deliberately omits it (`:141-158`, comment `:153`; pinned by `apps/activity/e2e/lab-switches.spec.ts:149`).
+- **There is no evo profile** (`DEFAULTS_PROFILE` has keys `flooding-model`, `wildfire-model`, `lab` only).
+- `triadsOn` is `statement-family.ts:233-234`.
+- `drafts=1` is in no profile (`defaults.ts:32-33`).
+- Context deck: `context=1`, flood only (`:90`). Page tours: `tour=1`, flood only (`:108-113`), "after the context deck is dismissed".
+
+### A2.2 Flood (geo-flood-678)
+
+The rule is `apps/activity/src/engine/external/flood-situations.ts:169-196` (`FLOOD_TRIAD_ROW`, R-triad), code at `:614-649` and `:830-833`.
+- **(a) In place of an R-card**:
+  - at a seen-enough moment, when the card's claim is the target of an unretired FLOOD_TRIADS triad that fits;
+  - AND the student was at **P2 or P3** for the claim just before the moment (`:619-628`).
+  - Pinned: "at P1 before the moment (one run, none past the peak until the moment) the cards stay" (`flood-triad-rule.test.ts:53`); "at P3 before the moment, ST-F-032's R-card becomes R-triad TR-F-05" (`:32`).
+- **(c) Route steps**:
+  - at a stance or page entry, once ≥2 factor claims are attested: TR-F-03, then TR-F-16;
+  - or an attested effect: the first triad holding one of its conditions (`:630-649`, `:830-833`).
+- **Limits**:
+  - once per student (`triadsShown`, any page) and once per visit;
+  - a card under the budget, D4 `maxCards: 1` **per run**, `maxMoves: 2` per run, `maxVisitMoves: 4`, `quietMs: 20_000` (`curricula/geo-flood-678/situations.ts:48`);
+  - due at a pause past the peak like a card, and ranked 1.5, ahead of R-card (`flood-scheduler.ts:99-114`, `:431-441`).
+- **Hard-wired to flood**:
+  - `FLOOD_TRIADS` in `flood-situations.ts:93,325,621`, `flood-scheduler.ts:210,728` and `engine/external/flood.ts:635` ("names no triad whose target it is");
+  - on main, `FLOOD_TRIAD_STATEMENTS` in `features/flood-statement.ts:592,741,812`.
+
+**First session on a1p7 (flood's first page, `FLOOD_LIVE_PAGE_IDS`), read from code:**
+1. The context deck, then the a1p7 tour.
+2. At the first act, R-first-run points at Start (P0, `flood-situations.ts:31-33`, `:786-791`).
+3. Run 1 passes the peak. A seen-enough moment raises R-card for the knowledge side of ST-F-001/002 (or another a1p7 claim). The student is at P1, so it is **a card, not a triad**.
+4. On a later run, a moment for a claim now at P2/P3 (e.g. ST-F-032) becomes TR-F-05 (ST-F-032 / ST-F-009 / ST-F-026).
+
+**Earliest triad: the second past-peak moment, i.e. after ≥2 runs and after one card.**
+
+### A2.3 Wildfire (wildfire-830)
+
+`apps/activity/src/engine/policy/causal.ts:1025-1058` (`decideTriad`) rides on the statement row: `engine/index.ts:483`, wired by `features/engine.ts:242-251`, poser in `features/statement.ts:1219-1244`.
+
+- The **statement row's gate** (`causal.ts:853-865`):
+  - a causal page;
+  - no run in progress;
+  - "no run has been completed yet (amendment 11)";
+  - "no run has been completed on this page during this visit (plan 020 WF2)";
+  - one posing per page visit.
+- **Ranking** (`:876-954`): a knowledge statement is posed **only beside a rival already posed** (`:911-917`).
+- **`decideTriad`** picks a triad only when its *target* is the decided statement. Triad targets must be true (rule 4 above), so the row's first posing on a page (a misconception) is always a **card**. Pinned: "visit 1 decides ST-W-012 (no triad targets it): the card. Visit 2 decides ST-W-011: TR-W-04's three signs" (`engine/statements-family.engine.test.ts:635`).
+- **TR-W-01 and TR-W-02 can never be posed.** They hold `PROP-W-*` proposal signs, and the wildfire poser's table is `WILDFIRE_STATEMENTS` (refusal `proposal-sign`, `apps/activity/src/features/flood-triads.test.ts:281`).
+- Wildfire has **no situations in its profile** (`defaults.ts:125-126`).
+
+**Earliest wildfire triad: the second visit to a page, after a completed run on that visit, with that page's rival already posed as a card.** Hard-wired: `WILDFIRE_TRIADS` and `WILDFIRE_STATEMENTS` in `statement.ts:1224-1242` and `features/engine.ts:251`.
+
+### A2.4 The Lab (flood's Lab face) and Connected Bio
+
+**What they are.**
+- **The Lab** is the Concord water-model sim (`sim=lab`). It is a *face* of the flood curriculum (`apps/activity/src/curricula/geo-flood-678/lab.ts`, pages `a2p5`, `a3p2`, `:102-106`). It is reached two ways:
+  - as guided pages;
+  - as a companion tab on flood's open page (`geo-flood-678/index.ts:115-117`; `defaults.ts:103`).
+- **Connected Bio** (`apps/activity/src/curricula/connected-bio-573/index.ts:1-23`) is a page table only: "its 51 authored statements are all inferred and none is approved (plan 019 OD12), so no statement, claim or triad runs there". `statements-bio.json` holds 51 rows marked `basis: "inferred"`. There is no `triads-bio`, `reveal-bio` or affordances file.
+
+**The Lab's triads.**
+- `LAB_TRIADS` is TR-F-L1 (ST-F-034 / 010 / 011) and TR-F-L2 (ST-F-035 / 015 / 014). They were approved 2026-12-07 "to be posed only on the open flood page".
+- `curricula/hosted-triads.ts:23-45` adds them to the open page's bank only.
+- **No rule poses them.** R-triad picks from `FLOOD_TRIADS` only, and `flood.ts:635` rejects others. `docs/completion/019-G2a.md:88-92` says: "Today they are posed through the triad poser (the debug handle `__hazbot.triads.pose`) only."
+- On the guided Lab pages, `triads` is in `drafts` (`lab.ts:131`).
+- The Lab's rows are R-lab-card, R-lab-tour, R-co-model-tab and R-co-link (`geo-flood-678/situations.ts:151-168`). None of them is a triad.
+
+### A2.5 Evolution Readiness (evolution-readiness)
+
+- **Data.** `EVO_TRIADS` has TR-E-01…26 (`packages/contracts/src/statements/triads-evo.ts`), all PROPOSED. `triads` is in the curriculum's `drafts`.
+- **Situations on main.** One row, R-er-card (`apps/activity/src/curricula/evolution-readiness/situations.ts:1-20`): at a run's close it poses one claim card, never before the page's first closed run, never twice in one run.
+- **On `er-nudges`.** Six PROPOSED nudge rows were added (`/Users/chaddorsey/.hazbot-worktrees/er-nudges/apps/activity/src/curricula/evolution-readiness/situations.ts:77-82`): R-er-revisit, -suggest, -display, -control, -first-run, -question.
+- **The triad row was designed but not built.** Quoted from `/Users/chaddorsey/.hazbot-worktrees/er-nudges/docs/completion/028-SI.md:106-114`: "row `R-er-triad` (situation S7, `card: true`, priority 2 as flood's `FLOOD_TRIAD_ROW`, check "moment", move `pose:triad`), raised at a run's close (as R-er-card) for the first non-retired triad of EVO_TRIADS whose target and every non-proposed sign list the page, whose target the student has answered and whose other signs are unanswered … Left out." Plan 028 §8f (lines 289-296) defers it "for 029's posing rule".
+- **On main the poser cannot read evo's statements** (it hard-codes `FLOOD_TRIAD_STATEMENTS`). Branch `er-fixes` commit `95e85049` adds `CurriculumStatements.triadTable` (`packages/contracts/src/curriculum.ts:62-66` there) and `statements.triadTable ?? FLOOD_TRIAD_STATEMENTS` in `flood-statement.ts`. Evo sets `triadTable: EVO_PROPOSED_STATEMENTS` (`/Users/chaddorsey/.hazbot-worktrees/er-fixes/docs/completion/028-FX.md:22-48`).
+- **Today, even on er-fixes, a triad appears only through `__hazbot.triads.pose`**, with the URL `?sim=evolution-readiness&page=a1p1&drafts=1&…&family=1&triads=1` (`e2e/ec-triads.spec.ts`).
+- **TEST_FROM_IDS** ("Test this", `apps/activity/src/evidence/claims.ts:299`) is flood + wildfire only. Evo statements cannot be taken up with "Test this".
+
+## A3. What happens after a pick
+
+1. **The pick.** A `sign-pick` on a triad's showing appends ONE `support`: intent `rival` for a misconception, else `compare`; rung 6; `decisionKey "<triad>:<showSeq>"`. It then appends the posing, which opens the statement card for the picked statement, and lowers the other signs (`statement-family.ts:188-196`). The pick is not a stance (plan 018 T10). If nothing is picked, the signs come down at the next Start (`:208-209`).
+2. **The card** (`features/statement.ts:19-24`, `:66-78`).
+   - **Agree / Disagree** require citing a completed run ("With no completed run the two are disabled and the card says so and offers Wonder"). Up to two runs can be cited (C10, `:47-55`).
+   - **Wonder** takes a prediction.
+   - **With `ask=1`** (flood's and wildfire's profiles), the picker adds "None of these" and "I haven't seen it yet", and a "Why?" box follows each answer.
+   - **"Can't test -- this statement is an opinion."** appears only for rows listing `opinion` (owner ruling 19, 2026-12-04: only ST-W-046 and ST-F-024).
+3. **Bringing it back.** R-revisit (flood, priority 1) re-poses a claim beside a later run with the earlier stance shown (I4, `statement.ts:79-86`). On wildfire a revisit is posed only through the debug handle (`statement.ts:1245-1248`). Evo's R-er-revisit exists on `er-nudges` only.
+4. **Claim cards and attaching runs.**
+   - Notebook claim cards (plan 020 CL1, `evidence/claims.ts`) offer `claim-attached` / `claim-detached` and "Make this a Claim".
+   - "Test this" on an answered pushed card (OX9) opens a new "I think" statement with `from: <statement id>` (`claims.ts:290-328`).
+   - The attach control on flood's words box is `attach=1` (`defaults.ts:82`).
+5. **What counts as support.** Nothing in the product decides that a cited run supports or refutes the statement. What exists:
+   - The flood claim tiers (`packages/contracts/src/sims/flood-claim-tiers.ts`) record exposure: seen-enough moments by condition A–E, "attested", and "cited does not match exposed".
+   - Wildfire's seen-enough moment is one provisional, claim-independent condition, "fire-stopped-spreading" (`apps/activity/src/sims/wildfire-model/facts/index.ts:14-30`, OD9).
+   - Evo's "shown" readers (er-nudges `028-CR.md:55-70`) rate 14 claims: 4 computable (ST-E-022 as against, 023, 031, 035) and 10 approximate. Evo runs carry readings only at start, pause and close, with no place and no birth or death (`028-CR.md:44-52`).
+   - The Lab has three single-read conditions (`apps/activity/src/sims/lab/facts/seen-enough.ts:7-17`).
+6. **Where a first-time student is likely to get stuck:**
+   - (i) the first triad comes after ≥2 runs and a card (flood), or on a second visit (wildfire), so the "choose an idea" moment is late;
+   - (ii) many triad signs need 2–8 runs (ST-F-028: 8; ST-F-005/006/010: 3; ST-F-008/011: 4; ST-W-024: 8; ST-W-049: 4);
+   - (iii) several statements' truth is `unknown` in G1 (ST-F-004, 011, 028, 031, 034, 042; ST-W-024, 027, 036);
+   - (iv) evo readers are mostly approximate;
+   - (v) Agree/Disagree are disabled before any run;
+   - (vi) misconceptions read through a counterpart (`seeCounterpart`), so the run that discounts them is the true claim's run, which the student must recognise.
+
+**One-run workable statements, per family.** These need a reveal with `minimumRuns` 1 and a computable reader. For
+wildfire, one run means `zones-or-runs` with ≤3 zones (no wildfire page has more than three zones,
+`reveal-wildfire.json` ST-W-049 reason).
+
+| Family | Statement (truth) | Page(s) offering it in full | Reader today |
+|---|---|---|---|
+| Flood | ST-F-001 "The areas next to the river and lower than it are the ones that flood." (T) | a1p7, a2p1, a2p6, a3p4, a4p5, a5p2, a5p5 | seen-enough B (computed from the run's series) |
+| Flood | ST-F-002 "Only the spot I picked will flood…" (F; sign wording SW-F-002) | via ST-F-001 | B (counterpart) |
+| Flood | ST-F-032 "A flood can keep going after the rain stops." (T) | same seven | C |
+| Flood | ST-F-009 "When the rain stops, the flood is over." (F) | same seven | C |
+| Flood | ST-F-033 "A flood can affect people whose buildings stay dry, by cutting off the roads they need." (T, mechanism, shown) | same seven | B |
+| Flood | ST-F-017 "A flood only affects people whose buildings are under water." (F) | via ST-F-033 | B |
+| Flood | ST-F-013 "Risk is higher where a flood is likely and there is more to lose." (T) | a2p6, a3p4, a4p5, a5p2, a5p5 | E |
+| Flood | ST-F-012 "The place that floods the most is the place at the highest risk." (F) | via ST-F-013 | E |
+| Flood | ST-F-029 "With enough levees in the right places I can keep the city dry, even in extreme rain." (F; first person) | a4p5, a5p2, a5p5 | E, but setting it up takes many levees |
+| Lab | ST-F-035 "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off." (truth unknown in G1; the Lab reveal is approved) | Lab a3p2 | computable `pavementStanding > farmStanding` |
+| Lab | ST-F-043 "Rain makes a river rise only when it falls straight into the river." (misconception; G1 unknown) | Lab a2p5 | computable `bankRainInRiver > 0` |
+| Lab | ST-F-044 "Water under the ground sits in big underground lakes…" (misconception; G1 unknown) | Lab a2p5 | computable (water-table-at-surface) |
+| Wildfire | ST-W-011 (T, spark at bottom vs top), ST-W-012/013/014/015 (F, via 011) | a2p5 (and a2p3, a2p4, a3p3…a5p5 offer all) | **no claim-specific reader** (OD9 generic moment only) |
+| Wildfire | ST-W-016 (T, grass vs forest), ST-W-018 (F, 3 vegetation zones) | a3p2 (and most pages) | none claim-specific |
+| Wildfire | ST-W-001 (T, drought zones), ST-W-003 (F, via 011) | a2p3 onward | none claim-specific |
+| Wildfire | ST-W-039 (T, line flattens after a good move, within-run) | a4p4, a4p6, a5p5 | none claim-specific |
+| Evo | ST-E-023 (T), ST-E-022 (F) | a4p1, a4p2 | computable |
+| Evo | ST-E-031 (T) | a6p2 | computable |
+| Evo | ST-E-035 (T) | a7p1, a7p2 | computable |
+| Evo | all others (G3 says `minimumRuns: 1, within-run` generically) | — | approximate (10) or no reader (the rest, incl. every a1 statement: ST-E-001, 002, 004, 005, 008) |
+| Connected Bio | none | — | no statements approved, no reveal, no reader |
+
+Notes on the table:
+- Flood's G1 truth is `true`/`false` for every flood row above except where noted.
+- The Lab rows' G1 truth is in `claims-flood.json`.
+- The evo page ids are the current provisional ones and are being renamed (plan 028 §8).
+
+## A4. Existing first-encounter scaffolds, and the decisions that shaped triads
+
+**Scaffolds that already exist:**
+- **First-run nudge.**
+  - Flood R-first-run is a wordless point at Start at the first act (D9).
+  - Evo R-er-first-run is on `er-nudges`, with draft W17-first-run.
+- **Opening.**
+  - The pre-simulation opening is plan 010 C11, behind a switch (ruling S8, plan 007:360-364).
+  - The flood context deck is `context=1`.
+  - Evo's decks are rebuilt per real activity (plan 028:170, 206-208).
+- **Tours.**
+  - Wordless page tours: `tour=1`, flood only, after the deck.
+  - Affordance tours: G14, approved 27/27.
+- **Ladder and fade.**
+  - `apps/activity/src/engine/ladder/`: "glance, indicate, … ask, tell".
+  - Fade of pushed cards: FD1, `fade=1` in flood's profile.
+- **Testing control.** The "Family dispute" button (`dispute=`, `features/dispute.ts`; plan 019 G9) poses the next triad that fits.
+- **No intro triad and no pre-run statement card exist.**
+
+**Owner rulings a redesign would touch.** Paths as given, verbatim where quoted.
+
+| Ruling | Where | What an intro triad would change |
+|---|---|---|
+| "No statement is posed before the session's first completed run (the owner, 2026-12-01)… it is not a standing product decision." (amendment 11) | `docs/plans/2026-12-01-007-feat-statements-and-idea-state-wildfire-plan.md:158`; code `causal.ts:857`; R-er-card "never before a page's first closed run" | **Not touched**: under the owner's addendum the intro triad comes after 2–3 runs. |
+| Pre-simulation introduction "we will want to experiment with this as a switch" (S8) | plan 007:360-364 | Not used: no pre-run intro. |
+| Triads must "lead to reinforcing the desired node either through confirmation or refutation" | plan 012:65-68 | The intro class has no target node. Each sign leads to its own one-run result. |
+| Same-side triads forbidden "unless it is marked as an opinion triad" | plan 012:88-90; code `pedagogy-triads.mjs:369` | The intro class is exempt; existing triads are unchanged. |
+| "triads don't absolutely have to include the claim, but often should…" | `triads-flood.json` owner_rulings | The intro class has no target. |
+| Bank free of pages; "for other sequential cases, it will likely be tied" (Q3) | `triads-flood.json` owner_rulings | Intro triads are tied to an activity's first model page. |
+| "Triads / disputes are the family mode for statements -- they don't degrade to two or one card" | plan 018:1561-1565 | Kept: intro triads always have three signs. |
+| A triad may come up wherever its TARGET may be posed; a rival opens off-page (answer 1) | plan 018:1684-1698 | Intro rule: every sign must be one-run workable on the page. |
+| Triad "never raised during a run"; at a pause past the peak like a card; ahead of a plain card (SC1) | plan 018:1786-1787; `flood-scheduler.ts:105-114` | Kept for intro triads. |
+| Each triad once per student | plan 018:1592-1597 | Kept. |
+| "Can't test" only for ST-W-046 and ST-F-024 (ruling 19) | `docs/completion/OWNER-RULINGS-2026-12-04.md:26` | Intro triads hold no opinion sign. |
+| Mechanism rule | `triads-flood.json` owner_rulings; `pedagogy-triads.mjs:326-342` | Kept. |
+| Evo: target + rival + companion; everything PROPOSED | plan 023:839-846; `checkEvoTriads` | The intro class is exempt from the shape; still PROPOSED on evo. |
+| Plan 028 §8f: "pose an easy 'intro triad' very early … statements one-run workable, three true statements allowed" | plan 028:289-296 | This document. |
+| "R6. Hazbot and the page never save, remove, attach or detach on the student's behalf." | `docs/brainstorms/2026-11-30-saved-runs-requirements.md:67` | Kept. The student saves and attaches; Hazbot only points. |
+| "R21. The first slice adds no policy rows, no prompts and no Hazbot behaviour that reacts to saves or attachments." Restated in plan 005: "Nothing reacts to a save or an attachment (R6, R21, amendment 73): no policy row, prompt, elicitation, ladder target or Hazbot behaviour reads one" | requirements `:125-126`; `docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md:263-265`; code comments `features/saved-runs.ts:13-15`, `main.ts:262-264`, `:374-375` | **Changed by the owner's addendum.** A save nudge and an intro triad chosen by the saved run both react to the record of runs and saves. R21 was scoped to "the first slice"; the code comments state it as standing, so they must be updated with the change. |
+
+## A5. Runs, saves, and evaluating a saved run (for the owner's addendum)
+
+### A5.1 Nudges toward runs today, and whether any counts runs
+
+| Family | Rows | Counts runs? |
+|---|---|---|
+| Flood | R-first-run (P0): a wordless point at Start at the visit's first act, only when no run was ever started on the page (`engine/external/flood-situations.ts:31-33`, code `:786-791`). R-slider (S1): a run cut before the peak (`:27-30`). R-suggest (S2): a run closed with no seen-enough moment for the last-answered claim (`:18-22`). R-display (S4) (`:23-26`). R-question (OQ): a run started on the open page with no question (`:214-226`). | **No.** Only "no run ever on the page" (`runEver`, `:791`). |
+| Wildfire | Causal rows in `engine/policy/causal.ts`: row 1 "spark placed before the first completed run, thinking box empty, not yet invited" (`:246`); "third run in a row with exactly the same setup" (`:408`); fair-test and graph rows (`:270-469`). | One row counts *identical* consecutive runs (`:408`). Nothing counts runs toward a goal. |
+| Lab | R-lab-card, R-lab-tour, R-co-model-tab, R-co-link (`curricula/geo-flood-678/situations.ts:144-168`). | No. |
+| Evo | Main: R-er-card only (`curricula/evolution-readiness/situations.ts:14-20`). `er-nudges`: R-er-first-run (first act, no `ModelStarted` on the page), R-er-control (a run closed and the page's control never changed), R-er-suggest, R-er-display, R-er-revisit, R-er-question (`/Users/chaddorsey/.hazbot-worktrees/er-nudges/apps/activity/src/curricula/evolution-readiness/situations.ts:77-82`; `028-SI.md:22-29`). | No. |
+| Connected Bio | None. | — |
+
+### A5.2 How a run is saved
+
+- **Saving is the student's act only.**
+  - `apps/activity/src/features/saved-runs.ts:7-15`: "Save this run" works "while a run is running or paused, and after it ends **until the next run starts or the page changes**". "Save this moment" works while paused. "Neither Hazbot nor the page saves or removes anything, and nothing reacts to a save."
+  - A save appends a `saved` entry (`packages/contracts/src/evidence.ts:814-830`): `item` (`run:<sessionId>:<startedSeq>` or `moment:<sessionId>:<startedSeq>:<pausedSeq>`, `evidence/saved.ts:47-49`), `startedSeq`, `pausedSeq`, `page`, `pieces` (picture, end state, replay), `reproducible`, and optionally `sim` (companion runs, L3).
+  - Remove appends `unsaved`.
+- **Where the shelf is:**
+  - **Wildfire:** with its engine (`main.ts:265-289`).
+  - **Flood, the Lab and evo:** pages without an engine whose adapter declares `runRecord` and `runPhase`, once "our column" exists, i.e. `statements=1` or the words box (`main.ts:368-389`). `mountFloodStatement` sets `dataset.statements = "flood"` for every curriculum it mounts (`features/flood-statement.ts:709`). The adapters that declare `runRecord` are flood, Lab, evo and wildfire (`apps/activity/src/sims/*/adapter.ts`).
+  - **With `notebook=1`** (flood's profile, `defaults.ts:97`): the shelf moves into the notebook's Runs tab. Its save row ("Save this run") moves to the notebook footer, "shown under BOTH tabs" (`features/notebook.ts:14-19`).
+  - Companion (Lab) runs join flood's shelf (`main.ts:386-388`).
+  - **Connected Bio:** no adapter `runRecord` was found; not checked further.
+- **The only save reminder today** is the page-change control's status line: "Once you go to the next page, this run can no longer be saved." (`features/page-change.ts:81-83`, `:177-183`, fed by `savedRuns.unsavedEndedRun()`, `main.ts:285`). It does not block the page change, and Hazbot does not point.
+- **No page anchor for the save control exists.** `features/page-anchors.ts:37-38` has `page:question` and `page:notebook` only. A wordless point at "Save this run" needs one new anchor row there.
+
+### A5.3 Can a claim reader be evaluated against an already-saved run at pose time?
+
+A saved item names its run by `startedSeq` (and `pausedSeq` for a moment). Each family's facts are pure folds over
+the record, so a pose-time check is "fold the record, keep the pieces whose run is the saved run".
+
+| Family | Reader | Keyed by | Pose-time check |
+|---|---|---|---|
+| Flood | `deriveSeenEnough(entries, page, map)` (`apps/activity/src/claims/seen-enough-moments.ts:109`) → moments with `claim`, `condition`, `startedSeq` (`packages/contracts/src/sims/flood-seen-enough.ts:44-56`) | `startedSeq` | Direct match with `saved.startedSeq`. Needs the time-course entries `facts=1`/`tiers=1` write (implied by `situations=1`). For a saved *moment*, count only reads at or before `pausedSeq`. Cost: one fold per pose, linear in the record; no access to the simulation. |
+| Lab | Lab seen-enough moments from `time-course` entries with `sim: "lab"` (`features/lab-facts.ts` via `main.ts:348-351`; rules `packages/contracts/src/sims/lab-facts.ts:106-114`; fold `sims/lab/facts/fold.ts:85`) | the run's `startedSeq` | Same as flood. A companion run's `saved` entry carries `sim: "lab"`. |
+| Evo | `deriveErShown(entries)` (er-nudges `sims/evolution-readiness/facts/shown.ts:406`) → `ErShownPiece { claim, page, run, seqs }` (`:40-48`) | the run's ordinal `run`, not `startedSeq` | Needs a join from ordinal to `startedSeq` through the same fold's runs (`facts/runs.ts`). This is a small pure helper. Only 4 claims are computable; 10 are approximate. |
+| Wildfire | No claim-specific reader. The OD9 moment is one generic condition (`sims/wildfire-model/facts/index.ts:14-30`). The saved item's end state (K8, `saved-runs.ts` header) and the logged outcome (per-zone `burnRates`, burned acres) hold what a reader would need. | — | Not possible until readers are written (B7 unit U8). |
+| Connected Bio | None. | — | Not possible. |
+
+**Truth direction.** A flood moment says the run has *shown enough* of a claim, not which way. For a true claim, a
+moment means the run supports it. For a misconception read through its counterpart (`seeCounterpart`), the same
+moment means the run discounts it. Evo's "shown" pieces are written per claim and include "evidence against" pieces
+(ST-E-018, ST-E-022).
+
+### A5.4 Is triad selection static or dynamic today?
+
+- **The composition is static.** Every triad is an authored triple (A1).
+- **The selection is record-filtered but order-fixed**, always "the first that fits" in authored order:
+  - flood R-triad: `ts[0]` of the triads targeting the card's claim that fit (`flood-situations.ts:621-627`); route steps fixed to TR-F-03, then TR-F-16 (`:196`, `:636-641`);
+  - wildfire `decideTriad`: first in table order (`causal.ts:1053-1057`);
+  - the dispute button: the next that fits, in bank order (plan 019 G9).
+- **Filters:** retired, `fits` (family size, signs in the table, target on the page), once per student (`triadsShown`), path position P2/P3.
+- No filter reads run *content* or saved runs. Choosing a row by "contains a statement the saved run supports" is new, but it is the same shape as today's filters: a predicate over the record, applied to authored rows in order.
+
+---
+
+# PART B — PROPOSAL (not approved; the owner decides)
+
+## B1. The class: "intro triad"
+
+**Definition.** Three statements, put up together by three siblings on the first model page of an activity, after the
+student's 2–3 runs and a saved run (B3), before any ordinary triad. Each statement is "obvious" and settled, for or against, by ONE ordinary run of that page, read
+by a computable reader. No sign is privileged: there is no target and no stances. Any truth mix is allowed, including
+three true. The pick is the start of a guided test, not a dispute.
+
+**Composition rules.** Each is checkable by a script with no judgment. IT = intro triad.
+
+| # | Rule | How the check reads it |
+|---|---|---|
+| IT1 | Exactly three signs, three different statement ids | array length, Set size |
+| IT2 | Every sign is a statement in the curriculum's statement table (approved; on evo, in `EVO_PROPOSED_STATEMENTS` while evo is a draft): no `PROP-*` | membership in the generated table |
+| IT3 | Every sign is a G1 claim record with `trueInModel` exactly `true` or `false`: not `unknown`, not an "about" statement, not `not-testable` | `claims-<sim>.json` |
+| IT4 | One run: the sign's reveal entry (after following `seeCounterpart`) has `comparison` `within-run` and `minimumRuns` 1, or (wildfire) `zones-or-runs` with `minimumRuns` ≤ 3 | `reveal-<sim>.json` / `reveal-lab.json` |
+| IT5 | Offered in full on the page: `availableOn` lists the posing page with `offers: "all"` | same |
+| IT6 | A computable reader exists for the sign on that sim | the reader table of B2 (`readerStatus === "computable"`) |
+| IT7 | Mechanism rule as today (`refutable` or `shown`) | reuse `checkTriads` lines 326-342 |
+| IT8 | No first person on the sign (sign wording where needed) | reuse `firstPersonIn` |
+| IT9 | Short: ≤ `EVO_SIGN_BAR.maxWords` words on the sign (applied to every family), and the measured sign fit (`sign-length.statements.json`) is not "too long" | word count, existing snapshot |
+| IT10 | Not all false (see owner question Q1) | truth values |
+| IT11 | At most one sign needs a setting change from the page's defaults (`vary` non-empty) | reveal `vary` |
+| IT12 | At least one sign is TRUE and settled by a run with the page's default settings (`vary` empty), so an ordinary saved run can support it (the owner's addendum: "at least one statement that can be supported by the run they have already saved") | truth + reveal `vary` |
+
+"Reading level" is left out as a check. No measure in the repo is objective, so IT9 stands in for it.
+
+## B2. Data-model change (smallest that works for every family)
+
+**Recommended: a new authored file, generated table and curriculum member.**
+- **Authored.** `docs/pedagogy/store/authored/intro-triads.json`, one file for all curricula, keyed by curriculum id. Rows are `{ id: "IT-<F|W|E|L|C>-nn", activity: "a1", signs: ["ST-…","ST-…","ST-…"], why: "…", status: "PROPOSED" | "APPROVED", approval? }`.
+  - `activity`, not a page id, so the row survives evo's page renaming (plan 028 §8). The page is chosen by the rule in B3.
+  - The file never copies wording, as with the triad bank.
+- **Reader table.** A small authored or derived map `readerStatus` per sim and statement: `computable | approximate | none`.
+  - Flood: computable where `reveal-flood.json` has `seenEnough`.
+  - Lab: computable where `LAB` seen-enough rules exist (`packages/contracts/src/sims/lab-facts.ts:106-114`).
+  - Evo: from er-nudges `028-CR.md` (4 computable).
+  - Wildfire: none today.
+- **Check.** `scripts/pedagogy-intro-triads.mjs --check` implements IT1–IT11. It is one new line in `scripts/pedagogy-check.mjs`.
+- **Generator.** `scripts/pedagogy-intro-triads-table.mjs` writes `packages/contracts/src/statements/intro-triads.ts` with `IntroTriadRow { id; curriculum; activity; signs: readonly string[] }`.
+- **Contracts.** A new member **K18 `introTriads?: readonly IntroTriadRow[]`** on `Curriculum` (`packages/contracts/src/curriculum.ts`), added to `CURRICULUM_MEMBERS` and the capability table (`apps/activity/src/curricula/capabilities.ts`). Being a member lets it be listed in `drafts`, which is how evo, the Lab and wildfire keep proposed content off without `drafts=1`.
+
+**Untouched:**
+- `triads-*.json`, `TriadRow`, `FLOOD_TRIADS` / `WILDFIRE_TRIADS` / `EVO_TRIADS` / `LAB_TRIADS`;
+- `checkTriads`, `checkEvoTriads`;
+- R-triad, `decideTriad`, the claim paths, the menu, `untestableTriadsOf`.
+
+**No existing check needs to learn the new class**, because intro triads are never in the `triads` arrays. The
+disagree rule (`pedagogy-triads.mjs:369-370`) and evo's shape rules (`:766-768`) keep guarding disputes.
+
+**Answer and feedback logic when no sign is "the false one".** No such logic exists (A1.3). The card never judges,
+and the pick's support intent is `rival`/`compare` by node kind. Nothing at run time changes.
+
+**Rejected options:**
+- **(R1) `kind: "intro"` inside the existing `triads` arrays.** Every consumer would need an exclusion: `decideTriad`, R-triad (`flood-situations.ts:621`), `flood.ts:635`, `flood-scheduler.ts:728`, the dispute button, the claim-paths generator, `untestableTriadsOf`, and `checkTriads`' target/stance/disagree rules. Missing one exposes an all-true triad as a dispute.
+- **(R2) Relaxing the disagree rule globally.** This loses the plan 012 guarantee for disputes, which the owner set.
+- **(R3) Keying rows by page id.** Evo's ids are being renamed (plan 028 §8). Wildfire and flood page ids are stable, but one keying rule for all families is simpler.
+- **(R4) Putting `introTriads` inside `CurriculumStatements`, as er-fixes put `triadTable`.** It could not then be listed in `drafts` separately from the statements.
+
+## B3. The sequence and the posing rule (one rule, every family)
+
+The owner's addendum governs. Each family gets the same four steps, on the **anchor page**: the first model page of
+each activity, i.e. the first page in the curriculum's `pageOrder` whose activity is the row's `activity` (read as
+K16 `questions.pages` already reads activities) and on which at least one approved intro row passes IT5.
+
+### B3.1 Step 1: get to 2–3 runs (row `R-intro-runs`, family-neutral)
+
+- **When.** At a run's close on the anchor page (flood: `run-ended`/`run-cut` once its series is in; evo:
+  `er-run-closed`; Lab: span close; wildfire: `SimulationEnded`/cut), when:
+  - the page's closed runs this activity are fewer than **N** (owner's Q2; recommend N = 2 before the save nudge may
+    fire, 3 as the cap);
+  - no intro triad of this activity has been shown.
+- **What.** A wordless point at Start. It reuses the `offer-first-run` point R-first-run makes (`start-stop-button`),
+  or on evo the page control of R-er-control when that control was never changed. A different setting gives the
+  reader more to find.
+- **Limits.** Dropped if the student starts a run first (`dropWhen: run-started`, as R-first-run). Priority 6, as
+  R-first-run. It counts against the run's moves, not its card.
+- **Run 1 is already covered** by R-first-run (flood) and R-er-first-run (evo, er-nudges). **Missing:** wildfire's row 1
+  only invites the thinking box, and the Lab has no first-run row. R-intro-runs at "zero closed runs, first act" gives
+  them one.
+
+### B3.2 Step 2: the save nudge (row `R-intro-save`, family-neutral)
+
+- **When.** At a run's close on the anchor page, inside the save window (before the next Start: `saved-runs.ts:8-10`),
+  when:
+  - (a) the page has at least N−1 closed runs, counting this one (recommend: from the 2nd run);
+  - (b) the student has saved nothing from this page in this activity;
+  - (c) **the closing run supports** (A5.3: a computable reader's piece on this run) at least one statement that is a
+    **true** sign of an approved intro row for this page. A discounted false sign counts only if Q1 allows
+    "support" to mean "discount".
+- **What.** A wordless point at the save control. The new anchor is `page:save-run` in `features/page-anchors.ts`,
+  the notebook footer's "Save this run" (`notebook.ts:17-19`) or the shelf's.
+- **Limits.**
+  - Dropped when the student saves or starts a run.
+  - Once per run, at most twice per activity.
+  - Priority 5: ahead of R-intro-runs, behind cards.
+  - It is a move, not a card.
+- **If no run shows an eligible statement by run N (the cap)**, choose among:
+  - **(i, recommended)** nudge one more run (R-intro-runs once more), then, after run N+1, nudge a save of the latest
+    run anyway;
+  - (ii) nudge the save at run N whatever it shows;
+  - (iii) never nudge, and wait for an unprompted save.
+
+  "Ideally a run that will support a statement" is what (c) steers.
+
+### B3.3 Step 3: pose the intro triad, chosen by the saved run
+
+- **When.** At the first quiet moment (D4 `quietMs`) after a `saved` entry for a run of the anchor page, with no run
+  open. That is the next pause-past-the-peak or close if the student restarted at once. Never during a run (kept from
+  plan 018 T8/SC1). Also offered on a later visit to the page if it was never posed.
+- **Which row** (pose-time selection, `selectIntroTriad(entries, page, rows)`, pure):
+  1. Take the approved rows for this activity, in authored order, that pass IT5 on the page and were never shown.
+  2. Keep those with at least one sign the **most recent saved run** of the page supports (A5.3). Prefer a row where
+     that sign is true. Among equals, authored order.
+  3. If none qualifies with the latest save, try the student's other saved runs of the page, newest first.
+  4. If still none (the student saved an unhelpful run despite step 2):
+     - **(i, recommended)** pose the first row anyway. Each sign is one-run workable, so the pick leads to "run it
+       once and save it", the B4 path for an unsupported pick;
+     - (ii) hold the triad and nudge one more run and save;
+     - (iii) skip the activity.
+- **What is recorded.** The `support` names `decisionKey "intro:<row>:<saved item>"`, so the record says which saved run
+  chose the row.
+- **Budget.** The triad is the run's one card (it takes the place of that run's R-card / R-er-card / statement row),
+  ranked as triads are (1.5).
+- **Recurrence.** Once per activity, never again for that activity. Fade: skip an activity's intro sequence once the
+  student has twice, unprompted, cited a saved run in an Agree/Disagree (checkable from `statement` entries whose
+  `evidence` names a run that has a `saved` entry).
+- **Hand-off.** The intro triad's statements count as posed (`causal.ts:896`'s rule; flood's `once`). Ordinary
+  triads take over from the next page.
+- **Amendment 11** ("no statement before the first completed run") **is no longer touched**: 2–3 runs precede the
+  triad. The earlier pre-run options of this document (pose on arrival; pose at first act) are **rejected by the
+  owner's addendum**.
+
+### B3.4 Where it lives
+
+- Steps 1–2 are **rows**, raised by each family's existing scheduler:
+  - flood: candidate kinds beside R-resource/R-triad/R-prove, `flood-situations.ts:228-237` pattern;
+  - Lab: `lab-situations`;
+  - evo: `ER_SITUATION_ROWS`, on the er-nudges reader;
+  - wildfire: no situations in its profile (`defaults.ts:125-126`), so a small mounted feature reading the same pure
+    predicates.
+- The **predicates are shared and pure**, in `apps/activity/src/features/intro-sequence.ts`:
+  - `closedRunsOn(entries, page)`;
+  - `savedFrom(entries, page)`;
+  - `supportsOf(entries, startedSeq, pausedSeq) -> statement ids` (a per-family reader port: flood `deriveSeenEnough`,
+    Lab fold, evo `deriveErShown` plus the ordinal join, wildfire U8);
+  - `selectIntroTriad`.
+- Posing uses the page's triad poser (`createTriadPoser`, `statement-family.ts:309`). The intro row is adapted as
+  `TriadLike { id, retired: false, target: <the supported sign>, signs }`. Using the supported sign as `target`
+  passes the poser's page rule.
+- The switch is `intro=1`, which needs `family=` (≥3 siblings), `triads=1`, and a shelf (A5.2).
+- **Rejected:**
+  - one generic situations row for every family (wildfire has no scheduler in its profile);
+  - composing triads freely from an eligible pool at pose time (every triple would need owner review; authored rows
+    plus dynamic *selection* give the needed flexibility).
+
+## B4. The first-encounter walk-through (ending with the saved run attached)
+
+1. **Runs 1–3.**
+   - The deck and tour play.
+   - R-first-run points at Start.
+   - Run 1 closes, and R-intro-runs points at Start (or at an unchanged control).
+   - Run 2 closes. Its reader shows, say, ST-F-032 (flood, condition C: water stays after the rain).
+2. **Save.** R-intro-save points at "Save this run" while the window is open. The student saves: a `saved` entry,
+   item `run:<s>:<startedSeq of run 2>`. The new card's note field opens (plan 019 N1, existing).
+3. **Pose.** At the next quiet moment, `selectIntroTriad` picks the first row containing ST-F-032, e.g. IF-1
+   (ST-F-001, ST-F-002, ST-F-032). Three siblings put it up (existing poser), and the decision key names the saved
+   item.
+4. **Pick.**
+   - **The student picks a sign the saved run supports** (ST-F-032). The card opens. Agree's picker ("Which run is
+     your evidence?") lists the completed runs, including run 2 (statement card, C10). **Missing:** a wordless point
+     at run 2's option, or at its shelf card. That is a new point target or a pre-selected option; the owner's call.
+     The student agrees, citing run 2. "Why?" follows (`ask=1`).
+   - **The student picks a sign the saved run does not settle** (e.g. ST-F-002): Wonder or "I haven't seen it yet",
+     then R-first-run-style point at Start, run, then R-revisit (I4, priority 1) beside the new run, cite, and a save
+     nudge for that run.
+5. **Attach.**
+   - With claim cards (`notebook=1`), the answered card offers "Test this" (`evidence/claims.ts:290-328`). The
+     student's own statement then takes the saved run by `claim-attached` (CL1). This is the existing attach path,
+     ending with the run they saved in step 2 attached.
+   - **Missing:**
+     - evo: `TEST_FROM_IDS` (`claims.ts:299`) is flood and wildfire only;
+     - wildfire: the notebook is not in its profile, and its revisit is debug-only (`statement.ts:1245-1248`);
+     - Lab: no revisit row.
+6. **No verdict anywhere** (existing rule; Q4).
+
+
+## B5. Candidate intro triads per family (existing statements first)
+
+Every row below must pass IT1–IT11 before it is proposed. "Fails ITn" means it needs work first. Truth is from G1.
+
+**Flood (geo-flood-678).** Readers are computable (seen-enough B/C/E). These are the strongest candidates.
+- **IF-1, activity a1 (a1p7):** ST-F-001 (T) · ST-F-002 (F, sign wording SW-F-002) · ST-F-032 (T). One heavy/long storm (the page's prescribed run) settles all three: B for 001/002, C for 032.
+- **IF-2, all true, a1 (a1p7):** ST-F-001 (T) · ST-F-032 (T) · ST-F-033 (T, mechanism `shown`). Same single run. ST-F-033's table `pages` are a3p4/a5p2, but its reveal offers all on a1p7. IT5 reads the reveal, not the table's pages, as ordinary rivals already do (answer 1 of 2026-12-06).
+- **IF-3, activity a3 (a3p4):** ST-F-033 (T) · ST-F-017 (F, via 033) · ST-F-032 (T). Roads cut off while buildings stay dry; one run.
+- **a2 (a2p1):** ST-F-032 · ST-F-009 · ST-F-001 also passes, but 032 and 009 are direct opposites. The owner may prefer that, or may not.
+- **a4/a5:** no strong candidate. Levee and future-map claims need 2+ runs, and ST-F-029 is first person and needs many levees.
+
+**Wildfire (wildfire-830).** **Every candidate fails IT6** until claim-specific readers exist (OD9's moment is generic). The logged outcome has per-zone `burnRates` and burned acres (`facts/index.ts:18-22`), so a two-zone comparison reader is plausible. Building it is unit U8.
+- **IW-1, a2p5:** ST-W-011 (T) · ST-W-012 (F) · ST-W-013 (F). These are exactly TR-W-04's signs: one run with two zones (spark bottom, spark top) settles all three. TR-W-04 is the closest thing to an intro triad that exists today.
+- **IW-2, a3p2:** ST-W-016 (T, grass vs forest) · ST-W-018 (F, three vegetation zones) · ST-W-001 (T, two drought zones). One run with up to three zones; IT11 allows one setting change.
+- **IW-3, a2p3 (wildfire's first model page):** ST-W-001 (T) · ST-W-003 (F, via ST-W-011) · ST-W-016 (T). Each is a two-zone run, but three different setups, so it fails "one run" for the triad as a whole. Prefer IW-1/IW-2, or a new a2p3 statement.
+
+**Evolution Readiness.** Only ST-E-022, 023, 031 and 035 are computable, and no page has three. All evo statements are PROPOSED.
+- **IE-1, activity a4 (first model page):** ST-E-023 (T) · ST-E-022 (F) · ST-E-024 (T). This is TR-E-13's signs. **Fails IT6** on ST-E-024 (approximate).
+- **IE-2, activity a7:** ST-E-035 (T) · ST-E-033 (T) · ST-E-034 (F). **Fails IT6** on 033 and 034 (no reader).
+- **Activity a1 (where a student starts):** ST-E-001 (T) · ST-E-002 (T) · ST-E-004 (F) are "obvious" and `within-run` in G3, but **no reader exists**. The run state holds no place (`028-CR.md:44-52`), so whether a per-box reader is computable at all is an open engineering question.
+- **What evo needs:** computable readers for a1's statements, or a1 statements whose result is a whole-field count. *Illustration of the kind only:* a statement about whether any plant makes flowers in a run.
+
+**Lab face (sim `lab`, pages a2p5 and a3p2).** Readers are computable. Statements are missing.
+- **a2p5:** ST-F-043 (misconception) and ST-F-044 (misconception) are computable from one run. ST-F-034 is a single-read reader, but G1 truth is `unknown` (**fails IT3**). It needs a **true** one-run statement, e.g. the true counterpart GAP-F-20 already named in `triads-flood.json` `noTriad` for ST-F-043.
+- **a3p2:** only ST-F-035 is a statement of the page, and its G1 truth is `unknown` (**fails IT3** unless the owner accepts the Lab reveal as settling it). It needs two more one-run statements about the same view (pavement vs farmland).
+
+**Connected Bio.** No candidates: no statement is approved, and there is no reveal, reader, claim map or family wiring. It needs, in order:
+1. owner approval of statements (OD12);
+2. reveal entries;
+3. readers;
+4. a curriculum statements member.
+
+The kind of statement needed is one whose result one run of the spaces sim shows on screen. The intro rule itself would need no change.
+
+## B6. Shared code vs per-family data
+
+- **Shared:**
+  - the IT check and table generator;
+  - `IntroTriadRow` and K18;
+  - `features/intro-sequence.ts`: the pure predicates `closedRunsOn`, `savedFrom`, `supportsOf` (port), `selectIntroTriad`, the fade reading, and the `intro=1` switch;
+  - the row definitions R-intro-runs and R-intro-save (one shape; each family's scheduler raises them);
+  - the page anchor `page:save-run` (`features/page-anchors.ts`);
+  - the `TriadLike` adapter into `createTriadPoser`.
+- **Per family:**
+  - the rows in `intro-triads.json`;
+  - the reader-status entries;
+  - the readers themselves (wildfire, evo, Connected Bio need new ones), and each family's `supportsOf` port (flood `deriveSeenEnough`; Lab fold; evo `deriveErShown` plus the ordinal→`startedSeq` join);
+  - where R-intro-runs and R-intro-save are raised (flood situations, Lab situations, evo ER rows, a small wildfire mount);
+  - which mount passes the poser (flood, Lab and evo through `mountFloodStatement`; wildfire through `features/statement.ts`);
+  - the revisit row for step 4 (wildfire and Lab missing).
+- **Also shared, and not the intro feature, but needed for evo:** generalise the flood-hard-wired places listed in A2.2 and `TEST_FROM_IDS` to read the curriculum's tables. The er-fixes `triadTable` change is the first of these.
+
+## B7. Units (each small enough for a cheaper model)
+
+Each unit is checkable without judgment. U1–U6 change no behaviour without `intro=1`. The replay hashes and existing e2e must stay byte-identical.
+
+| Unit | Goal | Files | Done when |
+|---|---|---|---|
+| U1 | Contracts: `IntroTriadRow`, K18 `introTriads` member | `packages/contracts/src/statements/intro-triads.ts` (type + empty tables), `curriculum.ts`, `apps/activity/src/curricula/capabilities.ts` | `npx vitest run src/curricula` passes; `tsc -b` exits 0; capability table lists `introTriads` for every curriculum as absent |
+| U2 | Reader-status table | `docs/pedagogy/store/authored/reader-status.json` (or derived in the script) | a test asserts the computable sets exactly: flood = ids with `seenEnough` in `reveal-flood.json`; Lab = {ST-F-034, 035, 043, 044}; evo = {ST-E-022, 023, 031, 035}; wildfire = {} |
+| U3 | Check IT1–IT11 | `scripts/pedagogy-intro-triads.mjs`, `.test.mjs`, one line in `pedagogy-check.mjs` | fixtures: IF-1 passes, IF-2 (all true) passes, an all-false row fails IT10, a row with ST-F-008 fails IT4, with ST-F-004 fails IT3, with a `PROP-*` fails IT2, with ST-W-011 fails IT6; `node scripts/pedagogy-check.mjs` exits 0 on HEAD data |
+| U4 | Generator | `scripts/pedagogy-intro-triads-table.mjs` | two runs give identical bytes; refuses (exit 1) any row failing U3 |
+| U5 | Poser takes intro rows | `features/statement-family.ts` (adapter only) | unit test: posing IF-1 on a1p7 dispatches one `showSigns` with ideas [ST-F-001, ST-F-002, ST-F-032] in order; `triadsShown` over the intro table finds it; existing `flood-triads.test.ts` passes unedited |
+| U6 | Shared predicates | `features/intro-sequence.ts`, `.test.ts` | pure tests on recorded fixtures: `closedRunsOn` counts closed runs per page; `savedFrom` returns the page's `saved` items minus `unsaved`; flood `supportsOf(entries, startedSeq)` returns ST-F-032 for a fixture run that passed condition C and [] for a run cut before the rain ended; for a saved *moment* only reads ≤ `pausedSeq` count; `selectIntroTriad` returns the first approved row holding a supported true sign, else (fallback i) the first row, and never a row already shown |
+| U7 | Rows R-intro-runs, R-intro-save + anchor | flood `engine/external/flood-situations.ts` (candidate rows beside R-triad, not in FLOOD_SITUATION_ROWS), `flood-scheduler.ts` ordering, `features/page-anchors.ts` | scheduler tests: after run 1 closes with no save, R-intro-runs is raised and dropped by a Start; after run 2 closes showing ST-F-032 and nothing saved, R-intro-save points at `page:save-run`; dropped by a `saved` entry; never raised without `intro=1` (E2/H2 harness output byte-identical) |
+| U8 | Pose after the save | `features/intro-sequence.ts` mount, `features/flood-statement.ts` (poser gets intro rows) | test: a `saved` entry for run 2 then a quiet interval with no run open → one `showSigns` with IF-1's ideas, support `decisionKey` `intro:IF-1:run:<s>:<seq>`; not during a run; not twice; without `intro=1` nothing |
+| U9 | Lab and evo ports + rows | Lab situations, evo ER rows (on the er-nudges base), evo ordinal join | per family, the U7/U8 tests' equivalents on one fixture; evo behind `drafts=1` |
+| U10a | Wildfire readers + mount | `sims/wildfire-model/facts/` readers for ST-W-011, 016, 018 from per-zone outcome; small wildfire mount for the two rows | reader tests on recorded outcomes (true when the bottom-spark zone's burned acres exceed the top's at the read, false otherwise); U2's wildfire set becomes {ST-W-011, 016, 018}; the wildfire replay sha1 unchanged without `intro=1` |
+| U10b | Follow-through | `TEST_FROM_IDS` from the curriculum (`evidence/claims.ts:299`); R-revisit for an unsupported intro pick | evo `planTestClaim` accepts an evo id; flood test: intro pick of a statement the saved run did not show, then a run, then that run's card is R-revisit for the picked id |
+| U11 | Rows, as drafts | `intro-triads.json`: IF-1, IF-2, IF-3, IW-1, IW-2 (PROPOSED) | U3 passes; the owner's review sheet is generated |
+
+**Bail-outs (bail out and report — do not decide):**
+- any wording a student would see;
+- promoting any row to APPROVED;
+- adding `intro=1` to a defaults profile;
+- choosing N, the save fallback, or the pre-selected/pointed run in the card's picker (Q2, Q5, Q6);
+- editing the "nothing reacts to a save" comments beyond what the owner's addendum covers (R21's change is recorded here; anything wider is the owner's);
+- evo or Connected Bio readers that need new model logging;
+- any nonzero spend.
+
+## B8. Risks
+
+- **The save window is short.** It closes when the next run starts (`saved-runs.ts:8-10`). A student who restarts at once never sees R-intro-save land. Hence the fallback in B3.2.
+- **Reacting to saves** reverses a standing boundary (plan 005 R6/R21). Every comment that states it must be updated, or a later agent will "restore" it.
+- **Readers say "shown enough", not "supports".** For a true sign that is support. A run that shows a misconception's counterpart discounts it; B3.2(c) counts only true signs unless Q1 says otherwise.
+- **Budget visibility.** A posing made by a mounted feature (wildfire) is outside a scheduler. It must append a `support` so budget readers see it.
+- **Covered controls.** A sign layout may cover controls: `er-fixes` screenshot `ec-triads-2-signs.png` shows a chick covering Play (028-FX.md:46-48).
+- **Wildfire readers.** These are new interpretation code over `burnRates`. OD9 is provisional.
+- **Evo.** Few computable readers, and statements are PROPOSED. Intro triads would stay behind `drafts=1` there.
+- **"Obvious" may become trivial.** IT-rows with three true statements give nothing to discount. Q1 decides.
+
+## B9. Questions only the owner can answer (each with a recommendation)
+
+1. **Truth mix.** May an intro triad be three true? Three false? *Recommend:* any mix except all-false (IT10). At least one sign then always ends in "supported", and three-true is allowed as the direction suggests.
+2. **N, the number of runs.** The save nudge may fire from run N−1, and N is the cap before the fallback. *Recommend N = 3* (save nudge from run 2, fallback after run 3). This follows "2-3 runs" in the addendum.
+3. **How often.** Once per activity on its first model page, faded after two completed pick→run→cite cycles? *Recommend yes.*
+4. **Read-back.** After the run, should anything say what the run showed (a verdict), or stay with the student's own Agree/Disagree and "Why?" as today? *Recommend no verdict.* Keep the existing "nothing judges the reply" rule. The revisit card puts the run beside the earlier answer.
+5. **No supporting run.** If no run by N shows an eligible statement, or the student saves a run that supports none: nudge one more run and save, then pose anyway (B3.2 (i), B3.3 (i))? *Recommend yes.* Does "support" include *discounting* a false sign? *Recommend: true signs only for the save nudge; any sign for selection.*
+5b. **Budget.** Should the intro triad take the run's one card (ahead of R-card) and should R-intro-runs/R-intro-save be moves that count against the run's moves? *Recommend yes.*
+6. **Wildfire.** Build two-zone claim readers (U8) so wildfire meets IT6, or allow wildfire intro triads without a computable reader? *Recommend building readers.*
+7. **Evo.** Pose evo intro triads only behind `drafts=1` until the statements are approved, and fund readers for a1 statements? *Recommend yes to drafts; readers as a separate unit after renaming (plan 028 RN) settles.*
+8. **Lab and Connected Bio.** Write new one-run true statements for the Lab (a2p5, a3p2), and leave Connected Bio until OD12? *Recommend yes and yes.*
+9. **Wording and the picker.** Any new words, and whether the card's evidence picker points at or pre-selects the saved run, are yours. *Recommend:* a wordless point at the saved run's option; no pre-selection; no new words beyond what the owner drafts.
+11. **Reacting to saves.** Confirm that the addendum lifts plan 005's "nothing reacts to a save" (R21) for these two uses: the save nudge and the selection of the intro triad. *Recommend: lift it for those two uses only.*
+10. **Unknown-truth Lab statements.** May ST-F-034/035, whose G1 truth is unknown but whose Lab reveals you approved, be intro signs? *Recommend no*, until G1 records a truth.
+
+## Start here (for the agent who builds it)
+
+Read this document first, then:
+- `scripts/pedagogy-triads.mjs` (the rules being kept);
+- `apps/activity/src/features/statement-family.ts:170-330` (the poser);
+- `apps/activity/src/engine/external/flood-situations.ts:169-196` (R-triad);
+- plan 028 §8f.
+
+Begin with U1 only after the owner has answered B9 Q1, Q2, Q3, Q5 and Q11. Where this document and a later owner ruling differ, the
+ruling wins.
+
+## Owner's answers (2026-12-10, about 22:00 EST, in chat)
+
+The orchestrator put five of B9's questions to the owner with the recommendations above: Q1 truth mix (three true
+allowed, all-false not), Q2 N (save nudge from run 2, fallback after run 3), Q3 how often (once per activity on its
+first model page, fading after two unprompted cite cycles), Q5 no supporting run (one more run and save, then pose
+anyway), Q11 lifting "nothing reacts to a save" for the save nudge and the intro triad's selection only. The owner
+answered, verbatim: **"Yes to all five intro triad recommendations"**. So those five are decided as recommended;
+they are no longer bail-outs.
+
+Not put to the owner, so still open: Q4, Q5's second half (does "support" include discounting a false sign), Q5b,
+Q6, Q7, Q8, Q9, Q10. Until the owner answers, the build takes each recommendation as a default that a switch or one
+constant can change, and records it as the orchestrator's default, not the owner's ruling. No student-facing words
+are written by the build; every new word is a draft row for the owner.
+
+Build order chosen by the orchestrator: the shared mechanism and flood first (U1–U8, U11's flood rows IF-1…IF-3),
+on branch `intro-triads` from `main`, behind `intro=1`, in no defaults profile. Lab, evo, wildfire readers and
+follow-through (U9, U10a, U10b) after that works and after plan 028's `er-028` has landed.
