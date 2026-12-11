@@ -49,7 +49,11 @@ describe("plan 025 SB-G: the storyboard's words", () => {
     }
   });
   // Unit SB-I (added): no storyboard row is a draft now.
-  it("no W-SB row is a draft (plan 025, after round 6)", () => {
+  // Plan 028, unit SB (named edit; was "no W-SB row is a draft", []): no flood or wildfire storyboard row is a draft; the
+  // two drafts are Evolution Readiness's view words (docs/completion/028-SB.md), read only by its provider.
+  // Plan 028, unit SB2 (named edit; was "... but Evolution Readiness's two (plan 028 SB)" and those two ids): the
+  // owner's round-3 answers approve W-SB-view-graphs and W-SB-er-moment-unit as drafted (docs/completion/028-SB2.md).
+  it("no W-SB row is a draft (plan 025 after round 6; plan 028 SB2 after round 3)", () => {
     expect(STORYBOARD_WORDS.filter((r) => r.status === "draft").map((r) => r.id)).toEqual([]);
   });
   it("approved words show without drafts=1; the reused claim words are the claim cards' rows", () => {

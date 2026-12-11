@@ -394,7 +394,7 @@ Card lines show under the central question on the question card of the deck show
 | a2p7 | card | W-FR-E-a2p7-card | Are all the babies the same? | verbatim |
 | a3p2 | card | W-FR-E-a3p2-card | Plant the seed in the flower box where you think it will grow best. | paraphrase |
 | a3p5 | card | W-FR-E-a3p5-card | How many different kinds of plants will be growing in the field after many seasons? | verbatim |
-| a5p4 | card | W-FR-E-a5p4-card | Your challenge: Spend as little as money as possible to get a field full of plants. | verbatim |
+| a5p4 | card | W-FR-E-a5p4-card | Your challenge: Spend as little money as possible to get a field full of plants. | paraphrase |
 | a6p4 | card | W-FR-E-a6p4-card | Your challenge: Keep your rabbit alive for 100 seconds. | verbatim |
 | a8p4 | card | W-FR-E-a8p4-card | What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there? | paraphrase |
 | a8p6 | card | W-FR-E-a8p6-card | Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed? | verbatim |

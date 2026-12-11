@@ -4015,28 +4015,28 @@
    "section": "intro-triads-flood",
    "choice": "approve",
    "note": null,
-   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-030-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
   },
   {
    "id": "IF-2",
    "section": "intro-triads-flood",
    "choice": "reject",
    "note": "The first statement doesn't work on Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity.",
-   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-030-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
   },
   {
    "id": "IF-3",
    "section": "intro-triads-flood",
    "choice": "approve",
    "note": null,
-   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-030-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
   },
   {
    "id": "IF-budget",
    "section": "intro-triads-flood",
    "choice": "exempt",
    "note": null,
-   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-030-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
   }
  ]
 }

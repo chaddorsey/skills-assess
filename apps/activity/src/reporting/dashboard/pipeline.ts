@@ -21,12 +21,13 @@
 // Pure: no DOM, no clock, no storage. Its output is a function of the entries and the rule set.
 
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { COUNTERCLAIM_KEY_PREFIX, rate, readRecord, type ActivityOffer, type CtRuleSet, type EvidenceItem, type Extractor, type ProfileEntry, type Rating, type RecordRead } from "@hazbot/reporting";
+import { COUNTERCLAIM_KEY_PREFIX, descriptorById, rate, readRecord, type ActivityOffer, type CtRuleSet, type EvidenceItem, type Extractor, type ProfileEntry, type Rating, type RecordRead } from "@hazbot/reporting";
 import { floodExtractor, FLOOD_SIM } from "../../sims/flooding-model/reporting/extractor";
 import { floodOffer, type FloodOfferSwitches } from "../../sims/flooding-model/reporting/offers";
 import { wildfireExtractor, WILDFIRE_SIM } from "../../sims/wildfire-model/reporting/extractor";
 import { wildfireOffer } from "../../sims/wildfire-model/reporting/offers";
 import { erExtractor, ER_SIM } from "../../sims/evolution-readiness/reporting/extractor";
+import { erOffer } from "../../sims/evolution-readiness/reporting/offers";
 
 // The one learner a browser's record stands for. Not a real learner id and not the session id (K5: there is no
 // learner id in a record; this page never maps one).
@@ -44,10 +45,32 @@ export const isDashboardSim = (s: string): s is DashboardSim => (DASHBOARD_SIMS 
 // list"): six shared descriptors now name it in `sims` (packages/reporting descriptors.ts), but no activity offer is
 // built for it, so the dashboard still weighs none of its items. Was: "no reporting descriptor is registered for this
 // simulation (packages/reporting descriptors.ts `sims`), so the rules would refuse its items".
-export const WEIGHED_SIMS: readonly DashboardSim[] = [WILDFIRE_SIM, FLOOD_SIM];
+// Plan 028, unit SB (docs/completion/028-SB.md; plan 028 section 9, "an evo dashboard offer and the per-descriptor list
+// (DB-1)"): Evolution Readiness is weighed now, through its activity offer (`offerFor` below, `erOffer`), by the six
+// descriptors the owner applied to it (DB-2) and by no other (DB-1: `erWeighable`). Was `[WILDFIRE_SIM, FLOOD_SIM]`.
+export const WEIGHED_SIMS: readonly DashboardSim[] = [WILDFIRE_SIM, FLOOD_SIM, ER_SIM];
 export const isWeighed = (sim: DashboardSim): boolean => WEIGHED_SIMS.includes(sim);
+// Plan 028, unit SB: no longer given by `offerFor` (every Evolution Readiness page now has an offer). Kept, with its
+// words, for the first version's record (docs/completion/028-DB.md) and the tests that name it.
 export const ER_NOT_WEIGHED =
-  "Evolution Readiness is not weighed yet: six shared reporting descriptors are registered for it (packages/reporting descriptors.ts `sims`), but no activity offer is built for it, so the rules weigh none of its items";
+  "Evolution Readiness is not weighed yet: shared reporting descriptors are registered for it (six in round 2, 27 more in round 3) (packages/reporting descriptors.ts `sims`), but no activity offer is built for it, so the rules weigh none of its items";
+// Plan 028, unit SB (the owner's DB-1 = "Not yet: bring me a list"): an Evolution Readiness item is weighed only when its
+// descriptor names Evolution Readiness in `sims` (the six of DB-2), or is a recorded or draft descriptor (which bear on
+// no level). Any other item the shared helpers make for it (a run pair, an opening answer, ...) is shown and NOT
+// weighed: weighing it would apply a descriptor the owner has not applied (its indicator may have an opportunity
+// through one of the six, so `rate` would count it rather than refuse it). The per-descriptor list for the owner is
+// docs/completion/028-SB-rows.json (rows DB1-*). Wildfire's and flood's items are all weighed, as before.
+// Plan 028, unit SB2: the owner applied all 27 DB1-* descriptors ("apply-as-it-is"), so their items are weighed now;
+// what is left unweighed is an item of a descriptor that still does not name Evolution Readiness (the check stays so
+// that a descriptor added later is not weighed before it is applied).
+export function erWeighable(item: EvidenceItem): boolean {
+  const d = descriptorById(item.descriptor);
+  return d === undefined || (d.sims as readonly string[]).includes(ER_SIM);
+}
+// Plan 028, unit SB2 (was "... (the owner's DB-1: a per-descriptor list first, docs/completion/028-SB-rows.json)"):
+// the list was answered in round 3.
+export const ER_UNWEIGHED_ITEM =
+  "not weighed: its descriptor is not applied to Evolution Readiness (the owner applied six in round 2, DB-2, and the 27 of the per-descriptor list in round 3, DB1-*)";
 
 const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor, [ER_SIM]: erExtractor };
 
@@ -56,11 +79,19 @@ const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: 
 // Plan 019, unit G7 (the owner's C1 (c), 2026-12-08; docs/completion/019-G7.md): likewise the words box (`facts=1`):
 // on when the record holds a `thinking` entry on that page.
 // Wildfire's offer is the replay's (the page as recorded with `engine=causal`).
-// Plan 028, unit DB: Evolution Readiness has an offer written (sims/evolution-readiness/reporting/offers.ts `erOffer`),
-// but `rate` would refuse every item under it, so the dashboard gives none: its pages take the path of a page with no
-// offer (items shown, not rated, chances not known) with `ER_NOT_WEIGHED` as the reason.
+// Plan 028, unit SB (was, unit DB: "throws ER_NOT_WEIGHED: its pages take the path of a page with no offer"):
+// Evolution Readiness's offer is the one written for its reports (sims/evolution-readiness/reporting/offers.ts
+// `erOffer`, plan 023 EC10), as wildfire's is the replay's. It needs no switch guessed from the record: `erOffer` gives
+// the notebook's thinking box on every page and the graph display where the page's model has a graph. Its possible
+// descriptors are the six registered for it (packages/reporting descriptors.ts; extractor.test.ts measures this).
+// Plan 028, unit SB2 (the owner's round-3 DB1-* rows, all "apply-as-it-is"; docs/completion/028-SB2.md): 33 descriptors
+// name Evolution Readiness now. The nine notebook descriptors' rows said applying them "also needs that guess for evo,
+// or the rules would refuse a record that has such an item", so Evolution Readiness's offer takes flood's
+// question/notebook/counterclaim guess from the record (`plan020Switches`, unchanged). A record with no question-set,
+// sub-question, claim attach/detach, claim card or counterclaim on the page (the evo test record included) gives
+// exactly `erOffer(page)`. Was `return erOffer(page);`.
 export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
-  if (sim === ER_SIM) throw new Error(ER_NOT_WEIGHED);
+  if (sim === ER_SIM) return { ...erOffer(page), ...plan020Switches(page, entries) };
   if (sim === FLOOD_SIM) return floodOffer(page, floodSwitchesOf(page, entries));
   return wildfireOffer(page);
 }
@@ -208,7 +239,8 @@ export function runLive(entries: readonly EvidenceEntry[], sim: DashboardSim, ru
     const { ratings, profile } = rate(ruleSet, {
       offers: pages.filter((p) => rated.has(p.page)).map((p) => p.offer!),
       records: reads,
-      items: items.filter((i) => rated.has(i.activity.page)),
+      // Plan 028, unit SB: for Evolution Readiness, only the items of the descriptors applied to it (`erWeighable`).
+      items: items.filter((i) => rated.has(i.activity.page) && (sim !== ER_SIM || erWeighable(i))),
     });
     return { sim, sessionId, pages, items, ratings, profile, problem: null };
   } catch (e) {

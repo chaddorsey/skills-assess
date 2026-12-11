@@ -1552,7 +1552,7 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or tall grass (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.",
+   "inferred_from": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or big grass (the chart legend's Small, Medium, Big) (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.",
    "author": "i3",
    "part_id": "TMP-i3-08"
   },

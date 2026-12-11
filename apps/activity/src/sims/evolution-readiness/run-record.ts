@@ -191,7 +191,23 @@ export function erContinues(was: ErReplayPiece, next: ErReplayPiece): boolean {
 // A step is 54.5 ms of model time at the default speed (plan 025 K13; the models' own timers count seconds the same
 // way, rabbit-controllable.coffee:135, hawk-controllable.coffee:189); in minutes.
 export const ER_MS_PER_TICK = 54.5;
-export const erTickMinutes = (record: { readonly ticks: number }): number[] => Array.from({ length: record.ticks + 1 }, (_, i) => (i * ER_MS_PER_TICK) / 60000);
+// The whole second of model time a tick ends in: floor(t * 54.5 / 1000), in integers (shell/log.js `secondOfTick`,
+// the graph history's second; the two are held equal by run-record.test.ts).
+export const erSecondOfTick = (tick: number): number => Math.floor((tick * 545) / 10000);
+// Plan 028, unit SB (docs/completion/028-SB.md; docs/handoff/025-storyboard-for-evolution-readiness.md, "Known gaps",
+// first route): the shared replay viewer counts a storyboard moment in HOURS of `tickMinutes` (features/replay.ts
+// `hourOf`), and a whole Evolution Readiness run is well under one hour of model time, so every moment was hour 0. So
+// this member's `tickMinutes` reads ONE MODEL SECOND AS ONE HOUR (60 "minutes"): the moment the viewer hands the
+// storyboard is the model second (`erSecondOfTick`), the unit of the models' own line graphs ("Time (s)") and of the
+// film's clock. The only other reader of these numbers is this member's `positionWords` (below), which converts them
+// back, so the film's "m:ss of m:ss" is unchanged. The second route (the step conversion as a member option) changes
+// the shared contract and was not taken (the brief: report it to plan 025's orchestrator first).
+// Was: `(i * ER_MS_PER_TICK) / 60000`, real minutes.
+export const ER_STORY_MINUTES_PER_SECOND = 60;
+export const erTickMinutes = (record: { readonly ticks: number }): number[] =>
+  Array.from({ length: record.ticks + 1 }, (_, i) => erSecondOfTick(i) * ER_STORY_MINUTES_PER_SECOND + (((i * 545) % 10000) / 10000) * ER_STORY_MINUTES_PER_SECOND);
+// The model milliseconds of a `tickMinutes` value (the inverse of the reading above).
+export const erMsOfStoryMinutes = (minutes: number): number => (minutes / ER_STORY_MINUTES_PER_SECOND) * 1000;
 
 // ---- The replay instance's own record ----------------------------------------------------------------------------
 
@@ -294,6 +310,10 @@ export function erPositionWords(minutesAt: number, minutesLast: number, search: 
   if (w === null) return null;
   return w.replace(/\{(time|total)\}/g, (_, k: string) => erClock((k === "time" ? minutesAt : minutesLast) * 60000));
 }
+// Plan 028, unit SB: the member's `positionWords` is handed `tickMinutes` values, which read a model second as an hour
+// (above); converted back to real model minutes here, the words are those of before.
+export const erFilmPositionWords = (storyAt: number, storyLast: number, search: string = pageSearch()): string | null =>
+  erPositionWords(erMsOfStoryMinutes(storyAt) / 60000, erMsOfStoryMinutes(storyLast) / 60000, search);
 
 const countsWords = (counts: ErReading["counts"]): string => counts.map(([name, n]) => `${n} ${name}`).join(", ");
 // A checked radio or checkbox by its id alone; an unchecked one left out; any other control "id value".
@@ -352,7 +372,8 @@ export const erRunRecord: SimRunRecord<ErRunRead, ErReplayPiece, ErRunRecord> & 
     const s = toErModelState(state);
     return { model: s?.model ?? null, date: s?.date ?? null, counts: s ? Object.fromEntries(Object.entries(s.counts).map(([k, c]) => [k, c.total])) : null };
   },
-  positionWords: (minutesAt, minutesLast) => erPositionWords(minutesAt, minutesLast),
+  // Plan 028, unit SB (was `erPositionWords(minutesAt, minutesLast)`): the values are `erTickMinutes`'s (a second as an hour).
+  positionWords: (minutesAt, minutesLast) => erFilmPositionWords(minutesAt, minutesLast),
   card: {
     setup: (startData) => erCardSetup(startData),
     title: (info) => erCardTitle(info),

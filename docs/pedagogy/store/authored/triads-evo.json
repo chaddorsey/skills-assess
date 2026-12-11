@@ -1986,7 +1986,7 @@
      "endsAt": "confirms-target",
      "established": true,
      "reveal": "ST-E-024",
-     "leadsTo": "Bolstering it means building the dam and reading the grass counts by root size below it over the years, and one grass plant with the info tool. The counts shift while the one plant reads the same.",
+     "leadsTo": "Bolstering it means building the dam and reading the grass counts by size (Small, Medium, Big) below it over the years, and one grass plant with the info tool. The counts shift while the one plant reads the same.",
      "signWords": {
       "source": "table"
      }
@@ -1994,13 +1994,13 @@
     {
      "statement": "ST-E-038",
      "proposed": false,
-     "role": "a rival: a grass plant changes its roots when the water changes",
+     "role": "a rival: a small grass plant changes into big grass when the water changes",
      "stance": "against",
      "truth": false,
      "endsAt": "refutes-rival",
      "established": true,
      "reveal": "ST-E-038",
-     "leadsTo": "Refuting it means reading one grass plant's roots with the info tool before and after the water drops. The reading is the same.",
+     "leadsTo": "Refuting it means reading one grass plant with the info tool before and after the water drops. Its roots value (1, 2 or 3: small, medium or big grass) stays the same.",
      "signWords": {
       "source": "table"
      }
@@ -2041,7 +2041,7 @@
      },
      "needsReader": {
       "words": [
-       "changes its roots",
+       "changes into big",
        "the group",
        "one plant",
        "years"
@@ -2201,7 +2201,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-15",
-     "differs": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about roots, and the companion is the chain from water to grass to rabbits."
+     "differs": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about a grass plant changing size, and the companion is the chain from water to grass to rabbits."
     }
    ],
    "signFit": {
@@ -2263,13 +2263,13 @@
     {
      "statement": "ST-E-038",
      "proposed": false,
-     "role": "a rival: a grass plant changes its roots when the water changes",
+     "role": "a rival: a small grass plant changes into big grass when the water changes",
      "stance": "against",
      "truth": false,
      "endsAt": "refutes-rival",
      "established": true,
      "reveal": "ST-E-038",
-     "leadsTo": "Refuting it means reading one grass plant's roots with the info tool before and after the dam. The roots read the same, so the change is in which plants are there.",
+     "leadsTo": "Refuting it means reading one grass plant with the info tool before and after the dam. Its roots value (its size: small, medium or big) reads the same, so the change is in which plants are there.",
      "signWords": {
       "source": "table"
      }
@@ -2370,13 +2370,13 @@
     {
      "statement": "ST-E-040",
      "proposed": false,
-     "role": "the target claim: when the water comes back, small-root grass grows below the dam again",
+     "role": "the target claim: when the water comes back, small and medium grass grow below the dam again",
      "stance": "target",
      "truth": true,
      "endsAt": "confirms-target",
      "established": true,
      "reveal": "ST-E-040",
-     "leadsTo": "Bolstering it means removing the dam and reading the grass counts by root size below it in the years after. The small-root count rises again.",
+     "leadsTo": "Bolstering it means removing the dam and reading the grass counts by size (Small, Medium, Big) below it in the years after. The small and medium counts rise again.",
      "signWords": {
       "source": "table"
      }
@@ -2384,13 +2384,13 @@
     {
      "statement": "ST-E-038",
      "proposed": false,
-     "role": "a rival: a grass plant changes its roots when the water changes",
+     "role": "a rival: a small grass plant changes into big grass when the water changes",
      "stance": "against",
      "truth": false,
      "endsAt": "refutes-rival",
      "established": true,
      "reveal": "ST-E-038",
-     "leadsTo": "Refuting it means reading one big-root grass plant with the info tool before and after the dam is removed. Its roots read the same.",
+     "leadsTo": "Refuting it means reading one big grass plant with the info tool before and after the dam is removed. Its roots value (3: big) reads the same.",
      "signWords": {
       "source": "table"
      }
@@ -2426,7 +2426,7 @@
      "needsReader": {
       "words": [
        "comes back",
-       "small roots",
+       "small and medium grass",
        "again",
        "dam"
       ]

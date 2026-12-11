@@ -251,7 +251,7 @@ function applyOf(r) {
 // marks approved, which is what scripts/pedagogy-scaffold-wording.mjs `evoOwnerApproval` reads. Rows not applied are
 // listed WITHOUT the "row <id>:" form, so no mark can cite them.
 export const SHEET = 'docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md';
-export function sheet(b, b2 = null, b3 = null) {
+export function sheet(b, b2 = null, b3 = null, b4 = null) {
   const { answers } = ownerRows();
   const L = [];
   // Plan 028, unit AP2: a store row answered in both rounds has one line, in the round-2 part (was: round 1 only).
@@ -288,6 +288,8 @@ export function sheet(b, b2 = null, b3 = null) {
   if (b2) L.push(...sheet2Lines(b2));
   // Plan 028, unit AP2-approve (named edit; was both rounds): round 3, the owner's chat approval of 2026-12-11.
   if (b3) L.push(...sheet3Lines(b3));
+  // Plan 028, unit LO2 (named edit; was three rounds): round 4, the owner's answers on unit LO's rows of 2026-12-11.
+  if (b4) L.push(...sheet4Lines(b4));
   return `${L.join('\n')}\n`;
 }
 
@@ -454,7 +456,7 @@ export function build2() {
   const out = [], notApproved = [], decisions = [], handedOff = [];
   for (const r of rows) {
     if (DECISION_SECTIONS2.has(r.section)) { decisions.push({ id: r.id, section: r.section, choice: r.choice, note: r.note }); continue; }
-    if (r.section === 'intro-triads-flood') { handedOff.push({ id: r.id, section: r.section, choice: r.choice, note: r.note, why: 'flood\'s intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them' }); continue; }
+    if (r.section === 'intro-triads-flood') { handedOff.push({ id: r.id, section: r.section, choice: r.choice, note: r.note, why: 'flood\'s intro triads (plan 029, docs/plans/2026-12-10-030-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them' }); continue; }
     if (isPicture2(r.id)) { notApproved.push({ id: r.id, section: r.section, why: `rejected by the owner (${r.how}; note "${r.note}"): ${PICTURE_RULING}` }); continue; }
     const ruled = RULED2[r.id] ?? null;
     const choice = ruled?.choice ?? r.choice;
@@ -591,6 +593,107 @@ export function sheet3Lines(b3) {
   return L;
 }
 
+// ---- Round 4: the owner's answers on the round-3 review page, unit LO's rows (plan 028 unit LO2) ----
+// Inputs: docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json (the owner's answers, read from the page's
+// `answers` collection) and docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json (every row as the owner saw
+// it). The page's rule for a row's answer, as in rounds 1 and 2: the row's own `choice`; else, when the row has no flag,
+// no `choices` and its section's document `section--<id>` is `approve-unflagged`, approve (inherited); else none.
+// Output: docs/completion/028-LO2-approved.json:
+//  - `rows`: the 50 framing rows (W-FR-E-*, sections lo-prompts-cards and lo-prompts-captions), each approved with the
+//    words the owner saw, except W-FR-E-a5p4-card, whose words follow the owner's LO-typo-a5p4 = fix (the choice's label
+//    quotes the corrected sentence; the "Your challenge:" lead the owner saw on the row is kept);
+//  - `reworded`: the teacher-side grass texts of section lo-grass-words the owner approved (approve-unflagged), each with
+//    its file, JSON pointer, the text before (the row's "It says now") and the approved text; the rows the owner answered
+//    keep-as-it-is are in `kept`;
+//  - `decisions`: the owner's answer to every other LO row (lo-prompts-calls, lo-mountain, LO-GW-note-student), with the
+//    label of the chosen choice as the owner read it.
+// The page's other rows (SB, DB1, BR3) belong to other units and are not read here.
+export const OUT4 = 'docs/completion/028-LO2-approved.json';
+export const ANSWERS4 = 'docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json';
+export const SEEN4 = 'docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json';
+export const DATE4 = '2026-12-11';
+export const BASE4 = '6b586401';
+const LO_SECTIONS4 = ['lo-prompts-calls', 'lo-prompts-cards', 'lo-prompts-captions', 'lo-mountain', 'lo-grass-words'];
+const GRASS_CONTEXT4 = /^Teacher-side, not shown to a student\. (\S+), at (\S+) \(.*?\)\. It says now: "(.*)" (?:It restates|The grass|It records)/;
+export function build4() {
+  const answers = disk(ANSWERS4).answers;
+  const sections = disk(SEEN4).sections.filter((s) => LO_SECTIONS4.includes(s.id));
+  if (sections.length !== LO_SECTIONS4.length) throw new Error(`${SEEN4} lacks one of ${LO_SECTIONS4.join(', ')}`);
+  const effective = (r, s) => {
+    if (answers[r.id]) return { choice: answers[r.id].choice, how: `own answer: ${answers[r.id].choice}` };
+    if (r.flag === undefined && r.choices === undefined && answers[`section--${s.id}`]?.choice === 'approve-unflagged') return { choice: 'approve', how: `section--${s.id} = approve-unflagged` };
+    return null;
+  };
+  const labelOf = (r, choice) => (r.choices ?? []).find((c) => c.id === choice)?.label ?? choice;
+  const decisions = [];
+  for (const s of sections) {
+    if (s.id === 'lo-prompts-cards' || s.id === 'lo-prompts-captions') continue;
+    for (const r of s.rows) {
+      if (s.id === 'lo-grass-words' && r.id !== 'LO-GW-note-student') continue; // `reworded` and `kept`, below
+      const a = effective(r, s);
+      if (!a) throw new Error(`${r.id}: no answer`);
+      decisions.push({ id: r.id, section: s.id, answer: a.choice, meaning: labelOf(r, a.choice), seen: r.text });
+    }
+  }
+  const decided = (id) => decisions.find((d) => d.id === id);
+  // A "drop" or "repeat" answer would change the 50 rows in ways this script does not do: refused, not guessed at.
+  const only = { 'LO-cards-skip': 'keep', 'LO-captions-play': 'keep-the-play-captions', 'LO-caption-a9p5': 'keep' };
+  for (const [id, c] of Object.entries(only)) if (decided(id)?.answer !== c) throw new Error(`${id}: the answer is ${decided(id)?.answer}; this script applies only ${c}`);
+  const typo = decided('LO-typo-a5p4');
+  // The store as the owner's page was built from it (main at BASE4), so the set is the same before and after LO2 marks it.
+  const w = JSON.parse(execFileSync('git', ['show', `${BASE4}:${A}/scaffold-wording-evo.json`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }));
+  const framing = new Map((w.framing ?? []).map((r) => [r.id, r]));
+  const rows = [];
+  for (const s of sections.filter((x) => x.id === 'lo-prompts-cards' || x.id === 'lo-prompts-captions')) {
+    for (const r of s.rows) {
+      const a = effective(r, s);
+      if (a?.choice !== 'approve') throw new Error(`${r.id}: the answer is ${a?.choice ?? 'none'}; only approve is applied here`);
+      let text = r.text;
+      let edit = null;
+      if (r.id === 'W-FR-E-a5p4-card' && typo?.answer === 'fix') {
+        const fixed = /"([^"]+)"/.exec(typo.meaning)?.[1];
+        const lead = 'Your challenge: ';
+        if (!fixed || !r.text.startsWith(lead)) throw new Error('W-FR-E-a5p4-card: the fix cannot be read from LO-typo-a5p4');
+        text = `${lead}${fixed}`;
+        edit = `with LO-typo-a5p4 = fix, "${fixed}" (the lead "Your challenge:" the owner saw is kept)`;
+      }
+      const now = framing.get(r.id)?.text;
+      const how = `the owner on the round-3 review page, ${DATE4}: ${a.how}${edit ? `, ${edit}` : ''}`;
+      const current = now === undefined ? { state: 'gone' } : now === r.text ? { state: 'identical', text: now } : { state: 'differs', text: now };
+      rows.push({ id: r.id, section: s.id, how, storeRow: r.id, store: 'wording', seen: r.text, text, ...(r.flag ? { flag: r.flag } : {}), current, apply: true });
+    }
+  }
+  const reworded = [];
+  const kept = [];
+  const gw = sections.find((x) => x.id === 'lo-grass-words');
+  for (const r of gw.rows) {
+    if (r.id === 'LO-GW-note-student') continue;
+    const m = GRASS_CONTEXT4.exec(r.context);
+    if (!m) throw new Error(`${r.id}: its context does not name a file, a place and the text now`);
+    const a = effective(r, gw);
+    const item = { id: r.id, file: m[1], pointer: m[2], before: m[3], text: r.text };
+    if (a?.choice === 'approve') reworded.push({ ...item, how: `the owner on the round-3 review page, ${DATE4}: ${a.how}` });
+    else if (a?.choice === 'keep-as-it-is') kept.push({ ...item, how: `the owner on the round-3 review page, ${DATE4}: ${a.how}` });
+    else throw new Error(`${r.id}: the answer is ${a?.choice ?? 'none'}; only approve and keep-as-it-is are applied here`);
+  }
+  return { base: `main at ${BASE4} (plan 028 section 12, the round-3 review page)`, generatedBy: 'scripts/er-028-approved-set.mjs (round 4)', rows, reworded, kept, decisions };
+}
+
+// The round-4 part of the record sheet: one `- row <id>:` line per framing row marked; the grass texts and the
+// decisions are listed without that form (they mark no store row).
+export function sheet4Lines(b4) {
+  const L = [];
+  L.push('', `## Round 4 (the owner's answers on the round-3 review page, ${DATE4}: unit LO's rows, applied by plan 028 unit LO2)`, '');
+  L.push(`**Source:** \`${ANSWERS4}\`; the rows as the owner saw them: \`${SEEN4}\`; the set: \`${OUT4}\`. A row's answer is its own, or its section's \`approve-unflagged\` for a row with no flag and no choices.`, '');
+  for (const r of b4.rows) L.push(`- row ${r.storeRow}: approve — ${r.how.replace(/^the owner on the round-3 review page, [\d-]+: /, '')} (${DATE4}); the words are exactly: "${r.text}"`);
+  L.push('', '### Teacher-side grass texts (section lo-grass-words; no store row is marked by these)', '');
+  for (const r of b4.reworded) L.push(`- ${r.id} (${r.file}, ${r.pointer}): reworded — ${r.how.replace(/^the owner on the round-3 review page, [\d-]+: /, '')}; was "${r.before}"; now "${r.text}"`);
+  for (const r of b4.kept) L.push(`- ${r.id} (${r.file}, ${r.pointer}): kept as it is — ${r.how.replace(/^the owner on the round-3 review page, [\d-]+: /, '')}; stays "${r.before}"`);
+  L.push('', '### Decisions (no store row is marked by these)', '');
+  for (const d of b4.decisions) L.push(`- ${d.id} (${d.section}): ${d.answer} — the owner's choice reads "${d.meaning}"`);
+  return L;
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const built = build();
@@ -601,10 +704,14 @@ if (isMain) {
   // Plan 028, unit AP2-approve (named edit; was `sheet(built, built2)`): round 3 is the owner's chat approval of 2026-12-11.
   const built3 = build3();
   const text3 = `${JSON.stringify(built3, null, 1)}\n`;
-  const sheetText = sheet(built, built2, built3);
+  // Plan 028, unit LO2 (named edit; was `sheet(built, built2, built3)`): round 4, the owner's answers on unit LO's rows.
+  const built4 = build4();
+  const text4 = `${JSON.stringify(built4, null, 1)}\n`;
+  const sheetText = sheet(built, built2, built3, built4);
   const file = path.join(ROOT, OUT);
   const file2 = path.join(ROOT, OUT2);
   const file3 = path.join(ROOT, OUT3);
+  const file4 = path.join(ROOT, OUT4);
   const sheetFile = path.join(ROOT, SHEET);
   if (process.argv.includes('--fill-statements')) {
     const f = path.join(ROOT, EVO_SHEET);
@@ -625,19 +732,21 @@ if (isMain) {
     if (!existsSync(file) || readFileSync(file, 'utf8') !== text) { console.error(`${OUT} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (!existsSync(file2) || readFileSync(file2, 'utf8') !== text2) { console.error(`${OUT2} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (!existsSync(file3) || readFileSync(file3, 'utf8') !== text3) { console.error(`${OUT3} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
+    if (!existsSync(file4) || readFileSync(file4, 'utf8') !== text4) { console.error(`${OUT4} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (!existsSync(sheetFile) || readFileSync(sheetFile, 'utf8') !== sheetText) { console.error(`${SHEET} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (bad) process.exit(1);
-    console.log(`${OUT}, ${OUT2}, ${OUT3} and ${SHEET} are current`);
+    console.log(`${OUT}, ${OUT2}, ${OUT3}, ${OUT4} and ${SHEET} are current`);
   } else {
     writeFileSync(file, text);
     writeFileSync(file2, text2);
     writeFileSync(file3, text3);
+    writeFileSync(file4, text4);
     writeFileSync(sheetFile, sheetText);
     for (const b of [JSON.parse(text), JSON.parse(text2)]) {
       const by = {};
       for (const r of b.rows) by[r.current.state] = (by[r.current.state] ?? 0) + 1;
       console.log(`${b.base}: ${b.rows.length} approved rows (applied ${b.rows.filter((r) => r.apply === true).length}, as a record ${b.rows.filter((r) => r.apply === 'record').length}, not applied ${b.rows.filter((r) => r.apply === false).length}) (${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}); not approved ${b.notApproved.length}`);
     }
-    console.log(`wrote ${OUT}, ${OUT2}, ${OUT3} and ${SHEET}`);
+    console.log(`wrote ${OUT}, ${OUT2}, ${OUT3}, ${OUT4} and ${SHEET}`);
   }
 }

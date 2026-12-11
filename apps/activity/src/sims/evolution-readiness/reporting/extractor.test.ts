@@ -222,12 +222,17 @@ describe("what the extractor reads, on small records of its own", () => {
 // `possibleDescriptors(...)` [] and `rate` throwing /gives no opportunity/): the six shared descriptors that fired name
 // it now, so the offer's possible descriptors are exactly those six and `rate` accepts a8p4's items (two of the six).
 // The dashboard still builds no offer for it (reporting/dashboard/pipeline.ts ER_NOT_WEIGHED).
+// Plan 028, unit SB2 (named edit; was "... are the six the owner applied ..." and exactly those six): the owner's
+// round-3 DB1-* rows (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json, all "apply-as-it-is") apply
+// 27 more. On a8p4's offer (no question or notebook switch, no competing pair, no statement about the model's limits)
+// the possible ones are the six and the 16 run-set and statement descriptors below; the nine notebook descriptors,
+// answered-competing-statements and answered-a-statement-about-model-limits have no chance there (the rows said so).
 describe("the weighing, as section 4 leaves it", () => {
-  it("an Evolution Readiness offer's possible descriptors are the six the owner applied, and rate() accepts a8p4's items", () => {
+  it("an Evolution Readiness offer's possible descriptors are the six of DB-2 and the DB1-* ones it gives a chance, and rate() accepts a8p4's items", () => {
     const f = FILES.find((x) => x.page === "a8p4")!;
     const record = recordOf(extended(f).entries, f.page);
     const items = erExtractor.extract(record);
-    expect(possibleDescriptors(erOffer(f.page)).map((d) => d.id)).toEqual(["ran-a-set-up", "opened-the-graph", "paused-a-run-midway", "cited-runs-for-a-statement", "cited-a-run-in-the-thinking-box", "gave-a-reason-for-a-stance"]);
+    expect(possibleDescriptors(erOffer(f.page)).map((d) => d.id)).toEqual(["ran-a-set-up", "ran-pair-differing-in-one-variable", "ran-pair-differing-in-two-variables", "ran-pair-differing-in-several-variables", "repeated-a-set-up", "tried-same-change-under-two-circumstances", "returned-to-an-earlier-set-up", "touched-materials-by-varying-a-setting", "touched-space-by-varying-a-setting", "touched-time-by-varying-a-setting", "opened-the-graph", "paused-a-run-midway", "wondered-about-a-statement", "ran-after-wondering", "ran-after-framing-an-idea", "cited-runs-for-a-statement", "cited-run-bearing-on-claim", "tested-statement-before-answering", "disagreed-with-a-misconception-citing-a-run", "cited-an-earlier-run", "cited-a-run-in-the-thinking-box", "gave-a-reason-for-a-stance"]);
     expect(items.map((i) => i.descriptor)).toEqual(["paused-a-run-midway", "cited-runs-for-a-statement"]);
     const rs = readCtRuleSet(JSON.parse(readFileSync(ruleSetFile(2), "utf8")));
     expect(() => rate(rs, { offers: [erOffer(f.page)], records: [record], items })).not.toThrow();
