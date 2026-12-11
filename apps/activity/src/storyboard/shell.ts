@@ -629,6 +629,8 @@ input.sb-tab-title::placeholder, .sb-tab-title[data-untitled="true"] { color: #a
   pointer-events: none;
 }
 .sb-block { position: relative; box-sizing: border-box; }
+/* SB-E: a card with its drawing tools open sits above its neighbours (the strip reaches past the card's edge). */
+.sb-card:has([data-annotating="true"]) { z-index: 30; }
 .sb-card {
   flex: 0 0 auto;
   max-width: 100%;
