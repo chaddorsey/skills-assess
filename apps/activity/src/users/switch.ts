@@ -6,7 +6,8 @@
 export const USERS_PARAM = "users";
 export const USER_PARAM = "user";
 
+// Plan 029 DU2: `users=local` also turns users on, kept in this browser only (users/choose.ts).
 export function usersOn(search: string): boolean {
   const p = new URLSearchParams(search);
-  return p.get(USERS_PARAM) === "1" || p.has(USER_PARAM);
+  return p.get(USERS_PARAM) === "1" || p.get(USERS_PARAM) === "local" || p.has(USER_PARAM);
 }
