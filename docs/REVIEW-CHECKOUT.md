@@ -25,6 +25,11 @@ to make each one. It changes nothing and uses no network. The pieces:
 | Module pictures | `apps/activity/public/resource-media/` | `node scripts/copy-resource-media.mjs` (from `~/hazbot-data`) |
 | Evolution Readiness build tools | `tools/populations-build/node_modules/` | `npm ci` in that folder (network; pinned by its lockfile) |
 
+**Checks that skip themselves without these pieces.** `node scripts/skipped-checks.mjs` lists every test that skips
+itself (or, for `scripts/er-art.test.mjs`, fails) when an ignored piece or an opt-in variable is absent, and says which
+run in this checkout; `--root <checkout>` reports another one. In the main checkout every path-gated check should say
+`runs`; only the opt-in research-data harnesses say `SKIPS`. The audit behind it: `docs/completion/SK1-skipped-checks.md`.
+
 **Whoever merges a change that needs a new or rebuilt ignored piece also brings that piece to the main checkout**, and
 runs the check there. A copied bundle goes stale when its simulation's patches or shell change, so rebuild or re-copy
 after such a merge.
