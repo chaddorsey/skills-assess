@@ -42,6 +42,8 @@ const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 120_000;
 const RUN_MS = 120_000;
 // Round 4: flood's top-ranked row IF-5; APPROVED by the owner ("Owner's answers on round 4"), so drafts=1 is not needed.
+// BR (named edit, after the merge of main 500903c8): the a1p7 URLs carry opening=0, since plan 028 OG shows the opening
+// by default on a family's first activity page with the profile on (docs/completion/028-OG.md), as ec-defaults does.
 // BR (named edit; was "kept: harmless" and every URL with &drafts=1): drafts=1 is in no profile, so a student's page has
 // none; the URLs now carry none, so the run shows the student's page. (In br1, with drafts=1, a "Change my mind" session,
 // plan 024, opened beside the intro triad; its words are all approved, so drafts=1 is not known to be the cause.)
@@ -113,7 +115,7 @@ test.use({ viewport: { width: 1440, height: 900 } });
 // sequence is decided after a run (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later").
 test("it1 a1p7: intro=1 mounts with flood's rows (IF-5 first)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 60_000);
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1");
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0&intro=1");
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
   expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual(ROWS);
@@ -141,7 +143,7 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   test.setTimeout(LOAD_MS + 2 * RUN_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1");
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0&intro=1");
   const sim = page.frameLocator(SIM);
   const start = sim.locator('[data-testid="start-stop-button"]');
   await expect(start).toBeVisible({ timeout: LOAD_MS });
@@ -226,7 +228,7 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
 // decision, no point at the save button, no intro signs.
 test("it1 a1p7 with intro off: two runs, nothing of the intro sequence", async ({ page }) => {
   test.setTimeout(LOAD_MS + 2 * RUN_MS + 120_000);
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on");
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
