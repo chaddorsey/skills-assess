@@ -111,7 +111,7 @@ import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence
 // Plan 021, unit OX4.
 import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot";
 // Plan 029, unit U7: the intro sequence's shared pure predicates and flood's reader port.
-import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introShown, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
+import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introShown, introTriadAnswered, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
 import { floodIntroReaderFor } from "../../sims/flooding-model/facts/intro-reader";
 import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
@@ -262,6 +262,9 @@ export const FLOOD_INTRO_RUNS_ROW: FloodSituationRow = { id: "R-intro-runs", sit
 export const FLOOD_INTRO_SAVE_ROW: FloodSituationRow = { id: "R-intro-save", situation: "IS", folds: [], when: ["run-ended", "run-cut"], move: "point:save-run", card: false, priority: 5, check: "reach", dropWhen: "saved", newMove: false };
 export const FLOOD_INTRO_TRIAD_ROW: FloodSituationRow = { id: "R-intro-triad", situation: "IT", folds: [], when: ["saved", "run-ended", "run-cut", "page-entered"], move: "pose:intro-triad", card: true, priority: 2, check: "reach", dropWhen: null, newMove: false };
 const INTRO_ROWS: readonly FloodSituationRow[] = [FLOOD_INTRO_RUNS_ROW, FLOOD_INTRO_SAVE_ROW, FLOOD_INTRO_TRIAD_ROW];
+// Plan 029 BR2: the rows held while the intro sequence is live on a page (the ordinary statement cards and the
+// counterclaim; see `add` in createFloodSituations' candidates).
+export const INTRO_LIVE_HOLDS: ReadonlySet<FloodCandidateRowId> = new Set<FloodCandidateRowId>(["R-card", "R-revisit", "R-triad", "R-prove"]);
 export const isIntroRow = (id: FloodCandidateRowId): boolean => id === "R-intro-runs" || id === "R-intro-save" || id === "R-intro-triad";
 
 // Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
@@ -702,6 +705,12 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const add = (out: FloodCandidate[], c: FloodCandidate): void => {
     if (!rowOn(rowOf(c.row))) return;
     if (c.claim !== null && FLOOD_NEVER_POSED.includes(c.claim)) return;
+    // Plan 029 BR2 (the owner on the first browser run: BR-cmm-clash yes; ordinary cards wait): while the intro sequence
+    // is live on the candidate's page (intro=1, the page offers intro rows, no intro triad answered there yet, not faded),
+    // no ordinary statement card (R-card, R-revisit, R-triad) and no counterclaim (R-prove, "Change my mind") is raised.
+    // Not recorded in `once`, so the prior paradigm resumes at its next moment once the intro triad is answered. Without
+    // the intro option (intro off) nothing here runs.
+    if (intro !== null && INTRO_LIVE_HOLDS.has(c.row) && introLive(c.page)) return;
     // Plan 029 U7: an intro row once per raising entry (its own rules say when; they hold across a visit's runs).
     const k = c.row === "R-triad" ? `R-triad|${c.triad ?? ""}` : isIntroRow(c.row) ? `${c.row}|${c.triggerSeq}` : `${c.row}|${c.claim ?? ""}`;
     if (once.has(k)) return;
@@ -855,6 +864,11 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const introReader = intro?.reader ?? (intro !== null ? floodIntroReaderFor(intro.rows) : floodIntroReaderFor([]));
   const introRows = (p: string): IntroTriadRow[] => (intro === null ? [] : introRowsOn(intro.rows, p, intro.pageOrder, intro.questionPages));
   // The activity's sequence is over: a row of the page was put up, or it faded.
+  // Plan 029 BR2: the intro sequence is live on page `p` (see `add`).
+  const introLive = (p: string): boolean => {
+    const rows = introRows(p);
+    return rows.length > 0 && !(intro?.faded?.(seen) ?? false) && !introTriadAnswered(seen, rows);
+  };
   const introDone = (rows: readonly IntroTriadRow[]): boolean => introShown(seen, rows).size > 0 || (intro?.faded?.(seen) ?? false);
   const introTriadCandidate = (e: EvidenceEntry, p: string, out: FloodCandidate[]): void => {
     const rows = introRows(p);

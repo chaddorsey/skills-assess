@@ -59,9 +59,10 @@ describe("plan 029 U7: R-intro-save", () => {
     const close2 = seqOf(r, "SimulationEnded", 1);
     expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-runs @${seqOf(r, "SimulationEnded")} start-stop-button`, `R-intro-save @${close2} page:save-run`]);
     idle(r, 30_000).tab("graph");
-    // Under B9 Q5b's default (the nudges are moves of the run's budget: INTRO_NUDGES_USE_MOVES), this run's card and
-    // display point take its two moves, so the point is suppressed. MEASURED, recorded in docs/completion/029-U1-U8.md.
-    expect(decisions(r.entries())).toEqual([`R-intro-runs:${seqOf(r, "SimulationEnded")} suppressed: did it unaided first (a run started)`, `R-intro-save:${close2} suppressed: budget: two moves already this run`]);
+    // Plan 029 BR2 (named edit; was "this run's card and display point take its two moves, so the point is suppressed",
+    // expecting `R-intro-save:<close2> suppressed: budget: two moves already this run`): the ordinary card is held while
+    // the intro sequence is live (INTRO_LIVE_HOLDS), so the save point gets a move and is delivered.
+    expect(decisions(r.entries())).toEqual([`R-intro-runs:${seqOf(r, "SimulationEnded")} suppressed: did it unaided first (a run started)`, `R-intro-save:${close2} delivered`]);
     // With the other answer to Q5b (the nudges outside the move budget), it is delivered at the quiet moment.
     expect(decisions(r.entries(), { ...INTRO, introNudgesUseMoves: false })).toContain(`R-intro-save:${close2} delivered`);
   });

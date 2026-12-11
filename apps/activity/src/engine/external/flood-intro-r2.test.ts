@@ -46,15 +46,21 @@ describe("plan 029 round 2, Part 1: IF-budget exempt (the owner: \"Let the intro
     expect(INTRO_TRIAD_OVER_BUDGET).toBe(true);
   });
 
-  it("with the visit's cap of moves reached (and run 2's moves and card used), the intro triad is delivered; the other answer (wait) holds it", () => {
+  // Plan 029 BR2 (named edit of this branch's own test; was: "with the visit's cap of moves reached (and run 2's moves
+  // and card used) ...", expecting ["R-card delivered", "R-intro-runs delivered", "R-card delivered", "R-intro-save
+  // delivered"] before the save and the triad held under the other answer): the owner's BR2 rule holds ordinary cards
+  // while the intro sequence is live (flood-situations.ts INTRO_LIVE_HOLDS), so on this record no card takes a move
+  // before the intro triad: two moves (the two nudges) are used, the visit's cap is not reached, and the intro triad is
+  // delivered under either answer. The exemption itself stays the owner's constant (above); this record no longer
+  // reaches it.
+  it("BR2: with ordinary cards held while the intro sequence is live, only the two nudges take moves before the save; the intro triad is delivered under either answer", () => {
     const r = ownersCase();
     const on = outcomes(r.entries(), INTRO);
-    // Four moves before the save: both runs' cards and both nudges delivered.
-    expect(on.filter((d) => / delivered$/.test(d) && !d.startsWith("R-intro-triad"))).toEqual(["R-card delivered", "R-intro-runs delivered", "R-card delivered", "R-intro-save delivered"]);
+    expect(on.filter((d) => / delivered$/.test(d) && !d.startsWith("R-intro-triad"))).toEqual(["R-intro-runs delivered", "R-intro-save delivered"]);
+    expect(on.filter((d) => d.startsWith("R-card") || d.startsWith("R-prove") || d.startsWith("R-revisit") || d.startsWith("R-triad"))).toEqual([]);
     expect(on.filter((d) => d.startsWith("R-intro-triad"))).toEqual(["R-intro-triad delivered"]);
-    // The answer not chosen ("wait for the next visit"): the budget suppresses it, as before round 2.
     const off = outcomes(r.entries(), { ...INTRO, introTriadOverBudget: false });
-    expect(off.filter((d) => d.startsWith("R-intro-triad"))).toEqual(["R-intro-triad suppressed: budget: the visit's cap of moves already reached"]);
+    expect(off.filter((d) => d.startsWith("R-intro-triad"))).toEqual(["R-intro-triad delivered"]);
   });
 });
 

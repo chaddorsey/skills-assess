@@ -133,6 +133,21 @@ export function introShown(entries: readonly EvidenceEntry[], rows: readonly { r
   return out;
 }
 
+// Plan 029 BR2 (the owner on the first browser run, 2026-12-11: BR-cmm-clash yes, and "ordinary statement cards wait
+// until the intro triad is answered"): whether an intro triad of `rows` has been ANSWERED: a statement answer (any
+// response) whose support is an intro row's (`decisionKey` "intro:<row id>:..."), i.e. the student answered the card the
+// intro triad's pick opened.
+export function introTriadAnswered(entries: readonly EvidenceEntry[], rows: readonly { readonly id: string }[]): boolean {
+  const keys = new Map<number, string>();
+  for (const e of entries) if (e.kind === "support" && typeof e.decisionKey === "string" && e.decisionKey.startsWith("intro:")) keys.set(e.seq, e.decisionKey);
+  if (keys.size === 0) return false;
+  return entries.some((e) => {
+    if (e.kind !== "statement" || e.response === null || typeof e.supportSeq !== "number") return false;
+    const k = keys.get(e.supportSeq);
+    return k !== undefined && rows.some((r) => k.startsWith(`intro:${r.id}:`));
+  });
+}
+
 // ---- Runs and saves.
 
 export interface IntroClosedRun {

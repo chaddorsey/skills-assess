@@ -148,7 +148,9 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     const show = p.g.requests.find((q) => q.action.type === "showSigns")!.action as unknown as { signs: { idea: string; text: string }[] };
     expect(show.signs.map((s) => s.text)).toEqual([introWords("ST-FI-001"), introWords("ST-FI-003"), FLOOD_STATEMENTS.find((s) => s.id === "ST-F-009")!.words]);
     expect(p.decisions().some((d) => /^R-intro-triad:\d+ delivered$/.test(d))).toBe(true);
-    expect(p.decisions().some((d) => /^R-card:\d+ suppressed: budget: one card already this run$/.test(d))).toBe(true);
+    // Plan 029 BR2 (named edit; was: an R-card "suppressed: budget: one card already this run"): ordinary cards are held
+    // while the intro sequence is live, so no R-card is decided at all before the intro triad is answered.
+    expect(p.decisions().filter((d) => /^R-(card|revisit|triad|prove):/.test(d))).toEqual([]);
 
     // The pick opens the card with the support; the answer takes the support up.
     const shownSeq = p.r.entries().filter((e) => e.kind === "action-dispatched" && e.action.type === "showSigns").at(-1)!.seq;
@@ -198,6 +200,46 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(JSON.stringify(answer)).not.toContain("cannot-show");
     // Run 2 (the saved run) is the student's second run on the page: cited as run 2.
     expect(answer).toMatchObject({ response: "agree", evidence: [{ kind: "run", run: 2 }], supportSeq: expect.any(Number) });
+    p.chooser.dispose();
+  });
+
+  // Plan 029 BR2 (new cases; the owner on the first browser run: ordinary cards wait until the intro triad is answered;
+  // the counterclaim's hold is pinned in engine/external/flood-intro-br2.test.ts).
+  it("BR2: while the intro sequence is live no ordinary card is decided; after the intro triad is answered, the next run's card is", async () => {
+    const p = page(`${INTRO}&ask=1`);
+    p.run(3);
+    await p.quiet(30_000);
+    p.run(3);
+    await p.quiet(5_000);
+    const run2 = p.starts()[1]!;
+    p.save(run2);
+    await p.quiet(30_000);
+    expect(showSigns(p.g)).toEqual([IF1]);
+    const held = () => p.decisions().filter((d) => /^R-(card|revisit|triad|prove):/.test(d));
+    expect(held()).toEqual([]);
+    // The pick and the answer (Agree citing run 2).
+    const shownSeq = p.r.entries().filter((e) => e.kind === "action-dispatched" && e.action.type === "showSigns").at(-1)!.seq;
+    recordSignPick(p.r.record, { sibling: "chick", slot: 0, idea: "ST-FI-001", text: introWords("ST-FI-001"), shownSeq });
+    const card = document.querySelector<HTMLElement>('[data-testid="statement-card"]')!;
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-agree"]')!.click();
+    const select = card.querySelector<HTMLSelectElement>('[data-testid="statement-run"]')!;
+    select.value = [...select.options].map((o) => o.value).filter((v) => v !== "").at(-1)!;
+    select.dispatchEvent(new Event("change"));
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-use-run"]')!.click();
+    await p.quiet(5_000);
+    expect(held()).toEqual([]);
+    // Run 3 after the answer: the prior paradigm resumes (an ordinary card is decided at its moment).
+    p.run(3);
+    await p.quiet(30_000);
+    expect(p.decisions().some((d) => /^R-card:\d+ /.test(d))).toBe(true);
+    p.chooser.dispose();
+  });
+
+  it("BR2: with intro off, the same first run decides the ordinary card (unchanged)", async () => {
+    const p = page(`${BASE}&ask=1`);
+    p.run(3);
+    await p.quiet(30_000);
+    expect(p.decisions().some((d) => /^R-card:\d+ /.test(d))).toBe(true);
     p.chooser.dispose();
   });
 
