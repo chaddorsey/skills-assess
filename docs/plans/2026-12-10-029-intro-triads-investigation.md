@@ -1017,3 +1017,17 @@ grows to its biggest size, then gets smaller.", `Q2-G2` "In this storm, the floo
 down.", `Q2-G3` "It has to rain for a while before the land starts to flood." are **approved** (wordings as
 written); `Q2-M3` rejected. `R2-Q2` commission, `R2-Q3` yes, `R2-Q4` later, and the arc answers (C-stages yes,
 C-adapt test-this, C-point yes, C-author-trigger both, C-wildfire one-each, R3-IF-3 withdrawn) as recorded above.
+
+## Round 4 built (2026-12-11)
+
+On branch `intro-triads`; note `docs/completion/029-R4.md` (with `029-R4-rows.json` for the owner's review page).
+R3-effect (intro-only): ordinary flood is restored to its pre-round-3 state (commit `5a68173b`: reveal-flood.json holds
+the short storm on ST-F-009/032 again; generated tables, 20 fixtures and 17 flood test files back to `87e21a92^`).
+Replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`, and the whole H2
+output byte-identical to `it-out-r2`, with intro off, after every round-4 change. The lift now lives only in the intro
+file: a row's `introConditions` (rule IT15), read only by the intro reader port. The five approved wordings (Q2-M1, M2,
+G1, G2, G3) are ST-FI-001..005 in the intro file's own statement table (`statementsScope: "intro-only"`, rule IT16), in
+no ordinary table, posed only through an intro row. IF-4 is WITHDRAWN; IF-5 (M1 / G1 / ST-F-009), IF-6 (G3 / ST-F-009 /
+M1), IF-7 (M1 / G1 / ST-F-032) on a1p7 and IF-8 (G3 / ST-F-009 / M2) on a2p1 are PROPOSED, ranked; the walk test runs on
+IF-5. Still open: the owner's choice of rows, the reader thresholds and learning-point links (029-R4-rows.json), a
+browser run, and Part C's units.

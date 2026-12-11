@@ -1,0 +1,215 @@
+{
+ "sections": [
+  {
+   "id": "r4-intro-rows-a1p7",
+   "title": "Plan 029 round 4: intro triads for flood's first page (a1p7), ranked",
+   "what": "IF-4 is withdrawn, as you asked. These rows replace \"Only one spot on the map will flood\" with the new statements you approved. Each passes every check on a1p7, and the one run the page asks for (heavy rain, Long storm, medium water) settles all three signs. They are PROPOSED: they show only with drafts=1 until you approve one. Only the first row you approve for a page is posed there.",
+   "rows": [
+    {
+     "id": "IF-5",
+     "text": "T \"Even in a big storm, most of the land on the map stays dry.\" / T \"The flood grows to its biggest size, then gets smaller.\" / F \"When the rain stops, the flood is over.\"",
+     "context": "Ranked 1. Page a1p7, the page's own run (heavy, Long, medium). Map: at the flood's biggest moment (found with the time slider) water covers a band along the river, about 1,360 of 15,800 acres; the rest is dry. Graph: the flooded-acres line climbs from 0 to its peak near hour 95, then falls to 0. Time: the rain stops at hour 96 but the line is still at about 1,360 acres then and stays above 0 until hour 141, so the false sign is visibly wrong. Weakness: the graph sign and the false sign are read off the same line, so one look settles both.",
+     "flag": "Two true, one false. The walk test runs on this row.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "Approve this row"
+      },
+      {
+       "id": "change",
+       "label": "Change it"
+      },
+      {
+       "id": "no",
+       "label": "Not this row"
+      }
+     ]
+    },
+    {
+     "id": "IF-6",
+     "text": "T \"It has to rain for a while before the land starts to flood.\" / F \"When the rain stops, the flood is over.\" / T \"Even in a big storm, most of the land on the map stays dry.\"",
+     "context": "Ranked 2. Page a1p7, the same run. Graph and time display: the rain starts at hour 24 but the line stays at 0 until hour 60. After the rain stops at hour 96 the line is still high, so the false sign is wrong. Map: as IF-5. Weakness: the first sign is read at the start of the run, and a student who only looks at the peak may miss it; two of the three signs are about timing.",
+     "flag": "Two true, one false.",
+     "recommend": "alternative",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "Approve this row"
+      },
+      {
+       "id": "change",
+       "label": "Change it"
+      },
+      {
+       "id": "no",
+       "label": "Not this row"
+      }
+     ]
+    },
+    {
+     "id": "IF-7",
+     "text": "T \"Even in a big storm, most of the land on the map stays dry.\" / T \"The flood grows to its biggest size, then gets smaller.\" / T \"A flood can keep going after the rain stops.\"",
+     "context": "Ranked 3. Page a1p7, the same run. Map as IF-5; graph: the line rises and falls; time: still flooded after the rain stops at hour 96. Weakness: all three are true, so there is nothing for the run to disprove and the choice asks less of the student.",
+     "flag": "Three true (allowed by your earlier answer).",
+     "recommend": "alternative",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "Approve this row"
+      },
+      {
+       "id": "change",
+       "label": "Change it"
+      },
+      {
+       "id": "no",
+       "label": "Not this row"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r4-intro-row-a2p1",
+   "title": "Plan 029 round 4: an intro triad for flood's second page (a2p1)",
+   "what": "a2p1 (\"Let it Rain\") asks the student to try several storms. One row fits it. PROPOSED.",
+   "rows": [
+    {
+     "id": "IF-8",
+     "text": "T \"It has to rain for a while before the land starts to flood.\" / F \"When the rain stops, the flood is over.\" / T \"In this storm, the water covers only a small part of the map.\"",
+     "context": "Page a2p1. The run that settles it is any storm that floods, for example heavy rain with a Medium storm (real runs: about 740 acres at hour 72) or a Long storm (about 1,420 acres at hour 95). The student sees the line stay at 0 for hours after the rain starts, the line still above 0 after the rain stops, and the water covering a small part of the map at its peak. Weakness: a2p1 sets no storm, and the simulation's starting storm (medium rain, Medium storm) floods nothing, so none of the three is shown until the student picks a bigger storm.",
+     "flag": "The page's starting run floods nothing.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "Approve this row"
+      },
+      {
+       "id": "change",
+       "label": "Change it"
+      },
+      {
+       "id": "no",
+       "label": "Not this row"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r4-statement-scope",
+   "title": "Plan 029 round 4: where your five new statements live",
+   "what": "The five wordings you approved (M1, M2, G1, G2, G3) are entered word for word, for intro triads only.",
+   "rows": [
+    {
+     "id": "R4-scope",
+     "text": "The five statements are kept in the intro triads' own file, not in flood's main statement list. Ordinary statement cards, triads and reports never show or read them; only an intro triad can pose them.",
+     "context": "Putting them in the main list would change ordinary flood cards and the flood test results, and you asked for them for intro triads only. Checked: with intro off, flood behaves exactly as before round 3. One gap: \"Test this\" (rewriting a statement in your own words) does not offer them.",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "Keep them intro-only"
+      },
+      {
+       "id": "main",
+       "label": "Also add them to the main flood list (changes ordinary cards)"
+      }
+     ]
+    },
+    {
+     "id": "R4-reader-M",
+     "text": "\"Most of the land stays dry\" (M1) and \"only a small part of the map\" (M2) count once the run is past its peak and the peak covered less than a quarter of the map.",
+     "context": "The map is about 15,800 acres. Every storm measured on every page peaked at 21% or less, so a quarter catches all of them and is clearly \"most stays dry\". M1 also needs heavy rain (\"even in a big storm\").",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "Keep a quarter"
+      },
+      {
+       "id": "half",
+       "label": "Use half (count more storms)"
+      }
+     ]
+    },
+    {
+     "id": "R4-reader-G3",
+     "text": "\"It has to rain for a while before the land starts to flood\" (G3) counts when the land is still dry 12 hours after the rain starts and floods later.",
+     "context": "Measured: the page's storm first floods 36 hours after the rain starts; the quickest measured flood started 15 hours after.",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "Keep 12 hours"
+      },
+      {
+       "id": "change",
+       "label": "Change it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r4-learning-points",
+   "title": "Plan 029 round 4: learning points for the new statements (chosen by the build)",
+   "what": "Each new statement is linked to the closest existing flood learning point. None was invented. Please confirm or change each.",
+   "rows": [
+    {
+     "id": "LP-M1-M2",
+     "text": "M1 and M2 (most of the map stays dry; water covers a small part) -> LP-F-C2: floods are hazards where people are close to the river or at or below its level.",
+     "context": "No learning point is about how much of the map floods; C2 is about where the water goes (along the river).",
+     "flag": "Build's choice",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "Keep this learning point"
+      },
+      {
+       "id": "change",
+       "label": "Use another (say which)"
+      }
+     ]
+    },
+    {
+     "id": "LP-G1-G2",
+     "text": "G1 and G2 (the flood grows then gets smaller) -> LP-F-P3: read flooded acres and days flooded from the Total Flood Area graph.",
+     "context": "Both are read off that graph.",
+     "flag": "Build's choice",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "Keep this learning point"
+      },
+      {
+       "id": "change",
+       "label": "Use another (say which)"
+      }
+     ]
+    },
+    {
+     "id": "LP-G3",
+     "text": "G3 (it has to rain for a while before the land floods) -> LP-F-C4: the amount and duration of rain, permeability and the water table all affect flooding.",
+     "context": "The ground has to fill with water before the land floods.",
+     "flag": "Build's choice",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "Keep this learning point"
+      },
+      {
+       "id": "change",
+       "label": "Use another (say which)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
