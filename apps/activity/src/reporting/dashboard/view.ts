@@ -11,6 +11,7 @@ import { DASHBOARD_SIMS, WEIGHED_SIMS, type DashboardSim } from "./pipeline";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
 import { FORM_WORDS, INQUIRY_NOTE, REVISION_WORDS, SOURCE_WORDS, type InquiryClaim, type InquiryQuestion, type InquiryView } from "./inquiry";
 import { DRAFT_NOTE, EVO_UNWEIGHED_WORDS, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type EvoNotMeasured, type EvoSection, type EvoView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
+import { STORYBOARD_NOTE, STORYBOARD_WORDS, type StoryboardOne, type StoryboardView, type StoryEdit, type StoryLine } from "./storyboard";
 import {
   buildGlance,
   evidenceLog,
@@ -383,6 +384,150 @@ function inquirySection(iq: InquiryView, firstAt: number | null): HTMLElement[] 
   return out;
 }
 
+// ---- The Storyboard section (plan 025, unit RD1; round 6, SBR-dash; docs/completion/025-RD1.md) -------------------
+// Recorded, not rated: neutral ink, as the Inquiry section; never a level, a ladder or a ramp colour. Read only: the
+// storyboard's editor is not mounted here; its content is drawn as lines.
+
+// A link to what the dashboard already shows: an evidence item (in the evidence log) or a claim (in Inquiry). The
+// page's click handler (uiOf) opens the folded section that holds it and scrolls to it.
+function gotoLink(kind: "item" | "claim", id: string, text: string): HTMLElement {
+  return h("a", { href: "#", class: "sb-link", [`data-goto-${kind}`]: id, "data-testid": `dash-sb-goto-${kind}` }, text);
+}
+
+function storyLine(l: StoryLine): HTMLElement {
+  const base = { "data-testid": "dash-sb-line", "data-kind": l.kind, "data-block": l.block };
+  switch (l.kind) {
+    case "text":
+      return h("li", base, h("span", { class: "inq-tag" }, "statement"), " ", h("span", { class: "sb-text" }, quoted(l.text)));
+    case "claim":
+      return h(
+        "li",
+        { ...base, "data-claim": l.claim },
+        h("span", { class: "inq-tag" }, "claim"),
+        ` ${l.claim}: ${l.text === null ? "(not in the record)" : quoted(l.text)}`,
+        l.runs.length ? ` · runs checked: ${l.runs.join("; ")}` : "",
+      );
+    case "run":
+      return h("li", { ...base, "data-item": l.item }, h("span", { class: "inq-tag" }, "run card"), ` ${l.label}`);
+    case "artifact":
+      return h(
+        "li",
+        { ...base, "data-item": l.item },
+        h("span", { class: "inq-tag" }, "artifact card"),
+        ` ${l.label} · views ${l.views.join(" + ")}`,
+        l.moment !== null ? ` · moment ${l.moment}` : "",
+        l.flipped ? ` · ${STORYBOARD_WORDS.flipped}` : "",
+        l.drawn ? ` · ${STORYBOARD_WORDS.hasDrawing}` : "",
+        l.callouts.length ? ` · callout${l.callouts.length === 1 ? "" : "s"}: ${l.callouts.map(quoted).join(", ")}` : "",
+      );
+  }
+}
+
+function storyboardBoard(b: StoryboardOne, firstAt: number | null): HTMLElement {
+  const when = (at: number): string => `${clock(at)} (+${elapsed(at - (firstAt ?? at))})`;
+  const c = b.counts;
+  const facts = h(
+    "dl",
+    { class: "ev-facts sb-facts", "data-testid": "dash-sb-facts" },
+    h("dt", {}, "Built"),
+    h("dd", { "data-testid": "dash-sb-built" }, b.created === null ? "no (no entry creates it)" : `yes: created #${b.created.seq} ${when(b.created.at)}, on page ${b.created.page ?? "—"}; last edit ${when(b.lastAt)}; ${plural(b.edits, "edit")} recorded`),
+    h("dt", {}, "Pages"),
+    h("dd", { "data-testid": "dash-sb-pages" }, `${c.pages}${b.pages.length ? `: ${b.pages.map((p) => (p.title === "" ? STORYBOARD_WORDS.noTitle : quoted(p.title))).join(", ")}` : ""}`),
+    h("dt", {}, "Cards"),
+    h("dd", { "data-testid": "dash-sb-counts" }, `${plural(c.text, "text statement")} · ${plural(c.claim, "claim card")} · ${plural(c.run, "run card")} · ${plural(c.artifact, "artifact card")}`),
+    h("dt", {}, "Drawings"),
+    h("dd", { "data-testid": "dash-sb-drawings" }, `${c.drawings} (views of artifact cards with a drawing, now)`),
+    h("dt", {}, "From a replay moment"),
+    h("dd", { "data-testid": "dash-sb-moments" }, `${plural(c.fromMoment, "card")} made from a replay moment (over every edit)`),
+    h("dt", {}, "In the drawer"),
+    h("dd", {}, String(c.drawer)),
+  );
+  const runs = h(
+    "ul",
+    { class: "inq-plain sb-refs", "data-testid": "dash-sb-runs" },
+    ...b.runs.map((r) =>
+      h(
+        "li",
+        { "data-testid": "dash-sb-run", "data-item": r.item, "data-run": r.run ?? "" },
+        `${r.label} `,
+        h("span", { class: "muted mono" }, `(${r.item})`),
+        r.items.length ? h("span", {}, " · evidence items: ", ...r.items.flatMap((id, i) => [i ? ", " : "", gotoLink("item", id, id)])) : h("span", { class: "muted" }, " · no evidence item rests on it"),
+      ),
+    ),
+  );
+  const claims = h(
+    "ul",
+    { class: "inq-plain sb-refs", "data-testid": "dash-sb-claims" },
+    ...b.claims.map((cl) =>
+      h(
+        "li",
+        { "data-testid": "dash-sb-claim", "data-claim": cl.claim },
+        h("span", { class: "mono" }, cl.claim),
+        cl.form !== null ? ` (${FORM_WORDS[cl.form]})` : "",
+        `: ${cl.text === null ? "(not in the record)" : quoted(cl.text)}`,
+        cl.inInquiry ? h("span", {}, " · ", gotoLink("claim", cl.claim, "in Inquiry")) : "",
+        cl.items.length ? h("span", {}, " · evidence items: ", ...cl.items.flatMap((id, i) => [i ? ", " : "", gotoLink("item", id, id)])) : "",
+      ),
+    ),
+  );
+  return h(
+    "article",
+    { class: "inq-card sb-board", "data-testid": "dash-sb-board", "data-curriculum": b.curriculum },
+    h("div", { class: "inq-head" }, h("span", { class: "mono inq-id" }, b.curriculum), h("span", { class: "muted" }, "curriculum")),
+    facts,
+    b.problem !== null ? h("p", { class: "problems" }, b.problem) : "",
+    h("h4", {}, `Runs pulled in · ${b.runs.length}`),
+    b.runs.length ? runs : h("p", { class: "muted inq-none" }, "None."),
+    h("h4", {}, `Claims pulled in · ${b.claims.length}`),
+    b.claims.length ? claims : h("p", { class: "muted inq-none" }, "None."),
+    h("h4", {}, STORYBOARD_WORDS.content),
+    h(
+      "ol",
+      { class: "sb-pages", "data-testid": "dash-sb-content" },
+      ...b.pages.map((p, i) =>
+        h(
+          "li",
+          { "data-testid": "dash-sb-page", "data-page": p.id },
+          h("p", { class: "sb-page-title" }, h("b", {}, `Page ${i + 1}: `), p.title === "" ? STORYBOARD_WORDS.noTitle : quoted(p.title)),
+          p.lines.length ? h("ul", { class: "sb-lines" }, ...p.lines.map(storyLine)) : h("p", { class: "muted inq-none" }, STORYBOARD_WORDS.emptyPage),
+        ),
+      ),
+    ),
+  );
+}
+
+function storyEdits(edits: readonly StoryEdit[], firstAt: number | null): HTMLElement {
+  return h(
+    "table",
+    { "data-testid": "dash-sb-edits" },
+    h("thead", {}, h("tr", {}, ...["seq", "time", "page", "edit", "what"].map((t) => h("th", { scope: "col" }, t)))),
+    h(
+      "tbody",
+      {},
+      ...edits.map((e) =>
+        h(
+          "tr",
+          { "data-testid": "dash-sb-edit", "data-seq": e.seq, "data-op": e.op },
+          h("td", { class: "mono" }, `#${e.seq}`),
+          h("td", { class: "mono" }, `${clock(e.at)} (+${elapsed(e.at - (firstAt ?? e.at))})`),
+          h("td", { class: "mono" }, e.page ?? "—"),
+          h("td", { class: "mono" }, e.op),
+          h("td", {}, e.what),
+        ),
+      ),
+    ),
+  );
+}
+
+function storyboardSection(sb: StoryboardView, firstAt: number | null, open: ReadonlySet<string>): Child[] {
+  return [
+    h("h2", { class: "band-title" }, STORYBOARD_WORDS.title),
+    h("p", { class: "note", "data-testid": "dash-sb-note" }, STORYBOARD_NOTE),
+    ...sb.boards.map((b) => storyboardBoard(b, firstAt)),
+    collapsible("sec:storyboard-edits", `${STORYBOARD_WORDS.edits} · ${sb.edits.length}`, open, "dash-sb-edits-section", h("div", { class: "scroll-x" }, storyEdits(sb.edits, firstAt))),
+  ];
+}
+
 // ---- The evidence panel ---------------------------------------------------------------------------------------
 
 function evidenceCard(i: ItemView, firstAt: number | null, inBasis: boolean): HTMLElement {
@@ -500,6 +645,24 @@ function uiOf(root: HTMLElement): UiState {
   root.after(drawer);
   const st: UiState = { selected: null, view: null, drawer };
   UI.set(root, st);
+  // Plan 025, unit RD1: a Storyboard link goes to the evidence item or the Inquiry claim it names, opening the folded
+  // section that holds it.
+  root.addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest?.("a[data-goto-item], a[data-goto-claim]");
+    if (!a || !root.contains(a)) return;
+    e.preventDefault();
+    const item = a.getAttribute("data-goto-item");
+    const claim = a.getAttribute("data-goto-claim");
+    const target =
+      item !== null
+        ? root.querySelector(`[data-testid="dash-evidence-log"] [data-testid="dash-item"][data-item-id="${CSS.escape(item)}"]`)
+        : root.querySelector(`[data-testid="dash-inq-claim"][data-claim="${CSS.escape(claim ?? "")}"]`);
+    if (!(target instanceof HTMLElement)) return;
+    for (let d = target.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true;
+    target.scrollIntoView?.({ block: "center" });
+    target.classList.add("sb-target");
+    window.setTimeout(() => target.classList.remove("sb-target"), 2000);
+  });
   root.addEventListener("click", (e) => {
     const b = (e.target as Element | null)?.closest?.("button[data-key]");
     if (!b || !root.contains(b)) return;
@@ -796,6 +959,8 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
   out.push(h("section", { class: "band band-sys" }, ...systemsBand(g, st.selected)));
   // Plan 021, unit OX7: the Inquiry section, when the record holds a question, a claim or a counterclaim.
   if (v.inquiry.any) out.push(h("section", { class: "band inquiry", "data-testid": "dash-inquiry" }, ...inquirySection(v.inquiry, v.header.firstAt)));
+  // Plan 025, unit RD1: the Storyboard section, when the record holds a storyboard entry. Recorded, not rated.
+  if (v.storyboard.any) out.push(h("section", { class: "band inquiry storyboard", "data-testid": "dash-storyboard" }, ...storyboardSection(v.storyboard, v.header.firstAt, open)));
 
   out.push(h("h2", {}, "Indicators that need the learner's words"));
   out.push(h("p", { class: "note" }, `These levels are not given by the rules: they need text read, and so a model. Each is marked "${NEEDS_MODEL}". None is guessed.`));

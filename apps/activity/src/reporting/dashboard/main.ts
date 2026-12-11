@@ -11,10 +11,14 @@ import { readCtRuleSet } from "@hazbot/reporting";
 import rulesJson from "../../../../../packages/reporting/rules/ct-rules-3.json";
 import { evidencePrefix } from "../../evidence/store";
 import { buildDashboard } from "./model";
-import { isDashboardSim } from "./pipeline";
+import { DASHBOARD_SIMS, isDashboardSim } from "./pipeline";
 import { readRecordFrom, recordSignature } from "./read";
 import { DASHBOARD_CSS } from "./style";
 import { renderChooser, renderDashboard, SIM_LABEL } from "./view";
+// Plan 029, unit DU1 (DU-D10): `dashboard.html?user=<id>` (or users=1) reads that user's record. Only how the record is
+// LOADED changes; what the dashboard shows does not. Without the switch, exactly as before.
+import { currentUser, userRecordStorage } from "../../users/seam";
+import { usersOn } from "../../users/switch";
 
 const POLL_MS = 2000;
 
@@ -40,7 +44,7 @@ function boot(): void {
   const refresh = (why: string): void => {
     let storage: Storage;
     try {
-      storage = window.localStorage;
+      storage = userRecordStorage() ?? window.localStorage;
     } catch {
       root.replaceChildren(document.createTextNode("This browser's storage cannot be read, so there is no record to show."));
       return;
@@ -55,10 +59,12 @@ function boot(): void {
   };
 
   window.addEventListener("storage", (e) => {
-    if (e.key === null || e.key.startsWith(prefix)) refresh("the record changed");
+    if (e.key === null || e.key.startsWith(prefix) || currentUser() !== null) refresh("the record changed");
   });
   window.setInterval(() => refresh("checked"), POLL_MS);
   refresh("opened");
 }
 
-boot();
+// Plan 029, unit DU1: with users on, the user is chosen and installed first, then the control (users/page.ts).
+if (usersOn(location.search)) void import("../../users/page").then((u) => u.startUsers("dashboard", new URLSearchParams(location.search).get("sim") ?? DASHBOARD_SIMS[0], DASHBOARD_SIMS, boot));
+else boot();

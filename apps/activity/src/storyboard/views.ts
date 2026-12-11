@@ -116,23 +116,47 @@ export function wildfireStoryViews(input: StoryViewsInput): ReturnType<StoryView
 
 // ---- Wildfire: chips and stats (SB-W; the owner, round 5: "add chips and stats") ---------------------------------
 
-// The words no approved row says, DRAFT defaults until the owner approves them (docs/completion/025-SBW.md). A word
-// function that knows them (storyboard/words.ts, once merged) wins; until then these.
+// The words no approved row said, DRAFT defaults until the owner approved them (docs/completion/025-SBW.md). A word
+// function that knows them (storyboard/words.ts) wins; else these.
+// Plan 025, round 6 (unit SB-H, docs/completion/025-SBH.md): the four are APPROVED as drafted. W-SB-wf-fastest is
+// kept (approved, its row in the store) but no longer shown: the owner's WF-peak change ("Show the hour the fire
+// stopped growing instead") replaced "fastest at hour N" with W-SB-wf-stopped below.
 export const WILDFIRE_STORY_WORDS: StoryWords = {
   "W-SB-wf-sparks": "Sparks",
   "W-SB-wf-fastest": "fastest",
   "W-SB-wf-length": "Length",
   "W-SB-wf-hours": "{h} hours",
 };
-// Unit SB-G (after the merge): the rows are in the wording store as DRAFTS, so the store's word function now knows
-// them and gives "" where a draft may not be shown (no drafts=1). Then null, and the chip or stat that needs the word
-// is left out (never an id, never an empty label). A word function that does not know the id (returns it) still gets
-// the default. Was: `string`, the default only for an unknown id.
+// Plan 025, round 6, unit SB-H: the WF-peak stat's word, drafted as a DRAFT row of the wording store. Plan 025,
+// "Owner's answers after round 6" (unit SB-I): approved as drafted ("approve 1&2", item 1), so it shows without
+// drafts=1. The map keeps its name; it is now a fixture equal to an approved row.
+export const WILDFIRE_STORY_DRAFT_WORDS: StoryWords = {
+  "W-SB-wf-stopped": "stopped growing",
+};
+// Unit SB-G (after the merge): the rows are in the wording store, so the store's word function knows them and gives
+// "" where a draft may not be shown (no drafts=1). Then null, and the chip or stat that needs the word is left out
+// (never an id, never an empty label). A word function that does not know the id (returns it) still gets the default.
+// Was: `string`, the default only for an unknown id.
 const wfWord = (word: (id: string) => string, id: string): string | null => {
   const w = word(id);
   if (w === "") return null;
-  return w === id ? (WILDFIRE_STORY_WORDS[id] ?? id) : w;
+  return w === id ? (WILDFIRE_STORY_WORDS[id] ?? WILDFIRE_STORY_DRAFT_WORDS[id] ?? id) : w;
 };
+
+// Plan 025, round 6, WF-peak (unit SB-H): the hour a zone's fire STOPPED GROWING, the first hour after which the zone's
+// burned area does not increase again. The burned area at hour h is the sum of the zone's hourly `burnRates` before h
+// (evidence/run-card.ts graphFromOutcome: the point [i + 1, sum of rates[0..i]]), so the hour is the index of the last
+// positive rate, plus one. Null when the zone never grew (no positive rate), when the rates are missing, and when the
+// run never stopped by itself: only a finished run (it ended by itself) has a fire that stopped; a run stopped early,
+// a moment (a pause) and a run still open were cut, and their fire may have grown again.
+export function stoppedGrowingHour(rates: unknown, status: StoryCardFacts["status"]): number | null {
+  if (status !== "finished" || !Array.isArray(rates)) return null;
+  for (let i = rates.length - 1; i >= 0; i--) {
+    const r = rates[i];
+    if (typeof r === "number" && Number.isFinite(r) && r > 0) return i + 1;
+  }
+  return null;
+}
 
 const obj = (v: unknown): Record<string, unknown> => (typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {});
 const finite = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -156,10 +180,14 @@ export function wildfireChips(card: StoryCardFacts, word: (id: string) => string
 }
 
 // The stats of the flipped side: each chip as label/value (as `runStats` does for a face's chips), the card's outcome
-// line ("Burned 10,738 acres"), per zone the acres burned and the hour it burned fastest ("Zone 1" | "Burned 5,263
-// acres, fastest at hour 53": the simulation's own `burnedAcres` and `timeOfMaxBurnRate`), and the run's length in
-// hours (the outcome's `durationHours`, else the graph's last hour). Read from the end (or pause) entry's outcome; a
-// run with none (still running) has the settings only.
+// line ("Burned 10,738 acres"), per zone the acres burned and the hour its fire stopped growing ("Zone 1" | "Burned
+// 5,263 acres, stopped growing at hour 4": the simulation's own `burnedAcres` and `stoppedGrowingHour` of its
+// `burnRates`), and the run's length in hours (the outcome's `durationHours`, else the graph's last hour). Read from
+// the end (or pause) entry's outcome; a run with none (still running) has the settings only.
+// Plan 025, round 6, WF-peak (unit SB-H; was ", fastest at hour N", `timeOfMaxBurnRate` when `maxBurnRate` > 0): the
+// owner's change, "Show the hour the fire stopped growing instead". The ", stopped growing at hour N" part needs the
+// word W-SB-wf-stopped (a draft under SB-H; approved after round 6, unit SB-I); it is left out for runs that never
+// stopped (`stoppedGrowingHour`), and would be left out if the word were "" (a draft without drafts=1).
 export function wildfireStats(card: StoryCardFacts, graph: Graph | null, word: (id: string) => string): RunSource["stats"] {
   const out: { label: string; value: string }[] = [];
   for (const c of wildfireChips(card, word)) {
@@ -174,10 +202,10 @@ export function wildfireStats(card: StoryCardFacts, graph: Graph | null, word: (
     const acres = finite(z.burnedAcres);
     if (acres === null) return;
     const idx = finite(z.zoneIndex) ?? i;
-    const when = finite(z.timeOfMaxBurnRate);
-    const fastestWord = wfWord(word, "W-SB-wf-fastest");
-    const fastest = fastestWord !== null && when !== null && (finite(z.maxBurnRate) ?? 0) > 0 ? `, ${fastestWord} ${word("W-SB-stat-peak-at")} ${Math.round(when)}` : "";
-    out.push({ label: zoneLabel(idx), value: `${burnedWords(acres, status)}${fastest}` });
+    const when = stoppedGrowingHour(z.burnRates, card.status);
+    const stoppedWord = when !== null ? wfWord(word, "W-SB-wf-stopped") : null;
+    const stopped = stoppedWord !== null && when !== null ? `, ${stoppedWord} ${word("W-SB-stat-peak-at")} ${when}` : "";
+    out.push({ label: zoneLabel(idx), value: `${burnedWords(acres, status)}${stopped}` });
   });
   const hours = finite(outcome.durationHours) ?? (zones.length > 0 && graph ? graph.endHour : null);
   const lengthWord = wfWord(word, "W-SB-wf-length");

@@ -5,7 +5,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ArtifactBlock, CardBlock, CardContext, ClaimBlock, RunBlock, Shape } from "./types";
 import { CARD_WORDS, drawingsOf, nearestMomentView, renderCard, renderDrawerItem } from "./cards";
-import { CARD_STYLE_ID } from "./card-style";
+import { CARD_CSS, CARD_STYLE_ID } from "./card-style";
 import { fakeSources, type FakeSources } from "./fake-sources";
 
 interface Harness {
@@ -427,6 +427,51 @@ describe("SB-replay-other: a run made on another page", () => {
     expect(none({ ...h.ctx, sources: nav(h, []), word: (id) => (id === "W-SB-replay-goto" ? "" : id) })).toBe(true);
     expect(none({ ...h.ctx, word: drafts })).toBe(true);
     expect(none({ ...h.ctx, sources: nav(h, []), word: drafts }, "item-1")).toBe(true);
+  });
+});
+
+// Plan 025 round 6, SB-link-quiet (unit SB-H; the owner's best guess "disable"): the link is quiet (aria-disabled,
+// greyed) while the page change is not allowed, and live again when it is; a press while quiet goes nowhere.
+describe("SB-link-quiet: the link to the run's page while a page change is not allowed", () => {
+  it("aria-disabled while canGoToPage is false; live again at the next update; a quiet press does nothing", () => {
+    const h = harness();
+    const gone: string[] = [];
+    let allowed = false;
+    const listeners = new Set<() => void>();
+    const sources = {
+      ...h.sources,
+      pageElsewhere: (item: string) => (item === "item-3" ? "a2p1" : null),
+      goToPage: (page: string) => (gone.push(page), true),
+      canGoToPage: (page: string) => (expect(page).toBe("a2p1"), allowed),
+      onPageNavUpdate: (fn: () => void) => (listeners.add(fn), () => void listeners.delete(fn)),
+    };
+    const card = renderCard({ id: "r3", kind: "run", item: "item-3" }, { ...h.ctx, sources, word: (id) => (id === "W-SB-replay-goto" ? "Go to that page to replay it" : id) });
+    document.body.append(card);
+    const link = btn(card, "goto-page");
+    expect(link.getAttribute("aria-disabled")).toBe("true");
+    expect(link.disabled).toBe(false);
+    expect(link.title).toBe("");
+    expect(CARD_CSS).toMatch(/\.sbc-link\[aria-disabled="true"\][^{]*\{[^}]*opacity: 0\.55; cursor: not-allowed;/);
+    link.click();
+    expect(gone).toEqual([]);
+    allowed = true;
+    for (const fn of listeners) fn();
+    expect(link.hasAttribute("aria-disabled")).toBe(false);
+    link.click();
+    expect(gone).toEqual(["a2p1"]);
+    allowed = false;
+    for (const fn of listeners) fn();
+    expect(link.getAttribute("aria-disabled")).toBe("true");
+    // A card taken off the page stops listening at the next update.
+    card.remove();
+    for (const fn of [...listeners]) fn();
+    expect(listeners.size).toBe(0);
+  });
+  it("sources without the check (canGoToPage absent): the link is never quiet", () => {
+    const h = harness();
+    const sources = { ...h.sources, pageElsewhere: () => "a2p1", goToPage: () => true };
+    const link = btn(renderCard({ id: "r3", kind: "run", item: "item-3" }, { ...h.ctx, sources, word: (id) => (id === "W-SB-replay-goto" ? "Go" : id) }), "goto-page");
+    expect(link.hasAttribute("aria-disabled")).toBe(false);
   });
 });
 

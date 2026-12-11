@@ -40,6 +40,8 @@
 //
 // Plan 025, unit SB-G (the owner's decisions review, round 5, 2026-12-10; docs/completion/025-SBG.md): `storyboard=1`
 // is now in flood's profile (SB-profile, best guess "yes", the W-SB words approved). Was: in no profile.
+// Plan 025, unit SB-I (the owner after round 6: "go with B for wildfire and approve 1&2."): `notebook=1` and
+// `storyboard=1` are now in wildfire's profile too (below). The Lab's profile is unchanged.
 //
 // Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
 // word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
@@ -131,6 +133,14 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["starters", "1"],
     // Plan 020, unit PA2 (the owner, 2026-12-08, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
     // to the URL to see drafts. Was: ["drafts", "1"] here.
+    // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)" (unit SB-I; docs/completion/025-SBI.md): the
+    // owner, "go with B for wildfire and approve 1&2." Option B: the storyboard AND the notebook on wildfire. The owner
+    // chose this knowing (docs/completion/025-SBH.md section 3) that on wildfire notebook=1 also mounts the claim dock
+    // (plan 020 CC1, the posed statement card with sparkles beside the notebook) and (plan 020 WF3) replaces
+    // wildfire's own thinking box with the claim cards. Appended after the existing entries, so their order is kept.
+    // Was: neither in wildfire's profile. Still not in the Lab's.
+    ["notebook", "1"],
+    ["storyboard", "1"],
   ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
   // of after L9, internal testing"; "yes after L9; the owner may say no"). Each switch is in flood's profile and its

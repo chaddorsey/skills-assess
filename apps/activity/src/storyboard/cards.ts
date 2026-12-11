@@ -144,7 +144,30 @@ function elsewhereNote(doc: Document, run: RunSource, ctx: { sources: StorySourc
   const note = el(doc, "p", { class: "sbc-elsewhere sbc-inert", "data-testid": "sbc-elsewhere" });
   const link = el(doc, "button", { type: "button", class: "sbc-link", "data-action": "goto-page", "data-page": page, "data-testid": "sbc-goto-page" }, text);
   if (isDraftWord(text)) link.dataset.wording = "draft";
-  link.addEventListener("click", () => void nav.goToPage!(page));
+  // Plan 025 round 6, SB-link-quiet (unit SB-H; the owner's best guess "disable"): the link is quiet (aria-disabled,
+  // greyed by card-style.ts) while the page change is not allowed (`canGoToPage`: the Next page control's own check,
+  // features/page-change.ts `canChangeTo`: a run open, the statement card waiting, the next page loading, a replay
+  // open), and live again when it is (`onPageNavUpdate`, the moments the Next page control is updated). A press while
+  // quiet does nothing. No title: the Next page control's refusal words (PAGE_CHANGE_WORDS) are not approved rows, and
+  // this unit adds no words. A link of a card no longer on the page stops listening at the next update.
+  const quiet = (): void => {
+    const allowed = nav.canGoToPage ? nav.canGoToPage(page) : true;
+    if (allowed) link.removeAttribute("aria-disabled");
+    else link.setAttribute("aria-disabled", "true");
+  };
+  quiet();
+  if (nav.onPageNavUpdate) {
+    let seen = false;
+    const off = nav.onPageNavUpdate(() => {
+      if (link.isConnected) seen = true;
+      else if (seen) return off();
+      quiet();
+    });
+  }
+  link.addEventListener("click", () => {
+    if (link.getAttribute("aria-disabled") === "true") return;
+    void nav.goToPage!(page);
+  });
   note.append(el(doc, "span", {}, wordOf(ctx.word, "W-SB-replay-elsewhere")), doc.createTextNode(" "), link);
   return note;
 }

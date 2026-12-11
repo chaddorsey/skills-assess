@@ -157,7 +157,7 @@ export interface Headline {
   // Said instead of the parts when there is nothing to place yet; null otherwise.
   readonly note: string | null;
 }
-export type FigureIcon = "activities" | "runs" | "evidence" | "claims" | "attached";
+export type FigureIcon = "activities" | "runs" | "evidence" | "claims" | "attached" | "storyboard";
 export interface Figure {
   readonly icon: FigureIcon;
   readonly figure: string;
@@ -677,6 +677,7 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
   const claims = entries.filter((e) => e.kind === "thinking" && e.text.trim() !== "" && e.form === "claim").length;
   const attached = entries.filter((e) => e.kind === "attachment" && e.op === "attach").length;
   const nUnits = units.list.length;
+  const sbPages = v.storyboard.boards.reduce((n, b) => n + b.counts.pages, 0);
   const headline: Headline = {
     activities: nUnits,
     placed: levelled.length,
@@ -691,6 +692,8 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
     { icon: "evidence", figure: String(evidenceIds.size), label: evidenceIds.size === 1 ? "piece of evidence" : "pieces of evidence" },
     ...(claims > 0 ? [{ icon: "claims" as const, figure: String(claims), label: claims === 1 ? "claim written" : "claims written" }] : []),
     ...(attached > 0 ? [{ icon: "attached" as const, figure: String(attached), label: attached === 1 ? "result attached to an idea" : "results attached to ideas" }] : []),
+    // Plan 025, unit RD1 (round 6, SBR-dash): the storyboard's pages, when the student built one (DRAFT words).
+    ...(sbPages > 0 ? [{ icon: "storyboard" as const, figure: String(sbPages), label: sbPages === 1 ? "storyboard page made" : "storyboard pages made" }] : []),
   ];
   return {
     sim: v.sim,
@@ -712,4 +715,44 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
 
 export function buildSummary(rawEntries: readonly EvidenceEntry[], sim: DashboardSim, rs: CtRuleSet, now: number): SummaryView {
   return summaryFrom(buildDashboard(rawEntries, sim, rs, now), rawEntries);
+}
+
+// ---- Just now ---------------------------------------------------------------------------------------------------
+
+// The owner, 2026-12-10: a "Just now" live section, "clickable to jump to the section relevant to the most recent
+// evidence ... this should fade after viewing, or within five minutes of the evidence's creation."
+export const JUST_NOW_MS = 5 * 60 * 1000;
+
+export interface JustNowItem {
+  readonly example: Example;
+  // The first skill (in rubric order) the evidence is listed under; the link goes there.
+  readonly skillId: string;
+  readonly skillTitle: string;
+}
+export interface JustNow {
+  // Evidence created in the last five minutes and not yet viewed, most recent first, one row per piece of evidence.
+  readonly items: readonly JustNowItem[];
+  // Per skill id, its most recent such piece.
+  readonly bySkill: ReadonlyMap<string, Example>;
+  // When the oldest of them stops being "just now"; null with none.
+  readonly nextExpiry: number | null;
+}
+
+// Pure: a function of the view, the time and the ids already viewed. An example dated after `now` (another device's
+// clock) is not "just now".
+export function justNowOf(v: SummaryView, now: number, seen: ReadonlySet<string> = new Set()): JustNow {
+  const items = new Map<string, JustNowItem>();
+  const bySkill = new Map<string, Example>();
+  for (const c of v.components) {
+    for (const s of c.skills) {
+      for (const e of [...(s.lead ? [s.lead] : []), ...s.others]) {
+        if (e.at > now || e.at <= now - JUST_NOW_MS || seen.has(e.id)) continue;
+        if (!items.has(e.id)) items.set(e.id, { example: e, skillId: s.id, skillTitle: s.title });
+        const best = bySkill.get(s.id);
+        if (!best || e.at > best.at || (e.at === best.at && e.id < best.id)) bySkill.set(s.id, e);
+      }
+    }
+  }
+  const list = [...items.values()].sort((a, b) => b.example.at - a.example.at || (a.example.id < b.example.id ? -1 : 1));
+  return { items: list, bySkill, nextExpiry: list.length === 0 ? null : Math.min(...list.map((i) => i.example.at)) + JUST_NOW_MS };
 }

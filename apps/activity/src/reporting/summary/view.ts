@@ -5,12 +5,18 @@ import type { Graph } from "../../features/run-record";
 import { graphSvg as fixedGraph } from "../../features/run-cards";
 import { LEVELS } from "../dashboard/glance";
 import { DASHBOARD_SIMS, type DashboardSim } from "../dashboard/pipeline";
-import { dayOf, type ComponentSummary, type EvidenceCard, type Example, type RunCard, type SkillSummary, type SummaryView, type TimelinePoint } from "./model";
-import { AUDIENCE, DRAFT_BANNER, LEVEL_PLAIN, SAMPLE_BANNER, WORDS } from "./words";
+import { dayOf, justNowOf, type JustNow, type JustNowItem, type ComponentSummary, type EvidenceCard, type Example, type RunCard, type SkillSummary, type SummaryView, type TimelinePoint } from "./model";
+import { AUDIENCE, DRAFT_BANNER, LEVEL_PLAIN, SAMPLE_BANNER, WORDS, pageLabel } from "./words";
 
 export const SIM_LABEL: { readonly [S in DashboardSim]: string } = { "wildfire-model": "Wildfire", "flooding-model": "Flood", "evolution-readiness": "Evolution Readiness" };
 
 export interface RenderOptions {
+  // The time the page is drawn at and the evidence ids already viewed: what "Just now" is worked out from
+  // (./model.ts justNowOf). Absent: there is no "Just now" section.
+  readonly now?: number;
+  readonly seen?: ReadonlySet<string>;
+  // Called with each highlighted "just now" block in a skill's section, so the page can tell when it was viewed.
+  readonly onFresh?: (el: HTMLElement, id: string) => void;
   readonly sample: boolean;
   // A saved item's picture (a data: URL), or null when there is none. Absent: no pictures are looked for.
   readonly pictureOf?: (item: string) => Promise<string | null>;
@@ -53,6 +59,8 @@ const ICONS: { readonly [name: string]: readonly string[] } = {
   evidence: ["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z", "M15.5 15.5L20 20"],
   claims: ["M4 5h16v11H10l-4 4v-4H4z", "M8 9h8", "M8 12.5h5"],
   attached: ["M8 12.5l5.5-5.5a3 3 0 0 1 4.2 4.2l-7 7a4.6 4.6 0 0 1-6.5-6.5l6.3-6.3"],
+  // Plan 025, unit RD1: the storyboard figure (two pages side by side).
+  storyboard: ["M3 6h8v12H3z", "M13 6h8v12h-8z", "M5 10h4", "M15 10h4"],
   strongest: ["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"],
   growing: ["M4 17l5-5 4 3 7-8", "M15 7h5v5"],
   steady: ["M4 12h16", "M16 8l4 4-4 4"],
@@ -183,12 +191,14 @@ function evidenceCard(card: EvidenceCard, o: RenderOptions): HTMLElement | null 
   return h("div", { class: "sum-card", "data-testid": "sum-evidence-card" }, ...parts);
 }
 
-function exampleBlock(e: Example, v: SummaryView, o: RenderOptions, lead: boolean): HTMLElement {
+const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+function exampleBlock(e: Example, v: SummaryView, o: RenderOptions, lead: boolean, fresh = false): HTMLElement {
   const card = evidenceCard(e.card, o);
   return h(
     lead ? "div" : "li",
-    { class: `sum-example${lead ? " lead" : ""}`, "data-testid": lead ? "sum-lead-example" : "sum-other-example", "data-item-id": e.id, "data-descriptor": e.descriptor },
-    h("p", { class: "sum-example-title" }, h("span", { class: "tag" }, WORDS.example), e.title),
+    { class: `sum-example${lead ? " lead" : ""}${fresh ? " fresh" : ""}`, "data-testid": fresh ? "sum-fresh-example" : lead ? "sum-lead-example" : "sum-other-example", "data-item-id": e.id, "data-descriptor": e.descriptor },
+    h("p", { class: "sum-example-title" }, h("span", { class: "tag" }, fresh ? `${WORDS.justNow} · ${timeOf(e.at)}` : WORDS.example), e.title),
     h("p", { class: "sum-example-text" }, lead || e.ofKind > 1 ? e.countLine : `${e.what}.`),
     h("p", { class: "sum-example-text" }, e.narration),
     card ?? "",
@@ -208,8 +218,8 @@ function labelled(label: string, text: Child, cls = ""): HTMLElement {
   return h("div", { class: `sum-labelled ${cls}` }, h("p", { class: "label" }, label), h("p", { class: "body" }, text));
 }
 
-function skillBlock(s: SkillSummary, v: SummaryView, o: RenderOptions): HTMLElement {
-  const out = h("section", { class: `sum-skill state-${s.state}`, "data-testid": "sum-skill", "data-skill": s.id, "data-state": s.state, "data-level": s.level ?? "", "data-trend": s.trend });
+function skillBlock(s: SkillSummary, v: SummaryView, o: RenderOptions, fresh: Example | null = null): HTMLElement {
+  const out = h("section", { id: `skill-${s.id}`, class: `sum-skill state-${s.state}`, "data-testid": "sum-skill", "data-skill": s.id, "data-state": s.state, "data-level": s.level ?? "", "data-trend": s.trend });
   out.append(h("header", { class: "sum-skill-head" }, h("span", { class: "num" }, s.id), h("div", {}, h("h4", {}, s.title), h("p", { class: "rubric" }, `Rubric: ${s.rubricName}`))));
   out.append(levelLine(s.levelIndex, s.level, s.levelPlain, "sum-skill-level"));
   out.append(h("p", { class: "sum-meaning" }, s.meaning));
@@ -225,8 +235,15 @@ function skillBlock(s: SkillSummary, v: SummaryView, o: RenderOptions): HTMLElem
         h("div", { class: "row" }, node(strip(s.points, `${s.title} over time`)), h("p", {}, h("strong", { class: `trend ${s.trend}`, "data-testid": "sum-trend" }, node(icon(s.trend)), s.trendWords), h("span", { class: "trend-line" }, s.trendLine))),
       ),
     );
+  if (fresh) {
+    // The newest evidence for this skill, set apart; the page fades it once it has been looked at.
+    const block = h("div", { class: "sum-fresh", id: `fresh-${s.id}`, "data-testid": "sum-fresh", "data-fresh-id": fresh.id }, exampleBlock(fresh, v, o, true, true));
+    out.append(block);
+    o.onFresh?.(block, fresh.id);
+  }
   if (s.lead) {
-    out.append(exampleBlock(s.lead, v, o, true));
+    // The lead example is not said twice while it is itself the evidence set apart above.
+    if (fresh?.id !== s.lead.id) out.append(exampleBlock(s.lead, v, o, true));
     if (s.then && s.now && s.trend === "growing" && s.then.id !== s.now.id) {
       out.append(
         h(
@@ -256,7 +273,7 @@ function skillBlock(s: SkillSummary, v: SummaryView, o: RenderOptions): HTMLElem
   return out;
 }
 
-function componentBlock(c: ComponentSummary, v: SummaryView, o: RenderOptions): HTMLElement {
+function componentBlock(c: ComponentSummary, v: SummaryView, o: RenderOptions, jn: JustNow | null = null): HTMLElement {
   return h(
     "section",
     { class: "sum-component", "data-testid": "sum-component", "data-component": c.id, "data-level": c.level ?? "" },
@@ -267,7 +284,7 @@ function componentBlock(c: ComponentSummary, v: SummaryView, o: RenderOptions): 
       h("div", {}, h("p", { class: "label" }, "Overall for this part"), levelLine(c.levelIndex, c.level, c.levelPlain, "sum-component-level"), h("p", { class: "sum-sentence" }, c.sentence)),
       c.points.length > 0 ? h("div", { class: "sum-comp-time" }, h("p", { class: "label" }, WORDS.overTime), node(strip(c.points, `${c.title} over time`)), h("p", { class: `trend ${c.trend}` }, node(icon(c.trend)), c.trendWords)) : "",
     ),
-    h("div", { class: "sum-skills" }, ...c.skills.map((s) => skillBlock(s, v, o))),
+    h("div", { class: "sum-skills" }, ...c.skills.map((s) => skillBlock(s, v, o, jn?.bySkill.get(s.id) ?? null))),
   );
 }
 
@@ -281,6 +298,52 @@ function topBar(sim: DashboardSim | null, o: RenderOptions): HTMLElement {
     h("span", { class: "only" }, AUDIENCE),
     h("nav", { class: "sims" }, "Simulation:", ...DASHBOARD_SIMS.map((s) => h("a", { href: `?sim=${s}${o.keep}`, "aria-current": s === sim ? "page" : undefined }, SIM_LABEL[s]))),
     sim ? h("a", { class: "researcher", href: `./dashboard.html?sim=${sim}` }, WORDS.researcherLink) : "",
+  );
+}
+
+// "Just now": the newest evidence, below the opening's cards. Each row jumps to its skill's section, where the same
+// evidence is set apart.
+function justNowRow(i: JustNowItem, first: boolean): HTMLElement {
+  return h(
+    "a",
+    { class: `row${first ? " first" : ""}`, href: `#fresh-${i.skillId}`, "data-fresh-id": i.example.id, "data-testid": "sum-just-now-row" },
+    h("span", { class: "what" }, i.example.title),
+    h("span", { class: "where" }, `${i.skillId} ${i.skillTitle} · ${timeOf(i.example.at)}`),
+    h("span", { class: "go" }, WORDS.justNowGo),
+  );
+}
+function justNowBlock(jn: JustNow): HTMLElement {
+  const [first, ...rest] = jn.items;
+  return h(
+    "section",
+    { class: "sum-just-now", "data-testid": "sum-just-now", "aria-live": "polite" },
+    h("p", { class: "label" }, h("span", { class: "live-dot" }), WORDS.justNow, h("span", { class: "lead" }, WORDS.justNowLead)),
+    justNowRow(first!, true),
+    rest.length > 0 ? h("details", { class: "more", "data-key": "just-now-more" }, h("summary", {}, WORDS.justNowMore(rest.length)), ...rest.map((i) => justNowRow(i, false))) : "",
+  );
+}
+
+// A simulation with no summary yet (nothing interprets its record): what its record is gaining, as it happens.
+export interface LiveRow {
+  readonly id: string;
+  readonly at: number;
+  readonly page: string;
+  readonly what: string;
+}
+export function renderLiveOnly(root: HTMLElement, name: string, recent: readonly LiveRow[], total: number, o: RenderOptions): void {
+  root.replaceChildren(
+    topBar(null, o),
+    h("h2", {}, name),
+    h("p", { class: "banner draft" }, WORDS.liveOnlyNote),
+    h(
+      "section",
+      { class: "sum-just-now", "data-testid": "sum-just-now" },
+      h("p", { class: "label" }, h("span", { class: "live-dot" }), WORDS.justNow, h("span", { class: "lead" }, WORDS.justNowLead)),
+      ...(recent.length === 0
+        ? [h("p", { class: "muted" }, WORDS.liveOnlyNone)]
+        : recent.map((r, i) => h("div", { class: `row${i === 0 ? " first" : ""}`, "data-testid": "sum-just-now-row" }, h("span", { class: "what" }, r.what), h("span", { class: "where" }, `${r.page === "" ? "" : `${pageLabel(r.page)} · `}${timeOf(r.at)}`)))),
+    ),
+    h("p", { class: "muted" }, WORDS.liveOnlyTotal(total)),
   );
 }
 
@@ -321,6 +384,8 @@ export function renderSummary(root: HTMLElement, v: SummaryView, o: RenderOption
       );
     kids.push(head);
   }
+  const jn = o.now === undefined || v.empty ? null : justNowOf(v, o.now, o.seen);
+  if (jn && jn.items.length > 0) kids.push(justNowBlock(jn));
   if (!v.empty) {
     kids.push(h("div", { class: "sum-figures" }, ...v.highlights.map((x) => h("div", { class: "fig", "data-icon": x.icon }, node(icon(x.icon)), h("span", { class: "v" }, x.figure), h("span", { class: "k" }, x.label)))));
     kids.push(
@@ -333,7 +398,7 @@ export function renderSummary(root: HTMLElement, v: SummaryView, o: RenderOption
     );
     kids.push(h("details", { class: "sum-how", "data-key": "how" }, h("summary", {}, WORDS.howToRead), ...WORDS.howToReadBody.map((p) => h("p", {}, p)), h("p", {}, h("strong", {}, `${WORDS.overTime}: `), WORDS.overTimeNote), h("p", { class: "muted" }, `Rules in use: ${v.header.rules}.`)));
     kids.push(h("h2", {}, WORDS.componentsHeading));
-    for (const c of v.components) kids.push(componentBlock(c, v, o));
+    for (const c of v.components) kids.push(componentBlock(c, v, o, jn));
   }
   root.replaceChildren();
   append(root, ...kids);
