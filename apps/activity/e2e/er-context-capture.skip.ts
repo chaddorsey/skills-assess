@@ -98,6 +98,15 @@ async function run(page: Page, f: Frame | Page, steps: readonly Step[]): Promise
     } else if (op === "hover") {
       const b = (await canvas().boundingBox())!;
       await page.mouse.move(b.x + b.width * Number(a[0]), b.y + b.height * Number(a[1]), { steps: 10 });
+    } else if (op === "walk") {
+      // walk <until expression> <ms>: press the arrow buttons in a small loop (left 5, down, right 5, down, left 5, down,
+      // right 5, up 3: back where it began), one press every <ms>, until the expression holds in the model's window
+      // (keeps a rabbit you control fed while the model runs on).
+      const loop = "left left left left left down right right right right right down left left left left left down right right right right right up up up".split(" ");
+      for (let i = 0; !(await f.evaluate(String(a[0]))); i++) {
+        await f.locator(`[data-testid="${loop[i % loop.length]}"]`).first().click();
+        await page.waitForTimeout(Number(a[1] ?? 150));
+      }
     } else if (op === "until") await f.waitForFunction(String(a[0]), null, { timeout: Number(a[1] ?? 120_000), polling: "raf" });
     else if (op === "wait") await page.waitForTimeout(Number(a[0]));
     else if (op === "ok") {

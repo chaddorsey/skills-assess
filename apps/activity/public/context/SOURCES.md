@@ -144,6 +144,26 @@ model under its title strip (field, toolbar, side panel); `x@x0,y0,x1,y1` a part
 | `evolution-readiness/open-1.jpg` | open-1 | a10p1 (super-model-no-foxes) | Grass, Rabbits, Hawks, Play, Pause at tick 30: all three kinds, the add buttons and the Remove buttons | stage | 996x618 |
 | `evolution-readiness/open-2.jpg` | open-2 | the activity itself, `/?sim=evolution-readiness&page=a10p1&question=1&drafts=1` | the question "What happens to the rabbits if there are no hawks?" typed (an example written for the picture) and Save pressed: the band and its "What will you change to find out?" chips (two start pressed, from the keyword table). Every label carries "[draft]", as drafts=1 shows it | the band and its chips panel, scale 2 | 1564x386 |
 | `evolution-readiness/open-3.jpg` | open-3 | a10p1 (super-model-no-foxes) | Grass, Rabbits, Hawks, Play, Pause at tick 350: the graph's three lines over about 20 s | #graph, scale 2 | 940x620 |
+| `evolution-readiness/a2-1.jpg` | a2-1 | a2p2 (field-three-plants-breed-true) | as it loads, nothing planted: the empty Virtual Field, the sun beside each band of it dimmest at the top and brightest at the bottom, the toolbar with three seed packs | env | 580x753 |
+| `evolution-readiness/a2-3.jpg` | a2-3 | a2p7 (three-sunlight) | as it loads: three empty flower boxes, a sun beside each, the one seed pack in the toolbar. Also the picture for a3-2 (same model, same state) | env | 586x554 |
+| `evolution-readiness/a3-3.jpg` | a3-3 | a3p5 (field-one-plant-variation) | as it loads: the empty Virtual Field with its ten suns and the one seed pack | env | 580x753 |
+| `evolution-readiness/a4-2.jpg` | a4-2 | a4p2 (field-one-plant-one-sunlight) | Seeds, 13 clicks spread over the field, Play (Pause and Play again at the first summer, tick 47, no cut kept), Pause at the second summer (tick 133): most plants in flower, several dry and brown | stage | 606x607 |
+| `evolution-readiness/a5-1.jpg` | a5-1 | a5p2 (five-water-three-plants) | one seed of each of the packs X, Y and Z in the second, third and fourth boxes, Play, Pause at tick 15: three small young plants, the water drops under the boxes, the flower graph still empty | stage | 1006x644 |
+| `evolution-readiness/a5-3.jpg` | a5-3 | a5p4 (field-water-one-plant-variation) | as it loads: the Virtual Field in ten bands of water, a drop under each from a little to a lot, "Money remaining: $20", the empty flower graph | stage | 1129x756 |
+| `evolution-readiness/a6-3.jpg` | a6-3 | a6p4 (rabbit-controllable-multi) | Play, the first rabbit walked about in a small loop with the arrow buttons so it keeps eating, Pause at tick 1003 (54 s): six white rabbits in the grass (one added every 10 s, the first ringed in red). No graph in the cut | field (450x450) | 450x450 |
+| `evolution-readiness/a7-1.jpg` | a7-1 | a7p3 (grass-variation) | as it loads, the rain message's Ok pressed (Most rain): the dry field with nothing planted, the rain bar, the empty grass graph | stage | 786x514 |
+| `evolution-readiness/a7-2-toolbar.jpg`, `evolution-readiness/a7-2-field.jpg` | a7-2 (a pair) | a7p5 (grass-rabbits-variation) for the toolbar; a7p3 (grass-variation) for the field | left: the feeding model as it loads, its toolbar's three grass buttons A, B and C with a short, a medium and a tall grass drawn on them (the same three grasses); right: the rainfall model, rain message Ok, Grass pressed, Play, Pause at tick 13: grass of several heights in the dry field | env@0,0.88,1,1 (scale 2); field | 912x122; 450x450 |
+| `evolution-readiness/a7-3.jpg` | a7-3 | a7p3 (grass-variation) | rain message Ok (Most rain), Grass pressed once, not played (tick 0): the planted grass, the rain bar and the graph at its start (24, 20 and 16 small, medium and big plants; no run yet) | stage | 786x514 |
+| `evolution-readiness/a7-4.jpg` | a7-4 | a7p5 (grass-rabbits-variation) | as it loads: a big, a middle-sized and a small rabbit in the dry field, the buttons A, B and C | stage | 456x514 |
+| `evolution-readiness/a8-3.jpg` | a8-3 | a8p6 (dam-plants-rabbits-reverse) | as it loads (year 1): the dam across the middle of the field, rabbits above and below it, the water gauge, the two start-state graphs | stage | 994x564 |
+| `evolution-readiness/a10-3.jpg` | a10-3 | a10p8 (super-model-foxes-open) | Grass, Rabbits, Hawks, Foxes, Play, Pause at tick 26: all four kinds in the field, the graph just begun | stage | 996x618 |
+
+**Plan 028, unit PIC2 (2026-12-10): the stills for the intro slides of the ten real-activity decks that had none** (rows above,
+a2-1 to a10-3; the slide ids are the new decks' ids, `docs/completion/028-PIC2.md`, placements in `docs/completion/028-PIC2-placements.json`).
+Same method as above (`e2e/er-context-capture.skip.ts`, the entries from "a2-1" on in `e2e/er-context-capture.json`, seed 7, run through
+`tools/e2e/run-queue.sh`). Where a model opens with its own message (the rain level in a7p3) the Ok is pressed first, as a
+student would. Where the Pause/Play pair in a4-2 and the small walking loop in a6-3 appear, they only keep the model running.
+Each still is the model's start or an early moment, never a finished run or a result graph. No owner ruling on these exists yet.
 
 ## Evolution Readiness: openly licensed photos, re-encoded and NOT yet shown (plan 028, unit MEDIA)
 
