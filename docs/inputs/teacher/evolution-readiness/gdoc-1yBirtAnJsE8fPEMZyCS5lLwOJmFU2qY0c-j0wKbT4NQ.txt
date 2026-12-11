@@ -1,0 +1,89 @@
+﻿Evolution: Experiment with Ecosystems
+This is the final computer-based activity in the Evolution curriculum, which contains 10 online activities and 5 hands-on activities. Although these activities were designed to be taught in a sequence, individual activities can stand alone with teacher support.  This document is a supplementary lesson plan developed with the 5E framework.
+Please read this guide carefully and run the Teacher Edition before you use the activity with students.  
+In the previous plant and animal activities, students were guided through various models and activities. They may have learned implicitly about what scientists do – from performing carefully controlled experiments (e.g., plant one seed in each flower box and watch what happens) to making observations, including taking and annotating pictures, and interpreting graphs. 
+For more details on the organisms used in our models, please see the Guide to the Virtual Ecosystem. 
+
+
+Learning Goals
+Big Idea 5: Inter-specific Differences
+   * There are differences between species.
+
+
+Big Idea 6: Interactions Between Species
+   * Organisms with similar needs compete with one another for resources.
+   * Animals obtain energy and resources by eating other animals and plants (food web).
+   * An ecosystem is a collection of interacting organisms, as well as their physical environment.
+   * Other plants and animals, as well as the environment, can affect the survivability of plants and animals.
+Big Idea 10: Reproduction
+   * Organisms have offspring.
+   * Without reproduction, a plant or animal species cannot continue.
+
+
+Missing Grass Experiment
+In this activity, students first run the “Missing Grass Experiment” (page 4), in which they think about the question: What will happen to the hawk population if the grass is removed from the field? Before starting the model, students must choose a hypothesis from four provided in multiple-choice format.
+At this point, the model is available to answer the question, but unlike in past models, the student must set up the experiment. The student must interpret the question in terms of adding and removing populations of organisms from the model that match the question being studied. 
+Students add grass, rabbits, and hawks to the Virtual Ecosystem, then watch it. If they do not make any changes for 25 seconds, a pop-up box prompts them to remove the grass. When students click Ok, the model starts up again. 
+Students must remove the grass, using the    button.
+When the grass is removed, the rabbits slowly die out. When there are no rabbits, students will see the hawks disappear. By clicking on the check boxes to the left of the graph, students can graph plants, rabbits, and hawks on the same graph in this model. (Students can take a picture of their experiments and take notes in their lab book at any time.)
+The Fox Experiment
+A new predator is introduced to the Virtual Ecosystem – a population of foxes. Hawks and foxes both eat rabbits. 
+  
+
+
+
+Students now use the Virtual Ecosystem (page 8) to answer the question: Will there be enough rabbits for both the hawk and the fox populations to survive?
+
+
+Students must choose a hypothesis from four provided before starting the model. Students are told that foxes have an advantage over hawks, but they are not told what this advantage is. Students should think about this question during class discussion.
+
+
+Your Own Experiment
+When students use the “Virtual Ecosystem Experiment” for the third time (page 9), they are free to do their own experiments. They may choose to study the grass, rabbit, hawk, or fox populations in relation to the other populations in the same ecosystem, reinforcing the idea that all organisms in an ecosystem are interdependent.
+Students must set up the model in a way that allows them to answer their question. For example, if students want to know what happens to the rabbit population if the hawk population dies out, they should add grass, rabbits, and hawks to the field and run the model. This should set up a relatively stable simple ecosystem. At that point, they would remove the hawk population and watch what happens.
+When one of the populations dies out completely, a pop-up message appears, asking students if they were able to answer their question. 
+  
+
+Note: Students can try as many experiments as they like with this model. Encourage students to be thoughtful about what question they are trying to answer!  
+  
+Lesson Plan
+1. Estimated time
+This activity should take approximately 45 minutes.
+2. Introduce the activity (Engage)
+Lead brief class discussion before running the activity.
+Students will use the Virtual Ecosystem to test their own questions. Review what students have already learned about ecosystems. You might ask what students know and remember about ecosystems. Use this checklist to ensure they cover the following concepts:
+* An ecosystem is a place where plants and animals live together in the same environment. 
+* An ecosystem is made up of living and nonliving parts. 
+* Animals must eat to survive. 
+* Animals must compete for resources like food. 
+* Plants and animals are adapted to survive best in certain environments. 
+* There is variation in the members of any population. 
+* Organisms are born, live, and die.
+* Organisms have offspring.
+* Environments can change over time. If the environment changes, the animals living within the environment are forced to either move or adapt.
+
+
+Then, ask students to describe the computer models they have used. What do those models allow you to do?  Why do scientists use models?
+Computer models are not movies that show a scene that was already recorded in a certain way, following a script. Computer models have information built into them about the behavior of each organism. Scientists use ecosystem models to answer questions about what would happen if a new species were introduced to an area or how a disease afflicting one species might affect other species. 
+In the Virtual Ecosystem, for instance, you have seen that rabbits in the model get hungry. Behind the scenes, the computer model is programmed so that if the rabbit has not moved over a plant (to eat that plant), its hunger level will go up. And hawks are programmed with a certain amount of eyesight so they can see rabbits. They see brown rabbits better on white backgrounds and white rabbits better on brown backgrounds. Foxes also hunt rabbits – and they are programmed behind the scene to be even better predators than hawks. 
+With all that information or rules of behavior programmed into the model, it acts like a real ecosystem. Computer-based models thus give scientists the ability to test a number of different conditions quickly from their desk or lab. Real scientists also go into the field and observe animals in their natural environment. However, ecosystems, like any large system, are difficult to study in the field as they cover a large amount of area and have many components. It would be relatively easy for a field scientist to record data on how often a wolf needs to eat in order to stay healthy and how many offspring healthy wolves have in each litter. It would be more difficult for scientists to study how a disease that affects trees in the forest where the wolves live will affect the wolves in the future, as there are many other variables to consider.
+Tell students that in this activity, they get to be real scientists using models to explore their own questions. What kinds of models do they already use to study the world around them?  A globe is a good example of a model that is in many classrooms.
+3. Guided inquiry (Explore)
+As students run the activity, ask them to think about the following discovery question:
+* How can changes in an ecosystem cause plants and animals to evolve?
+If students are working in pairs or small groups, explain to them that they should discuss their answers with classmates, and then type their answers directly into the computer. 
+
+4. Discuss the activity (Explain)
+After your students run this activity, discuss what students concluded from the activity. In particular, it is important to discuss the discovery question with your students:
+How can changes in an ecosystem cause plants and animals to evolve?
+Lead a class discussion to determine if students understand the importance of the relationship between the various elements of an ecosystem. When the environment changes, plants and animals must change, too. If the changes are slow, species can adapt to these changes. Student answers to the discovery question may include:
+* In the mountain model, gradual changes in sunlight level caused the Mystery Plants to adapt from a common ancestor to two new species.
+* In the field model, variation in the Mystery Plant roots allowed the plants to spread across a field with various levels of water. 
+* In the dam experiment, a change in water level shifted the plant and rabbit populations such that only those types that could live in the new environment were able to survive (tall grass and large rabbits). 
+* A change in tree bark color forced the population of peppered moths in England to go from mostly white moths to mostly black moths. When the pollution was gone, and the trees turned white again, more white moths survived and the black moths were eaten by birds more often. Slowly, the population returned to having more white moths.
+* When a new animal species is introduced to an environment, as in the fox model, the predators need to compete to survive. Only those animals with an advantage will live and be able to have babies. 
+* If a species is removed, as in the missing grass model, it affects all the other species connected in the food web.
+Encourage students to think about the activities and models in this curriculum.  What examples do they remember where a change in the ecosystem caused plants and animals to evolve.  Students may also note
+
+
+© The Concord Consortium, Inc.                                                                         page

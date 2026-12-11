@@ -220,11 +220,11 @@ test('Evolution Readiness: the checks are not blind', () => {
     f(x);
     return checkEvo(x, reveal).join('\n');
   };
-  assert.match(broken((x) => x.affordances.find((a) => a.id === 'rain').pages.push('a1p1')), /water-level-select is not drawn on a1p1/);
+  assert.match(broken((x) => x.affordances.find((a) => a.id === 'rain').pages.push('a1p3')), /water-level-select is not drawn on a1p3/);
   assert.match(broken((x) => x.affordances.find((a) => a.id === 'dam').tour.splice(0, 0, 'lookAt anchor:no-such-anchor')), /no-such-anchor is not in ER_ANCHORS/);
   assert.match(broken((x) => x.pageTours[0].tour.splice(0, 0, 'lookAt region:flowerbox-1:0')), /region flowerbox-1 is not on every incarnation/);
   assert.match(broken((x) => x.pageTours.pop()), /want one per curriculum page/);
-  assert.match(broken((x) => (x.pageTours[0].script = 'tour-a1p2')), /script tour-a1p2, want tour-a1p1/);
+  assert.match(broken((x) => (x.pageTours[0].script = 'tour-a1p4')), /script tour-a1p4, want tour-a1p3/);
   assert.match(broken((x) => x.pageTours[0].tour.pop()), /does not end clearPulse, goHome/);
   assert.match(broken((x) => (x.affordances[0].needs = '022 ER4')), /field: needs "022 ER4"; the merged adapter has regions and graphRead/);
   assert.match(broken((x) => (x.affordances[0].bestGuess = 'Z')), /field: the best guess "Z" is not one of its options/);

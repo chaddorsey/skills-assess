@@ -1,0 +1,2501 @@
+{
+  "_about": "Plan 028, unit QD: one introduction deck per REAL Evolution Readiness activity (er-a1 .. er-a10), each mounted on the activity's first model page and re-openable on its other model pages, built from the real activity's own pages (PAGES.md). Shape follows `contextDecks` and the W-CX-* rows of docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures). A slide names its title row, sentence rows, alt row and picture; each deck ends on its central question (`question`, the id of questions-real.json). Pictures are the existing stills under apps/activity/public/context/evolution-readiness/ (branch er-pictures); a slide with `picture: null` says what a still would show in `needsPicture`. Every row is a draft; `basis` is \"verbatim\" (a contiguous span of the real text in `source`) except the alt rows (\"ours\": the existing alt text of the still, `oldRowId`). One row is a paraphrase (W-CX-a8-1-s1; `paraphraseOf` holds the real sentence and `why` the reason).",
+  "status": "DRAFT",
+  "decks": [
+    {
+      "id": "er-a1",
+      "kind": "activity",
+      "page": "a1p3",
+      "question": "a1",
+      "reopenOn": [
+        "a1p3",
+        "a1p4"
+      ],
+      "slides": [
+        {
+          "id": "a1-1",
+          "title": "W-CX-a1-1-title",
+          "sentences": [
+            "W-CX-a1-1-s1",
+            "W-CX-a1-1-s2"
+          ],
+          "realPages": [
+            "A1P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "A real-world picture of different plants (the real page shows a plant illustration, pl_34_intro.png, not held here): for example a desert plant and a forest plant side by side."
+        },
+        {
+          "id": "a1-2",
+          "title": "W-CX-a1-2-title",
+          "sentences": [
+            "W-CX-a1-2-s1",
+            "W-CX-a1-2-s2"
+          ],
+          "realPages": [
+            "A1P3"
+          ],
+          "alt": "W-CX-a1-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i1-1.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a1-3",
+          "title": "W-CX-a1-3-title",
+          "sentences": [
+            "W-CX-a1-3-s1",
+            "W-CX-a1-3-s2"
+          ],
+          "realPages": [
+            "A1P4"
+          ],
+          "alt": "W-CX-a1-3-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i1-2.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-a2",
+      "kind": "activity",
+      "page": "a2p2",
+      "question": "a2",
+      "reopenOn": [
+        "a2p2",
+        "a2p7"
+      ],
+      "slides": [
+        {
+          "id": "a2-1",
+          "title": "W-CX-a2-1-title",
+          "sentences": [
+            "W-CX-a2-1-s1",
+            "W-CX-a2-1-s2"
+          ],
+          "realPages": [
+            "A2P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "An empty Virtual Field (model field-three-plants-breed-true) before any seed is planted, or the real page's picture of a student watering a plant (pl_34_maria_watering_plant.png, not held)."
+        },
+        {
+          "id": "a2-2",
+          "title": "W-CX-a2-2-title",
+          "sentences": [
+            "W-CX-a2-2-s1",
+            "W-CX-a2-2-s2"
+          ],
+          "realPages": [
+            "A2P2"
+          ],
+          "alt": "W-CX-a2-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i2-1.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a2-3",
+          "title": "W-CX-a2-3-title",
+          "sentences": [
+            "W-CX-a2-3-s1",
+            "W-CX-a2-3-s2"
+          ],
+          "realPages": [
+            "A2P7"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The three-sunlight model at its start: three flower boxes, each with its own sun, and one seed packet. No existing still shows this model."
+        }
+      ]
+    },
+    {
+      "id": "er-a3",
+      "kind": "activity",
+      "page": "a3p2",
+      "question": "a3",
+      "reopenOn": [
+        "a3p2",
+        "a3p5"
+      ],
+      "slides": [
+        {
+          "id": "a3-1",
+          "title": "W-CX-a3-1-title",
+          "sentences": [
+            "W-CX-a3-1-s1",
+            "W-CX-a3-1-s2"
+          ],
+          "realPages": [
+            "A3P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "A parent plant and its young with different leaf sizes (the real page shows a student looking at a garden, pl_34_observe_garden.png, not held)."
+        },
+        {
+          "id": "a3-2",
+          "title": "W-CX-a3-2-title",
+          "sentences": [
+            "W-CX-a3-2-s1",
+            "W-CX-a3-2-s2"
+          ],
+          "realPages": [
+            "A3P2"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The three-sunlight model (new page a3p2; no old page held a still of it): three flower boxes and one seed packet."
+        },
+        {
+          "id": "a3-3",
+          "title": "W-CX-a3-3-title",
+          "sentences": [
+            "W-CX-a3-3-s1",
+            "W-CX-a3-3-s2"
+          ],
+          "realPages": [
+            "A3P5"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The field-one-plant-variation model at its start: the Virtual Field with its light column and the seed packet. No existing still shows this model."
+        }
+      ]
+    },
+    {
+      "id": "er-a4",
+      "kind": "activity",
+      "page": "a4p2",
+      "question": "a4",
+      "reopenOn": [
+        "a4p2",
+        "a4p3"
+      ],
+      "slides": [
+        {
+          "id": "a4-1",
+          "title": "W-CX-a4-1-title",
+          "sentences": [
+            "W-CX-a4-1-s1",
+            "W-CX-a4-1-s2"
+          ],
+          "realPages": [
+            "A4P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "A real-world picture of an environment changing (the real page shows a desert, desert_16_bg_061403-sm.jpg, not held): for example mountains, or a river in flood."
+        },
+        {
+          "id": "a4-2",
+          "title": "W-CX-a4-2-title",
+          "sentences": [
+            "W-CX-a4-2-s1",
+            "W-CX-a4-2-s2"
+          ],
+          "realPages": [
+            "A4P2"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The field-one-plant-one-sunlight model after a few seasons: a field of one light level with flowering and wilted plants. No existing still shows this model."
+        },
+        {
+          "id": "a4-3",
+          "title": "W-CX-a4-3-title",
+          "sentences": [
+            "W-CX-a4-3-s1",
+            "W-CX-a4-3-s2"
+          ],
+          "realPages": [
+            "A4P3"
+          ],
+          "alt": "W-CX-a4-3-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i4-1.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-a5",
+      "kind": "activity",
+      "page": "a5p2",
+      "question": "a5",
+      "reopenOn": [
+        "a5p2",
+        "a5p4"
+      ],
+      "slides": [
+        {
+          "id": "a5-1",
+          "title": "W-CX-a5-1-title",
+          "sentences": [
+            "W-CX-a5-1-s1",
+            "W-CX-a5-1-s2"
+          ],
+          "realPages": [
+            "A5P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "Two or three plants with the same leaves but different roots (the real page shows pl_34_flashlight_plants.png, not held)."
+        },
+        {
+          "id": "a5-2",
+          "title": "W-CX-a5-2-title",
+          "sentences": [
+            "W-CX-a5-2-s1",
+            "W-CX-a5-2-s2"
+          ],
+          "realPages": [
+            "A5P2"
+          ],
+          "alt": "W-CX-a5-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i1-4.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a5-3",
+          "title": "W-CX-a5-3-title",
+          "sentences": [
+            "W-CX-a5-3-s1",
+            "W-CX-a5-3-s2"
+          ],
+          "realPages": [
+            "A5P4"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The field-water-one-plant-variation model at its start: the Virtual Field with its water levels and the seed packet. No existing still shows this model."
+        }
+      ]
+    },
+    {
+      "id": "er-a6",
+      "kind": "activity",
+      "page": "a6p2",
+      "question": "a6",
+      "reopenOn": [
+        "a6p2",
+        "a6p4"
+      ],
+      "slides": [
+        {
+          "id": "a6-1",
+          "title": "W-CX-a6-1-title",
+          "sentences": [
+            "W-CX-a6-1-s1",
+            "W-CX-a6-1-s2"
+          ],
+          "realPages": [
+            "A6P1"
+          ],
+          "alt": "W-CX-a6-1-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i3-1.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a6-2",
+          "title": "W-CX-a6-2-title",
+          "sentences": [
+            "W-CX-a6-2-s1",
+            "W-CX-a6-2-s2"
+          ],
+          "realPages": [
+            "A6P2"
+          ],
+          "alt": "W-CX-a6-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i3-2.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a6-3",
+          "title": "W-CX-a6-3-title",
+          "sentences": [
+            "W-CX-a6-3-s1",
+            "W-CX-a6-3-s2"
+          ],
+          "realPages": [
+            "A6P4"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The rabbit-controllable-multi model: a field with a whole population of rabbits and the plant graph. No existing still shows more than one rabbit."
+        }
+      ]
+    },
+    {
+      "id": "er-a7",
+      "kind": "activity",
+      "page": "a7p3",
+      "question": "a7",
+      "reopenOn": [
+        "a7p3",
+        "a7p5"
+      ],
+      "slides": [
+        {
+          "id": "a7-1",
+          "title": "W-CX-a7-1-title",
+          "sentences": [
+            "W-CX-a7-1-s1",
+            "W-CX-a7-1-s2"
+          ],
+          "realPages": [
+            "A7P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "Grass in the rain (the real page shows rainandgrass.jpg, not held), or the grass-variation model at its start."
+        },
+        {
+          "id": "a7-2",
+          "title": "W-CX-a7-2-title",
+          "sentences": [
+            "W-CX-a7-2-s1",
+            "W-CX-a7-2-s2"
+          ],
+          "realPages": [
+            "A7P2"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "Three kinds of grass side by side: short, medium and tall (the real page shows smallgrassorg.png, medgrassorg.png, tallgrassorg.png, not held; our model draws them)."
+        },
+        {
+          "id": "a7-3",
+          "title": "W-CX-a7-3-title",
+          "sentences": [
+            "W-CX-a7-3-s1",
+            "W-CX-a7-3-s2"
+          ],
+          "realPages": [
+            "A7P3"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The grass-variation model after planting: grass in the field and the plant-count graph. No existing still shows this model."
+        },
+        {
+          "id": "a7-4",
+          "title": "W-CX-a7-4-title",
+          "sentences": [
+            "W-CX-a7-4-s1",
+            "W-CX-a7-4-s2"
+          ],
+          "realPages": [
+            "A7P5"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The grass-rabbits-variation model: small, medium and large rabbits and the three grasses. No existing still shows this model."
+        }
+      ]
+    },
+    {
+      "id": "er-a8",
+      "kind": "activity",
+      "page": "a8p4",
+      "question": "a8",
+      "reopenOn": [
+        "a8p4",
+        "a8p6"
+      ],
+      "slides": [
+        {
+          "id": "a8-1",
+          "title": "W-CX-a8-1-title",
+          "sentences": [
+            "W-CX-a8-1-s1",
+            "W-CX-a8-1-s2"
+          ],
+          "realPages": [
+            "A8P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "A real-world picture of a dam across a river (the real page shows realdam.jpg, not held)."
+        },
+        {
+          "id": "a8-2",
+          "title": "W-CX-a8-2-title",
+          "sentences": [
+            "W-CX-a8-2-s1",
+            "W-CX-a8-2-s2"
+          ],
+          "realPages": [
+            "A8P4"
+          ],
+          "alt": "W-CX-a8-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i4-2.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a8-3",
+          "title": "W-CX-a8-3-title",
+          "sentences": [
+            "W-CX-a8-3-s1",
+            "W-CX-a8-3-s2"
+          ],
+          "realPages": [
+            "A8P6"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The dam-plants-rabbits-reverse model at its start: the dam across the middle of the field with the two graphs (rabbits above and below the dam). The existing i4-2 shows the sibling model dam-plants-rabbits after a run, so it was not reused."
+        }
+      ]
+    },
+    {
+      "id": "er-a9",
+      "kind": "activity",
+      "page": "a9p4",
+      "question": "a9",
+      "reopenOn": [
+        "a9p4",
+        "a9p5"
+      ],
+      "slides": [
+        {
+          "id": "a9-1",
+          "title": "W-CX-a9-1-title",
+          "sentences": [
+            "W-CX-a9-1-s1",
+            "W-CX-a9-1-s2"
+          ],
+          "realPages": [
+            "A9P1"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "A hawk, real or drawn (the real page shows hawkintree.jpg, not held)."
+        },
+        {
+          "id": "a9-2",
+          "title": "W-CX-a9-2-title",
+          "sentences": [
+            "W-CX-a9-2-s1",
+            "W-CX-a9-2-s2"
+          ],
+          "realPages": [
+            "A9P4"
+          ],
+          "alt": "W-CX-a9-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i3-3.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a9-3",
+          "title": "W-CX-a9-3-title",
+          "sentences": [
+            "W-CX-a9-3-s1",
+            "W-CX-a9-3-s2"
+          ],
+          "realPages": [
+            "A9P5"
+          ],
+          "alt": "W-CX-a9-3-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/i4-3-field.jpg",
+              "/context/evolution-readiness/i4-3-graph.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-a10",
+      "kind": "activity",
+      "page": "a10p5",
+      "question": "a10",
+      "reopenOn": [
+        "a10p5",
+        "a10p8",
+        "a10p9"
+      ],
+      "slides": [
+        {
+          "id": "a10-1",
+          "title": "W-CX-a10-1-title",
+          "sentences": [
+            "W-CX-a10-1-s1",
+            "W-CX-a10-1-s2"
+          ],
+          "realPages": [
+            "A10P1"
+          ],
+          "alt": "W-CX-a10-1-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/open-1.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a10-2",
+          "title": "W-CX-a10-2-title",
+          "sentences": [
+            "W-CX-a10-2-s1",
+            "W-CX-a10-2-s2"
+          ],
+          "realPages": [
+            "A10P4",
+            "A10P5"
+          ],
+          "alt": "W-CX-a10-2-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/open-3.jpg"
+            ]
+          }
+        },
+        {
+          "id": "a10-3",
+          "title": "W-CX-a10-3-title",
+          "sentences": [
+            "W-CX-a10-3-s1",
+            "W-CX-a10-3-s2"
+          ],
+          "realPages": [
+            "A10P7",
+            "A10P8"
+          ],
+          "alt": null,
+          "picture": null,
+          "needsPicture": "The super-model-foxes-open model with grass, rabbits, hawks and foxes in the field. No existing still shows a fox."
+        },
+        {
+          "id": "a10-4",
+          "title": "W-CX-a10-4-title",
+          "sentences": [
+            "W-CX-a10-4-s1",
+            "W-CX-a10-4-s2"
+          ],
+          "realPages": [
+            "A10P9"
+          ],
+          "alt": "W-CX-a10-4-alt",
+          "picture": {
+            "source": "model",
+            "images": [
+              "/context/evolution-readiness/open-2.jpg"
+            ]
+          },
+          "pictureNote": "open-2 is a still of OUR question band (labels read \"[draft]\", example question typed in), approved by the owner only as an idea; it is not a still of the model. It is kept because a10p9 is the free-play page; it must be re-captured once the band wording is approved (apps/activity/public/context/SOURCES.md, er-pictures)."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "W-CX-a1-1-title",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-1",
+      "flag": "title",
+      "text": "Studying the natural world",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P1",
+      "status": "draft",
+      "reading": {
+        "words": 4,
+        "chars": 26,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-1-s1",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-1",
+      "flag": "sentence",
+      "text": "Have you ever wondered about the different plants and animals living all around you?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P1",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 84,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-1-s2",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-1",
+      "flag": "sentence",
+      "text": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P1",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 80,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-2-title",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-2",
+      "flag": "title",
+      "text": "Growing healthy plants",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P3",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 22,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-2-s1",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-2",
+      "flag": "sentence",
+      "text": "The box at the top has the most light and the box at the bottom has the least light.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P3",
+      "status": "draft",
+      "reading": {
+        "words": 19,
+        "chars": 84,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-2-s2",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-2",
+      "flag": "sentence",
+      "text": "A healthy plant grows a flower. Unhealthy plants are brown and wilted.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P3",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 70,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-2-alt",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-2",
+      "flag": "alt",
+      "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i1-1-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i1-1-alt",
+      "status": "draft",
+      "reading": {
+        "words": 22,
+        "chars": 118,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-3-title",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-3",
+      "flag": "title",
+      "text": "Flower box challenge",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P4",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 20,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-3-s1",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-3",
+      "flag": "sentence",
+      "text": "Now you have two new types of Mystery Plants with different size leaves.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P4",
+      "status": "draft",
+      "reading": {
+        "words": 13,
+        "chars": 72,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-3-s2",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-3",
+      "flag": "sentence",
+      "text": "Can you figure out where all three plants grow best?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A1P4",
+      "status": "draft",
+      "reading": {
+        "words": 10,
+        "chars": 52,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a1-3-alt",
+      "section": "W-CX",
+      "deck": "er-a1",
+      "slide": "a1-3",
+      "flag": "alt",
+      "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i1-2-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i1-2-alt",
+      "status": "draft",
+      "reading": {
+        "words": 17,
+        "chars": 98,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-1-title",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-1",
+      "flag": "title",
+      "text": "Studying plants in a field",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P1",
+      "status": "draft",
+      "reading": {
+        "words": 5,
+        "chars": 26,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-1-s1",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-1",
+      "flag": "sentence",
+      "text": "In this activity, you will grow Mystery Plants in the Virtual Field.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P1",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 68,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-1-s2",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-1",
+      "flag": "sentence",
+      "text": "Mystery Plants can only live where the environment is right for them.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P1",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 69,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-2-title",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-2",
+      "flag": "title",
+      "text": "Growing seeds in a field",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P2",
+      "status": "draft",
+      "reading": {
+        "words": 5,
+        "chars": 24,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-2-s1",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-2",
+      "flag": "sentence",
+      "text": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P2",
+      "status": "draft",
+      "reading": {
+        "words": 18,
+        "chars": 87,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-2-s2",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-2",
+      "flag": "sentence",
+      "text": "Plant the three types of seeds where you think they will grow best.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P2",
+      "status": "draft",
+      "reading": {
+        "words": 13,
+        "chars": 67,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-2-alt",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-2",
+      "flag": "alt",
+      "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i2-1-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i2-1-alt",
+      "status": "draft",
+      "reading": {
+        "words": 22,
+        "chars": 112,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-3-title",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-3",
+      "flag": "title",
+      "text": "Variations: Mystery plants",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P7",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 26,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-3-s1",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-3",
+      "flag": "sentence",
+      "text": "Let's look at variation in our Mystery Plants.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P7",
+      "status": "draft",
+      "reading": {
+        "words": 8,
+        "chars": 46,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a2-3-s2",
+      "section": "W-CX",
+      "deck": "er-a2",
+      "slide": "a2-3",
+      "flag": "sentence",
+      "text": "There are only three flower boxes this time and you have only one seed in your packet!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A2P7",
+      "status": "draft",
+      "reading": {
+        "words": 17,
+        "chars": 86,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-1-title",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-1",
+      "flag": "title",
+      "text": "Plants have variations",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P1",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 22,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-1-s1",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-1",
+      "flag": "sentence",
+      "text": "Some baby plants look like the parent plant and some look a little bit different.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P1",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 81,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-1-s2",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-1",
+      "flag": "sentence",
+      "text": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P1",
+      "status": "draft",
+      "reading": {
+        "words": 16,
+        "chars": 97,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-2-title",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-2",
+      "flag": "title",
+      "text": "The Virtual Greenhouse",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P2",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 22,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-2-s1",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-2",
+      "flag": "sentence",
+      "text": "Let's start with a parent plant with thin leaves.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P2",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 49,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-2-s2",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-2",
+      "flag": "sentence",
+      "text": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P2",
+      "status": "draft",
+      "reading": {
+        "words": 19,
+        "chars": 98,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-3-title",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-3",
+      "flag": "title",
+      "text": "Variation Experiment",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P5",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 20,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-3-s1",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-3",
+      "flag": "sentence",
+      "text": "In this experiment, the parent plant's seeds will scatter.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P5",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 58,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a3-3-s2",
+      "section": "W-CX",
+      "deck": "er-a3",
+      "slide": "a3-3",
+      "flag": "sentence",
+      "text": "Some may land in an area with a different level of sunlight.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A3P5",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 60,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-1-title",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-1",
+      "flag": "title",
+      "text": "Changing environments",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P1",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 21,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-1-s1",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-1",
+      "flag": "sentence",
+      "text": "Natural environmental changes can take a very long time.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P1",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 56,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-1-s2",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-1",
+      "flag": "sentence",
+      "text": "Other environmental changes can be quick, like when a river floods because of heavy rain.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P1",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 89,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-2-title",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-2",
+      "flag": "title",
+      "text": "Same level of sunlight",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P2",
+      "status": "draft",
+      "reading": {
+        "words": 4,
+        "chars": 22,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-2-s1",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-2",
+      "flag": "sentence",
+      "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P2",
+      "status": "draft",
+      "reading": {
+        "words": 16,
+        "chars": 82,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-2-s2",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-2",
+      "flag": "sentence",
+      "text": "Your challenge: Find out why some of the offspring plants are wilted.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P2",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 69,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-3-title",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-3",
+      "flag": "title",
+      "text": "Mountain range",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P3",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 14,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-3-s1",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-3",
+      "flag": "sentence",
+      "text": "What will happen to the Mystery Plants as the mountains get higher and higher?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P3",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 78,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-3-s2",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-3",
+      "flag": "sentence",
+      "text": "Click the button for \"Mountain height\" to watch the mountains grow",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A4P3",
+      "status": "draft",
+      "reading": {
+        "words": 11,
+        "chars": 66,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a4-3-alt",
+      "section": "W-CX",
+      "deck": "er-a4",
+      "slide": "a4-3",
+      "flag": "alt",
+      "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i4-1-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i4-1-alt",
+      "status": "draft",
+      "reading": {
+        "words": 20,
+        "chars": 106,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-1-title",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-1",
+      "flag": "title",
+      "text": "The Discovery",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P1",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 13,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-1-s1",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-1",
+      "flag": "sentence",
+      "text": "Scientists just made a new discovery!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P1",
+      "status": "draft",
+      "reading": {
+        "words": 6,
+        "chars": 37,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-1-s2",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-1",
+      "flag": "sentence",
+      "text": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P1",
+      "status": "draft",
+      "reading": {
+        "words": 19,
+        "chars": 108,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-2-title",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-2",
+      "flag": "title",
+      "text": "The Virtual Greenhouse",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P2",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 22,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-2-s1",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-2",
+      "flag": "sentence",
+      "text": "The box on the left has the least amount of water in the soil and the box on the right has the most water.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P2",
+      "status": "draft",
+      "reading": {
+        "words": 24,
+        "chars": 106,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-2-s2",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-2",
+      "flag": "sentence",
+      "text": "Your challenge: Find out where each plant grows best.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P2",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 53,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-2-alt",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-2",
+      "flag": "alt",
+      "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i1-4-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i1-4-alt",
+      "status": "draft",
+      "reading": {
+        "words": 21,
+        "chars": 99,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-3-title",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-3",
+      "flag": "title",
+      "text": "Research challenge",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P4",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 18,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-3-s1",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-3",
+      "flag": "sentence",
+      "text": "The new Mystery Plant seeds are rare and cost $1 each.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P4",
+      "status": "draft",
+      "reading": {
+        "words": 11,
+        "chars": 54,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a5-3-s2",
+      "section": "W-CX",
+      "deck": "er-a5",
+      "slide": "a5-3",
+      "flag": "sentence",
+      "text": "Plant seeds by clicking on the seed packet and then clicking inside the field.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A5P4",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 78,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-1-title",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-1",
+      "flag": "title",
+      "text": "What is an ecosystem?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P1",
+      "status": "draft",
+      "reading": {
+        "words": 4,
+        "chars": 21,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-1-s1",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-1",
+      "flag": "sentence",
+      "text": "An ecosystem is a place where plants and animals live together in the same environment.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P1",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 87,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-1-s2",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-1",
+      "flag": "sentence",
+      "text": "You will help a rabbit survive in the field by finding plants to eat!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P1",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 69,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-1-alt",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-1",
+      "flag": "alt",
+      "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i3-1-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i3-1-alt",
+      "status": "draft",
+      "reading": {
+        "words": 21,
+        "chars": 101,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-2-title",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-2",
+      "flag": "title",
+      "text": "Feeding your rabbit",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P2",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 19,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-2-s1",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-2",
+      "flag": "sentence",
+      "text": "Just like you, rabbits get hungry. Animals must eat to survive.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P2",
+      "status": "draft",
+      "reading": {
+        "words": 11,
+        "chars": 63,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-2-s2",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-2",
+      "flag": "sentence",
+      "text": "Your challenge: Keep your rabbit alive for 30 seconds.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P2",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 54,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-2-alt",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-2",
+      "flag": "alt",
+      "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i3-2-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i3-2-alt",
+      "status": "draft",
+      "reading": {
+        "words": 20,
+        "chars": 99,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-3-title",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-3",
+      "flag": "title",
+      "text": "Competition for resources",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P4",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 25,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-3-s1",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-3",
+      "flag": "sentence",
+      "text": "An entire population of rabbits will now join your rabbit in the field.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P4",
+      "status": "draft",
+      "reading": {
+        "words": 13,
+        "chars": 71,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a6-3-s2",
+      "section": "W-CX",
+      "deck": "er-a6",
+      "slide": "a6-3",
+      "flag": "sentence",
+      "text": "All the rabbits in the population are competing for the same food.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A6P4",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 66,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-1-title",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-1",
+      "flag": "title",
+      "text": "Changes in the weather",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P1",
+      "status": "draft",
+      "reading": {
+        "words": 4,
+        "chars": 22,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-1-s1",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-1",
+      "flag": "sentence",
+      "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P1",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 79,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-1-s2",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-1",
+      "flag": "sentence",
+      "text": "Changes in the weather can include changes in the amount of rainfall.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P1",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 69,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-2-title",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-2",
+      "flag": "title",
+      "text": "Variations in grass",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P2",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 19,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-2-s1",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-2",
+      "flag": "sentence",
+      "text": "Grass A is short. Grass B is medium height. Grass C is a taller grass.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P2",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 70,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-2-s2",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-2",
+      "flag": "sentence",
+      "text": "They are different sizes and grow best with different amounts of water.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P2",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 71,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-3-title",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-3",
+      "flag": "title",
+      "text": "Rainfall and plant growth",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P3",
+      "status": "draft",
+      "reading": {
+        "words": 4,
+        "chars": 25,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-3-s1",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-3",
+      "flag": "sentence",
+      "text": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P3",
+      "status": "draft",
+      "reading": {
+        "words": 18,
+        "chars": 105,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-3-s2",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-3",
+      "flag": "sentence",
+      "text": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P3",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 88,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-4-title",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-4",
+      "flag": "title",
+      "text": "Feeding rabbits",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P5",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 15,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-4-s1",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-4",
+      "flag": "sentence",
+      "text": "The rabbits in the Virtual Ecosystem are hungry!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P5",
+      "status": "draft",
+      "reading": {
+        "words": 8,
+        "chars": 48,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a7-4-s2",
+      "section": "W-CX",
+      "deck": "er-a7",
+      "slide": "a7-4",
+      "flag": "sentence",
+      "text": "Your challenge: Find the grass each rabbit likes the best.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A7P5",
+      "status": "draft",
+      "reading": {
+        "words": 10,
+        "chars": 58,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-1-title",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-1",
+      "flag": "title",
+      "text": "Natural Selection",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P1",
+      "status": "draft",
+      "reading": {
+        "words": 2,
+        "chars": 17,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-1-s1",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-1",
+      "flag": "sentence",
+      "text": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P1",
+      "status": "draft",
+      "reading": {
+        "words": 20,
+        "chars": 114,
+        "passes": true
+      },
+      "paraphraseOf": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals living there.",
+      "why": "The real sentence is 21 words and 121 characters (3 over the 118-character bar). One word, \"living\", is dropped; every fact is kept and none added."
+    },
+    {
+      "id": "W-CX-a8-1-s2",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-1",
+      "flag": "sentence",
+      "text": "Will some members of the grass and rabbit populations be able to survive this change?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P1",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 85,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-2-title",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-2",
+      "flag": "title",
+      "text": "Building a dam",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P4",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 14,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-2-s1",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-2",
+      "flag": "sentence",
+      "text": "By changing the water flow, a dam can affect the amount of water in an environment.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P4",
+      "status": "draft",
+      "reading": {
+        "words": 16,
+        "chars": 83,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-2-s2",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-2",
+      "flag": "sentence",
+      "text": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P4",
+      "status": "draft",
+      "reading": {
+        "words": 19,
+        "chars": 99,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-2-alt",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-2",
+      "flag": "alt",
+      "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i4-2-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i4-2-alt",
+      "status": "draft",
+      "reading": {
+        "words": 23,
+        "chars": 112,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-3-title",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-3",
+      "flag": "title",
+      "text": "Removing the dam",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P6",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 16,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-3-s1",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-3",
+      "flag": "sentence",
+      "text": "Sometimes dams do more harm than good to an environment and they are removed.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P6",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 77,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a8-3-s2",
+      "section": "W-CX",
+      "deck": "er-a8",
+      "slide": "a8-3",
+      "flag": "sentence",
+      "text": "In the next experiment, you will remove the dam.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A8P6",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 48,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-1-title",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-1",
+      "flag": "title",
+      "text": "Predators and Prey",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P1",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 18,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-1-s1",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-1",
+      "flag": "sentence",
+      "text": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P1",
+      "status": "draft",
+      "reading": {
+        "words": 13,
+        "chars": 79,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-1-s2",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-1",
+      "flag": "sentence",
+      "text": "Unfortunately for the rabbits, there are also hawks living in their field!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P1",
+      "status": "draft",
+      "reading": {
+        "words": 12,
+        "chars": 74,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-2-title",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-2",
+      "flag": "title",
+      "text": "Hunting for prey",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P4",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 16,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-2-s1",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-2",
+      "flag": "sentence",
+      "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P4",
+      "status": "draft",
+      "reading": {
+        "words": 16,
+        "chars": 74,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-2-s2",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-2",
+      "flag": "sentence",
+      "text": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P4",
+      "status": "draft",
+      "reading": {
+        "words": 16,
+        "chars": 81,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-2-alt",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-2",
+      "flag": "alt",
+      "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i3-3-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i3-3-alt",
+      "status": "draft",
+      "reading": {
+        "words": 21,
+        "chars": 108,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-3-title",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-3",
+      "flag": "title",
+      "text": "Hunting in a changing environment",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P5",
+      "status": "draft",
+      "reading": {
+        "words": 5,
+        "chars": 33,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-3-s1",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-3",
+      "flag": "sentence",
+      "text": "The environment is warming up. Watch what happens as there is less snow over time.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P5",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 82,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-3-s2",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-3",
+      "flag": "sentence",
+      "text": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A9P5",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 90,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a9-3-alt",
+      "section": "W-CX",
+      "deck": "er-a9",
+      "slide": "a9-3",
+      "flag": "alt",
+      "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
+      "basis": "ours",
+      "oldRowId": "W-CX-i4-3-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-i4-3-alt",
+      "status": "draft",
+      "reading": {
+        "words": 22,
+        "chars": 118,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-1-title",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-1",
+      "flag": "title",
+      "text": "Experiment with Ecosystems",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P1",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 26,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-1-s1",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-1",
+      "flag": "sentence",
+      "text": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P1",
+      "status": "draft",
+      "reading": {
+        "words": 16,
+        "chars": 96,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-1-s2",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-1",
+      "flag": "sentence",
+      "text": "In this activity, you will set up your own experiments using the Virtual Ecosystem model.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P1",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 89,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-1-alt",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-1",
+      "flag": "alt",
+      "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
+      "basis": "ours",
+      "oldRowId": "W-CX-open-1-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-open-1-alt",
+      "status": "draft",
+      "reading": {
+        "words": 20,
+        "chars": 104,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-2-title",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-2",
+      "flag": "title",
+      "text": "The missing grass experiment",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P4",
+      "status": "draft",
+      "reading": {
+        "words": 4,
+        "chars": 28,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-2-s1",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-2",
+      "flag": "sentence",
+      "text": "What will happen to the hawk population if the grass is removed from the field?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P4",
+      "status": "draft",
+      "reading": {
+        "words": 15,
+        "chars": 79,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-2-s2",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-2",
+      "flag": "sentence",
+      "text": "Your challenge: Run the model and test your hypothesis",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P5",
+      "status": "draft",
+      "reading": {
+        "words": 9,
+        "chars": 54,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-2-alt",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-2",
+      "flag": "alt",
+      "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
+      "basis": "ours",
+      "oldRowId": "W-CX-open-3-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-open-3-alt",
+      "status": "draft",
+      "reading": {
+        "words": 20,
+        "chars": 103,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-3-title",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-3",
+      "flag": "title",
+      "text": "The fox experiment",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P7",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 18,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-3-s1",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-3",
+      "flag": "sentence",
+      "text": "Hawks and foxes both eat rabbits.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P7",
+      "status": "draft",
+      "reading": {
+        "words": 6,
+        "chars": 33,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-3-s2",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-3",
+      "flag": "sentence",
+      "text": "Your challenge: Determine if both hawks and foxes can survive in the field together.",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P8",
+      "status": "draft",
+      "reading": {
+        "words": 14,
+        "chars": 84,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-4-title",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-4",
+      "flag": "title",
+      "text": "Your own experiment",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P9",
+      "status": "draft",
+      "reading": {
+        "words": 3,
+        "chars": 19,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-4-s1",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-4",
+      "flag": "sentence",
+      "text": "Do you have your own questions about the Virtual Ecosystem?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P9",
+      "status": "draft",
+      "reading": {
+        "words": 10,
+        "chars": 59,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-4-s2",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-4",
+      "flag": "sentence",
+      "text": "Think about what you would like to test. Play with the model and see what you learn!",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "locator": "A10P9",
+      "status": "draft",
+      "reading": {
+        "words": 17,
+        "chars": 84,
+        "passes": true
+      }
+    },
+    {
+      "id": "W-CX-a10-4-alt",
+      "section": "W-CX",
+      "deck": "er-a10",
+      "slide": "a10-4",
+      "flag": "alt",
+      "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+      "basis": "ours",
+      "oldRowId": "W-CX-open-2-alt",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-evo.json (branch er-pictures)",
+      "locator": "W-CX-open-2-alt",
+      "status": "draft",
+      "reading": {
+        "words": 21,
+        "chars": 99,
+        "passes": true
+      }
+    }
+  ]
+}

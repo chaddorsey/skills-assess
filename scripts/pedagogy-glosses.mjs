@@ -250,13 +250,22 @@ export function loadEvo(readFile = readRoot) {
   return { doc, wording: JSON.parse(readFile(doc.wording)), statements: JSON.parse(readFile(doc.statements)), questions: JSON.parse(readFile(doc.questions)) };
 }
 
+// Plan 028, unit SQ: the real Concord curriculum's own words. The rule above is about OUR words (plan 023 section 2.3:
+// our rows use the plain word); a central question or a wording row whose words are the real unit's (the owner's ruling
+// of 2026-12-10, plan 028 sections 8 and 8a: the real curriculum takes precedence) is not ours and is not counted. Real:
+// a basis of "verbatim" or "paraphrase" with a source file of the real unit (docs/pedagogy/evolution-readiness/ or
+// docs/inputs/teacher/evolution-readiness/). A question is read by `textBasis` and `source`, a row by `basis` and
+// `realSource`. Everything else (our statements, our rows, our alt texts) is counted as before.
+export const EVO_REAL_SOURCE = /^docs\/(pedagogy|inputs\/teacher)\/evolution-readiness\//;
+export const evoRealText = (basis, source) => (basis === 'verbatim' || basis === 'paraphrase') && typeof source === 'string' && EVO_REAL_SOURCE.test(source);
+
 // Where a word occurs (it, or a longer word beginning with it, at a word boundary; any case): [{in, id, text}].
 export function evoOccurrences(word, { wording, statements, questions }) {
   const re = new RegExp(`\\b${word}`, 'i');
   const out = [];
   for (const s of statements.statements ?? []) if (re.test(String(s.text ?? ''))) out.push({ in: 'statement', id: s.id, text: s.text });
-  for (const q of questions.questions ?? []) if (re.test(String(q.text ?? ''))) out.push({ in: 'question', id: q.id, text: q.text });
-  for (const k of EVO_COUNTED_LISTS) for (const r of wording[k] ?? []) for (const t of [r.text, ...(r.parts ?? [])]) if (typeof t === 'string' && re.test(t)) out.push({ in: 'wording row', id: r.id, text: t });
+  for (const q of questions.questions ?? []) if (!evoRealText(q.textBasis, q.source) && re.test(String(q.text ?? ''))) out.push({ in: 'question', id: q.id, text: q.text });
+  for (const k of EVO_COUNTED_LISTS) for (const r of wording[k] ?? []) if (!evoRealText(r.basis, r.realSource)) for (const t of [r.text, ...(r.parts ?? [])]) if (typeof t === 'string' && re.test(t)) out.push({ in: 'wording row', id: r.id, text: t });
   return out;
 }
 

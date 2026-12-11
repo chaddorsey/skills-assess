@@ -1,0 +1,180 @@
+{
+  "placements": [
+    {
+      "slide": "a2-1",
+      "images": [
+        "/context/evolution-readiness/a2-1.jpg"
+      ],
+      "source": "model",
+      "page": "a2p2",
+      "model": "field-three-plants-breed-true",
+      "state": "as it loads, nothing planted (recipe entry a2-1)",
+      "alt": "A big empty field with a sun beside it that is dimmest at the top and brightest at the bottom. Buttons below let you plant seeds.",
+      "why": "Slide: 'Studying plants in a field; Mystery Plants can only live where the environment is right'. The empty field with its light gradient is the environment, with no plant to hint where they grow. The real page's photo of a student watering is not held."
+    },
+    {
+      "slide": "a2-3",
+      "images": [
+        "/context/evolution-readiness/a2-3.jpg"
+      ],
+      "source": "model",
+      "page": "a2p7",
+      "model": "three-sunlight",
+      "state": "as it loads (recipe entry a2-3)",
+      "alt": "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.",
+      "why": "Words: 'only three flower boxes this time and only one seed in your packet': shows exactly three boxes and the single seed pack."
+    },
+    {
+      "slide": "a3-2",
+      "images": [
+        "/context/evolution-readiness/a2-3.jpg"
+      ],
+      "source": "model",
+      "page": "a3p2",
+      "model": "three-sunlight",
+      "state": "reuse of a2-3.jpg (the same model, as it loads)",
+      "alt": "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.",
+      "why": "Words: 'start with a parent plant... if healthy it will grow a flower, produce seeds'. The model is the same three-sunlight one as a2-3 and the start state fits. A planted seed in a box was captured and rejected: at tick 31 it showed a healthy flower in the middle box, which suggests where that plant grows best (the activity's question)."
+    },
+    {
+      "slide": "a3-3",
+      "images": [
+        "/context/evolution-readiness/a3-3.jpg"
+      ],
+      "source": "model",
+      "page": "a3p5",
+      "model": "field-one-plant-variation",
+      "state": "as it loads (recipe entry a3-3)",
+      "alt": "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.",
+      "why": "Words: the parent's seeds will scatter and some may land where the sunlight differs: the field and its light column before any seed."
+    },
+    {
+      "slide": "a4-2",
+      "images": [
+        "/context/evolution-readiness/a4-2.jpg"
+      ],
+      "source": "model",
+      "page": "a4p2",
+      "model": "field-one-plant-one-sunlight",
+      "state": "Seeds, 13 clicks over the field, Play, Pause at the second summer, tick 133 (recipe entry a4-2)",
+      "alt": "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.",
+      "why": "Words: 'same sunlight all over... find out why some offspring plants are wilted'. Shows the setting and that some plants wilted, without any hint of why (no graph). The first-summer shot (all 13 healthy) did not show wilting."
+    },
+    {
+      "slide": "a5-1",
+      "images": [
+        "/context/evolution-readiness/a5-1.jpg"
+      ],
+      "source": "model",
+      "page": "a5p2",
+      "model": "five-water-three-plants",
+      "state": "one seed each of packs X, Y, Z in boxes 2, 3, 4, Play, Pause at tick 15 (recipe entry a5-1)",
+      "alt": "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle boxes.",
+      "why": "Words: new plants with leaves the same size that can grow in different places. Three young plants of the three new packs; the graph is still empty so nothing is given away. Their roots are not visible, and the plants look alike, as the words say. The real page's photo (pl_34_flashlight_plants.png) is not held."
+    },
+    {
+      "slide": "a5-3",
+      "images": [
+        "/context/evolution-readiness/a5-3.jpg"
+      ],
+      "source": "model",
+      "page": "a5p4",
+      "model": "field-water-one-plant-variation",
+      "state": "as it loads (recipe entry a5-3)",
+      "alt": "A big field in ten stripes of soil. A water drop under each stripe shows water from a little at left to a lot at right.",
+      "why": "Words: seeds are rare and cost $1; plant by clicking the seed pack and then the field. Shows the field, the seed pack and 'Money remaining: $20' before any planting."
+    },
+    {
+      "slide": "a6-3",
+      "images": [
+        "/context/evolution-readiness/a6-3.jpg"
+      ],
+      "source": "model",
+      "page": "a6p4",
+      "model": "rabbit-controllable-multi",
+      "state": "Play, the first rabbit moved in a small loop with the arrow buttons, Pause at tick 1003 (recipe entry a6-3)",
+      "alt": "A green field of grass with six white rabbits. One rabbit has a red ring around it.",
+      "why": "Words: a whole population of rabbits joins yours and competes for the same food. One rabbit is added every 10 seconds, so at 54 s six share the field. Cut to the field only: the plant graph would start to show the competition's outcome."
+    },
+    {
+      "slide": "a7-1",
+      "images": [
+        "/context/evolution-readiness/a7-1.jpg"
+      ],
+      "source": "model",
+      "page": "a7p3",
+      "model": "grass-variation",
+      "state": "as it loads, rain message Ok pressed (recipe entry a7-1)",
+      "alt": "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.",
+      "why": "Words: sun and rain are not alive but affect plants and animals; weather can change the amount of rain. The rain bar is the model's own picture of that. The real page's photo (rainandgrass.jpg) is not held."
+    },
+    {
+      "slide": "a7-2",
+      "images": [
+        "/context/evolution-readiness/a7-2-toolbar.jpg",
+        "/context/evolution-readiness/a7-2-field.jpg"
+      ],
+      "source": "model",
+      "page": "a7p3",
+      "model": "grass-rabbits-variation (toolbar) and grass-variation (field)",
+      "state": "left: a7p5 as it loads, toolbar cut; right: a7p3, Ok, Grass, Play, Pause at tick 13 (recipe entries a7-2-toolbar and a7-2)",
+      "alt": "Left: three buttons A, B and C with a short, a medium and a tall grass on them. Right: grass of different heights growing in a dry field.",
+      "why": "Words: Grass A is short, B medium, C taller. The toolbar shows exactly those three; the field shows them growing. Pair (two models of the same activity, same three grasses): a pair of mixed pages was not tried in earlier stills, check it is acceptable."
+    },
+    {
+      "slide": "a7-3",
+      "images": [
+        "/context/evolution-readiness/a7-3.jpg"
+      ],
+      "source": "model",
+      "page": "a7p3",
+      "model": "grass-variation",
+      "state": "Ok, Grass pressed once, not played (recipe entry a7-3)",
+      "alt": "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.",
+      "why": "Words: grow grass in three rainfall levels; find the grass that grows more than 50 plants. Shows the planted start (bars at 24, 20 and 16) before any run, so no outcome. A later graph would show a result."
+    },
+    {
+      "slide": "a7-4",
+      "images": [
+        "/context/evolution-readiness/a7-4.jpg"
+      ],
+      "source": "model",
+      "page": "a7p5",
+      "model": "grass-rabbits-variation",
+      "state": "as it loads (recipe entry a7-4)",
+      "alt": "A dry brown field with three rabbits, one big, one middle-sized and one small. Buttons A, B and C below plant three grasses.",
+      "why": "Words: the hungry rabbits; find the grass each rabbit likes best. Shows the three rabbit sizes and the three grass buttons, no eating yet."
+    },
+    {
+      "slide": "a8-3",
+      "images": [
+        "/context/evolution-readiness/a8-3.jpg"
+      ],
+      "source": "model",
+      "page": "a8p6",
+      "model": "dam-plants-rabbits-reverse",
+      "state": "as it loads (recipe entry a8-3)",
+      "alt": "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.",
+      "why": "Words: dams can do more harm than good and are removed; the next experiment removes it. Shows the dam, 'Remove the Dam' button and the two start-state graphs, before the dam is removed (the prediction is the student's)."
+    },
+    {
+      "slide": "a10-3",
+      "images": [
+        "/context/evolution-readiness/a10-3.jpg"
+      ],
+      "source": "model",
+      "page": "a10p8",
+      "model": "super-model-foxes-open",
+      "state": "Grass, Rabbits, Hawks, Foxes, Play, Pause at tick 26 (recipe entry a10-3)",
+      "alt": "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.",
+      "why": "Words: hawks and foxes both eat rabbits; can both survive together. Shows all four kinds at the start of a run; the graph has barely begun so the answer is not visible."
+    }
+  ],
+  "noStill": [
+    {
+      "slide": "a3-1",
+      "reason": "The slide is about a parent plant and its young having different leaf sizes. The a3p2 model (three-sunlight) is built with seeding off (CAN_SEED=false), so it never shows young; leaf size is not readable at slide size in any model state (it needs the Info tool); and the real page's picture is a photo of a student looking at a garden (pl_34_observe_garden.png, not held). A model still would not honestly show what the words say.",
+      "suggestion": "An openly licensed photo (public domain preferred) of one kind of plant with leaves of clearly different sizes, or of a parent plant and seedlings; otherwise keep the slide text-only. Fallback only if the owner wants a model still: field-one-plant-variation (a3p5) after a season with the Info tool opened on a young plant, not tried."
+    }
+  ]
+}

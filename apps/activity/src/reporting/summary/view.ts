@@ -8,7 +8,7 @@ import { DASHBOARD_SIMS, type DashboardSim } from "../dashboard/pipeline";
 import { dayOf, justNowOf, type JustNow, type JustNowItem, type ComponentSummary, type EvidenceCard, type Example, type RunCard, type SkillSummary, type SummaryView, type TimelinePoint } from "./model";
 import { AUDIENCE, DRAFT_BANNER, LEVEL_PLAIN, SAMPLE_BANNER, WORDS, pageLabel } from "./words";
 
-export const SIM_LABEL: { readonly [S in DashboardSim]: string } = { "wildfire-model": "Wildfire", "flooding-model": "Flood" };
+export const SIM_LABEL: { readonly [S in DashboardSim]: string } = { "wildfire-model": "Wildfire", "flooding-model": "Flood", "evolution-readiness": "Evolution Readiness" };
 
 export interface RenderOptions {
   // The time the page is drawn at and the evidence ids already viewed: what "Just now" is worked out from

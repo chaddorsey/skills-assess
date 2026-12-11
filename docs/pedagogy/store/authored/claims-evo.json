@@ -49,9 +49,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p1",
-    "a1p2",
-    "a1p3"
+    "a1p3",
+    "a1p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -60,7 +59,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-001: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-001"
+   }
   },
   {
    "id": "ST-E-002",
@@ -106,9 +110,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p1",
-    "a1p2",
-    "a5p1"
+    "a1p3",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -117,7 +120,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-002: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-002"
+   }
   },
   {
    "id": "ST-E-004",
@@ -196,10 +204,9 @@
    },
    "flags": [],
    "pages": [
-    "a1p1",
-    "a1p2",
     "a1p3",
-    "a5p1"
+    "a1p4",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -208,7 +215,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-004: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-004"
+   }
   },
   {
    "id": "ST-E-005",
@@ -261,9 +273,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a5p1"
+    "a1p4",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -272,7 +283,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-005: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-005"
+   }
   },
   {
    "id": "ST-E-006",
@@ -318,9 +334,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a2p1"
+    "a1p4",
+    "a2p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -329,7 +344,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-006: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-006"
+   }
   },
   {
    "id": "ST-E-007",
@@ -387,7 +407,9 @@
      {
       "node": "K-LP-E-R1",
       "statementsOnNode": [
-       "ST-E-006"
+       "ST-E-003",
+       "ST-E-006",
+       "ST-E-050"
       ]
      }
     ],
@@ -406,9 +428,8 @@
    },
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a2p1"
+    "a1p4",
+    "a2p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -417,7 +438,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-007: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-007"
+   }
   },
   {
    "id": "ST-E-008",
@@ -489,9 +515,8 @@
    },
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a5p1"
+    "a1p4",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -500,7 +525,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-008: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-008"
+   }
   },
   {
    "id": "ST-E-010",
@@ -553,10 +583,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p1",
-    "a3p1",
-    "a3p2",
-    "a5p2"
+    "a2p2",
+    "a3p5",
+    "a4p2",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -565,7 +595,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-010: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-010"
+   }
   },
   {
    "id": "ST-E-011",
@@ -615,9 +650,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p1",
     "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -626,7 +662,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-011: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-011"
+   }
   },
   {
    "id": "ST-E-012",
@@ -641,7 +682,7 @@
     "condition": null,
     "plain": "Most young copy their parent's leaf size.",
     "notes": [
-     "Young copy the parent; a trait changes only by a fixed small chance (0 on a2p1, 0.2 on a3p1, 0.3 on a3p2; a2p2 scripts 4 of 6 young at the parent's size)."
+     "Young copy the parent; a trait changes only by a fixed small chance (0 on a2p2, 0.2 on a4p2, 0.3 on a3p5; a2p7 scripts 4 of 6 young at the parent's size)."
     ]
    },
    "trueInModel": true,
@@ -685,10 +726,11 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p1",
     "a2p2",
-    "a3p1",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5",
+    "a4p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -697,7 +739,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-012: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-012"
+   }
   },
   {
    "id": "ST-E-013",
@@ -744,8 +791,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
-    "a5p1"
+    "a2p7",
+    "a3p2",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -754,7 +802,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-013: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-013"
+   }
   },
   {
    "id": "ST-E-014",
@@ -769,7 +822,7 @@
     "condition": null,
     "plain": "A few young have a leaf size one step from the parent's.",
     "notes": [
-     "a2p2: the six young are sizes 5, 5, 5, 5, 4, 6; a3p2: chance 0.3 of one step."
+     "a2p7: the six young are sizes 5, 5, 5, 5, 4, 6; a3p5: chance 0.3 of one step."
     ]
    },
    "trueInModel": true,
@@ -798,8 +851,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -808,7 +862,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-014: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-014"
+   }
   },
   {
    "id": "ST-E-015",
@@ -823,7 +882,7 @@
     "condition": null,
     "plain": "All the young of one parent are alike (the misconception).",
     "notes": [
-     "a2p2 makes two young of other sizes; a3p2 and a5p2 change a trait by chance 0.3."
+     "a2p7 makes two young of other sizes; a3p5 and a5p4 change a trait by chance 0.3."
     ]
    },
    "trueInModel": false,
@@ -882,9 +941,10 @@
    },
    "flags": [],
    "pages": [
-    "a2p2",
+    "a2p7",
     "a3p2",
-    "a5p2"
+    "a3p5",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -893,7 +953,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-015: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-015"
+   }
   },
   {
    "id": "ST-E-016",
@@ -971,8 +1036,9 @@
    },
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -981,7 +1047,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-016: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-016"
+   }
   },
   {
    "id": "ST-E-017",
@@ -1030,8 +1101,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1040,7 +1112,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-017: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-017"
+   }
   },
   {
    "id": "ST-E-018",
@@ -1055,7 +1132,7 @@
     "condition": null,
     "plain": "Young get the leaf size their spot needs (the misconception).",
     "notes": [
-     "The change at birth is by a fixed chance and never reads the place; on a2p2 the young's sizes are fixed by birth order."
+     "The change at birth is by a fixed chance and never reads the place; on a2p7 the young's sizes are fixed by birth order."
     ]
    },
    "trueInModel": false,
@@ -1108,8 +1185,9 @@
    },
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1118,7 +1196,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-018: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-018"
+   }
   },
   {
    "id": "ST-E-019",
@@ -1133,7 +1216,7 @@
     "condition": null,
     "plain": "A young plant unlike its parent can flower where the parent wilts.",
     "notes": [
-     "a2p2: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers."
+     "a2p7: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers."
     ]
    },
    "trueInModel": true,
@@ -1169,9 +1252,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
+    "a2p7",
     "a3p2",
-    "a5p2"
+    "a3p5",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1180,7 +1264,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-019: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-019"
+   }
   },
   {
    "id": "ST-E-020",
@@ -1241,8 +1330,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a3p2",
-    "a5p2"
+    "a3p5",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1251,7 +1340,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-020: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-020"
+   }
   },
   {
    "id": "ST-E-021",
@@ -1305,8 +1399,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2"
+    "a4p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1315,7 +1408,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-021: approve — the owner's page row AP-CL-ST-E-021 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-021"
+   }
   },
   {
    "id": "ST-E-022",
@@ -1380,8 +1478,7 @@
    },
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2"
+    "a4p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1390,7 +1487,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-022: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-022"
+   }
   },
   {
    "id": "ST-E-023",
@@ -1437,8 +1539,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2"
+    "a4p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1447,7 +1548,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-023: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-023"
+   }
   },
   {
    "id": "ST-E-024",
@@ -1503,10 +1609,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2",
-    "a8p1",
-    "a9p2"
+    "a4p3",
+    "a8p4",
+    "a9p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1515,7 +1620,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-024: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-024"
+   }
   },
   {
    "id": "ST-E-026",
@@ -1595,7 +1705,7 @@
    },
    "flags": [],
    "pages": [
-    "a5p1"
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1604,7 +1714,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-026: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-026"
+   }
   },
   {
    "id": "ST-E-027",
@@ -1619,7 +1734,7 @@
     "condition": null,
     "plain": "Root size, which cannot be seen, decides where a plant grows well.",
     "notes": [
-     "On a5p1 every packet has leaf size 5; roots 1, 5 and 10 decide the best water."
+     "On a5p2 every packet has leaf size 5; roots 1, 5 and 10 decide the best water."
     ]
    },
    "trueInModel": true,
@@ -1655,8 +1770,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a5p1",
-    "a5p2"
+    "a5p2",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1665,7 +1780,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-027: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-027"
+   }
   },
   {
    "id": "ST-E-028",
@@ -1719,7 +1839,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a6p1"
+    "a6p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1728,7 +1848,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-028: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-028"
+   }
   },
   {
    "id": "ST-E-029",
@@ -1789,8 +1914,8 @@
    },
    "flags": [],
    "pages": [
-    "a6p1",
-    "a6p2"
+    "a6p2",
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1799,7 +1924,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-029: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-029"
+   }
   },
   {
    "id": "ST-E-030",
@@ -1838,8 +1968,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a6p1",
-    "a6p2"
+    "a6p2",
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1848,7 +1978,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-030: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-030"
+   }
   },
   {
    "id": "ST-E-031",
@@ -1865,7 +2000,7 @@
     "condition": null,
     "plain": "More rabbits leave less grass for each.",
     "notes": [
-     "True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p2."
+     "True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p4."
     ]
    },
    "trueInModel": true,
@@ -1894,7 +2029,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a6p2"
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1903,7 +2038,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-031: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-031"
+   }
   },
   {
    "id": "ST-E-032",
@@ -1963,7 +2103,7 @@
    },
    "flags": [],
    "pages": [
-    "a6p2"
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1972,7 +2112,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-032: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-032"
+   }
   },
   {
    "id": "ST-E-033",
@@ -2018,7 +2163,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a7p1"
+    "a7p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2027,7 +2172,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-033: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-033"
+   }
   },
   {
    "id": "ST-E-034",
@@ -2101,7 +2251,7 @@
    },
    "flags": [],
    "pages": [
-    "a7p1"
+    "a7p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2110,7 +2260,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-034: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-034"
+   }
   },
   {
    "id": "ST-E-035",
@@ -2154,8 +2309,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a7p1",
-    "a7p2"
+    "a7p3",
+    "a7p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2164,7 +2319,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-035: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-035"
+   }
   },
   {
    "id": "ST-E-036",
@@ -2208,7 +2368,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a7p2"
+    "a7p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2217,7 +2377,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-036: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-036"
+   }
   },
   {
    "id": "ST-E-037",
@@ -2271,7 +2436,7 @@
    },
    "flags": [],
    "pages": [
-    "a7p2"
+    "a7p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2280,7 +2445,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-037: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-037"
+   }
   },
   {
    "id": "ST-E-038",
@@ -2295,10 +2465,12 @@
     "outcome": null,
     "direction": null,
     "condition": null,
-    "plain": "A grass plant changes its roots when the ground water changes (the misconception).",
+    "plain": "A small grass plant changes into big grass when the ground water changes (the misconception).",
     "notes": [
      "The dam's water sets survival and growth only; roots are set at birth."
-    ]
+    ],
+    "plainBefore": "A grass plant changes its roots when the ground water changes (the misconception).",
+    "plainWhy": "plan 028 unit AP2: teacher-side words follow the statement's round-2 words, the model's chart labels Small, Medium, Big (the owner, plan 028 section 8i: \"Make it match the legend/provided text to avoid confusion.\")"
    },
    "trueInModel": false,
    "truth": {
@@ -2360,8 +2532,8 @@
    },
    "flags": [],
    "pages": [
-    "a8p1",
-    "a8p2"
+    "a8p4",
+    "a8p6"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2370,7 +2542,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-038: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-038"
+   }
   },
   {
    "id": "ST-E-039",
@@ -2423,7 +2600,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a8p1"
+    "a8p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2432,7 +2609,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-039: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-039"
+   }
   },
   {
    "id": "ST-E-040",
@@ -2447,10 +2629,12 @@
     "outcome": "trait-mix",
     "direction": "increases",
     "condition": null,
-    "plain": "With the water back, small-root grass grows below the dam again.",
+    "plain": "With the water back, small and medium grass grow below the dam again.",
     "notes": [
      "True by the rules, not a run (EC3, EC4): removing the dam removes the barrier, the water returns to 10, and grass seeds land up to 200 px away."
-    ]
+    ],
+    "plainBefore": "With the water back, small-root grass grows below the dam again.",
+    "plainWhy": "plan 028 unit AP2: teacher-side words follow the statement's round-2 words, the model's chart labels Small, Medium, Big (the owner, plan 028 section 8i: \"Make it match the legend/provided text to avoid confusion.\")"
    },
    "trueInModel": true,
    "truth": {
@@ -2485,7 +2669,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a8p2"
+    "a8p6"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2494,7 +2678,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-040: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-040"
+   }
   },
   {
    "id": "ST-E-042",
@@ -2542,7 +2731,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p1"
+    "a9p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2551,7 +2740,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-042: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-042"
+   }
   },
   {
    "id": "ST-E-043",
@@ -2607,7 +2801,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p1"
+    "a9p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2616,7 +2810,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-043: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-043"
+   }
   },
   {
    "id": "ST-E-045",
@@ -2703,7 +2902,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p2"
+    "a9p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2712,7 +2911,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-045: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-045"
+   }
   },
   {
    "id": "ST-E-046",
@@ -2774,7 +2978,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p2"
+    "a9p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2783,7 +2987,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-046: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-046"
+   }
   },
   {
    "id": "ST-E-047",
@@ -2798,7 +3007,7 @@
     "condition": null,
     "plain": "A field keeps itself in balance so no kind of animal dies out (the misconception).",
     "notes": [
-     "Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p1; grass growth by count) make balance look likelier than the rules alone."
+     "Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p5; grass growth by count) make balance look likelier than the rules alone."
     ]
    },
    "trueInModel": false,
@@ -2865,8 +3074,9 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a10p1",
-    "a10p2"
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2875,7 +3085,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-047: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-047"
+   }
   },
   {
    "id": "ST-E-048",
@@ -2893,7 +3108,7 @@
     },
     "plain": "With no rabbits to eat, the hawks die out.",
     "notes": [
-     "a9p2: the model's own die-out message; a10p1 and a10p2 by the rules (no prey, no energy, no mating), mostly by age on a10p1 (EC3, EC4)."
+     "a9p5: the model's own die-out message; a10p5 and a10p8 by the rules (no prey, no energy, no mating), mostly by age on a10p5 (EC3, EC4)."
     ]
    },
    "trueInModel": true,
@@ -2936,9 +3151,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a9p2",
-    "a10p1",
-    "a10p2"
+    "a9p5",
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2947,7 +3163,12 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-048: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-048"
+   }
   },
   {
    "id": "ST-E-049",
@@ -2993,8 +3214,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a10p1",
-    "a10p2"
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -3003,44 +3225,160 @@
     "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
     "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
    },
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-049: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-049"
+   }
+  },
+  {
+   "id": "ST-E-051",
+   "node": "MC-E-plants-come-back",
+   "nodeKind": "misconception",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C5",
+   "relation": {
+    "causes": [],
+    "outcome": "plants-survive",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "in winter"
+    },
+    "plain": "The plants of one year live through the winter and flower again the next year (the misconception).",
+    "notes": [
+     "A season, not a setting: the record holds it in model state (season). The denial of ST-E-010."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "this.set('health', health * 0.5);",
+      "clone": "vendor.js lines 35963-35966",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "agent.set 'is immortal', false",
+      "clone": "interactives/environments/sunlight-field.coffee lines 52-54",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "All your plants have died. Boo hoo!",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C5",
+      "statementsOnNode": [
+       "ST-E-010",
+       "ST-E-011"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-010",
+      "onCompetingNode": true,
+      "why": "Winter kills almost every plant; the kind goes on only in the seeds they dropped."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a2p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: plan 028 unit AP, from the owner's words and the model rules ST-E-010 quotes",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-051: approve — the owner's page row AP-CL-ST-E-051 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-051"
+   }
   }
  ],
  "about": [
   {
    "id": "ST-E-003",
    "about": "procedure",
-   "node": "K-LP-E-P1",
+   "node": "K-LP-E-R1",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "nodeWas": "K-LP-E-P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-003: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-003"
+   }
   },
   {
    "id": "ST-E-009",
    "about": "representation",
    "node": "K-LP-E-P2",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-009: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-009"
+   }
   },
   {
    "id": "ST-E-025",
    "about": "representation",
    "node": "K-LP-E-P2",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-025: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-025"
+   }
   },
   {
    "id": "ST-E-044",
    "about": "procedure",
    "node": "MC-X-single-run",
    "nodeKind": "misconception",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-044: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-044"
+   }
   },
   {
    "id": "ST-E-050",
    "about": "procedure",
-   "node": "K-LP-E-P1",
+   "node": "K-LP-E-R1",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": true,
+   "nodeWas": "K-LP-E-P1",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-050: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-050"
+   }
   }
  ]
 }

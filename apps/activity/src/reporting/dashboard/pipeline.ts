@@ -26,24 +26,41 @@ import { floodExtractor, FLOOD_SIM } from "../../sims/flooding-model/reporting/e
 import { floodOffer, type FloodOfferSwitches } from "../../sims/flooding-model/reporting/offers";
 import { wildfireExtractor, WILDFIRE_SIM } from "../../sims/wildfire-model/reporting/extractor";
 import { wildfireOffer } from "../../sims/wildfire-model/reporting/offers";
+import { erExtractor, ER_SIM } from "../../sims/evolution-readiness/reporting/extractor";
 
 // The one learner a browser's record stands for. Not a real learner id and not the session id (K5: there is no
 // learner id in a record; this page never maps one).
 export const DASHBOARD_LEARNER = "this-browser";
 
 // The simulations the reporting layer has an extractor for, in the order the dashboard lists them.
-export const DASHBOARD_SIMS = [WILDFIRE_SIM, FLOOD_SIM] as const;
+// Plan 028, unit DB (the owner's D-dashboard = "first: a first version now", docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
+// docs/completion/028-DB.md): Evolution Readiness added (was `[WILDFIRE_SIM, FLOOD_SIM]`). Its items are extracted
+// and shown, never weighed: see `offerFor` and `ER_NOT_WEIGHED`.
+export const DASHBOARD_SIMS = [WILDFIRE_SIM, FLOOD_SIM, ER_SIM] as const;
 export type DashboardSim = (typeof DASHBOARD_SIMS)[number];
 export const isDashboardSim = (s: string): s is DashboardSim => (DASHBOARD_SIMS as readonly string[]).includes(s);
+// Plan 028, unit DB: the simulations whose records the rules weigh. Evolution Readiness is not one (docs/completion/
+// 023-EC10.md, "Measured"). Plan 028, unit AP2 (the owner's DB-2 "Apply all as they are" and DB-1 "Not yet: bring me a
+// list"): six shared descriptors now name it in `sims` (packages/reporting descriptors.ts), but no activity offer is
+// built for it, so the dashboard still weighs none of its items. Was: "no reporting descriptor is registered for this
+// simulation (packages/reporting descriptors.ts `sims`), so the rules would refuse its items".
+export const WEIGHED_SIMS: readonly DashboardSim[] = [WILDFIRE_SIM, FLOOD_SIM];
+export const isWeighed = (sim: DashboardSim): boolean => WEIGHED_SIMS.includes(sim);
+export const ER_NOT_WEIGHED =
+  "Evolution Readiness is not weighed yet: six shared reporting descriptors are registered for it (packages/reporting descriptors.ts `sims`), but no activity offer is built for it, so the rules weigh none of its items";
 
-const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor };
+const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor, [ER_SIM]: erExtractor };
 
 // The page's offer. Flood's depends on the page switch `statements=1`, which the record does not name; best guess
 // (docs/completion/019-G6.md): the card was on the page when the record holds a `statement` entry on that page.
 // Plan 019, unit G7 (the owner's C1 (c), 2026-12-08; docs/completion/019-G7.md): likewise the words box (`facts=1`):
 // on when the record holds a `thinking` entry on that page.
 // Wildfire's offer is the replay's (the page as recorded with `engine=causal`).
+// Plan 028, unit DB: Evolution Readiness has an offer written (sims/evolution-readiness/reporting/offers.ts `erOffer`),
+// but `rate` would refuse every item under it, so the dashboard gives none: its pages take the path of a page with no
+// offer (items shown, not rated, chances not known) with `ER_NOT_WEIGHED` as the reason.
 export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
+  if (sim === ER_SIM) throw new Error(ER_NOT_WEIGHED);
   if (sim === FLOOD_SIM) return floodOffer(page, floodSwitchesOf(page, entries));
   return wildfireOffer(page);
 }

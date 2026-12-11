@@ -20,12 +20,12 @@ vi.mock("../../../claims/curriculum", async (importOriginal) => {
 const { readRecord } = await import("../../../claims/runs");
 const { deriveExperiences } = await import("../../../claims/experiences");
 
-const a9p2 = erStreamFiles().find((f) => f.file === "a9p2-snow-melts.jsonl")!;
+const a9p5 = erStreamFiles().find((f) => f.file === "a9p5-snow-melts.jsonl")!;
 
 describe('the "er-fold" branches in claims/ (plan 023, unit EC7)', () => {
   it("readRecord reads the page's closed runs through the facts fold", () => {
-    const r = readRecord("evolution-readiness", erStreamRecord(a9p2.text, "a9p2"));
-    expect(r.pages.map((p) => p.page)).toEqual(["a9p2"]);
+    const r = readRecord("evolution-readiness", erStreamRecord(a9p5.text, "a9p5"));
+    expect(r.pages.map((p) => p.page)).toEqual(["a9p5"]);
     expect(r.pages[0]!.runs).toHaveLength(1);
     expect(Object.fromEntries(r.pages[0]!.runs[0]!.global)).toMatchObject({ plants: 90, rabbits: 30, hawks: 2, foxes: 0 });
   });
@@ -40,7 +40,7 @@ describe('the "er-fold" branches in claims/ (plan 023, unit EC7)', () => {
       ],
       skills: [],
     };
-    const x = deriveExperiences(erStreamRecord(a9p2.text, "a9p2"), map)!;
+    const x = deriveExperiences(erStreamRecord(a9p5.text, "a9p5"), map)!;
     expect(x.experiences[0]).toMatchObject({ id: "EXP-E-ran", observable: true });
     expect((x.experiences[0] as unknown as { pieces: unknown[] }).pieces).toHaveLength(1);
     // A flood experience has no reader under "er-fold".

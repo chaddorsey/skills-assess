@@ -212,3 +212,12 @@ reviewed by the owner.
   in `packages/contracts/src/statements/wildfire-nodes.ts` and fails on an id the stores do not have.
   The statement policy poses such a statement only after the student has signalled a wish to test.
 - Plan 010 will extend the file with a claim kind per statement.
+
+## Real-curriculum words in a wording row (plan 028, unit SQ)
+
+A wording row's `source` is prose (the review sheet's column), so a row whose words are a real curriculum page's
+carries the provenance in its own fields: `basis` (`verbatim` or `paraphrase`; `ours` for our own words, such as an
+alt text), `realSource` (the repository path of the real page's text, e.g. `docs/pedagogy/evolution-readiness/PAGES.md`)
+and `locator` (the real page, e.g. `A1P1`); a paraphrase adds `paraphraseOf` (the real words). A row carried from an
+earlier id keeps it in `oldRowId`. `scripts/pedagogy-glosses.mjs` (`evoRealText`) reads `basis` and `realSource`: the
+real curriculum's own words do not call for a gloss. First used by `scaffold-wording-evo.json`'s context rows.

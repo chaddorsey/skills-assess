@@ -588,8 +588,15 @@ export function memberRunChoices(runLifecycle: SimRunLifecycle): (entries: reado
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
 // on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
 // statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
-export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules, members?: PoseMembers): string | null {
-  const row = typeof id === "string" ? FLOOD_TRIAD_STATEMENTS.find((s) => s.id === id) : undefined;
+// Plan 028, unit FX: `table` is the curriculum's triad table (`statements.triadTable`); absent, FLOOD_TRIAD_STATEMENTS.
+export function floodTriadSignProblem(
+  entries: readonly EvidenceEntry[],
+  id: unknown,
+  rules: FloodPoseRules,
+  members?: PoseMembers,
+  table: readonly { readonly id: string }[] = FLOOD_TRIAD_STATEMENTS,
+): string | null {
+  const row = typeof id === "string" ? table.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
   // Plan 016, unit L5: on another simulation (the Lab face), its run and first-run rules (PoseMembers).
   if (members !== undefined) {
@@ -720,6 +727,9 @@ export function mountFloodStatement(
   const triadsHere = triadsOn(search) && family !== undefined && family.siblings.length > 0;
   // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
   const statements = curriculum.statements!;
+  // Plan 028, unit FX (D-fix-triads): the table a triad reads, the curriculum's own when it names one (Evolution
+  // Readiness); flood and the Lab face name none and keep FLOOD_TRIAD_STATEMENTS, exactly as before.
+  const triadTable = statements.triadTable ?? FLOOD_TRIAD_STATEMENTS;
   // Plan 019, unit A6: the simulation's facts member (statementCurriculum requires one): whether a run is open, and D8.
   // Unit F2b: read through the same predicate statementCurriculum asked (curricula/parts.ts `engineFreeFacts`).
   const adapter = resolveSim(ctx.sim)!;
@@ -738,7 +748,7 @@ export function mountFloodStatement(
       ? undefined
       : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle, ...(stopFlag !== null && adapter.runPhase !== undefined ? { stopPoint: adapter.runPhase } : {}) };
   const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
-  const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
+  const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? triadTable : statements.table, {
     certainty: certaintyOn(search),
     runChoices,
     // Plan 020, unit PA4: the paused or cut run that raised the card, on flood's own table (not the Lab face's: its
@@ -809,7 +819,7 @@ export function mountFloodStatement(
         dispatch: family.dispatch,
         siblings: family.siblings,
         // Plan 018, FT2: the approved statements and proposals (answer 4).
-        table: FLOOD_TRIAD_STATEMENTS,
+        table: triadTable,
         signWordings: statements.signWordings,
         triads: triadBank,
         runOpen: facts.runOpen,
@@ -817,7 +827,7 @@ export function mountFloodStatement(
         pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
         whyNot: (id, extra) => floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, triadTable),
         targetOnPage: (id) => {
           const pages = statements.table.find((s) => s.id === id)?.pages;
           return pages !== undefined && onPage(pages, rulesPage());

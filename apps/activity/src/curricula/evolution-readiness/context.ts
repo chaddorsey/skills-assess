@@ -2,75 +2,141 @@
 // `docs/pedagogy/store/authored/scaffold-wording-evo.json` (its `contextDecks`). Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 023, unit EC8: the Evolution Readiness curriculum's context member (K17; contracts context.ts), read by
-// features/context.ts only with context=1. One deck per investigation (on its first page in the page order,
-// re-openable on all its pages) and one for the two open pages. Every title and sentence is a row of
-// EVO_CONTEXT_WORDS (W-CX-*), every one a draft (plan 023 D3): no slide shows without drafts=1. A deck's last card is
-// its investigation's central question, which features/context.ts shows only once the question is approved. No
-// picture is held: `needsPicture` says what a still would show (to the owner only, with drafts=1).
+// features/context.ts only with context=1. Plan 028, unit SQ: one deck per REAL Concord activity (on the activity's
+// first model page, re-openable on all its model pages), its words the real pages' (docs/pedagogy/review/
+// evo-real-2026-12-10/decks-real.json). Every title and sentence is a row of EVO_CONTEXT_WORDS (W-CX-*), every one a
+// draft (plan 023 D3): no slide shows without drafts=1. A deck's last card is its activity's central question, which
+// features/context.ts shows only once the question is approved.
+// Plan 028, unit PIC: a slide's picture is a still of the model (source "model"; our own redraw, plan 022 K12),
+// served from apps/activity/public/context/evolution-readiness/ (sources in public/context/SOURCES.md), with its alt
+// text row W-CX-<slide>-alt, a draft like every other row. Plan 028, unit SQ: or one public-domain open photo alone
+// (source "open", unit MEDIA), on an introduction slide. A slide with no picture names, in `needsPicture`, what a
+// still would show (to the owner only, with drafts=1); it is owed (docs/completion/028-SQ.md).
 // Data only: this file imports contracts and nothing else.
 import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";
 
 export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
   {
-    id: "er-i1",
+    id: "er-a1",
     kind: "activity",
-    page: "a1p1",
+    page: "a1p3",
     slides: [
-      {"id":"i1-1","title":"W-CX-i1-1-title","sentences":["W-CX-i1-1-body-1","W-CX-i1-1-body-2"],"picture":null,"needsPicture":"a still of the greenhouse model with its five boxes"},
-      {"id":"i1-2","title":"W-CX-i1-2-title","sentences":["W-CX-i1-2-body-1","W-CX-i1-2-body-2"],"picture":null,"needsPicture":"a still of the seed packs beside the boxes"},
-      {"id":"i1-3","title":"W-CX-i1-3-title","sentences":["W-CX-i1-3-body-1","W-CX-i1-3-body-2"],"picture":null,"needsPicture":"a still of plants growing in the boxes"},
-      {"id":"i1-4","title":"W-CX-i1-4-title","sentences":["W-CX-i1-4-body-1"],"picture":null,"needsPicture":"a still of the five water boxes"},
+      {"id":"a1-1","title":"W-CX-a1-1-title","alt":"W-CX-a1-1-alt","sentences":["W-CX-a1-1-s1","W-CX-a1-1-s2"],"picture":{"source":"open","images":["/context/evolution-readiness/i1-1-photo.jpg"]}},
+      {"id":"a1-2","title":"W-CX-a1-2-title","alt":"W-CX-a1-2-alt","sentences":["W-CX-a1-2-s1","W-CX-a1-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-1.jpg"]}},
+      {"id":"a1-3","title":"W-CX-a1-3-title","alt":"W-CX-a1-3-alt","sentences":["W-CX-a1-3-s1","W-CX-a1-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-2.jpg"]}},
     ],
-    question: "i1",
-    reopenOn: ["a1p1","a1p2","a1p3","a5p1"],
+    question: "a1",
+    reopenOn: ["a1p3","a1p4"],
   },
   {
-    id: "er-i2",
+    id: "er-a2",
     kind: "activity",
-    page: "a2p1",
+    page: "a2p2",
     slides: [
-      {"id":"i2-1","title":"W-CX-i2-1-title","sentences":["W-CX-i2-1-body-1","W-CX-i2-1-body-2"],"picture":null,"needsPicture":"a still of the field model"},
-      {"id":"i2-2","title":"W-CX-i2-2-title","sentences":["W-CX-i2-2-body-1","W-CX-i2-2-body-2"],"picture":null,"needsPicture":"a still of the field in winter"},
-      {"id":"i2-3","title":"W-CX-i2-3-title","sentences":["W-CX-i2-3-body-1","W-CX-i2-3-body-2"],"picture":null,"needsPicture":"a still of a plant with young plants near it"},
+      {"id":"a2-1","title":"W-CX-a2-1-title","alt":"W-CX-a2-1-alt","sentences":["W-CX-a2-1-s1","W-CX-a2-1-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a2-1.jpg"]}},
+      {"id":"a2-2","title":"W-CX-a2-2-title","alt":"W-CX-a2-2-alt","sentences":["W-CX-a2-2-s1","W-CX-a2-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-1.jpg"]}},
+      {"id":"a2-3","title":"W-CX-a2-3-title","alt":"W-CX-a2-3-alt","sentences":["W-CX-a2-3-s1","W-CX-a2-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a2-3.jpg"]}},
     ],
-    question: "i2",
-    reopenOn: ["a2p1","a2p2","a3p1","a3p2","a5p2"],
+    question: "a2",
+    reopenOn: ["a2p2","a2p7"],
   },
   {
-    id: "er-i3",
+    id: "er-a3",
     kind: "activity",
-    page: "a6p1",
+    page: "a3p2",
     slides: [
-      {"id":"i3-1","title":"W-CX-i3-1-title","sentences":["W-CX-i3-1-body-1","W-CX-i3-1-body-2"],"picture":null,"needsPicture":"a still of the rabbit model with its arrow buttons"},
-      {"id":"i3-2","title":"W-CX-i3-2-title","sentences":["W-CX-i3-2-body-1","W-CX-i3-2-body-2"],"picture":null,"needsPicture":"a still of the hunger bar"},
-      {"id":"i3-3","title":"W-CX-i3-3-title","sentences":["W-CX-i3-3-body-1","W-CX-i3-3-body-2"],"picture":null,"needsPicture":"a still of the hawk model"},
+      {"id":"a3-1","title":"W-CX-a3-1-title","alt":"W-CX-a3-1-alt","sentences":["W-CX-a3-1-s1","W-CX-a3-1-s2"],"picture":{"source":"open","images":["/context/evolution-readiness/a3-1-photo.jpg"]}},
+      {"id":"a3-2","title":"W-CX-a3-2-title","alt":"W-CX-a3-2-alt","sentences":["W-CX-a3-2-s1","W-CX-a3-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a2-3.jpg"]}},
+      {"id":"a3-3","title":"W-CX-a3-3-title","alt":"W-CX-a3-3-alt","sentences":["W-CX-a3-3-s1","W-CX-a3-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a3-3.jpg"]}},
     ],
-    question: "i3",
-    reopenOn: ["a6p1","a6p2","a7p1","a7p2","a9p1"],
+    question: "a3",
+    reopenOn: ["a3p2","a3p5"],
   },
   {
-    id: "er-i4",
+    id: "er-a4",
     kind: "activity",
-    page: "a4p1",
+    page: "a4p2",
     slides: [
-      {"id":"i4-1","title":"W-CX-i4-1-title","sentences":["W-CX-i4-1-body-1","W-CX-i4-1-body-2"],"picture":null,"needsPicture":"a still of the mountain model"},
-      {"id":"i4-2","title":"W-CX-i4-2-title","sentences":["W-CX-i4-2-body-1","W-CX-i4-2-body-2"],"picture":null,"needsPicture":"a still of the dam model"},
-      {"id":"i4-3","title":"W-CX-i4-3-title","sentences":["W-CX-i4-3-body-1","W-CX-i4-3-body-2"],"picture":null,"needsPicture":"a still of the snow model with its graph"},
+      {"id":"a4-1","title":"W-CX-a4-1-title","alt":"W-CX-a4-1-alt","sentences":["W-CX-a4-1-s1","W-CX-a4-1-s2"],"picture":{"source":"open","images":["/context/evolution-readiness/i4-1-photo.jpg"]}},
+      {"id":"a4-2","title":"W-CX-a4-2-title","alt":"W-CX-a4-2-alt","sentences":["W-CX-a4-2-s1","W-CX-a4-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a4-2.jpg"]}},
+      {"id":"a4-3","title":"W-CX-a4-3-title","alt":"W-CX-a4-3-alt","sentences":["W-CX-a4-3-s1","W-CX-a4-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-1.jpg"]}},
     ],
-    question: "i4",
-    reopenOn: ["a4p1","a4p2","a8p1","a8p2","a9p2"],
+    question: "a4",
+    reopenOn: ["a4p2","a4p3"],
   },
   {
-    id: "er-open",
-    kind: "open",
-    page: "a10p1",
+    id: "er-a5",
+    kind: "activity",
+    page: "a5p2",
     slides: [
-      {"id":"open-1","title":"W-CX-open-1-title","sentences":["W-CX-open-1-body-1","W-CX-open-1-body-2","W-CX-open-1-body-3"],"picture":null,"needsPicture":"a still of the open model with its add and remove buttons"},
-      {"id":"open-2","title":"W-CX-open-2-title","sentences":["W-CX-open-2-body-1","W-CX-open-2-body-2"],"picture":null,"needsPicture":"a still of the question band"},
-      {"id":"open-3","title":"W-CX-open-3-title","sentences":["W-CX-open-3-body-1"],"picture":null,"needsPicture":"a still of the open model's graph"},
+      {"id":"a5-1","title":"W-CX-a5-1-title","alt":"W-CX-a5-1-alt","sentences":["W-CX-a5-1-s1","W-CX-a5-1-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a5-1.jpg"]}},
+      {"id":"a5-2","title":"W-CX-a5-2-title","alt":"W-CX-a5-2-alt","sentences":["W-CX-a5-2-s1","W-CX-a5-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-4.jpg"]}},
+      {"id":"a5-3","title":"W-CX-a5-3-title","alt":"W-CX-a5-3-alt","sentences":["W-CX-a5-3-s1","W-CX-a5-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a5-3.jpg"]}},
     ],
-    question: null,
-    reopenOn: ["a10p1","a10p2"],
+    question: "a5",
+    reopenOn: ["a5p2","a5p4"],
+  },
+  {
+    id: "er-a6",
+    kind: "activity",
+    page: "a6p2",
+    slides: [
+      {"id":"a6-1","title":"W-CX-a6-1-title","alt":"W-CX-a6-1-alt","sentences":["W-CX-a6-1-s1","W-CX-a6-1-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-1.jpg"]}},
+      {"id":"a6-2","title":"W-CX-a6-2-title","alt":"W-CX-a6-2-alt","sentences":["W-CX-a6-2-s1","W-CX-a6-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-2.jpg"]}},
+      {"id":"a6-3","title":"W-CX-a6-3-title","alt":"W-CX-a6-3-alt","sentences":["W-CX-a6-3-s1","W-CX-a6-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a6-3.jpg"]}},
+    ],
+    question: "a6",
+    reopenOn: ["a6p2","a6p4"],
+  },
+  {
+    id: "er-a7",
+    kind: "activity",
+    page: "a7p3",
+    slides: [
+      {"id":"a7-1","title":"W-CX-a7-1-title","alt":"W-CX-a7-1-alt","sentences":["W-CX-a7-1-s1","W-CX-a7-1-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a7-1.jpg"]}},
+      {"id":"a7-2","title":"W-CX-a7-2-title","alt":"W-CX-a7-2-alt","sentences":["W-CX-a7-2-s1","W-CX-a7-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a7-2-toolbar.jpg","/context/evolution-readiness/a7-2-field.jpg"]}},
+      {"id":"a7-3","title":"W-CX-a7-3-title","alt":"W-CX-a7-3-alt","sentences":["W-CX-a7-3-s1","W-CX-a7-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a7-3.jpg"]}},
+      {"id":"a7-4","title":"W-CX-a7-4-title","alt":"W-CX-a7-4-alt","sentences":["W-CX-a7-4-s1","W-CX-a7-4-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a7-4.jpg"]}},
+    ],
+    question: "a7",
+    reopenOn: ["a7p3","a7p5"],
+  },
+  {
+    id: "er-a8",
+    kind: "activity",
+    page: "a8p4",
+    slides: [
+      {"id":"a8-1","title":"W-CX-a8-1-title","alt":"W-CX-a8-1-alt","sentences":["W-CX-a8-1-s1","W-CX-a8-1-s2"],"picture":{"source":"open","images":["/context/evolution-readiness/i4-2-photo.jpg"]}},
+      {"id":"a8-2","title":"W-CX-a8-2-title","alt":"W-CX-a8-2-alt","sentences":["W-CX-a8-2-s1","W-CX-a8-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-2.jpg"]}},
+      {"id":"a8-3","title":"W-CX-a8-3-title","alt":"W-CX-a8-3-alt","sentences":["W-CX-a8-3-s1","W-CX-a8-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a8-3.jpg"]}},
+    ],
+    question: "a8",
+    reopenOn: ["a8p4","a8p6"],
+  },
+  {
+    id: "er-a9",
+    kind: "activity",
+    page: "a9p4",
+    slides: [
+      {"id":"a9-1","title":"W-CX-a9-1-title","alt":"W-CX-a9-1-alt","sentences":["W-CX-a9-1-s1","W-CX-a9-1-s2"],"picture":{"source":"open","images":["/context/evolution-readiness/i3-3-photo.jpg"]}},
+      {"id":"a9-2","title":"W-CX-a9-2-title","alt":"W-CX-a9-2-alt","sentences":["W-CX-a9-2-s1","W-CX-a9-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-3.jpg"]}},
+      {"id":"a9-3","title":"W-CX-a9-3-title","alt":"W-CX-a9-3-alt","sentences":["W-CX-a9-3-s1","W-CX-a9-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-3-field.jpg","/context/evolution-readiness/i4-3-graph.jpg"]}},
+    ],
+    question: "a9",
+    reopenOn: ["a9p4","a9p5"],
+  },
+  {
+    id: "er-a10",
+    kind: "activity",
+    page: "a10p5",
+    slides: [
+      {"id":"a10-1","title":"W-CX-a10-1-title","alt":"W-CX-a10-1-alt","sentences":["W-CX-a10-1-s1","W-CX-a10-1-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/open-1.jpg"]}},
+      {"id":"a10-2","title":"W-CX-a10-2-title","alt":"W-CX-a10-2-alt","sentences":["W-CX-a10-2-s1","W-CX-a10-2-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/open-3.jpg"]}},
+      {"id":"a10-3","title":"W-CX-a10-3-title","alt":"W-CX-a10-3-alt","sentences":["W-CX-a10-3-s1","W-CX-a10-3-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/a10-3.jpg"]}},
+      {"id":"a10-4","title":"W-CX-a10-4-title","alt":"W-CX-a10-4-alt","sentences":["W-CX-a10-4-s1","W-CX-a10-4-s2"],"picture":{"source":"model","images":["/context/evolution-readiness/open-2.jpg"]}},
+    ],
+    question: "a10",
+    reopenOn: ["a10p5","a10p8","a10p9"],
   },
 ];
 

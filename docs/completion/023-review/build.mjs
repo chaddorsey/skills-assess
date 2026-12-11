@@ -41,6 +41,7 @@ export function build() {
   const planning = read('docs/completion/023-PLANNING.md');
   const actTitle = Object.fromEntries(cur.activities.map((a) => [a.number, a.title]));
   const invTitle = Object.fromEntries(cur.investigations.map((i) => [i.id, i.title]));
+  // Plan 028 SQ: the questions are keyed by real activity (a1 … a10), so a question row names its activity's title.
   const reviewOf = Object.fromEntries(proposed.rows.map((r) => [r.id, r]));
   const claimOf = Object.fromEntries((claims.claims ?? []).map((c) => [c.id, c]));
   const aboutOf = Object.fromEntries((claims.about ?? []).map((c) => [c.id, c]));
@@ -101,7 +102,7 @@ Nothing is shown to a student without <code>drafts=1</code> in the URL. Every de
   for (const q of questions.questions) {
     const line = qReview.split('\n').filter((l) => l.startsWith(`| ${q.id} `)).pop() ?? '';
     const marks = (line.match(/\b(pass|fail)\b/g) ?? []).slice(0, 7).join(' ');
-    h.push(`<tr><td><code>${esc(q.id)}</code></td><td>${esc(q.activity)} — ${esc(invTitle[q.activity])}</td><td>${esc(q.text)}</td><td>${q.pages.map((p) => `<code>${esc(p)}</code>`).join(' ')}</td><td class="small">${esc(marks)}</td><td class="decision"></td></tr>`);
+    h.push(`<tr><td><code>${esc(q.id)}</code></td><td>${esc(q.activity)} — ${esc(invTitle[q.activity] ?? actTitle[Number(q.activity.slice(1))] ?? actTitle[q.activity] ?? '')}</td><td>${esc(q.text)}</td><td>${q.pages.map((p) => `<code>${esc(p)}</code>`).join(' ')}</td><td class="small">${esc(marks)}</td><td class="decision"></td></tr>`);
   }
   h.push(`</table><p>Open exploration: pages ${questions.open.pages.map((p) => `<code>${esc(p)}</code>`).join(', ')}; the student writes a question (the default) or chooses one of the four.</p>`);
 

@@ -76,7 +76,7 @@ describe("the replay over the repository's record fixtures", () => {
   // record gets past the extractor table (a simulation with none fails there); it then stops at OFFERS, which section 7
   // leaves without the key (docs/completion/023-EC10.md).
   it("has an extractor for evolution-readiness", () => {
-    const f = erStreamFiles().find((x) => x.page === "a8p1")!;
+    const f = erStreamFiles().find((x) => x.page === "a8p4")!;
     const input = { source: f.file, sim: "evolution-readiness", page: f.page, learner: "learner-er", sessionId: "er-stream", entries: erStreamRecord(f.text, f.page) };
     expect(() => replay([{ ...input, sim: "no-such-sim" }], rules(2))).toThrow(/no extractor for simulation "no-such-sim"/);
     let message = "";

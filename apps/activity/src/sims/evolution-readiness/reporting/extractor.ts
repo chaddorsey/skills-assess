@@ -28,10 +28,12 @@
 // this extractor may not read a JSON store (the replay, and so apps/activity/e2e/ct-report.spec.ts, loads it).
 //
 // Every descriptor emitted is one of packages/reporting's DESCRIPTORS (or its recorded and draft lists): no descriptor
-// is added and `descriptors.ts` is not edited (plan 023 section 7, "Not registered, by decision"). So no descriptor's
-// `sims` names this simulation, and `possibleDescriptors` gives an Evolution Readiness offer none: the weighing
+// is added (plan 023 section 7, "Not registered, by decision"). Plan 028, unit AP2 (the owner's DB-2): six of them now
+// name this simulation in `sims` (ran-a-set-up, opened-the-graph, paused-a-run-midway, cited-runs-for-a-statement,
+// cited-a-run-in-the-thinking-box, gave-a-reason-for-a-stance); the dashboard still builds no offer for it (was: "So no
+// descriptor's `sims` names this simulation, and `possibleDescriptors` gives an Evolution Readiness offer none: the weighing
 // (`rate`) refuses these items until a later decision registers the simulation there (docs/completion/023-EC10.md,
-// "Measured"). Not left out: no stance-surface item that needs a claim record (`runsCanShowClaim` reads only the
+// "Measured").") Not left out: no stance-surface item that needs a claim record (`runsCanShowClaim` reads only the
 // wildfire and flood claim maps), no linked pieces or revisits (no companion and no generated Evolution Readiness claim
 // map exist in this worktree: plan 023 EC5 has not landed).
 

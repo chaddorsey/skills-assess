@@ -142,6 +142,32 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["notebook", "1"],
     ["storyboard", "1"],
   ],
+  // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
+  // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
+  // switch is one flood's profile has, in flood's order, for a member or feature of evo's whose every row is approved
+  // and that an Evolution Readiness spec already exercises. Left out, each for a stated reason (028-AP2.md):
+  // ask=1, revisit=1, open-statements=1 (no evo spec has run them); flood-ladder=1, fade=1, companion= (flood's tables
+  // only; evo has no ladder, fade or companion); open=1 (flood's open page behind a switch; evo's open page a10p9 is a
+  // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
+  // a later unit); drafts=1 (in no profile); intro=1 (plan 029, never in a profile); opening= (in no profile, as for
+  // flood and wildfire). tour=1 plays the 19 approved page tours; the two the owner has not seen (a3p2, a10p9) still
+  // need drafts=1 (sims/evolution-readiness/scripts.ts). situations=1 implies facts (refused on evo, silently).
+  "evolution-readiness": [
+    ["claims", "1"],
+    ["statements", "1"],
+    ["situations", "1"],
+    ["glosses", "1"],
+    ["resources", "1"],
+    ["triads", "1"],
+    ["family", "1"],
+    ["starters", "1"],
+    ["nextpage", "1"],
+    ["attach", "1"],
+    ["question", "1"],
+    ["context", "1"],
+    ["notebook", "1"],
+    ["tour", "1"],
+  ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
   // of after L9, internal testing"; "yes after L9; the owner may say no"). Each switch is in flood's profile and its
   // capability row is on-capable for the Lab (curricula/capabilities.ts; docs/completion/019-DF3.md lists the rows).

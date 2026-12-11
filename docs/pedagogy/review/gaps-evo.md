@@ -16,11 +16,11 @@ Five statements make no claim about how the model behaves (how to compare, how m
 
 ## GAP-E-02 (no-claim)
 
-Learning points whose statements are all about entries, so no claim record stands on them.
+Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).
 
-- Evidence: learningPoints: LP-E-P1, LP-E-P2.
+- Evidence: learningPoints: LP-E-P2, LP-E-C16, LP-E-C17, LP-E-C18, LP-E-C19, LP-E-C20, LP-E-C21, LP-E-C22, LP-E-C23, LP-E-R2.
 - Authoring: A claim about the model on each, if the owner wants one (for example what a page's graph counts, tied to a rule).
-- Recommendation: later. Both are method and representation points; the statements already pose them.
+- Recommendation: later. P2 is a representation point the statements already pose; the new points await the statements unit (plan 028 SQ: LP-E-P1 was dropped, its statements re-pointed to LP-E-R1).
 - Owner: author | leave out | later:
 
 ## GAP-E-03 (model-limits)
@@ -36,7 +36,7 @@ Claims settled in the model where the model fakes the mechanism (BG9): the hawk'
 
 Reveal entries that need the model's state (counts, which plants flower) to be read from the record; until plan 022 ER3 commits the record shape they are read only from the synthetic states of EC7.
 
-- Evidence: statements: ST-E-001, ST-E-002, ST-E-004, ST-E-005, ST-E-006, ST-E-007, ST-E-008, ST-E-010, ST-E-011, ST-E-012, ST-E-018, ST-E-019, ST-E-020, ST-E-022, ST-E-023, ST-E-024, ST-E-027, ST-E-029, ST-E-030, ST-E-031, ST-E-033, ST-E-034, ST-E-035, ST-E-036, ST-E-037, ST-E-039, ST-E-040, ST-E-045, ST-E-046, ST-E-047, ST-E-048, ST-E-049.
+- Evidence: statements: ST-E-001, ST-E-002, ST-E-004, ST-E-005, ST-E-006, ST-E-007, ST-E-008, ST-E-010, ST-E-011, ST-E-012, ST-E-018, ST-E-019, ST-E-020, ST-E-022, ST-E-023, ST-E-024, ST-E-027, ST-E-029, ST-E-030, ST-E-031, ST-E-033, ST-E-034, ST-E-035, ST-E-036, ST-E-037, ST-E-039, ST-E-040, ST-E-045, ST-E-046, ST-E-047, ST-E-048, ST-E-049, ST-E-051.
 - Authoring: None in the stores: facts/state-read.ts stateOfEntry maps the real record once ER3 is merged.
 - Recommendation: later. Waits on plan 022 ER3 (plan 023 section 6.4).
 - Owner: author | leave out | later:

@@ -1,0 +1,311 @@
+# 028 INT2: the rename's removed, re-homed and copied lists on er-028
+
+Written by `node scripts/er-028-rename-pages.mjs --from-export --report docs/completion/028-INT2-rename-lists.md` on branch `er-028` (plan 028 unit INT2; see `docs/completion/028-INT2.md`). Line numbers are those of the files when the script ran, before the hand edits that note lists.
+
+### removed (81)
+
+- `apps/activity/src/curricula/evolution-readiness/index.test.ts`: line 17: the entry of the dropped page a1p2: a1p2: ["five-sunlight-three-plants", "i1"],
+- `apps/activity/src/curricula/evolution-readiness/index.test.ts`: line 31: the entry of the dropped page a4p2: a4p2: ["mountain-sunlight-variation-chart", "i4"],
+- `apps/activity/src/curricula/evolution-readiness/streams/a1p2-three-seed-packs.jsonl`: stream fixture of the dropped page a1p2
+- `apps/activity/src/curricula/evolution-readiness/streams/a4p2-slow-with-chart.jsonl`: stream fixture of the dropped page a4p2
+- `apps/activity/src/sims/evolution-readiness/pages.json`: row a1p2 (five-sunlight-three-plants): the dropped page's pages.json row
+- `apps/activity/src/sims/evolution-readiness/pages.json`: row a4p2 (mountain-sunlight-variation-chart): the dropped page's pages.json row
+- `docs/pedagogy/store/authored/affordances-evo.json`: record field, .affordances[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/affordances-evo.json`: record field, .affordances[].pages[8]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/affordances-evo.json`: .pageTours[1]: the record of the dropped page a1p2
+- `docs/pedagogy/store/authored/affordances-evo.json`: .pageTours[8]: the record of the dropped page a4p2
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-001, .claims[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-002, .claims[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-004, .claims[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-005, .claims[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-006, .claims[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-007, .claims[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-008, .claims[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-021, .claims[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-022, .claims[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-023, .claims[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-024, .claims[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .pages.a1p2: the record of the dropped page a1p2
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .pages.a4p2: the record of the dropped page a4p2
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-biggest-grows-best, .nodes[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-more-is-better, .nodes[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-alive-means-right-place, .nodes[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-young-get-what-they-need, .nodes[].pages[3]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i1.json`: record MC-E-biggest-grows-best, .nodes[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i1.json`: record MC-E-more-is-better, .nodes[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i1.json`: record MC-E-alive-means-right-place, .nodes[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i4.json`: record MC-E-young-change-on-need, .nodes[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-01, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-02, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-03, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-04, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-07, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-09, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-10, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-12, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-01, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-02, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-03, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-04, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-10, .statements[].pages[0]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/questions-evo.json`: record CQ-E-i1, .questions[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/questions-evo.json`: record CQ-E-i4, .questions[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-001, .entries[].availableOn[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-002, .entries[].availableOn[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-004, .entries[].availableOn[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-005, .entries[].availableOn[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-006, .entries[].availableOn[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-007, .entries[].availableOn[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-008, .entries[].availableOn[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-021, .entries[].availableOn[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-022, .entries[].availableOn[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-023, .entries[].availableOn[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-024, .entries[].availableOn[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: .contextDecks[0].reopenOn[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: .contextDecks[3].reopenOn[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-001, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-002, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-003, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-004, .statements[].pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-005, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-006, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-007, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-008, .statements[].pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-021, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-022, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-023, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-024, .statements[].pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-025, .statements[].pages[0]: dropped page a4p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-01, .triads[].fits.pages[1]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-02, .triads[].fits.pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-03, .triads[].fits.pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-05, .triads[].fits.pages[0]: dropped page a1p2 removed from a list that names other pages
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-13, .triads[].fits.pages[1]: dropped page a4p2 removed from a list that names other pages
+- `docs/sims/evolution-readiness/curriculum-provisional.json`: pages[] a1p2 (five-sunlight-three-plants): the dropped page's row
+- `docs/sims/evolution-readiness/curriculum-provisional.json`: pages[] a4p2 (mountain-sunlight-variation-chart): the dropped page's row
+- `packages/contracts/src/sims/evolution-readiness-page-table.ts`: row a1p2 (five-sunlight-three-plants): the dropped page's page-table row
+- `packages/contracts/src/sims/evolution-readiness-page-table.ts`: row a4p2 (mountain-sunlight-variation-chart): the dropped page's page-table row
+
+### re-homed (130)
+
+- `apps/activity/e2e/db-evo-dashboard.spec.ts`: line 63 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-context.spec.ts`: line 11 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-context.spec.ts`: line 68 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-context.spec.ts`: line 72 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-context.spec.ts`: line 75 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-context.spec.ts`: line 80 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 4 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 7 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 8 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 8 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 26 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 36 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 58 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 61 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 62 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 63 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/ec-nextpage.spec.ts`: line 65 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/er-context-capture.json`: line 11 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/e2e/er-context-capture.json`: line 16 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/curricula/evolution-readiness/index.test.ts`: line 36 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/curricula/evolution-readiness/index.test.ts`: line 36 (after the removals above): "a4p2" re-homed to a4p3
+- `apps/activity/src/curricula/evolution-readiness/resources.ts`: line 38 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/curricula/evolution-readiness/resources.ts`: line 115 (after the removals above): "a4p2" re-homed to a4p3
+- `apps/activity/src/curricula/evolution-readiness/situations.ts`: line 101 (after the removals above): "a4p2" re-homed to a4p3
+- `apps/activity/src/engine/external/er-nudges.test.ts`: line 242 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 7 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 39 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 39 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 92 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 135 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 136 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 151 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/reporting/dashboard/evo.test.ts`: line 151 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/sims/evolution-readiness/facts/fold.test.ts`: line 181 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/sims/evolution-readiness/facts/shown.ts`: "a4p1, a4p2" collapsed to a4p3
+- `apps/activity/src/sims/evolution-readiness/facts/shown.ts`: "a4p1, a4p2" collapsed to a4p3
+- `apps/activity/src/sims/evolution-readiness/facts/shown.ts`: "a4p1, a4p2" collapsed to a4p3
+- `apps/activity/src/sims/evolution-readiness/reporting/extractor.test.ts`: line 159 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/sims/evolution-readiness/reporting/extractor.test.ts`: line 168 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/sims/evolution-readiness/reporting/extractor.test.ts`: line 185 (after the removals above): "a1p2" re-homed to a1p4
+- `apps/activity/src/sims/evolution-readiness/reporting/extractor.test.ts`: line 192 (after the removals above): "a4p2" re-homed to a4p3
+- `apps/activity/src/sims/evolution-readiness/reporting/extractor.test.ts`: line 197 (after the removals above): "a1p2" re-homed to a1p4
+- `docs/pedagogy/store/authored/affordances-evo.json`: record graph, .affordances[].pagesBasis: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-C1, .learning_points[].inferred_from: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-C3, .learning_points[].inferred_from: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-C9, .learning_points[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-C10, .learning_points[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-P1, .learning_points[].inferred_from: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-P2, .learning_points[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: record LP-E-R1, .learning_points[].inferred_from: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .fading[].text: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .fading[].text: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .notes[].text: "a4p1 and a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .pages.a1p3.background[].text: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-biggest-grows-best, .nodes[].tested_by[].experiment: "a1p2 or a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-more-is-better, .nodes[].tested_by[].experiment: "a1p2 or a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-young-get-what-they-need, .nodes[].tested_by[].needs: "a4p1 and a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-young-get-what-they-need, .nodes[].tested_by[].experiment: "a4p1 or a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i1.json`: record MC-E-biggest-grows-best, .nodes[].tested_by[].experiment: "a1p2 or a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i1.json`: record MC-E-more-is-better, .nodes[].tested_by[].experiment: "a1p2 or a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i4.json`: record MC-E-young-change-on-need, .nodes[].tested_by[].needs: "a4p1 and a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i4.json`: record MC-E-young-change-on-need, .nodes[].tested_by[].experiment: "a4p1 or a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: ._about: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-01, .statements[].inferred_from: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-03, .statements[].inferred_from: "a1p2 and a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-04, .statements[].inferred_from: "a1p2 and a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: ._about: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-01, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-02, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-03, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-04, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-10, .statements[].inferred_from: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-10, .statements[].inferred_from: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-shade-and-sun-title, .rows[].where: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-shade-and-sun-title, .rows[].where: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-shade-and-sun-1, .rows[].where: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-shade-and-sun-1, .rows[].where: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-shade-and-sun-2, .rows[].where: "a1p2, a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-shade-and-sun-2, .rows[].where: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-slow-and-fast-title, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-slow-and-fast-title, .rows[].where: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-slow-and-fast-1, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-slow-and-fast-1, .rows[].where: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-slow-and-fast-2, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-slow-and-fast-2, .rows[].where: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-dinosaurs-title, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-dinosaurs-1, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-dinosaurs-2, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-elephants-manatees-title, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-elephants-manatees-1, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W5-evo-elephants-manatees-2, .rows[].where: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W17-control-mountains, .rows[].where: "a4p1 or a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: record W-ST-variable-mountain-height, .starters[].source: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-001, .statements[].inferred_from: "a1p2" re-homed to a1p4 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-005, .statements[].inferred_from: "a1p2 and a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-006, .statements[].inferred_from: "a1p2 and a1p3" collapsed to a1p4 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-021, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-022, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-023, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-024, .statements[].inferred_from: "a4p1, a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-025, .statements[].inferred_from: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-025, .statements[].inferred_from: "a4p2" re-homed to a4p3 (text)
+- `docs/pedagogy/store/proposed-statements-evo.json`: record ST-E-024, .rows[].review.settled_by: "a4p1/a4p2" collapsed to a4p3 (text)
+- `docs/pedagogy/store/proposed-statements-evo.json`: record ST-E-025, .rows[].review.settled_by: "a4p2" re-homed to a4p3 (text)
+- `docs/sims/evolution-readiness/CURRICULUM.md`: line 24 (after the removals above): "a1p2" re-homed to a1p4
+- `docs/sims/evolution-readiness/CURRICULUM.md`: line 27 (after the removals above): "a4p2" re-homed to a4p3
+- `docs/sims/evolution-readiness/CURRICULUM.md`: line 44 (after the removals above): "a1p2" re-homed to a1p4
+- `docs/sims/evolution-readiness/CURRICULUM.md`: line 51 (after the removals above): "a4p2" re-homed to a4p3
+- `docs/sims/evolution-readiness/CURRICULUM.md`: line 72 (after the removals above): "a1p2" re-homed to a1p4
+- `docs/sims/evolution-readiness/CURRICULUM.md`: line 79 (after the removals above): "a4p2" re-homed to a4p3
+- `docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md`: header: dropped page a1p2 noted as "was provisional a1p2" (no real page)
+- `docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation-chart.md`: header: dropped page a4p2 noted as "was provisional a4p2" (no real page)
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 2 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 2 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 3 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 4 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 5 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 6 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 7 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 8 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 9 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 10 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 11 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 12 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 13 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 14 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 15 (after the removals above): "a1p2" re-homed to a1p4
+- `fixtures/evolution-readiness/evidence-dashboard.jsonl`: line 16 (after the removals above): "a1p2" re-homed to a1p4
+- `scripts/er-curriculum-reconcile.test.mjs`: line 29 (after the removals above): "a1p2" re-homed to a1p4
+- `scripts/er-curriculum-reconcile.test.mjs`: line 31 (after the removals above): "a4p2" re-homed to a4p3
+
+### copied (83)
+
+- `apps/activity/src/sims/evolution-readiness/pages.json`: row a3p2 copied from a2p7 (copied from a2p7 by plan 028 RN; needs its own content; the row cannot carry a mark: index.test.ts compares it with the page table)
+- `apps/activity/src/sims/evolution-readiness/pages.json`: row a10p9 copied from a10p8 (copied from a10p8 by plan 028 RN; needs its own content; the row cannot carry a mark: index.test.ts compares it with the page table)
+- `docs/pedagogy/store/authored/affordances-evo.json`: record field, .affordances[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/affordances-evo.json`: record field, .affordances[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/affordances-evo.json`: record removed, .affordances[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/affordances-evo.json`: .pageTours: the record of a3p2 copied from a2p7
+- `docs/pedagogy/store/authored/affordances-evo.json`: .pageTours: the record of a10p9 copied from a10p8
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-011, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-012, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-013, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-014, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-015, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-016, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-017, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-018, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-019, .claims[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-047, .claims[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-048, .claims[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/claims-evo.json`: record ST-E-049, .claims[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .pages.a3p2: copy of a2p7
+- `docs/pedagogy/store/authored/lesson-evolution-readiness.json`: .pages.a10p9: copy of a10p8
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-individual-changes-to-fit, .nodes[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-one-kind-all-same, .nodes[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-young-get-what-they-need, .nodes[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/misconceptions-evo.json`: record MC-E-field-keeps-balance, .nodes[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i2.json`: record MC-E-one-kind-all-same, .nodes[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i2.json`: record MC-E-individual-changes-to-fit, .nodes[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i2.json`: record MC-E-young-get-what-they-need, .nodes[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/misconceptions-evo-i4.json`: record MC-E-field-keeps-balance, .nodes[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/parts/statements-evo-i1.json`: record TMP-i1-06, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-02, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-03, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-04, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-05, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-06, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-07, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-09, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i2.json`: record TMP-i2-10, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-11, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-12, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-13, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-14, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/parts/statements-evo-i4.json`: record TMP-i4-15, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/questions-evo.json`: record CQ-E-i2, .questions[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/questions-evo.json`: .open.pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-011, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-012, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-013, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-014, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-015, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-016, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-017, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-018, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-019, .entries[].availableOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-047, .entries[].availableOn: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-048, .entries[].availableOn: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/reveal-evo.json`: record ST-E-049, .entries[].availableOn: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: .contextDecks[1].reopenOn: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/scaffold-wording-evo.json`: .contextDecks[4].reopenOn: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-011, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-012, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-013, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-014, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-015, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-016, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-017, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-018, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-019, .statements[].pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-047, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-048, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-049, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/statements-evo.json`: record ST-E-050, .statements[].pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-08, .triads[].fits.pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-09, .triads[].fits.pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-10, .triads[].fits.pages: a3p2 added next to its twin a2p7
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-25, .triads[].fits.pages: a10p9 added next to its twin a10p8
+- `docs/pedagogy/store/authored/triads-evo.json`: record TR-E-26, .triads[].fits.pages: a10p9 added next to its twin a10p8
+- `docs/sims/evolution-readiness/curriculum-provisional.json`: pages[] a3p2 copied from a2p7
+- `docs/sims/evolution-readiness/curriculum-provisional.json`: pages[] a10p9 copied from a10p8
+- `packages/contracts/src/sims/evolution-readiness-page-table.ts`: row a3p2 copied from a2p7 (incarnation three-sunlight)
+- `packages/contracts/src/sims/evolution-readiness-page-table.ts`: row a10p9 copied from a10p8 (incarnation super-model-foxes-open)
+- `apps/activity/src/curricula/evolution-readiness/streams/a3p2-six-young-two-wilted.jsonl`: stream fixture copied from a2p7-six-young-two-wilted.jsonl (page a2p7); copied from a2p7 by plan 028 RN; needs its own content
+- `apps/activity/src/curricula/evolution-readiness/streams/a10p9-add-then-remove-foxes.jsonl`: stream fixture copied from a10p8-add-then-remove-foxes.jsonl (page a10p8); copied from a10p8 by plan 028 RN; needs its own content
+
+### generated files not rewritten (regenerate) (2)
+
+- `apps/activity/src/curricula/evolution-readiness/context.ts`: GENERATED header
+- `apps/activity/src/curricula/evolution-readiness/glosses.ts`: GENERATED header

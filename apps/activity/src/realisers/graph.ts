@@ -62,9 +62,13 @@ function press(
   if (!graph) return refuse(NO_GRAPH);
   // The expectation exists before the press, so attribution does not depend on
   // whether the echo or the dispatch's `recorded(seq)` reaches the record first.
-  const ticket = context.pendEcho?.(want === "open" ? "ChartTabShown" : "ChartTabHidden", GRAPH_ECHO_TTL_MS);
+  // Plan 028, unit GR: the echo's name is the port's when it says (null: the
+  // simulation logs nothing for Hazbot's press, so nothing is expected).
+  const echoes = graph.echoes === undefined ? { open: "ChartTabShown", close: "ChartTabHidden" } : graph.echoes;
+  const ticket = echoes === null ? undefined : context.pendEcho?.(echoes[want], GRAPH_ECHO_TTL_MS);
   const outcome = pressing(ticket, () => (want === "open" ? graph.open() : graph.close()));
   if (outcome === null) return refuse("the graph's tab is not there (simulation not loaded)");
+  if (typeof outcome === "object") return refuse(outcome.refused);
   if (outcome === "already") return { ok: true };
   context.announce?.(want === "open" ? "The graph is open." : "The graph is closed.");
   return {
@@ -86,7 +90,11 @@ export function highlightGraphRealiser(action: ActionOf<"highlightGraph">, conte
   const spec = graph.spec(action.series, action.stretch);
   if (!spec) return refuse(`graph ${action.series} (${action.stretch}) is not drawn now`);
   if (!graph.highlight(spec)) return refuse("the graph's highlight hook is not there (simulation not loaded)");
-  context.announce?.(`The ${action.series === "zone1" ? "zone 1" : action.series === "zone2" ? "zone 2" : "zone 3"} line on the graph is highlighted.`);
+  // Plan 028, unit GR (was: `zone3` for any series not zone1 or zone2): a series named otherwise (Evolution
+  // Readiness's `rabbits`, `white-rabbits`, ...: a line or a set of bars) is announced as "the <name> series", its
+  // hyphens as spaces.
+  const zone = action.series === "zone1" ? "zone 1" : action.series === "zone2" ? "zone 2" : action.series === "zone3" ? "zone 3" : null;
+  context.announce?.(zone ? `The ${zone} line on the graph is highlighted.` : `The ${action.series.replace(/-/g, " ")} series on the graph is highlighted.`);
   return { ok: true };
 }
 

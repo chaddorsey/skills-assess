@@ -22,13 +22,16 @@
 //    are drawn twice (the top and bottom halves), so a zone appears twice there and the first chart's comes first
 //    (the halves, with `region`, are in `readErGraph`). `open`: some chart is shown (`mountain-sunlight-variation`
 //    hides its chart until the student asks). `canvas` and `plot` are the first shown chart's box (the drawing marks
-//    no plot area). `hours`/`acres`: the first chart's axes. `allData` true and `highlight` null: there is no recent
-//    window and no highlight (K11). Null when the hook is unreadable or the page has no chart.
+//    no plot area). `hours`/`acres`: the first chart's axes. `allData` true: there is no recent window (K11).
+//    `highlight`: plan 028, unit GR (was: "and `highlight` null ... and no highlight (K11)"): what the shell's
+//    `hazbotGraph.highlighted()` says is marked (`./graph-control.ts`), null when nothing is or the hook has no
+//    `highlighted` (a bundle built before GR). Null when the hook is unreadable or the page has no chart.
 //
 // Importable in node: nothing touches `window` when this file is loaded.
 import { ER_GRAPH_SERIES, type AxisRange, type GraphLine, type GraphPoint, type GraphSnapshot, type Rect } from "@hazbot/contracts";
 import type { SimGraphReader } from "../../bridge/graph";
 import type { Reach, ReachIn } from "../../bridge/reach-in";
+import { erGraphHighlighted } from "./graph-control";
 
 export const ER_GRAPH_FORMAT = "er-charts/1";
 
@@ -254,7 +257,7 @@ export function readErGraphSnapshot(reach: ReachIn): GraphSnapshot | null {
     hours,
     acres: range(head.axis.y),
     series,
-    highlight: null,
+    highlight: erGraphHighlighted(reach),
   };
 }
 

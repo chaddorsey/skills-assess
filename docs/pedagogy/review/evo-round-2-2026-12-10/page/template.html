@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolution Readiness review, round 2</title>
+<meta name="claude:search" content="A review sheet for the Evolution Readiness curriculum content. The reviewer reads each proposed row, then approves, edits or rejects it, and can approve every unflagged row of a section at once. Rows that need a close read are marked and listed first. Answers are saved as they are given.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a sticky progress bar and section rail on the left, one column of rows on the right;
+   flagged rows carry an amber stripe, answered rows a state stripe. */
+:root {
+  --bg: #f4f5f1;
+  --panel: #ffffff;
+  --ink: #1c2420;
+  --muted: #5d6a63;
+  --line: #d9ddd4;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --flag: #b26a00;
+  --flag-bg: #fff4dc;
+  --ok: #2c7a3f;
+  --ok-bg: #e4f3e6;
+  --edit: #2b5fa8;
+  --edit-bg: #e3ecf9;
+  --no: #b03a2e;
+  --no-bg: #fbe6e3;
+  --display: "IBM Plex Serif", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #141917; --panel: #1d2421; --ink: #e6ebe7; --muted: #9aa8a0; --line: #323c37;
+    --accent: #58b79f; --accent-ink: #0d1512;
+    --flag: #e6a94a; --flag-bg: #3a2d12; --ok: #6cc481; --ok-bg: #1b3322;
+    --edit: #82aeea; --edit-bg: #1b2a40; --no: #ec8477; --no-bg: #3d1d19;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141917; --panel: #1d2421; --ink: #e6ebe7; --muted: #9aa8a0; --line: #323c37;
+  --accent: #58b79f; --accent-ink: #0d1512;
+  --flag: #e6a94a; --flag-bg: #3a2d12; --ok: #6cc481; --ok-bg: #1b3322;
+  --edit: #82aeea; --edit-bg: #1b2a40; --no: #ec8477; --no-bg: #3d1d19;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+header.top h1 { font: 500 19px/1.2 var(--display); margin: 0; text-wrap: balance; }
+.tally { display: flex; gap: 14px; flex-wrap: wrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.tally b { color: var(--ink); font-weight: 600; }
+.bar { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 120px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.filters { display: flex; gap: 4px; }
+.filters button, .ghost { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+#save { font-size: 12px; color: var(--muted); min-width: 9em; text-align: right; }
+#save.bad { color: var(--no); font-weight: 600; }
+
+.wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; max-width: 1180px; margin: 0 auto; padding: 20px; }
+nav.rail { position: sticky; top: 74px; align-self: start; max-height: calc(100vh - 90px); overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+nav.rail a { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 13px; }
+nav.rail a:hover { background: var(--panel); }
+nav.rail a span.n { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav.rail a.done span.n { color: var(--ok); }
+nav.rail a.hasflag span.n::before { content: "● "; color: var(--flag); }
+@media (max-width: 820px) { .wrap { grid-template-columns: minmax(0, 1fr); } nav.rail { position: static; flex-direction: row; flex-wrap: wrap; max-height: none; } }
+
+.intro { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; max-width: 75ch; }
+.intro p { margin: 0 0 6px; } .intro p:last-child { margin: 0; }
+section.sec { margin-bottom: 34px; scroll-margin-top: 80px; }
+.sec-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; }
+.sec-head h2 { font: 500 20px/1.25 var(--display); margin: 0; text-wrap: balance; }
+.sec-what { color: var(--muted); max-width: 75ch; margin: 0 0 10px; }
+.bulk { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 12px; font-weight: 500; }
+.bulk[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.rows { display: flex; flex-direction: column; gap: 8px; }
+
+.row { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
+.row.flagged { border-left-color: var(--flag); }
+.row.s-approve { border-left-color: var(--ok); }
+.row.s-edit { border-left-color: var(--edit); }
+.row.s-reject { border-left-color: var(--no); }
+.row.s-other { border-left-color: var(--edit); }
+.row .main { min-width: 0; }
+.row .id { font: 500 12px var(--mono); color: var(--muted); margin-right: 8px; }
+.row .inherit { font-size: 12px; color: var(--ok); }
+.row .text { margin: 2px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; }
+.row .ctx { color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.row img { max-width: 100%; max-height: 260px; border-radius: 4px; border: 1px solid var(--line); margin: 4px 0; display: block; }
+.pics { display: flex; gap: 8px; flex-wrap: wrap; }
+.pics img { max-width: min(100%, 420px); max-height: 300px; margin: 0; }
+.flagbox { background: var(--flag-bg); color: var(--ink); border-radius: 4px; padding: 6px 8px; margin-top: 6px; font-size: 13.5px; }
+.flagbox b { color: var(--flag); }
+.sugg { background: var(--edit-bg); border-radius: 4px; padding: 6px 8px; margin-top: 6px; font-size: 14.5px; white-space: pre-wrap; }
+.sugg b { color: var(--edit); font-size: 12px; display: block; }
+.acts { display: flex; gap: 4px; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; max-width: 300px; }
+.acts button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.acts button.rec { border-style: dashed; border-color: var(--muted); }
+.acts button[data-c="approve"][aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+.acts button[data-c="edit"][aria-pressed="true"] { background: var(--edit-bg); color: var(--edit); border: 1px solid var(--edit); }
+.acts button[data-c="reject"][aria-pressed="true"] { background: var(--no-bg); color: var(--no); border: 1px solid var(--no); }
+.acts button.custom[aria-pressed="true"] { background: var(--edit-bg); color: var(--edit); border: 1px solid var(--edit); }
+.extra { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.extra label { font-size: 12px; color: var(--muted); }
+.extra textarea { width: 100%; min-height: 2.6em; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 6px 8px; resize: vertical; }
+@media (max-width: 600px) { .row { grid-template-columns: minmax(0, 1fr); } .acts { justify-content: flex-start; max-width: none; } }
+.hidden { display: none !important; }
+footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Evolution Readiness sign-off</h1>
+  <div class="tally"><span><b id="t-done">0</b> of <b id="t-all">0</b> answered</span><span><b id="t-flag">0</b> flagged rows left</span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="filters" role="group" aria-label="Which rows to show">
+    <button id="f-flagged" data-f="flagged" aria-pressed="false">Flagged</button>
+    <button id="f-open" data-f="open" aria-pressed="false">Unanswered</button>
+    <button id="f-all" data-f="all" aria-pressed="true">All</button>
+  </div>
+  <span id="save" role="status">Connecting…</span>
+</header>
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+  <main>
+    <div class="intro" id="intro"></div>
+    <div id="sections"></div>
+  </main>
+</div>
+<footer>
+  <button class="ghost" id="copy">Copy all answers as JSON</button>
+  <span id="copied"></span>
+  <span id="gen"></span>
+</footer>
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var SECTIONS = DATA.sections || [];
+  var answers = {};        // row id or "section--<id>" -> {choice, note, edit, at}
+  var db = null, usingLocal = false, filter = "all";
+  var LS = "er-signoff-answers-v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var saveEl = $("save");
+  function status(msg, bad) { saveEl.textContent = msg; saveEl.className = bad ? "bad" : ""; }
+
+  function own(id) { return answers[id] && answers[id].choice ? answers[id] : null; }
+  function secDefault(sec) { var a = answers["section--" + sec.id]; return a && a.choice === "approve-unflagged"; }
+  function effective(sec, row) {
+    var a = own(row.id);
+    if (a) return { choice: a.choice, inherited: false };
+    if (!row.flag && !row.choices && secDefault(sec)) return { choice: "approve", inherited: true };
+    return null;
+  }
+
+  // ---- storage -------------------------------------------------------------
+  function localLoad() { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } }
+  function localSave() { try { localStorage.setItem(LS, JSON.stringify(answers)); } catch (e) {} }
+  var queue = Promise.resolve(), pending = 0;
+  function persist(id) {
+    localSave();
+    if (!db) { status(usingLocal ? "Saved in this browser only" : "Saving when connected…", usingLocal); return; }
+    var val = answers[id];
+    pending++; status("Saving…");
+    queue = queue.then(function () {
+      var ref = db.collection("answers").doc(id);
+      return val ? ref.set(val) : ref.delete();
+    }).then(function () { if (--pending === 0) status("Saved"); },
+            function (err) { pending--; status("Not saved: " + (err && err.message || "error") + ". Use Copy.", true); });
+  }
+  function setAnswer(id, patch) {
+    var cur = Object.assign({}, answers[id] || {}, patch, { id: id, at: new Date().toISOString() });
+    if (!cur.choice && !cur.note && !cur.edit) { delete answers[id]; } else { answers[id] = cur; }
+    persist(id); refresh();
+  }
+
+  // ---- render --------------------------------------------------------------
+  var rowEls = {};   // id -> {root, sec, row, btns, extra, note, edit, inherit}
+  var noteTimers = {};
+  function debounced(id, patchFn) { clearTimeout(noteTimers[id]); noteTimers[id] = setTimeout(function () { setAnswer(id, patchFn()); }, 600); }
+
+  function buildRow(sec, row) {
+    var root = el("div", "row" + (row.flag ? " flagged" : ""));
+    var main = el("div", "main");
+    var head = el("div");
+    head.appendChild(el("span", "id", row.id));
+    var inh = el("span", "inherit hidden", "approved with the section"); head.appendChild(inh);
+    main.appendChild(head);
+    var pics = (row.images || (row.image ? [row.image] : [])).filter(function (u) { return /^data:image\//.test(u); });
+    if (pics.length) { var pw = el("div", "pics"); pics.forEach(function (u) { var im = el("img"); im.src = u; im.alt = ""; pw.appendChild(im); }); main.appendChild(pw); }
+    main.appendChild(el("div", "text", row.text || ""));
+    if (row.context) main.appendChild(el("div", "ctx", row.context));
+    if (row.flag) { var f = el("div", "flagbox"); f.appendChild(el("b", null, "Read this one. ")); f.appendChild(document.createTextNode(row.flag)); main.appendChild(f); }
+    if (row.suggested) { var s = el("div", "sugg"); s.appendChild(el("b", null, "Suggested wording")); s.appendChild(document.createTextNode(row.suggested)); main.appendChild(s); }
+    root.appendChild(main);
+
+    var acts = el("div", "acts"), btns = [];
+    var choices = row.choices || [{ id: "approve", label: "Approve" }, { id: "edit", label: row.suggested ? "Use suggestion / edit" : "Edit" }, { id: "reject", label: "Reject" }];
+    choices.forEach(function (c) {
+      var b = el("button", row.choices ? "custom" : "", c.label);
+      b.type = "button"; b.dataset.c = c.id; b.setAttribute("aria-pressed", "false");
+      if (row.recommend === c.id) { b.classList.add("rec"); b.title = "Recommended"; }
+      b.addEventListener("click", function () {
+        var cur = own(row.id), patch;
+        if (cur && cur.choice === c.id) patch = { choice: "" };
+        else { patch = { choice: c.id }; if (c.id === "edit" && !(cur && cur.edit)) patch.edit = row.suggested || row.text || ""; }
+        setAnswer(row.id, patch);
+      });
+      acts.appendChild(b); btns.push(b);
+    });
+    var nb = el("button", null, "Note"); nb.type = "button";
+    nb.addEventListener("click", function () { rowEls[row.id].noteOpen = !rowEls[row.id].noteOpen; refreshRow(row.id); if (rowEls[row.id].noteOpen) note.focus(); });
+    acts.appendChild(nb);
+    root.appendChild(acts);
+
+    var extra = el("div", "extra hidden");
+    var el1 = el("label", null, "Your wording"); el1.htmlFor = "edit-" + row.id;
+    var edit = el("textarea"); edit.id = "edit-" + row.id;
+    edit.addEventListener("input", function () { debounced(row.id + "#e", function () { return { edit: edit.value }; }); });
+    var el2 = el("label", null, "Note"); el2.htmlFor = "note-" + row.id;
+    var note = el("textarea"); note.id = "note-" + row.id;
+    note.addEventListener("input", function () { debounced(row.id + "#n", function () { return { note: note.value }; }); });
+    extra.appendChild(el1); extra.appendChild(edit); extra.appendChild(el2); extra.appendChild(note);
+    root.appendChild(extra);
+    rowEls[row.id] = { root: root, sec: sec, row: row, btns: btns, extra: extra, note: note, edit: edit, editLabel: el1, inherit: inh, noteOpen: false };
+    return root;
+  }
+  // debounced() keys carry a suffix; strip it when saving
+  var _set = setAnswer; setAnswer = function (id, patch) { _set(id.replace(/#[en]$/, ""), patch); };
+
+  function refreshRow(id) {
+    var r = rowEls[id], a = own(id), eff = effective(r.sec, r.row);
+    r.root.className = "row" + (r.row.flag ? " flagged" : "") + (eff ? (" s-" + (["approve", "edit", "reject"].indexOf(eff.choice) >= 0 ? eff.choice : "other")) : "");
+    r.btns.forEach(function (b) { b.setAttribute("aria-pressed", String(!!eff && eff.choice === b.dataset.c)); });
+    r.inherit.classList.toggle("hidden", !(eff && eff.inherited));
+    var isEdit = !!a && a.choice === "edit", hasNote = !!a && !!a.note;
+    var showNote = r.noteOpen || hasNote || (!!a && a.choice === "reject");
+    r.extra.classList.toggle("hidden", !(isEdit || showNote));
+    r.edit.classList.toggle("hidden", !isEdit); r.editLabel.classList.toggle("hidden", !isEdit);
+    r.note.classList.toggle("hidden", !showNote); r.note.previousSibling.classList.toggle("hidden", !showNote);
+    if (document.activeElement !== r.edit) r.edit.value = (a && a.edit) || "";
+    if (document.activeElement !== r.note) r.note.value = (a && a.note) || "";
+    var open = !eff, vis = filter === "all" || (filter === "flagged" && !!r.row.flag) || (filter === "open" && open);
+    r.root.classList.toggle("hidden", !vis);
+    return vis;
+  }
+
+  var secEls = {};
+  function build() {
+    $("title").textContent = DATA.title || "Evolution Readiness sign-off";
+    (DATA.intro || []).forEach(function (p) { $("intro").appendChild(el("p", null, p)); });
+    if (!(DATA.intro || []).length) $("intro").classList.add("hidden");
+    $("gen").textContent = DATA.generated ? "Sheet generated " + DATA.generated : "";
+    SECTIONS.forEach(function (sec) {
+      var s = el("section", "sec"); s.id = "s-" + sec.id;
+      var head = el("div", "sec-head");
+      head.appendChild(el("h2", null, sec.title));
+      var plain = sec.rows.filter(function (r) { return !r.flag && !r.choices; }).length;
+      var bulk = el("button", "bulk", "Approve the " + plain + " unflagged rows"); bulk.type = "button"; bulk.setAttribute("aria-pressed", "false");
+      bulk.addEventListener("click", function () { setAnswer("section--" + sec.id, { choice: secDefault(sec) ? "" : "approve-unflagged" }); });
+      if (plain > 0) head.appendChild(bulk);
+      s.appendChild(head);
+      if (sec.what) s.appendChild(el("p", "sec-what", sec.what));
+      var rows = el("div", "rows");
+      sec.rows.slice().sort(function (a, b) { return (b.flag ? 1 : 0) - (a.flag ? 1 : 0); }).forEach(function (r) { rows.appendChild(buildRow(sec, r)); });
+      s.appendChild(rows);
+      var empty = el("p", "sec-what hidden", "No rows match this filter."); s.appendChild(empty);
+      $("sections").appendChild(s);
+      var a = el("a"); a.href = "#s-" + sec.id; a.appendChild(el("span", null, sec.title)); var n = el("span", "n"); a.appendChild(n);
+      a.addEventListener("click", function (e) { e.preventDefault(); s.scrollIntoView({ block: "start" }); });
+      $("rail").appendChild(a);
+      secEls[sec.id] = { root: s, bulk: bulk, plain: plain, link: a, n: n, empty: empty };
+    });
+  }
+
+  function refresh() {
+    var all = 0, done = 0, flagsLeft = 0;
+    SECTIONS.forEach(function (sec) {
+      var sd = 0, sf = 0, vis = 0;
+      sec.rows.forEach(function (r) {
+        all++; var eff = effective(sec, r);
+        if (eff) { done++; sd++; } else if (r.flag) { flagsLeft++; sf++; }
+        if (refreshRow(r.id)) vis++;
+      });
+      var se = secEls[sec.id], on = secDefault(sec);
+      se.bulk.setAttribute("aria-pressed", String(on));
+      se.bulk.textContent = on ? "✓ " + se.plain + " unflagged rows approved (undo)" : "Approve the " + se.plain + " unflagged rows";
+      se.n.textContent = sd + "/" + sec.rows.length;
+      se.link.className = (sd === sec.rows.length ? "done" : "") + (sf ? " hasflag" : "");
+      se.empty.classList.toggle("hidden", vis > 0);
+    });
+    $("t-all").textContent = all; $("t-done").textContent = done; $("t-flag").textContent = flagsLeft;
+    $("bar").style.width = (all ? Math.round(100 * done / all) : 0) + "%";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".filters button"), function (b) {
+    b.addEventListener("click", function () {
+      filter = b.dataset.f;
+      Array.prototype.forEach.call(document.querySelectorAll(".filters button"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      refresh();
+    });
+  });
+  $("copy").addEventListener("click", function () {
+    var out = JSON.stringify({ read: new Date().toISOString(), answers: answers }, null, 1);
+    var done = function (ok) { $("copied").textContent = ok ? "Copied." : "Could not copy; select the text below."; if (!ok) { var t = el("textarea"); t.value = out; t.style.width = "100%"; t.rows = 8; $("copied").after(t); } };
+    try { navigator.clipboard.writeText(out).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+
+  build();
+  answers = localLoad();
+  refresh();
+
+  // ---- connect -------------------------------------------------------------
+  var gotData = false;
+  var timer = setTimeout(function () { if (!gotData) { usingLocal = true; status("Not connected: answers kept in this browser only. Use Copy.", true); } }, 10000);
+  var use = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+  use.then(function (ns) {
+    if (!ns) { clearTimeout(timer); usingLocal = true; status("Not connected: answers kept in this browser only. Use Copy.", true); return; }
+    db = ns;
+    db.collection("answers").onSnapshot(function (snap) {
+      gotData = true; clearTimeout(timer); usingLocal = false;
+      var fresh = {};
+      (snap.docs || []).forEach(function (d) { var v = d.data(); if (v && (v.id || d.id)) fresh[v.id || d.id] = Object.assign({}, v); });
+      // keep a local answer the server has not seen yet (written while offline or still in the queue)
+      Object.keys(answers).forEach(function (k) { if (!fresh[k] && pending > 0) fresh[k] = answers[k]; });
+      answers = fresh; localSave();
+      if (pending === 0) status("Saved");
+      refresh();
+    }, function (err) { clearTimeout(timer); usingLocal = true; status("Could not load saved answers: " + (err && err.message || "error"), true); });
+  }, function () { clearTimeout(timer); usingLocal = true; status("Not connected: answers kept in this browser only. Use Copy.", true); });
+})();
+</script>
+</body>
+</html>

@@ -318,3 +318,30 @@ test("(d) flood, form A: both questions answered and dismissed: two answer entri
   const centre = await page.evaluate(([x, y]) => (document.elementFromPoint(x!, y!) as HTMLElement | null)?.dataset?.testid ?? null, [fb.x + fb.width / 2, fb.y + fb.height / 2]);
   expect(centre).toBe("sim-frame");
 });
+
+// Plan 028 FIN (docs/completion/028-FIN.md): Evolution Readiness's opening on a1p3, form A. The questions screen holds
+// the real unit's three questions in the two answer boxes (contracts EVO_OPENING: the first in "know", the other two
+// sharing "wonder"); the credits panel lists four sources and no DoD line (dodFootage false). Screenshots of both are
+// saved to docs/completion/028-FIN-shots/ for a reader to look at.
+test("(e) evolution readiness a1p3, form A: three real questions in two boxes; four credits, no DoD line", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 120_000);
+  const shots = new URL("../../../docs/completion/028-FIN-shots/", import.meta.url);
+  await bootTo(page, "/?sim=evolution-readiness&page=a1p3&opening=modal", ["record", "opening"]);
+  const dialog = page.getByTestId("opening");
+  await expect(dialog).toBeVisible({ timeout: LOAD_MS });
+  await expect(page.getByTestId("opening-video")).toHaveAttribute("src", "/opening/evo-opening.mp4");
+  notes["e.clipEndedOrFailedFirst"] = await toTheQuestions(page);
+  await expect(page.getByLabel("Where did all life come from?")).toBeVisible();
+  await expect(page.getByLabel("Why have some plants and animals died while others survived? Why are there so many different forms of life?")).toBeVisible();
+  await page.screenshot({ path: new URL("opening-evo-questions.png", shots).pathname });
+  const credits = page.getByTestId("opening-credits");
+  await credits.locator("summary").click();
+  await expect(credits.locator("li")).toHaveCount(4);
+  await expect(credits).not.toContainText("Department of Defense");
+  notes["e.credits"] = await credits.innerText();
+  await credits.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: new URL("opening-evo-credits.png", shots).pathname });
+  await page.getByRole("button", { name: "Start Exploring" }).click();
+  await expect(dialog).toHaveCount(0);
+  expect((await openingOf(page)).map((e) => e.phase)).toEqual(["shown", "dismissed"]);
+});

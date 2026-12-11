@@ -43,11 +43,12 @@ const kinds = (r: EvidenceRecord, kind: string): EvidenceEntry[] => r.entries().
 describe("the switch and the record view", () => {
   // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was "attach=1 only; off by default (in no defaults profile)" with
   // `for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("attach");`).
-  it("attach=1 only; in flood's defaults profile only", () => {
+  // Plan 028, unit AP2 (named edit; was "in flood's defaults profile only"): and Evolution Readiness's.
+  it("attach=1 only; in flood's and Evolution Readiness's defaults profiles only", () => {
     expect(ATTACH_PARAM).toBe("attach");
     expect(attachOn("?attach=1")).toBe(true);
     for (const s of ["", "?attach=0", "?attach=true", "?Attach=1", "?facts=1"]) expect(attachOn(s), s).toBe(false);
-    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k).includes("attach"), sim).toBe(sim === "flooding-model");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k).includes("attach"), sim).toBe(sim === "flooding-model" || sim === "evolution-readiness");
   });
   it("boxView keeps every entry but other pages' thinking and attachment entries", () => {
     const r = newRecord();

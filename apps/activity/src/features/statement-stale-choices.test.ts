@@ -15,7 +15,7 @@ import { erRunLifecycle } from "../sims/evolution-readiness/run-lifecycle";
 import { createSurface } from "../surface";
 import { mountFloodStatement } from "./flood-statement";
 
-const PAGE = "a1p1";
+const PAGE = "a1p3";
 const ON = `?sim=evolution-readiness&page=${PAGE}&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1`;
 const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes(PAGE)).map((s) => s.id);
 const ev = (name: string, data: unknown = null): StreamEvent => ({ name, data, at: 0 });
@@ -52,7 +52,7 @@ describe("plan 026 S3: an open card's choices follow the record after any studen
     expect(card!.card.shown()!.points).toEqual([started.seq]);
     expect(card!.card.shown()!.runs).toEqual([]);
     expect(optionValues()).toContain(`point:${started.seq}`);
-    expect(app.textContent).toContain("Run 1, stopped at 1:05 [draft]");
+    expect(app.textContent).toContain("Run 1, stopped at 1:05"); // plan 028 AP: was "… [draft]" (W16-title-stopped approved)
 
     // An event that changes no choice (an add while paused) redraws nothing away.
     r.appendStreamEvent(ev("OrganismsAdded", { species: "plants", count: 1, tick: 1200, phase: "paused" }));

@@ -435,6 +435,31 @@ export const afterRP6EvolutionReadiness: Capabilities = {
   "saved-runs": ON,
 };
 
+// Plan 028, unit OP (named edit, plan 028 section 5 row OP: "`opening:` on the evo curriculum ... capabilities.test.ts";
+// was `afterRP6EvolutionReadiness` in the two tests below): the evo curriculum has `opening` (contracts EVO_OPENING),
+// so the row is `afterRP6EvolutionReadiness` except opening, which was no("curriculum.opening") and is ON.
+export const afterOPEvolutionReadiness: Capabilities = {
+  ...afterRP6EvolutionReadiness,
+  opening: ON,
+};
+
+// Plan 028, unit RC (named chain link; docs/completion/028-RC.md): the curriculum gains its resources member (K8,
+// curricula/evolution-readiness/resources.ts, PROPOSED: in `drafts`, every row a draft), whose triggers read no facts
+// (run ends and Wonders only), so `resources`, which was no("curriculum.resources"), is ON. Everything else is OP's.
+// Plan 028, unit INT2 (merge order OP then RC; RC's branch spread `afterRP6EvolutionReadiness`, which had no OP link).
+export const afterRCEvolutionReadiness: Capabilities = {
+  ...afterOPEvolutionReadiness,
+  resources: ON,
+};
+
+// Plan 028, unit AP2 (named chain link; docs/completion/028-AP2.md): Evolution Readiness has a defaults profile entry
+// (defaults.ts DEFAULTS_PROFILE, the owner's D-defaults = yes), so `defaults`, which was no("defaults profile entry"),
+// is ON. Everything else is RC's.
+export const afterAP2EvolutionReadiness: Capabilities = {
+  ...afterRCEvolutionReadiness,
+  defaults: ON,
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -476,17 +501,29 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
   // Plan 022, unit ER2 (named edit, P11; was: no test): the Evolution Readiness row, status and missing.
   // Plan 023, unit EC9 (named row; was `afterER2EvolutionReadiness` in both lines): `afterEC9EvolutionReadiness`.
   // Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness` in both lines): `afterRP6EvolutionReadiness`.
+  // Plan 028, unit OP (named edit; was `afterRP6EvolutionReadiness` in both lines): `afterOPEvolutionReadiness`.
+  // Plan 028, unit RC (named edit; was `afterOPEvolutionReadiness` in both lines after INT2's merge): `afterRCEvolutionReadiness`.
+  // Plan 028, unit AP2 (named edit; was `afterRCEvolutionReadiness` in both lines): `afterAP2EvolutionReadiness`.
   it("pins today's statuses for evolution-readiness", () => {
-    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterRP6EvolutionReadiness]);
-    expect(Object.keys(afterRP6EvolutionReadiness)).toEqual([...FEATURES]);
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterAP2EvolutionReadiness]);
+    expect(Object.keys(afterAP2EvolutionReadiness)).toEqual([...FEATURES]);
   });
   // Plan 023, unit EC9: the row pinned feature by feature (the "Done when" line: each feature on, or off with its
   // missing list). Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness[f]` and the title "evolution-readiness
   // after EC9, row by row"): `afterRP6EvolutionReadiness[f]`; and saved-runs is available (RP6's "Done when").
-  it("evolution-readiness after RP6, row by row", () => {
+  // Plan 028, unit OP (named edit; was `afterRP6EvolutionReadiness[f]` and the title "evolution-readiness after RP6, row
+  // by row"): `afterOPEvolutionReadiness[f]`; and the opening is available (OP's wiring).
+  // Plan 028, unit RC (named edit; was `afterOPEvolutionReadiness[f]` after INT2's merge): `afterRCEvolutionReadiness[f]`;
+  // and resources is available (the resources member, PROPOSED).
+  // Plan 028, unit AP2 (named edit; was `afterRCEvolutionReadiness[f]` and the title "... after OP and RC, ..."):
+  // `afterAP2EvolutionReadiness[f]`; and the defaults profile entry is there.
+  it("evolution-readiness after OP, RC and AP2, row by row", () => {
     const now = capabilitiesOf(SIMS["evolution-readiness"]!);
-    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterRP6EvolutionReadiness[f]]);
+    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterAP2EvolutionReadiness[f]]);
+    expect(now.defaults).toEqual(ON);
     expect(now["saved-runs"]).toEqual(ON);
+    expect(now.opening).toEqual(ON);
+    expect(now.resources).toEqual(ON);
   });
 
   it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {
@@ -520,5 +557,22 @@ describe("plan 019 F7: Connected Bio against the checklists", () => {
     expect(row).toEqual(afterF3["connected-bio-spaces"]);
     expect(FEATURES.filter((f) => row[f].status === "on-capable")).toEqual(["bridge", "hazbot", "actions", "family", "scripts"]);
     expect(FEATURES.filter((f) => row[f].status === "part")).toEqual(["inspector"]);
+  });
+});
+
+// Plan 028, unit GR (the owner's D-graph = yes, 2026-12-10; reverses plan 022 K11 "Graph control, highlight: absent").
+// The Evolution Readiness adapter gains `graphControl`. No row of `capabilitiesOf` reads that member (the graph actions
+// are gated in the actions layer, features/actions.ts CAPABILITY_NEEDS / capabilityRefusals, not by a feature row), so
+// the evolution-readiness row above is unchanged; this link pins that by taking the member away. The flip itself (the
+// five graph actions: all refused naming graphControl before GR; none refused with no page given after it; the
+// per-page refusals) is pinned where the actions are, in sims/evolution-readiness/graph-control.test.ts (jsdom: the
+// actions layer imports sim-host, which this node-run file cannot). A separate block, so that other units' links in
+// the chain above merge beside it.
+describe("plan 028 GR: evolution-readiness's graph control", () => {
+  it("changes no capability row (the row with and without graphControl is the same)", () => {
+    const er = SIMS["evolution-readiness"]!;
+    expect(er.graphControl).toBeDefined();
+    const { graphControl: _g, ...without } = er;
+    expect(capabilitiesOf(er)).toEqual(capabilitiesOf(without as typeof er));
   });
 });

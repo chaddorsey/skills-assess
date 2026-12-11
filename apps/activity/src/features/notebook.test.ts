@@ -44,9 +44,10 @@ describe("notebook=1: the switch", () => {
   // profile): flood's profile adds it; wildfire's and the Lab's never do.
   // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was flood only, "never on wildfire"): the owner,
   // "go with B for wildfire and approve 1&2.", puts notebook=1 in wildfire's profile too; the Lab's never.
-  it("is in flood's and wildfire's defaults profiles: the profile adds it there, never on the Lab", () => {
+  // Plan 028, unit AP2 (named edit; was "in flood's and wildfire's defaults profiles"): and Evolution Readiness's.
+  it("is in flood's, wildfire's and Evolution Readiness's defaults profiles: the profile adds it there, never on the Lab", () => {
     for (const [sim, pairs] of Object.entries(DEFAULTS_PROFILE)) {
-      const flood = sim === "flooding-model" || sim === "wildfire-model";
+      const flood = sim === "flooding-model" || sim === "wildfire-model" || sim === "evolution-readiness";
       expect(pairs.map(([k]) => k).includes(NOTEBOOK_PARAM), sim).toBe(flood);
       expect(notebookOn(mergeDefaults("?page=a2p1", sim, { on: true, source: "build" }).search), sim).toBe(flood);
     }

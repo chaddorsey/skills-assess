@@ -52,6 +52,10 @@ export interface DockGeometry {
   readonly tabs: BoxLike | null;
   // What sits at the bottom right and must stay clear: the "Prove me wrong" card or its tab, the dispute button.
   readonly avoid: readonly BoxLike[];
+  // Plan 028, unit FX (the owner's D-dock-overlap = yes, 2026-12-10): the simulation's own content box inside the slot,
+  // on a simulation whose layout names one (`dockContent`: Evolution Readiness, whose shell centres a frame narrower
+  // than the slot). Absent or null (flood, wildfire, the Lab): the placement is exactly as before.
+  readonly content?: BoxLike | null;
 }
 
 export interface DockPlacement {
@@ -75,7 +79,49 @@ export const DOCK = {
 
 const overlapsX = (a: { left: number; right: number }, b: BoxLike): boolean => a.left < b.right && b.left < a.right;
 
+// Plan 028, unit FX: the least height the dock takes below the content (the card's words and its three responses,
+// about 100 px, with room to spare); less, and the next rule is tried.
+export const DOCK_BELOW_MIN = 120;
+// Plan 028, unit FX: where the last rule's dock starts on the content, as a fraction of the content's height from its top.
+export const DOCK_LOWER_FROM = 0.55;
+
+// Plan 028, unit FX: with a content box, the dock keeps off the content: in the strip between the notebook and the
+// content when it is at least DOCK.minWidth wide (at the top, as before); else in the strip right of the content;
+// else below the content, down to the window's bottom (not the slot's: below the slot is the page's own ground), when
+// that is at least DOCK_BELOW_MIN tall; else over the content's lower right (never its title strip or the top of its
+// field, which the old place covered).
+function contentPlacement(g: DockGeometry, c: BoxLike): DockPlacement {
+  const base = Math.max(g.column.right, g.sim.left) + DOCK.gap;
+  let top = g.sim.top + DOCK.gap;
+  if (g.band) top = Math.max(top, g.band.bottom + DOCK.gap);
+  if (g.tabs) top = Math.max(top, g.tabs.bottom + DOCK.gap);
+  const clear = (left: number, width: number, t: number, bottom: number): DockPlacement => {
+    let b = bottom;
+    for (const a of g.avoid) {
+      if (a.right <= a.left || a.bottom <= a.top) continue;
+      if (overlapsX({ left, right: left + width }, a) && a.top > t) b = Math.min(b, a.top - DOCK.gap);
+    }
+    return { left: Math.round(left), top: Math.round(t), width: Math.round(width), maxHeight: Math.max(0, Math.round(b - t)) };
+  };
+  const slotBottom = Math.min(g.sim.bottom, g.viewport.height) - DOCK.gap;
+  const leftStrip = c.left - DOCK.gap - base;
+  if (leftStrip >= DOCK.minWidth) return clear(base, Math.min(DOCK.width, leftStrip), top, slotBottom);
+  const rightLeft = Math.max(base, c.right + DOCK.gap);
+  const rightStrip = g.sim.right - DOCK.gap - rightLeft;
+  if (rightStrip >= DOCK.minWidth) return clear(rightLeft, Math.min(DOCK.width, rightStrip), top, slotBottom);
+  const belowTop = Math.max(top, c.bottom + DOCK.gap);
+  const below = clear(base, Math.max(DOCK.minWidth, Math.min(DOCK.width, g.sim.right - DOCK.gap - base)), belowTop, g.viewport.height - DOCK.gap);
+  if (below.maxHeight >= DOCK_BELOW_MIN) return below;
+  // No free room (measured at 1280x800 on a1p1, a4p1 and a10p1, docs/completion/028-FX.md): over the content's lower
+  // right, from DOCK_LOWER_FROM of its height down, so the title strip and the top of the field stay clear.
+  const width = Math.max(DOCK.minWidth, Math.min(DOCK.width, c.right - c.left - 2 * DOCK.gap));
+  const lowerLeft = Math.max(base, c.right - DOCK.gap - width);
+  const lowerTop = Math.max(top, c.top + (c.bottom - c.top) * DOCK_LOWER_FROM);
+  return clear(lowerLeft, width, lowerTop, g.viewport.height - DOCK.gap);
+}
+
 export function dockPlacement(g: DockGeometry): DockPlacement {
+  if (g.content) return contentPlacement(g, g.content);
   const left = Math.max(g.column.right, g.sim.left) + DOCK.gap;
   let top = g.sim.top + DOCK.gap;
   if (g.band) top = Math.max(top, g.band.bottom + DOCK.gap);
@@ -134,6 +180,12 @@ export interface ClaimDockOptions {
   readonly doc?: Document;
   // A test's stand-in for matchMedia("(prefers-reduced-motion: reduce)").matches.
   readonly reducedMotion?: boolean;
+  // Plan 028, unit FX: the simulation's content box, in the page's coordinates, or null (DockGeometry `content`).
+  // Absent (flood, wildfire, the Lab): none, as before.
+  readonly content?: () => BoxLike | null;
+  // Plan 028, unit FX: the frame whose window's resize moves that content (the simulation's); the dock is placed again
+  // after it, and when the frame loads.
+  readonly contentFrame?: HTMLIFrameElement | null;
 }
 
 export interface ClaimDockStatus {
@@ -154,6 +206,24 @@ const rectOf = (n: Element | null): BoxLike | null => {
   if (r.width === 0 && r.height === 0) return null;
   return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
 };
+
+// Plan 028, unit FX: the box of `selector` inside the simulation frame `frame` (same origin), in the page's coordinates,
+// or null (no frame, no document, no such element, or an empty box). Used on a simulation whose layout names a
+// `dockContent` selector (Evolution Readiness's `.er-frame`).
+export function frameContentBox(frame: HTMLIFrameElement | null, selector: string): BoxLike | null {
+  if (!frame) return null;
+  let inner: Element | null = null;
+  try {
+    inner = frame.contentDocument?.querySelector(selector) ?? null;
+  } catch {
+    return null;
+  }
+  if (!inner) return null;
+  const f = frame.getBoundingClientRect();
+  const r = inner.getBoundingClientRect();
+  if (r.width === 0 && r.height === 0) return null;
+  return { left: f.left + r.left, top: f.top + r.top, right: f.left + r.right, bottom: f.top + r.bottom };
+}
 
 export function mountClaimDock(o: ClaimDockOptions): ClaimDock | null {
   if (!notebookOn(o.search) || o.notebook === null || typeof o.card.moveTo !== "function") return null;
@@ -182,6 +252,7 @@ export function mountClaimDock(o: ClaimDockOptions): ClaimDock | null {
         .filter((n) => !(n as HTMLElement).hidden)
         .map(rectOf)
         .filter((r): r is BoxLike => r !== null),
+      ...(o.content ? { content: o.content() } : {}),
     });
     dock.style.left = `${placement.left}px`;
     dock.style.top = `${placement.top}px`;
@@ -277,6 +348,16 @@ export function mountClaimDock(o: ClaimDockOptions): ClaimDock | null {
   // Placement follows the page: the window, the column and the slot, the band (its chips change its height), and what
   // comes and goes at the bottom right (the "Prove me wrong" card is added to the body).
   win?.addEventListener("resize", () => place());
+  // Plan 028, unit FX: the simulation frame fits its content on its own resize; place again after it (next frame).
+  const frame = o.contentFrame ?? null;
+  if (frame) {
+    const listen = (): void => {
+      frame.contentWindow?.addEventListener("resize", () => win?.requestAnimationFrame(() => place()));
+      place();
+    };
+    frame.addEventListener("load", listen);
+    if (frame.contentDocument?.readyState === "complete") listen();
+  }
   if (win && "ResizeObserver" in win) {
     const ro = new win.ResizeObserver(() => place());
     ro.observe(o.column);

@@ -1,4 +1,4 @@
-# Model rules — `grass-variation` (page a7p1, activity 7) — PROVISIONAL
+# Model rules — `grass-variation` (page a7p3, activity 7) — PROVISIONAL
 
 What the pinned model source says this incarnation does, with the lines quoted. Written by EC1 of plan 023 as a truth source for claims (plan 023 D16). The page-to-activity mapping is PROVISIONAL (`../../curriculum-provisional.json`); the quotations are not: each fenced block below is checked, byte for byte per line, against `upstream/evolution-readiness/` by `scripts/er-curriculum-reconcile.test.mjs`.
 
