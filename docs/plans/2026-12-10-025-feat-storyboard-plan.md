@@ -199,3 +199,13 @@ The owner, verbatim:
 - **Cards saved before this amendment** hold `annotations` per slot. They are read as slot i's shapes belonging to `views[i]`, and are written back as `drawings` at the next save.
 - **Not decided (best guess in force):** a drawing does not depend on the moment. A drawing on the main graph shows at every moment of the slider. A moment picture is its own view (`picture:moment:<step>`), so a drawing on one belongs to that moment's picture only.
 - **Built by SB-E.**
+
+## To revisit in the next phase (the owner, 2026-12-10): Hazbot's graph abilities on flood
+
+The owner, verbatim: "Note also that flood doesn't have some hazbot graph abilities (definitely highlighting; also
+perhaps changing graph tabs??) -- we should revisit that in the next phase."
+
+- **What is known.** The owner reports that on flood Hazbot cannot highlight on the graph, and may not be able to change graph tabs (Graph, Gauge 1 to 3).
+- **Not yet checked by the orchestrator.** The actions concerned are in `packages/contracts/src/actions.ts`: `highlightGraph`, `clearGraphHighlight`, `openGraph`, `closeGraph` and `setGraphRange`. Which of them flood's adapter realises is recorded per simulation in `docs/pedagogy/store/surface.json`.
+- **First step next phase.** Read flood's rows there, and try each action on a flood page.
+- **Status.** Not decided and not built. Outside plan 025.
