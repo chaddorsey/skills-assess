@@ -132,3 +132,36 @@ How the orchestrator reads this:
 - **The server (DU-Q1):** the owner provides it once everything else is final. Until then the review server's `/api/users` is the only shared backing; nothing is deployed.
 - **Draft words:** on the decisions page, round 7 (`review5/index.html`). This is unit DU4.
 - **Still open** (on that page): the "Saved." message under a claim written while only viewing.
+
+## Owner's decisions review, round 7: the demo-user words (2026-12-11, verbatim)
+
+> Decisions review: answers (untouched items = best guess)
+> W-DU2-name: CHANGED to "Another name (comment)" — NOTE: Let's just say "saving" and "saved" instead of using a noun here.
+> W-DU2-state: CHANGED to "Change" — NOTE: see above about not using a noun
+> W-DU2-kept: best guess "Approve all" — NOTE: approved except for the "shared place" change noted above
+> W-DU2-unknown: CHANGED to "Change" — NOTE: "No user found with this id" or the equivalent
+> W-DU3-failed: CHANGED to "Change" — NOTE: "Could not load {id}. Nothing…"
+
+Every other item takes its best guess: approved as drafted. The items are on the decisions page (`review5/index.html`, round 7).
+
+**The rule the owner set:** no noun for where shared users are saved. Say "saving" and "saved"; never "the shared place".
+
+**The words as they now stand** (approved; the orchestrator applied the owner's rule to each string that had the noun, and the owner may correct any of them):
+
+| Id | Words |
+|---|---|
+| W-DU2-saved | "Saved." |
+| W-DU2-saving | "Saving…" |
+| W-DU2-offline | "Not saved yet. This page keeps working and will try again." |
+| W-DU2-conflict | "This user changed elsewhere: someone else is working in it. Your newer work is not saved. Reload the user to see it as it is now; your unsaved work stays in this browser." |
+| W-DU2-unknown | "No user found with this id. Nothing you do here is saved until you start it." |
+| W-DU2-unknown-typed | "No user found with that id." |
+| W-DU2-refused | "A change was refused; it is kept in this browser." |
+| W-DU2-copy-wait | "Wait until this user is saved, then try again." |
+| W-DU2-kept | "Kept in this browser only, not saved:" |
+| W-DU3-view-failed | "Could not load {id}. Nothing here is saved." |
+
+- Every other `W-DU-*`, `W-DU2-*` and `W-DU3-*` string in `docs/completion/029-DU1.md`, `029-DU2.md` and `029-DU2b.md` is approved as drafted. That includes W-DU2-shared, "Users are kept on this server. Anyone with the id can open it and work in it.", which has no noun for the place.
+- **VIEW-saved (untouched: best guess).** While only viewing, the message under a claim reads "Not saved: you are viewing" in place of "Saved.".
+- **DU-links (untouched: best guess).** The two dashboard links are labelled "Summary" and "Researcher dashboard".
+- Applied by unit DU4.
