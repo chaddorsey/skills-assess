@@ -16,17 +16,19 @@ import type { EvidenceEntry } from "@hazbot/contracts";
 import { openContentStore, type ContentStore } from "../../evidence/content";
 import { evidencePrefix } from "../../evidence/store";
 import { isDashboardSim } from "../dashboard/pipeline";
-import { readRecordFrom, recordSignature } from "../dashboard/read";
+import { pageRecordStorage, readRecordFrom, recordSignature } from "../dashboard/read";
 import { DASHBOARD_CSS } from "../dashboard/style";
 import { demoRecord, DEMO_SIM } from "./demo";
-import { simByKey } from "../../sims/index";
+import { simByKey, SIM_KEYS } from "../../sims/index";
 import { liveEvidence } from "../live/items";
 import { buildSummary, justNowOf, JUST_NOW_MS } from "./model";
 import { SUMMARY_CSS } from "./style";
 // Plan 029, unit DU1 (DU-D10): `summary.html?user=<id>` (or users=1) reads that user's record and pictures. Without the
 // switch, exactly as before (users/seam.ts: openUserContent is openContentStore, userRecordStorage is localStorage).
 import { DASHBOARD_SIMS } from "../dashboard/pipeline";
-import { currentUser, openUserContent, userRecordStorage } from "../../users/seam";
+import { currentUser, openUserContent } from "../../users/seam";
+// Plan 029, unit DU4 (DU-D13): a user with no record of this simulation is told so, with the user's other simulations.
+import { noRecordNote } from "../../users/links";
 import { usersOn } from "../../users/switch";
 import { renderChooser, renderLiveOnly, renderSummary, SIM_LABEL, type RenderOptions } from "./view";
 
@@ -43,7 +45,7 @@ function watchRecord(sim: string, onChange: (entries: EvidenceEntry[]) => void, 
   const refresh = (): void => {
     let storage: Storage;
     try {
-      storage = userRecordStorage() ?? window.localStorage;
+      storage = pageRecordStorage();
     } catch {
       onNoStorage();
       return;
@@ -58,6 +60,29 @@ function watchRecord(sim: string, onChange: (entries: EvidenceEntry[]) => void, 
   });
   window.setInterval(refresh, POLL_MS);
   refresh();
+}
+
+// Plan 029, unit DU4: with a demo user whose record of `sim` is empty, a note under the page's existing empty state:
+// which user, and the simulations it has work in (each a link to this page for that simulation and user).
+function noRecordForUser(root: HTMLElement, sim: string, label: string, entries: readonly EvidenceEntry[]): void {
+  const user = currentUser();
+  if (user === null || entries.length > 0) return;
+  let storage: Storage;
+  try {
+    storage = pageRecordStorage();
+  } catch {
+    return;
+  }
+  const nameOf = (s: string): string => {
+    if (isDashboardSim(s)) return SIM_LABEL[s];
+    const l = simByKey(s);
+    return l.ok ? l.adapter.interactiveName : s;
+  };
+  const others = SIM_KEYS.filter((s) => s !== sim && readRecordFrom(storage, s).length > 0).map((s) => ({ sim: s, label: nameOf(s) }));
+  const note = noRecordNote(document, "summary", user.id, label, others, location.search);
+  const anchor = root.querySelector('[data-testid="sum-headline"]') ?? root.querySelector('[data-testid="sum-just-now"]');
+  if (anchor) anchor.after(note);
+  else root.append(note);
 }
 
 function boot(): void {
@@ -86,6 +111,7 @@ function boot(): void {
       const recent = all.filter((x) => x.at <= now && x.at > now - JUST_NOW_MS).reverse();
       renderLiveOnly(root, name, recent, all.length, { sample: false, keep });
       root.dataset.entries = String(held.length);
+      noRecordForUser(root, sim, name, held);
     };
     watchRecord(
       sim,
@@ -179,6 +205,7 @@ function boot(): void {
     const view = buildSummary(entries, sim, ruleSet, now);
     renderSummary(root, view, { ...live, now });
     root.dataset.entries = String(entries.length);
+    if (!sample) noRecordForUser(root, sim, SIM_LABEL[sim], entries);
     root.dataset.renders = String(Number(root.dataset.renders ?? "0") + 1);
     // Draw again when the oldest "just now" evidence turns five minutes old, so that it stops being highlighted.
     window.clearTimeout(expiry);

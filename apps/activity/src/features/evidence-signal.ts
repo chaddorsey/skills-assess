@@ -20,6 +20,8 @@
 // "reduce motion" set, no card flies: the corner lifts and settles.
 import { createBrowserStore, evidencePrefix } from "../evidence/store";
 import { currentUser, userRecordStorage } from "../users/seam";
+// Plan 029, unit DU4: the corner's address for the current user.
+import { userPageHref } from "../users/links";
 
 export const SIGNAL_PARAM = "signal";
 export function signalOn(search: string, defaultsOn: boolean): boolean {
@@ -88,7 +90,10 @@ export function mountEvidenceSignal(sim: string, doc: Document = document): Evid
 
   const corner = doc.createElement("a");
   corner.className = "evidence-corner";
-  corner.href = `./summary.html?sim=${encodeURIComponent(sim)}`;
+  // Plan 029, unit DU4 (DU-D13; SB-I's finding F3): with demo users on, the summary of the CURRENT user
+  // (`summary.html?sim=<key>&user=<id>`, users/links.ts). Without a user, the same address as before.
+  const user = currentUser();
+  corner.href = user ? userPageHref("summary", sim, user.id, win.location.search) : `./summary.html?sim=${encodeURIComponent(sim)}`;
   corner.target = "_blank";
   corner.rel = "noopener";
   corner.setAttribute("aria-label", "Open the learning summary in a new tab");

@@ -12,13 +12,15 @@ import rulesJson from "../../../../../packages/reporting/rules/ct-rules-3.json";
 import { evidencePrefix } from "../../evidence/store";
 import { buildDashboard } from "./model";
 import { DASHBOARD_SIMS, isDashboardSim } from "./pipeline";
-import { readRecordFrom, recordSignature } from "./read";
+import { pageRecordStorage, readRecordFrom, recordSignature } from "./read";
 import { DASHBOARD_CSS } from "./style";
 import { renderChooser, renderDashboard, SIM_LABEL } from "./view";
 // Plan 029, unit DU1 (DU-D10): `dashboard.html?user=<id>` (or users=1) reads that user's record. Only how the record is
 // LOADED changes; what the dashboard shows does not. Without the switch, exactly as before.
-import { currentUser, userRecordStorage } from "../../users/seam";
+import { currentUser } from "../../users/seam";
 import { usersOn } from "../../users/switch";
+// Plan 029, unit DU4 (DU-D13): a user with no record of this simulation is told so, with the user's other simulations.
+import { noRecordNote } from "../../users/links";
 
 const POLL_MS = 2000;
 
@@ -44,7 +46,7 @@ function boot(): void {
   const refresh = (why: string): void => {
     let storage: Storage;
     try {
-      storage = userRecordStorage() ?? window.localStorage;
+      storage = pageRecordStorage();
     } catch {
       root.replaceChildren(document.createTextNode("This browser's storage cannot be read, so there is no record to show."));
       return;
@@ -56,6 +58,15 @@ function boot(): void {
     renderDashboard(root, buildDashboard(entries, sim, ruleSet, Date.now()), { updatedAt: Date.now(), why });
     root.dataset.renders = String(++renders);
     root.dataset.entries = String(entries.length);
+    // Plan 029, unit DU4: under the existing empty state, which user this is and where it has work.
+    const user = currentUser();
+    if (user !== null && entries.length === 0) {
+      const others = DASHBOARD_SIMS.filter((s) => s !== sim && readRecordFrom(storage, s).length > 0).map((s) => ({ sim: s, label: SIM_LABEL[s] }));
+      const note = noRecordNote(document, "dashboard", user.id, SIM_LABEL[sim], others, location.search);
+      const empty = root.querySelector('[data-testid="dash-empty"]');
+      if (empty) empty.after(note);
+      else root.append(note);
+    }
   };
 
   window.addEventListener("storage", (e) => {

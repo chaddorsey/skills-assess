@@ -33,6 +33,7 @@ import { parseUserId } from "./id";
 import type { UsersSession } from "./boot";
 import type { KnownUser, SyncState } from "./seam";
 import { userWord as w } from "./words";
+import { userLinks } from "./links";
 
 const STYLE_ID = "hz-users-style";
 const CSS = `
@@ -79,6 +80,21 @@ body:has(.storyboard[data-open="true"]) .hz-users[data-mode="view"] .hz-users-pa
 .hz-users-bar .hz-u-btn{padding:1px 8px}
 .hz-users-bar [data-users="continue-confirm"]{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .hz-users-bar [hidden]{display:none}
+.hz-users-links{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.hz-users-links a{color:#1b4791;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.hz-users-links a:focus-visible{outline:3px solid rgba(63,111,159,.55);outline-offset:1px;border-radius:2px}
+.hz-users-panel .hz-users-links{margin:6px 0}
+.hz-users-bar .hz-users-links{padding:0 2px}
+.hz-users[data-place="report"]{display:flex;align-items:flex-end;gap:10px}
+.hz-users[data-place="report"]>.hz-users-links{padding:4px 10px;border-radius:14px;border:1px solid rgba(52,44,34,.18);background:rgba(255,253,248,.94);
+  box-shadow:0 1px 3px rgba(52,44,34,.12)}
+.hz-users[popover]{margin:0;padding:0;border:0;top:auto;width:auto;height:auto;overflow:visible;background:transparent;color:#2f2a22}
+.hz-users-bar [data-users="view-text-short"]{display:none}
+body:has(.hz-dispute) .hz-users[data-mode="view"]{right:62px}
+@media (max-width:1500px){.hz-users-bar [data-users="view-text"][data-short]{display:none}.hz-users-bar [data-users="view-text-short"]{display:inline}
+  .hz-users-bar{font-size:11.5px;gap:3px 5px;padding:3px 4px 3px 8px}.hz-users-bar b{font-size:11px}.hz-users-bar .hz-u-btn{padding:1px 5px}
+  .hz-users-bar .hz-users-row{gap:3px}.hz-users-bar .hz-users-links{gap:2px 7px}}
+@media (max-width:1360px){.hz-users[data-place="activity"] .hz-users-bar [data-users="view-copy"]{display:none}}
 `;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] {
@@ -304,7 +320,11 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
   };
   const backingNote = el("p", { class: "hz-users-note", "data-users": "backing" }, w(session.store.backing === "shared" ? "W-DU2-shared" : "W-DU-local"));
   if (sync) panel.append(syncLine);
-  panel.append(idLine, copyRow, actRow, confirm, kept, el("h3", {}, w("W-DU-switch")), list, enterRow, note, backingNote);
+  // Plan 029 DU4 (DU-D13): this user's two dashboards (and, on a dashboard, the other one and the activity), each in a
+  // new tab, as the evidence corner opens the summary.
+  const here = session.debug.status();
+  const links = (): HTMLElement => userLinks(document, here.page, here.sim, id, window.location.search);
+  panel.append(idLine, copyRow, links(), actRow, confirm, kept, el("h3", {}, w("W-DU-switch")), list, enterRow, note, backingNote);
   drawKept();
   if (session.debug.status().refused !== null) say(w("W-DU-refused"), true);
 
@@ -329,9 +349,13 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
   if (viewing) {
     root.dataset.mode = "view";
     pillState.textContent = `· ${w("W-DU3-pill-viewing")}`;
-    root.append(viewBar(session, place));
+    root.append(viewBar(session, place, links()));
+  } else if (place === "report") {
+    // Plan 029 DU4: on a dashboard the links are always in sight, beside the pill (in view mode, in the bar).
+    root.append(links());
   }
   host.append(root);
+  if (viewing) keepAboveModals(root);
   if (session.debug.status().refused !== null) open();
   if (sync) {
     drawSync(sync.state());
@@ -346,14 +370,26 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
 }
 
 // Plan 029 DU2b (DU-D12): the view bar. `place` "report" (the dashboard, the summary) shows the compact words.
-function viewBar(session: UsersSession, place: "activity" | "report"): HTMLElement {
+function viewBar(session: UsersSession, place: "activity" | "report", links: HTMLElement): HTMLElement {
   const id = session.user.id;
   const view = session.user.view!;
   const bar = el("div", { class: "hz-users-bar", role: "region", "aria-label": w("W-DU3-label"), "data-users": "view-bar" });
   const words = !view.loaded ? w("W-DU3-view-failed") : place === "report" ? w("W-DU3-view-short") : w("W-DU3-view");
-  const [before, after] = words.split("{id}");
-  const text = el("span", { "data-users": "view-text" });
-  text.append(before ?? "", el("b", {}, id), after ?? "");
+  const said = (wd: string, attrs: Record<string, string>): HTMLElement => {
+    const [before, after] = wd.split("{id}");
+    const t = el("span", attrs);
+    t.append(before ?? "", el("b", {}, id), after ?? "");
+    return t;
+  };
+  const text = said(words, { "data-users": "view-text" });
+  // Plan 029 DU4: with the dashboards' links the activity's bar no longer fits one line at 1440 px or 1280 px; at
+  // 1500 px wide or less it shows the compact words the dashboards use (W-DU3-view-short) and tighter spacing, so it
+  // stays one line (DU2b: two lines covered flood's Key row). With the dispute testing button (dispute=1) the bar ends
+  // 62 px from the right, clear of it. At 1360 px wide or less the activity's bar leaves out its "Make my own copy"
+  // (the pill's panel still has it), so that an id of the longest shape still fits one line at 1280 px
+  // (docs/completion/029-DU4.md, the inventory).
+  const short = place === "activity" && view.loaded ? said(w("W-DU3-view-short"), { "data-users": "view-text-short", "aria-hidden": "true" }) : null;
+  if (short) text.dataset.short = "true";
   const main = el("span", { class: "hz-users-row", style: "margin:0" });
   const cont = el("button", { type: "button", class: "hz-u-btn", "data-users": "continue" }, w("W-DU3-continue"));
   const own = el("button", { type: "button", class: "hz-u-btn", "data-users": "view-copy" }, w("W-DU3-copy-own"));
@@ -394,6 +430,33 @@ function viewBar(session: UsersSession, place: "activity" | "report"): HTMLEleme
     });
   });
   reload.addEventListener("click", () => window.location.reload());
-  bar.append(text, main, ask, note);
+  bar.append(text, ...(short ? [short] : []), main, links, ask, note);
   return bar;
+}
+
+// Plan 029 DU4 (DU2b's note: "A page modal (the opening, the context deck, a replay) is in the browser's top layer and
+// covers the bar while it is up"): in view mode the control is a manual popover, so it is in the top layer too, and
+// it is put back on top whenever a modal dialog opens (the top layer stacks in the order things enter it). While a
+// modal is open the rest of the page is inert, the bar included: it is seen, not pressed, until the modal closes.
+// Rejected: a z-index (nothing outside the top layer is drawn above it); moving the bar into the open dialog (it would
+// take the dialog's clipping and styles, and every page's dialogs would need handling).
+function keepAboveModals(root: HTMLElement): void {
+  const r = root as HTMLElement & { showPopover?: () => void; hidePopover?: () => void };
+  if (typeof r.showPopover !== "function" || typeof r.hidePopover !== "function") return;
+  root.setAttribute("popover", "manual");
+  const raise = (): void => {
+    try {
+      if (root.matches(":popover-open")) r.hidePopover!();
+      r.showPopover!();
+    } catch {
+      // Not connected, or the browser refused: the bar stays where the page put it.
+    }
+  };
+  raise();
+  new MutationObserver((changes) => {
+    for (const c of changes) {
+      const d = c.target as Element;
+      if (d.tagName === "DIALOG" && d.hasAttribute("open") && d.matches(":modal")) return raise();
+    }
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
 }
