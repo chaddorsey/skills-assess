@@ -128,12 +128,15 @@ test("the storyboard: add, arrange, type, claim runs, artifact cards, drawings p
   // 3. Open; drag the claim and run 2 onto the paper.
   await page.getByTestId("storyboard-toggle").click();
   await expect(page.getByTestId("storyboard-panel")).toBeVisible();
+  // The panel slides in (about 0.4 s); a drag started during the slide lands on a moving paper.
+  await page.waitForTimeout(1200);
   const tiles = page.getByTestId("storyboard-drawer-tile");
   await expect(tiles).toHaveCount(3);
   await drag(page, tiles.nth(0), 400, 200);
+  await expect.poll(() => kinds(page)).toEqual(["claim"]);
   await drag(page, tiles.nth(1), 1200, 200);
   await expect(tiles).toHaveCount(3);
-  expect(await kinds(page)).toEqual(["claim", "run"]);
+  await expect.poll(() => kinds(page)).toEqual(["claim", "run"]);
 
   // 4. Type a statement between them; move run 2 to the front by its grip.
   await page.getByTestId("storyboard-tools").locator("button").nth(1).click();
