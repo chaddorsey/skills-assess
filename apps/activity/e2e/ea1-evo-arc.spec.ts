@@ -9,7 +9,21 @@
 //    box (pointAt page:words).
 //  - a3p2 with intro=0: no arc decision, no point at the words box.
 // Every test is held to 5 minutes; every wait is bounded. Pictures to docs/completion/030-EA-shots/.
-import { mkdirSync } from "node:fs";
+// Plan 030 ER2 (the owner's round-6 EA-E-places-three = fund, EA-E-inspect = fund): two more a2p7 tests (intro on). The
+// walk: one seed in the middle box; at the model's "Two of the new plants are wilted" message (run 1 completes; the Ok
+// restarts the model: run 2) Pause; the information tool on the size-4 young and the size-6 young; the carry tool takes
+// the size-4 young and one size-5 young to the bright top box (light 7); Play a little, Pause; the information tool on
+// the same two plants again; Play a little, Pause (run 2's close: size 4 flowers at light 7, size 5 wilts there; one
+// plant inspected before and after its carry to another box; one wilted plant inspected early and late).
+//  - ER2-a: then the card for ST-E-019 answered Agree citing a run; Play on to the model's next message ("Try moving your
+//    wilted plants", which completes run 2); its Ok starts run 3; Pause -> R-adapt delivered, a ring on "Test this" of
+//    ST-E-019's card. With HAZBOT_EA1_WRITE=1 (and only then) the record after the walk is written to
+//    fixtures/evolution-readiness/er2-a2p7.json (a real recorded run for
+//    sims/evolution-readiness/facts/er2-recorded.test.ts).
+//  - ER2-b: the same walk; the card for ST-E-017 answered; run 3 as above, the size-4 plant inspected once more while it
+//    runs; Pause -> R-adapt delivered on ST-E-017's card.
+// Pictures of ER2 to docs/completion/030-ER2-shots/.
+import { mkdirSync, writeFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
@@ -206,4 +220,231 @@ test("EA a3p2 with intro=0: no arc decision, no point at the words box", async (
   expect(ds.filter((d) => d.startsWith("R-adapt") || d.startsWith("R-author"))).toEqual([]);
   expect(await points(page)).not.toContain("page:words");
   await shot(page, "a03-a3p2-intro-off.png");
+});
+
+// ---- plan 030 ER2 ----------------------------------------------------------------------------------------------------
+
+const ER2_SHOTS = new URL("../../../docs/completion/030-ER2-shots/", import.meta.url);
+const FIXTURES = new URL("../../../fixtures/evolution-readiness/", import.meta.url);
+const EA1_WRITE = process.env.HAZBOT_EA1_WRITE === "1";
+// The bright top box (light 7): y 65-130 of 490 (sunlight-3-flowerboxes' barriers).
+const TOP_Y = 97;
+const er2Shot = async (page: Page, name: string) => {
+  mkdirSync(ER2_SHOTS, { recursive: true });
+  await page.screenshot({ path: new URL(name, ER2_SHOTS).pathname });
+};
+type Plant = { size: number; gen: number; x: number; y: number; health: number; flowers: boolean; age: number };
+const plants = (f: Frame): Promise<Plant[]> =>
+  f.evaluate(() =>
+    ((window as any).model.env.agents as any[]).map((a) => {
+      const p = a.getAllProperties();
+      const l = a.getLocation();
+      return { size: p.size, gen: p.gen, x: l.x, y: l.y, health: p.health, flowers: Boolean(p["has flowers"]), age: p.age };
+    }),
+  );
+// The page point of an environment point.
+async function fieldAt(page: Page, ex: number, ey: number): Promise<{ x: number; y: number }> {
+  const f = frame(page);
+  const box = (await page.locator(SIM).boundingBox({ timeout: STEP_MS }))!;
+  const p = await f.evaluate(([x, y]) => {
+    const env = (window as any).model.env;
+    const r = env.getView().view.getBoundingClientRect();
+    const s = r.width / env.width;
+    return { x: r.x + x * s, y: r.y + y * s };
+  }, [ex, ey] as const);
+  return { x: box.x + p.x, y: box.y + p.y };
+}
+// The information tool's bubbles, closed with their own close buttons (so a bubble never covers the next plant).
+async function closeBubbles(page: Page): Promise<void> {
+  const f = frame(page);
+  const close = f.locator(".bubble .close");
+  for (let i = 0; i < (await close.count()); i++) if (await close.nth(i).isVisible().catch(() => false)) await close.nth(i).click({ timeout: STEP_MS }).catch(() => undefined);
+}
+async function find(page: Page, size: number, gen = 2, notAtY?: number): Promise<Plant> {
+  const p = (await plants(frame(page))).find((a) => a.size === size && a.gen === gen && (notAtY === undefined || Math.abs(a.y - notAtY) > 30));
+  if (!p) throw new Error(`no plant of size ${size}, gen ${gen}`);
+  return p;
+}
+async function inspectPlant(page: Page, size: number): Promise<void> {
+  await press(page, "info");
+  await closeBubbles(page);
+  const a = await find(page, size);
+  const at = await fieldAt(page, a.x, a.y);
+  await page.mouse.click(at.x, at.y);
+}
+async function carryPlant(page: Page, size: number, ex: number, ey: number, notAtY?: number): Promise<void> {
+  await press(page, "carry");
+  await closeBubbles(page);
+  const a = await find(page, size, 2, notAtY);
+  const from = await fieldAt(page, a.x, a.y);
+  const to = await fieldAt(page, ex, ey);
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  for (let i = 1; i <= 6; i++) await page.mouse.move(from.x + ((to.x - from.x) * i) / 6, from.y + ((to.y - from.y) * i) / 6);
+  await page.mouse.up();
+}
+// Pause, whatever the toolbar shows: a model that restarted itself after a message's Ok may show Play while it runs
+// (er-replay-inputs.ts "stop"); then Play (which shows Pause) and Pause.
+async function pauseNow(page: Page): Promise<void> {
+  const f = frame(page);
+  for (let i = 0; i < 3 && (await running(f)); i++) {
+    await dismiss(f);
+    const pause = page.frameLocator(SIM).locator('[data-testid="pause"]').first();
+    if (!(await pause.isVisible().catch(() => false))) await page.frameLocator(SIM).locator('[data-testid="play"]').first().click({ timeout: STEP_MS });
+    await pause.click({ timeout: STEP_MS }).catch(() => undefined);
+    await expect.poll(() => running(f), { timeout: 3_000 }).toBe(false).catch(() => undefined);
+  }
+  expect(await running(f)).toBe(false);
+}
+async function playFor(page: Page, ticks: number): Promise<void> {
+  const f = frame(page);
+  const t0 = await tick(f);
+  await press(page, "play");
+  await expect.poll(() => tick(f), { timeout: 60_000, intervals: [200] }).toBeGreaterThanOrEqual(t0 + ticks);
+  await pauseNow(page);
+}
+// Waits for the model's message matching `re` (others are dismissed), bounded; returns with it still showing.
+async function waitMessage(page: Page, re: RegExp, ms: number): Promise<string[]> {
+  const f = frame(page);
+  const seen: string[] = [];
+  await expect
+    .poll(
+      async () => {
+        const m = await message(f);
+        if (m === null) return false;
+        if (re.test(m)) return true;
+        seen.push(m.slice(0, 60));
+        await dismiss(f);
+        return false;
+      },
+      { timeout: ms, intervals: [400] },
+    )
+    .toBe(true);
+  return seen;
+}
+// The walk of the header, to run 2's last close. Returns run 2's start seq.
+async function walk(page: Page): Promise<number> {
+  const f = frame(page);
+  await plant(page, MIDDLE_Y);
+  await press(page, "play");
+  note("messages before the young", await waitMessage(page, /new plants are wilted/, 150_000));
+  note("tick at the young", await tick(f));
+  await dismiss(f);
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "ModelStarted").length, { timeout: STEP_MS }).toBe(2);
+  const run2 = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "ModelStarted").at(-1)!.seq as number;
+  await pauseNow(page);
+  note("plants after the young", await plants(f));
+  await inspectPlant(page, 4);
+  await inspectPlant(page, 6);
+  await carryPlant(page, 4, 200, TOP_Y);
+  await carryPlant(page, 5, 420, TOP_Y, TOP_Y);
+  await closeBubbles(page);
+  await playFor(page, 12);
+  await inspectPlant(page, 4);
+  await inspectPlant(page, 6);
+  await closeBubbles(page);
+  await playFor(page, 4);
+  const ps = await plants(f);
+  note("plants at run 2's close", ps);
+  const evs = (await record(page)).filter((e) => e.kind === "student-event" && e.seq >= run2);
+  note("inspections", evs.filter((e) => e.name === "AgentInspected").map((e) => ({ seq: e.seq, at: e.data.at, size: e.data.properties.size, age: e.data.properties.age, health: e.data.properties.health })));
+  note("carries", evs.filter((e) => e.name === "AgentCarried").map((e) => ({ seq: e.seq, from: e.data.from, to: e.data.to })));
+  note("run 2 places at its last close", evs.filter((e) => e.name === "ModelStopped").at(-1)?.data?.state?.places ?? null);
+  // What the walk set up, in the model itself: size 4 flowering in the top box, a size-5 young wilting there.
+  expect(ps.some((p) => p.size === 4 && p.y < 130 && p.flowers)).toBe(true);
+  expect(ps.some((p) => p.size === 5 && p.y < 130 && p.health < 0.99)).toBe(true);
+  return run2;
+}
+// The card for `id`, answered Agree citing a run, "Why?" skipped; "Test this" showing.
+async function answer(page: Page, id: string) {
+  const why = await page.evaluate((x) => (window as any).__hazbot.statement.whyNot(x), id);
+  note(`whyNot ${id}`, why);
+  expect(why).toBeNull();
+  await page.evaluate((x) => (window as any).__hazbot.statement.pose(x), id);
+  const card = page.getByTestId("statement-card");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await expect(card).toHaveAttribute("data-statement", id);
+  await card.getByTestId("statement-agree").click({ timeout: STEP_MS });
+  const picker = card.getByTestId("statement-run");
+  if (await picker.isVisible().catch(() => false)) {
+    const options = await picker.locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+    await picker.selectOption(options.filter((v) => v !== "").at(-1)!);
+    await card.getByTestId("statement-use-run").click({ timeout: STEP_MS });
+  }
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "statement" && e.statementId === id && e.response === "agree" && e.evidence.length > 0), { timeout: 30_000 }).toBe(true);
+  const skip = card.getByTestId("statement-why-skip");
+  if (await skip.isVisible().catch(() => false)) await skip.click({ timeout: STEP_MS });
+  await expect(card.getByTestId("statement-test")).toBeVisible({ timeout: STEP_MS });
+  return card;
+}
+// Run 2's own ordinary card, if one comes, decided before the statement is posed (so it does not replace that card
+// later: EA, it030ea3); bounded, and not required.
+async function settle(page: Page): Promise<void> {
+  const came = await expect.poll(async () => (await decisions(page)).some((d) => /^R-er-card /.test(d)), { timeout: 45_000, intervals: [1000] }).toBe(true).then(() => true, () => false);
+  note("run 2's ordinary card decided", came);
+  await page.waitForTimeout(1500);
+}
+// Play on to the model's "Try moving your wilted plants" (it completes run 2); its Ok restarts the model (run 3).
+async function toRun3(page: Page): Promise<number> {
+  const f = frame(page);
+  const n = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "ModelStarted").length;
+  await press(page, "play");
+  note("messages before run 3", await waitMessage(page, /Try moving your wilted plants/, 90_000));
+  note("tick at run 2's end", await tick(f));
+  await dismiss(f);
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "ModelStarted").length, { timeout: STEP_MS }).toBeGreaterThan(n + 1);
+  return (await record(page)).filter((e) => e.kind === "student-event" && e.name === "ModelStarted").at(-1)!.seq as number;
+}
+
+test("ER2-a a2p7 (intro on): the walk shows ST-E-019; answered, run 3 shows it again -> R-adapt, a ring on 'Test this' of its card", async ({ page }) => {
+  test.setTimeout(TEST_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await ready(page, "a2p7", "1");
+  await walk(page);
+  if (EA1_WRITE) {
+    mkdirSync(FIXTURES, { recursive: true });
+    writeFileSync(new URL("er2-a2p7.json", FIXTURES), JSON.stringify({ about: "Plan 030 ER2: the record of e2e/ea1-evo-arc.spec.ts's ER2-a walk on a2p7 (intro=1), a real recorded run: places on three-sunlight, the information tool's inspections with `at`, two carries; read by sims/evolution-readiness/facts/er2-recorded.test.ts. Written only with HAZBOT_EA1_WRITE=1.", page: "a2p7", entries: await record(page) }, null, 1) + "\n");
+  }
+  await er2Shot(page, "r01-a2p7-walk-run2-closed.png");
+  await settle(page);
+  const card = await answer(page, "ST-E-019");
+  const last = (await record(page)).at(-1)!.seq as number;
+  await toRun3(page);
+  await pauseNow(page);
+  await expect.poll(async () => (await decisions(page)).some((d) => /^R-adapt (delivered|refused)/.test(d)), { timeout: 90_000, intervals: [1000] }).toBe(true);
+  note("decisions", (await decisions(page)).filter((d) => d.startsWith("R-")));
+  note("carried", await page.evaluate(() => (window as any).__hazbot.arc?.carried?.() ?? null));
+  expect(await decisions(page)).toContain("R-adapt delivered");
+  await expect.poll(() => points(page, last), { timeout: 15_000 }).toContain("page:test-this");
+  await expect(card).toHaveAttribute("data-statement", "ST-E-019");
+  await page.waitForTimeout(800);
+  await er2Shot(page, "r02-a2p7-adapt-ring-st-e-019.png");
+  expect(errors).toEqual([]);
+});
+
+test("ER2-b a2p7 (intro on): ST-E-017 answered; run 3 inspects the same plant again -> R-adapt, a ring on 'Test this' of its card", async ({ page }) => {
+  test.setTimeout(TEST_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await ready(page, "a2p7", "1");
+  await walk(page);
+  await settle(page);
+  const card = await answer(page, "ST-E-017");
+  const last = (await record(page)).at(-1)!.seq as number;
+  await toRun3(page);
+  // The size-4 plant, inspected once more while run 3 runs (older than at its last inspection).
+  await inspectPlant(page, 4);
+  await page.waitForTimeout(1000);
+  await closeBubbles(page);
+  await pauseNow(page);
+  await expect.poll(async () => (await decisions(page)).some((d) => /^R-adapt (delivered|refused)/.test(d)), { timeout: 90_000, intervals: [1000] }).toBe(true);
+  note("decisions", (await decisions(page)).filter((d) => d.startsWith("R-")));
+  note("carried", await page.evaluate(() => (window as any).__hazbot.arc?.carried?.() ?? null));
+  expect(await decisions(page)).toContain("R-adapt delivered");
+  await expect.poll(() => points(page, last), { timeout: 15_000 }).toContain("page:test-this");
+  await expect(card).toHaveAttribute("data-statement", "ST-E-017");
+  await page.waitForTimeout(800);
+  await er2Shot(page, "r03-a2p7-adapt-ring-st-e-017.png");
+  expect(errors).toEqual([]);
 });

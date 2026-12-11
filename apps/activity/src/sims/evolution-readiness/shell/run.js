@@ -157,7 +157,10 @@
   var PLACE_MODELS = {
     "five-sunlight-one-plant": { by: "sunlight", kind: "size" },
     "five-sunlight-three-plants": { by: "sunlight", kind: "size" },
-    "five-sunlight-three-plants-graph": { by: "sunlight", kind: "size" }
+    "five-sunlight-three-plants-graph": { by: "sunlight", kind: "size" },
+    // Plan 030 ER2 (the owner's round-6 EA-E-places-three = fund): the three flower boxes of a2p7 and a3p2 (light 7, 6, 5;
+    // environments/sunlight-3-flowerboxes sets `sunlight` per row).
+    "three-sunlight": { by: "sunlight", kind: "size" }
   };
 
   function compareKinds(a, b) {

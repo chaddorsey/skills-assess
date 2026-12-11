@@ -271,6 +271,23 @@ describe("presses", () => {
     expect(posts).toEqual([{ action: "AgentInspected", data: { species: "rabbits", properties: { color: "white", size: 2, "is immortal": false, age: null }, tick: 0, phase: "setup" } }]);
   });
 
+  it("plan 030 ER2: on three-sunlight (only) AgentInspected also carries `at`, the organism's own location, rounded like AgentCarried's points", () => {
+    logger.detach();
+    const three = ErLog.create({ window, model: "three-sunlight", seed: "7", acceptSynthetic: true, getTick: () => tick, getEnv: () => env, post: (action: string, data: Record<string, unknown>) => posts.push({ action, data }) });
+    three.attach();
+    try {
+      const a = agent("varied plants", 30.4, 39.6, { size: 4, "root size": 5, age: 70, health: 0.95 });
+      env.getAgentAt = (x, y) => (x === 30 && y === 40 ? a : null);
+      click($("#info"));
+      posts = [];
+      click($("#field"), { clientX: 30, clientY: 40 });
+      expect(posts).toEqual([{ action: "AgentInspected", data: { species: "varied plants", properties: { size: 4, "root size": 5, age: 70, health: 0.95 }, at: { x: 30, y: 40 }, tick: 0, phase: "setup" } }]);
+    } finally {
+      three.detach();
+      logger.attach();
+    }
+  });
+
   it("the carry tool: AgentCarried from where it was picked up to where it was dropped; the drop adds no organisms", () => {
     const a = agent("varied plants", 30, 40);
     env.getAgentAt = (x, y) => (x === 30 && y === 40 ? a : null);

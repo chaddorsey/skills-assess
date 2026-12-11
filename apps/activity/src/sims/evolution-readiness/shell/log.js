@@ -93,6 +93,12 @@
     return loc ? { x: Math.round(loc.x), y: Math.round(loc.y) } : null;
   }
 
+  // Plan 030 ER2 (the owner's round-6 EA-E-inspect = fund): on these models `AgentInspected` also carries `at`, the
+  // organism's own location (`point(agent.getLocation())`, rounded like AgentCarried's `from` and `to`), so a reader can
+  // tell the same plant across two inspections (the library gives an organism no id; a plant moves only when carried,
+  // and AgentCarried names where from and where to). Nothing else changes; no other model's record changes.
+  var INSPECT_AT_MODELS = ["three-sunlight"];
+
   // An agent's properties as plain data: strings, booleans, finite numbers, null.
   function plainProperties(props) {
     var out = {};
@@ -373,10 +379,12 @@
         if ((p.type === "click" || p.type === "touchstart") && p.state === "info-tool" && typeof e.envX === "number" && typeof env.getAgentAt === "function") {
           var agent = env.getAgentAt(e.envX, e.envY);
           if (agent) {
-            log("AgentInspected", {
+            var inspected = {
               species: speciesName(agent.species),
               properties: plainProperties(typeof agent.getAllProperties === "function" ? agent.getAllProperties() : null)
-            });
+            };
+            if (INSPECT_AT_MODELS.indexOf(options.model) >= 0 && typeof agent.getLocation === "function") inspected.at = point(agent.getLocation());
+            log("AgentInspected", inspected);
           }
         }
         // The carry tool: picked up on a press, dropped on a later one.

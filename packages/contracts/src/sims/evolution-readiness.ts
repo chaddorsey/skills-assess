@@ -72,7 +72,8 @@ export interface ErPage extends SimPage {
 //                                            "add-<n>", the n-th add button of the toolbar (from 1)
 //   OrganismsRemoved {species}               a remove button (user-removed-agents)
 //   ToolSelected {tool: "info"|"carry"|"none"}  the student changes the field's tool
-//   AgentInspected {species, properties}     a click with the info tool on an organism
+//   AgentInspected {species, properties}     a click with the info tool on an organism (plan 030 ER2: on
+//                                            three-sunlight also `at` {x, y}, the organism's location, additive)
 //   AgentCarried {species, from, to}         the carry tool picks up and drops an organism
 //   ControlChanged {id, value}               a page control: a button (value: its label), a radio
 //                                            (value: true when it becomes checked), a select (its
