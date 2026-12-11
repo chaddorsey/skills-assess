@@ -29,6 +29,8 @@ import type {
   ViewId,
 } from "./types";
 import { injectCardStyle } from "./card-style";
+// Plan 025, round 5, SB-record (unit SB-R): the drawing size check and its word.
+import { drawingTooLarge, JOURNAL_WORDS } from "./journal";
 
 export const CARD_WORDS: StoryWords = {
   "W-SB-create-card": "Create Card",
@@ -55,7 +57,7 @@ const REUSED: StoryWords = { "W-CL-think": "I think", "W-CL-claim": "I claim" };
 function wordOf(word: (id: string) => string, id: string): string {
   const t = word(id);
   if (t && t !== id) return t;
-  return CARD_WORDS[id] ?? REUSED[id] ?? id;
+  return CARD_WORDS[id] ?? REUSED[id] ?? (JOURNAL_WORDS as Readonly<Record<string, string>>)[id] ?? id;
 }
 
 // ---- small DOM helpers ----------------------------------------------------------------------------------------------
@@ -312,8 +314,15 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     }
     ctx.drawShapes(host, shapesOf(cur, viewId));
 
-    pencil.addEventListener("click", () => {
-      if (session) return;
+    // Plan 025, round 5, SB-record (unit SB-R): a drawing too large for one record entry (journal.ts
+    // `drawingTooLarge`) is not saved: the tools reopen with the drawing as drawn, and a message says why
+    // (W-SB-too-large, a DRAFT word). It is never dropped silently.
+    let tooLarge: HTMLElement | null = null;
+    const clearTooLarge = (): void => {
+      tooLarge?.remove();
+      tooLarge = null;
+    };
+    const openSession = (initial: readonly Shape[]): void => {
       setAnnotating(true, host);
       const end = (): void => {
         const s = session;
@@ -324,16 +333,31 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
           // The annotator may already have closed itself.
         }
       };
-      session = ctx.annotate(host, shapesOf(cur, viewId), {
+      session = ctx.annotate(host, initial, {
         save: (shapes) => {
           end();
+          if (drawingTooLarge(cur.id, viewId, shapes)) {
+            if (!tooLarge) {
+              tooLarge = el(doc, "div", { class: "sbc-too-large", role: "alert", "data-testid": "sbc-too-large" }, wordOf(ctx.word, "W-SB-too-large"));
+              tooLarge.style.cssText = "margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#fff5e6;border:1px solid #e0b872;color:#4a3410;font:400 13px/1.3 system-ui,sans-serif;";
+              wrap.append(tooLarge);
+            }
+            openSession(shapes);
+            return;
+          }
+          clearTooLarge();
           commit(withViews(cur, cur.views, { ...drawingsOf(cur), [viewId]: shapes }));
         },
         cancel: () => {
           end();
+          clearTooLarge();
           draw();
         },
       });
+    };
+    pencil.addEventListener("click", () => {
+      if (session) return;
+      openSession(shapesOf(cur, viewId));
     });
     wrap.append(head, host);
     return wrap;

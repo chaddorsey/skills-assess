@@ -8,6 +8,7 @@ import { drawShapes, openAnnotator } from "./annotate";
 import { renderCard, renderDrawerItem } from "./cards";
 import { mountStoryboard, type StoryboardMount } from "./shell";
 import { createStorySources, type StorySourcesOptions, type StoryViewsProvider } from "./sources";
+import { createJournaledStore, foldStoryboard, storyboardEntries, type JournalRecord } from "./journal";
 import { activePage, insertAfter, insertBlock, newId } from "./store";
 import type { ArtifactBlock, OpenAnnotator, ViewId } from "./types";
 import { labStoryViews } from "./views";
@@ -16,7 +17,8 @@ import { storyWord } from "./words";
 export interface LiveStoryboardOptions {
   readonly search: string;
   readonly curriculum: string;
-  readonly record: { entries(): readonly EvidenceEntry[]; subscribe(listener: (entry: EvidenceEntry) => void): () => void };
+  // Plan 025, round 5, SB-record (unit SB-R): `append` too, for the storyboard's own entries (storyboard/journal.ts).
+  readonly record: JournalRecord & { subscribe(listener: (entry: EvidenceEntry) => void): () => void };
   readonly sim: StorySourcesOptions["sim"];
   readonly page: string;
   readonly shelf: ShelfStory | null;
@@ -61,6 +63,34 @@ export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
     },
   });
   const annotate: OpenAnnotator = (host, shapes, on) => openAnnotator(host, shapes, on, word);
+  // Plan 025, round 5, SB-record (unit SB-R; docs/completion/025-SBR.md): the one writer. Every change goes through
+  // this store, which writes the record's `storyboard` entries and the localStorage working copy; at mount the record
+  // wins over localStorage. A change too large for one entry is refused with a visible notice (W-SB-too-large).
+  let notice: HTMLElement | null = null;
+  let noticeTimer: ReturnType<typeof setTimeout> | null = null;
+  const store = createJournaledStore({
+    curriculum: o.curriculum,
+    record: o.record,
+    onRefused: () => {
+      if (!mount) return;
+      const d = mount.root.ownerDocument;
+      if (!notice) {
+        notice = d.createElement("div");
+        notice.className = "sb-notice";
+        notice.setAttribute("role", "status");
+        notice.dataset.testid = "storyboard-notice";
+        notice.style.cssText =
+          "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483001;max-width:min(560px,80vw);padding:10px 16px;border-radius:10px;background:#fff5e6;border:1px solid #e0b872;color:#4a3410;font:400 15px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(52,44,34,.18);";
+        mount.root.append(notice);
+      }
+      notice.textContent = word("W-SB-too-large");
+      notice.hidden = false;
+      if (noticeTimer) clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => {
+        if (notice) notice.hidden = true;
+      }, 6000);
+    },
+  });
   mount = mountStoryboard({
     search: o.search,
     curriculum: o.curriculum,
@@ -70,7 +100,35 @@ export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
     annotate,
     drawShapes,
     word,
+    store,
     ...(o.debug ? { debug: o.debug } : {}),
   });
-  return mount;
+  // Held settling changes (text, titles, a card's moment) are written when focus leaves an element of the storyboard
+  // (a text block's blur, the panel closing), when the page is hidden or left, or after STORYBOARD_SETTLE_MS.
+  const flush = (): void => store.flush();
+  const onVisibility = (): void => {
+    if (document.visibilityState === "hidden") flush();
+  };
+  mount.root.addEventListener("focusout", flush);
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", flush);
+  if (o.debug) {
+    o.debug.storyboardRecord = {
+      status: () => store.status(),
+      entries: () => storyboardEntries(o.record.entries(), o.curriculum),
+      fold: () => foldStoryboard(o.record.entries(), o.curriculum),
+      flush,
+    };
+  }
+  const base = mount;
+  return {
+    ...base,
+    destroy() {
+      flush();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", flush);
+      if (noticeTimer) clearTimeout(noticeTimer);
+      base.destroy();
+    },
+  };
 }

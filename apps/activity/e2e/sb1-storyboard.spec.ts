@@ -15,6 +15,9 @@
 //  8. Replay on run 2's card: the storyboard slides out; paused; "Create a card from this moment": a moment card
 //     (its picture and the graph, at that hour) after the run card, and the storyboard is back.
 //  9. A second page with the plus icon; both pages titled; the drawer is the same; after a reload everything is there.
+// 10. Plan 025, round 5, SB-record (unit SB-R; a named edit, an addition; docs/completion/025-SBR.md): the record holds
+//     the session's `storyboard` entries, a `create` first and each kind of edit made above, and they fold back to
+//     the document shown after the reload.
 //
 // Pictures to docs/completion/025-SBE-shots/.
 import { mkdirSync } from "node:fs";
@@ -243,4 +246,21 @@ test("the storyboard: add, arrange, type, claim runs, artifact cards, drawings p
   expect(after.pages.map((p: any) => p.title)).toEqual(["How rain changes a flood", "What the gauges show"]);
   expect(after.pages[0].blocks.map((b: any) => b.kind)).toEqual(["run", "artifact", "artifact", "claim", "text"]);
   expect(after.drawer).toHaveLength(3);
+
+  // 10. Plan 025, round 5, SB-record (unit SB-R; a named edit, an addition): the record holds the session's storyboard
+  //     entries, and they rebuild the document.
+  const story = (await record(page)).filter((e) => e.kind === "storyboard");
+  const ops = story.map((e) => e.op as string);
+  expect(ops[0]).toBe("create");
+  expect(ops.filter((o) => o === "create")).toHaveLength(1);
+  for (const op of ["drawer-add", "block-insert", "block-move", "block-remove", "text", "claim", "artifact", "drawing", "page-add", "page-rename", "page-select"]) {
+    expect(ops, op).toContain(op);
+  }
+  expect(ops).not.toContain("replace");
+  expect(story.filter((e) => e.op === "drawer-add")).toHaveLength(3);
+  expect(story.filter((e) => e.op === "text").at(-1).text).toContain("Heavier rain gave a bigger flood.");
+  expect(story.filter((e) => e.op === "block-insert").map((e) => e.via)).toEqual(expect.arrayContaining(["drawer", "typing", "claim", "run-card", "moment"]));
+  expect(story.find((e) => e.op === "drawing" && e.view === viewOf1).shapes.map((s: any) => s.tool)).toEqual(["rect", "callout"]);
+  expect(story.filter((e) => e.op === "page-rename").map((e) => e.title)).toEqual(["How rain changes a flood", "What the gauges show"]);
+  expect(await page.evaluate(() => (window as any).__hazbot.storyboardRecord.fold())).toEqual(after);
 });
