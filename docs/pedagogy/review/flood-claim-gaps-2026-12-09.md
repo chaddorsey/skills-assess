@@ -18,6 +18,13 @@ entry, claim kind, named place, triad entry or page row was written. Each item e
 > Owner lines stay blank, and those items stand as the sheet's own verdicts (most are "stays unreachable", needing no
 > decision). Finding 4.1, which CG2 entered on its best guess, stays a best guess.
 
+> **CG-F1 (finding 4.1) approved, 2026-12-11 (recorded by plan 020 unit WF6, `docs/completion/020-WF6.md`).** The
+> orchestrator put finding 4.1 to the owner as "the note that the climate statement (ST-F-026) cannot be shown on a5p5
+> either (CG-F1)"; the owner, verbatim: "go with your guess" (plan 020, section "The owner on three follow-ups
+> (2026-12-11, verbatim)"). So ST-F-026's `instructionCannotReveal` on a5p5 (and on the retired a5p4), as CG2 entered
+> it, is approved as built; the sentence just above ("stays a best guess") no longer holds. Its Owner line in section 4
+> is filled. Nothing in the store's data changed: only its two notes now record the approval.
+
 - **Written by:** the CG1 drafting agent (Claude Opus 5.5), 2026-12-09.
 - **Where:** worktree `/Users/chaddorsey/.hazbot-worktrees/cg1`, branch `cg1`, cut from `flood-engine` at `9826b09`.
 - **Governing doc:** `docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md`, section "Waves for
@@ -754,7 +761,9 @@ enter them in one unit and measure H2 once, decomposed per claim as PA1 and PA2 
      claim. The same applies to any heavy-against-extreme reading of ST-F-028 and 031 on those pages.
    - Best guess: record a5p4 and a5p5 in ST-F-026's `instructionCannotReveal`, or add a flag that the labels are
      reversed there. This is an owner decision on a reveal entry: not done here.
-   - **Owner:** ____
+   - **Owner:** approved (CG-F1), 2026-12-11. The owner, verbatim: "go with your guess" (plan 020, section "The owner
+     on three follow-ups (2026-12-11, verbatim)"). Approved as unit CG2 built it (`instructionCannotReveal` on a5p5,
+     and on a5p4 before PA3 retired it); recorded by unit WF6.
 2. **`tools/audit/static-reach.audit.ts` labels a3p4 and a5p4 cross-page** for claims they now offer in full. Its
    cross-page test should also check that no `availableOn` entry for the page has `offers: all`. Not changed here: CG1
    commits only this sheet.
