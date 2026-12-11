@@ -109,7 +109,10 @@ test('evo: claim-paths-evo.ts is what the generator writes (two runs, identical 
   assert.ok(p.triads.every((t) => /^TR-E-\d{2}$/.test(t.id) && /^ST-E-\d{3}$/.test(t.target) && t.positions.length === 3 && !t.retired && !t.withoutTarget));
   assert.ok(p.triads.some((t) => t.positions.some((x) => x.signWords === 'sign-wording')));
   assert.deepEqual(p.noTriad, []);
-  assert.deepEqual(p.experienceMapping, []);
+  // Plan 028, unit AP (was: assert.deepEqual(p.experienceMapping, []), the mapping then proposed): the owner approved
+  // rows TXM-ran-the-model and TXM-used-the-info-tool (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), so the
+  // approved mapping is copied into the paths table.
+  assert.deepEqual(p.experienceMapping, [{ name: 'ran-the-model', targets: ['EXP-E-ran'] }, { name: 'used-the-info-tool', targets: [] }]);
 });
 
 test('evo (EC6): a proposed sign wording is refused for every table but Evolution Readiness\'s', async () => {

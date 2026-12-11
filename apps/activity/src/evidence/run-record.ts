@@ -109,6 +109,10 @@ export interface SimRunCard<Outcome = unknown> {
   // gave it none; `stopData`: the data of a moment's stop entry (null for a run). Null or "": the shared title
   // stands (the words may not be shown, or the simulation has none for this case). Absent: as before.
   title?(info: { readonly n: number | null; readonly kind: "run" | "moment"; readonly stopData: unknown }): string | null;
+  // Plan 028, unit FX (optional; the owner's D-paused-card, 2026-12-10): true when this simulation counts a paused run
+  // as closed (its facts member's rule), so a saved run's card reads "Paused" while its run is paused, not "Still
+  // running" (features/saved-runs.ts cardModel). Absent: "Still running", as before (flood, wildfire, the Lab).
+  readonly pausedIsClosed?: boolean;
   // Plan 020, unit RN1 (optional): the rich card face (evidence/run-card-face.ts), drawn only behind notebook=1 and when
   // its words may be shown (features/run-cards.ts). Absent: the card is as before.
   readonly face?: RunCardFace;

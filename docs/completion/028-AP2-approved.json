@@ -1,0 +1,4042 @@
+{
+ "base": "c7f7f461",
+ "generatedBy": "scripts/er-028-approved-set.mjs (round 2)",
+ "rows": [
+  {
+   "id": "CLIP-evo-opening",
+   "section": "clip",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CLIP-evo-opening",
+   "store": "record",
+   "seen": "Shot 1 a bee in a cactus flower; shot 2 two white ptarmigans on snow; shot 3 a pika on a rock; shot 4 a bumblebee on garden flowers.",
+   "text": "Shot 1 a bee in a cactus flower; shot 2 two white ptarmigans on snow; shot 3 a pika on a rock; shot 4 a bumblebee on garden flowers.",
+   "current": {
+    "state": "identical",
+    "text": "Shot 1 a bee in a cactus flower; shot 2 two white ptarmigans on snow; shot 3 a pika on a rock; shot 4 a bumblebee on garden flowers."
+   },
+   "apply": "record",
+   "why": "the clip is code and media (packages/contracts/src/opening.ts EVO_OPENING, apps/activity/public/opening/), no store row; recorded here"
+  },
+  {
+   "id": "CQ-E-a1",
+   "section": "questions",
+   "how": "own answer: approve",
+   "storeRow": "CQ-E-a1",
+   "store": "questions",
+   "seen": "What do plants need to live?",
+   "text": "What do plants need to live?",
+   "current": {
+    "state": "identical",
+    "text": "What do plants need to live?"
+   },
+   "flag": "A paraphrase (the owner's 8b form), not the real words; the only one.",
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a2",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a2",
+   "store": "questions",
+   "seen": "Do all plant and animal “babies” look exactly like their parents?",
+   "text": "Do all plant and animal “babies” look exactly like their parents?",
+   "current": {
+    "state": "identical",
+    "text": "Do all plant and animal “babies” look exactly like their parents?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a3",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a3",
+   "store": "questions",
+   "seen": "How might differences in the offspring be related to its chances of survival in the same environment?",
+   "text": "How might differences in the offspring be related to its chances of survival in the same environment?",
+   "current": {
+    "state": "identical",
+    "text": "How might differences in the offspring be related to its chances of survival in the same environment?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a4",
+   "section": "questions",
+   "how": "own answer: edit",
+   "storeRow": "CQ-E-a4",
+   "store": "questions",
+   "seen": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
+   "text": "How might differences in offspring relate to chances of survival during big changes in the environment?",
+   "current": {
+    "state": "identical",
+    "text": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?"
+   },
+   "flag": "The full real question, 131 characters: over the 118-character reading bar, passed by the owner's exception (plan 028 section 8b). Confirm.",
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a5",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a5",
+   "store": "questions",
+   "seen": "Are there ways that plants or animals can be different that you cannot easily see?",
+   "text": "Are there ways that plants or animals can be different that you cannot easily see?",
+   "current": {
+    "state": "identical",
+    "text": "Are there ways that plants or animals can be different that you cannot easily see?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a6",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a6",
+   "store": "questions",
+   "seen": "What is an ecosystem? What does \"competition for resources\" mean?",
+   "text": "What is an ecosystem? What does \"competition for resources\" mean?",
+   "current": {
+    "state": "identical",
+    "text": "What is an ecosystem? What does \"competition for resources\" mean?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a7",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a7",
+   "store": "questions",
+   "seen": "How does a change in the environment affect the different plants and animals living in that environment?",
+   "text": "How does a change in the environment affect the different plants and animals living in that environment?",
+   "current": {
+    "state": "identical",
+    "text": "How does a change in the environment affect the different plants and animals living in that environment?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a8",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a8",
+   "store": "questions",
+   "seen": "What does \"natural selection\" mean? How can a population shift when the environment changes?",
+   "text": "What does \"natural selection\" mean? How can a population shift when the environment changes?",
+   "current": {
+    "state": "identical",
+    "text": "What does \"natural selection\" mean? How can a population shift when the environment changes?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a9",
+   "section": "questions",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "CQ-E-a9",
+   "store": "questions",
+   "seen": "What adaptation helps the rabbits avoid being eaten by predators?",
+   "text": "What adaptation helps the rabbits avoid being eaten by predators?",
+   "current": {
+    "state": "identical",
+    "text": "What adaptation helps the rabbits avoid being eaten by predators?"
+   },
+   "apply": true
+  },
+  {
+   "id": "CQ-E-a10",
+   "section": "questions",
+   "how": "own answer: approve",
+   "storeRow": "CQ-E-a10",
+   "store": "questions",
+   "seen": "How can changes in an ecosystem cause plants and animals to evolve?",
+   "text": "How can changes in an ecosystem cause plants and animals to evolve?",
+   "current": {
+    "state": "identical",
+    "text": "How can changes in an ecosystem cause plants and animals to evolve?"
+   },
+   "flag": "Carried by a10p5 only; the open pages a10p8 and a10p9 let the student write or choose a question. Real a10p8 has a fixed challenge (hawks and foxes together): should a10p8 rather carry CQ-E-a10 and only a10p9 be open?",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-1-title",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-1-title",
+   "store": "wording",
+   "seen": "Studying the natural world",
+   "text": "Studying the natural world",
+   "current": {
+    "state": "identical",
+    "text": "Studying the natural world"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-1-s1",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-1-s1",
+   "store": "wording",
+   "seen": "Have you ever wondered about the different plants and animals living all around you?",
+   "text": "Have you ever wondered about the different plants and animals living all around you?",
+   "current": {
+    "state": "identical",
+    "text": "Have you ever wondered about the different plants and animals living all around you?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-1-s2",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-1-s2",
+   "store": "wording",
+   "seen": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.",
+   "text": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.",
+   "current": {
+    "state": "identical",
+    "text": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-1-alt",
+   "section": "er-a1",
+   "how": "own answer: approve",
+   "storeRow": "W-CX-a1-1-alt",
+   "store": "wording",
+   "seen": "A photo of a large greenhouse full of yellow flowers.",
+   "text": "A photo of a large greenhouse full of yellow flowers.",
+   "current": {
+    "state": "identical",
+    "text": "A photo of a large greenhouse full of yellow flowers.",
+    "note": "slide a1-1: /context/evolution-readiness/i1-1-photo.jpg byte-identical to the picture the owner saw (sha1 184fccb687)"
+   },
+   "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description.",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-2-title",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-2-title",
+   "store": "wording",
+   "seen": "Growing healthy plants",
+   "text": "Growing healthy plants",
+   "current": {
+    "state": "identical",
+    "text": "Growing healthy plants"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-2-s1",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-2-s1",
+   "store": "wording",
+   "seen": "The box at the top has the most light and the box at the bottom has the least light.",
+   "text": "The box at the top has the most light and the box at the bottom has the least light.",
+   "current": {
+    "state": "identical",
+    "text": "The box at the top has the most light and the box at the bottom has the least light."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-2-s2",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-2-s2",
+   "store": "wording",
+   "seen": "A healthy plant grows a flower. Unhealthy plants are brown and wilted.",
+   "text": "A healthy plant grows a flower. Unhealthy plants are brown and wilted.",
+   "current": {
+    "state": "identical",
+    "text": "A healthy plant grows a flower. Unhealthy plants are brown and wilted."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-2-alt",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-2-alt",
+   "store": "wording",
+   "seen": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
+   "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
+   "current": {
+    "state": "identical",
+    "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
+    "note": "slide a1-2: /context/evolution-readiness/i1-1.jpg byte-identical to the picture the owner saw (sha1 52bf64d982)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-3-title",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-3-title",
+   "store": "wording",
+   "seen": "Flower box challenge",
+   "text": "Flower box challenge",
+   "current": {
+    "state": "identical",
+    "text": "Flower box challenge"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-3-s1",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-3-s1",
+   "store": "wording",
+   "seen": "Now you have two new types of Mystery Plants with different size leaves.",
+   "text": "Now you have two new types of Mystery Plants with different size leaves.",
+   "current": {
+    "state": "identical",
+    "text": "Now you have two new types of Mystery Plants with different size leaves."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-3-s2",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-3-s2",
+   "store": "wording",
+   "seen": "Can you figure out where all three plants grow best?",
+   "text": "Can you figure out where all three plants grow best?",
+   "current": {
+    "state": "identical",
+    "text": "Can you figure out where all three plants grow best?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a1-3-alt",
+   "section": "er-a1",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a1-3-alt",
+   "store": "wording",
+   "seen": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
+   "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
+   "current": {
+    "state": "identical",
+    "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
+    "note": "slide a1-3: /context/evolution-readiness/i1-2.jpg byte-identical to the picture the owner saw (sha1 fbb02342c8)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-1-title",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-1-title",
+   "store": "wording",
+   "seen": "Studying plants in a field",
+   "text": "Studying plants in a field",
+   "current": {
+    "state": "identical",
+    "text": "Studying plants in a field"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-1-s1",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-1-s1",
+   "store": "wording",
+   "seen": "In this activity, you will grow Mystery Plants in the Virtual Field.",
+   "text": "In this activity, you will grow Mystery Plants in the Virtual Field.",
+   "current": {
+    "state": "identical",
+    "text": "In this activity, you will grow Mystery Plants in the Virtual Field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-1-s2",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-1-s2",
+   "store": "wording",
+   "seen": "Mystery Plants can only live where the environment is right for them.",
+   "text": "Mystery Plants can only live where the environment is right for them.",
+   "current": {
+    "state": "identical",
+    "text": "Mystery Plants can only live where the environment is right for them."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-2-title",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-2-title",
+   "store": "wording",
+   "seen": "Growing seeds in a field",
+   "text": "Growing seeds in a field",
+   "current": {
+    "state": "identical",
+    "text": "Growing seeds in a field"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-2-s1",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-2-s1",
+   "store": "wording",
+   "seen": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.",
+   "text": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.",
+   "current": {
+    "state": "identical",
+    "text": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-2-s2",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-2-s2",
+   "store": "wording",
+   "seen": "Plant the three types of seeds where you think they will grow best.",
+   "text": "Plant the three types of seeds where you think they will grow best.",
+   "current": {
+    "state": "identical",
+    "text": "Plant the three types of seeds where you think they will grow best."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-2-alt",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-2-alt",
+   "store": "wording",
+   "seen": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
+   "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
+   "current": {
+    "state": "identical",
+    "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
+    "note": "slide a2-2: /context/evolution-readiness/i2-1.jpg byte-identical to the picture the owner saw (sha1 aca8c7b4cf)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-3-title",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-3-title",
+   "store": "wording",
+   "seen": "Variations: Mystery plants",
+   "text": "Variations: Mystery plants",
+   "current": {
+    "state": "identical",
+    "text": "Variations: Mystery plants"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-3-s1",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-3-s1",
+   "store": "wording",
+   "seen": "Let's look at variation in our Mystery Plants.",
+   "text": "Let's look at variation in our Mystery Plants.",
+   "current": {
+    "state": "identical",
+    "text": "Let's look at variation in our Mystery Plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a2-3-s2",
+   "section": "er-a2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-3-s2",
+   "store": "wording",
+   "seen": "There are only three flower boxes this time and you have only one seed in your packet!",
+   "text": "There are only three flower boxes this time and you have only one seed in your packet!",
+   "current": {
+    "state": "identical",
+    "text": "There are only three flower boxes this time and you have only one seed in your packet!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-1-title",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-1-title",
+   "store": "wording",
+   "seen": "Plants have variations",
+   "text": "Plants have variations",
+   "current": {
+    "state": "identical",
+    "text": "Plants have variations"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-1-s1",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-1-s1",
+   "store": "wording",
+   "seen": "Some baby plants look like the parent plant and some look a little bit different.",
+   "text": "Some baby plants look like the parent plant and some look a little bit different.",
+   "current": {
+    "state": "identical",
+    "text": "Some baby plants look like the parent plant and some look a little bit different."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-1-s2",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-1-s2",
+   "store": "wording",
+   "seen": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight.",
+   "text": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight.",
+   "current": {
+    "state": "identical",
+    "text": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-2-title",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-2-title",
+   "store": "wording",
+   "seen": "The Virtual Greenhouse",
+   "text": "The Virtual Greenhouse",
+   "current": {
+    "state": "identical",
+    "text": "The Virtual Greenhouse"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-2-s1",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-2-s1",
+   "store": "wording",
+   "seen": "Let's start with a parent plant with thin leaves.",
+   "text": "Let's start with a parent plant with thin leaves.",
+   "current": {
+    "state": "identical",
+    "text": "Let's start with a parent plant with thin leaves."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-2-s2",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-2-s2",
+   "store": "wording",
+   "seen": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+   "text": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+   "current": {
+    "state": "identical",
+    "text": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-3-title",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-3-title",
+   "store": "wording",
+   "seen": "Variation Experiment",
+   "text": "Variation Experiment",
+   "current": {
+    "state": "identical",
+    "text": "Variation Experiment"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-3-s1",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-3-s1",
+   "store": "wording",
+   "seen": "In this experiment, the parent plant's seeds will scatter.",
+   "text": "In this experiment, the parent plant's seeds will scatter.",
+   "current": {
+    "state": "identical",
+    "text": "In this experiment, the parent plant's seeds will scatter."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a3-3-s2",
+   "section": "er-a3",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-3-s2",
+   "store": "wording",
+   "seen": "Some may land in an area with a different level of sunlight.",
+   "text": "Some may land in an area with a different level of sunlight.",
+   "current": {
+    "state": "identical",
+    "text": "Some may land in an area with a different level of sunlight."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-1-title",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-1-title",
+   "store": "wording",
+   "seen": "Changing environments",
+   "text": "Changing environments",
+   "current": {
+    "state": "identical",
+    "text": "Changing environments"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-1-s1",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-1-s1",
+   "store": "wording",
+   "seen": "Natural environmental changes can take a very long time.",
+   "text": "Natural environmental changes can take a very long time.",
+   "current": {
+    "state": "identical",
+    "text": "Natural environmental changes can take a very long time."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-1-s2",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-1-s2",
+   "store": "wording",
+   "seen": "Other environmental changes can be quick, like when a river floods because of heavy rain.",
+   "text": "Other environmental changes can be quick, like when a river floods because of heavy rain.",
+   "current": {
+    "state": "identical",
+    "text": "Other environmental changes can be quick, like when a river floods because of heavy rain."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-1-alt",
+   "section": "er-a4",
+   "how": "own answer: approve",
+   "storeRow": "W-CX-a4-1-alt",
+   "store": "wording",
+   "seen": "A photo of white wildflowers in a meadow below a snowy mountain.",
+   "text": "A photo of white wildflowers in a meadow below a snowy mountain.",
+   "current": {
+    "state": "identical",
+    "text": "A photo of white wildflowers in a meadow below a snowy mountain.",
+    "note": "slide a4-1: /context/evolution-readiness/i4-1-photo.jpg byte-identical to the picture the owner saw (sha1 3a63adaf5d)"
+   },
+   "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description.",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-2-title",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-2-title",
+   "store": "wording",
+   "seen": "Same level of sunlight",
+   "text": "Same level of sunlight",
+   "current": {
+    "state": "identical",
+    "text": "Same level of sunlight"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-2-s1",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-2-s1",
+   "store": "wording",
+   "seen": "What happens to the Mystery Plants in a field that has the same sunlight all over?",
+   "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?",
+   "current": {
+    "state": "identical",
+    "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-2-s2",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-2-s2",
+   "store": "wording",
+   "seen": "Your challenge: Find out why some of the offspring plants are wilted.",
+   "text": "Your challenge: Find out why some of the offspring plants are wilted.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Find out why some of the offspring plants are wilted."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-3-title",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-3-title",
+   "store": "wording",
+   "seen": "Mountain range",
+   "text": "Mountain range",
+   "current": {
+    "state": "identical",
+    "text": "Mountain range"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-3-s1",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-3-s1",
+   "store": "wording",
+   "seen": "What will happen to the Mystery Plants as the mountains get higher and higher?",
+   "text": "What will happen to the Mystery Plants as the mountains get higher and higher?",
+   "current": {
+    "state": "identical",
+    "text": "What will happen to the Mystery Plants as the mountains get higher and higher?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-3-s2",
+   "section": "er-a4",
+   "how": "own answer: reject; the owner in chat after round 2 (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 2): \"That was a slip.\" (the rejection of W-CX-a4-3-s2, noted \"Find an image\", was a slip)",
+   "storeRow": "W-CX-a4-3-s2",
+   "store": "wording",
+   "seen": "Click the button for “Mountain height” to watch the mountains grow",
+   "text": "Click the button for “Mountain height” to watch the mountains grow",
+   "current": {
+    "state": "identical",
+    "text": "Click the button for “Mountain height” to watch the mountains grow"
+   },
+   "flag": "Straight double quotes in the real text written as curly quotes (the draft cell cannot hold straight ones); no word changed.",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a4-3-alt",
+   "section": "er-a4",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-3-alt",
+   "store": "wording",
+   "seen": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
+   "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
+   "current": {
+    "state": "identical",
+    "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
+    "note": "slide a4-3: /context/evolution-readiness/i4-1.jpg byte-identical to the picture the owner saw (sha1 15452cacad)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-1-title",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-1-title",
+   "store": "wording",
+   "seen": "The Discovery",
+   "text": "The Discovery",
+   "current": {
+    "state": "identical",
+    "text": "The Discovery"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-1-s1",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-1-s1",
+   "store": "wording",
+   "seen": "Scientists just made a new discovery!",
+   "text": "Scientists just made a new discovery!",
+   "current": {
+    "state": "identical",
+    "text": "Scientists just made a new discovery!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-1-s2",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-1-s2",
+   "store": "wording",
+   "seen": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.",
+   "text": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.",
+   "current": {
+    "state": "identical",
+    "text": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-2-title",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-2-title",
+   "store": "wording",
+   "seen": "The Virtual Greenhouse",
+   "text": "The Virtual Greenhouse",
+   "current": {
+    "state": "identical",
+    "text": "The Virtual Greenhouse"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-2-s1",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-2-s1",
+   "store": "wording",
+   "seen": "The box on the left has the least amount of water in the soil and the box on the right has the most water.",
+   "text": "The box on the left has the least amount of water in the soil and the box on the right has the most water.",
+   "current": {
+    "state": "identical",
+    "text": "The box on the left has the least amount of water in the soil and the box on the right has the most water."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-2-s2",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-2-s2",
+   "store": "wording",
+   "seen": "Your challenge: Find out where each plant grows best.",
+   "text": "Your challenge: Find out where each plant grows best.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Find out where each plant grows best."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-2-alt",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-2-alt",
+   "store": "wording",
+   "seen": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
+   "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
+   "current": {
+    "state": "identical",
+    "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
+    "note": "slide a5-2: /context/evolution-readiness/i1-4.jpg byte-identical to the picture the owner saw (sha1 ea463fb106)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-3-title",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-3-title",
+   "store": "wording",
+   "seen": "Research challenge",
+   "text": "Research challenge",
+   "current": {
+    "state": "identical",
+    "text": "Research challenge"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-3-s1",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-3-s1",
+   "store": "wording",
+   "seen": "The new Mystery Plant seeds are rare and cost $1 each.",
+   "text": "The new Mystery Plant seeds are rare and cost $1 each.",
+   "current": {
+    "state": "identical",
+    "text": "The new Mystery Plant seeds are rare and cost $1 each."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a5-3-s2",
+   "section": "er-a5",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-3-s2",
+   "store": "wording",
+   "seen": "Plant seeds by clicking on the seed packet and then clicking inside the field.",
+   "text": "Plant seeds by clicking on the seed packet and then clicking inside the field.",
+   "current": {
+    "state": "identical",
+    "text": "Plant seeds by clicking on the seed packet and then clicking inside the field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-1-title",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-1-title",
+   "store": "wording",
+   "seen": "What is an ecosystem?",
+   "text": "What is an ecosystem?",
+   "current": {
+    "state": "identical",
+    "text": "What is an ecosystem?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-1-s1",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-1-s1",
+   "store": "wording",
+   "seen": "An ecosystem is a place where plants and animals live together in the same environment.",
+   "text": "An ecosystem is a place where plants and animals live together in the same environment.",
+   "current": {
+    "state": "identical",
+    "text": "An ecosystem is a place where plants and animals live together in the same environment."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-1-s2",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-1-s2",
+   "store": "wording",
+   "seen": "You will help a rabbit survive in the field by finding plants to eat!",
+   "text": "You will help a rabbit survive in the field by finding plants to eat!",
+   "current": {
+    "state": "identical",
+    "text": "You will help a rabbit survive in the field by finding plants to eat!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-1-alt",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-1-alt",
+   "store": "wording",
+   "seen": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
+   "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
+   "current": {
+    "state": "identical",
+    "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
+    "note": "slide a6-1: /context/evolution-readiness/i3-1.jpg byte-identical to the picture the owner saw (sha1 cc44868570)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-2-title",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-2-title",
+   "store": "wording",
+   "seen": "Feeding your rabbit",
+   "text": "Feeding your rabbit",
+   "current": {
+    "state": "identical",
+    "text": "Feeding your rabbit"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-2-s1",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-2-s1",
+   "store": "wording",
+   "seen": "Just like you, rabbits get hungry. Animals must eat to survive.",
+   "text": "Just like you, rabbits get hungry. Animals must eat to survive.",
+   "current": {
+    "state": "identical",
+    "text": "Just like you, rabbits get hungry. Animals must eat to survive."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-2-s2",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-2-s2",
+   "store": "wording",
+   "seen": "Your challenge: Keep your rabbit alive for 30 seconds.",
+   "text": "Your challenge: Keep your rabbit alive for 30 seconds.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Keep your rabbit alive for 30 seconds."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-2-alt",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-2-alt",
+   "store": "wording",
+   "seen": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+   "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+   "current": {
+    "state": "identical",
+    "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+    "note": "slide a6-2: /context/evolution-readiness/i3-2.jpg byte-identical to the picture the owner saw (sha1 469ada7774)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-3-title",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-3-title",
+   "store": "wording",
+   "seen": "Competition for resources",
+   "text": "Competition for resources",
+   "current": {
+    "state": "identical",
+    "text": "Competition for resources"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-3-s1",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-3-s1",
+   "store": "wording",
+   "seen": "An entire population of rabbits will now join your rabbit in the field.",
+   "text": "An entire population of rabbits will now join your rabbit in the field.",
+   "current": {
+    "state": "identical",
+    "text": "An entire population of rabbits will now join your rabbit in the field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a6-3-s2",
+   "section": "er-a6",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-3-s2",
+   "store": "wording",
+   "seen": "All the rabbits in the population are competing for the same food.",
+   "text": "All the rabbits in the population are competing for the same food.",
+   "current": {
+    "state": "identical",
+    "text": "All the rabbits in the population are competing for the same food."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-1-title",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-1-title",
+   "store": "wording",
+   "seen": "Changes in the weather",
+   "text": "Changes in the weather",
+   "current": {
+    "state": "identical",
+    "text": "Changes in the weather"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-1-s1",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-1-s1",
+   "store": "wording",
+   "seen": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+   "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+   "current": {
+    "state": "identical",
+    "text": "Even though the sun and rain aren't alive, they affect both plants and animals."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-1-s2",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-1-s2",
+   "store": "wording",
+   "seen": "Changes in the weather can include changes in the amount of rainfall.",
+   "text": "Changes in the weather can include changes in the amount of rainfall.",
+   "current": {
+    "state": "identical",
+    "text": "Changes in the weather can include changes in the amount of rainfall."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-2-title",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-2-title",
+   "store": "wording",
+   "seen": "Variations in grass",
+   "text": "Variations in grass",
+   "current": {
+    "state": "identical",
+    "text": "Variations in grass"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-2-s1",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-2-s1",
+   "store": "wording",
+   "seen": "Grass A is short. Grass B is medium height. Grass C is a taller grass.",
+   "text": "Grass A is short. Grass B is medium height. Grass C is a taller grass.",
+   "current": {
+    "state": "identical",
+    "text": "Grass A is short. Grass B is medium height. Grass C is a taller grass."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-2-s2",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-2-s2",
+   "store": "wording",
+   "seen": "They are different sizes and grow best with different amounts of water.",
+   "text": "They are different sizes and grow best with different amounts of water.",
+   "current": {
+    "state": "identical",
+    "text": "They are different sizes and grow best with different amounts of water."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-3-title",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-3-title",
+   "store": "wording",
+   "seen": "Rainfall and plant growth",
+   "text": "Rainfall and plant growth",
+   "current": {
+    "state": "identical",
+    "text": "Rainfall and plant growth"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-3-s1",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-3-s1",
+   "store": "wording",
+   "seen": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.",
+   "text": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.",
+   "current": {
+    "state": "identical",
+    "text": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-3-s2",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-3-s2",
+   "store": "wording",
+   "seen": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level.",
+   "text": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-4-title",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-4-title",
+   "store": "wording",
+   "seen": "Feeding rabbits",
+   "text": "Feeding rabbits",
+   "current": {
+    "state": "identical",
+    "text": "Feeding rabbits"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-4-s1",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-4-s1",
+   "store": "wording",
+   "seen": "The rabbits in the Virtual Ecosystem are hungry!",
+   "text": "The rabbits in the Virtual Ecosystem are hungry!",
+   "current": {
+    "state": "identical",
+    "text": "The rabbits in the Virtual Ecosystem are hungry!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a7-4-s2",
+   "section": "er-a7",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-4-s2",
+   "store": "wording",
+   "seen": "Your challenge: Find the grass each rabbit likes the best.",
+   "text": "Your challenge: Find the grass each rabbit likes the best.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Find the grass each rabbit likes the best."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-1-title",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-1-title",
+   "store": "wording",
+   "seen": "Natural Selection",
+   "text": "Natural Selection",
+   "current": {
+    "state": "identical",
+    "text": "Natural Selection"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-1-s1",
+   "section": "er-a8",
+   "how": "own answer: edit",
+   "storeRow": "W-CX-a8-1-s1",
+   "store": "wording",
+   "seen": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.",
+   "text": "In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there.",
+   "current": {
+    "state": "identical",
+    "text": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there."
+   },
+   "flag": "The one paraphrase among the deck rows; real words: \"In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals living there.\".",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-1-s2",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-1-s2",
+   "store": "wording",
+   "seen": "Will some members of the grass and rabbit populations be able to survive this change?",
+   "text": "Will some members of the grass and rabbit populations be able to survive this change?",
+   "current": {
+    "state": "identical",
+    "text": "Will some members of the grass and rabbit populations be able to survive this change?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-1-alt",
+   "section": "er-a8",
+   "how": "own answer: approve",
+   "storeRow": "W-CX-a8-1-alt",
+   "store": "wording",
+   "seen": "A photo of a beaver dam of sticks holding back a pond.",
+   "text": "A photo of a beaver dam of sticks holding back a pond.",
+   "current": {
+    "state": "identical",
+    "text": "A photo of a beaver dam of sticks holding back a pond.",
+    "note": "slide a8-1: /context/evolution-readiness/i4-2-photo.jpg byte-identical to the picture the owner saw (sha1 8a8e6947b6)"
+   },
+   "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description.",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-2-title",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-2-title",
+   "store": "wording",
+   "seen": "Building a dam",
+   "text": "Building a dam",
+   "current": {
+    "state": "identical",
+    "text": "Building a dam"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-2-s1",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-2-s1",
+   "store": "wording",
+   "seen": "By changing the water flow, a dam can affect the amount of water in an environment.",
+   "text": "By changing the water flow, a dam can affect the amount of water in an environment.",
+   "current": {
+    "state": "identical",
+    "text": "By changing the water flow, a dam can affect the amount of water in an environment."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-2-s2",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-2-s2",
+   "store": "wording",
+   "seen": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.",
+   "text": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.",
+   "current": {
+    "state": "identical",
+    "text": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-2-alt",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-2-alt",
+   "store": "wording",
+   "seen": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
+   "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
+   "current": {
+    "state": "identical",
+    "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
+    "note": "slide a8-2: /context/evolution-readiness/i4-2.jpg byte-identical to the picture the owner saw (sha1 149be6779f)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-3-title",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-3-title",
+   "store": "wording",
+   "seen": "Removing the dam",
+   "text": "Removing the dam",
+   "current": {
+    "state": "identical",
+    "text": "Removing the dam"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-3-s1",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-3-s1",
+   "store": "wording",
+   "seen": "Sometimes dams do more harm than good to an environment and they are removed.",
+   "text": "Sometimes dams do more harm than good to an environment and they are removed.",
+   "current": {
+    "state": "identical",
+    "text": "Sometimes dams do more harm than good to an environment and they are removed."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a8-3-s2",
+   "section": "er-a8",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-3-s2",
+   "store": "wording",
+   "seen": "In the next experiment, you will remove the dam.",
+   "text": "In the next experiment, you will remove the dam.",
+   "current": {
+    "state": "identical",
+    "text": "In the next experiment, you will remove the dam."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-1-title",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-1-title",
+   "store": "wording",
+   "seen": "Predators and Prey",
+   "text": "Predators and Prey",
+   "current": {
+    "state": "identical",
+    "text": "Predators and Prey"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-1-s1",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-1-s1",
+   "store": "wording",
+   "seen": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.",
+   "text": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.",
+   "current": {
+    "state": "identical",
+    "text": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-1-s2",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-1-s2",
+   "store": "wording",
+   "seen": "Unfortunately for the rabbits, there are also hawks living in their field!",
+   "text": "Unfortunately for the rabbits, there are also hawks living in their field!",
+   "current": {
+    "state": "identical",
+    "text": "Unfortunately for the rabbits, there are also hawks living in their field!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-1-alt",
+   "section": "er-a9",
+   "how": "own answer: approve",
+   "storeRow": "W-CX-a9-1-alt",
+   "store": "wording",
+   "seen": "A photo of a red-tailed hawk flying in a blue sky.",
+   "text": "A photo of a red-tailed hawk flying in a blue sky.",
+   "current": {
+    "state": "identical",
+    "text": "A photo of a red-tailed hawk flying in a blue sky.",
+    "note": "slide a9-1: /context/evolution-readiness/i3-3-photo.jpg byte-identical to the picture the owner saw (sha1 c23495fdce)"
+   },
+   "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description.",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-2-title",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-2-title",
+   "store": "wording",
+   "seen": "Hunting for prey",
+   "text": "Hunting for prey",
+   "current": {
+    "state": "identical",
+    "text": "Hunting for prey"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-2-s1",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-2-s1",
+   "store": "wording",
+   "seen": "You are a hawk and you are hungry! Try to eat as many rabbits as possible.",
+   "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible.",
+   "current": {
+    "state": "identical",
+    "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-2-s2",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-2-s2",
+   "store": "wording",
+   "seen": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field.",
+   "text": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field.",
+   "current": {
+    "state": "identical",
+    "text": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-2-alt",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-2-alt",
+   "store": "wording",
+   "seen": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
+   "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
+   "current": {
+    "state": "identical",
+    "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
+    "note": "slide a9-2: /context/evolution-readiness/i3-3.jpg byte-identical to the picture the owner saw (sha1 739c24bdd3)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-3-title",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-3-title",
+   "store": "wording",
+   "seen": "Hunting in a changing environment",
+   "text": "Hunting in a changing environment",
+   "current": {
+    "state": "identical",
+    "text": "Hunting in a changing environment"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-3-s1",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-3-s1",
+   "store": "wording",
+   "seen": "The environment is warming up. Watch what happens as there is less snow over time.",
+   "text": "The environment is warming up. Watch what happens as there is less snow over time.",
+   "current": {
+    "state": "identical",
+    "text": "The environment is warming up. Watch what happens as there is less snow over time."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-3-s2",
+   "section": "er-a9",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a9-3-s2",
+   "store": "wording",
+   "seen": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
+   "text": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
+   "current": {
+    "state": "identical",
+    "text": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a9-3-alt",
+   "section": "er-a9",
+   "how": "own answer: approve",
+   "storeRow": "W-CX-a9-3-alt",
+   "store": "wording",
+   "seen": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
+   "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
+   "current": {
+    "state": "identical",
+    "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
+    "note": "slide a9-3: /context/evolution-readiness/i4-3-field.jpg + /context/evolution-readiness/i4-3-graph.jpg byte-identical to the picture the owner saw (sha1 4990729c84, 93e5c80b7b)"
+   },
+   "flag": "Alt text of the re-captured i4-3 still: never reviewed by the owner.",
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-1-title",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-1-title",
+   "store": "wording",
+   "seen": "Experiment with Ecosystems",
+   "text": "Experiment with Ecosystems",
+   "current": {
+    "state": "identical",
+    "text": "Experiment with Ecosystems"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-1-s1",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-1-s1",
+   "store": "wording",
+   "seen": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
+   "text": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
+   "current": {
+    "state": "identical",
+    "text": "Scientists start experiments by making a hypothesis, which is a guess about how the world works."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-1-s2",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-1-s2",
+   "store": "wording",
+   "seen": "In this activity, you will set up your own experiments using the Virtual Ecosystem model.",
+   "text": "In this activity, you will set up your own experiments using the Virtual Ecosystem model.",
+   "current": {
+    "state": "identical",
+    "text": "In this activity, you will set up your own experiments using the Virtual Ecosystem model."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-1-alt",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-1-alt",
+   "store": "wording",
+   "seen": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
+   "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
+   "current": {
+    "state": "identical",
+    "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
+    "note": "slide a10-1: /context/evolution-readiness/open-1.jpg byte-identical to the picture the owner saw (sha1 7a805b7bc7)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-2-title",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-2-title",
+   "store": "wording",
+   "seen": "The missing grass experiment",
+   "text": "The missing grass experiment",
+   "current": {
+    "state": "identical",
+    "text": "The missing grass experiment"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-2-s1",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-2-s1",
+   "store": "wording",
+   "seen": "What will happen to the hawk population if the grass is removed from the field?",
+   "text": "What will happen to the hawk population if the grass is removed from the field?",
+   "current": {
+    "state": "identical",
+    "text": "What will happen to the hawk population if the grass is removed from the field?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-2-s2",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-2-s2",
+   "store": "wording",
+   "seen": "Your challenge: Run the model and test your hypothesis",
+   "text": "Your challenge: Run the model and test your hypothesis",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Run the model and test your hypothesis"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-2-alt",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-2-alt",
+   "store": "wording",
+   "seen": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
+   "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
+   "current": {
+    "state": "identical",
+    "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
+    "note": "slide a10-2: /context/evolution-readiness/open-3.jpg byte-identical to the picture the owner saw (sha1 9b71ba1db1)"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-3-title",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-3-title",
+   "store": "wording",
+   "seen": "The fox experiment",
+   "text": "The fox experiment",
+   "current": {
+    "state": "identical",
+    "text": "The fox experiment"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-3-s1",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-3-s1",
+   "store": "wording",
+   "seen": "Hawks and foxes both eat rabbits.",
+   "text": "Hawks and foxes both eat rabbits.",
+   "current": {
+    "state": "identical",
+    "text": "Hawks and foxes both eat rabbits."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-3-s2",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-3-s2",
+   "store": "wording",
+   "seen": "Your challenge: Determine if both hawks and foxes can survive in the field together.",
+   "text": "Your challenge: Determine if both hawks and foxes can survive in the field together.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Determine if both hawks and foxes can survive in the field together."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-4-title",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-4-title",
+   "store": "wording",
+   "seen": "Your own experiment",
+   "text": "Your own experiment",
+   "current": {
+    "state": "identical",
+    "text": "Your own experiment"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-4-s1",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-4-s1",
+   "store": "wording",
+   "seen": "Do you have your own questions about the Virtual Ecosystem?",
+   "text": "Do you have your own questions about the Virtual Ecosystem?",
+   "current": {
+    "state": "identical",
+    "text": "Do you have your own questions about the Virtual Ecosystem?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-4-s2",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-4-s2",
+   "store": "wording",
+   "seen": "Think about what you would like to test. Play with the model and see what you learn!",
+   "text": "Think about what you would like to test. Play with the model and see what you learn!",
+   "current": {
+    "state": "identical",
+    "text": "Think about what you would like to test. Play with the model and see what you learn!"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CX-a10-4-alt",
+   "section": "er-a10",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-4-alt",
+   "store": "wording",
+   "seen": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+   "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+   "current": {
+    "state": "identical",
+    "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+    "note": "slide a10-4: /context/evolution-readiness/open-2.jpg byte-identical to the picture the owner saw (sha1 13d48cc087)"
+   },
+   "apply": true
+  },
+  {
+   "id": "OPQ-know",
+   "section": "opening",
+   "how": "no choice; the owner in chat after round 2 (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i): \"the third answer box should not happen if it changes a shared convention; make this whatever is shared across all.\" So the opening keeps the shared two boxes, the first holding the first real question (O-opening-slots \"three\" withdrawn)",
+   "storeRow": "OPQ-know",
+   "store": "record",
+   "seen": "Where did all life come from?",
+   "text": "Where did all life come from?",
+   "current": {
+    "state": "identical",
+    "text": "Where did all life come from?"
+   },
+   "flag": "A wonder question in the know slot; the record calls the answer \"know\". Accept, or allow a third slot (a shared contract change)?",
+   "apply": "record",
+   "why": "the opening's questions are contracts code (EVO_OPENING), no store row; recorded here"
+  },
+  {
+   "id": "OPQ-wonder",
+   "section": "opening",
+   "how": "own answer: approve",
+   "storeRow": "OPQ-wonder",
+   "store": "record",
+   "seen": "Why have some plants and animals died while others survived? Why are there so many different forms of life?",
+   "text": "Why have some plants and animals died while others survived? Why are there so many different forms of life?",
+   "current": {
+    "state": "identical",
+    "text": "Why have some plants and animals died while others survived? Why are there so many different forms of life?"
+   },
+   "flag": "Two real questions share one answer box.",
+   "apply": "record",
+   "why": "as OPQ-know"
+  },
+  {
+   "id": "LP-E-C5",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C5",
+   "store": "lesson",
+   "seen": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+   "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+   "current": {
+    "state": "identical",
+    "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C6",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C6",
+   "store": "lesson",
+   "seen": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+   "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+   "current": {
+    "state": "identical",
+    "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C9",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C9",
+   "store": "lesson",
+   "seen": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+   "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+   "current": {
+    "state": "identical",
+    "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C11",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C11",
+   "store": "lesson",
+   "seen": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+   "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+   "current": {
+    "state": "identical",
+    "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C14",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C14",
+   "store": "lesson",
+   "seen": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+   "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+   "current": {
+    "state": "identical",
+    "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-P2",
+   "section": "learning-points",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-P2",
+   "store": "lesson",
+   "seen": "Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot.",
+   "text": "Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot.",
+   "current": {
+    "state": "identical",
+    "text": "Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot."
+   },
+   "flag": "Kept as ours (the owner's brief); no big idea names it.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-R1",
+   "section": "learning-points",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-R1",
+   "store": "lesson",
+   "seen": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+   "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+   "current": {
+    "state": "identical",
+    "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it."
+   },
+   "flag": "Replaced (same id, new meaning). ST-E-006 still cites it with the old meaning (predict from a pattern), and ST-E-003, ST-E-050 now cite it provisionally (they cited the dropped LP-E-P1). The statements unit should settle them.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C16",
+   "section": "learning-points",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C16",
+   "store": "lesson",
+   "seen": "Plants and animals can be sorted into kinds, and kinds into bigger groups, by the features they share.",
+   "text": "Plants and animals can be sorted into kinds, and kinds into bigger groups, by the features they share.",
+   "current": {
+    "state": "identical",
+    "text": "Plants and animals can be sorted into kinds, and kinds into bigger groups, by the features they share."
+   },
+   "flag": "Taught off-screen (a hands-on lesson); no page serves it.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C17",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C17",
+   "store": "lesson",
+   "seen": "People can choose which plants or animals have young, and over many generations this changes what the group looks like, as with red leaf lettuce.",
+   "text": "People can choose which plants or animals have young, and over many generations this changes what the group looks like, as with red leaf lettuce.",
+   "current": {
+    "state": "identical",
+    "text": "People can choose which plants or animals have young, and over many generations this changes what the group looks like, as with red leaf lettuce."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C18",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C18",
+   "store": "lesson",
+   "seen": "Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves.",
+   "text": "Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves.",
+   "current": {
+    "state": "identical",
+    "text": "Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C19",
+   "section": "learning-points",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C19",
+   "store": "lesson",
+   "seen": "Only plants or animals of the same kind can have young that can have young of their own.",
+   "text": "Only plants or animals of the same kind can have young that can have young of their own.",
+   "current": {
+    "state": "identical",
+    "text": "Only plants or animals of the same kind can have young that can have young of their own."
+   },
+   "flag": "Taught off-screen (a hands-on lesson); no page serves it.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C20",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C20",
+   "store": "lesson",
+   "seen": "Two kinds of living things can come from one older kind, their common ancestor, when groups of it live in places that change in different ways.",
+   "text": "Two kinds of living things can come from one older kind, their common ancestor, when groups of it live in places that change in different ways.",
+   "current": {
+    "state": "identical",
+    "text": "Two kinds of living things can come from one older kind, their common ancestor, when groups of it live in places that change in different ways."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C21",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C21",
+   "store": "lesson",
+   "seen": "Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own.",
+   "text": "Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own.",
+   "current": {
+    "state": "identical",
+    "text": "Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C22",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C22",
+   "store": "lesson",
+   "seen": "Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+   "text": "Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+   "current": {
+    "state": "identical",
+    "text": "Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-C23",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-C23",
+   "store": "lesson",
+   "seen": "A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+   "text": "A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+   "current": {
+    "state": "identical",
+    "text": "A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-R2",
+   "section": "learning-points",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "LP-E-R2",
+   "store": "lesson",
+   "seen": "From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+   "text": "From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+   "current": {
+    "state": "identical",
+    "text": "From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to."
+   },
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "LP-E-P1",
+   "section": "learning-points",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-P1",
+   "store": "lesson",
+   "seen": "To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light.",
+   "text": "To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light.",
+   "current": {
+    "state": "identical",
+    "text": "To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light."
+   },
+   "flag": "Dropped; its statements ST-E-003 and ST-E-050 re-pointed to LP-E-R1 provisionally.",
+   "apply": "record",
+   "why": "a record only: the owner approved the DROP of this point (it is in the lesson file's `dropped` list)"
+  },
+  {
+   "id": "PH2-a1-1",
+   "section": "photos",
+   "how": "own answer: keep",
+   "storeRow": "PH2-a1-1",
+   "seen": "Deck er-a1 slide 1 (A1P1 intro): a greenhouse full of yellow flowers (USDA).",
+   "text": "Deck er-a1 slide 1 (A1P1 intro): a greenhouse full of yellow flowers (USDA).",
+   "current": {
+    "state": "not-comparable",
+    "note": "a placement: the photo stays on its slide (028-SQ.md part 2); its alt row is in that deck's section"
+   },
+   "apply": "record",
+   "why": "a placement decision, recorded here"
+  },
+  {
+   "id": "PH2-a4-1",
+   "section": "photos",
+   "how": "own answer: keep",
+   "storeRow": "PH2-a4-1",
+   "seen": "Deck er-a4 slide 1 (A4P1, environments change): white lilies below snowy Mount Rainier (NPS).",
+   "text": "Deck er-a4 slide 1 (A4P1, environments change): white lilies below snowy Mount Rainier (NPS).",
+   "current": {
+    "state": "not-comparable",
+    "note": "a placement: the photo stays on its slide (028-SQ.md part 2); its alt row is in that deck's section"
+   },
+   "apply": "record",
+   "why": "a placement decision, recorded here"
+  },
+  {
+   "id": "PH2-a8-1",
+   "section": "photos",
+   "how": "own answer: keep",
+   "storeRow": "PH2-a8-1",
+   "seen": "Deck er-a8 slide 1 (A8P1 intro): a beaver dam holding back a pond (USFWS).",
+   "text": "Deck er-a8 slide 1 (A8P1 intro): a beaver dam holding back a pond (USFWS).",
+   "current": {
+    "state": "not-comparable",
+    "note": "a placement: the photo stays on its slide (028-SQ.md part 2); its alt row is in that deck's section"
+   },
+   "apply": "record",
+   "why": "a placement decision, recorded here"
+  },
+  {
+   "id": "PH2-a9-1",
+   "section": "photos",
+   "how": "own answer: keep",
+   "storeRow": "PH2-a9-1",
+   "seen": "Deck er-a9 slide 1 (A9P1, predators and prey): a red-tailed hawk in flight (USFWS).",
+   "text": "Deck er-a9 slide 1 (A9P1, predators and prey): a red-tailed hawk in flight (USFWS).",
+   "current": {
+    "state": "not-comparable",
+    "note": "a placement: the photo stays on its slide (028-SQ.md part 2); its alt row is in that deck's section"
+   },
+   "apply": "record",
+   "why": "a placement decision, recorded here"
+  },
+  {
+   "id": "card:shade-and-sun",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-shade-and-sun-title",
+   "store": "wording",
+   "seen": "Plants for shade and plants for sun",
+   "text": "Plants for shade and plants for sun",
+   "current": {
+    "state": "identical",
+    "text": "Plants for shade and plants for sun",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:shade-and-sun",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-shade-and-sun-1",
+   "store": "wording",
+   "seen": "Some plants, like the hosta, have big leaves and grow best in shady places.",
+   "text": "Some plants, like the hosta, have big leaves and grow best in shady places.",
+   "current": {
+    "state": "identical",
+    "text": "Some plants, like the hosta, have big leaves and grow best in shady places.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:shade-and-sun",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-shade-and-sun-2",
+   "store": "wording",
+   "seen": "Other plants, like artemisia, have very thin leaves and grow best in sunny places.",
+   "text": "Other plants, like artemisia, have very thin leaves and grow best in sunny places.",
+   "current": {
+    "state": "identical",
+    "text": "Other plants, like artemisia, have very thin leaves and grow best in sunny places.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:passed-down",
+   "section": "cards",
+   "how": "own answer: edit",
+   "storeRow": "W5-evo-passed-down-title",
+   "store": "wording",
+   "seen": "Passed down from parent to young",
+   "text": "Passed down from parent to young",
+   "current": {
+    "state": "identical",
+    "text": "Passed down from parent to young",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "flag": "need-language: the real page names the term (\"Traits that are passed down from parent to offspring are called inherited traits\", A2P4). \"trait\" is one of plan 023's eight words that our words may use only with a gloss, so the card says \"passed down\" instead. If the gloss \"inherited trait\" (section glosses-new) is approved, the first line could read the suggested words (118 characters).",
+   "apply": true
+  },
+  {
+   "id": "card:passed-down",
+   "section": "cards",
+   "how": "own answer: edit",
+   "storeRow": "W5-evo-passed-down-1",
+   "store": "wording",
+   "seen": "Leaf size is passed down from a parent plant to its young.",
+   "text": "Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits.",
+   "current": {
+    "state": "identical",
+    "text": "Leaf size is passed down from a parent plant to its young.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "flag": "need-language: the real page names the term (\"Traits that are passed down from parent to offspring are called inherited traits\", A2P4). \"trait\" is one of plan 023's eight words that our words may use only with a gloss, so the card says \"passed down\" instead. If the gloss \"inherited trait\" (section glosses-new) is approved, the first line could read the suggested words (118 characters).",
+   "apply": true
+  },
+  {
+   "id": "card:passed-down",
+   "section": "cards",
+   "how": "own answer: edit",
+   "storeRow": "W5-evo-passed-down-2",
+   "store": "wording",
+   "seen": "Flower color is passed down from parent to young, too.",
+   "text": "Flower color is passed down from parent to young, too.",
+   "current": {
+    "state": "identical",
+    "text": "Flower color is passed down from parent to young, too.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "flag": "need-language: the real page names the term (\"Traits that are passed down from parent to offspring are called inherited traits\", A2P4). \"trait\" is one of plan 023's eight words that our words may use only with a gloss, so the card says \"passed down\" instead. If the gloss \"inherited trait\" (section glosses-new) is approved, the first line could read the suggested words (118 characters).",
+   "apply": true
+  },
+  {
+   "id": "card:puppies",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-puppies-title",
+   "store": "wording",
+   "seen": "Puppies from one family",
+   "text": "Puppies from one family",
+   "current": {
+    "state": "identical",
+    "text": "Puppies from one family",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:puppies",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-puppies-1",
+   "store": "wording",
+   "seen": "When plants or animals have babies in the real world, the babies do not look exactly the same.",
+   "text": "When plants or animals have babies in the real world, the babies do not look exactly the same.",
+   "current": {
+    "state": "identical",
+    "text": "When plants or animals have babies in the real world, the babies do not look exactly the same.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:puppies",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-puppies-2",
+   "store": "wording",
+   "seen": "Puppies with the same mother and father can look different from each other.",
+   "text": "Puppies with the same mother and father can look different from each other.",
+   "current": {
+    "state": "identical",
+    "text": "Puppies with the same mother and father can look different from each other.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:red-lettuce",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-red-lettuce-title",
+   "store": "wording",
+   "seen": "How red lettuce was made",
+   "text": "How red lettuce was made",
+   "current": {
+    "state": "identical",
+    "text": "How red lettuce was made",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:red-lettuce",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-red-lettuce-1",
+   "store": "wording",
+   "seen": "Imagine a farmer who liked red lettuce. Each time a lettuce plant was red, he saved its seeds and grew them.",
+   "text": "Imagine a farmer who liked red lettuce. Each time a lettuce plant was red, he saved its seeds and grew them.",
+   "current": {
+    "state": "identical",
+    "text": "Imagine a farmer who liked red lettuce. Each time a lettuce plant was red, he saved its seeds and grew them.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:red-lettuce",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-red-lettuce-2",
+   "store": "wording",
+   "seen": "This is how red leaf lettuce was bred.",
+   "text": "This is how red leaf lettuce was bred.",
+   "current": {
+    "state": "identical",
+    "text": "This is how red leaf lettuce was bred.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:cactus-flytrap",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-cactus-flytrap-title",
+   "store": "wording",
+   "seen": "Leaves for dry places and wet places",
+   "text": "Leaves for dry places and wet places",
+   "current": {
+    "state": "identical",
+    "text": "Leaves for dry places and wet places",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:cactus-flytrap",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-cactus-flytrap-1",
+   "store": "wording",
+   "seen": "A cactus lives in the sunny, dry desert. Its leaves are spines that keep it from losing water.",
+   "text": "A cactus lives in the sunny, dry desert. Its leaves are spines that keep it from losing water.",
+   "current": {
+    "state": "identical",
+    "text": "A cactus lives in the sunny, dry desert. Its leaves are spines that keep it from losing water.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:cactus-flytrap",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-cactus-flytrap-2",
+   "store": "wording",
+   "seen": "A Venus flytrap lives in swamps with lots of bugs. Its leaves close when a bug lands on them.",
+   "text": "A Venus flytrap lives in swamps with lots of bugs. Its leaves close when a bug lands on them.",
+   "current": {
+    "state": "identical",
+    "text": "A Venus flytrap lives in swamps with lots of bugs. Its leaves close when a bug lands on them.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:deep-wide-roots",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-deep-wide-roots-title",
+   "store": "wording",
+   "seen": "Deep roots and wide roots",
+   "text": "Deep roots and wide roots",
+   "current": {
+    "state": "identical",
+    "text": "Deep roots and wide roots",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:deep-wide-roots",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-deep-wide-roots-1",
+   "store": "wording",
+   "seen": "Plants in dry places, like the desert, often have deep roots that reach far down for water.",
+   "text": "Plants in dry places, like the desert, often have deep roots that reach far down for water.",
+   "current": {
+    "state": "identical",
+    "text": "Plants in dry places, like the desert, often have deep roots that reach far down for water.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:deep-wide-roots",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-deep-wide-roots-2",
+   "store": "wording",
+   "seen": "Plants in wet places, like swamps, often have shallow roots that spread out.",
+   "text": "Plants in wet places, like swamps, often have shallow roots that spread out.",
+   "current": {
+    "state": "identical",
+    "text": "Plants in wet places, like swamps, often have shallow roots that spread out.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:darwins-finches",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-darwins-finches-title",
+   "store": "wording",
+   "seen": "Darwin's finches",
+   "text": "Darwin's finches",
+   "current": {
+    "state": "identical",
+    "text": "Darwin's finches",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:darwins-finches",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-darwins-finches-1",
+   "store": "wording",
+   "seen": "Charles Darwin saw birds called finches on different islands. Their beaks had different shapes.",
+   "text": "Charles Darwin saw birds called finches on different islands. Their beaks had different shapes.",
+   "current": {
+    "state": "identical",
+    "text": "Charles Darwin saw birds called finches on different islands. Their beaks had different shapes.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:darwins-finches",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-darwins-finches-2",
+   "store": "wording",
+   "seen": "Birds with beaks that fit the food on their island lived longer, had babies and passed on their beak shape.",
+   "text": "Birds with beaks that fit the food on their island lived longer, had babies and passed on their beak shape.",
+   "current": {
+    "state": "identical",
+    "text": "Birds with beaks that fit the food on their island lived longer, had babies and passed on their beak shape.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:slow-and-fast",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-slow-and-fast-title",
+   "store": "wording",
+   "seen": "Slow changes and fast changes",
+   "text": "Slow changes and fast changes",
+   "current": {
+    "state": "identical",
+    "text": "Slow changes and fast changes",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:slow-and-fast",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-slow-and-fast-1",
+   "store": "wording",
+   "seen": "Deserts and mountains can take millions of years to form.",
+   "text": "Deserts and mountains can take millions of years to form.",
+   "current": {
+    "state": "identical",
+    "text": "Deserts and mountains can take millions of years to form.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:slow-and-fast",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-slow-and-fast-2",
+   "store": "wording",
+   "seen": "Other changes are quick, like a river flooding after heavy rain, or people building a dam.",
+   "text": "Other changes are quick, like a river flooding after heavy rain, or people building a dam.",
+   "current": {
+    "state": "identical",
+    "text": "Other changes are quick, like a river flooding after heavy rain, or people building a dam.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:dinosaurs",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-dinosaurs-title",
+   "store": "wording",
+   "seen": "When the dinosaurs died out",
+   "text": "When the dinosaurs died out",
+   "current": {
+    "state": "identical",
+    "text": "When the dinosaurs died out",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:dinosaurs",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-dinosaurs-1",
+   "store": "wording",
+   "seen": "Scientists believe that a long time ago, a giant meteor hit the Earth.",
+   "text": "Scientists believe that a long time ago, a giant meteor hit the Earth.",
+   "current": {
+    "state": "identical",
+    "text": "Scientists believe that a long time ago, a giant meteor hit the Earth.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:dinosaurs",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-dinosaurs-2",
+   "store": "wording",
+   "seen": "The Earth changed too quickly, and the dinosaurs could not live after the meteor.",
+   "text": "The Earth changed too quickly, and the dinosaurs could not live after the meteor.",
+   "current": {
+    "state": "identical",
+    "text": "The Earth changed too quickly, and the dinosaurs could not live after the meteor.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:elephants-manatees",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-elephants-manatees-title",
+   "store": "wording",
+   "seen": "Elephants and manatees are related",
+   "text": "Elephants and manatees are related",
+   "current": {
+    "state": "identical",
+    "text": "Elephants and manatees are related",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:elephants-manatees",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-elephants-manatees-1",
+   "store": "wording",
+   "seen": "Did you know that elephants and manatees are related? They share a common ancestor that lived on land.",
+   "text": "Did you know that elephants and manatees are related? They share a common ancestor that lived on land.",
+   "current": {
+    "state": "identical",
+    "text": "Did you know that elephants and manatees are related? They share a common ancestor that lived on land.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:elephants-manatees",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-elephants-manatees-2",
+   "store": "wording",
+   "seen": "Manatees even have toenails on their flippers!",
+   "text": "Manatees even have toenails on their flippers!",
+   "current": {
+    "state": "identical",
+    "text": "Manatees even have toenails on their flippers!",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:living-nonliving",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-living-nonliving-title",
+   "store": "wording",
+   "seen": "Living and nonliving parts",
+   "text": "Living and nonliving parts",
+   "current": {
+    "state": "identical",
+    "text": "Living and nonliving parts",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:living-nonliving",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-living-nonliving-1",
+   "store": "wording",
+   "seen": "A place has living parts, like plants and animals, and nonliving parts, like water and sun.",
+   "text": "A place has living parts, like plants and animals, and nonliving parts, like water and sun.",
+   "current": {
+    "state": "identical",
+    "text": "A place has living parts, like plants and animals, and nonliving parts, like water and sun.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:living-nonliving",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-living-nonliving-2",
+   "store": "wording",
+   "seen": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+   "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+   "current": {
+    "state": "identical",
+    "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:why-dams",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-why-dams-title",
+   "store": "wording",
+   "seen": "Why people build dams",
+   "text": "Why people build dams",
+   "current": {
+    "state": "identical",
+    "text": "Why people build dams",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:why-dams",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-why-dams-1",
+   "store": "wording",
+   "seen": "People build dams across rivers for many reasons. For example, a dam can be used to get power from the water.",
+   "text": "People build dams across rivers for many reasons. For example, a dam can be used to get power from the water.",
+   "current": {
+    "state": "identical",
+    "text": "People build dams across rivers for many reasons. For example, a dam can be used to get power from the water.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:why-dams",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-why-dams-2",
+   "store": "wording",
+   "seen": "Sometimes dams do more harm than good to a place, and they are removed.",
+   "text": "Sometimes dams do more harm than good to a place, and they are removed.",
+   "current": {
+    "state": "identical",
+    "text": "Sometimes dams do more harm than good to a place, and they are removed.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:food-energy",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-food-energy-title",
+   "store": "wording",
+   "seen": "Food and energy",
+   "text": "Food and energy",
+   "current": {
+    "state": "identical",
+    "text": "Food and energy",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:food-energy",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-food-energy-1",
+   "store": "wording",
+   "seen": "Grass uses energy from the sun to make its own food.",
+   "text": "Grass uses energy from the sun to make its own food.",
+   "current": {
+    "state": "identical",
+    "text": "Grass uses energy from the sun to make its own food.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:food-energy",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-food-energy-2",
+   "store": "wording",
+   "seen": "Rabbits get energy by eating grass. Hawks get energy by eating rabbits.",
+   "text": "Rabbits get energy by eating grass. Hawks get energy by eating rabbits.",
+   "current": {
+    "state": "identical",
+    "text": "Rabbits get energy by eating grass. Hawks get energy by eating rabbits.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:food-energy",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-food-energy-3",
+   "store": "wording",
+   "seen": "Real places also have mushrooms and worms that break down dead plants and animals.",
+   "text": "Real places also have mushrooms and worms that break down dead plants and animals.",
+   "current": {
+    "state": "identical",
+    "text": "Real places also have mushrooms and worms that break down dead plants and animals.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:camouflage",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-camouflage-title",
+   "store": "wording",
+   "seen": "Hiding by blending in",
+   "text": "Hiding by blending in",
+   "current": {
+    "state": "identical",
+    "text": "Hiding by blending in",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:camouflage",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-camouflage-1",
+   "store": "wording",
+   "seen": "Fur or skin that helps an animal blend in with its surroundings is called camouflage.",
+   "text": "Fur or skin that helps an animal blend in with its surroundings is called camouflage.",
+   "current": {
+    "state": "identical",
+    "text": "Fur or skin that helps an animal blend in with its surroundings is called camouflage.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:camouflage",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W5-evo-camouflage-2",
+   "store": "wording",
+   "seen": "Rabbits also stay safe with good hearing, small holes to hide in and fast running.",
+   "text": "Rabbits also stay safe with good hearing, small holes to hide in and fast running.",
+   "current": {
+    "state": "identical",
+    "text": "Rabbits also stay safe with good hearing, small holes to hide in and fast running.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "card:more-eaten-than-hunters",
+   "section": "cards",
+   "how": "own answer: approve",
+   "storeRow": "W5-evo-more-eaten-than-hunters-title",
+   "store": "wording",
+   "seen": "Many more rabbits than hunters",
+   "text": "Many more rabbits than hunters",
+   "current": {
+    "state": "identical",
+    "text": "Many more rabbits than hunters",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "flag": "real-text conflict: the card says \"balanced ecosystems\", the real term (A10P2, A10P8, te:E:5932). Our ST-E-047 (FALSE) is \"A field keeps itself in balance, so no kind of animal there dies out.\" Read together a student might take the card as backing ST-E-047. \"ecosystems\" also has no gloss yet (see glosses-new).",
+   "apply": true
+  },
+  {
+   "id": "card:more-eaten-than-hunters",
+   "section": "cards",
+   "how": "own answer: approve",
+   "storeRow": "W5-evo-more-eaten-than-hunters-1",
+   "store": "wording",
+   "seen": "In most balanced ecosystems, there are many more animals that get eaten than animals that hunt.",
+   "text": "In most balanced ecosystems, there are many more animals that get eaten than animals that hunt.",
+   "current": {
+    "state": "identical",
+    "text": "In most balanced ecosystems, there are many more animals that get eaten than animals that hunt.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "flag": "real-text conflict: the card says \"balanced ecosystems\", the real term (A10P2, A10P8, te:E:5932). Our ST-E-047 (FALSE) is \"A field keeps itself in balance, so no kind of animal there dies out.\" Read together a student might take the card as backing ST-E-047. \"ecosystems\" also has no gloss yet (see glosses-new).",
+   "apply": true
+  },
+  {
+   "id": "card:more-eaten-than-hunters",
+   "section": "cards",
+   "how": "own answer: approve",
+   "storeRow": "W5-evo-more-eaten-than-hunters-2",
+   "store": "wording",
+   "seen": "When a new kind of hunter moves in, the hunters already there may have trouble finding food.",
+   "text": "When a new kind of hunter moves in, the hunters already there may have trouble finding food.",
+   "current": {
+    "state": "identical",
+    "text": "When a new kind of hunter moves in, the hunters already there may have trouble finding food.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "flag": "real-text conflict: the card says \"balanced ecosystems\", the real term (A10P2, A10P8, te:E:5932). Our ST-E-047 (FALSE) is \"A field keeps itself in balance, so no kind of animal there dies out.\" Read together a student might take the card as backing ST-E-047. \"ecosystems\" also has no gloss yet (see glosses-new).",
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-title",
+   "store": "wording",
+   "seen": "About this model",
+   "text": "About this model",
+   "current": {
+    "state": "identical",
+    "text": "About this model",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-intro",
+   "store": "wording",
+   "seen": "These models show plants and animals in a field. Some things are left out or made simple:",
+   "text": "These models show plants and animals in a field. Some things are left out or made simple:",
+   "current": {
+    "state": "identical",
+    "text": "These models show plants and animals in a field. Some things are left out or made simple:",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-no-decomposers",
+   "store": "wording",
+   "seen": "No mushrooms or worms break down the dead plants and animals.",
+   "text": "No mushrooms or worms break down the dead plants and animals.",
+   "current": {
+    "state": "identical",
+    "text": "No mushrooms or worms break down the dead plants and animals.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-one-parent",
+   "store": "wording",
+   "seen": "A plant here needs only one parent to make seeds.",
+   "text": "A plant here needs only one parent to make seeds.",
+   "current": {
+    "state": "identical",
+    "text": "A plant here needs only one parent to make seeds.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-leaf-size",
+   "store": "wording",
+   "seen": "Leaf size means how big the leaves are, not how many leaves a plant has.",
+   "text": "Leaf size means how big the leaves are, not how many leaves a plant has.",
+   "current": {
+    "state": "identical",
+    "text": "Leaf size means how big the leaves are, not how many leaves a plant has.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-few-left",
+   "store": "wording",
+   "seen": "When only about three rabbits, hawks or foxes are left, that kind dies out.",
+   "text": "When only about three rabbits, hawks or foxes are left, that kind dies out.",
+   "current": {
+    "state": "identical",
+    "text": "When only about three rabbits, hawks or foxes are left, that kind dies out.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "note:about-model",
+   "section": "cards",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W6-evo-chance",
+   "store": "wording",
+   "seen": "Chance plays a part, so two runs can turn out differently.",
+   "text": "Chance plays a part, so two runs can turn out differently.",
+   "current": {
+    "state": "identical",
+    "text": "Chance plays a part, so two runs can turn out differently.",
+    "note": "the card as shown: byte-identical to the rows joined (title + \". \" + lines)"
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:inherited-trait",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-inherited-trait",
+   "store": "glosses",
+   "seen": "Inherited trait: a feature, like leaf size, that is passed down from a parent to its young.",
+   "text": "Inherited trait: a feature, like leaf size, that is passed down from a parent to its young.",
+   "current": {
+    "state": "identical",
+    "text": "Inherited trait: a feature, like leaf size, that is passed down from a parent to its young."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:variation",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-variation",
+   "store": "glosses",
+   "seen": "Variation: the differences between living things of one kind, like young that do not look just like their parents.",
+   "text": "Variation: the differences between living things of one kind, like young that do not look just like their parents.",
+   "current": {
+    "state": "identical",
+    "text": "Variation: the differences between living things of one kind, like young that do not look just like their parents."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:adaptation",
+   "section": "glosses-new",
+   "how": "own answer: approve",
+   "storeRow": "GL-E-adaptation",
+   "store": "glosses",
+   "seen": "Adaptation: a trait that a kind of plant or animal has that helps it live in its place, like the spines of a cactus.",
+   "text": "Adaptation: a trait that a kind of plant or animal has that helps it live in its place, like the spines of a cactus.",
+   "current": {
+    "state": "identical",
+    "text": "Adaptation: a trait that a kind of plant or animal has that helps it live in its place, like the spines of a cactus."
+   },
+   "flag": "DEC-bg8: defined as a trait of a kind of plant or animal, never one plant changing. Check this is the sense you want students to carry.",
+   "apply": true
+  },
+  {
+   "id": "gloss:ecosystem",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-ecosystem",
+   "store": "glosses",
+   "seen": "Ecosystem: a place where plants and animals live together, with nonliving parts like sun, rain and water.",
+   "text": "Ecosystem: a place where plants and animals live together, with nonliving parts like sun, rain and water.",
+   "current": {
+    "state": "identical",
+    "text": "Ecosystem: a place where plants and animals live together, with nonliving parts like sun, rain and water."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:competition",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-competition",
+   "store": "glosses",
+   "seen": "Competition: when living things need the same food and there is not enough for all of them.",
+   "text": "Competition: when living things need the same food and there is not enough for all of them.",
+   "current": {
+    "state": "identical",
+    "text": "Competition: when living things need the same food and there is not enough for all of them."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:producer",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-producer",
+   "store": "glosses",
+   "seen": "Producer: a living thing, like grass, that makes its own food using energy from the sun.",
+   "text": "Producer: a living thing, like grass, that makes its own food using energy from the sun.",
+   "current": {
+    "state": "identical",
+    "text": "Producer: a living thing, like grass, that makes its own food using energy from the sun."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:consumer",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-consumer",
+   "store": "glosses",
+   "seen": "Consumer: an animal, like a rabbit or a hawk, that eats other living things for energy.",
+   "text": "Consumer: an animal, like a rabbit or a hawk, that eats other living things for energy.",
+   "current": {
+    "state": "identical",
+    "text": "Consumer: an animal, like a rabbit or a hawk, that eats other living things for energy."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:camouflage",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-camouflage",
+   "store": "glosses",
+   "seen": "Camouflage: fur or skin that helps an animal blend in with its place, like a white rabbit on snow.",
+   "text": "Camouflage: fur or skin that helps an animal blend in with its place, like a white rabbit on snow.",
+   "current": {
+    "state": "identical",
+    "text": "Camouflage: fur or skin that helps an animal blend in with its place, like a white rabbit on snow."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:natural-selection",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-natural-selection",
+   "store": "glosses",
+   "seen": "Natural selection: living things with a helpful trait live through a change and have more young, so the trait spreads.",
+   "text": "Natural selection: living things with a helpful trait live through a change and have more young, so the trait spreads.",
+   "current": {
+    "state": "identical",
+    "text": "Natural selection: living things with a helpful trait live through a change and have more young, so the trait spreads."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:common-ancestor",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-common-ancestor",
+   "store": "glosses",
+   "seen": "Common ancestor: an older kind of living thing that two newer kinds both came from.",
+   "text": "Common ancestor: an older kind of living thing that two newer kinds both came from.",
+   "current": {
+    "state": "identical",
+    "text": "Common ancestor: an older kind of living thing that two newer kinds both came from."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:extinction",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-extinction",
+   "store": "glosses",
+   "seen": "Extinction: when a kind of plant or animal dies out, so that none of that kind is left.",
+   "text": "Extinction: when a kind of plant or animal dies out, so that none of that kind is left.",
+   "current": {
+    "state": "identical",
+    "text": "Extinction: when a kind of plant or animal dies out, so that none of that kind is left."
+   },
+   "apply": true
+  },
+  {
+   "id": "gloss:hypothesis",
+   "section": "glosses-new",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "GL-E-hypothesis",
+   "store": "glosses",
+   "seen": "Hypothesis: a guess about how the world works, which you can test.",
+   "text": "Hypothesis: a guess about how the world works, which you can test.",
+   "current": {
+    "state": "identical",
+    "text": "Hypothesis: a guess about how the world works, which you can test."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-first-run",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-first-run",
+   "store": "wording",
+   "seen": "Press Play to start the model. Then watch what happens.",
+   "text": "Press Play to start the model. Then watch what happens.",
+   "current": {
+    "state": "identical",
+    "text": "Press Play to start the model. Then watch what happens."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-question",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-question",
+   "store": "wording",
+   "seen": "What do you want to find out? Write your question at the top.",
+   "text": "What do you want to find out? Write your question at the top.",
+   "current": {
+    "state": "identical",
+    "text": "What do you want to find out? Write your question at the top."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-revisit",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-revisit",
+   "store": "wording",
+   "seen": "Look at your last run. What do you think now about this idea?",
+   "text": "Look at your last run. What do you think now about this idea?",
+   "current": {
+    "state": "identical",
+    "text": "Look at your last run. What do you think now about this idea?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-suggest",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-suggest",
+   "store": "wording",
+   "seen": "Try one more run to test your answer. Change one thing, then watch what happens.",
+   "text": "Try one more run to test your answer. Change one thing, then watch what happens.",
+   "current": {
+    "state": "identical",
+    "text": "Try one more run to test your answer. Change one thing, then watch what happens."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-display",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-display",
+   "store": "wording",
+   "seen": "Press the graph button to see how the numbers changed in your run.",
+   "text": "Press the graph button to see how the numbers changed in your run.",
+   "current": {
+    "state": "identical",
+    "text": "Press the graph button to see how the numbers changed in your run."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-control-mountains",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-control-mountains",
+   "store": "wording",
+   "seen": "Try a new mountain height. Then run the model again.",
+   "text": "Try a new mountain height. Then run the model again.",
+   "current": {
+    "state": "identical",
+    "text": "Try a new mountain height. Then run the model again."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-control-steer",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-control-steer",
+   "store": "wording",
+   "seen": "Press the arrow buttons to move the rabbit.",
+   "text": "Press the arrow buttons to move the rabbit.",
+   "current": {
+    "state": "identical",
+    "text": "Press the arrow buttons to move the rabbit."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-control-rain",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-control-rain",
+   "store": "wording",
+   "seen": "Try a different amount of rain. Then run the model again.",
+   "text": "Try a different amount of rain. Then run the model again.",
+   "current": {
+    "state": "identical",
+    "text": "Try a different amount of rain. Then run the model again."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-control-dam-build",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-control-dam-build",
+   "store": "wording",
+   "seen": "Try building the dam. Then run the model again.",
+   "text": "Try building the dam. Then run the model again.",
+   "current": {
+    "state": "identical",
+    "text": "Try building the dam. Then run the model again."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-control-dam-remove",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-control-dam-remove",
+   "store": "wording",
+   "seen": "Try taking the dam away. Then run the model again.",
+   "text": "Try taking the dam away. Then run the model again.",
+   "current": {
+    "state": "identical",
+    "text": "Try taking the dam away. Then run the model again."
+   },
+   "apply": true
+  },
+  {
+   "id": "W17-control-remove",
+   "section": "nudges",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W17-control-remove",
+   "store": "wording",
+   "seen": "Try taking away one kind of living thing. Then run the model again.",
+   "text": "Try taking away one kind of living thing. Then run the model again.",
+   "current": {
+    "state": "identical",
+    "text": "Try taking away one kind of living thing. Then run the model again."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-CQ-bring-here",
+   "section": "small-words",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CQ-bring-here",
+   "store": "wording",
+   "seen": "Bring here",
+   "text": "Bring here",
+   "current": {
+    "state": "identical",
+    "text": "Bring here"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-paused",
+   "section": "small-words",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-paused",
+   "store": "record",
+   "seen": "Paused",
+   "text": "Paused",
+   "current": {
+    "state": "identical",
+    "text": "Paused"
+   },
+   "apply": "record",
+   "why": "a literal of apps/activity/src/features/saved-runs.ts (SAVED_RUNS_WORDS.paused), no store row; recorded here"
+  },
+  {
+   "id": "AP-ST-E-038",
+   "section": "ap-concord-wordings",
+   "how": "inherited: section approve-unflagged; the owner in chat after round 2 (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 3, on ST-E-038's short/tall words against the charts' Small/Medium/Big): \"Make it match the legend/provided text to avoid confusion.\" The words are the model's chart labels (LEGEND_038 in scripts/er-028-approved-set.mjs), as the owner's own edit of ST-E-040 uses them (\"small and medium grass\")",
+   "storeRow": "ST-E-038",
+   "store": "statements",
+   "seen": "In the model, a short grass plant changes into tall grass when the water in the ground changes.",
+   "text": "In the model, a small grass plant changes into big grass when the water in the ground changes.",
+   "current": {
+    "state": "identical",
+    "text": "In the model, a short grass plant changes into tall grass when the water in the ground changes."
+   },
+   "apply": true
+  },
+  {
+   "id": "AP-ST-E-040",
+   "section": "ap-concord-wordings",
+   "how": "own answer: edit",
+   "storeRow": "ST-E-040",
+   "store": "statements",
+   "seen": "When the water comes back, short and medium grass grow below the dam again.",
+   "text": "When the water comes back, small and medium grass grow below the dam again.",
+   "current": {
+    "state": "identical",
+    "text": "When the water comes back, short and medium grass grow below the dam again."
+   },
+   "flag": "The charts say Small/Medium/Big; the statement says short and medium.",
+   "apply": true
+  },
+  {
+   "id": "AP-ST-E-010",
+   "section": "ap-concord-wordings",
+   "how": "own answer: approve",
+   "storeRow": "ST-E-010",
+   "store": "statements",
+   "seen": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop.",
+   "text": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop.",
+   "current": {
+    "state": "identical",
+    "text": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop."
+   },
+   "flag": "Kept your edit, not the real page's wording, because \"before winter\" is false in the model.",
+   "apply": true
+  },
+  {
+   "id": "AP-ST-E-051",
+   "section": "ap-st-e-051",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "ST-E-051",
+   "store": "statements",
+   "seen": "The plants in this field live through the winter and make flowers again the next year.",
+   "text": "The plants in this field live through the winter and make flowers again the next year.",
+   "current": {
+    "state": "identical",
+    "text": "The plants in this field live through the winter and make flowers again the next year."
+   },
+   "apply": true
+  },
+  {
+   "id": "AP-MC-E-plants-come-back",
+   "section": "ap-st-e-051",
+   "how": "own answer: approve",
+   "storeRow": "MC-E-plants-come-back",
+   "store": "misconceptions",
+   "seen": "A plant that is gone in winter is the same plant that comes back and flowers the next year (our wording)",
+   "text": "A plant that is gone in winter is the same plant that comes back and flowers the next year (our wording)",
+   "current": {
+    "state": "identical",
+    "text": "A plant that is gone in winter is the same plant that comes back and flowers the next year (our wording)"
+   },
+   "flag": "New, drafted by unit AP.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-graphs.mjs copies each node whole into the shared generated docs/pedagogy/store/misconceptions.json, and no runtime code reads a node's status"
+  },
+  {
+   "id": "AP-CL-ST-E-051",
+   "section": "ap-st-e-051",
+   "how": "own answer: approve",
+   "storeRow": "CL-ST-E-051",
+   "store": "claims",
+   "seen": "The plants of one year live through the winter and flower again the next year (the misconception). (FALSE in the model)",
+   "text": "The plants of one year live through the winter and flower again the next year (the misconception). (FALSE in the model)",
+   "current": {
+    "state": "identical",
+    "text": "The plants of one year live through the winter and flower again the next year (the misconception). (FALSE in the model)"
+   },
+   "flag": "New, drafted by unit AP.",
+   "apply": true
+  },
+  {
+   "id": "AP-TR-E-07",
+   "section": "ap-st-e-051",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "TR-E-07",
+   "store": "triads",
+   "seen": "target: ST-E-010 | against: ST-E-051 | beside: ST-E-011",
+   "text": "target: ST-E-010 | against: ST-E-051 | beside: ST-E-011",
+   "current": {
+    "state": "identical",
+    "text": "target: ST-E-010 | against: ST-E-051 | beside: ST-E-011"
+   },
+   "apply": true
+  },
+  {
+   "id": "AP-GAP-E-02",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "GAP-E-02",
+   "store": "gaps",
+   "seen": "Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).",
+   "text": "Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).",
+   "current": {
+    "state": "identical",
+    "text": "Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements)."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": true
+  },
+  {
+   "id": "AP-LP-E-C5",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C5",
+   "store": "lesson",
+   "seen": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+   "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+   "current": {
+    "state": "identical",
+    "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-LP-E-C6",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C6",
+   "store": "lesson",
+   "seen": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+   "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+   "current": {
+    "state": "identical",
+    "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-LP-E-C9",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C9",
+   "store": "lesson",
+   "seen": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+   "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+   "current": {
+    "state": "identical",
+    "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-LP-E-C11",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C11",
+   "store": "lesson",
+   "seen": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+   "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+   "current": {
+    "state": "identical",
+    "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-LP-E-C14",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-C14",
+   "store": "lesson",
+   "seen": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+   "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+   "current": {
+    "state": "identical",
+    "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-LP-E-R1",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LP-E-R1",
+   "store": "lesson",
+   "seen": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+   "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+   "current": {
+    "state": "identical",
+    "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it."
+   },
+   "flag": "Changed since you approved it; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-LESSON-pages",
+   "section": "ap-changed-since-approval",
+   "how": "own answer: approve",
+   "storeRow": "LESSON-pages",
+   "store": "record",
+   "seen": "Accept the lesson file's 21 page entries (each page's inquiry type and reason, learning points and background).",
+   "text": "Accept the lesson file's 21 page entries (each page's inquiry type and reason, learning points and background).",
+   "current": {
+    "state": "identical",
+    "text": "Accept the lesson file's 21 page entries (each page's inquiry type and reason, learning points and background)."
+   },
+   "flag": "Content changed; left proposed.",
+   "apply": "record",
+   "why": "a record only, as round 1's misconception nodes: scripts/pedagogy-lesson.mjs copies the authored lesson whole into the shared generated docs/pedagogy/store/lesson.json, and no student-facing member reads a page entry's or a learning point's approval"
+  },
+  {
+   "id": "AP-CL-ST-E-021",
+   "section": "ap-cannot-apply",
+   "how": "own answer: approve",
+   "storeRow": "CL-ST-E-021",
+   "store": "claims",
+   "seen": "Plants last when the mountains rise slowly and die out when they rise fast. (TRUE in the model)",
+   "text": "Plants last when the mountains rise slowly and die out when they rise fast. (TRUE in the model)",
+   "current": {
+    "state": "identical",
+    "text": "Plants last when the mountains rise slowly and die out when they rise fast. (TRUE in the model)"
+   },
+   "flag": "Needs new work: a \"how fast the mountains rose\" reader.",
+   "apply": true
+  },
+  {
+   "id": "AP-a10p8-ordered",
+   "section": "ap-a10p8-call",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "a10p8-ordered",
+   "store": "record",
+   "seen": "Page a10p8 \"The fox experiment\" is an ordered page with activity 10's question; only a10p9 \"Your own experiment\" is an open page.",
+   "text": "Page a10p8 \"The fox experiment\" is an ordered page with activity 10's question; only a10p9 \"Your own experiment\" is an open page.",
+   "current": {
+    "state": "identical",
+    "text": "Page a10p8 \"The fox experiment\" is an ordered page with activity 10's question; only a10p9 \"Your own experiment\" is an open page."
+   },
+   "apply": "record",
+   "why": "a structure call already built by unit AP (the page table); recorded here"
+  },
+  {
+   "id": "PIC2-a2-1",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-1-alt",
+   "store": "wording",
+   "seen": "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds.",
+   "text": "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds.",
+   "current": {
+    "state": "identical",
+    "text": "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds.",
+    "note": "slide a2-1: /context/evolution-readiness/a2-1.jpg byte-identical to the picture the owner saw (sha1 8cfede5bb8)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a2-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a2-3-alt",
+   "store": "wording",
+   "seen": "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.",
+   "text": "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.",
+   "current": {
+    "state": "identical",
+    "text": "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.",
+    "note": "slide a2-3: /context/evolution-readiness/a2-3.jpg byte-identical to the picture the owner saw (sha1 92cc0d8a5e)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a3-2",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-2-alt",
+   "store": "wording",
+   "seen": "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.",
+   "text": "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.",
+   "current": {
+    "state": "identical",
+    "text": "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.",
+    "note": "slide a3-2: /context/evolution-readiness/a2-3.jpg byte-identical to the picture the owner saw (sha1 92cc0d8a5e)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a3-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a3-3-alt",
+   "store": "wording",
+   "seen": "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.",
+   "text": "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.",
+   "current": {
+    "state": "identical",
+    "text": "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.",
+    "note": "slide a3-3: /context/evolution-readiness/a3-3.jpg byte-identical to the picture the owner saw (sha1 aa80cc2775)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a4-2",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a4-2-alt",
+   "store": "wording",
+   "seen": "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.",
+   "text": "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.",
+   "current": {
+    "state": "identical",
+    "text": "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.",
+    "note": "slide a4-2: /context/evolution-readiness/a4-2.jpg byte-identical to the picture the owner saw (sha1 016f292bf5)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a5-1",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-1-alt",
+   "store": "wording",
+   "seen": "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle.",
+   "text": "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle.",
+   "current": {
+    "state": "identical",
+    "text": "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle.",
+    "note": "slide a5-1: /context/evolution-readiness/a5-1.jpg byte-identical to the picture the owner saw (sha1 48a9e168f1)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a5-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a5-3-alt",
+   "store": "wording",
+   "seen": "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right.",
+   "text": "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right.",
+   "current": {
+    "state": "identical",
+    "text": "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right.",
+    "note": "slide a5-3: /context/evolution-readiness/a5-3.jpg byte-identical to the picture the owner saw (sha1 6a25d8c453)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a6-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a6-3-alt",
+   "store": "wording",
+   "seen": "A green field of grass with six white rabbits. One rabbit has a red ring around it.",
+   "text": "A green field of grass with six white rabbits. One rabbit has a red ring around it.",
+   "current": {
+    "state": "identical",
+    "text": "A green field of grass with six white rabbits. One rabbit has a red ring around it.",
+    "note": "slide a6-3: /context/evolution-readiness/a6-3.jpg byte-identical to the picture the owner saw (sha1 321d474352)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a7-1",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-1-alt",
+   "store": "wording",
+   "seen": "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.",
+   "text": "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.",
+   "current": {
+    "state": "identical",
+    "text": "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.",
+    "note": "slide a7-1: /context/evolution-readiness/a7-1.jpg byte-identical to the picture the owner saw (sha1 a5b3e6a9cb)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a7-2",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-2-alt",
+   "store": "wording",
+   "seen": "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field.",
+   "text": "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field.",
+   "current": {
+    "state": "identical",
+    "text": "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field.",
+    "note": "slide a7-2: /context/evolution-readiness/a7-2-toolbar.jpg + /context/evolution-readiness/a7-2-field.jpg byte-identical to the picture the owner saw (sha1 8512818591, f68f0cf793)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a7-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-3-alt",
+   "store": "wording",
+   "seen": "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.",
+   "text": "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.",
+   "current": {
+    "state": "identical",
+    "text": "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.",
+    "note": "slide a7-3: /context/evolution-readiness/a7-3.jpg byte-identical to the picture the owner saw (sha1 c1b0923ed4)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a7-4",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a7-4-alt",
+   "store": "wording",
+   "seen": "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses.",
+   "text": "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses.",
+   "current": {
+    "state": "identical",
+    "text": "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses.",
+    "note": "slide a7-4: /context/evolution-readiness/a7-4.jpg byte-identical to the picture the owner saw (sha1 9b88dba196)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a8-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a8-3-alt",
+   "store": "wording",
+   "seen": "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.",
+   "text": "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.",
+   "current": {
+    "state": "identical",
+    "text": "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.",
+    "note": "slide a8-3: /context/evolution-readiness/a8-3.jpg byte-identical to the picture the owner saw (sha1 9bd2bbd437)"
+   },
+   "apply": true
+  },
+  {
+   "id": "PIC2-a10-3",
+   "section": "stills-2",
+   "how": "inherited: section approve-unflagged",
+   "storeRow": "W-CX-a10-3-alt",
+   "store": "wording",
+   "seen": "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.",
+   "text": "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.",
+   "current": {
+    "state": "identical",
+    "text": "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.",
+    "note": "slide a10-3: /context/evolution-readiness/a10-3.jpg byte-identical to the picture the owner saw (sha1 ac786c6363)"
+   },
+   "apply": true
+  }
+ ],
+ "notApproved": [
+  {
+   "id": "a2-1-picture",
+   "section": "er-a2",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a2-3-picture",
+   "section": "er-a2",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a3-1-picture",
+   "section": "er-a3",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a3-2-picture",
+   "section": "er-a3",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a3-3-picture",
+   "section": "er-a3",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a4-2-picture",
+   "section": "er-a4",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a5-1-picture",
+   "section": "er-a5",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a5-3-picture",
+   "section": "er-a5",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a6-3-picture",
+   "section": "er-a6",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a7-1-picture",
+   "section": "er-a7",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a7-2-picture",
+   "section": "er-a7",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a7-3-picture",
+   "section": "er-a7",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a7-4-picture",
+   "section": "er-a7",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a8-3-picture",
+   "section": "er-a8",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "a10-3-picture",
+   "section": "er-a10",
+   "why": "rejected by the owner (own answer: reject; note \"Find an image\"): the owner rejected each \"(no picture)\" row with the note \"Find an image\", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): \"Find an image for that one too.\" Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row"
+  },
+  {
+   "id": "AP-SW-E-036",
+   "section": "ap-changed-since-approval",
+   "why": "rejected by the owner (own answer: reject)",
+   "action": "withdrawn: sign wording SW-E-036 removed from triads-evo.json; TR-E-22's ST-E-036 position reads the table (its card wording)"
+  },
+  {
+   "id": "AP-DE-E-15",
+   "section": "ap-cannot-apply",
+   "why": "rejected by the owner (own answer: reject)",
+   "action": "dropped: dependency edge DE-E-15 (K-LP-E-C15 requires K-LP-E-C11 carried down) is no longer derived; dependencies-evo.json `ownerDropped`"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "C-merge",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-a10p8",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-terms",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-graph-point",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-offscreen",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-photos",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-dod",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-browser",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "C-storyboard",
+   "section": "calls",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "O-prompts",
+   "section": "open",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "O-rabbit-photo",
+   "section": "open",
+   "choice": "out",
+   "note": null
+  },
+  {
+   "id": "O-opening-slots",
+   "section": "open",
+   "choice": "three",
+   "note": null
+  },
+  {
+   "id": "O-dock",
+   "section": "open",
+   "choice": "leave",
+   "note": null
+  },
+  {
+   "id": "O-suggest",
+   "section": "open",
+   "choice": "leave",
+   "note": null
+  },
+  {
+   "id": "O-balance-card",
+   "section": "open",
+   "choice": "keep",
+   "note": null
+  },
+  {
+   "id": "O-measure",
+   "section": "open",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "DB-1",
+   "section": "dashboard",
+   "choice": "no",
+   "note": null
+  },
+  {
+   "id": "DB-2",
+   "section": "dashboard",
+   "choice": "no",
+   "note": null
+  },
+  {
+   "id": "DB-3",
+   "section": "dashboard",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "DB-4",
+   "section": "dashboard",
+   "choice": "no",
+   "note": null
+  },
+  {
+   "id": "DB-5",
+   "section": "dashboard",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "DB-6",
+   "section": "dashboard",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "IT-verdict",
+   "section": "intro-triads",
+   "choice": "no",
+   "note": null
+  },
+  {
+   "id": "IT-discount",
+   "section": "intro-triads",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "IT-budget",
+   "section": "intro-triads",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "IT-wildfire",
+   "section": "intro-triads",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "IT-evo",
+   "section": "intro-triads",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "IT-lab-cb",
+   "section": "intro-triads",
+   "choice": "yes",
+   "note": null
+  },
+  {
+   "id": "IT-picker",
+   "section": "intro-triads",
+   "choice": "none",
+   "note": null
+  },
+  {
+   "id": "IT-unknown",
+   "section": "intro-triads",
+   "choice": "no",
+   "note": null
+  }
+ ],
+ "handedOff": [
+  {
+   "id": "IF-1",
+   "section": "intro-triads-flood",
+   "choice": "approve",
+   "note": null,
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+  },
+  {
+   "id": "IF-2",
+   "section": "intro-triads-flood",
+   "choice": "reject",
+   "note": "The first statement doesn't work on Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity.",
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+  },
+  {
+   "id": "IF-3",
+   "section": "intro-triads-flood",
+   "choice": "approve",
+   "note": null,
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+  },
+  {
+   "id": "IF-budget",
+   "section": "intro-triads-flood",
+   "choice": "exempt",
+   "note": null,
+   "why": "flood's intro triads (plan 029, docs/plans/2026-12-10-029-intro-triads-investigation.md): not an Evolution Readiness store row; the flood intro-triad unit applies them"
+  }
+ ]
+}

@@ -166,12 +166,20 @@ export interface HighlightHook {
 
 // What pressing the graph's own tab did: "pressed"; "already" when the panel
 // was already in the wanted state (nothing pressed); null when it could not
-// be pressed (simulation not loaded, no tab).
-export type GraphTabOutcome = "pressed" | "already" | null;
+// be pressed (simulation not loaded, no tab). Plan 028, unit GR: or
+// `{refused}`, the simulation's own graph control saying why it will not
+// (Evolution Readiness, sim-host `sims/evolution-readiness/graph-control.ts`);
+// nothing pressed. Wildfire's never gives it.
+export type GraphTabOutcome = "pressed" | "already" | { readonly refused: string } | null;
 
 export interface SimGraphPort {
   open(): GraphTabOutcome;
   close(): GraphTabOutcome;
+  // Plan 028, unit GR: the event the simulation logs after `open` / `close`
+  // pressed, which the realiser expects as Hazbot's echo; null: the simulation
+  // logs nothing for Hazbot's press, so no echo is expected (Evolution
+  // Readiness). Absent: wildfire's ChartTabShown / ChartTabHidden.
+  readonly echoes?: { readonly open: string; readonly close: string } | null;
   // Settles once the panel has finished sliding (its plot area is steady and
   // inside the frame), or after a bound. Absent: done at once.
   settled?(): Promise<void>;

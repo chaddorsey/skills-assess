@@ -96,7 +96,8 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
       // Plan 022, unit ER2 (named edit added by the owner 2026-12-09; was: no "evolution-readiness" entry): the fifth
       // registered key, which has no curriculum, so none of the four members.
       // Plan 023, unit EC9 (named row; was []): the attached curriculum's glosses (EC8, empty) and situations (EC9).
-      "evolution-readiness": ["glosses", "situations"],
+      // Plan 028, unit RC (named edit; was ["glosses", "situations"]): its resources member (PROPOSED, in drafts).
+      "evolution-readiness": ["glosses", "resources", "situations"],
       // Plan 016, unit L8 (named by the orchestrator after L8's bail-out, 2026-12-07): the Lab face's own ladder and
       // situations tables (LAB_LADDER_TARGET_TABLE, LAB_SITUATION_ROWS), not flood's (was: lab: []).
       lab: ["ladder", "situations"],

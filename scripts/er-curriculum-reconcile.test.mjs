@@ -26,13 +26,13 @@ const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
 // Plan 023 section 2.1: page id -> incarnation (the 21 pages) and the three outside the sequence.
 const SECTION_2_1 = {
-  a1p1: 'five-sunlight-one-plant', a1p2: 'five-sunlight-three-plants', a1p3: 'five-sunlight-three-plants-graph',
-  a2p1: 'field-three-plants-breed-true', a2p2: 'three-sunlight', a3p1: 'field-one-plant-one-sunlight',
-  a3p2: 'field-one-plant-variation', a4p1: 'mountain-sunlight-variation', a4p2: 'mountain-sunlight-variation-chart',
-  a5p1: 'five-water-three-plants', a5p2: 'field-water-one-plant-variation', a6p1: 'rabbit-controllable',
-  a6p2: 'rabbit-controllable-multi', a7p1: 'grass-variation', a7p2: 'grass-rabbits-variation',
-  a8p1: 'dam-plants-rabbits', a8p2: 'dam-plants-rabbits-reverse', a9p1: 'hawk-controllable',
-  a9p2: 'hawk-rabbit-evolution', a10p1: 'super-model-no-foxes', a10p2: 'super-model-foxes-open',
+  a1p3: 'five-sunlight-one-plant', a1p4: 'five-sunlight-three-plants-graph',
+  a2p2: 'field-three-plants-breed-true', a2p7: 'three-sunlight', a3p2: 'three-sunlight', a4p2: 'field-one-plant-one-sunlight',
+  a3p5: 'field-one-plant-variation', a4p3: 'mountain-sunlight-variation',
+  a5p2: 'five-water-three-plants', a5p4: 'field-water-one-plant-variation', a6p2: 'rabbit-controllable',
+  a6p4: 'rabbit-controllable-multi', a7p3: 'grass-variation', a7p5: 'grass-rabbits-variation',
+  a8p4: 'dam-plants-rabbits', a8p6: 'dam-plants-rabbits-reverse', a9p4: 'hawk-controllable',
+  a9p5: 'hawk-rabbit-evolution', a10p5: 'super-model-no-foxes', a10p8: 'super-model-foxes-open', a10p9: 'super-model-foxes-open',
 };
 
 test('the incarnation list is the contract\'s 24', () => { assert.equal(IDS.length, 24); });
@@ -43,7 +43,7 @@ test('curriculum-provisional.json: status, 10 activities, 21 pages of section 2.
   assert.deepEqual(PROV.activities.map((a) => a.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.equal(PROV.pages.length, 21);
   assert.deepEqual(Object.fromEntries(PROV.pages.map((p) => [p.id, p.incarnation])), SECTION_2_1);
-  assert.equal(new Set(PROV.pages.map((p) => p.incarnation)).size, 21);
+  assert.equal(new Set(PROV.pages.map((p) => p.incarnation)).size, 19); // plan 028 RN: three-sunlight and super-model-foxes-open each stand on two pages
   for (const p of PROV.pages) {
     assert.ok(IDS.includes(p.incarnation), p.id);
     assert.ok(['high', 'medium'].includes(p.confidence), p.id);
@@ -86,7 +86,9 @@ test('messages.json: a spot check of the strings the plan names', { skip }, () =
 
 test('model-rules: the 21 curriculum incarnations, every fenced quotation equals the clone', { skip }, () => {
   const dir = path.join(SIMS, 'inputs/model-rules');
-  const want = PROV.pages.map((p) => p.incarnation).sort();
+  // Plan 028 INT2 (was every page's incarnation, 21 then): since plan 028 RN, 19 distinct incarnations stand on the 21
+  // pages and the two of the dropped pages (provisional a1p2, provisional a4p2; now in not_in_sequence) keep their rules files.
+  const want = [...new Set([...PROV.pages.map((p) => p.incarnation), 'five-sunlight-three-plants', 'mountain-sunlight-variation-chart'])].sort();
   assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).sort(), want);
   let blocks = 0;
   for (const id of want) {
@@ -172,12 +174,12 @@ test('reconcile: a synthetic export equal to the table is all `same`, exit 0', (
 
 test('reconcile: a synthetic export that moves one page exits 3 with one `moved` line', () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'er-rec-'));
-  writeFileSync(path.join(dir, 'concord-sequence-1.json'), JSON.stringify(syntheticExport({ id: 'a2p2', toActivity: 3 })));
+  writeFileSync(path.join(dir, 'concord-sequence-1.json'), JSON.stringify(syntheticExport({ id: 'a5p4', toActivity: 3 })));
   const r = run(dir);
   assert.equal(r.code, 3, r.out);
   const lines = r.out.trim().split('\n');
   assert.equal(lines.filter((l) => l.startsWith('moved\t')).length, 1);
-  assert.match(lines.find((l) => l.startsWith('moved\t')), /^moved\ta2p2\tthree-sunlight\t/);
+  assert.match(lines.find((l) => l.startsWith('moved\t')), /^moved\ta5p4\tfield-water-one-plant-variation\t/);
   assert.equal(lines.filter((l) => l.startsWith('same\t')).length, 20);
   assert.match(r.md, /moved 1/);
 });
@@ -190,6 +192,42 @@ test('reconcile: a missing page and a new page are reported', () => {
   writeFileSync(path.join(dir, 'concord-sequence-1.json'), JSON.stringify(ex));
   const r = run(dir);
   assert.equal(r.code, 3);
-  assert.match(r.out, /^missing\ta1p3\t/m);
+  assert.match(r.out, /^missing\ta1p4\t/m);
   assert.match(r.out, /^new\t-\tdam-plants\t/m);
+});
+
+test('reconcile (plan 028 TE): activity-level exports are numbered by ACTIVITY-ORDER.json, not guessed', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'er-rec-'));
+  // Plan 028 INT2 (was written for the provisional ids, where field-one-plant-one-sunlight was provisional a3p1 in activity 3; after
+  // the rename both of export 20's models are in activity 4, so the tie is now export 10's): export 10 holds
+  // three-sunlight (first on a2p7, activity 2) and field-one-plant-variation (a3p5, activity 3): guessing ties to 2.
+  const act = (id, incs) => ({ id, pages: incs.map((inc) => ({ name: inc, sections: [{ embeddables: [{ type: 'MwInteractive', url: `https://example.invalid/populations/${inc}.html` }] }] })) });
+  writeFileSync(path.join(dir, 'concord-activity-20.json'), JSON.stringify(act(20, ['field-one-plant-one-sunlight', 'mountain-sunlight-variation'])));
+  writeFileSync(path.join(dir, 'concord-activity-10.json'), JSON.stringify(act(10, ['three-sunlight', 'field-one-plant-variation'])));
+  const guessed = run(dir).out;
+  assert.match(guessed, /^moved\ta3p5\tfield-one-plant-variation\tactivity 3 position 2 -> activity 2 position 2$/m);
+  writeFileSync(path.join(dir, 'ACTIVITY-ORDER.json'), JSON.stringify({ order: [1, 2, 10, 20] }));
+  const r = run(dir);
+  assert.equal(r.code, 3);
+  assert.match(r.out, /^same\ta3p2\tthree-sunlight\tactivity 3, position 1$/m);
+  assert.match(r.out, /^same\ta3p5\tfield-one-plant-variation\tactivity 3, position 2$/m);
+  assert.match(r.out, /^same\ta4p2\tfield-one-plant-one-sunlight\tactivity 4, position 1$/m);
+  assert.match(r.out, /^missing\ta2p7\tthree-sunlight\t/m);
+  assert.match(r.md, /numbered by `ACTIVITY-ORDER.json`/);
+});
+
+test('reconcile (plan 028 INT2): an incarnation on two pages is matched in its own activity first', () => {
+  // three-sunlight stands on a2p7 and a3p2. Without a2p7's embed, a3p2 still matches its own (activity 3) and a2p7 is
+  // the page reported missing; a first-come match would have moved a2p7 to activity 3 and called a3p2 missing.
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'er-rec-'));
+  const ex = syntheticExport(null);
+  const a2 = ex.activities[1];
+  a2.pages = a2.pages.filter((p) => p.name !== 'a2p7');
+  writeFileSync(path.join(dir, 'concord-sequence-1.json'), JSON.stringify(ex));
+  const r = run(dir);
+  assert.equal(r.code, 3, r.out);
+  const lines = r.out.trim().split('\n');
+  assert.deepEqual(lines.filter((l) => !l.startsWith('same\t')).map((l) => l.split('\t').slice(0, 2).join(' ')), ['missing a2p7']);
+  assert.match(r.out, /^same\ta3p2\tthree-sunlight\tactivity 3, position 1$/m);
+  assert.equal(lines.filter((l) => l.startsWith('same\t')).length, 20);
 });

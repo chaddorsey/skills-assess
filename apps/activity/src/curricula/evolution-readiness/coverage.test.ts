@@ -7,10 +7,11 @@
 //  - each of the 21 pages is in the pages of at least 2 statements;
 //  - each LP-E- learning point has at least 1 statement; each MC-E- node has at least 1 statement and cites an entry
 //    id of docs/pedagogy/misconceptions/natural-selection.md or inheritance.md, or carries basis "inferred";
-//  - at least 1 misconception statement on each investigation's pages;
+//  - at least 1 misconception statement on each real activity's pages and on the open pages (plan 028 SQ; was "each
+//    investigation's pages");
 //  - at most 56 statements (the size of statements-wildfire.json);
-//  - questions-evo.json: CQ-E-i1 … CQ-E-i4, PROPOSED, the 19 ordered pages each in exactly one investigation, the open
-//    pages a10p1 and a10p2;
+//  - questions-evo.json: CQ-E-a1 … CQ-E-a10 (plan 028 SQ; was CQ-E-i1 … CQ-E-i4), PROPOSED, the 19 ordered pages each in
+//    exactly one activity's question, the open pages a10p8 and a10p9;
 //  - no statement or question text matches BANNED (plan 023 BG8: one plant or animal does not evolve).
 import { ER_CURRICULUM_PAGE_IDS, ER_OPEN_PAGE_IDS, ER_PAGE_ORDER, ER_PAGE_TABLE } from "@hazbot/contracts";
 import { readFileSync } from "node:fs";
@@ -84,12 +85,27 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
     }
   });
 
-  it("each LP-E- learning point has at least 1 statement", () => {
-    expect(lesson.learning_points.length).toBeGreaterThan(0);
-    for (const lp of lesson.learning_points) {
-      expect(lp.id).toMatch(/^LP-E-/);
-      expect(rows.some((s) => s.knowledge === `K-${lp.id}`), `${lp.id} has a statement`).toBe(true);
-    }
+  // Plan 028 SQ (docs/completion/028-SQ.md, part 4; was: every point has a statement): the lesson file is unit RC's
+  // rebuild on the real big ideas. Every point kept from plan 023 has a statement; RC's nine new points have none yet
+  // (the statements unit writes them; this list is what it owes, and shrinks as it does).
+  it("each LP-E- learning point kept from plan 023 has at least 1 statement; the new ones without are named", () => {
+    expect(lesson.learning_points.length).toBe(26);
+    for (const lp of lesson.learning_points) expect(lp.id).toMatch(/^LP-E-/);
+    const without = lesson.learning_points.filter((lp) => !rows.some((s) => s.knowledge === `K-${lp.id}`)).map((lp) => lp.id);
+    expect(without).toEqual(["LP-E-C16", "LP-E-C17", "LP-E-C18", "LP-E-C19", "LP-E-C20", "LP-E-C21", "LP-E-C22", "LP-E-C23", "LP-E-R2"]);
+  });
+
+  // Plan 028 SQ: every one of the 21 pages serves at least one point; LP-E-C16 and LP-E-C19 are taught off-screen and
+  // serve no page; LP-E-P2 is kept as ours; LP-E-P1 is dropped.
+  it("every page serves a learning point; C16 and C19 are taught off-screen; P2 kept, P1 dropped", () => {
+    const full = lesson as unknown as { learning_points: { id: string; taughtOffScreen?: boolean }[]; pages: Record<string, { learning_points: string[] }>; dropped: { id: string }[] };
+    expect(Object.keys(full.pages).sort()).toEqual([...ER_CURRICULUM_PAGE_IDS].sort());
+    for (const [page, p] of Object.entries(full.pages)) expect([page, p.learning_points.length > 0]).toEqual([page, true]);
+    const served = new Set(Object.values(full.pages).flatMap((p) => p.learning_points));
+    expect(full.learning_points.filter((l) => !served.has(l.id)).map((l) => l.id)).toEqual(["LP-E-C16", "LP-E-C19"]);
+    expect(full.learning_points.filter((l) => l.taughtOffScreen).map((l) => l.id)).toEqual(["LP-E-C16", "LP-E-C19"]);
+    expect(full.learning_points.some((l) => l.id === "LP-E-P2")).toBe(true);
+    expect(full.dropped.map((d) => d.id)).toEqual(["LP-E-P1"]);
   });
 
   it("each MC-E- node has at least 1 statement and cites a literature entry or is inferred", () => {
@@ -109,9 +125,12 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
     }
   });
 
-  it("at least 1 misconception statement on each investigation's pages, and on the open pages", () => {
-    for (const group of ["i1", "i2", "i3", "i4", "open"]) {
-      const pages = ER_PAGE_TABLE.filter((r) => r.investigation === group).map((r) => r.id as string);
+  // Plan 028, unit SQ (was "... on each investigation's pages", groups i1 … i4 and open): the investigations are
+  // withdrawn; the groups are now the ten real activities' fixed-question pages and the open pages.
+  it("at least 1 misconception statement on each real activity's pages, and on the open pages", () => {
+    const groups = [...new Set(ER_PAGE_TABLE.filter((r) => !r.open).map((r) => `a${r.sourceActivity}`)), "open"];
+    for (const group of groups) {
+      const pages = ER_PAGE_TABLE.filter((r) => (group === "open" ? r.open : !r.open && `a${r.sourceActivity}` === group)).map((r) => r.id as string);
       expect(pages.length, group).toBeGreaterThan(0);
       const n = rows.filter((s) => s.misconception !== undefined && s.pages.map(pageOf).some((p) => pages.includes(p))).length;
       expect(n, `${group}: misconception statements`).toBeGreaterThanOrEqual(1);
@@ -119,18 +138,24 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
   });
 });
 
-describe("Evolution Readiness: the four central questions (plan 023, EC3)", () => {
-  it("CQ-E-i1 … CQ-E-i4, PROPOSED, each ordered page in exactly one investigation, the two open pages", () => {
+// Plan 028, unit SQ (docs/completion/028-SQ.md; was "the four central questions", CQ-E-i1 … CQ-E-i4, 18 ordered pages,
+// open pages a10p5, a10p8, a10p9): the ten real questions, one per real activity.
+describe("Evolution Readiness: the ten real central questions (plan 028 SQ)", () => {
+  // Plan 028, unit AP (named edit; was "PROPOSED", every row "proposed"): the file stays PROPOSED; every row is
+  // approved with the owner's mark (rulings of plan 028 sections 8a, 8b; the record sheet names each row).
+  it("CQ-E-a1 … CQ-E-a10, approved by the owner, each ordered page in exactly one activity's question, the two open pages", () => {
     expect(questions.status).toBe("PROPOSED");
-    expect(questions.questions.map((q) => q.id)).toEqual(["CQ-E-i1", "CQ-E-i2", "CQ-E-i3", "CQ-E-i4"]);
-    for (const q of questions.questions) expect(q.status, q.id).toBe("proposed");
+    expect(questions.questions.map((q) => q.id)).toEqual(Array.from({ length: 10 }, (_, i) => `CQ-E-a${i + 1}`));
+    for (const q of questions.questions) expect([q.id, q.status, (q as { approvedBy?: { sheet: string } }).approvedBy?.sheet]).toEqual([q.id, "approved", "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md"]);
     for (const page of ER_PAGE_ORDER) {
       expect(questions.questions.filter((q) => q.pages.includes(page)).length, page).toBe(1);
     }
-    expect(ER_PAGE_ORDER.length).toBe(19);
-    expect(questions.questions.flatMap((q) => q.pages).length).toBe(19);
-    expect(questions.open.pages).toEqual(["a10p1", "a10p2"]);
-    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p1", "a10p2"]);
+    // Plan 028, unit AP (named edit; was 19, 19 and the open pages a10p8, a10p9): a10p8 carries CQ-E-a10.
+    expect(ER_PAGE_ORDER.length).toBe(20); // plan 028 SQ: 19; was 18 (plan 028 RN: was 19 before that)
+    expect(questions.questions.flatMap((q) => q.pages).length).toBe(20);
+    expect(questions.questions.find((q) => q.id === "CQ-E-a10")!.pages).toEqual(["a10p5", "a10p8"]);
+    expect(questions.open.pages).toEqual(["a10p9"]);
+    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p9"]);
   });
 });
 

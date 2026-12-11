@@ -356,6 +356,8 @@ export const erRunRecord: SimRunRecord<ErRunRead, ErReplayPiece, ErRunRecord> & 
   card: {
     setup: (startData) => erCardSetup(startData),
     title: (info) => erCardTitle(info),
+    // Plan 028, unit FX (D-paused-card): a paused run is closed here (facts/runs.ts erRunSpans), so its card says "Paused".
+    pausedIsClosed: true,
     outcome: {
       read: erReadingOf,
       words: (o) => erOutcomeWords(o as ErReading),

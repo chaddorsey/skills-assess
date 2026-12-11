@@ -22,6 +22,7 @@ import {
   indicatorKey,
   recordedDescriptorById,
   redactNames,
+  readRecord,
   rubricCell,
   type CtRuleSet,
   type EvidenceItem,
@@ -43,7 +44,10 @@ import { inquiryOf } from "../../engine/state/pages";
 import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { wildfireRunLifecycle } from "../../sims/wildfire-model/run-lifecycle";
-import { DASHBOARD_LEARNER, runLive, type DashboardSim, type LiveResult } from "./pipeline";
+import { erRunLifecycle } from "../../sims/evolution-readiness/run-lifecycle";
+import { ER_SIM, erRunInterventions } from "../../sims/evolution-readiness/reporting/extractor";
+import { ER_INTERVENTION_CLASSES, type ErInterventionClass } from "../../sims/evolution-readiness/facts/interventions";
+import { DASHBOARD_LEARNER, ER_NOT_WEIGHED, isWeighed, runLive, type DashboardSim, type LiveResult } from "./pipeline";
 import { curriculumOf } from "../../curricula/index";
 import { inquiryView, type InquiryView } from "./inquiry";
 import { storyboardView, type StoryboardView } from "./storyboard";
@@ -212,12 +216,118 @@ export interface DashboardView {
   readonly claims: readonly ClaimView[] | null;
   // Plan 021, unit OX7 (OX-D15 (a)): the Inquiry section, display only (./inquiry.ts). No level, no rating.
   readonly inquiry: InquiryView;
+  // Plan 028, unit DB: Evolution Readiness's first version (null for wildfire and flood, whose dashboards are
+  // unchanged). What the extractor produces is shown; what is not measured for it says so and why.
+  readonly evo: EvoView | null;
   // Plan 025, unit RD1 (round 6, SBR-dash): the Storyboard section, display only (./storyboard.ts). Recorded, not rated.
   readonly storyboard: StoryboardView;
   readonly problems: readonly string[];
 }
 
-const LIFECYCLES: { readonly [S in DashboardSim]: SimRunLifecycle } = { "wildfire-model": wildfireRunLifecycle, "flooding-model": floodRunLifecycle };
+// ---- Plan 028, unit DB: Evolution Readiness (docs/completion/028-DB.md) -----------------------------------------
+
+// Plan 028, unit AP2 (was: "Evolution Readiness is a draft curriculum: its statements, claims, questions, wording and
+// situations are PROPOSED and reach a student only with drafts=1."): the owner approved its content in two rounds.
+export const EVO_DRAFT_NOTE =
+  "First version (plan 028, unit DB). Evolution Readiness's content is approved by the owner and reaches a student without drafts=1 (plan 028 unit AP2). This page shows what its reporting extractor makes of the record. Nothing is weighed: no level, no rating and no profile is given, and none is guessed.";
+export const EVO_MOVES_NOTE =
+  "Evolution Readiness has no causal policy (only wildfire's pages have one), so there is no evaluation to show. Below: every move Hazbot made or had refused, as the record holds it, with its decision key and what came of it.";
+export const EVO_UNWEIGHED_WORDS = "not weighed";
+
+export type EvoSection = "levels" | "systems" | "needs-model" | "claims" | "linked" | "rules";
+export interface EvoNotMeasured {
+  readonly section: EvoSection;
+  readonly title: string;
+  readonly reason: string;
+}
+
+// Why each section is not measured for Evolution Readiness yet. Each reason names the file or decision that proves it.
+export const EVO_NOT_MEASURED: readonly EvoNotMeasured[] = [
+  { section: "rules", title: "Rule set", reason: `Not applied. ${ER_NOT_WEIGHED}.` },
+  {
+    section: "levels",
+    title: "Critical thinking levels",
+    reason: `Not measured for Evolution Readiness yet: no provisional level is given. ${ER_NOT_WEIGHED}. The owner applied six shared descriptors to it as they are (round 2, DB-2) and asked for a list before any other (DB-1); weighing waits on an offer for it (docs/completion/028-AP2.md).`,
+  },
+  {
+    section: "systems",
+    title: "Systems reasoning profile",
+    reason: `Not measured for Evolution Readiness yet: no chance is computed for any indicator. ${ER_NOT_WEIGHED}.`,
+  },
+  {
+    section: "needs-model",
+    title: "Indicators that need the learner's words",
+    reason: "Not measured for Evolution Readiness yet: this list comes from the rule set's levels it does not give, and the rule set is not applied to Evolution Readiness.",
+  },
+  {
+    section: "claims",
+    title: "Claims: seen enough or not",
+    reason: "Not measured for Evolution Readiness yet: its claim map (contracts claims/claim-map-evo.ts, 44 claims, PROPOSED) gives no claim a seen-enough condition, and no reader computes one (flood's is sims/flooding-model/facts/snapshot.ts).",
+  },
+  {
+    section: "linked",
+    title: "Linked pieces and revisits",
+    reason: "Not measured for Evolution Readiness yet: its extractor makes no linked piece, no revisit and no \"not seen yet\" stance item (sims/evolution-readiness/reporting/extractor.ts: no companion is written for it, and packages/reporting opportunity.ts `runsCanShowClaim` reads only wildfire's and flood's claim maps).",
+  },
+];
+
+export interface EvoIndicatorCount {
+  readonly framework: string;
+  readonly frameworkName: string;
+  readonly id: string;
+  readonly name: string;
+  // How many of the extractor's items carry this indicator (the shared descriptor's `bearsOn`, approved for wildfire and
+  // flood only). Shown as a count, never as a status, a level or a chance.
+  readonly items: number;
+}
+
+export interface EvoRunInputs {
+  readonly page: string;
+  readonly run: number;
+  readonly interventions: number;
+  readonly byClass: Readonly<Record<ErInterventionClass, number>>;
+}
+
+export interface EvoView {
+  readonly note: string;
+  readonly notWeighed: string;
+  readonly indicators: readonly EvoIndicatorCount[];
+  readonly runInputs: readonly EvoRunInputs[];
+  readonly inputClasses: readonly ErInterventionClass[];
+  readonly notMeasured: readonly EvoNotMeasured[];
+}
+
+function evoView(entries: readonly EvidenceEntry[], live: LiveResult, problems: string[]): EvoView {
+  const runInputs: EvoRunInputs[] = [];
+  const map: Record<string, string> = {};
+  for (const e of entries) if (e.kind === "session") map[e.sessionId] = DASHBOARD_LEARNER;
+  if (live.sessionId !== null) {
+    for (const p of live.pages) {
+      try {
+        const read = readRecord(entries, live.sessionId, { sim: ER_SIM, page: p.page }, map);
+        for (const r of erRunInterventions(read)) runInputs.push({ page: p.page, ...r });
+      } catch (err) {
+        problems.push(`the student inputs per run on page ${p.page} could not be counted: ${(err as Error).message}`);
+      }
+    }
+  }
+  return {
+    note: EVO_DRAFT_NOTE,
+    notWeighed: ER_NOT_WEIGHED,
+    indicators: FRAMEWORKS.flatMap((f) =>
+      f.indicators.map((ind) => {
+        const key = indicatorKey({ framework: f.id, indicator: ind.id });
+        return { framework: f.id, frameworkName: f.name, id: ind.id, name: ind.name, items: live.items.filter((i) => i.bearsOn.some((b) => indicatorKey(b) === key)).length };
+      }),
+    ),
+    runInputs,
+    inputClasses: ER_INTERVENTION_CLASSES,
+    notMeasured: EVO_NOT_MEASURED,
+  };
+}
+
+// Plan 028, unit DB: Evolution Readiness's lifecycle (plan 022 K11) added (was wildfire's and flood's only).
+const LIFECYCLES: { readonly [S in DashboardSim]: SimRunLifecycle } = { "wildfire-model": wildfireRunLifecycle, "flooding-model": floodRunLifecycle, "evolution-readiness": erRunLifecycle };
 
 function itemView(item: EvidenceItem, bySeq: ReadonlyMap<number, EvidenceEntry>): ItemView {
   const d = descriptorById(item.descriptor) ?? recordedDescriptorById(item.descriptor) ?? draftDescriptorById(item.descriptor);
@@ -445,7 +555,9 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
     movesNote:
       sim === "flooding-model"
         ? MEMORY_ONLY_NOTE
-        : "The causal policy's evaluation above is recomputed from the record by the inspector's own functions (fired keys rebuilt from the record, as after a reload). Below: every move Hazbot made or had refused, as the record holds it.",
+        : sim === ER_SIM
+          ? EVO_MOVES_NOTE
+          : "The causal policy's evaluation above is recomputed from the record by the inspector's own functions (fired keys rebuilt from the record, as after a reload). Below: every move Hazbot made or had refused, as the record holds it.",
     linked: items.filter((i) => i.descriptor === LINKED_PIECE_DESCRIPTOR),
     recorded: items.filter((i) => recordedDescriptorById(i.descriptor) !== undefined),
     draft: items.flatMap((i) => {
@@ -454,6 +566,7 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
     }),
     claims: sim === "flooding-model" ? claimsOf(entries, live.pages.map((p) => p.page), problems) : null,
     inquiry,
+    evo: isWeighed(sim) ? null : evoView(entries, live, problems),
     storyboard: storyboardView(entries, {
       runs: runCores,
       items: items.map((i) => ({ id: i.id, seqs: i.seqs.map((s) => s.seq), statement: i.statement })),

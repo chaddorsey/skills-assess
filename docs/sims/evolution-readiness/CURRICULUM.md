@@ -21,18 +21,18 @@ How it was found: no Concord host was asked. The paper is the one public source 
 
 | # | Activity (the paper's title) | What students do (the paper) | Pages | Mapping confidence |
 |---|---|---|---|---|
-| 1 | The Virtual Greenhouse | Test three seed types in five flowerboxes that differ in light; a bar graph counts flowering plants | `a1p1` five-sunlight-one-plant; `a1p2` five-sunlight-three-plants; `a1p3` five-sunlight-three-plants-graph | high |
-| 2 | The Virtual Field | Plant in a field with a light gradient; winter kills, seeds regrow; then one plant makes six seeds, two slightly different, which can be moved to where they thrive | `a2p1` field-three-plants-breed-true; `a2p2` three-sunlight | high |
-| 3 | Mystery Plant Adaptation | Plant one type; small inherited variation lets the population spread across the field | `a3p1` field-one-plant-one-sunlight; `a3p2` field-one-plant-variation | medium |
-| 4 | Changes in the Environment | Grow mountains gradually so the plants on each side survive | `a4p1` mountain-sunlight-variation; `a4p2` mountain-sunlight-variation-chart | high |
-| 5 | Mystery Plant Mystery | Water and root type, roots hidden; buy seeds with virtual money | `a5p1` five-water-three-plants; `a5p2` field-water-one-plant-variation | high |
-| 6 | The Virtual Ecosystem | Control one rabbit with arrow keys; other rabbits join | `a6p1` rabbit-controllable; `a6p2` rabbit-controllable-multi | high |
-| 7 | Variations and Adaptations | Three grass varieties under different rainfall; match rabbit varieties to plants | `a7p1` grass-variation; `a7p2` grass-rabbits-variation | high |
-| 8 | Natural Selection | Build a dam that dries one side; then remove it | `a8p1` dam-plants-rabbits; `a8p2` dam-plants-rabbits-reverse | high |
-| 9 | Predators and Prey | Be a hawk hunting white and brown rabbits on snow; then watch the snow melt | `a9p1` hawk-controllable; `a9p2` hawk-rabbit-evolution | high |
-| 10 | Experiment with Ecosystems | Form hypotheses and design experiments with grass, rabbits, hawks, foxes | `a10p1` super-model-no-foxes; `a10p2` super-model-foxes-open | high |
+| 1 | The Virtual Greenhouse | Test three seed types in five flowerboxes that differ in light; a bar graph counts flowering plants | `a1p3` five-sunlight-one-plant; `a1p4` five-sunlight-three-plants; `a1p4` five-sunlight-three-plants-graph | high |
+| 2 | The Virtual Field | Plant in a field with a light gradient; winter kills, seeds regrow; then one plant makes six seeds, two slightly different, which can be moved to where they thrive | `a2p2` field-three-plants-breed-true; `a2p7` three-sunlight | high |
+| 3 | Mystery Plant Adaptation | Plant one type; small inherited variation lets the population spread across the field | `a4p2` field-one-plant-one-sunlight; `a3p5` field-one-plant-variation | medium |
+| 4 | Changes in the Environment | Grow mountains gradually so the plants on each side survive | `a4p3` mountain-sunlight-variation; `a4p3` mountain-sunlight-variation-chart | high |
+| 5 | Mystery Plant Mystery | Water and root type, roots hidden; buy seeds with virtual money | `a5p2` five-water-three-plants; `a5p4` field-water-one-plant-variation | high |
+| 6 | The Virtual Ecosystem | Control one rabbit with arrow keys; other rabbits join | `a6p2` rabbit-controllable; `a6p4` rabbit-controllable-multi | high |
+| 7 | Variations and Adaptations | Three grass varieties under different rainfall; match rabbit varieties to plants | `a7p3` grass-variation; `a7p5` grass-rabbits-variation | high |
+| 8 | Natural Selection | Build a dam that dries one side; then remove it | `a8p4` dam-plants-rabbits; `a8p6` dam-plants-rabbits-reverse | high |
+| 9 | Predators and Prey | Be a hawk hunting white and brown rabbits on snow; then watch the snow melt | `a9p4` hawk-controllable; `a9p5` hawk-rabbit-evolution | high |
+| 10 | Experiment with Ecosystems | Form hypotheses and design experiments with grass, rabbits, hawks, foxes | `a10p5` super-model-no-foxes; `a10p8` super-model-foxes-open | high |
 
-21 pages in 10 activities. Not in the sequence: `dam-plants`, `hawk-rabbit-snow`, `hawk-rabbit-brown` (they stay plan 022's simulation pages). Page order for "Next page" is the paper's order, `a1p1` to `a9p2`; the two open pages `a10p1` and `a10p2` stand alone (plan 023 section 2.1).
+21 pages in 10 activities. Not in the sequence: `dam-plants`, `hawk-rabbit-snow`, `hawk-rabbit-brown` (they stay plan 022's simulation pages). Page order for "Next page" is the paper's order, `a1p3` to `a9p5`; the two open pages `a10p5` and `a10p8` stand alone (plan 023 section 2.1).
 
 ### 1a Exact page URLs and what each model switches on
 
@@ -40,27 +40,27 @@ A page's frame is `/sim/evolution-readiness/index.html?model=<incarnation>[&seed
 
 | Page | URL | What the model switches on (first point) | Rules |
 |---|---|---|---|
-| `a1p1` | `/sim/evolution-readiness/index.html?model=five-sunlight-one-plant` | One add button: a seed pack of one plant type (`size` 1), limit 20; no tools, no speed slider. | [`five-sunlight-one-plant.md`](inputs/model-rules/five-sunlight-one-plant.md) |
-| `a1p2` | `/sim/evolution-readiness/index.html?model=five-sunlight-three-plants` | Three seed packs (`size` 1, 5, 9; `root size` 5), limit 20 each; no tools; no graph; no messages. | [`five-sunlight-three-plants.md`](inputs/model-rules/five-sunlight-three-plants.md) |
-| `a1p3` | `/sim/evolution-readiness/index.html?model=five-sunlight-three-plants-graph` | Same three seed packs and boxes as five-sunlight-three-plants, plus a "Make graph" button and a bar chart of flowering plants by leaf size (sizes 1, 5 and 9 only). | [`five-sunlight-three-plants-graph.md`](inputs/model-rules/five-sunlight-three-plants-graph.md) |
-| `a2p1` | `/sim/evolution-readiness/index.html?model=field-three-plants-breed-true` | Three seed packs (`size` 5, 1, 9), no limit; INFO tool; speed slider. `CHANCE_OF_MUTATION` is 0: young are always the same as the parent. | [`field-three-plants-breed-true.md`](inputs/model-rules/field-three-plants-breed-true.md) |
-| `a2p2` | `/sim/evolution-readiness/index.html?model=three-sunlight` | One seed pack (`size` 5, `root size` 5), limit 1; INFO and CARRY tools. `env.usingSeasons` true; `CAN_SEED` false: the script does the seeding. | [`three-sunlight.md`](inputs/model-rules/three-sunlight.md) |
-| `a3p1` | `/sim/evolution-readiness/index.html?model=field-one-plant-one-sunlight` | One seed pack (`size` 5), limit 40; INFO tool; speed slider. Environment `sunlight-mountain`: uniform light 6, mountain barriers at the sides. | [`field-one-plant-one-sunlight.md`](inputs/model-rules/field-one-plant-one-sunlight.md) |
-| `a3p2` | `/sim/evolution-readiness/index.html?model=field-one-plant-variation` | One seed pack (`size` 5, `root size` 5), no limit; INFO tool; speed slider. `CHANCE_OF_MUTATION` is 0.3; `root size` is not mutatable. | [`field-one-plant-variation.md`](inputs/model-rules/field-one-plant-variation.md) |
-| `a4p1` | `/sim/evolution-readiness/index.html?model=mountain-sunlight-variation` | One seed pack (`size` 5), scatter 8, limit 40; INFO tool; speed slider. `CHANCE_OF_MUTATION` is 0.21; `root size` not mutatable. | [`mountain-sunlight-variation.md`](inputs/model-rules/mountain-sunlight-variation.md) |
-| `a4p2` | `/sim/evolution-readiness/index.html?model=mountain-sunlight-variation-chart` | The same model file as mountain-sunlight-variation (`models/mountain-sunlight-variation.coffee`); only the page differs: the chart is always visible and there is no Show/Hide button (compare the two `.jade` pages). | [`mountain-sunlight-variation-chart.md`](inputs/model-rules/mountain-sunlight-variation-chart.md) |
-| `a5p1` | `/sim/evolution-readiness/index.html?model=five-water-three-plants` | Three seed packs differing in `root size` (1, 5, 10; `size` 5), no limit; INFO and CARRY tools (the carry tool moves a plant to another box). | [`five-water-three-plants.md`](inputs/model-rules/five-water-three-plants.md) |
-| `a5p2` | `/sim/evolution-readiness/index.html?model=field-water-one-plant-variation` | One seed pack (`size` 5, `root size` 1), limit 20; INFO tool; speed slider. `CHANCE_OF_MUTATION` 0.3; `size` not mutatable. | [`field-water-one-plant-variation.md`](inputs/model-rules/field-water-one-plant-variation.md) |
-| `a6p1` | `/sim/evolution-readiness/index.html?model=rabbit-controllable` | No add buttons; an arrow keypad moves one rabbit 20 px (only while running); a hunger bar; "Time: N seconds"; a graph of plant count. | [`rabbit-controllable.md`](inputs/model-rules/rabbit-controllable.md) |
-| `a6p2` | `/sim/evolution-readiness/index.html?model=rabbit-controllable-multi` | Same keypad, hunger bar, timer and graph as rabbit-controllable. A new immortal, non-breeding rabbit joins every 10 s. | [`rabbit-controllable-multi.md`](inputs/model-rules/rabbit-controllable-multi.md) |
-| `a7p1` | `/sim/evolution-readiness/index.html?model=grass-variation` | One grass add button (`roots` random in 1, 2, 3; scatter 60, limit 60), disabled until a rain level is chosen in a modal (Most / Medium / Least; water 10 / 8.5 / 6.7 over the whole map). | [`grass-variation.md`](inputs/model-rules/grass-variation.md) |
-| `a7p2` | `/sim/evolution-readiness/index.html?model=grass-rabbits-variation` | Three add buttons labelled A, B, C (grass of `roots` 1, 2, 3), no limit. Three immortal rabbits (sizes 1, 2, 3; `max offspring` 0) are added at load and reset, with a custom `chase()`. | [`grass-rabbits-variation.md`](inputs/model-rules/grass-rabbits-variation.md) |
-| `a8p1` | `/sim/evolution-readiness/index.html?model=dam-plants-rabbits` | Grass add button (`population size modifier` 0.0, `roots` random 1 to 3; scatter 140, limit 140); rabbit button (`size` from the varied-rabbits species; scatter 40, limit 40); INFO tool. | [`dam-plants-rabbits.md`](inputs/model-rules/dam-plants-rabbits.md) |
-| `a8p2` | `/sim/evolution-readiness/index.html?model=dam-plants-rabbits-reverse` | Like dam-plants-rabbits but with no add buttons (the dam is already built) and a "Remove the Dam" button; the water below rises over ten years (backgrounds `dam-rv-year{n}.png`). | [`dam-plants-rabbits-reverse.md`](inputs/model-rules/dam-plants-rabbits-reverse.md) |
-| `a9p1` | `/sim/evolution-readiness/index.html?model=hawk-controllable` | No add buttons; the hawk follows the mouse and a click tries to eat the nearest rabbit. "Rabbits caught: N"; graph of white and brown rabbits. | [`hawk-controllable.md`](inputs/model-rules/hawk-controllable.md) |
-| `a9p2` | `/sim/evolution-readiness/index.html?model=hawk-rabbit-evolution` | Grass (scatter 45, limit 180), rabbit (scatter 30, limit 30) and hawk (scatter 2, limit 2) add buttons; INFO tool; speed slider; graph of white and brown rabbits. | [`hawk-rabbit-evolution.md`](inputs/model-rules/hawk-rabbit-evolution.md) |
-| `a10p1` | `/sim/evolution-readiness/index.html?model=super-model-no-foxes` | Add buttons for grass (limit 4000, scatter 400), rabbits (limit 150, scatter 50) and hawks (limit 15, scatter 5), each with a remove button; INFO tool; graph with a legend (grass, rabbits, hawks). | [`super-model-no-foxes.md`](inputs/model-rules/super-model-no-foxes.md) |
-| `a10p2` | `/sim/evolution-readiness/index.html?model=super-model-foxes-open` | Add buttons for grass (limit 4000, scatter 400), rabbits (limit 700, scatter 70), hawks (limit 150, scatter 6) and foxes (limit 140, scatter 6), each with a remove button; INFO tool; four-series graph with a legend. | [`super-model-foxes-open.md`](inputs/model-rules/super-model-foxes-open.md) |
+| `a1p3` | `/sim/evolution-readiness/index.html?model=five-sunlight-one-plant` | One add button: a seed pack of one plant type (`size` 1), limit 20; no tools, no speed slider. | [`five-sunlight-one-plant.md`](inputs/model-rules/five-sunlight-one-plant.md) |
+| `a1p4` | `/sim/evolution-readiness/index.html?model=five-sunlight-three-plants` | Three seed packs (`size` 1, 5, 9; `root size` 5), limit 20 each; no tools; no graph; no messages. | [`five-sunlight-three-plants.md`](inputs/model-rules/five-sunlight-three-plants.md) |
+| `a1p4` | `/sim/evolution-readiness/index.html?model=five-sunlight-three-plants-graph` | Same three seed packs and boxes as five-sunlight-three-plants, plus a "Make graph" button and a bar chart of flowering plants by leaf size (sizes 1, 5 and 9 only). | [`five-sunlight-three-plants-graph.md`](inputs/model-rules/five-sunlight-three-plants-graph.md) |
+| `a2p2` | `/sim/evolution-readiness/index.html?model=field-three-plants-breed-true` | Three seed packs (`size` 5, 1, 9), no limit; INFO tool; speed slider. `CHANCE_OF_MUTATION` is 0: young are always the same as the parent. | [`field-three-plants-breed-true.md`](inputs/model-rules/field-three-plants-breed-true.md) |
+| `a2p7` | `/sim/evolution-readiness/index.html?model=three-sunlight` | One seed pack (`size` 5, `root size` 5), limit 1; INFO and CARRY tools. `env.usingSeasons` true; `CAN_SEED` false: the script does the seeding. | [`three-sunlight.md`](inputs/model-rules/three-sunlight.md) |
+| `a4p2` | `/sim/evolution-readiness/index.html?model=field-one-plant-one-sunlight` | One seed pack (`size` 5), limit 40; INFO tool; speed slider. Environment `sunlight-mountain`: uniform light 6, mountain barriers at the sides. | [`field-one-plant-one-sunlight.md`](inputs/model-rules/field-one-plant-one-sunlight.md) |
+| `a3p5` | `/sim/evolution-readiness/index.html?model=field-one-plant-variation` | One seed pack (`size` 5, `root size` 5), no limit; INFO tool; speed slider. `CHANCE_OF_MUTATION` is 0.3; `root size` is not mutatable. | [`field-one-plant-variation.md`](inputs/model-rules/field-one-plant-variation.md) |
+| `a4p3` | `/sim/evolution-readiness/index.html?model=mountain-sunlight-variation` | One seed pack (`size` 5), scatter 8, limit 40; INFO tool; speed slider. `CHANCE_OF_MUTATION` is 0.21; `root size` not mutatable. | [`mountain-sunlight-variation.md`](inputs/model-rules/mountain-sunlight-variation.md) |
+| `a4p3` | `/sim/evolution-readiness/index.html?model=mountain-sunlight-variation-chart` | The same model file as mountain-sunlight-variation (`models/mountain-sunlight-variation.coffee`); only the page differs: the chart is always visible and there is no Show/Hide button (compare the two `.jade` pages). | [`mountain-sunlight-variation-chart.md`](inputs/model-rules/mountain-sunlight-variation-chart.md) |
+| `a5p2` | `/sim/evolution-readiness/index.html?model=five-water-three-plants` | Three seed packs differing in `root size` (1, 5, 10; `size` 5), no limit; INFO and CARRY tools (the carry tool moves a plant to another box). | [`five-water-three-plants.md`](inputs/model-rules/five-water-three-plants.md) |
+| `a5p4` | `/sim/evolution-readiness/index.html?model=field-water-one-plant-variation` | One seed pack (`size` 5, `root size` 1), limit 20; INFO tool; speed slider. `CHANCE_OF_MUTATION` 0.3; `size` not mutatable. | [`field-water-one-plant-variation.md`](inputs/model-rules/field-water-one-plant-variation.md) |
+| `a6p2` | `/sim/evolution-readiness/index.html?model=rabbit-controllable` | No add buttons; an arrow keypad moves one rabbit 20 px (only while running); a hunger bar; "Time: N seconds"; a graph of plant count. | [`rabbit-controllable.md`](inputs/model-rules/rabbit-controllable.md) |
+| `a6p4` | `/sim/evolution-readiness/index.html?model=rabbit-controllable-multi` | Same keypad, hunger bar, timer and graph as rabbit-controllable. A new immortal, non-breeding rabbit joins every 10 s. | [`rabbit-controllable-multi.md`](inputs/model-rules/rabbit-controllable-multi.md) |
+| `a7p3` | `/sim/evolution-readiness/index.html?model=grass-variation` | One grass add button (`roots` random in 1, 2, 3; scatter 60, limit 60), disabled until a rain level is chosen in a modal (Most / Medium / Least; water 10 / 8.5 / 6.7 over the whole map). | [`grass-variation.md`](inputs/model-rules/grass-variation.md) |
+| `a7p5` | `/sim/evolution-readiness/index.html?model=grass-rabbits-variation` | Three add buttons labelled A, B, C (grass of `roots` 1, 2, 3), no limit. Three immortal rabbits (sizes 1, 2, 3; `max offspring` 0) are added at load and reset, with a custom `chase()`. | [`grass-rabbits-variation.md`](inputs/model-rules/grass-rabbits-variation.md) |
+| `a8p4` | `/sim/evolution-readiness/index.html?model=dam-plants-rabbits` | Grass add button (`population size modifier` 0.0, `roots` random 1 to 3; scatter 140, limit 140); rabbit button (`size` from the varied-rabbits species; scatter 40, limit 40); INFO tool. | [`dam-plants-rabbits.md`](inputs/model-rules/dam-plants-rabbits.md) |
+| `a8p6` | `/sim/evolution-readiness/index.html?model=dam-plants-rabbits-reverse` | Like dam-plants-rabbits but with no add buttons (the dam is already built) and a "Remove the Dam" button; the water below rises over ten years (backgrounds `dam-rv-year{n}.png`). | [`dam-plants-rabbits-reverse.md`](inputs/model-rules/dam-plants-rabbits-reverse.md) |
+| `a9p4` | `/sim/evolution-readiness/index.html?model=hawk-controllable` | No add buttons; the hawk follows the mouse and a click tries to eat the nearest rabbit. "Rabbits caught: N"; graph of white and brown rabbits. | [`hawk-controllable.md`](inputs/model-rules/hawk-controllable.md) |
+| `a9p5` | `/sim/evolution-readiness/index.html?model=hawk-rabbit-evolution` | Grass (scatter 45, limit 180), rabbit (scatter 30, limit 30) and hawk (scatter 2, limit 2) add buttons; INFO tool; speed slider; graph of white and brown rabbits. | [`hawk-rabbit-evolution.md`](inputs/model-rules/hawk-rabbit-evolution.md) |
+| `a10p5` | `/sim/evolution-readiness/index.html?model=super-model-no-foxes` | Add buttons for grass (limit 4000, scatter 400), rabbits (limit 150, scatter 50) and hawks (limit 15, scatter 5), each with a remove button; INFO tool; graph with a legend (grass, rabbits, hawks). | [`super-model-no-foxes.md`](inputs/model-rules/super-model-no-foxes.md) |
+| `a10p8` | `/sim/evolution-readiness/index.html?model=super-model-foxes-open` | Add buttons for grass (limit 4000, scatter 400), rabbits (limit 700, scatter 70), hawks (limit 150, scatter 6) and foxes (limit 140, scatter 6), each with a remove button; INFO tool; four-series graph with a legend. | [`super-model-foxes-open.md`](inputs/model-rules/super-model-foxes-open.md) |
 
 ## 2 Simulation pages
 
@@ -68,27 +68,27 @@ All 21 pages are simulation pages. Which investigation each belongs to (plan 023
 
 | Page | Source activity | Investigation | Mapping confidence |
 |---|---|---|---|
-| `a1p1` | 1 | i1 | high |
-| `a1p2` | 1 | i1 | high |
 | `a1p3` | 1 | i1 | high |
-| `a2p1` | 2 | i2 | high |
+| `a1p4` | 1 | i1 | high |
+| `a1p4` | 1 | i1 | high |
 | `a2p2` | 2 | i2 | high |
-| `a3p1` | 3 | i2 | medium |
-| `a3p2` | 3 | i2 | medium |
-| `a4p1` | 4 | i4 | high |
-| `a4p2` | 4 | i4 | high |
-| `a5p1` | 5 | i1 | high |
-| `a5p2` | 5 | i2 | high |
-| `a6p1` | 6 | i3 | high |
+| `a2p7` | 2 | i2 | high |
+| `a4p2` | 3 | i2 | medium |
+| `a3p5` | 3 | i2 | medium |
+| `a4p3` | 4 | i4 | high |
+| `a4p3` | 4 | i4 | high |
+| `a5p2` | 5 | i1 | high |
+| `a5p4` | 5 | i2 | high |
 | `a6p2` | 6 | i3 | high |
-| `a7p1` | 7 | i3 | high |
-| `a7p2` | 7 | i3 | high |
-| `a8p1` | 8 | i4 | high |
-| `a8p2` | 8 | i4 | high |
-| `a9p1` | 9 | i3 | high |
-| `a9p2` | 9 | i4 | high |
-| `a10p1` | 10 | open exploration | high |
-| `a10p2` | 10 | open exploration | high |
+| `a6p4` | 6 | i3 | high |
+| `a7p3` | 7 | i3 | high |
+| `a7p5` | 7 | i3 | high |
+| `a8p4` | 8 | i4 | high |
+| `a8p6` | 8 | i4 | high |
+| `a9p4` | 9 | i3 | high |
+| `a9p5` | 9 | i4 | high |
+| `a10p5` | 10 | open exploration | high |
+| `a10p8` | 10 | open exploration | high |
 
 The questions, prompts and notebook items on each page are **not known**. The messages a model itself shows are known and are in `inputs/messages.json`, verbatim, per incarnation. Examples that bear on general statements: `mountain-sunlight-variation` ends with "Great job! The mountains grew slowly enough so that the plants could evolve." (success) or one of five extinction messages; `hawk-controllable` ends with "You caught #{@whiteEaten} white rabbits and #{@brownEaten} brown rabbits."; `three-sunlight` asks "Do all the plants have the same leaf size?".
 

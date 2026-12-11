@@ -30,22 +30,25 @@
 // order; a variable has no stem; a stem is not lower-case words of letters and digits separated by one space; a stem
 // appears twice anywhere in the table.
 //
-// Plan 023, unit EC2 (decision D8): Evolution Readiness's central questions, one per investigation (i1 to i4; plan 023
-// section 2.1), every one PROPOSED (D3).
-// Input: docs/pedagogy/store/authored/questions-evo.json (rows {id: CQ-E-i<n>, activity: i<n>, text, status:
-// "proposed", pages}; open.pages); the page table packages/contracts/src/sims/evolution-readiness-page-table.ts
-// (ER_PAGE_TABLE: each page's `investigation`). Output: packages/contracts/src/statements/questions-evo.ts
-// (EVO_QUESTIONS, EVO_QUESTION_PAGES, EVO_QUESTION_OPEN_PAGES).
+// Plan 023, unit EC2 (decision D8): Evolution Readiness's central questions, every one PROPOSED (D3). Plan 028, unit SQ
+// (docs/completion/028-SQ.md): one per REAL Concord activity, keyed a1 to a10 (was one per plan 023 investigation, i1 to
+// i4, withdrawn by the owner's ruling of 2026-12-10, plan 028 section 8a point 2).
+// Input: docs/pedagogy/store/authored/questions-evo.json (rows {id: CQ-E-a<n>, activity: a<n>, pages, text (what a
+// student sees), status: "proposed", teacherText (the full real question) with basis, source and locator}; open.pages);
+// the page table packages/contracts/src/sims/evolution-readiness-page-table.ts (ER_PAGE_TABLE: each page's
+// `sourceActivity` and `open`). Output: packages/contracts/src/statements/questions-evo.ts (EVO_QUESTIONS,
+// EVO_QUESTION_PAGES, EVO_QUESTION_OPEN_PAGES).
 // Fails if: the file's status is not PROPOSED; a row is not proposed; an id is not CQ-E-<activity> or is repeated; an
-// activity is not one of the page table's investigations or has two rows; the rows are neither none (not yet written)
-// nor exactly one per investigation; a row's pages are not exactly the page table's pages of its investigation, in
-// the table's order; open.pages is not the table's open pages (or, with no rows, empty); a forbidden word is in a
-// question. The reading bar (plan 023 D9) is checked by scripts/pedagogy-check.mjs's E2 line.
+// activity is not a<n> of an activity with a non-open page, or has two rows; the rows are neither none (not yet
+// written) nor exactly one per such activity; a row's pages are not exactly the page table's non-open pages of its
+// activity, in the table's order; a row has no teacherText, or its basis is not verbatim or its source or locator is
+// missing; open.pages is not the table's open pages (or, with no rows, empty); a forbidden word is in a question. The
+// reading bar (plan 023 D9) is checked by scripts/pedagogy-check.mjs's E2 line (with its one owner exception).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
-import { FORBIDDEN } from './pedagogy-scaffold-wording.mjs';
+import { FORBIDDEN, evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: + evoOwnerMarked
 
 export const AUTHORED = 'docs/pedagogy/store/authored/questions-flood.json';
 export const TS_OUT = 'packages/contracts/src/statements/questions-flood.ts';
@@ -62,8 +65,8 @@ const { FLOOD_PAGE_IDS } = await import(pathToFileURL(path.join(ROOT, 'packages/
 // Plan 023, unit EC2: Evolution Readiness.
 export const EVO_AUTHORED = 'docs/pedagogy/store/authored/questions-evo.json';
 export const EVO_TS_OUT = 'packages/contracts/src/statements/questions-evo.ts';
-export const EVO_ID = /^CQ-E-i\d+$/;
-const { ER_PAGE_TABLE, ER_INVESTIGATION_IDS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
+export const EVO_ID = /^CQ-E-a\d+$/; // plan 028 SQ (was /^CQ-E-i\d+$/)
+const { ER_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
 export const ER_PAGE_TABLE_FOR_TESTS = ER_PAGE_TABLE;
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -207,32 +210,47 @@ export function renderVariablesTs(doc) {
   return L.join('\n');
 }
 
-// Plan 023, unit EC2: the checks of the Evolution Readiness table (see the header).
-export function checkEvoQuestions(doc, table = ER_PAGE_TABLE, investigations = ER_INVESTIGATION_IDS) {
+// Plan 023, unit EC2: the checks of the Evolution Readiness table (see the header). Plan 028 SQ: by real activity.
+// The activities a question is wanted for: every `a<sourceActivity>` with a non-open page, in the table's order.
+export const evoQuestionActivities = (table = ER_PAGE_TABLE) => [...new Set(table.filter((r) => !r.open).map((r) => `a${r.sourceActivity}`))];
+
+export function checkEvoQuestions(doc, table = ER_PAGE_TABLE) {
   const errs = [];
   const e = (m) => errs.push(`CQ-E: ${m}`);
+  const activities = evoQuestionActivities(table);
   if (doc.status !== 'PROPOSED') e(`status is "${doc.status}", not PROPOSED (plan 023 D3)`);
   const rows = doc.questions ?? [];
   if (!Array.isArray(rows)) { e('questions is not a list'); return errs; }
   const ids = new Set();
   const acts = new Set();
   for (const q of rows) {
-    if (!EVO_ID.test(q.id ?? '')) e(`id "${q.id}" is not CQ-E-i<n>`);
+    if (!EVO_ID.test(q.id ?? '')) e(`id "${q.id}" is not CQ-E-a<n>`);
     if (ids.has(q.id)) e(`id ${q.id} appears twice`);
     ids.add(q.id);
-    if (!investigations.includes(q.activity)) e(`${q.id}: activity "${q.activity}" is not an investigation of the page table (${investigations.join(', ')})`);
-    if (acts.has(q.activity)) e(`${q.id}: investigation ${q.activity} has a second question`);
+    if (!activities.includes(q.activity)) e(`${q.id}: activity "${q.activity}" is not an activity of the page table with a non-open page (${activities.join(', ')})`);
+    if (acts.has(q.activity)) e(`${q.id}: activity ${q.activity} has a second question`);
     acts.add(q.activity);
     if (q.id !== `CQ-E-${q.activity}`) e(`${q.id}: id is not CQ-E-${q.activity}`);
-    if (q.status !== 'proposed') e(`${q.id}: status "${q.status}" is not proposed (plan 023 D3)`);
-    if ('approvedBy' in q) e(`${q.id}: has approvedBy (only the owner approves)`);
+    // Plan 028, unit AP (G-Q1; the owner's DEC-guards yes, 2026-12-10): a row is proposed, or approved with the owner's
+    // mark (evoOwnerMarked: approvedBy names docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, which names the row).
+    // Old value: every row proposed, and no row with approvedBy. The file stays PROPOSED (the marks are per row).
+    if (q.status === 'approved') { if (!evoOwnerMarked(q)) e(`${q.id}: status "approved" without the owner's mark (plan 023 D3)`); }
+    else if (q.status !== 'proposed') e(`${q.id}: status "${q.status}" is not proposed (plan 023 D3)`);
+    else if ('approvedBy' in q) e(`${q.id}: has approvedBy (only the owner approves)`);
     if (typeof q.text !== 'string' || !q.text.trim()) e(`${q.id}: no text`);
     else for (const f of FORBIDDEN) if (new RegExp(`\\b${f}\\b`, 'i').test(q.text)) e(`${q.id}: forbidden word "${f}"`);
-    const want = table.filter((r) => r.investigation === q.activity).map((r) => r.id);
-    if (JSON.stringify(q.pages) !== JSON.stringify(want)) e(`${q.id}: pages ${JSON.stringify(q.pages)} are not the page table's pages of ${q.activity} ${JSON.stringify(want)}, in its order`);
+    // Plan 028 SQ: the full real question and its provenance (the student's `text` may be a part of it, or the owner's
+    // paraphrase).
+    if (typeof q.teacherText !== 'string' || !q.teacherText.trim()) e(`${q.id}: no teacherText (the full real question)`);
+    if (q.basis !== 'verbatim' || typeof q.source !== 'string' || !q.source || typeof q.locator !== 'string' || !q.locator) e(`${q.id}: teacherText needs basis "verbatim", a source and a locator`);
+    if (!['verbatim', 'paraphrase'].includes(q.textBasis)) e(`${q.id}: textBasis "${q.textBasis}" is neither verbatim nor paraphrase`);
+    else if (q.textBasis === 'verbatim' && typeof q.teacherText === 'string' && !q.teacherText.includes(q.text)) e(`${q.id}: text is "verbatim" but is not a part of teacherText`);
+    else if (q.textBasis === 'paraphrase' && (typeof q.paraphraseOf !== 'string' || !String(q.teacherText).includes(q.paraphraseOf))) e(`${q.id}: a paraphrase names no paraphraseOf that is a part of teacherText`);
+    const want = table.filter((r) => !r.open && `a${r.sourceActivity}` === q.activity).map((r) => r.id);
+    if (JSON.stringify(q.pages) !== JSON.stringify(want)) e(`${q.id}: pages ${JSON.stringify(q.pages)} are not the page table's non-open pages of ${q.activity} ${JSON.stringify(want)}, in its order`);
   }
-  if (rows.length && rows.length !== investigations.length) e(`${rows.length} questions; want none (not yet written) or one per investigation (${investigations.length})`);
-  const open = table.filter((r) => r.investigation === 'open').map((r) => r.id);
+  if (rows.length && rows.length !== activities.length) e(`${rows.length} questions; want none (not yet written) or one per activity (${activities.length})`);
+  const open = table.filter((r) => r.open).map((r) => r.id);
   if (!Array.isArray(doc.open?.pages)) e('open.pages is not a list');
   else if (JSON.stringify(doc.open.pages) !== JSON.stringify(open) && !(rows.length === 0 && doc.open.pages.length === 0)) e(`open.pages ${JSON.stringify(doc.open.pages)} is not the page table's open pages ${JSON.stringify(open)}`);
   return errs;
@@ -241,13 +259,48 @@ export function checkEvoQuestions(doc, table = ER_PAGE_TABLE, investigations = E
 export function renderEvoTs(doc) {
   const rows = doc.questions ?? [];
   const pages = rows.flatMap((q) => q.pages.map((p) => [p, q.activity]));
+  // Plan 028, unit AP: once every row is approved (the owner's marks), the table is flood's type, CentralQuestionRow,
+  // and the curriculum reads it with no cast. Old value: always ProposedCentralQuestionRow.
+  const allApproved = rows.length > 0 && rows.every((q) => q.status === 'approved');
+  if (allApproved) {
+    return [
+      '// GENERATED by `node scripts/pedagogy-questions.mjs` from',
+      `// \`${EVO_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+      '//',
+      '// Plan 028, unit SQ (was plan 023 D8\'s four investigation questions i1 to i4): Evolution Readiness\'s central questions,',
+      '// one per real Concord activity (a1 to a10). Plan 028, unit AP: every one APPROVED by the owner (the rulings of plan 028',
+      '// sections 8a and 8b; docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md). `text` is what a student sees; the full real',
+      '// question (teacherText) stays in the authored table. Pages are the page table\'s',
+      '// (packages/contracts/src/sims/evolution-readiness-page-table.ts).',
+      '',
+      'import type { CentralQuestionRow } from "./questions-flood";',
+      '',
+      '// A central question row whose words are proposed (CentralQuestionRow\'s status is "approved"). Kept for a later',
+      '// proposed row; no row here is one.',
+      'export type ProposedCentralQuestionRow = Omit<CentralQuestionRow, "status"> & { readonly status: "proposed" };',
+      '',
+      'export const EVO_QUESTIONS: readonly CentralQuestionRow[] = [',
+      ...rows.map((q) => `  ${JSON.stringify({ id: q.id, activity: q.activity, text: q.text, status: q.status, pages: q.pages })},`),
+      '];',
+      '',
+      '// Every non-open curriculum page -> its real activity (each in exactly one).',
+      'export const EVO_QUESTION_PAGES: Readonly<Record<string, string>> = {',
+      ...pages.map(([p, a]) => `  ${JSON.stringify(p)}: ${JSON.stringify(a)},`),
+      '};',
+      '',
+      '// The open pages: no fixed question; the student writes one (the default) or chooses one of EVO_QUESTIONS.',
+      `export const EVO_QUESTION_OPEN_PAGES: readonly string[] = ${JSON.stringify(doc.open?.pages ?? [])};`,
+      '',
+    ].join('\n');
+  }
   const L = [
     '// GENERATED by `node scripts/pedagogy-questions.mjs` from',
     `// \`${EVO_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
     '//',
-    '// Plan 023 (decision D8): Evolution Readiness\'s central questions, one per investigation (i1 to i4, plan 023 section',
-    '// 2.1), every one PROPOSED, NOT APPROVED (D3): shown only with drafts=1 (the curriculum lists `questions` in `drafts`).',
-    '// Pages are the PROVISIONAL page table\'s (packages/contracts/src/sims/evolution-readiness-page-table.ts).',
+    '// Plan 028, unit SQ (was plan 023 D8\'s four investigation questions i1 to i4): Evolution Readiness\'s central questions,',
+    '// one per real Concord activity (a1 to a10), every one PROPOSED, NOT APPROVED (plan 023 D3): shown only with drafts=1',
+    '// (the curriculum lists `questions` in `drafts`). `text` is what a student sees; the full real question (teacherText)',
+    '// stays in the authored table. Pages are the page table\'s (packages/contracts/src/sims/evolution-readiness-page-table.ts).',
     '',
     'import type { CentralQuestionRow } from "./questions-flood";',
     '',
@@ -258,7 +311,7 @@ export function renderEvoTs(doc) {
     ...rows.map((q) => `  ${JSON.stringify({ id: q.id, activity: q.activity, text: q.text, status: q.status, pages: q.pages })},`),
     '];',
     '',
-    '// Every curriculum page of an investigation -> its investigation (each in exactly one).',
+    '// Every non-open curriculum page -> its real activity (each in exactly one).',
     'export const EVO_QUESTION_PAGES: Readonly<Record<string, string>> = {',
     ...pages.map(([p, a]) => `  ${JSON.stringify(p)}: ${JSON.stringify(a)},`),
     '};',
@@ -284,9 +337,17 @@ export function evoStarterVariables(readFile = readRoot) {
   return (w.starters ?? []).map((r) => r.id).filter((id) => id.startsWith('W-ST-variable-')).map((id) => id.slice('W-ST-variable-'.length));
 }
 
+// Plan 028, unit AP (G-Q2; the owner's DEC-guards yes): a variable may carry the owner's mark (status "approved",
+// approvedBy with row QV-<variable>); the file stays PROPOSED, and the generated table says APPROVED once every
+// variable is marked (evoVariablesStatus). Old value: the file PROPOSED, and no mark.
+export const evoVariablesStatus = (doc) => ((doc.variables ?? []).length > 0 && doc.variables.every((v) => v.status === 'approved') ? 'APPROVED' : doc.status);
 export function checkEvoVariables(doc, vocabulary) {
   const errs = checkVariables(doc, vocabulary).map((x) => x.replace(/^OX3: /, 'EC8: '));
   if (doc.status !== 'PROPOSED') errs.push(`EC8: status is "${doc.status}", not PROPOSED (plan 023 D3)`);
+  for (const v of doc.variables ?? []) {
+    if (v.status === undefined && v.approvedBy === undefined) continue;
+    if (v.status !== 'approved' || !evoOwnerMarked(v)) errs.push(`EC8: ${v.variable}: status ${JSON.stringify(v.status)} without the owner's mark (plan 023 D3)`);
+  }
   return errs;
 }
 
@@ -296,14 +357,16 @@ export function renderEvoVariablesTs(doc) {
     `// \`${EVO_VARIABLES_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 023, unit EC8: the keyword table that pre-selects the variable chips under a question the student wrote on an',
-    `// open page of Evolution Readiness (a10p1, a10p2). Status ${doc.status}: NOT APPROVED, the owner reviews it (plan 023 D3).`,
+    evoVariablesStatus(doc) === 'APPROVED'
+      ? '// open page of Evolution Readiness. Status APPROVED: every variable approved by the owner (plan 028 unit AP;\n// docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, rows QV-*).'
+      : `// open page of Evolution Readiness (a10p8, a10p9). Status ${doc.status}: NOT APPROVED, the owner reviews it (plan 023 D3).`,
     '// Never shown to a student. The rule is apps/activity/src/evidence/question-variables.ts `questionVariables`, as for',
     '// flood\'s table (question-variables-flood.ts).',
     '',
     'import type { QuestionVariablesTable } from "./question-variables-flood";',
     '',
     'export const EVO_QUESTION_VARIABLES: QuestionVariablesTable = {',
-    `  status: ${JSON.stringify(doc.status)},`,
+    `  status: ${JSON.stringify(evoVariablesStatus(doc))},`,
     '  variables: [',
     ...doc.variables.map((v) => `    ${JSON.stringify({ variable: v.variable, stems: v.stems })},`),
     '  ],',

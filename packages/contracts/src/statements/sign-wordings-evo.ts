@@ -3,17 +3,15 @@
 // (`evolution.ts`). Do not edit by hand: change the inputs and rerun the script.
 //
 // Plan 023, unit EC6: the words a sibling's sign shows for an Evolution Readiness statement whose card wording does
-// not go on a sign. PROPOSED, NOT APPROVED (plan 023 D3; reviewed by no owner): the curriculum lists `statements`
-// and `triads` in `drafts`, so a sign reads these only with drafts=1. The statement card keeps the card wording. A
-// statement with no entry here is shown on a sign in its card wording. Each row names the sign wording it comes from.
+// not go on a sign. Plan 028, unit AP: only the sign wordings the owner APPROVED (2026-12-10,
+// docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md); a proposed one is not here. The statement card keeps the card
+// wording. A statement with no entry here is shown on a sign in its card wording. Each row names its sign wording.
 
 export const EVO_SIGN_WORDINGS: Readonly<Record<string, string>> = {
   // SW-E-030
   "ST-E-030": "When a rabbit eats grass, that grass is gone from the field.",
   // SW-E-035
   "ST-E-035": "Not all grass plants are alike. Some are small and some are big.",
-  // SW-E-036
-  "ST-E-036": "A rabbit eats grass of its own size and leaves the rest.",
   // SW-E-039
   "ST-E-039": "With less water, the grass changes first. Then the new mix of grass changes the rabbits.",
   // SW-E-043

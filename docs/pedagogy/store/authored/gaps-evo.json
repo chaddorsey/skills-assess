@@ -24,25 +24,47 @@
     "mark": "later",
     "why": "Method statements are posed as statements; the claims map does not need them."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-01: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "GAP-E-02",
    "kind": "no-claim",
-   "missing": "Learning points whose statements are all about entries, so no claim record stands on them.",
+   "missing": "Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).",
    "evidence": {
     "learningPoints": [
-     "LP-E-P1",
-     "LP-E-P2"
+     "LP-E-P2",
+     "LP-E-C16",
+     "LP-E-C17",
+     "LP-E-C18",
+     "LP-E-C19",
+     "LP-E-C20",
+     "LP-E-C21",
+     "LP-E-C22",
+     "LP-E-C23",
+     "LP-E-R2"
     ]
    },
    "authoring": "A claim about the model on each, if the owner wants one (for example what a page's graph counts, tied to a rule).",
-   "wouldNeed": 2,
+   "wouldNeed": 10,
    "recommendation": {
     "mark": "later",
-    "why": "Both are method and representation points; the statements already pose them."
+    "why": "P2 is a representation point the statements already pose; the new points await the statements unit (plan 028 SQ: LP-E-P1 was dropped, its statements re-pointed to LP-E-R1)."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-02: approve — the owner's page row AP-GAP-E-02 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "GAP-E-03",
@@ -64,7 +86,14 @@
     "mark": "later",
     "why": "Truth is the model's (BG9); whether a fake mechanism is acceptable for fourth graders is the owner's call."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-03: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "GAP-E-04",
@@ -103,7 +132,8 @@
      "ST-E-046",
      "ST-E-047",
      "ST-E-048",
-     "ST-E-049"
+     "ST-E-049",
+     "ST-E-051"
     ]
    },
    "authoring": "None in the stores: facts/state-read.ts stateOfEntry maps the real record once ER3 is merged.",
@@ -112,7 +142,14 @@
     "mark": "later",
     "why": "Waits on plan 022 ER3 (plan 023 section 6.4)."
    },
-   "owner": null
+   "owner": {
+    "answer": "approve",
+    "mark": "later"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row GAP-E-04: approve (approved with the section) (2026-12-10)"
+   }
   }
  ]
 }

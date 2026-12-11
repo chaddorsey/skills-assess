@@ -87,15 +87,15 @@ describe("plan 022 K11's run rule", () => {
   });
 
   it("a run belongs to its page; runs are numbered per page", () => {
-    const a = erStreamRecord(syn(M, START, STOP_S), "a3p2");
-    const b = erStreamRecord(syn("dam-plants-rabbits", START, STOP_S), "a8p1").filter((e) => e.kind === "student-event");
+    const a = erStreamRecord(syn(M, START, STOP_S), "a3p5");
+    const b = erStreamRecord(syn("dam-plants-rabbits", START, STOP_S), "a8p4").filter((e) => e.kind === "student-event");
     const entries: EvidenceEntry[] = [...a, ...b].map((e, i) => ({ ...e, seq: i + 1 }) as EvidenceEntry);
     expect(erRunSpans(entries).map((r) => [r.page, r.run])).toEqual([
-      ["a3p2", 1],
-      ["a8p1", 1],
+      ["a3p5", 1],
+      ["a8p4", 1],
     ]);
-    expect(deriveErFacts(entries, "a3p2").runs).toHaveLength(1);
-    expect(deriveErFacts(entries, "a8p1").model).toBe("dam-plants-rabbits");
+    expect(deriveErFacts(entries, "a3p5").runs).toHaveLength(1);
+    expect(deriveErFacts(entries, "a8p4").model).toBe("dam-plants-rabbits");
   });
 });
 
@@ -107,13 +107,13 @@ describe("settings, verdicts, states and moments on the curriculum's streams", (
   };
 
   it("a page's model comes from its ModelLoaded, else from the page table", () => {
-    expect(modelOfPage("a9p2")).toBe("hawk-rabbit-evolution");
+    expect(modelOfPage("a9p5")).toBe("hawk-rabbit-evolution");
     expect(modelOfPage("dam-plants")).toBe("dam-plants");
     expect(modelOfPage("nope")).toBeNull();
   });
 
-  it("a7p1: each run has the rain chosen before it; a reset starts the next run's settings afresh", () => {
-    const f = factsOf("a7p1-most-and-least-rain.jsonl");
+  it("a7p3: each run has the rain chosen before it; a reset starts the next run's settings afresh", () => {
+    const f = factsOf("a7p3-most-and-least-rain.jsonl");
     expect(f.runs.map((r) => [r.run, r.settings.values.rain, r.settings.values.plants])).toEqual([
       [1, "Most", 60],
       [2, "Least", 60],
@@ -121,8 +121,8 @@ describe("settings, verdicts, states and moments on the curriculum's streams", (
     expect(f.settings.values.plants).toBe(120);
   });
 
-  it("a4p1: the mountain's last height per run, and the model's verdicts read", () => {
-    const f = factsOf("a4p1-fast-then-slow.jsonl");
+  it("a4p3: the mountain's last height per run, and the model's verdicts read", () => {
+    const f = factsOf("a4p3-fast-then-slow.jsonl");
     expect(f.runs.map((r) => [r.status, r.closedBy, r.settings.values["mountain-height"]])).toEqual([
       ["completed", "model", 5],
       ["completed", "model", 5],
@@ -134,24 +134,24 @@ describe("settings, verdicts, states and moments on the curriculum's streams", (
     expect(f.moments.find((m) => m.rule === "model-ended")).toMatchObject({ run: 1, layer: "events" });
   });
 
-  it("a2p2: inspected leaf sizes and carried plants", () => {
-    const f = factsOf("a2p2-six-young-two-wilted.jsonl");
+  it("a2p7: inspected leaf sizes and carried plants", () => {
+    const f = factsOf("a2p7-six-young-two-wilted.jsonl");
     expect(f.settings.inspected.map((i) => i.properties.size)).toEqual([4, 6, 5]);
     expect(f.settings.values.place).toBe(2);
     expect(f.runs[0]!.settings.values.place).toBe(2);
     expect(f.verdicts.map((v) => v.verdict)).toEqual(["offspring-wilted", "all-healthy"]);
   });
 
-  it("a10p2: organisms added by kind, and the kind removed during a pause of the same run (K11: a start resumes it)", () => {
-    const f = factsOf("a10p2-add-then-remove-foxes.jsonl");
+  it("a10p8: organisms added by kind, and the kind removed during a pause of the same run (K11: a start resumes it)", () => {
+    const f = factsOf("a10p8-add-then-remove-foxes.jsonl");
     expect(f.runs.map((r) => [r.run, r.status, r.pauses])).toEqual([[1, "paused", 2]]);
     expect(f.runs[0]!.settings.values).toMatchObject({ plants: 400, rabbits: 70, hawks: 6, foxes: 6, removed: "foxes" });
     expect(f.runs[0]!.settings.removed.map((r) => [r.species, r.kind])).toEqual([["foxes", "foxes"]]);
     expect(f.verdicts.map((v) => v.verdict)).toEqual(["none"]);
   });
 
-  it("a9p2 (layer 1 and 2): the snow-gone moment; counts by colour at the start and at the pause", () => {
-    const f = factsOf("a9p2-snow-melts.jsonl");
+  it("a9p5 (layer 1 and 2): the snow-gone moment; counts by colour at the start and at the pause", () => {
+    const f = factsOf("a9p5-snow-melts.jsonl");
     expect(f.moments.find((m) => m.rule === "snow-gone")).toMatchObject({ run: 1, layer: "events" });
     expect(f.runs[0]!.states.map((s) => s.state.focus)).toEqual([
       { species: "rabbits", trait: "color", counts: { white: 26, brown: 4 } },
@@ -160,16 +160,16 @@ describe("settings, verdicts, states and moments on the curriculum's streams", (
     expect(f.runs[0]!.atEnd?.counts.rabbits?.total).toBe(22);
   });
 
-  it("a8p1 (layer 2): the dam's year 10 is a seen-enough moment; counts by size", () => {
+  it("a8p4 (layer 2): the dam's year 10 is a seen-enough moment; counts by size", () => {
     expect(erDamYear(1834)).toBeLessThan(10);
     expect(erDamYear(1835)).toBeGreaterThanOrEqual(10);
-    const f = factsOf("a8p1-build-dam.jsonl");
+    const f = factsOf("a8p4-build-dam.jsonl");
     expect(f.moments.find((m) => m.rule === "dam-year-10")).toMatchObject({ run: 1, layer: "state" });
     expect(f.runs[0]!.atEnd?.focus).toEqual({ species: "rabbits", trait: "size", counts: { 1: 2, 2: 7, 3: 26 } });
   });
 
-  it("a2p1 (layer 2): a season passed in the run", () => {
-    expect(factsOf("a2p1-winter-and-seeds.jsonl").moments.find((m) => m.rule === "season-passed")).toMatchObject({ run: 1, layer: "state" });
+  it("a2p2 (layer 2): a season passed in the run", () => {
+    expect(factsOf("a2p2-winter-and-seeds.jsonl").moments.find((m) => m.rule === "season-passed")).toMatchObject({ run: 1, layer: "state" });
   });
 
   it("a state after a reset is tied to no run; a stream with no state has no layer-2 moment", () => {
@@ -178,6 +178,6 @@ describe("settings, verdicts, states and moments on the curriculum's streams", (
     const state = { model: M, date: 5, season: "spring", running: false, counts: {}, settings: {} };
     const f = deriveErFacts(erStreamRecord(text, M, { stream: "x", states: [{ after: 2, state }, { after: 3, state }] }), M);
     expect(f.states.map((s) => s.run)).toEqual([1, null]);
-    expect(factsOf("a1p2-three-seed-packs.jsonl").moments.filter((m) => m.layer === "state")).toEqual([]);
+    expect(factsOf("a1p4-graph-after-run.jsonl").moments.filter((m) => m.layer === "state")).toEqual([]);
   });
 });

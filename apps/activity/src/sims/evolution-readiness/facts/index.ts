@@ -7,7 +7,9 @@
 //  - `seenEnough`: the rules (./seen-enough.ts ER_SEEN_ENOUGH_RULES);
 //  - `verdicts`: the reader of the model's own messages (./verdicts.ts `readVerdict`);
 //  - `state`: the reader of a plan 022 K10 state (./state-read.ts `readErState`) and the one mapping from a record
-//    entry (`stateOfEntry`).
+//    entry (`stateOfEntry`);
+//  - `shown` (plan 028, unit CR): whether the student's runs showed each of the 14 claims that read the field's
+//    population or trait mix (./shown.ts): the rules, one page's pieces, and the whole record's facts.
 // No `pausedPastPeak` (no model here has a peak the student pauses past) and no `series` (the in-frame reader is plan
 // 022 ER4's `graphRead`; the fold reaches no sim-host code).
 import type { SimFacts } from "@hazbot/contracts";
@@ -16,11 +18,13 @@ import { erRunOpen } from "./runs";
 import { ER_SEEN_ENOUGH_RULES } from "./seen-enough";
 import { readErState, stateOfEntry } from "./state-read";
 import { readVerdict } from "./verdicts";
+import { ER_SHOWN_RULES, deriveErShown, erShownOnPage } from "./shown";
 
 export interface ErFactsMember extends SimFacts<ErFacts> {
   readonly seenEnough: { readonly rules: typeof ER_SEEN_ENOUGH_RULES };
   readonly verdicts: { readonly read: typeof readVerdict };
   readonly state: { readonly read: typeof readErState; readonly ofEntry: typeof stateOfEntry };
+  readonly shown: { readonly rules: typeof ER_SHOWN_RULES; readonly onPage: typeof erShownOnPage; readonly derive: typeof deriveErShown };
 }
 
 export const erFacts: ErFactsMember = {
@@ -29,10 +33,12 @@ export const erFacts: ErFactsMember = {
   seenEnough: { rules: ER_SEEN_ENOUGH_RULES },
   verdicts: { read: readVerdict },
   state: { read: readErState, ofEntry: stateOfEntry },
+  shown: { rules: ER_SHOWN_RULES, onPage: erShownOnPage, derive: deriveErShown },
 };
 
 export { deriveErFacts, type ErFacts } from "./fold";
 export { ER_SETTING_IDS } from "./settings";
 export { ER_VERDICT_OUTCOMES } from "./verdicts";
 export { ER_STATE_OUTCOMES } from "./state-read";
+export { ER_SHOWN_CLAIMS, type ErShownFact, type ErShownPiece } from "./shown";
 export { ER_INTERVENTION_CLASSES, type ErIntervention, type ErInterventionClass } from "./interventions";

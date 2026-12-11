@@ -38,6 +38,10 @@ describe("openingProblem", () => {
     expect(openingProblem(answer())).toBeNull();
     expect(openingProblem(answer({ version: 2, previousSeq: 4, questionId: "wonder" }))).toBeNull();
     expect(openingProblem(dismissed)).toBeNull();
+    // Plan 028, unit OP: the Evolution Readiness opening's id is one of OPENING_IDS.
+    expect(openingProblem({ ...shown, openingId: "evo-opening" })).toBeNull();
+    expect(openingProblem({ ...dismissed, openingId: "evo-opening" })).toBeNull();
+    expect(openingProblem({ ...shown, openingId: "lab-opening" })).toBe("openingId is not one of the openings");
     expect(openingProblem({ ...dismissed, seq: 9, at: 1, rung: "a2p3" })).toBeNull();
     expect(openingProblem({ kind: "statement", whatever: 1 })).toBeNull();
     expect(openingProblem(null)).toBeNull();

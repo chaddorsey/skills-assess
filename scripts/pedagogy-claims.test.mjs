@@ -230,9 +230,15 @@ test('evo: the committed claims-evo.json passes; one record or about entry per s
   const d = JSON.parse(readRoot(EVO_CLAIMS.claims));
   assert.deepEqual(checkEvoClaims(d, ctx), []);
   assert.equal(d.claims.length + d.about.length, ctx.table.size);
-  assert.equal(ctx.table.size, 49);
+  assert.equal(ctx.table.size, 50); // plan 028 AP: was 49 (+ ST-E-051)
+  // Plan 028, unit AP (was: every record reviewed_by_owner false): a record is reviewed by the owner only with the
+  // owner's mark, and every record but ST-E-021 (its edit needs a reader) and ST-E-051 (new) has it
+  // (docs/completion/028-AP.md).
+  const { evoOwnerMarked } = await import('./pedagogy-scaffold-wording.mjs');
+  // Plan 028, unit AP2 (named edit; was: ST-E-021 and ST-E-051 reviewed_by_owner false): the owner approved both in
+  // round 2 (rows AP-CL-ST-E-021, AP-CL-ST-E-051), so every record carries the owner's mark.
   for (const r of d.claims) {
-    assert.equal(r.reviewed_by_owner, false);
+    assert.ok(r.reviewed_by_owner === true && evoOwnerMarked(r), r.id);
     if (r.trueInModel === true || r.trueInModel === false) {
       const x = r.truth.evidence.filter((e) => e.settles === 'model');
       assert.ok(x.length > 0, r.id);
@@ -254,7 +260,9 @@ test('evo: the check catches a quote not in its file, a file outside the inputs,
   has(bad((d) => { d.claims.find((r) => r.id === 'ST-E-042').flags = []; }), /ST-E-042 is a BG9 claim/);
   has(bad((d) => { d.claims[0].trueInModel = false; }), /not listed in disagreementsWithEC4/);
   has(bad((d) => { d.about.pop(); }), /appears 0 times/);
-  has(bad((d) => { d.claims[0].reviewed_by_owner = true; }), /reviewed_by_owner is not false/);
+  // Plan 028, unit AP (was: claims[0] reviewed_by_owner true): an owner mark without the owner's approvedBy.
+  has(bad((d) => { d.claims[0].reviewed_by_owner = true; delete d.claims[0].approvedBy; }), /reviewed_by_owner is not false/);
+  has(bad((d) => { d.claims[0].approvedBy.answer = 'approve'; }), /reviewed_by_owner is not false/);
   has(bad((d) => { d.claims[0].trueInModel = 'unknown'; }), /model-cannot-show/);
   has(bad((d) => { d.claims[0].relation.causes = ['wind-speed']; }), /not in ER_SETTING_IDS/);
 });

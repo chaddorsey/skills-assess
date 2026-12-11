@@ -7,7 +7,7 @@
    "original": "What happened in one test can help tell what will happen in the next one.",
    "when": "round 1, dropped by the author (Claude Fable 5.2) after the reviewer's fail",
    "reason": {
-    "1": "Not one testable idea: neither 'test' nor what is to be told is named, so no action on a8p2, a10p1 or a10p2 confirms or refutes it.",
+    "1": "Not one testable idea: neither 'test' nor what is to be told is named, so no action on a8p6, a10p5 or a10p8 confirms or refutes it.",
     "2": "Cannot be true or false in the model as written: no rule, graph or message of the three pages is the evidence (EC5 would have to record model-cannot-show), and the runs are random, so 'can help tell' is unfalsifiable."
    }
   }
@@ -30,7 +30,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); on a1p1 the message \"Great! You found the right flower box...\" (upstream/evolution-readiness/interactives/models/five-sunlight-one-plant.coffee l.67-68)."
+    "settled_by": "TRUE. upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); on a1p3 the message \"Great! You found the right flower box...\" (upstream/evolution-readiness/interactives/models/five-sunlight-one-plant.coffee l.67-68)."
    }
   },
   {
@@ -50,7 +50,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44): one seed kind flowers in its own box and has health 0.6 four boxes away (dies by chance, upstream/evolution-readiness/vendor.js l.35307); a5p1: upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)."
+    "settled_by": "TRUE. upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44): one seed kind flowers in its own box and has health 0.6 four boxes away (dies by chance, upstream/evolution-readiness/vendor.js l.35307); a5p2: upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)."
    }
   },
   {
@@ -70,7 +70,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE as a method: health depends only on the box's light (or water) and the seed's leaf (root) size (upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)); the a1p1 message says \"Try planting the rest of your seeds in the other boxes\" (upstream/evolution-readiness/interactives/models/five-sunlight-one-plant.coffee l.66, 73-74). Method claim: EC5 may record it model-cannot-show."
+    "settled_by": "TRUE as a method: health depends only on the box's light (or water) and the seed's leaf (root) size (upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)); the a1p3 message says \"Try planting the rest of your seeds in the other boxes\" (upstream/evolution-readiness/interactives/models/five-sunlight-one-plant.coffee l.66, 73-74). Method claim: EC5 may record it model-cannot-show."
    }
   },
   {
@@ -90,7 +90,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "FALSE (misconception). One box from its best, health 0.9 (a1) or 0.875-0.925 (a5p1): immortal (>= 0.87) but no flowers (< 0.95). upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)."
+    "settled_by": "FALSE (misconception). One box from its best, health 0.9 (a1) or 0.875-0.925 (a5p2): immortal (>= 0.87) but no flowers (< 0.95). upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)."
    }
   },
   {
@@ -110,7 +110,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. Seed packs of leaf size 1, 5, 9 flower best at light 10, 6, 2 (upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); upstream/evolution-readiness/interactives/models/five-sunlight-three-plants.coffee l.20-45); a5p1 root sizes 1, 5, 10 best at water 1, 5, 10 (upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44))."
+    "settled_by": "TRUE. Seed packs of leaf size 1, 5, 9 flower best at light 10, 6, 2 (upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); upstream/evolution-readiness/interactives/models/five-sunlight-three-plants.coffee l.20-45); a5p2 root sizes 1, 5, 10 best at water 1, 5, 10 (upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44))."
    }
   },
   {
@@ -130,7 +130,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. Best light = 11 - leaf size (upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); a2p1 upstream/evolution-readiness/interactives/environments/sunlight-field.coffee (health 1 only at leaf size = 11 - light; chance of flowering 0 at health <= 0.99)). The info view's 'Leaf Size' is the trait `size`; its picture is the big-leaved one at high size (upstream/evolution-readiness/interactives/species/varied-plants.coffee image rules)."
+    "settled_by": "TRUE. Best light = 11 - leaf size (upstream/evolution-readiness/interactives/environments/sunlight-flowerboxes.coffee (health = 1 - |(11 - leaf size) - light|/20; flowers only at health >= 0.95, l.49; immortal at >= 0.87, l.44); a2p2 upstream/evolution-readiness/interactives/environments/sunlight-field.coffee (health 1 only at leaf size = 11 - light; chance of flowering 0 at health <= 0.99)). The info view's 'Leaf Size' is the trait `size`; its picture is the big-leaved one at high size (upstream/evolution-readiness/interactives/species/varied-plants.coffee image rules)."
    }
   },
   {
@@ -190,7 +190,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. Each bar counts plants of that leaf (a1p3) or root (a5p1) size that have flowers (upstream/evolution-readiness/interactives/models/five-sunlight-three-plants-graph.coffee chart STEP listener; upstream/evolution-readiness/interactives/models/five-water-three-plants.coffee setupChart)."
+    "settled_by": "TRUE. Each bar counts plants of that leaf (a1p4) or root (a5p2) size that have flowers (upstream/evolution-readiness/interactives/models/five-sunlight-three-plants-graph.coffee chart STEP listener; upstream/evolution-readiness/interactives/models/five-water-three-plants.coffee setupChart)."
    }
   },
   {
@@ -210,7 +210,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE on all four pages. Fall clears immortality and each winter step halves health (upstream/evolution-readiness/vendor.js l.35965), so about 99.9% of plants die in a 10-step winter (a2p1, a3p2, a5p2; upstream/evolution-readiness/interactives/environments/sunlight-field.coffee, water-field.coffee) and about 97% in a3p1's 5-step winter (upstream/evolution-readiness/interactives/environments/sunlight-mountain.coffee l.8): 'almost all' holds; the kind continues only through seeds (age-0 seeds are not stepped until spring, upstream/evolution-readiness/vendor.js BasicPlant.step; createSeeds l.35921).",
+    "settled_by": "TRUE on all four pages. Fall clears immortality and each winter step halves health (upstream/evolution-readiness/vendor.js l.35965), so about 99.9% of plants die in a 10-step winter (a2p2, a3p5, a5p4; upstream/evolution-readiness/interactives/environments/sunlight-field.coffee, water-field.coffee) and about 97% in a4p2's 5-step winter (upstream/evolution-readiness/interactives/environments/sunlight-mountain.coffee l.8): 'almost all' holds; the kind continues only through seeds (age-0 seeds are not stepped until spring, upstream/evolution-readiness/vendor.js BasicPlant.step; createSeeds l.35921).",
     "round1": {
      "marks": {
       "1": "pass",
@@ -222,7 +222,7 @@
       "7": "pass"
      },
      "reasons": {
-      "2": "On a3p1 (field-one-plant-one-sunlight, environment sunlight-mountain, seasonLengths [30,30,20,5]) winter is 5 steps; survival per winter step is about 0.5 (health halved, vendor.js l.35965, survival = health), so about 3% of plants live through each winter. 'All the plants die in winter' is false there. a3p1 has only 2 statements, so dropping the page would break coverage."
+      "2": "On a4p2 (field-one-plant-one-sunlight, environment sunlight-mountain, seasonLengths [30,30,20,5]) winter is 5 steps; survival per winter step is about 0.5 (health halved, vendor.js l.35965, survival = health), so about 3% of plants live through each winter. 'All the plants die in winter' is false there. a4p2 has only 2 statements, so dropping the page would break coverage."
      },
      "suggest": "Reword: \"Almost all the plants die in winter. Their kind lives on through the seeds they drop.\" (keep all four pages)."
     }
@@ -245,7 +245,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. Seeds are made only by a plant with flowers (upstream/evolution-readiness/vendor.js l.35921 createSeeds, called only when 'has flowers'); a wilted plant has chance of flowering 0 (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee (health 1 only at leaf size = 11 - light; chance of flowering 0 at health <= 0.99); upstream/evolution-readiness/interactives/environments/water-field.coffee (health 1 only at root size = 10 x water; chance of flowering 0 at health <= 0.99)); a2p2 message \"It won't make a flower and it won't drop any seeds.\" (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.96-97)."
+    "settled_by": "TRUE. Seeds are made only by a plant with flowers (upstream/evolution-readiness/vendor.js l.35921 createSeeds, called only when 'has flowers'); a wilted plant has chance of flowering 0 (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee (health 1 only at leaf size = 11 - light; chance of flowering 0 at health <= 0.99); upstream/evolution-readiness/interactives/environments/water-field.coffee (health 1 only at root size = 10 x water; chance of flowering 0 at health <= 0.99)); a2p7 message \"It won't make a flower and it won't drop any seeds.\" (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.96-97)."
    }
   },
   {
@@ -265,7 +265,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. Chance of a changed leaf size: 0 on a2p1 (upstream/evolution-readiness/interactives/models/field-three-plants-breed-true.coffee l.17), 0.2 on a3p1 (species default), 0.3 on a3p2 (upstream/evolution-readiness/interactives/models/field-one-plant-variation.coffee l.17); 4 of the 6 young on a2p2 are size 5 (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147). upstream/evolution-readiness/vendor.js l.35239 Agent._clone (young copy the parent's properties) and l.35248 _mutate."
+    "settled_by": "TRUE. Chance of a changed leaf size: 0 on a2p2 (upstream/evolution-readiness/interactives/models/field-three-plants-breed-true.coffee l.17), 0.2 on a4p2 (species default), 0.3 on a3p5 (upstream/evolution-readiness/interactives/models/field-one-plant-variation.coffee l.17); 4 of the 6 young on a2p7 are size 5 (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147). upstream/evolution-readiness/vendor.js l.35239 Agent._clone (young copy the parent's properties) and l.35248 _mutate."
    }
   },
   {
@@ -285,7 +285,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. no rule in the model file, its environment or the library ever sets this property after birth (only _clone/_mutate at birth, upstream/evolution-readiness/vendor.js l.35239-35262); the carry tool only moves the plant (a2p2 upstream/evolution-readiness/interactives/models/three-sunlight.coffee toolButtons; a5p1 upstream/evolution-readiness/interactives/models/five-water-three-plants.coffee toolButtons); root size is in the info view (upstream/evolution-readiness/interactives/species/varied-plants.coffee INFO_VIEW_PROPERTIES)."
+    "settled_by": "TRUE. no rule in the model file, its environment or the library ever sets this property after birth (only _clone/_mutate at birth, upstream/evolution-readiness/vendor.js l.35239-35262); the carry tool only moves the plant (a2p7 upstream/evolution-readiness/interactives/models/three-sunlight.coffee toolButtons; a5p2 upstream/evolution-readiness/interactives/models/five-water-three-plants.coffee toolButtons); root size is in the info view (upstream/evolution-readiness/interactives/species/varied-plants.coffee INFO_VIEW_PROPERTIES)."
    }
   },
   {
@@ -305,7 +305,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. a2p2: the six young are sizes 5,5,5,5,4,6 (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147); a3p2: chance 0.3 of size +/-1 (upstream/evolution-readiness/interactives/models/field-one-plant-variation.coffee l.17; upstream/evolution-readiness/vendor.js l.35248 Agent._mutate (each mutatable trait moves by 1 with chance CHANCE_OF_MUTATION, a constant; nothing reads the place))."
+    "settled_by": "TRUE. a2p7: the six young are sizes 5,5,5,5,4,6 (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147); a3p5: chance 0.3 of size +/-1 (upstream/evolution-readiness/interactives/models/field-one-plant-variation.coffee l.17; upstream/evolution-readiness/vendor.js l.35248 Agent._mutate (each mutatable trait moves by 1 with chance CHANCE_OF_MUTATION, a constant; nothing reads the place))."
    }
   },
   {
@@ -325,7 +325,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "FALSE (misconception). a2p2 young 5,5,5,5,4,6 (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147); a3p2 leaf size and a5p2 root size mutate with chance 0.3 (upstream/evolution-readiness/interactives/models/field-one-plant-variation.coffee l.17; upstream/evolution-readiness/interactives/models/field-water-one-plant-variation.coffee l.17-18)."
+    "settled_by": "FALSE (misconception). a2p7 young 5,5,5,5,4,6 (upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147); a3p5 leaf size and a5p4 root size mutate with chance 0.3 (upstream/evolution-readiness/interactives/models/field-one-plant-variation.coffee l.17; upstream/evolution-readiness/interactives/models/field-water-one-plant-variation.coffee l.17-18)."
    }
   },
   {
@@ -365,7 +365,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. no rule in the model file, its environment or the library ever sets this property after birth (only _clone/_mutate at birth, upstream/evolution-readiness/vendor.js l.35239-35262) (the a2p2 script sets `size` once, at birth: upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147)."
+    "settled_by": "TRUE. no rule in the model file, its environment or the library ever sets this property after birth (only _clone/_mutate at birth, upstream/evolution-readiness/vendor.js l.35239-35262) (the a2p7 script sets `size` once, at birth: upstream/evolution-readiness/interactives/models/three-sunlight.coffee l.139-147)."
    }
   },
   {
@@ -385,7 +385,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "FALSE (misconception). a2p2: the young's sizes are fixed by birth order and they are placed in the parent's box (setLocation, upstream/evolution-readiness/interactives/models/three-sunlight.coffee); a3p2: upstream/evolution-readiness/vendor.js l.35248 Agent._mutate (each mutatable trait moves by 1 with chance CHANCE_OF_MUTATION, a constant; nothing reads the place) — the place is never read."
+    "settled_by": "FALSE (misconception). a2p7: the young's sizes are fixed by birth order and they are placed in the parent's box (setLocation, upstream/evolution-readiness/interactives/models/three-sunlight.coffee); a3p5: upstream/evolution-readiness/vendor.js l.35248 Agent._mutate (each mutatable trait moves by 1 with chance CHANCE_OF_MUTATION, a constant; nothing reads the place) — the place is never read."
    }
   },
   {
@@ -405,7 +405,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. a2p2: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 (wilted image at <= 0.99) (upstream/evolution-readiness/interactives/environments/sunlight-3-flowerboxes.coffee); a3p2 upstream/evolution-readiness/interactives/environments/sunlight-field.coffee (health 1 only at leaf size = 11 - light; chance of flowering 0 at health <= 0.99); a5p2 upstream/evolution-readiness/interactives/environments/water-field.coffee (health 1 only at root size = 10 x water; chance of flowering 0 at health <= 0.99)."
+    "settled_by": "TRUE. a2p7: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 (wilted image at <= 0.99) (upstream/evolution-readiness/interactives/environments/sunlight-3-flowerboxes.coffee); a3p5 upstream/evolution-readiness/interactives/environments/sunlight-field.coffee (health 1 only at leaf size = 11 - light; chance of flowering 0 at health <= 0.99); a5p4 upstream/evolution-readiness/interactives/environments/water-field.coffee (health 1 only at root size = 10 x water; chance of flowering 0 at health <= 0.99)."
    }
   },
   {
@@ -505,7 +505,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. Leaf size, root size and fur `color` are set only at birth (upstream/evolution-readiness/vendor.js l.35239-35262, _clone/_mutate) and no model, environment or library rule sets them later; the group's mix changes on the count graphs (upstream/evolution-readiness/interactives/models/mountain-sunlight-variation.coffee setupChart; upstream/evolution-readiness/interactives/models/dam-plants-rabbits.coffee setupCharts; upstream/evolution-readiness/interactives/models/hawk-rabbit-evolution.coffee setupGraph). Line 7: each page has at least one of the named features (a4p1/a4p2 leaf size, a8p1 grass roots, a9p2 fur color); naming the others as a list is not naming an organism or control the page lacks. Line 4: 22 words, 113 characters (D9 bar met).",
+    "settled_by": "TRUE. Leaf size, root size and fur `color` are set only at birth (upstream/evolution-readiness/vendor.js l.35239-35262, _clone/_mutate) and no model, environment or library rule sets them later; the group's mix changes on the count graphs (upstream/evolution-readiness/interactives/models/mountain-sunlight-variation.coffee setupChart; upstream/evolution-readiness/interactives/models/dam-plants-rabbits.coffee setupCharts; upstream/evolution-readiness/interactives/models/hawk-rabbit-evolution.coffee setupGraph). Line 7: each page has at least one of the named features (a4p3 leaf size, a8p4 grass roots, a9p5 fur color); naming the others as a list is not naming an organism or control the page lacks. Line 4: 22 words, 113 characters (D9 bar met).",
     "round1": {
      "marks": {
       "1": "pass",
@@ -540,7 +540,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE as a practice: a4p2, a8p1, a8p2, a9p2 have count graphs by leaf size / grass and rabbit type / fur color (upstream/evolution-readiness/interactives/models/mountain-sunlight-variation.coffee setupChart; upstream/evolution-readiness/interactives/models/dam-plants-rabbits.coffee setupCharts; upstream/evolution-readiness/interactives/models/hawk-rabbit-evolution.coffee setupGraph) while one organism's traits never change (no rule in the model file, its environment or the library ever sets this property after birth (only _clone/_mutate at birth, upstream/evolution-readiness/vendor.js l.35239-35262))."
+    "settled_by": "TRUE as a practice: a4p3, a8p4, a8p6, a9p5 have count graphs by leaf size / grass and rabbit type / fur color (upstream/evolution-readiness/interactives/models/mountain-sunlight-variation.coffee setupChart; upstream/evolution-readiness/interactives/models/dam-plants-rabbits.coffee setupCharts; upstream/evolution-readiness/interactives/models/hawk-rabbit-evolution.coffee setupGraph) while one organism's traits never change (no rule in the model file, its environment or the library ever sets this property after birth (only _clone/_mutate at birth, upstream/evolution-readiness/vendor.js l.35239-35262))."
    }
   },
   {
@@ -560,7 +560,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "FALSE (misconception) on a5p1, its only page now: no rule changes `root size` after birth; upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee sets health, immortality and flowers only; a5p1 has boxes and the carry tool.",
+    "settled_by": "FALSE (misconception) on a5p2, its only page now: no rule changes `root size` after birth; upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee sets health, immortality and flowers only; a5p2 has boxes and the carry tool.",
     "round1": {
      "marks": {
       "1": "pass",
@@ -572,9 +572,9 @@
       "7": "fail"
      },
      "reasons": {
-      "7": "a5p2 (field-water-one-plant-variation, environment water-field) is a field with a water gradient and no boxes (environments/water-field.coffee: one barrier strip at the bottom). The statement names 'box' twice."
+      "7": "a5p4 (field-water-one-plant-variation, environment water-field) is a field with a water gradient and no boxes (environments/water-field.coffee: one barrier strip at the bottom). The statement names 'box' twice."
      },
-     "suggest": "Drop a5p2 from `pages` (a5p2 keeps 5 statements), or reword with 'spot' instead of 'box'."
+     "suggest": "Drop a5p4 from `pages` (a5p4 keeps 5 statements), or reword with 'spot' instead of 'box'."
     }
    }
   },
@@ -595,7 +595,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. a5p1: all seeds have leaf size 5, roots 1/5/10 decide the best box (upstream/evolution-readiness/interactives/models/five-water-three-plants.coffee l.20-41; upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)); a5p2: leaf size cannot change, roots mutate and decide where they flower (upstream/evolution-readiness/interactives/models/field-water-one-plant-variation.coffee l.17-18; upstream/evolution-readiness/interactives/environments/water-field.coffee (health 1 only at root size = 10 x water; chance of flowering 0 at health <= 0.99))."
+    "settled_by": "TRUE. a5p2: all seeds have leaf size 5, roots 1/5/10 decide the best box (upstream/evolution-readiness/interactives/models/five-water-three-plants.coffee l.20-41; upstream/evolution-readiness/interactives/environments/water-flowerboxes.coffee (health = 1 - |root size - 10 x water|/20; flowers at >= 0.95, l.49; immortal at >= 0.87, l.44)); a5p4: leaf size cannot change, roots mutate and decide where they flower (upstream/evolution-readiness/interactives/models/field-water-one-plant-variation.coffee l.17-18; upstream/evolution-readiness/interactives/environments/water-field.coffee (health 1 only at root size = 10 x water; chance of flowering 0 at health <= 0.99))."
    }
   },
   {
@@ -615,7 +615,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE on a6p1, its only page now: the one rabbit dies at hunger > 99 (upstream/evolution-readiness/interactives/models/rabbit-controllable.coffee l.153) with the message \"The bunny died because it was not able to find enough food to live. Click Reset and try again!\". BG9 note: the death is scripted for the steered rabbit.",
+    "settled_by": "TRUE on a6p2, its only page now: the one rabbit dies at hunger > 99 (upstream/evolution-readiness/interactives/models/rabbit-controllable.coffee l.153) with the message \"The bunny died because it was not able to find enough food to live. Click Reset and try again!\". BG9 note: the death is scripted for the steered rabbit.",
     "round1": {
      "marks": {
       "1": "pass",
@@ -627,9 +627,9 @@
       "7": "pass"
      },
      "reasons": {
-      "2": "On a6p2 every rabbit except the steered one is created with 'is immortal' true (rabbit-controllable-multi.coffee addRabbit, l.175-178) and the hunger death is scripted only for the steered rabbit; for most rabbits on a6p2 the statement is false. BG9-type fake mechanism."
+      "2": "On a6p4 every rabbit except the steered one is created with 'is immortal' true (rabbit-controllable-multi.coffee addRabbit, l.175-178) and the hunger death is scripted only for the steered rabbit; for most rabbits on a6p4 the statement is false. BG9-type fake mechanism."
      },
-     "suggest": "Drop a6p2 from `pages` (a6p2 keeps 4 statements); a6p1 has only the steered rabbit, where it is true."
+     "suggest": "Drop a6p4 from `pages` (a6p4 keeps 4 statements); a6p2 has only the steered rabbit, where it is true."
     }
    }
   },
@@ -770,7 +770,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. The grass button plants roots 1, 2 or 3 at random, drawn small/medium/big and counted Small/Medium/Big (upstream/evolution-readiness/interactives/models/grass-variation.coffee l.54, setupCharts); a7p2 has three grass buttons A/B/C (upstream/evolution-readiness/interactives/models/grass-rabbits-variation.coffee l.24-45)."
+    "settled_by": "TRUE. The grass button plants roots 1, 2 or 3 at random, drawn small/medium/big and counted Small/Medium/Big (upstream/evolution-readiness/interactives/models/grass-variation.coffee l.54, setupCharts); a7p5 has three grass buttons A/B/C (upstream/evolution-readiness/interactives/models/grass-rabbits-variation.coffee l.24-45)."
    }
   },
   {
@@ -990,7 +990,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "FALSE (misconception) on a10p1, a10p2, its pages now: neither model tops up rabbits or hawks (only grass, on a10p1: upstream/evolution-readiness/interactives/models/super-model-no-foxes.coffee _checkGrass); rabbit die-out is tracked (_checkExtinction); hawks that cannot catch prey cannot breed (upstream/evolution-readiness/vendor.js l.35630) and die of age or hunger (upstream/evolution-readiness/vendor.js l.35843), and on a10p1 rabbits under 40 are made nearly invisible (chance of being seen 0.001, _checkRabbits), so hawks die out. BG9 note: the hidden population controls stay (they make balance look likelier than the rules alone would).",
+    "settled_by": "FALSE (misconception) on a10p5, a10p8, its pages now: neither model tops up rabbits or hawks (only grass, on a10p5: upstream/evolution-readiness/interactives/models/super-model-no-foxes.coffee _checkGrass); rabbit die-out is tracked (_checkExtinction); hawks that cannot catch prey cannot breed (upstream/evolution-readiness/vendor.js l.35630) and die of age or hunger (upstream/evolution-readiness/vendor.js l.35843), and on a10p5 rabbits under 40 are made nearly invisible (chance of being seen 0.001, _checkRabbits), so hawks die out. BG9 note: the hidden population controls stay (they make balance look likelier than the rules alone would).",
     "round1": {
      "marks": {
       "1": "pass",
@@ -1002,9 +1002,9 @@
       "7": "pass"
      },
      "reasons": {
-      "2": "On a9p2 (hawk-rabbit-evolution) the model's hidden controller enforces the misconception: rabbits are topped up whenever fewer than 9 remain while there is grass (l.184-191) and hawks are made immortal while fewer than 3 (l.225-226), so with grass, rabbits and hawks added no kind dies out. A misconception the model makes true on a listed page."
+      "2": "On a9p5 (hawk-rabbit-evolution) the model's hidden controller enforces the misconception: rabbits are topped up whenever fewer than 9 remain while there is grass (l.184-191) and hawks are made immortal while fewer than 3 (l.225-226), so with grass, rabbits and hawks added no kind dies out. A misconception the model makes true on a listed page."
      },
-     "suggest": "Drop a9p2 from `pages` (a9p2 keeps 5 statements; MC-E-field-keeps-balance keeps this row on a10p1, a10p2)."
+     "suggest": "Drop a9p5 from `pages` (a9p5 keeps 5 statements; MC-E-field-keeps-balance keeps this row on a10p5, a10p8)."
     }
    }
   },
@@ -1025,7 +1025,7 @@
      "6": "pass",
      "7": "pass"
     },
-    "settled_by": "TRUE. a9p2: with no rabbits the hawks lose immortality (upstream/evolution-readiness/interactives/models/hawk-rabbit-evolution.coffee l.225) and the message \"Uh oh, all the hawks have died! Were there any rabbits for them to eat?\" (l.216); a10p1/a10p2: hawks without prey cannot breed (_desireToMate needs _hasEatenOnce, upstream/evolution-readiness/vendor.js l.35630) and die of age/hunger (upstream/evolution-readiness/vendor.js l.35843). On a10p1 the cause is mostly age, not hunger (rules-only; authors' doubt)."
+    "settled_by": "TRUE. a9p5: with no rabbits the hawks lose immortality (upstream/evolution-readiness/interactives/models/hawk-rabbit-evolution.coffee l.225) and the message \"Uh oh, all the hawks have died! Were there any rabbits for them to eat?\" (l.216); a10p5/a10p8: hawks without prey cannot breed (_desireToMate needs _hasEatenOnce, upstream/evolution-readiness/vendor.js l.35630) and die of age/hunger (upstream/evolution-readiness/vendor.js l.35843). On a10p5 the cause is mostly age, not hunger (rules-only; authors' doubt)."
    }
   },
   {

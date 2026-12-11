@@ -15,21 +15,22 @@
    "locator": "MN-05 Claim",
    "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
    "pages": [
-    "lesson:E:a2p2",
+    "lesson:E:a2p7",
     "lesson:E:a3p2",
-    "lesson:E:a5p2"
+    "lesson:E:a3p5",
+    "lesson:E:a5p4"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the information tool on a2p2, a3p2 and a5p2 and the bar chart of a3p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "a2p2: when the six young appear, read each with the information tool: leaf sizes 5, 5, 5, 5, 4 and 6, and two are wilted. a3p2: plant the one seed pack, run several years, and read the bar chart of flowering plants by leaf size: more than one bar. a5p2: read \"Root Size\" of plants in different parts of the field after several years."
+     "needs": "the information tool on a2p7, a3p5 and a5p4 and the bar chart of a3p5; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p7: when the six young appear, read each with the information tool: leaf sizes 5, 5, 5, 5, 4 and 6, and two are wilted. a3p5: plant the one seed pack, run several years, and read the bar chart of flowering plants by leaf size: more than one bar. a5p4: read \"Root Size\" of plants in different parts of the field after several years."
     }
    ]
   },
   {
    "id": "MC-E-individual-changes-to-fit",
-   "text": "A single plant changes its own build (its leaf size, its roots) during its life to suit the place where it grows (our wording; the node id is author a's, reused here for the leaf-size form on a2p2 and a3p2, and the merge unites the pages)",
+   "text": "A single plant changes its own build (its leaf size, its roots) during its life to suit the place where it grows (our wording; the node id is author a's, reused here for the leaf-size form on a2p7 and a3p5, and the merge unites the pages)",
    "origin": "literature",
    "literature": [
     "MN-02",
@@ -42,14 +43,15 @@
    "locator": "MN-02 Claim; MN-01 Claim; MN-03 Claim",
    "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
    "pages": [
-    "lesson:E:a2p2",
-    "lesson:E:a3p2"
+    "lesson:E:a2p7",
+    "lesson:E:a3p2",
+    "lesson:E:a3p5"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the information tool on a2p2 and a3p2 and the carry tool on a2p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "a2p2: read a wilted young plant with the information tool, carry it to another flowerbox, and read it again: the leaf size is the same, only its health differs. a3p2: read one wilted plant in spring and again in fall: same leaf size, still wilted."
+     "needs": "the information tool on a2p7 and a3p5 and the carry tool on a2p7; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p7: read a wilted young plant with the information tool, carry it to another flowerbox, and read it again: the leaf size is the same, only its health differs. a3p5: read one wilted plant in spring and again in fall: same leaf size, still wilted."
     }
    ]
   },
@@ -67,14 +69,15 @@
    "locator": "MN-01 Claim; MN-04 Claim",
    "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
    "pages": [
-    "lesson:E:a2p2",
-    "lesson:E:a3p2"
+    "lesson:E:a2p7",
+    "lesson:E:a3p2",
+    "lesson:E:a3p5"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the scripted six young and the carry tool on a2p2, the information tool on a3p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "a2p2: the two young that differ from the parent appear in the parent's own flowerbox and wilt there; they are healthy only after being carried to another box. a3p2: after a few years use the information tool on wilted young standing among healthy plants: their leaf size is one step off in a direction the spot does not suit. The chance of a changed young is a fixed constant of the model (0.3), the same everywhere in the field."
+     "needs": "the scripted six young and the carry tool on a2p7, the information tool on a3p5; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p7: the two young that differ from the parent appear in the parent's own flowerbox and wilt there; they are healthy only after being carried to another box. a3p5: after a few years use the information tool on wilted young standing among healthy plants: their leaf size is one step off in a direction the spot does not suit. The chance of a changed young is a fixed constant of the model (0.3), the same everywhere in the field."
     }
    ]
   }

@@ -1,0 +1,354 @@
+{
+ "read": "2026-12-10 about 23:45 EST (2026-12-11T04:4xZ), by the orchestrator with the artifact database tool; all 109 documents",
+ "source": "round-2 review page https://claude.ai/artifact/DATkvXE1LBXr8vekEeXKBg (slug 627fd8fd-508b-4f4f-8a44-dbb9861bcc53), collection answers. Rows as the owner saw them: docs/pedagogy/review/evo-round-2-2026-12-10/extra-sections.json (version published 2026-12-11T03:49Z). section--<id> approve-unflagged approves every row of that section with no flag, no custom choices and no answer of its own.",
+ "answers": {
+  "AP-CL-ST-E-021": {
+   "choice": "approve"
+  },
+  "AP-CL-ST-E-051": {
+   "choice": "approve"
+  },
+  "AP-DE-E-15": {
+   "choice": "reject"
+  },
+  "AP-GAP-E-02": {
+   "choice": "approve"
+  },
+  "AP-LESSON-pages": {
+   "choice": "approve"
+  },
+  "AP-LP-E-C11": {
+   "choice": "approve"
+  },
+  "AP-LP-E-C14": {
+   "choice": "approve"
+  },
+  "AP-LP-E-C5": {
+   "choice": "approve"
+  },
+  "AP-LP-E-C6": {
+   "choice": "approve"
+  },
+  "AP-LP-E-C9": {
+   "choice": "approve"
+  },
+  "AP-LP-E-R1": {
+   "choice": "approve"
+  },
+  "AP-MC-E-plants-come-back": {
+   "choice": "approve"
+  },
+  "AP-ST-E-010": {
+   "choice": "approve"
+  },
+  "AP-SW-E-036": {
+   "choice": "reject"
+  },
+  "C-a10p8": {
+   "choice": "yes"
+  },
+  "C-browser": {
+   "choice": "yes"
+  },
+  "C-dod": {
+   "choice": "yes"
+  },
+  "C-graph-point": {
+   "choice": "yes"
+  },
+  "C-merge": {
+   "choice": "yes"
+  },
+  "C-offscreen": {
+   "choice": "yes"
+  },
+  "C-photos": {
+   "choice": "yes"
+  },
+  "C-storyboard": {
+   "choice": "yes"
+  },
+  "C-terms": {
+   "choice": "yes"
+  },
+  "CQ-E-a1": {
+   "choice": "approve"
+  },
+  "CQ-E-a10": {
+   "choice": "approve"
+  },
+  "DB-1": {
+   "choice": "no"
+  },
+  "DB-2": {
+   "choice": "no"
+  },
+  "DB-3": {
+   "choice": "yes"
+  },
+  "DB-4": {
+   "choice": "no"
+  },
+  "DB-5": {
+   "choice": "yes"
+  },
+  "DB-6": {
+   "choice": "yes"
+  },
+  "IF-1": {
+   "choice": "approve"
+  },
+  "IF-budget": {
+   "choice": "exempt"
+  },
+  "IT-budget": {
+   "choice": "yes"
+  },
+  "IT-discount": {
+   "choice": "yes"
+  },
+  "IT-evo": {
+   "choice": "yes"
+  },
+  "IT-lab-cb": {
+   "choice": "yes"
+  },
+  "IT-picker": {
+   "choice": "none"
+  },
+  "IT-unknown": {
+   "choice": "no"
+  },
+  "IT-verdict": {
+   "choice": "no"
+  },
+  "IT-wildfire": {
+   "choice": "yes"
+  },
+  "LP-E-C16": {
+   "choice": "approve"
+  },
+  "LP-E-C19": {
+   "choice": "approve"
+  },
+  "LP-E-P1": {
+   "choice": "approve"
+  },
+  "LP-E-P2": {
+   "choice": "approve"
+  },
+  "LP-E-R1": {
+   "choice": "approve"
+  },
+  "O-balance-card": {
+   "choice": "keep"
+  },
+  "O-dock": {
+   "choice": "leave"
+  },
+  "O-measure": {
+   "choice": "yes"
+  },
+  "O-opening-slots": {
+   "choice": "three"
+  },
+  "O-prompts": {
+   "choice": "yes"
+  },
+  "O-rabbit-photo": {
+   "choice": "out"
+  },
+  "O-suggest": {
+   "choice": "leave"
+  },
+  "OPQ-wonder": {
+   "choice": "approve"
+  },
+  "PH2-a1-1": {
+   "choice": "keep"
+  },
+  "PH2-a4-1": {
+   "choice": "keep"
+  },
+  "PH2-a8-1": {
+   "choice": "keep"
+  },
+  "PH2-a9-1": {
+   "choice": "keep"
+  },
+  "W-CX-a1-1-alt": {
+   "choice": "approve"
+  },
+  "W-CX-a4-1-alt": {
+   "choice": "approve"
+  },
+  "W-CX-a8-1-alt": {
+   "choice": "approve"
+  },
+  "W-CX-a9-1-alt": {
+   "choice": "approve"
+  },
+  "W-CX-a9-3-alt": {
+   "choice": "approve"
+  },
+  "card:more-eaten-than-hunters": {
+   "choice": "approve"
+  },
+  "gloss:adaptation": {
+   "choice": "approve"
+  },
+  "AP-ST-E-040": {
+   "choice": "edit",
+   "edit": "When the water comes back, small and medium grass grow below the dam again."
+  },
+  "CQ-E-a4": {
+   "choice": "edit",
+   "edit": "How might differences in offspring relate to chances of survival during big changes in the environment?"
+  },
+  "IF-2": {
+   "choice": "reject",
+   "note": "The first statement doesn't work on Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity."
+  },
+  "OPQ-know": {
+   "note": "Already responded about these above"
+  },
+  "W-CX-a4-3-s2": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "W-CX-a8-1-s1": {
+   "choice": "edit",
+   "edit": "In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there."
+  },
+  "card:passed-down": {
+   "choice": "edit",
+   "edit": "Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits."
+  },
+  "a10-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a2-1-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a2-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a3-1-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a3-2-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a3-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a4-2-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a5-1-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a5-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a6-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a7-1-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a7-2-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a7-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a7-4-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "a8-3-picture": {
+   "choice": "reject",
+   "note": "Find an image"
+  },
+  "section--ap-a10p8-call": {
+   "choice": "approve-unflagged"
+  },
+  "section--ap-concord-wordings": {
+   "choice": "approve-unflagged"
+  },
+  "section--ap-st-e-051": {
+   "choice": "approve-unflagged"
+  },
+  "section--cards": {
+   "choice": "approve-unflagged"
+  },
+  "section--clip": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a1": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a10": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a2": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a3": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a4": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a5": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a6": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a7": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a8": {
+   "choice": "approve-unflagged"
+  },
+  "section--er-a9": {
+   "choice": "approve-unflagged"
+  },
+  "section--glosses-new": {
+   "choice": "approve-unflagged"
+  },
+  "section--intro-triads-flood": {
+   "choice": "approve-unflagged"
+  },
+  "section--learning-points": {
+   "choice": "approve-unflagged"
+  },
+  "section--nudges": {
+   "choice": "approve-unflagged"
+  },
+  "section--questions": {
+   "choice": "approve-unflagged"
+  },
+  "section--small-words": {
+   "choice": "approve-unflagged"
+  },
+  "section--stills-2": {
+   "choice": "approve-unflagged"
+  }
+ }
+}

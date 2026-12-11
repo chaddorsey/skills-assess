@@ -1,0 +1,3107 @@
+{
+ "generated": "2026-12-10",
+ "sections": [
+  {
+   "id": "sequence",
+   "title": "The page sequence (PROVISIONAL today)",
+   "what": "The order of the 21 pages, which model each page shows, and how they group into four investigations and open exploration. It was rebuilt from the 2013 paper because no Concord export exists.",
+   "member": null,
+   "rows": [
+    {
+     "id": "SEQ-activities",
+     "text": "Accept the ten activities of Horwitz et al. (2013), in the paper's order, as the curriculum (BG1).",
+     "context": "No Concord export is on this machine (docs/sims/evolution-readiness/inputs/STATE.json says ABSENT). The paper could not be fetched (BG21), so titles and order come from a web reading. Activities 1 to 10: The Virtual Greenhouse, The Virtual Field, Mystery Plant Adaptation, Changes in the Environment, Mystery Plant Mystery, The Virtual Ecosystem, Variations and Adaptations, Natural Selection, Predators and Prey, Experiment with Ecosystems.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SEQ-page-models",
+     "text": "Accept the page-to-model mapping: 21 pages, one model each (BG2; table in curriculum-provisional.json).",
+     "context": "Confidence is high everywhere except activity 3, whose two pages (a3p1 field-one-plant-one-sunlight, a3p2 field-one-plant-variation) are medium. Page ids are a<activity>p<ordinal>; the ordinal is the model's place in the upstream index, not a real page number.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SEQ-investigations",
+     "text": "Accept four investigations plus open exploration, one central question each (BG3; 023-PLANNING question 2).",
+     "context": "i1 Right plant, right place: a1p1, a1p2, a1p3, a5p1. i2 Parents and young: a2p1, a2p2, a3p1, a3p2, a5p2. i3 Eat and be eaten: a6p1, a6p2, a7p1, a7p2, a9p1. i4 When a place changes: a4p1, a4p2, a8p1, a8p2, a9p2. Open: a10p1, a10p2. The other choice was ten questions, one per activity.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SEQ-next-page",
+     "text": "Accept the 'Next page' order a1p1 → a9p2 (19 pages, the paper's order), with the two open pages a10p1 and a10p2 standing alone (K12).",
+     "context": "The question band changes as the pages move between investigations (for example a4p1 is i4, between i2's a3p2 and i1's a5p1).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SEQ-left-out",
+     "text": "Leave the three models outside the sequence (dam-plants, hawk-rabbit-snow, hawk-rabbit-brown) without curriculum pages (BG4; 023-PLANNING question 5).",
+     "context": "They stay simulation pages, reachable by sim URL.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SEQ-final",
+     "text": "Accept the 21-page sequence as final: drop '(PROVISIONAL sequence; no Concord export)' from the curriculum title and mark curriculum-provisional.json final.",
+     "context": "apps/activity/src/curricula/evolution-readiness/index.ts erCurriculum.title. A later export can still be compared with node scripts/er-curriculum-reconcile.mjs. 'Final' means you accept the reconstruction, not that it matches Concord.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SEQ-id",
+     "text": "Keep the curriculum id evolution-readiness-000 (D1: 000 says Concord's sequence number is not known).",
+     "context": "A later number is a one-line change to ER_CURRICULUM_ID. Saved student records carry this id, so changing it after students use it splits their records.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "statements",
+   "title": "Statements (49 proposed, 1 dropped)",
+   "what": "The sentences Hazbot puts to a student on a statement card or a sibling's sign: agree, disagree or wonder, then test it with runs. Misconception statements are false in the model and are posed like the others.",
+   "member": "statements",
+   "rows": [
+    {
+     "id": "ST-E-001",
+     "text": "A plant needs the right amount of light to make flowers.",
+     "context": "Pages a1p1, a1p2, a1p3. knowledge (true in the model); K-LP-E-C1: Living things need certain things from the place they live, such as light, water or food, to grow and to stay… true in the model. agent review round 1: all 7 pass. Triads: TR-E-01 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-002",
+     "text": "The same kind of seed can grow well in one box and die in another.",
+     "context": "Pages a1p1, a1p2, a5p1. knowledge (true in the model); K-LP-E-C2: Places differ in light, water and food, and a living thing grows well only where the place gives what it need… true in the model. agent review round 1: all 7 pass. Triads: TR-E-01 (beside), TR-E-02 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-003",
+     "text": "To find a seed's best box, plant that same kind of seed in every box.",
+     "context": "Pages a1p1, a1p2, a5p1. knowledge (true in the model); K-LP-E-P1: To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed i… not a claim (about: procedure). agent review round 1: all 7 pass. Triads: TR-E-02 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-004",
+     "text": "A plant that stays alive in a box will make flowers there.",
+     "context": "Pages a1p1, a1p2, a1p3, a5p1. misconception (false in the model); MC-E-alive-means-right-place: If a plant stays alive somewhere, that place gives it all it needs, so it will flower there too (our wording) false in the model. agent review round 1: all 7 pass. Triads: TR-E-01 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-005",
+     "text": "Different kinds of seed grow best in different boxes.",
+     "context": "Pages a1p2, a1p3, a5p1. knowledge (true in the model); K-LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do ba… true in the model. agent review round 1: all 7 pass. Triads: TR-E-03 (target), TR-E-04 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-006",
+     "text": "The bigger a plant's leaves, the less light it needs to make flowers.",
+     "context": "Pages a1p2, a1p3, a2p1. knowledge (true in the model); K-LP-E-R1: A pattern found in tests already done can be used to predict a test not yet done, and the model can then chec… true in the model. agent review round 1: all 7 pass. Triads: TR-E-03 (beside), TR-E-05 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-007",
+     "text": "The plant with the biggest leaves grows best in every place.",
+     "context": "Pages a1p2, a1p3, a2p1. misconception (false in the model); MC-E-biggest-grows-best: The biggest plant, the one with the biggest leaves, is the best plant and grows best wherever it is put (our … false in the model. agent review round 1: all 7 pass. Triads: TR-E-03 (against), TR-E-05 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-008",
+     "text": "The more light or water a plant gets, the better it grows.",
+     "context": "Pages a1p2, a1p3, a5p1. misconception (false in the model); MC-E-more-is-better: More of a good thing is better for every plant: the more light or water it gets, the better it grows (our wor… false in the model. agent review round 1: all 7 pass. Triads: TR-E-02 (against), TR-E-04 (against), TR-E-05 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-009",
+     "text": "A tall bar on the graph means many plants of that kind made flowers.",
+     "context": "Pages a1p3, a5p1. knowledge (true in the model); K-LP-E-P2: Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot. not a claim (about: representation). agent review round 1: all 7 pass. Triads: TR-E-04 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-010",
+     "text": "Almost all the plants die in winter. Their kind lives on through the seeds they drop.",
+     "context": "Pages a2p1, a3p1, a3p2, a5p2. knowledge (true in the model); K-LP-E-C5: Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young. true in the model. agent review round 2: all 7 pass. Triads: TR-E-07 (target).",
+     "flag": "Science: real trees and most garden plants live through winter. A fourth grader can read this as a fact about all plants. It is true in the model only (these plants live one year; agent review round 2). Its proposed rival PROP-E-R1 (triad TR-E-07) has the same problem the other way round.",
+     "recommend": "edit",
+     "suggested": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop."
+    },
+    {
+     "id": "ST-E-011",
+     "text": "A plant that makes no flower leaves no young for the next year.",
+     "context": "Pages a2p1, a2p2, a3p2. knowledge (true in the model); K-LP-E-C5: Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young. true in the model. agent review round 1: all 7 pass. Triads: TR-E-07 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-012",
+     "text": "Most young plants have the same leaf size as their parent.",
+     "context": "Pages a2p1, a2p2, a3p1, a3p2. knowledge (true in the model); K-LP-E-C6: Young are mostly like their parents. true in the model. agent review round 1: all 7 pass. Triads: TR-E-08 (target), TR-E-09 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-013",
+     "text": "A plant keeps the same root size when it is moved to a new box.",
+     "context": "Pages a2p2, a5p1. knowledge (true in the model); K-LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, th… true in the model. agent review round 1: all 7 pass. Triads: TR-E-06 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-014",
+     "text": "A few young plants have leaves a bit bigger or smaller than their parent's.",
+     "context": "Pages a2p2, a3p2. knowledge (true in the model); K-LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. true in the model. agent review round 1: all 7 pass. Triads: TR-E-08 (beside), TR-E-09 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-015",
+     "text": "All the young of one plant are just like each other.",
+     "context": "Pages a2p2, a3p2, a5p2. misconception (false in the model); MC-E-one-kind-all-same: All the plants of one kind, or all the young of one plant, are the same as each other (our wording) false in the model. agent review round 1: all 7 pass. Triads: TR-E-09 (against), TR-E-12 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-016",
+     "text": "A plant in the wrong light changes its leaf size to fit.",
+     "context": "Pages a2p2, a3p2. misconception (false in the model); MC-E-individual-changes-to-fit: A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the p… false in the model. agent review round 1: all 7 pass. Triads: TR-E-10 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-017",
+     "text": "A plant keeps the same leaf size all its life.",
+     "context": "Pages a2p2, a3p2. knowledge (true in the model); K-LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, th… true in the model. agent review round 1: all 7 pass. Triads: TR-E-10 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-018",
+     "text": "Young plants get the leaf size they need for the spot where they grow.",
+     "context": "Pages a2p2, a3p2. misconception (false in the model); MC-E-young-get-what-they-need: Young plants come with the build they need for the place where they grow; a difference from the parent appear… false in the model. agent review round 1: all 7 pass. Triads: TR-E-08 (against), TR-E-11 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-019",
+     "text": "A young plant that differs from its parent can grow well where the parent would wilt.",
+     "context": "Pages a2p2, a3p2, a5p2. knowledge (true in the model); K-LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave … true in the model. agent review round 1: all 7 pass. Triads: TR-E-10 (beside), TR-E-11 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-020",
+     "text": "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.",
+     "context": "Pages a3p2, a5p2. knowledge (true in the model); K-LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave … true in the model. agent review round 1: all 7 pass. Triads: TR-E-11 (beside), TR-E-12 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-021",
+     "text": "When a place changes slowly, the living things there can last. When it changes fast, they can die out.",
+     "context": "Pages a4p1, a4p2. knowledge (true in the model); K-LP-E-C10: A group of living things can keep up with a place that changes slowly, and can die out when the place changes… true in the model. agent review round 1: all 7 pass. Triads: TR-E-14 (target).",
+     "flag": "Wording: 'the living things there can last' can be read as each plant lasting by changing itself, the individual-change misconception that BG8 avoids. What lasts is the kind, through young that differ. Its reveal entry is also doubtful (see CL-ST-E-021).",
+     "recommend": "edit",
+     "suggested": "When a place changes slowly, a kind of plant there can last. When it changes fast, the kind can die out."
+    },
+    {
+     "id": "ST-E-022",
+     "text": "Young plants with new leaf sizes show up because the light has changed and the plants need them.",
+     "context": "Pages a4p1, a4p2. misconception (false in the model); MC-E-young-get-what-they-need: Young plants come with the build they need for the place where they grow; a difference from the parent appear… false in the model. agent review round 1: all 7 pass. Triads: TR-E-13 (against), TR-E-14 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-023",
+     "text": "A few young plants have a new leaf size even when the light stays the same.",
+     "context": "Pages a4p1, a4p2. knowledge (true in the model); K-LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave … true in the model. agent review round 1: all 7 pass. Triads: TR-E-13 (target), TR-E-14 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-024",
+     "text": "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.",
+     "context": "Pages a4p1, a4p2, a8p1, a9p2. knowledge (true in the model); K-LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, th… true in the model. agent review round 2: all 7 pass. Triads: TR-E-13 (beside), TR-E-15 (target), TR-E-16 (target), TR-E-24 (beside).",
+     "flag": "Science: real animals such as snowshoe hares and arctic foxes do change fur color with the seasons (they molt). Schools often teach this in grades 2 to 4. As worded, the statement is false outside the model. It is true in the model, where fur color is set only at birth.",
+     "recommend": "edit",
+     "suggested": "In the model, no plant or animal changes its leaf size, roots or fur color. The group changes over many years.",
+     "dependsOn": [
+      "DEC-in-the-model"
+     ]
+    },
+    {
+     "id": "ST-E-025",
+     "text": "Counting all the plants or animals shows a change that looking at one cannot show.",
+     "context": "Pages a4p2, a8p1, a8p2, a9p2. knowledge (true in the model); K-LP-E-P2: Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot. not a claim (about: representation). agent review round 1: all 7 pass. Triads: TR-E-16 (beside), TR-E-17 (beside), TR-E-18 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-026",
+     "text": "A plant in the wrong box changes its roots to fit that box.",
+     "context": "Pages a5p1. misconception (false in the model); MC-E-individual-changes-to-fit: A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the p… false in the model. agent review round 2: all 7 pass. Triads: TR-E-06 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-027",
+     "text": "Roots can decide where a plant grows well, even when the leaves look the same.",
+     "context": "Pages a5p1, a5p2. knowledge (true in the model); K-LP-E-C4: A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live. true in the model. agent review round 1: all 7 pass. Triads: TR-E-06 (target), TR-E-12 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-028",
+     "text": "A rabbit that goes too long without grass to eat will die.",
+     "context": "Pages a6p1. knowledge (true in the model); K-LP-E-C1: Living things need certain things from the place they live, such as light, water or food, to grow and to stay… true in the model; flag model-mechanism-differs. agent review round 2: all 7 pass. Triads: TR-E-19 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-029",
+     "text": "A rabbit that has eaten once will not get hungry again.",
+     "context": "Pages a6p1, a6p2. misconception (false in the model); MC-E-one-meal-lasts: Once an animal has eaten it stays fed; hunger is not something that keeps coming back (our wording) false in the model. agent review round 1: all 7 pass. Triads: TR-E-19 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-030",
+     "text": "Grass that a rabbit eats is gone from the field.",
+     "context": "Pages a6p1, a6p2. knowledge (true in the model); K-LP-E-C15: The kinds of living things in one place depend on each other, so adding or taking away one kind changes the n… true in the model. agent review round 1: all 7 pass. Triads: TR-E-19 (beside), TR-E-20 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-031",
+     "text": "When more rabbits come to a field, there is less grass for each one.",
+     "context": "Pages a6p2. knowledge (true in the model); K-LP-E-C11: An animal that cannot find enough food dies, and more animals eating the same food leave less for each. true in the model. agent review round 1: all 7 pass. Triads: TR-E-20 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-032",
+     "text": "Rabbits leave grass for each other, so every rabbit gets enough.",
+     "context": "Pages a6p2. misconception (false in the model); MC-E-animals-share-fairly: Animals of one kind share their food and leave enough for each other, so none of them goes short (our wording) false in the model. agent review round 1: all 7 pass. Triads: TR-E-20 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-033",
+     "text": "How much rain falls decides which kinds of grass grow well.",
+     "context": "Pages a7p1. knowledge (true in the model); K-LP-E-C12: Which variety of a living thing does well depends on the place and on the other living things there, as grass… true in the model. agent review round 1: all 7 pass. Triads: TR-E-21 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-034",
+     "text": "Rain helps or hurts every grass plant in the same way.",
+     "context": "Pages a7p1. misconception (false in the model); MC-E-one-kind-all-same: All the plants of one kind, or all the young of one plant, are the same as each other (our wording) false in the model. agent review round 1: all 7 pass. Triads: TR-E-21 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-035",
+     "text": "Grass plants are not all alike. Some are small and some are big.",
+     "context": "Pages a7p1, a7p2. knowledge (true in the model); K-LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. true in the model. agent review round 1: all 7 pass. Triads: TR-E-21 (beside), TR-E-22 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-036",
+     "text": "Each rabbit eats grass of its own size and leaves the rest.",
+     "context": "Pages a7p2. knowledge (true in the model); K-LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do ba… true in the model. agent review round 1: all 7 pass. Triads: TR-E-22 (target).",
+     "flag": "Science: a rabbit eating only grass 'of its own size' is a rule of this model (desert.coffee: a rabbit's prey is grass whose roots equal its size). Real rabbits do not eat that way, so as worded it teaches the model's shortcut as a fact. Its misconception partner ST-E-037 is what is true of real rabbits. If edited, sign wording SW-E-036 must follow.",
+     "recommend": "edit",
+     "suggested": "In this model, each rabbit eats only the grass that matches its size.",
+     "dependsOn": [
+      "DEC-in-the-model"
+     ]
+    },
+    {
+     "id": "ST-E-037",
+     "text": "The biggest rabbit can eat all three kinds of grass.",
+     "context": "Pages a7p2. misconception (false in the model); MC-E-biggest-eats-all: The biggest animal is the best off: it can eat whatever the smaller ones eat and more (our wording) false in the model. agent review round 1: all 7 pass. Triads: TR-E-22 (against).",
+     "flag": "Science: this is false only by the model's rule (ST-E-036). A real big rabbit can eat any of the grasses, so a student who answers from real life is marked wrong. Edit it to match ST-E-036, or drop both and triad TR-E-22.",
+     "recommend": "edit",
+     "suggested": "In this model, the biggest rabbit can eat all three kinds of grass.",
+     "dependsOn": [
+      "ST-E-036",
+      "DEC-in-the-model"
+     ]
+    },
+    {
+     "id": "ST-E-038",
+     "text": "A grass plant changes its roots when the water in the ground changes.",
+     "context": "Pages a8p1, a8p2. misconception (false in the model); MC-E-individual-changes-to-fit: A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the p… false in the model. agent review round 1: all 7 pass. Triads: TR-E-15 (against), TR-E-17 (against), TR-E-18 (against).",
+     "flag": "Science: real plants do grow longer roots in drier ground, and elementary science teaches that roots grow toward water. The statement is false only in the model, where root size is set at birth. A student who answers from real knowledge is marked wrong. Triads TR-E-15, TR-E-17 and TR-E-18 use it as their rival.",
+     "recommend": "edit",
+     "suggested": "In the model, a grass plant changes its roots when the water in the ground changes.",
+     "dependsOn": [
+      "DEC-in-the-model"
+     ]
+    },
+    {
+     "id": "ST-E-039",
+     "text": "Less water changes the grass first. Then the new mix of grass changes the rabbits.",
+     "context": "Pages a8p1. knowledge (true in the model); K-LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the anim… true in the model. agent review round 1: all 7 pass. Triads: TR-E-15 (beside), TR-E-17 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-040",
+     "text": "When the water comes back, grass with small roots grows below the dam again.",
+     "context": "Pages a8p2. knowledge (true in the model); K-LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the anim… true in the model. agent review round 1: all 7 pass. Triads: TR-E-18 (target).",
+     "flag": "Truth rests on reading the rules and was never seen in a run (both the authors and the reviewer doubted it): small-root grass must reseed from the north side, up to 200 px away. Worth one look at a8p2 with drafts=1 before you approve.",
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-042",
+     "text": "On snow, a hawk catches brown rabbits more easily than white rabbits.",
+     "context": "Pages a9p1. knowledge (true in the model); K-LP-E-C14: An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have y… true in the model; flag model-mechanism-differs. agent review round 1: all 7 pass. Triads: TR-E-23 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-043",
+     "text": "Brown rabbits and white rabbits are just as easy for a hawk to catch.",
+     "context": "Pages a9p1. misconception (false in the model); MC-E-looks-do-not-matter: How an animal looks, such as the color of its fur, makes no difference to whether it is caught and eaten (our… false in the model; flag model-mechanism-differs. agent review round 1: all 7 pass. Triads: TR-E-23 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-044",
+     "text": "One hunt is enough to tell which rabbits a hawk catches most.",
+     "context": "Pages a9p1. misconception (false in the model); MC-X-single-run:  not a claim (about: procedure). agent review round 1: all 7 pass. Triads: TR-E-23 (against).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-045",
+     "text": "White rabbits turn brown when the snow melts.",
+     "context": "Pages a9p2. misconception (false in the model); MC-E-individual-changes-to-fit: A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the p… false in the model; flag model-mechanism-differs. agent review round 1: all 7 pass. Triads: TR-E-16 (against), TR-E-24 (against).",
+     "flag": "Science, highest risk: real snowshoe hares do turn from white to brown when the snow melts (a seasonal molt). This misconception statement is TRUE of real hares and false only in the model, where fur color is set at birth. BG9 also applies: the model adds brown rabbits itself, which a student can read as rabbits turning brown. Triads TR-E-16 and TR-E-24 use it as their rival.",
+     "recommend": "edit",
+     "suggested": "In the model, a white rabbit turns brown when the snow melts.",
+     "dependsOn": [
+      "DEC-in-the-model",
+      "DEC-bg9"
+     ]
+    },
+    {
+     "id": "ST-E-046",
+     "text": "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.",
+     "context": "Pages a9p2. knowledge (true in the model); K-LP-E-C14: An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have y… true in the model; flag model-mechanism-differs. agent review round 1: all 7 pass. Triads: TR-E-24 (target).",
+     "flag": "BG9: once more than half the snow is gone, the model adds brown rabbits itself (hawk-rabbit-evolution.coffee l.184-191, commented 'faking here'). So part of 'more brown rabbits are left' is not caused by hawks. The science is right, but a run overstates it. Approve with BG9 accepted, or drop.",
+     "recommend": "approve",
+     "dependsOn": [
+      "DEC-bg9"
+     ]
+    },
+    {
+     "id": "ST-E-047",
+     "text": "A field keeps itself in balance, so no kind of animal there dies out.",
+     "context": "Pages a10p1, a10p2. misconception (false in the model); MC-E-field-keeps-balance: The living things of a field keep themselves in balance: hunters take just enough, and no kind dies out (our … false in the model; flag model-mechanism-differs. agent review round 2: all 7 pass. Triads: TR-E-25 (against), TR-E-26 (against).",
+     "flag": "BG9: on a10p1 the model makes rabbits nearly invisible to hawks once fewer than 40 are left (chance of being seen 0.001) and tops up the grass. So runs look balanced more often than the rules alone would make them, and a student may see this misconception 'confirmed'. The agent review already removed a9p2, where the model's top-ups made it true. Approve only if BG9 is accepted.",
+     "recommend": "approve",
+     "dependsOn": [
+      "DEC-bg9"
+     ]
+    },
+    {
+     "id": "ST-E-048",
+     "text": "Hawks die out when there are no rabbits for them to eat.",
+     "context": "Pages a9p2, a10p1, a10p2. knowledge (true in the model); K-LP-E-C11: An animal that cannot find enough food dies, and more animals eating the same food leave less for each. true in the model. agent review round 1: all 7 pass. Triads: TR-E-26 (target).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-049",
+     "text": "Taking away one kind of living thing changes how many there are of the others.",
+     "context": "Pages a10p1, a10p2. knowledge (true in the model); K-LP-E-C15: The kinds of living things in one place depend on each other, so adding or taking away one kind changes the n… true in the model. agent review round 1: all 7 pass. Triads: TR-E-25 (target), TR-E-26 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-050",
+     "text": "To find out what one kind does, change that kind and keep the rest the same.",
+     "context": "Pages a10p1, a10p2. knowledge (true in the model); K-LP-E-P1: To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed i… not a claim (about: procedure). agent review round 1: all 7 pass. Triads: TR-E-25 (beside).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-041",
+     "text": "What happened in one test can help tell what will happen in the next one.",
+     "context": "Dropped by its author after the agent review's round 1 (Not one testable idea: neither 'test' nor what is to be told is named, so no action on a8p2, a10p1 or a10p2 confirms or refutes it. Cannot be true or false in the model as written: no rule, graph or …). Not in any store; ids are not renumbered. Reject confirms the drop.",
+     "flag": null,
+     "recommend": "reject"
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Central questions (4) and how a question names its variables (12)",
+   "what": "One central question per investigation, shown at the top of its pages. On the open pages the student writes or chooses a question, and Hazbot turns the question's words into variable chips using the word stems below.",
+   "member": "questions",
+   "rows": [
+    {
+     "id": "CQ-E-i1",
+     "text": "Why does a plant grow well in one place and not in another?",
+     "context": "Investigation i1, \"Right plant, right place\". Pages a1p1, a1p2, a1p3, a5p1. Shown in the question band at the top of each page of the investigation, and on the last card of its context deck. Agent review: all 7 pass.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-i2",
+     "text": "How can one kind of plant come to live all across a field?",
+     "context": "Investigation i2, \"Parents and young\". Pages a2p1, a2p2, a3p1, a3p2, a5p2. Shown in the question band at the top of each page of the investigation, and on the last card of its context deck. Agent review: all 7 pass.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-i3",
+     "text": "What decides which animals and plants live and which die?",
+     "context": "Investigation i3, \"Eat and be eaten\". Pages a6p1, a6p2, a7p1, a7p2, a9p1. Shown in the question band at the top of each page of the investigation, and on the last card of its context deck. Agent review: all 7 pass.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-i4",
+     "text": "What happens to living things when the place they live in changes?",
+     "context": "Investigation i4, \"When a place changes\". Pages a4p1, a4p2, a8p1, a8p2, a9p2. Shown in the question band at the top of each page of the investigation, and on the last card of its context deck. Agent review: all 7 pass.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-open",
+     "text": "Open pages a10p1, a10p2: no fixed question; the student writes a question (the default) or chooses one of the four above.",
+     "context": "questions-evo.json open: write true, choose true. As on flood's open page.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-plants",
+     "text": "Chip \"plants\" is named when a question contains: plant, grass, flower",
+     "context": "\"plant\" also matches \"plants\" and \"planting\". Grass is the plant of the animal pages.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-rabbits",
+     "text": "Chip \"rabbits\" is named when a question contains: rabbit, bunn",
+     "context": "\"bunn\" matches \"bunny\" and \"bunnies\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-hawks",
+     "text": "Chip \"hawks\" is named when a question contains: hawk, bird",
+     "context": "The hawk is the only bird in these models.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-foxes",
+     "text": "Chip \"foxes\" is named when a question contains: fox",
+     "context": "Matches \"fox\" and \"foxes\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-removed",
+     "text": "Chip \"removed\" is named when a question contains: remov, take away, took away, taking away, without, gone",
+     "context": "How a student says a kind is taken out. \"take away\" also matches \"takes away\" and \"taken away\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-seed-type",
+     "text": "Chip \"seed-type\" is named when a question contains: seed, pack",
+     "context": "The seed packs. A question about \"kinds of plants\" names plants, and the student adds this chip.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-place",
+     "text": "Chip \"place\" is named when a question contains: box, spot, move, moving, carr, light, sun, shade",
+     "context": "Where a plant grows is how a student changes its light: the boxes and the field differ in light from place to place. \"carr\" matches \"carry\" and \"carried\". \"where\" and \"place\" are left out: they are in many questions tha…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-mountain-height",
+     "text": "Chip \"mountain-height\" is named when a question contains: mountain, tall, height, high, hill",
+     "context": "The mountain height buttons.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-rain",
+     "text": "Chip \"rain\" is named when a question contains: rain, wet, storm, water",
+     "context": "\"water\" is read as rain; a question about the dam names the dam through \"dam\" or \"river\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-dam",
+     "text": "Chip \"dam\" is named when a question contains: dam, river, build, dries, dried",
+     "context": "\"dam\" also matches \"damage\" and \"damp\"; the student confirms the chips. \"dry\" alone is left out: a dry year is rain.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-speed",
+     "text": "Chip \"speed\" is named when a question contains: speed, slider",
+     "context": "The model's speed slider. \"fast\" and \"slow\" are left out: a student uses them for how quickly a place changes, which is the mountains.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "QV-steering",
+     "text": "Chip \"steering\" is named when a question contains: steer, arrow, turn, direction",
+     "context": "The arrow buttons that move the rabbit.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "claims",
+   "title": "Claim records and how a run reveals each (44 claims, 5 about entries)",
+   "what": "For each statement: what it claims about the model, whether the model makes it true or false (from the model's source code), and which run, graph or message shows it. Students never read these words. They decide what counts as evidence on the card.",
+   "member": "claims",
+   "rows": [
+    {
+     "id": "CL-ST-E-001",
+     "text": "Whether a plant makes flowers depends on the light of the box it grows in. (TRUE in the model)",
+     "context": "ST-E-001 \"A plant needs the right amount of light to make flowers.\". Kind effect; LP-E-C1. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p1, a1p2, a1p3.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-002",
+     "text": "One kind of seed lives in some boxes and dies in others. (TRUE in the model)",
+     "context": "ST-E-002 \"The same kind of seed can grow well in one box and die in another.\". Kind condition; LP-E-C2. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p1, a1p2, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-003",
+     "text": "ST-E-003 is about procedure, not a claim: no claim record, no reveal entry.",
+     "context": "\"To find a seed's best box, plant that same kind of seed in every box.\" (K-LP-E-P1). GAP-E-01 records these five.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-004",
+     "text": "Staying alive in a box is enough to make flowers there (the misconception). (FALSE in the model)",
+     "context": "ST-E-004 \"A plant that stays alive in a box will make flowers there.\". Kind condition; LP-E-C1. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p1, a1p2, a1p3, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-005",
+     "text": "Which box suits a seed depends on which kind of seed it is. (TRUE in the model)",
+     "context": "ST-E-005 \"Different kinds of seed grow best in different boxes.\". Kind interaction; LP-E-C3. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p2, a1p3, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-006",
+     "text": "The bigger the leaves, the less light the plant needs to flower. (TRUE in the model)",
+     "context": "ST-E-006 \"The bigger a plant's leaves, the less light it needs to make flowers.\". Kind effect; LP-E-R1. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p2, a1p3, a2p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-007",
+     "text": "The packet with the biggest leaves grows best wherever it is planted (the misconception). (FALSE in the model)",
+     "context": "ST-E-007 \"The plant with the biggest leaves grows best in every place.\". Kind condition; LP-E-C3. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p2, a1p3, a2p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-008",
+     "text": "More light or water always makes a plant grow better (the misconception). (FALSE in the model)",
+     "context": "ST-E-008 \"The more light or water a plant gets, the better it grows.\". Kind effect; LP-E-C2. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a1p2, a1p3, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-009",
+     "text": "ST-E-009 is about representation, not a claim: no claim record, no reveal entry.",
+     "context": "\"A tall bar on the graph means many plants of that kind made flowers.\" (K-LP-E-P2). GAP-E-01 records these five.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-010",
+     "text": "Winter kills nearly every plant; the kind goes on in the seeds they dropped. (TRUE in the model)",
+     "context": "ST-E-010 \"Almost all the plants die in winter. Their kind lives on through the seeds they drop.\". Kind mechanism; LP-E-C5. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field + message; on a2p1, a3p1 (part), a3p2 (part), a5p2 (part).",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-010"
+     ]
+    },
+    {
+     "id": "CL-ST-E-011",
+     "text": "A plant leaves young only through its flowers and the seeds they make. (TRUE in the model)",
+     "context": "ST-E-011 \"A plant that makes no flower leaves no young for the next year.\". Kind mechanism; LP-E-C5. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a2p1, a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-012",
+     "text": "Most young copy their parent's leaf size. (TRUE in the model)",
+     "context": "ST-E-012 \"Most young plants have the same leaf size as their parent.\". Kind effect; LP-E-C6. Evidence: 4 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a2p1, a2p2, a3p1, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-013",
+     "text": "Moving a plant to another box does not change its root size. (TRUE in the model)",
+     "context": "ST-E-013 \"A plant keeps the same root size when it is moved to a new box.\". Kind condition; LP-E-C8. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a2p2, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-014",
+     "text": "A few young have a leaf size one step from the parent's. (TRUE in the model)",
+     "context": "ST-E-014 \"A few young plants have leaves a bit bigger or smaller than their parent's.\". Kind effect; LP-E-C7. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-015",
+     "text": "All the young of one parent are alike (the misconception). (FALSE in the model)",
+     "context": "ST-E-015 \"All the young of one plant are just like each other.\". Kind effect; LP-E-C7. Evidence: 3 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a2p2, a3p2, a5p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-016",
+     "text": "A plant in light that does not suit it changes its own leaf size (the misconception). (FALSE in the model)",
+     "context": "ST-E-016 \"A plant in the wrong light changes its leaf size to fit.\". Kind effect; LP-E-C8. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-017",
+     "text": "A plant's leaf size stays the same from birth to death. (TRUE in the model)",
+     "context": "ST-E-017 \"A plant keeps the same leaf size all its life.\". Kind condition; LP-E-C8. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-018",
+     "text": "Young get the leaf size their spot needs (the misconception). (FALSE in the model)",
+     "context": "ST-E-018 \"Young plants get the leaf size they need for the spot where they grow.\". Kind mechanism; LP-E-C9. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-019",
+     "text": "A young plant unlike its parent can flower where the parent wilts. (TRUE in the model)",
+     "context": "ST-E-019 \"A young plant that differs from its parent can grow well where the parent would wilt.\". Kind condition; LP-E-C9. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a2p2, a3p2, a5p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-020",
+     "text": "From one packet, young of new sizes spread over the years into light or water where the first plants wilted. (TRUE in the model)",
+     "context": "ST-E-020 \"Over many years, plants from one seed pack can spread to parts of a field where the first…\". Kind mechanism; LP-E-C9. Evidence: 4 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a3p2, a5p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-021",
+     "text": "Plants last when the mountains rise slowly and die out when they rise fast. (TRUE in the model)",
+     "context": "ST-E-021 \"When a place changes slowly, the living things there can last. When it changes fast, they…\". Kind condition; LP-E-C10. Evidence: 3 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads message + graph; on a4p1, a4p2 (part).",
+     "flag": "Reveal: the entry says one run settles it, within the run (minimumRuns 1). But 'slowly vs fast' compares two runs, one with the mountains raised slowly and one fast. One run shows only one of the model's two end messages ('...grew slowly...' or '...changed too quickly').",
+     "recommend": "edit",
+     "suggested": "reveal-evo.json ST-E-021: comparison \"runs\", minimumRuns 2 (one run with the mountains raised slowly, one fast); minimumRunsReason says so."
+    },
+    {
+     "id": "CL-ST-E-022",
+     "text": "New leaf sizes appear because the light changed and the plants need them (the misconception). (FALSE in the model)",
+     "context": "ST-E-022 \"Young plants with new leaf sizes show up because the light has changed and the plants nee…\". Kind mechanism; LP-E-C9. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a4p1, a4p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-023",
+     "text": "Young with a new leaf size appear even when the light does not change. (TRUE in the model)",
+     "context": "ST-E-023 \"A few young plants have a new leaf size even when the light stays the same.\". Kind condition; LP-E-C9. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a4p1, a4p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-024",
+     "text": "No one organism changes its leaf size, roots or fur color; the group's mix changes. (TRUE in the model)",
+     "context": "ST-E-024 \"One plant or animal does not change its leaf size, roots or fur color. The group is what …\". Kind whole; LP-E-C8. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a4p1, a4p2, a8p1, a9p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-024"
+     ]
+    },
+    {
+     "id": "CL-ST-E-025",
+     "text": "ST-E-025 is about representation, not a claim: no claim record, no reveal entry.",
+     "context": "\"Counting all the plants or animals shows a change that looking at one cannot show.\" (K-LP-E-P2). GAP-E-01 records these five.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-026",
+     "text": "A plant moved to a box that does not suit it changes its roots (the misconception). (FALSE in the model)",
+     "context": "ST-E-026 \"A plant in the wrong box changes its roots to fit that box.\". Kind effect; LP-E-C8. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-027",
+     "text": "Root size, which cannot be seen, decides where a plant grows well. (TRUE in the model)",
+     "context": "ST-E-027 \"Roots can decide where a plant grows well, even when the leaves look the same.\". Kind condition; LP-E-C4. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a5p1, a5p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-028",
+     "text": "A rabbit that finds no grass for too long dies. (TRUE in the model)",
+     "context": "ST-E-028 \"A rabbit that goes too long without grass to eat will die.\". Kind effect; LP-E-C1. Evidence: 3 quotation(s) of the model rules. Flag: model-mechanism-differs. Reveal: events layer, within-run, at least 1 run; reads message; on a6p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-029",
+     "text": "One meal keeps a rabbit from getting hungry again (the misconception). (FALSE in the model)",
+     "context": "ST-E-029 \"A rabbit that has eaten once will not get hungry again.\". Kind effect; LP-E-C1. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a6p1, a6p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-030",
+     "text": "Grass a rabbit eats is gone. (TRUE in the model)",
+     "context": "ST-E-030 \"Grass that a rabbit eats is gone from the field.\". Kind effect; LP-E-C15. Evidence: 1 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a6p1, a6p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-031",
+     "text": "More rabbits leave less grass for each. (TRUE in the model)",
+     "context": "ST-E-031 \"When more rabbits come to a field, there is less grass for each one.\". Kind effect; LP-E-C11. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a6p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-032",
+     "text": "Rabbits leave grass for one another so each gets enough (the misconception). (FALSE in the model)",
+     "context": "ST-E-032 \"Rabbits leave grass for each other, so every rabbit gets enough.\". Kind mechanism; LP-E-C11. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads message; on a6p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-033",
+     "text": "The amount of rain decides which grasses do well. (TRUE in the model)",
+     "context": "ST-E-033 \"How much rain falls decides which kinds of grass grow well.\". Kind effect; LP-E-C12. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, runs, at least 2 runs varying rain; reads graph; on a7p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-034",
+     "text": "Rain does the same to every grass plant (the misconception). (FALSE in the model)",
+     "context": "ST-E-034 \"Rain helps or hurts every grass plant in the same way.\". Kind condition; LP-E-C12. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a7p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-035",
+     "text": "The grass plants differ: small, medium and big. (TRUE in the model)",
+     "context": "ST-E-035 \"Grass plants are not all alike. Some are small and some are big.\". Kind effect; LP-E-C7. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a7p1, a7p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-036",
+     "text": "Each rabbit eats only the grass of its own size. (TRUE in the model)",
+     "context": "ST-E-036 \"Each rabbit eats grass of its own size and leaves the rest.\". Kind interaction; LP-E-C3. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a7p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-036"
+     ]
+    },
+    {
+     "id": "CL-ST-E-037",
+     "text": "The biggest rabbit eats every kind of grass (the misconception). (FALSE in the model)",
+     "context": "ST-E-037 \"The biggest rabbit can eat all three kinds of grass.\". Kind condition; LP-E-C3. Evidence: 1 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads field; on a7p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-037"
+     ]
+    },
+    {
+     "id": "CL-ST-E-038",
+     "text": "A grass plant changes its roots when the ground water changes (the misconception). (FALSE in the model)",
+     "context": "ST-E-038 \"A grass plant changes its roots when the water in the ground changes.\". Kind effect; LP-E-C8. Evidence: 2 quotation(s) of the model rules. Reveal: events layer, within-run, at least 1 run; reads field; on a8p1, a8p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-038"
+     ]
+    },
+    {
+     "id": "CL-ST-E-039",
+     "text": "Less water changes the mix of grass below the dam first, and then the mix of rabbits. (TRUE in the model)",
+     "context": "ST-E-039 \"Less water changes the grass first. Then the new mix of grass changes the rabbits.\". Kind mechanism; LP-E-C13. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a8p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-040",
+     "text": "With the water back, small-root grass grows below the dam again. (TRUE in the model)",
+     "context": "ST-E-040 \"When the water comes back, grass with small roots grows below the dam again.\". Kind effect; LP-E-C13. Evidence: 3 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a8p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-042",
+     "text": "On snow the hawk catches brown rabbits more easily than white ones. (TRUE in the model)",
+     "context": "ST-E-042 \"On snow, a hawk catches brown rabbits more easily than white rabbits.\". Kind effect; LP-E-C14. Evidence: 2 quotation(s) of the model rules. Flag: model-mechanism-differs. Reveal: events layer, within-run, at least 1 run; reads message; on a9p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-043",
+     "text": "White and brown rabbits are equally easy to catch (the misconception). (FALSE in the model)",
+     "context": "ST-E-043 \"Brown rabbits and white rabbits are just as easy for a hawk to catch.\". Kind effect; LP-E-C14. Evidence: 1 quotation(s) of the model rules. Flag: model-mechanism-differs. Reveal: events layer, within-run, at least 1 run; reads message; on a9p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-044",
+     "text": "ST-E-044 is about procedure, not a claim: no claim record, no reveal entry.",
+     "context": "\"One hunt is enough to tell which rabbits a hawk catches most.\" (MC-X-single-run). GAP-E-01 records these five.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-045",
+     "text": "White rabbits turn brown as the snow melts (the misconception). (FALSE in the model)",
+     "context": "ST-E-045 \"White rabbits turn brown when the snow melts.\". Kind effect; LP-E-C8. Evidence: 2 quotation(s) of the model rules. Flag: model-mechanism-differs. Reveal: state layer, within-run, at least 1 run; reads field; on a9p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-045"
+     ]
+    },
+    {
+     "id": "CL-ST-E-046",
+     "text": "As the snow melts more brown rabbits are left, because hawks catch more white ones. (TRUE in the model)",
+     "context": "ST-E-046 \"As the snow melts, more brown rabbits are left, because hawks catch more of the white one…\". Kind mechanism; LP-E-C14. Evidence: 4 quotation(s) of the model rules. Flag: model-mechanism-differs. Reveal: state layer, within-run, at least 1 run; reads graph + message; on a9p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-047",
+     "text": "A field keeps itself in balance so no kind of animal dies out (the misconception). (FALSE in the model)",
+     "context": "ST-E-047 \"A field keeps itself in balance, so no kind of animal there dies out.\". Kind whole; LP-E-C15. Evidence: 3 quotation(s) of the model rules. Flag: model-mechanism-differs. Reveal: state layer, within-run, at least 1 run; reads graph; on a10p1, a10p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-048",
+     "text": "With no rabbits to eat, the hawks die out. (TRUE in the model)",
+     "context": "ST-E-048 \"Hawks die out when there are no rabbits for them to eat.\". Kind condition; LP-E-C11. Evidence: 4 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a9p2, a10p1, a10p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-049",
+     "text": "Taking one kind away changes how many there are of the others. (TRUE in the model)",
+     "context": "ST-E-049 \"Taking away one kind of living thing changes how many there are of the others.\". Kind effect; LP-E-C15. Evidence: 2 quotation(s) of the model rules. Reveal: state layer, within-run, at least 1 run; reads graph; on a10p1, a10p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-050",
+     "text": "ST-E-050 is about procedure, not a claim: no claim record, no reveal entry.",
+     "context": "\"To find out what one kind does, change that kind and keep the rest the same.\" (K-LP-E-P1). GAP-E-01 records these five.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-map-paths",
+     "text": "Accept the generated claims map and paths (contracts EVO_CLAIM_MAP, EVO_CLAIM_PATHS; read with the \"er-fold\" set).",
+     "context": "Derived from the claim records, reveal entries, dependency edges and triads above. Nothing to word: it follows the rows above and is regenerated after any edit.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies between claims (16 edges)",
+   "what": "Which claim Hazbot should offer before which. All edges are order-only: they set the order, never block. They come from the learning-point edges.",
+   "member": "claims",
+   "rows": [
+    {
+     "id": "EXP-E-ran",
+     "text": "Experience EXP-E-ran: has run the model on the page: pressed Play and let it run until it stopped or was paused",
+     "context": "Read by claims/experiences.ts ER_READERS (EC7): a closed run. Every claim with reveal conditions needs it; not written as an edge per claim.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-01",
+     "text": "ST-E-002 comes after ST-E-001 (order-only).",
+     "context": "\"The same kind of seed can grow well in one box and die in another.\" after \"A plant needs the right amount of light to make flowers.\". The learning-point edge K-LP-E-C2 requires K-LP-E-C1 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-02",
+     "text": "ST-E-005 comes after ST-E-002 (order-only).",
+     "context": "\"Different kinds of seed grow best in different boxes.\" after \"The same kind of seed can grow well in one box and die in another.\". The learning-point edge K-LP-E-C3 requires K-LP-E-C2 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-03",
+     "text": "ST-E-027 comes after ST-E-005 (order-only).",
+     "context": "\"Roots can decide where a plant grows well, even when the leaves look …\" after \"Different kinds of seed grow best in different boxes.\". The learning-point edge K-LP-E-C4 requires K-LP-E-C3 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-04",
+     "text": "ST-E-012 comes after ST-E-010 (order-only).",
+     "context": "\"Most young plants have the same leaf size as their parent.\" after \"Almost all the plants die in winter. Their kind lives on through the …\". The learning-point edge K-LP-E-C6 requires K-LP-E-C5 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-05",
+     "text": "ST-E-014 comes after ST-E-012 (order-only).",
+     "context": "\"A few young plants have leaves a bit bigger or smaller than their par…\" after \"Most young plants have the same leaf size as their parent.\". The learning-point edge K-LP-E-C7 requires K-LP-E-C6 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-06",
+     "text": "ST-E-019 comes after ST-E-014 (order-only).",
+     "context": "\"A young plant that differs from its parent can grow well where the pa…\" after \"A few young plants have leaves a bit bigger or smaller than their par…\". The learning-point edge K-LP-E-C9 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-07",
+     "text": "ST-E-019 comes after ST-E-013 (order-only).",
+     "context": "\"A young plant that differs from its parent can grow well where the pa…\" after \"A plant keeps the same root size when it is moved to a new box.\". The learning-point edge K-LP-E-C9 requires K-LP-E-C8 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-08",
+     "text": "ST-E-019 comes after ST-E-010 (order-only).",
+     "context": "\"A young plant that differs from its parent can grow well where the pa…\" after \"Almost all the plants die in winter. Their kind lives on through the …\". The learning-point edge K-LP-E-C9 requires K-LP-E-C5 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. … Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-09",
+     "text": "ST-E-021 comes after ST-E-019 (order-only).",
+     "context": "\"When a place changes slowly, the living things there can last. When i…\" after \"A young plant that differs from its parent can grow well where the pa…\". The learning-point edge K-LP-E-C10 requires K-LP-E-C9 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node.… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-10",
+     "text": "ST-E-033 comes after ST-E-005 (order-only).",
+     "context": "\"How much rain falls decides which kinds of grass grow well.\" after \"Different kinds of seed grow best in different boxes.\". The learning-point edge K-LP-E-C12 requires K-LP-E-C3 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node.… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-11",
+     "text": "ST-E-033 comes after ST-E-014 (order-only).",
+     "context": "\"How much rain falls decides which kinds of grass grow well.\" after \"A few young plants have leaves a bit bigger or smaller than their par…\". The learning-point edge K-LP-E-C12 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node.… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-12",
+     "text": "ST-E-039 comes after ST-E-033 (order-only).",
+     "context": "\"Less water changes the grass first. Then the new mix of grass changes…\" after \"How much rain falls decides which kinds of grass grow well.\". The learning-point edge K-LP-E-C13 requires K-LP-E-C12 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-13",
+     "text": "ST-E-042 comes after ST-E-014 (order-only).",
+     "context": "\"On snow, a hawk catches brown rabbits more easily than white rabbits.\" after \"A few young plants have leaves a bit bigger or smaller than their par…\". The learning-point edge K-LP-E-C14 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node.… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-14",
+     "text": "ST-E-042 comes after ST-E-019 (order-only).",
+     "context": "\"On snow, a hawk catches brown rabbits more easily than white rabbits.\" after \"A young plant that differs from its parent can grow well where the pa…\". The learning-point edge K-LP-E-C14 requires K-LP-E-C9 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node.… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-15",
+     "text": "ST-E-030 comes after ST-E-031 (order-only).",
+     "context": "\"Grass that a rabbit eats is gone from the field.\" after \"When more rabbits come to a field, there is less grass for each one.\". The learning-point edge K-LP-E-C15 requires K-LP-E-C11 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node… Options: keep order-only, make requires, drop.",
+     "flag": "Order runs backwards against the pages. ST-E-030 (a6p1, a6p2: eaten grass is gone) is set to come after ST-E-031 (a6p2 only: more rabbits, less grass each). This was carried down mechanically from the learning-point edge 'K-LP-E-C15 requires K-LP-E-C11'. ST-E-030 is the simpler, earlier idea.",
+     "recommend": "reject"
+    },
+    {
+     "id": "DE-E-16",
+     "text": "ST-E-031 comes after ST-E-001 (order-only).",
+     "context": "\"When more rabbits come to a field, there is less grass for each one.\" after \"A plant needs the right amount of light to make flowers.\". The learning-point edge K-LP-E-C11 requires K-LP-E-C1 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node.… Options: keep order-only, make requires, drop.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-ND1",
+     "text": "Learning-point edge \"K-LP-E-R1 requires K-LP-E-P2\" is not carried down to claims.",
+     "context": "K-LP-E-P2 has no claim record (its statements are about entries)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-ND2",
+     "text": "Learning-point edge \"K-LP-E-R1 requires K-LP-E-P1\" is not carried down to claims.",
+     "context": "K-LP-E-P1 has no claim record (its statements are about entries)",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "gaps",
+   "title": "Gaps in the claims map (4)",
+   "what": "What the claims map knowingly lacks. The agent recommends \"later\" for each: approve means \"later\".",
+   "member": "claims",
+   "rows": [
+    {
+     "id": "GAP-E-01",
+     "text": "Five statements make no claim about how the model behaves (how to compare, how many hunts, what a graph shows). They are about entries, with no reveal and no claim kind.",
+     "context": "Kind about-group. Recommendation: later: Method statements are posed as statements; the claims map does not need them. Options: author, leave out, later.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "GAP-E-02",
+     "text": "Learning points whose statements are all about entries, so no claim record stands on them.",
+     "context": "Kind no-claim. Recommendation: later: Both are method and representation points; the statements already pose them. Options: author, leave out, later.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "GAP-E-03",
+     "text": "Claims settled in the model where the model fakes the mechanism (BG9): the hawk's coin flip, the steered rabbit's scripted death, brown rabbits the model adds itself, hidden population controls.",
+     "context": "Kind model-limits. Recommendation: later: Truth is the model's (BG9); whether a fake mechanism is acceptable for fourth graders is the owner's call. Options: author, leave out, later.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "GAP-E-04",
+     "text": "Reveal entries that need the model's state (counts, which plants flower) to be read from the record; until plan 022 ER3 commits the record shape they are read only from the synthetic states of EC7.",
+     "context": "Kind layer-2. Recommendation: later: Waits on plan 022 ER3 (plan 023 section 6.4). Options: author, leave out, later.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "triads",
+   "title": "Triads (26), sign wordings (5) and the proposed rival PROP-E-R1",
+   "what": "A triad is the three signs a family dispute can put up at a claim: the target claim, a rival, and a companion. The student picks a sign and tests it with runs. Students see these only as statements on signs.",
+   "member": "triads",
+   "rows": [
+    {
+     "id": "TR-E-01",
+     "text": "target: ST-E-001 \"A plant needs the right amount of light to make flowers.\" | against: ST-E-004 \"A plant that stays alive in a box will make flowers there.\" | beside: ST-E-002 \"The same kind of seed can grow well in one box and die in another.\"",
+     "context": "LP-E-C1: Living things need certain things from the place they live, such as light, water or food, to grow and to stay… Kind rival-pair-plus-third. Settled on a1p1, a1p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-02",
+     "text": "target: ST-E-002 \"The same kind of seed can grow well in one box and die in another.\" | against: ST-E-008 \"The more light or water a plant gets, the better it grows.\" | beside: ST-E-003 \"To find a seed's best box, plant that same kind of seed in every box.\"",
+     "context": "LP-E-C2: Places differ in light, water and food, and a living thing grows well only where the place gives what it need… Kind rival-pair-plus-third. Settled on a1p2, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-03",
+     "text": "target: ST-E-005 \"Different kinds of seed grow best in different boxes.\" | against: ST-E-007 \"The plant with the biggest leaves grows best in every place.\" | beside: ST-E-006 \"The bigger a plant's leaves, the less light it needs to make flowers.\"",
+     "context": "LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do ba… Kind rival-pair-plus-third. Settled on a1p2, a1p3.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-04",
+     "text": "target: ST-E-005 \"Different kinds of seed grow best in different boxes.\" | against: ST-E-008 \"The more light or water a plant gets, the better it grows.\" | beside: ST-E-009 \"A tall bar on the graph means many plants of that kind made flowers.\"",
+     "context": "LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do ba… Kind rival-pair-plus-third. Settled on a1p3, a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-05",
+     "text": "target: ST-E-006 \"The bigger a plant's leaves, the less light it needs to make flowers.\" | against: ST-E-007 \"The plant with the biggest leaves grows best in every place.\" | against: ST-E-008 \"The more light or water a plant gets, the better it grows.\"",
+     "context": "LP-E-R1: A pattern found in tests already done can be used to predict a test not yet done, and the model can then chec… Kind two-rivals. Settled on a1p2, a1p3.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-06",
+     "text": "target: ST-E-027 \"Roots can decide where a plant grows well, even when the leaves look the same.\" | against: ST-E-026 \"A plant in the wrong box changes its roots to fit that box.\" | beside: ST-E-013 \"A plant keeps the same root size when it is moved to a new box.\"",
+     "context": "LP-E-C4: A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live. Kind rival-pair-plus-third. Settled on a5p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-07",
+     "text": "target: ST-E-010 \"Almost all the plants die in winter. Their kind lives on through the seeds they drop.\" | against: PROP-E-R1 \"The same plants live through the winter and make flowers again the next year.\" | beside: ST-E-011 \"A plant that makes no flower leaves no young for the next year.\"",
+     "context": "LP-E-C5: Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young. Kind rival-pair-plus-third. Settled on a2p1.",
+     "flag": "Cannot be posed as it stands. Its rival is PROP-E-R1, which is in no statement table, and the poser refuses a proposal sign until you enter it as a statement (BG42). Approving the triad is harmless (the poser keeps refusing it) but it does nothing until PROP-E-R1 is entered (decision DEC-prop-e-r1).",
+     "recommend": "approve",
+     "dependsOn": [
+      "PROP-E-R1",
+      "DEC-prop-e-r1"
+     ]
+    },
+    {
+     "id": "TR-E-08",
+     "text": "target: ST-E-012 \"Most young plants have the same leaf size as their parent.\" | against: ST-E-018 \"Young plants get the leaf size they need for the spot where they grow.\" | beside: ST-E-014 \"A few young plants have leaves a bit bigger or smaller than their parent's.\"",
+     "context": "LP-E-C6: Young are mostly like their parents. Kind rival-pair-plus-third. Settled on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-09",
+     "text": "target: ST-E-014 \"A few young plants have leaves a bit bigger or smaller than their parent's.\" | against: ST-E-015 \"All the young of one plant are just like each other.\" | beside: ST-E-012 \"Most young plants have the same leaf size as their parent.\"",
+     "context": "LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. Kind rival-pair-plus-third. Settled on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-10",
+     "text": "target: ST-E-017 \"A plant keeps the same leaf size all its life.\" | against: ST-E-016 \"A plant in the wrong light changes its leaf size to fit.\" | beside: ST-E-019 \"A young plant that differs from its parent can grow well where the parent would wilt.\"",
+     "context": "LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, th… Kind rival-pair-plus-third. Settled on a2p2, a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-11",
+     "text": "target: ST-E-019 \"A young plant that differs from its parent can grow well where the parent would wilt.\" | against: ST-E-018 \"Young plants get the leaf size they need for the spot where they grow.\" | beside: ST-E-020 \"Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.\"",
+     "context": "LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave … Kind rival-pair-plus-third. Settled on a3p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-12",
+     "text": "target: ST-E-020 \"Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.\" | against: ST-E-015 \"All the young of one plant are just like each other.\" | beside: ST-E-027 \"Roots can decide where a plant grows well, even when the leaves look the same.\"",
+     "context": "LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave … Kind rival-pair-plus-third. Settled on a5p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-13",
+     "text": "target: ST-E-023 \"A few young plants have a new leaf size even when the light stays the same.\" | against: ST-E-022 \"Young plants with new leaf sizes show up because the light has changed and the plants need them.\" | beside: ST-E-024 \"One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.\"",
+     "context": "LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave … Kind rival-pair-plus-third. Settled on a4p1, a4p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-024"
+     ]
+    },
+    {
+     "id": "TR-E-14",
+     "text": "target: ST-E-021 \"When a place changes slowly, the living things there can last. When it changes fast, they can die out.\" | against: ST-E-022 \"Young plants with new leaf sizes show up because the light has changed and the plants need them.\" | beside: ST-E-023 \"A few young plants have a new leaf size even when the light stays the same.\"",
+     "context": "LP-E-C10: A group of living things can keep up with a place that changes slowly, and can die out when the place changes… Kind rival-pair-plus-third. Settled on a4p1.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-021"
+     ]
+    },
+    {
+     "id": "TR-E-15",
+     "text": "target: ST-E-024 \"One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.\" | against: ST-E-038 \"A grass plant changes its roots when the water in the ground changes.\" | beside: ST-E-039 \"Less water changes the grass first. Then the new mix of grass changes the rabbits.\"",
+     "context": "LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, th… Kind rival-pair-plus-third. Settled on a8p1.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-038"
+     ]
+    },
+    {
+     "id": "TR-E-16",
+     "text": "target: ST-E-024 \"One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.\" | against: ST-E-045 \"White rabbits turn brown when the snow melts.\" | beside: ST-E-025 \"Counting all the plants or animals shows a change that looking at one cannot show.\"",
+     "context": "LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, th… Kind rival-pair-plus-third. Settled on a9p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-045",
+      "ST-E-024"
+     ]
+    },
+    {
+     "id": "TR-E-17",
+     "text": "target: ST-E-039 \"Less water changes the grass first. Then the new mix of grass changes the rabbits.\" | against: ST-E-038 \"A grass plant changes its roots when the water in the ground changes.\" | beside: ST-E-025 \"Counting all the plants or animals shows a change that looking at one cannot show.\"",
+     "context": "LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the anim… Kind rival-pair-plus-third. Settled on a8p1.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-038"
+     ]
+    },
+    {
+     "id": "TR-E-18",
+     "text": "target: ST-E-040 \"When the water comes back, grass with small roots grows below the dam again.\" | against: ST-E-038 \"A grass plant changes its roots when the water in the ground changes.\" | beside: ST-E-025 \"Counting all the plants or animals shows a change that looking at one cannot show.\"",
+     "context": "LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the anim… Kind rival-pair-plus-third. Settled on a8p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-038"
+     ]
+    },
+    {
+     "id": "TR-E-19",
+     "text": "target: ST-E-028 \"A rabbit that goes too long without grass to eat will die.\" | against: ST-E-029 \"A rabbit that has eaten once will not get hungry again.\" | beside: ST-E-030 \"Grass that a rabbit eats is gone from the field.\"",
+     "context": "LP-E-C1: Living things need certain things from the place they live, such as light, water or food, to grow and to stay… Kind rival-pair-plus-third. Settled on a6p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-20",
+     "text": "target: ST-E-031 \"When more rabbits come to a field, there is less grass for each one.\" | against: ST-E-032 \"Rabbits leave grass for each other, so every rabbit gets enough.\" | beside: ST-E-030 \"Grass that a rabbit eats is gone from the field.\"",
+     "context": "LP-E-C11: An animal that cannot find enough food dies, and more animals eating the same food leave less for each. Kind rival-pair-plus-third. Settled on a6p2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-21",
+     "text": "target: ST-E-033 \"How much rain falls decides which kinds of grass grow well.\" | against: ST-E-034 \"Rain helps or hurts every grass plant in the same way.\" | beside: ST-E-035 \"Grass plants are not all alike. Some are small and some are big.\"",
+     "context": "LP-E-C12: Which variety of a living thing does well depends on the place and on the other living things there, as grass… Kind rival-pair-plus-third. Settled on a7p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-22",
+     "text": "target: ST-E-036 \"Each rabbit eats grass of its own size and leaves the rest.\" | against: ST-E-037 \"The biggest rabbit can eat all three kinds of grass.\" | beside: ST-E-035 \"Grass plants are not all alike. Some are small and some are big.\"",
+     "context": "LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do ba… Kind rival-pair-plus-third. Settled on a7p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-036",
+      "ST-E-037"
+     ]
+    },
+    {
+     "id": "TR-E-23",
+     "text": "target: ST-E-042 \"On snow, a hawk catches brown rabbits more easily than white rabbits.\" | against: ST-E-043 \"Brown rabbits and white rabbits are just as easy for a hawk to catch.\" | against: ST-E-044 \"One hunt is enough to tell which rabbits a hawk catches most.\"",
+     "context": "LP-E-C14: An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have y… Kind rival-pair-plus-third. Settled on a9p1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-24",
+     "text": "target: ST-E-046 \"As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.\" | against: ST-E-045 \"White rabbits turn brown when the snow melts.\" | beside: ST-E-024 \"One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.\"",
+     "context": "LP-E-C14: An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have y… Kind rival-pair-plus-third. Settled on a9p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-045",
+      "ST-E-046"
+     ]
+    },
+    {
+     "id": "TR-E-25",
+     "text": "target: ST-E-049 \"Taking away one kind of living thing changes how many there are of the others.\" | against: ST-E-047 \"A field keeps itself in balance, so no kind of animal there dies out.\" | beside: ST-E-050 \"To find out what one kind does, change that kind and keep the rest the same.\"",
+     "context": "LP-E-C15: The kinds of living things in one place depend on each other, so adding or taking away one kind changes the n… Kind rival-pair-plus-third. Settled on a10p1, a10p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-047"
+     ]
+    },
+    {
+     "id": "TR-E-26",
+     "text": "target: ST-E-048 \"Hawks die out when there are no rabbits for them to eat.\" | against: ST-E-047 \"A field keeps itself in balance, so no kind of animal there dies out.\" | beside: ST-E-049 \"Taking away one kind of living thing changes how many there are of the others.\"",
+     "context": "LP-E-C11: An animal that cannot find enough food dies, and more animals eating the same food leave less for each. Kind rival-pair-plus-third. Settled on a10p1, a10p2.",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-047"
+     ]
+    },
+    {
+     "id": "SW-E-030",
+     "text": "When a rabbit eats grass, that grass is gone from the field.",
+     "context": "How ST-E-030 reads on a sibling's sign (the card keeps \"Grass that a rabbit eats is gone from the field.\"). It exists only because the sign fit check has no width for the statement's first capital letter (BG42).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SW-E-035",
+     "text": "Not all grass plants are alike. Some are small and some are big.",
+     "context": "How ST-E-035 reads on a sibling's sign (the card keeps \"Grass plants are not all alike. Some are small and some are big.\"). It exists only because the sign fit check has no width for the statement's first capital letter (BG42).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SW-E-036",
+     "text": "A rabbit eats grass of its own size and leaves the rest.",
+     "context": "How ST-E-036 reads on a sibling's sign (the card keeps \"Each rabbit eats grass of its own size and leaves the rest.\"). It exists only because the sign fit check has no width for the statement's first capital letter (BG42).",
+     "flag": null,
+     "recommend": "approve",
+     "dependsOn": [
+      "ST-E-036"
+     ]
+    },
+    {
+     "id": "SW-E-039",
+     "text": "With less water, the grass changes first. Then the new mix of grass changes the rabbits.",
+     "context": "How ST-E-039 reads on a sibling's sign (the card keeps \"Less water changes the grass first. Then the new mix of grass changes the rabbits.\"). It exists only because the sign fit check has no width for the statement's first capital letter (BG42).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "SW-E-043",
+     "text": "A hawk catches brown rabbits and white rabbits just as easily.",
+     "context": "How ST-E-043 reads on a sibling's sign (the card keeps \"Brown rabbits and white rabbits are just as easy for a hawk to catch.\"). It exists only because the sign fit check has no width for the statement's first capital letter (BG42).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "PROP-E-R1",
+     "text": "The same plants live through the winter and make flowers again the next year.",
+     "context": "A proposed rival of ST-E-010, used by TR-E-07; in no statement table, shown to no student. The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p1 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a …",
+     "flag": "Science: 'the same plants live through the winter and flower again' is TRUE of real perennials (trees, tulips, most garden plants), as the drafting agent's own note says. It is marked false because it is false in this model. If it is ever entered as a statement, scope it to the field. Entering it means a new statement ST-E-051 with a claim record, a reveal entry and pages (APPLY.md).",
+     "recommend": "edit",
+     "suggested": "The plants in this field live through the winter and make flowers again the next year.",
+     "dependsOn": [
+      "DEC-prop-e-r1"
+     ]
+    },
+    {
+     "id": "TXM-ran-the-model",
+     "text": "Triad experience \"ran-the-model\" is EXP-E-ran.",
+     "context": "The same experience: EXP-E-ran is \"has run the model on the page: pressed Play and let it run until it stopped or was paused\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TXM-used-the-info-tool",
+     "text": "Triad experience \"used-the-info-tool\" has no counterpart yet.",
+     "context": "The events are in the record (ToolSelected, AgentInspected), so an experience id could be added by a later unit; until then the name is listed as not evaluated.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "wording",
+   "title": "Run labels and card headings (10 rows)",
+   "what": "Short labels on the saved-run shelf, in the evidence picker of a statement card, and on the \"show me this is not true\" card. The film-clock row W16-film-time is already approved (2026-12-10) and is not listed.",
+   "member": "wording",
+   "rows": [
+    {
+     "id": "W15-stopped",
+     "text": "Run {n}, stopped early: {setup}",
+     "context": "The evidence picker of a statement card on an Evolution Readiness page, for a run the student stopped or the model cut short (features/scaffold-words.ts unfinishedRunLab… Alternative: \"Run {n}, stopped at year {d} of {length}: {setup}\" (only if every model counted years).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W15-ended-early",
+     "text": "Run {n}, ended early: {setup}",
+     "context": "The evidence picker of a statement card on an Evolution Readiness page, for a run the student stopped or the model cut short (features/scaffold-words.ts unfinishedRunLab… Alternative: \"Run {n}, ended at year {d} of {length}: {setup}\" (only if every model counted years).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W16-start-field",
+     "text": "At the start: {counts}",
+     "context": "The card of a saved run on the shelf, on an Evolution Readiness page: its first setup line, what was on the field at the first Start (BG2). {counts} is a list such as \"1… Alternative: \"On the field at the start: {counts}\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W16-start-settings",
+     "text": "Settings at the start: {settings}",
+     "context": "The card of a saved run on the shelf, on an Evolution Readiness page: its second setup line, the page controls' values at the first Start (BG2). {settings} lists each co… Alternative: \"Controls at the start: {settings}\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W16-stop-counts",
+     "text": "At the stop: {counts}",
+     "context": "The card of a saved run or stop point on the shelf, on an Evolution Readiness page: its outcome line, what was on the field at the stop (BG2). {counts} as in W16-start-f… Alternative: \"When it stopped: {counts}\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W16-title-stopped",
+     "text": "Run {n}, stopped at {time}",
+     "context": "The title of a run saved while it was paused, on the shelf (BG1; the store's kind is moment); and, since plan 025 unit RP7, the evidence picker's label for the open run … Alternative: \"Run {n}, paused at {time}\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W16-stopped-no-time",
+     "text": "Run {n}, stopped",
+     "context": "The evidence picker's label for the open run as far as the student's latest Stop of it (plan 025 RP7, K4), when the Stop's entry carries no tick (a stream logged before … Alternative: \"Run {n}, up to the stop\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W16-title-run",
+     "text": "Run {n}",
+     "context": "The title of a run saved after Reset or after the model stopped it, on the shelf (BG1; the store's kind is run). Not read yet: see the section. Alternative: \"Run {n}, ended\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-PW-heading",
+     "text": "Show me this is not true:",
+     "context": "The heading of the card that poses a claim for the student to test against (flood's features/prove.ts; not mounted for Evolution Readiness, which has no counterclaim tab… Alternative: \"Prove me wrong:\" (the owner's own heading on flood; approved there only as the owner's words, because \"wrong\" is on the forbidden list).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-PW-evidence-heading",
+     "text": "Your evidence",
+     "context": "The heading over the runs the student gives on that card. Alternative: \"What you saw\".",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "starters",
+   "title": "Sentence starter (28 rows)",
+   "what": "The optional \"If I change …, then … will …\" sentence a student builds from three lists in the words box.",
+   "member": "starters",
+   "rows": [
+    {
+     "id": "W-ST-legend",
+     "text": "Or start from a sentence",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the heading of the starter, under the text box.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-choose",
+     "text": "choose…",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the empty first choice of each of the three lists.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-slot-variable",
+     "text": "If I change",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the words before the first list (what the student changes). Alternative: \"If I increase\" (flood's).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-slot-outcome",
+     "text": "then",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the word before the second list (what is counted).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-slot-direction",
+     "text": "will",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the word before the third list (which way it goes).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-sentence",
+     "text": "If I change {variable}, then {outcome} will {direction}.",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: the sentence the three choices make, saved with the student's words. Alternative: \"When I change {variable}, {outcome} will {direction}.\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-plants",
+     "text": "how many plants I add",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-rabbits",
+     "text": "how many rabbits I add",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-hawks",
+     "text": "how many hawks I add",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-foxes",
+     "text": "how many foxes I add",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-removed",
+     "text": "which kind I take away",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-seed-type",
+     "text": "which seeds I plant",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-place",
+     "text": "where I put a plant",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-mountain-height",
+     "text": "how tall the mountains are",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-rain",
+     "text": "how much rain falls",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-dam",
+     "text": "the dam",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-speed",
+     "text": "how fast the model runs",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-variable-steering",
+     "text": "where I steer",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the first list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-flowers",
+     "text": "the number of flowers",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-plant-health",
+     "text": "the number of healthy plants",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-plants-survive",
+     "text": "the number of plants that live",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-animals-survive",
+     "text": "the number of animals that live",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-rabbits-caught",
+     "text": "the number of rabbits caught",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-population",
+     "text": "the number of one kind",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-outcome-trait-mix",
+     "text": "the number with one size or color",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the second list.",
+     "flag": "Awkward in its sentence: 'If I change the dam, then the number with one size or color will go up.'",
+     "recommend": "edit",
+     "suggested": "the number of one size or color"
+    },
+    {
+     "id": "W-ST-direction-increase",
+     "text": "go up",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the third list. Alternative: \"increase\" (flood's).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-direction-decrease",
+     "text": "go down",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the third list. Alternative: \"decrease\" (flood's).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-ST-direction-stay-the-same",
+     "text": "stay the same",
+     "context": "The words box's optional sentence starter (features/words-box.ts), only with starters=1 and drafts=1: a choice of the third list. Alternative: \"stay the same\" (flood's).",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "question-words",
+   "title": "Question band controls on the open pages (19 rows)",
+   "what": "The words around the question box on a10p1 and a10p2: prompts, buttons and the variable chips.",
+   "member": "questions",
+   "rows": [
+    {
+     "id": "W-CQ-write",
+     "text": "What do you want to find out?",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the text field's prompt (its place… Alternative: \"What question are you exploring?\" (flood's approved words, the owner's own).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-choose-link",
+     "text": "Not sure? Pick a question to work on",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the link under the field that open… Alternative: \"Not sure? Choose a question to investigate\" (flood's approved words, the owner's own).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-save",
+     "text": "Save",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button that saves the written …",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-change",
+     "text": "Change question",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button beside the question in …",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-earlier",
+     "text": "Questions from before",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the heading over the student's ear… Alternative: \"Earlier questions\" (flood's draft).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-prompt",
+     "text": "What will you change to find out?",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the line over the chips, after the…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-plants",
+     "text": "how many plants I add",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"plants…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-rabbits",
+     "text": "how many rabbits I add",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"rabbit…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-hawks",
+     "text": "how many hawks I add",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"hawks\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-foxes",
+     "text": "how many foxes I add",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"foxes\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-removed",
+     "text": "which kind I take away",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"remove…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-seed-type",
+     "text": "which seeds I plant",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"seed-t…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-place",
+     "text": "where I put a plant",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"place\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-mountain-height",
+     "text": "how tall the mountains are",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"mounta…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-rain",
+     "text": "how much rain falls",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"rain\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-dam",
+     "text": "the dam",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"dam\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-speed",
+     "text": "how fast the model runs",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"speed\".",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-steering",
+     "text": "where I steer",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable \"steeri…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CQ-vars-save",
+     "text": "Save",
+     "context": "The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button that saves the chips.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "title": "Context slides (5 decks, 52 wording rows)",
+   "what": "Short slides shown when an investigation opens, before the student starts. The deck rows approve each deck's shape (which page, how many slides). The W-CX rows are its words.",
+   "member": "context",
+   "rows": [
+    {
+     "id": "CXD-er-i1",
+     "text": "Deck er-i1: 4 slides on a1p1, ending on central question CQ-E-i1.",
+     "context": "Opens on a1p1; \"Read the start again\" on a1p1, a1p2, a1p3, a5p1. Pictures: none held (needsPicture on every slide: a still of the greenhouse model with its five boxes; a still of the seed packs beside the boxes; a still of plants growing in the boxes; a still of the five water boxes).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CXD-er-i2",
+     "text": "Deck er-i2: 3 slides on a2p1, ending on central question CQ-E-i2.",
+     "context": "Opens on a2p1; \"Read the start again\" on a2p1, a2p2, a3p1, a3p2, a5p2. Pictures: none held (needsPicture on every slide: a still of the field model; a still of the field in winter; a still of a plant with young plants near it).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CXD-er-i3",
+     "text": "Deck er-i3: 3 slides on a6p1, ending on central question CQ-E-i3.",
+     "context": "Opens on a6p1; \"Read the start again\" on a6p1, a6p2, a7p1, a7p2, a9p1. Pictures: none held (needsPicture on every slide: a still of the rabbit model with its arrow buttons; a still of the hunger bar; a still of the hawk model).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CXD-er-i4",
+     "text": "Deck er-i4: 3 slides on a4p1, ending on central question CQ-E-i4.",
+     "context": "Opens on a4p1; \"Read the start again\" on a4p1, a4p2, a8p1, a8p2, a9p2. Pictures: none held (needsPicture on every slide: a still of the mountain model; a still of the dam model; a still of the snow model with its graph).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "CXD-er-open",
+     "text": "Deck er-open: 3 slides on a10p1 (open; no question card).",
+     "context": "Opens on a10p1; \"Read the start again\" on a10p1, a10p2. Pictures: none held (needsPicture on every slide: a still of the open model with its add and remove buttons; a still of the question band; a still of the open model's graph).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-back",
+     "text": "Back",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: the button to the slide before.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-next",
+     "text": "Next",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: the button to the next slide.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-dot",
+     "text": "Slide {n} of {m}",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: the name of each dot under the slides.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-reopen",
+     "text": "Read the start again",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: the button on a page that opens its slides again. Alternative: \"Introduction\" (flood's).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-question-title",
+     "text": "Our question",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: the title of a deck's last card, over the investigation's question (shown only once the quest…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-1-title",
+     "text": "The greenhouse",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-1-body-1",
+     "text": "This greenhouse has five flower boxes.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-1-body-2",
+     "text": "Each box gets a different amount of light.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-2-title",
+     "text": "Seed packs",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-2-body-1",
+     "text": "You have packs of seeds to plant in the boxes.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-2-body-2",
+     "text": "Seeds from different packs can grow into different plants.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-3-title",
+     "text": "Watch them grow",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-3-body-1",
+     "text": "Plant your seeds. Then start the model.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-3-body-2",
+     "text": "Watch what happens to the plants in each box.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-4-title",
+     "text": "Later: water",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 4, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i1-4-body-1",
+     "text": "On a later page, the boxes get different amounts of water.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 4, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-1-title",
+     "text": "A big field",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-1-body-1",
+     "text": "Now you plant seeds in a big field.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-1-body-2",
+     "text": "In some fields, one side gets more light than the other.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-2-title",
+     "text": "A year goes by",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-2-body-1",
+     "text": "Time passes in this model. Spring turns into summer, then fall, then winter.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-2-body-2",
+     "text": "Watch what the plants do in each season.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-3-title",
+     "text": "Parents and young",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-3-body-1",
+     "text": "Plants can drop seeds. New plants grow from the seeds.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i2-3-body-2",
+     "text": "The plant that drops a seed is the parent. The new plants are its young.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-1-title",
+     "text": "A rabbit in a field",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-1-body-1",
+     "text": "This field has grass and one rabbit.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-1-body-2",
+     "text": "You move the rabbit with the arrow buttons.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-2-title",
+     "text": "The hunger bar",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-2-body-1",
+     "text": "A bar shows how hungry the rabbit is.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-2-body-2",
+     "text": "Watch the bar as the rabbit moves around the field.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-3-title",
+     "text": "More to come",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-3-body-1",
+     "text": "Later pages add more rabbits, different kinds of grass, and rain.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i3-3-body-2",
+     "text": "On one page, you are a hawk that hunts rabbits.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-1-title",
+     "text": "Places change",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-1-body-1",
+     "text": "The place where plants and animals live can change.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-1-body-2",
+     "text": "Mountains can rise. A dam can hold back water. Snow can melt.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-2-title",
+     "text": "You make the change",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-2-body-1",
+     "text": "On these pages, you change the place.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-2-body-2",
+     "text": "You can make mountains taller, build a dam, or watch the snow melt.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-3-title",
+     "text": "Many years",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-3-body-1",
+     "text": "These models run for many years.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-i4-3-body-2",
+     "text": "Watch what happens to the living things as the years go by.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-1-title",
+     "text": "Your own test",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-1-body-1",
+     "text": "Here you choose what to test.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-1-body-2",
+     "text": "You can add grass, rabbits and hawks. One page has foxes too.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-1-body-3",
+     "text": "You can also take a kind away.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 1, sentence 3.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-2-title",
+     "text": "Start with a question",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-2-body-1",
+     "text": "First, write a question you want to answer.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-2-body-2",
+     "text": "Then choose what you will change to find out.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, sentence 2.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-3-title",
+     "text": "The graph",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 3, its title.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-open-3-body-1",
+     "text": "A graph shows how many there are of each kind as time goes by.",
+     "context": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 3, sentence 1.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "glosses",
+   "title": "Glosses (none built)",
+   "what": "A gloss explains a scientist's word where a student meets it. None of the eight scientist's words appears in any statement, question or wording row, so no gloss exists.",
+   "member": "glosses",
+   "rows": [
+    {
+     "id": "GL-none",
+     "text": "Release the empty glosses member: no gloss rows. The plain words stand in for species → kind of plant or animal; offspring → young; extinct → die out; environment → place; population → group; all the plants or animals of one kind; trait → leaf size, root size, body size, fur color (each named); predator → hawk, fox (each named); prey → rabbit (named).",
+     "context": "A gloss for any of the eight words: None of them occurs in a statement, a question or a wording row (the statements of EC3 and EC4 and the rows of EC8 use the plain word in the `plain` column), so by the plan's rule no gloss is present. Showing an Evolution Readiness gloss row on a page: apps/activ…",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "situations",
+   "title": "When Hazbot raises a statement card (1 rule)",
+   "what": "The rule that decides when a statement card appears on an Evolution Readiness page.",
+   "member": "situations",
+   "rows": [
+    {
+     "id": "R-er-card",
+     "text": "When a run on the page closes, raise one statement card for a claim of that page that is not yet answered or posed on this visit, claims tied to the question in force first; at most one card per run.",
+     "context": "curricula/evolution-readiness/situations.ts ER_SITUATION_ROWS (flood's R-card, situation S7). A run closes on pause, the model's stop, or reset (decision DEC-run-over).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "R-er-parameters",
+     "text": "Use flood's card parameters unchanged: at most one card and two moves per run, four moves a visit, 20 seconds of quiet before a move, no card while the model runs.",
+     "context": "ER_SCAFFOLD_DEFAULTS = FLOOD_SCAFFOLD_DEFAULTS (your D3 to D10 for flood). The Lab used one per visit; an Evolution Readiness page has 2 to 7 claims.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "affordances",
+   "title": "Affordance tours (6) and page tours (21)",
+   "what": "Hazbot's wordless \"look here\" tours: it rings and points at a page's controls, then at the model. Page tours play when a page opens; affordance tours play when Hazbot shows where a setting is.",
+   "member": null,
+   "rows": [
+    {
+     "id": "AF-field",
+     "text": "The field (the model itself: the boxes, field or snow where the plants and animals live): tour Look at and point at the field, then go home.",
+     "context": "display; on 21 page(s).  Best guess A. Options: A: Look at and point at the field, then go home. / B: Point at the part of the field the claim is about (a flowerbox, a field half, a side of the mountain or the dam) instead of the whole field. / C: No tour for the field.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "AF-graph",
+     "text": "The graph (a chart beside the model; on a4p1 it is shown and hidden by a checkbox): tour Ring the \"show the graph\" checkbox on a4p1, then go home.",
+     "context": "display; on 1 page(s).  Best guess A. Options: A: Ring the \"show the graph\" checkbox on a4p1, then go home. / B: Also point at the chart on the other graph pages once ER5 gives the charts an anchor. / C: No tour for the graph.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "AF-message",
+     "text": "The model's message box (the pop-up in which the model says what happened): no tour",
+     "context": "display; on 0 page(s). The model's message box has no anchor (no data-testid in ER_ANCHORS) and is on screen only while the model shows it; Hazbot cannot point at it. Best guess A. Options: A: No tour (as written). / B: Point at the field while the message shows. / C: Ask plan 022 for an anchor on the message box.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "AF-rain",
+     "text": "Rain (the \"Amount of rain\" menu and its OK button, a7p1): tour Ring the rain menu, then the OK button, then go home.",
+     "context": "setting; on 1 page(s).  Best guess A. Options: A: Ring the rain menu, then the OK button, then go home. / B: Only the menu. / C: No tour for rain.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "AF-dam",
+     "text": "The dam (the \"Build Dam\" button, a8p1): tour Ring Build Dam on a8p1 (and leave the remove button to tour-a8p2).",
+     "context": "setting; on 1 page(s).  Best guess A. Options: A: Ring Build Dam on a8p1 (and leave the remove button to tour-a8p2). / B: Ring Remove the Dam on a8p2 instead. / C: No tour for the dam.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "AF-removed",
+     "text": "Taking a kind away (the remove buttons of the toolbar, a10p1 and a10p2): tour Ring remove-rabbits, then remove-hawks.",
+     "context": "setting; on 2 page(s).  Best guess A. Options: A: Ring remove-rabbits, then remove-hawks. / B: Ring every remove button the page has (four on a10p2). / C: No tour for taking a kind away.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a1p1",
+     "text": "Page tour on a1p1: Rings and points at add-seeds, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a1p2",
+     "text": "Page tour on a1p2: Rings and points at add-seeds-1, add-seeds-2, add-seeds-3, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a1p3",
+     "text": "Page tour on a1p3: Rings and points at add-seeds-1, make-graph, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a2p1",
+     "text": "Page tour on a2p1: Rings and points at add-seeds-1, info, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a2p2",
+     "text": "Page tour on a2p2: Rings and points at add-seeds, carry, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a3p1",
+     "text": "Page tour on a3p1: Rings and points at add-seeds, info, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a3p2",
+     "text": "Page tour on a3p2: Rings and points at add-seeds, info, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a4p1",
+     "text": "Page tour on a4p1: Rings and points at mountains1, chart-visibility, add-seeds, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a4p2",
+     "text": "Page tour on a4p2: Rings and points at mountains1, add-seeds, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a5p1",
+     "text": "Page tour on a5p1: Rings and points at add-seeds-x, info, carry, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a5p2",
+     "text": "Page tour on a5p2: Rings and points at add-seeds, info, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a6p1",
+     "text": "Page tour on a6p1: Rings and points at play, up, hunger-slider in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a6p2",
+     "text": "Page tour on a6p2: Rings and points at play, up, hunger-slider in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a7p1",
+     "text": "Page tour on a7p1: Rings and points at water-level-select, rain-ok, add-grass, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a7p2",
+     "text": "Page tour on a7p2: Rings and points at add-grass-a, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a8p1",
+     "text": "Page tour on a8p1: Rings and points at build-button, add-rabbits, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a8p2",
+     "text": "Page tour on a8p2: Rings and points at remove-button, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a9p1",
+     "text": "Page tour on a9p1: Rings and points at play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a9p2",
+     "text": "Page tour on a9p2: Rings and points at add-rabbits, info, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a10p1",
+     "text": "Page tour on a10p1: Rings and points at add-grass, remove-hawks, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a10p2",
+     "text": "Page tour on a10p2: Rings and points at add-foxes, remove-foxes, play in turn; then points at the model's field; then goes home.",
+     "context": "Wordless. Best guess A. Options: A: As written: the controls, then the field. / B: Only Play and the field. / C: No page tour.",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "gen-evo-drafts",
+     "text": "Until you approve this sheet, the affordance tours play only with drafts=1 (the curriculum's claims member is proposed); the page tours play with tour=1 alone, as the Lab's page tours did while proposed (affordance-tours-lab.md, general row 1).",
+     "context": "Out of date in one part: since BG44 the page tours also play only with drafts=1 (sims/evolution-readiness/scripts.ts). Approving the tours lets that guard go (decision DEC-drafts-guards).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "gen-evo-stop",
+     "text": "A tour stops at the student's first act on the model: the acts are the adapter's `studentActs` (contracts ER_STUDENT_ACTS, plan 022 ER3; features/tour.ts `isStudentAct`), so pressing Play, adding seeds or steering stops it.",
+     "context": "General question of docs/pedagogy/review/affordance-tours-evo.md.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "learning",
+   "title": "Learning points (18), misconceptions (11) and how they connect (18)",
+   "what": "The ideas the statements test, in teacher's words. Students never see these. They are marked PROPOSED, so they are listed here for completeness.",
+   "member": null,
+   "rows": [
+    {
+     "id": "LP-E-C1",
+     "text": "Living things need certain things from the place they live, such as light, water or food, to grow and to stay alive.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C2",
+     "text": "Places differ in light, water and food, and a living thing grows well only where the place gives what it needs.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C3",
+     "text": "Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C4",
+     "text": "A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C5",
+     "text": "Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C6",
+     "text": "Young are mostly like their parents.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C7",
+     "text": "Living things of one kind are not all the same, and a few young differ a little from their parents.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C8",
+     "text": "One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C9",
+     "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C10",
+     "text": "A group of living things can keep up with a place that changes slowly, and can die out when the place changes fast.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C11",
+     "text": "An animal that cannot find enough food dies, and more animals eating the same food leave less for each.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C12",
+     "text": "Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C13",
+     "text": "A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C14",
+     "text": "An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C15",
+     "text": "The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others.",
+     "context": "content; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-P1",
+     "text": "To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light.",
+     "context": "practice; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-P2",
+     "text": "Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot.",
+     "context": "practice; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-R1",
+     "text": "A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction.",
+     "context": "reasoning; basis inferred (the paper could not be saved, BG21).",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-biggest-grows-best",
+     "text": "The biggest plant, the one with the biggest leaves, is the best plant and grows best wherever it is put (our wording)",
+     "context": "Pages a1p2, a1p3, a2p1. MN-06: not reported in the sources read, and none is grade 4; for this curriculum's students: no student evidence yet",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-more-is-better",
+     "text": "More of a good thing is better for every plant: the more light or water it gets, the better it grows (our wording)",
+     "context": "Pages a1p2, a1p3, a5p1. not reported in anything read; for this curriculum's students: no student evidence yet",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-individual-changes-to-fit",
+     "text": "A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the place, because it needs to (our wording)",
+     "context": "Pages a2p2, a3p2, a5p1, a5p2, a8p1, a8p2, a9p2. MN-02: 47% of 42 high-school and college students gave an everyone-changes pattern (Shtulman 2006, as the entry reports…",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-alive-means-right-place",
+     "text": "If a plant stays alive somewhere, that place gives it all it needs, so it will flower there too (our wording)",
+     "context": "Pages a1p1, a1p2, a1p3, a5p1. not reported in anything read; for this curriculum's students: no student evidence yet",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-one-kind-all-same",
+     "text": "All the plants of one kind, or all the young of one plant, are the same as each other (our wording)",
+     "context": "Pages a2p2, a3p2, a5p2, a7p1. for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-young-get-what-they-need",
+     "text": "Young plants come with the build they need for the place where they grow; a difference from the parent appears because it is needed (our wording)",
+     "context": "Pages a2p2, a3p2, a4p1, a4p2. for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-one-meal-lasts",
+     "text": "Once an animal has eaten it stays fed; hunger is not something that keeps coming back (our wording)",
+     "context": "Pages a6p1, a6p2. ",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-animals-share-fairly",
+     "text": "Animals of one kind share their food and leave enough for each other, so none of them goes short (our wording)",
+     "context": "Pages a6p2. ",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-biggest-eats-all",
+     "text": "The biggest animal is the best off: it can eat whatever the smaller ones eat and more (our wording)",
+     "context": "Pages a7p2. ",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-looks-do-not-matter",
+     "text": "How an animal looks, such as the color of its fur, makes no difference to whether it is caught and eaten (our wording)",
+     "context": "Pages a9p1. ",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-field-keeps-balance",
+     "text": "The living things of a field keep themselves in balance: hunters take just enough, and no kind dies out (our wording)",
+     "context": "Pages a9p2, a10p1, a10p2. ",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-01",
+     "text": "K-LP-E-C2 requires K-LP-E-C1",
+     "context": "a place can only give or fail to give what a living thing needs (C1)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-02",
+     "text": "K-LP-E-C3 requires K-LP-E-C2",
+     "context": "different kinds needing different things presupposes that places differ and a living thing does well only where its needs are met (C2)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-03",
+     "text": "K-LP-E-C4 requires K-LP-E-C3",
+     "context": "a hidden feature deciding where a plant lives is a case of kinds needing different things (C3)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-04",
+     "text": "K-LP-E-C6 requires K-LP-E-C5",
+     "context": "young being like their parents presupposes that living things have young (C5)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-05",
+     "text": "K-LP-E-C7 requires K-LP-E-C6",
+     "context": "a few young differing a little is stated against the rule that young are mostly like their parents (C6)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-06",
+     "text": "K-LP-E-C9 requires K-LP-E-C7",
+     "context": "the mix of builds can shift only if builds differ within the group (C7)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-07",
+     "text": "K-LP-E-C9 requires K-LP-E-C8",
+     "context": "the group changing over generations is told apart from one individual changing (C8)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-08",
+     "text": "K-LP-E-C9 requires K-LP-E-C5",
+     "context": "those that fit leaving more young presupposes the life cycle (C5)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-09",
+     "text": "K-LP-E-C10 requires K-LP-E-C9",
+     "context": "keeping up with a slow change is the shift of C9 happening fast enough",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-10",
+     "text": "K-LP-E-C12 requires K-LP-E-C3",
+     "context": "which variety does well depending on the place builds on kinds needing different things (C3)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-11",
+     "text": "K-LP-E-C12 requires K-LP-E-C7",
+     "context": "varieties within a kind presuppose that living things of one kind differ (C7)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-12",
+     "text": "K-LP-E-C13 requires K-LP-E-C12",
+     "context": "a change passing from water to grass to rabbits chains two dependences of the kind C12 names",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-13",
+     "text": "K-LP-E-C14 requires K-LP-E-C7",
+     "context": "one colour being caught less presupposes animals of one kind that differ (C7)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-14",
+     "text": "K-LP-E-C14 requires K-LP-E-C9",
+     "context": "more of the hard-to-see animals being left to have young is a case of C9",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-15",
+     "text": "K-LP-E-C15 requires K-LP-E-C11",
+     "context": "kinds depending on each other builds on animals needing food and sharing it (C11)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-16",
+     "text": "K-LP-E-C11 requires K-LP-E-C1",
+     "context": "dying without food is a case of the needs of C1",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-17",
+     "text": "K-LP-E-R1 requires K-LP-E-P2",
+     "context": "a pattern to predict from is found by counting many (P2)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "KE-E-18",
+     "text": "K-LP-E-R1 requires K-LP-E-P1",
+     "context": "a pattern can be trusted when one thing was changed at a time (P1)",
+     "flag": null,
+     "recommend": "approve"
+    },
+    {
+     "id": "LESSON-pages",
+     "text": "Accept the lesson file's 21 page entries (each page's inquiry type and reason, learning points and background).",
+     "context": "docs/pedagogy/store/authored/lesson-evolution-readiness.json pages. Teacher-side and pipeline data; no student reads them.",
+     "flag": null,
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "decisions",
+   "title": "Decisions the completion notes leave to you",
+   "what": "Yes or no. Each one changes what is built or how an approval above is applied.",
+   "member": null,
+   "rows": [
+    {
+     "id": "DEC-record-sheet",
+     "text": "May the applying session record your answers on this page as the sheet that approves each row (a file under docs/completion/ that names every approved row as 'row <id>:'), for every section, not only wording?",
+     "context": "Plan 026 set this rule for wording rows only (docs/completion/026-OWNER-ANSWERS-2026-12-10.md, your answer 'a; yes'). Statements, triads, claims and questions have their own approval fields (APPLY.md says which).",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-guards",
+     "text": "May the applying session change the plan 023 D3 guards (the scripts and tests that refuse any approved Evolution Readiness row) so approved rows pass?",
+     "context": "Plan 026 asked you this for wording alone, because the guards were your D3 rule. Approving statements, triads, questions and the rest needs the same kind of edit in those scripts and tests; APPLY.md names them.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-in-the-model",
+     "text": "Scope statements whose truth holds only in the model with 'In the model' / 'In this model' / 'in this field' (ST-E-010, 024, 036, 037, 038, 045 and PROP-E-R1, wording in their rows)?",
+     "context": "Real hares molt, real roots grow toward water, real trees live through winter, and real rabbits are not fussy about grass size. Wildfire has the precedent 'Every kind of vegetation in the model can burn.' Left as they are: ST-E-013, 016, 017, 026 (leaf and root size there means the seed pack's size, which the student sets). Say no to keep every statement as it is.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-bg9",
+     "text": "Keep claims the model settles with a faked mechanism (BG9): ST-E-028, 042, 043, 045, 046, 047, each flagged model-mechanism-differs?",
+     "context": "The faked mechanisms: the hawk catches a white rabbit on a coin flip (a9p1); the steered rabbit's death is scripted (a6p1); the model adds brown rabbits itself (a9p2); hidden population controls (a10p1). The real science is right for 028, 042, 043, 046. 045 and 047 are flagged in their rows. GAP-E-03 is the same question.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-run-over",
+     "text": "Count a run as over when the student pauses it, the model stops it, or the student resets it, so the statement card can come after a pause (BG28, BG43)?",
+     "context": "The situations reader counts a pause as closing a run; the live statement card waits for 'run completed'. On 14 of 24 recorded streams the reader's first card comes before any completed run, so the browser test presses Pause, then Reset. Yes keeps the reader's rule, and the card's rule must then be made to match (a code change). No means the card comes only after Reset or the model's own stop.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-drafts-guards",
+     "text": "When the questions and the page tours are approved, remove their drafts=1-only guards so they show without drafts=1 (BG40, BG44)?",
+     "context": "index.ts erQuestionsShownAt / ER_QUESTIONS_SHOWN and sims/evolution-readiness/scripts.ts hold them back today, because features/question.ts and features/tour-mount.ts do not read a curriculum's drafts list. Approval without removing these guards changes nothing a student sees.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-bg39",
+     "text": "Fix the question key mismatch so each context deck can end on its approved central question: allow the one-line edit to apps/activity/src/evidence/question.ts (accept i1 to i4 as question activities) and remove the a101 to a104 mapping (BG39)?",
+     "context": "Found while writing APPLY.md: features/context.ts resolveDeck looks up a deck's question by activity 'i1' to 'i4', but the questions member's rows carry 'a101' to 'a104' (curricula/evolution-readiness/index.ts ER_QUESTIONS_MEMBER). So no Evolution Readiness deck ever ends on its question, approved or not. Saying no leaves that, unless the applying session maps the deck keys to a101 to a104 inside the curriculum's own files (no shared edit), which also works.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-sign-wordings",
+     "text": "Keep the five sign wordings SW-E-030, 035, 036, 039, 043 rather than capturing the capitals G, E, L, B in a browser so the card wordings can be measured (BG42)?",
+     "context": "They exist only because the sign fit check has no width for those capitals. Each says the same as its statement, with the words in another order.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-prop-e-r1",
+     "text": "Enter PROP-E-R1 as a new statement now (ST-E-051, with a claim record, a reveal entry and pages), so triad TR-E-07 can be posed?",
+     "context": "TR-E-07 is the only triad on the life cycle (LP-E-C5), and nothing else in the bank is a rival of ST-E-010. Entering it is new authoring: about six stores and a reviewed statement. Recommended: not today. TR-E-07 stays refused by the poser and harms nothing. Its wording is in row PROP-E-R1 for later.",
+     "flag": null,
+     "recommend": "no",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-text-only-decks",
+     "text": "If the slide pictures are not ready, ship the five context decks text-only?",
+     "context": "All 16 slides have picture null. Without drafts=1 the '[needs picture]' placeholder is hidden (features/context.ts slideEl), so a student sees title and sentences only. Each deck's last card ('Our question') shows only once its central question is approved (features/context.ts resolveDeck), and even then only after the key mismatch of DEC-bg39 is fixed.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-state-layer",
+     "text": "Approve the claims although no reader yet computes the 14 that depend on population or trait mix (BG27, GAP-E-04)?",
+     "context": "Since 2026-12-10 the facts fold reads live model state (branch er-facts-state, not merged), but no claim reader uses it yet: ST-E-010, 012, 018, 020, 022, 023, 024, 030, 031, 035, 039, 040, 046 and 049 cannot be shown as seen in a student's runs until a reader is built. The words and truths do not depend on this.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-foxes",
+     "text": "Accept that no claim has foxes as a cause, so on a10p2 choosing the 'foxes' chip poses no fox claim first (EC9's failed line, BG43)?",
+     "context": "a10p1's model has no foxes; a10p2's does. Taking a kind away ('removed') does pose ST-E-049 first. A fox claim would be new authoring.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-reading-bar",
+     "text": "Keep grade 4 as the reader and the bar (at most 25 words and 118 characters; mean index at most 4.74) (BG5; 023-PLANNING question 3)?",
+     "context": "Every statement, question and wording row meets it (agent review; pedagogy-reading.mjs). Words such as species, offspring, extinct, environment, population, trait, predator, prey, evolve and adapt are kept out of our words.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-bg8",
+     "text": "Keep the rule that our words never say one plant or animal 'evolves' or 'adapts', while the model's own messages (which say 'the plants could evolve') stay word for word (BG8)?",
+     "context": "The models' message strings are upstream's and are not changed (plan 023 section 4).",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "DEC-learning-basis",
+     "text": "Accept the learning points as our reading of the paper (basis 'inferred'; the paper's text could not be saved, BG21), and leave out the project's offline classroom activities (BG11)?",
+     "context": "Once someone saves the paper's text, the learning points can be rebased word for word.",
+     "flag": null,
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

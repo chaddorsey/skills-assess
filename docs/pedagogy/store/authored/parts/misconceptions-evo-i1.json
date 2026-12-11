@@ -15,15 +15,14 @@
    "locator": "MN-06 Claim (fitness read as size, strength or health)",
    "prevalence": "MN-06: not reported in the sources read, and none is grade 4; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a2p1"
+    "lesson:E:a1p4",
+    "lesson:E:a2p2"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a1p2 or a1p3, plant the seed pack with the biggest leaves (leaf size 9) in all five boxes and press play: it flowers only in the box with the least light and dies in the three brightest. On a1p3 press \"Make graph\" and compare its bar with the other two packs' bars, box by box."
+     "experiment": "On a1p4, plant the seed pack with the biggest leaves (leaf size 9) in all five boxes and press play: it flowers only in the box with the least light and dies in the three brightest. On a1p4 press \"Make graph\" and compare its bar with the other two packs' bars, box by box."
     }
    ]
   },
@@ -34,19 +33,18 @@
    "module": "evolution-readiness",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "locator": "section 1a (a1p1 to a1p3, a5p1)",
+   "locator": "section 1a (a1p3 to a1p4, a5p2)",
    "inferred_from": "what five boxes ordered from most to least light (or water) invite a child to expect; no entry of natural-selection.md or inheritance.md states it (the nearest, MN-06, is about the organism, not the place)",
    "prevalence": "not reported in anything read; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a5p1"
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a1p2 or a1p3, plant all three seed packs in the box with the most light: one pack flowers, one wilts and one dies. On a5p1, plant all three in the wettest box, then use the carry tool to move a wilted plant toward the driest box and watch it get well."
+     "experiment": "On a1p4, plant all three seed packs in the box with the most light: one pack flowers, one wilts and one dies. On a5p2, plant all three in the wettest box, then use the carry tool to move a wilted plant toward the driest box and watch it get well."
     }
    ]
   },
@@ -65,14 +63,14 @@
    "locator": "MN-02 Claim (individuals change within a lifetime); MN-01 Claim (change because of need); MN-03 Claim (a change gained in life)",
    "prevalence": "MN-02: 47% of 42 high-school and college students gave an everyone-changes pattern (Shtulman 2006, as the entry reports it); not grade 4; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a5p1",
-    "lesson:E:a5p2"
+    "lesson:E:a5p2",
+    "lesson:E:a5p4"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a5p1, plant a seed in a box where it wilts; read its root size with the information tool; wait, and read it again; carry it to another box and read it once more. The root size is the same each time; only its health changes."
+     "experiment": "On a5p2, plant a seed in a box where it wilts; read its root size with the information tool; wait, and read it again; carry it to another box and read it once more. The root size is the same each time; only its health changes."
     }
    ]
   },
@@ -83,20 +81,19 @@
    "module": "evolution-readiness",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "locator": "section 1a (a1p1 to a1p3, a5p1)",
+   "locator": "section 1a (a1p3 to a1p4, a5p2)",
    "inferred_from": "the model's three outcomes for a plant (flowers in its own box; alive, wilted and without flowers in the next box; dead farther away: the three rules of upstream interactives/environments/sunlight-flowerboxes.coffee and water-flowerboxes.coffee), where a child's two outcomes are alive and dead; no entry of natural-selection.md or inheritance.md states it",
    "prevalence": "not reported in anything read; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
     "lesson:E:a1p3",
-    "lesson:E:a5p1"
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a1p1, plant seeds in the brightest box and in the box next to it and press play: both sets stay alive, and only the first makes flowers; the second is wilted. On a5p1 the same holds for a box next to the right one, and the bar chart counts only the plants with flowers."
+     "experiment": "On a1p3, plant seeds in the brightest box and in the box next to it and press play: both sets stay alive, and only the first makes flowers; the second is wilted. On a5p2 the same holds for a box next to the right one, and the bar chart counts only the plants with flowers."
     }
    ]
   }

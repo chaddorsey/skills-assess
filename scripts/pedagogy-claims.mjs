@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
 import { constBody, arrayStrings, exportedConstBody } from './pedagogy/ts-tables.mjs';
 import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+import { evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: the owner's mark (evo guards)
 
 export const SIMS = {
   'wildfire-model': {
@@ -565,14 +566,18 @@ export function checkEvoClaims(doc, ctx) {
         }
       }
     } else if (r.counterpart !== null) e(`${id} is on a knowledge node; counterpart must be null`);
-    if (r.reviewed_by_owner !== false) e(`${id} reviewed_by_owner is not false`);
+    // Plan 028, unit AP (G-CL; the owner's DEC-guards yes, 2026-12-10): a record may be reviewed by the owner when it
+    // carries the owner's mark (evoOwnerMarked; approvedBy names docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md). The
+    // file stays PROPOSED with reviewed_by_owner false: the marks are per item. Old value: reviewed_by_owner false on
+    // every record.
+    if (r.reviewed_by_owner !== false && !(r.reviewed_by_owner === true && evoOwnerMarked(r))) e(`${id} reviewed_by_owner is not false, nor true with the owner's mark`);
   }
   for (const a of about) {
     const u = ctx.claimKinds.unclassified[a.id];
     if (!u) e(`${a.id} is an about entry with no claim-kinds.json unclassified entry`);
     else if (a.about !== u.about) e(`${a.id} about "${a.about}" differs from claim-kinds.json (${u.about})`);
     if (ctx.claimKinds.classified[a.id]) e(`${a.id} is an about entry but claim-kinds.json classifies it`);
-    if (a.reviewed_by_owner !== false) e(`${a.id} reviewed_by_owner is not false`);
+    if (a.reviewed_by_owner !== false && !(a.reviewed_by_owner === true && evoOwnerMarked(a))) e(`${a.id} reviewed_by_owner is not false, nor true with the owner's mark`);
   }
   for (const s of strings(doc)) for (const w of FORBIDDEN) if (new RegExp(`\\b${w}\\b`, 'i').test(s)) e(`forbidden word "${w}" in "${s.slice(0, 60)}"`);
   return errs;

@@ -30,7 +30,7 @@ import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
-import { mountClaimDock } from "./features/claim-dock";
+import { frameContentBox, mountClaimDock } from "./features/claim-dock";
 import { mountClaimTest } from "./features/claim-test";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
@@ -419,7 +419,11 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     // just right of the notebook, at the top of the simulation, under the central question, with sparkles
     // (features/claim-dock.ts). Without the notebook it returns null and the card stays in the column. Debug:
     // __hazbot.claimDock.
-    if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug });
+    // Plan 028, unit FX: on a simulation whose layout names its content box (`dockContent`: Evolution Readiness only), the
+    // dock keeps off that box; every other simulation passes nothing and is placed as before.
+    const dockContent = (adapter.layout as { readonly dockContent?: unknown }).dockContent;
+    const contentOpts = typeof dockContent === "string" ? { content: () => frameContentBox(frame, dockContent), contentFrame: frame } : {};
+    if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug, ...contentOpts });
     // Plan 021, unit OX9: "Test this" on an answered statement card, opening a new "I think" card in "My claims", only
     // with the claim cards mounted and the W-CT words shown here (all draft: drafts=1); otherwise nothing changes
     // (features/claim-test.ts). Debug: __hazbot.claimTest, __hazbot.claimTestRefused.

@@ -117,6 +117,7 @@ export const STATEMENT_CLAIM_KINDS: Readonly<Record<string, StatementClaimKind>>
   "ST-E-048": { claim: "condition" },
   "ST-E-049": { claim: "effect" },
   "ST-E-050": { about: "procedure" },
+  "ST-E-051": { claim: "mechanism" },
   "ST-F-001": { claim: "effect" },
   "ST-F-002": { claim: "effect" },
   "ST-F-003": { about: "representation" },

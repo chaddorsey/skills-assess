@@ -1,4 +1,4 @@
-# Model rules — `five-sunlight-three-plants` (page a1p2, activity 1) — PROVISIONAL
+# Model rules — `five-sunlight-three-plants` (no real page: was provisional a1p2, dropped by plan 028 RN; activity 1) — PROVISIONAL
 
 What the pinned model source says this incarnation does, with the lines quoted. Written by EC1 of plan 023 as a truth source for claims (plan 023 D16). The page-to-activity mapping is PROVISIONAL (`../../curriculum-provisional.json`); the quotations are not: each fenced block below is checked, byte for byte per line, against `upstream/evolution-readiness/` by `scripts/er-curriculum-reconcile.test.mjs`.
 

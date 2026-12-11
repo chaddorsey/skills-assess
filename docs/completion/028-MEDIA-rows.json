@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "id": "W-CX-i1-1-alt",
+      "text": "Left: five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom. Right: a photo of a large greenhouse full of yellow flowers.",
+      "context": "DRAFT, an edit of the approved alt text (PIC-i1-1), for slide i1-1 'The greenhouse' if the model still and the photo PH-i1-1-1 (USDA, public domain; /context/evolution-readiness/i1-1-photo.jpg) are shown side by side. NOT in the wording store: the photo is not wired, because ContextPicture has one `source` per picture (docs/completion/028-MEDIA.md section 4). Preview: docs/completion/028-MEDIA-shots/preview-unwired/a1p1-i1-1.png"
+    },
+    {
+      "id": "W-CX-i3-1-alt",
+      "text": "Left: a white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph. Right: a photo of a young wild rabbit sitting in grass.",
+      "context": "DRAFT, an edit of the approved alt text (PIC-i3-1), for slide i3-1 'A rabbit in a field' with the photo PH-i3-1-1 (Mara Koenig, USFWS, public domain; /context/evolution-readiness/i3-1-photo.jpg). Not wired (028-MEDIA.md section 4). Preview: docs/completion/028-MEDIA-shots/preview-unwired/a6p1-i3-1.png"
+    },
+    {
+      "id": "W-CX-i3-3-alt",
+      "text": "Left: a hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits. Right: a photo of a red-tailed hawk flying in a blue sky.",
+      "context": "DRAFT, an edit of the approved alt text (PIC-i3-3), for slide i3-3 'More to come' with the photo PH-i3-3-1 (Dana Shellhorn, USFWS, public domain; cropped to the hawk; /context/evolution-readiness/i3-3-photo.jpg). Not wired (028-MEDIA.md section 4). Preview: docs/completion/028-MEDIA-shots/preview-unwired/a6p1-i3-3.png"
+    },
+    {
+      "id": "W-CX-i4-1-alt",
+      "text": "Left: a field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains. Right: a photo of white wildflowers in a meadow below a snowy mountain.",
+      "context": "DRAFT, an edit of the approved alt text (PIC-i4-1), for slide i4-1 'Places change' with the photo PH-i4-1-2 (NPS, Mount Rainier, public domain; cropped from portrait to 4:3; /context/evolution-readiness/i4-1-photo.jpg). Not wired (028-MEDIA.md section 4). Preview: docs/completion/028-MEDIA-shots/preview-unwired/a4p1-i4-1.png"
+    },
+    {
+      "id": "W-CX-i4-2-alt",
+      "text": "Left: a field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them. Right: a photo of a beaver dam of sticks holding back a pond.",
+      "context": "DRAFT, an edit of the approved alt text (PIC-i4-2), for slide i4-2 'You make the change' with the photo PH-i4-2-1 (Courtney Celley, USFWS, public domain; /context/evolution-readiness/i4-2-photo.jpg). Not wired (028-MEDIA.md section 4). Preview: docs/completion/028-MEDIA-shots/preview-unwired/a4p1-i4-2.png"
+    }
+  ]
+}

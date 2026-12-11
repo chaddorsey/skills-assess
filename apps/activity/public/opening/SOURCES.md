@@ -28,6 +28,34 @@ Shot 4 is aerial wide of flooded farmland and buildings (flood extent). No reced
 
 No crops, no logos or text were seen in any shot. Shot 4: wide aerial of an ash-covered, burned residential area at sunset; no people, no damage-victim imagery. Part of the source video shows a Guard crew member's sleeve at frame edge, but not in the used ranges (checked frame by frame at 2 fps). The Palisades fire killed people and destroyed thousands of structures; the shot is distant and non-graphic, but the reviewer should decide whether the event is acceptable.
 
+## evo-opening.mp4 (1280x720, 14.50 s)
+
+Plan 028, unit MEDIA (`docs/completion/028-MEDIA.md`). The four clips the owner approved for download on 2026-12-10
+(review page rows `DL-OPV-1`, `DL-OPV-3`, `DL-OPV-5`, `DL-OPV-7`; `docs/pedagogy/review/answers-2026-12-10-evo/responses.json`).
+Each was fetched anonymously from Wikimedia Commons on 2026-12-11 (UTC), with a generic User-Agent, into its own empty
+folder outside the repository; the originals are not committed. Each licence below was read on the Commons file page
+at download time (the page's own sentence, quoted). In/out times were chosen by looking at frames of each clip; the
+candidates file's guesses (`docs/completion/028-OP-candidates.json`) were not used.
+
+Exact commands: `scripts/build_evo.sh <downloads> <out>` (this folder; it checks each original's sha1). Captions: Museo
+Sans 700 (`/Library/Fonts/MuseoSans_700.otf`), 41 px, white on black at 55 %, 20 px box border, centred, box bottom 42 px
+above the frame's edge, 0.3 s fades; times 0.333-4.733, 5.067-9.467, 9.833-14.233 s, all measured on
+`wildfire-opening.mp4` (its caption box reproduced to the pixel). Encode as wildfire's (read from its x264 header):
+H.264 High, yuv420p, 30 fps, preset slow, crf 21, faststart, no audio. Poster: the uncaptioned frame at 0.2 s (shot 1).
+
+| # | In/out used | Title | Author / agency | Date, place (as stated) | Source page | Direct file | Bytes, sha1 of the download | Licence as stated |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 16.5-20.0 s (a bee working a cactus flower; before 10.0 s the source is a wide desert shot with no animal in view) | Grand Canyon National Park: B-roll Video - Cactus Flowers & Pollinators | Grand Canyon NPS | "Photographed on April 20, 2013 on the Tonto Platform in Grand Canyon National Park" (description; the Flickr date field says 21 April 2013) | https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park-_B-roll_Video_-_Cactus_Flowers_%26_Pollinators_(8668453787).webm | https://upload.wikimedia.org/wikipedia/commons/8/80/Grand_Canyon_National_Park-_B-roll_Video_-_Cactus_Flowers_%26_Pollinators_%288668453787%29.webm | 28,232,964; `3f56840c8ec29d980807c60a8108415bf447e8bb` | "This file is licensed under the Creative Commons Attribution 2.0 Generic license." plus "This image or media file contains material based on a work of a National Park Service employee, created as part of that person's official duties." Attribute: Grand Canyon NPS, CC BY 2.0 |
+| 2 | 64.0-68.0 s (two ptarmigans still on the snow; one fixed camera) | Rock Ptarmigans Iceland Snaefellsnes 2012 | Boaworm (own work) | 19 April 2012; Snaefellsnes, Iceland | https://commons.wikimedia.org/wiki/File:Rock_Ptarmigans_Iceland_Snaefellsnes_2012.ogv | https://upload.wikimedia.org/wikipedia/commons/2/2f/Rock_Ptarmigans_Iceland_Snaefellsnes_2012.ogv | 77,443,650; `54e58e04b5431484c9bcb2cdb72911a6f0a830b0` | "I, the copyright holder of this work, release this work into the public domain." |
+| 3 | 46.0-49.5 s (the close pika shot; 0-3 s of the source is the NPS arrowhead title card, not used) | Mountain Moment: Call of the Pika | Mount Rainier National Park (NPS), via YouTube | 24 August 2019; Mount Rainier National Park | https://commons.wikimedia.org/wiki/File:Mountain_Moment-_Call_of_the_Pika.webm | https://upload.wikimedia.org/wikipedia/commons/1/15/Mountain_Moment-_Call_of_the_Pika.webm | 9,042,408; `05bb0fd8cc0174bce1f63aa067c45538f4931c33` | "This file is licensed under the Creative Commons Attribution 3.0 Unported license." plus the NPS-employee public-domain sentence as in shot 1; licence review "reviewed on 20 August 2024 by reviewer Speravir". Attribute: Mount Rainier National Park, CC BY 3.0 |
+| 4 | 5.9-9.4 s (the bee lands on the flower spike; hand-held, the camera follows it) | Bumblebee on flowers | Роман Рябенко (own work) | 8 July 2016; "Bumblebee on flowers in Ukraine" | https://commons.wikimedia.org/wiki/File:Bumblebee_on_flowers.webm | https://upload.wikimedia.org/wikipedia/commons/0/04/Bumblebee_on_flowers.webm | 2,805,838; `bcd84650efe1f3ecf22b37590bf7ffb094711202` | "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication" |
+
+Output: `evo-opening.mp4` 4,345,674 bytes, sha1 `a400fb7d168ccd6a080abfca9119f4a017425ed0` (435 frames, 2.40 Mbit/s;
+wildfire's same settings give 1.83 Mbit/s on its footage); `evo-opening.jpg` 1280x720, sha1
+`cd52b68717c25ace3409788d74cb08080caa11cb`. No logo, title card, text or person's face is in any used range (one frame a
+second of the final clip looked at). Approved but not used in the clip: none. Not approved, not fetched: OPV-2, OPV-4,
+OPV-6, OPV-8.
+
 ## Considered and rejected
 
 - Das Goat Fire aftermath (USDA, Texas, 2022; former wildfire shot 4): replaced at the reviewer's request (trucks on a road, no homes or people). Public domain; still usable.

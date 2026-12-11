@@ -134,6 +134,10 @@ export const SAVED_RUNS_WORDS = {
   finished: "Finished run",
   stoppedEarly: "Stopped early",
   running: "Still running",
+  // Plan 028, unit FX (the owner's D-paused-card = "Paused", 2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md):
+  // a paused run's card on a simulation whose card member says a paused run is closed (SimRunCard `pausedIsClosed`:
+  // Evolution Readiness only). Every other simulation's paused run keeps "Still running" (its run stays open).
+  paused: "Paused",
   moment: "Moment",
   pictureAlt: "The simulation as it was saved",
   noPicture: "Picture unavailable",
@@ -266,6 +270,8 @@ export interface CardContext {
   readonly loadSeq: number;
   // The run open in this load (running or paused), or null.
   readonly liveStartedSeq: number | null;
+  // Plan 028, unit FX: whether that live run is paused now. Absent: false (the card reads as before).
+  readonly livePaused?: boolean;
   readonly pageLabel: (page: string | null) => string;
   // A clock time for a run with no completed ordinal ("10:42").
   readonly timeOf: (at: number) => string;
@@ -322,7 +328,10 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   const status: CardStatus = end?.kind === "completed" ? "finished" : end?.kind === "open" && live ? "running" : "stopped-early";
   const endOutcome = out && end && end.kind !== "open" ? out.read(end.endData) : null;
   const outcome = endOutcome ?? (out && hasState ? out.read(state) : null);
-  const kindLabel = status === "finished" ? SAVED_RUNS_WORDS.finished : status === "running" ? SAVED_RUNS_WORDS.running : SAVED_RUNS_WORDS.stoppedEarly;
+  // Plan 028, unit FX (D-paused-card): a live paused run on a simulation whose paused run is closed reads "Paused"
+  // (was: "Still running" for every simulation). The status stays "running": no outcome line, no graph, as before.
+  const runningLabel = c.livePaused === true && member?.card.pausedIsClosed === true ? SAVED_RUNS_WORDS.paused : SAVED_RUNS_WORDS.running;
+  const kindLabel = status === "finished" ? SAVED_RUNS_WORDS.finished : status === "running" ? runningLabel : SAVED_RUNS_WORDS.stoppedEarly;
   return {
     ...base,
     status,
@@ -633,7 +642,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const liveStartedSeq = (s: Source | null = own): number | null => (s && (s.phase.current.phase === "running" || s.phase.current.phase === "paused") ? s.phase.current.startedSeq : null);
   // L6c: an item's card reads "still running" by its own frame's source.
-  const cardContext = (saved?: SavedEntry): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(saved ? sourceOfItem(saved) : own), pageLabel, timeOf, sim: ctx.sim });
+  // Plan 028, unit FX: and whether that source's run is paused now (a card member with `pausedIsClosed` reads "Paused").
+  const cardContext = (saved?: SavedEntry): CardContext => {
+    const src = saved ? sourceOfItem(saved) : own;
+    return { loadSeq, liveStartedSeq: liveStartedSeq(src), livePaused: src?.phase.current.phase === "paused", pageLabel, timeOf, sim: ctx.sim };
+  };
 
   // ---- cards, keyed by item; an open card stays open across renders
   const shown = new Map<string, { li: HTMLLIElement; key: string }>();

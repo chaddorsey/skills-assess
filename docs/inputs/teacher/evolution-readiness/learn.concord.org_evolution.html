@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang='en' prefix='og: http://ogp.me/ns#' xml:lang='en' xmlns='http://www.w3.org/1999/xhtml'>
+<head>
+<script>var _rollbarConfig = {"accessToken":"0e77389c6d874d3c8dc27e2a1dce57b0","captureUncaught":true,"payload":{"environment":"production"}};</script>
+<script>!function(r){var e={};function o(n){if(e[n])return e[n].exports;var t=e[n]={i:n,l:!1,exports:{}};return r[n].call(t.exports,t,t.exports,o),t.l=!0,t.exports}o.m=r,o.c=e,o.d=function(r,e,n){o.o(r,e)||Object.defineProperty(r,e,{enumerable:!0,get:n})},o.r=function(r){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(r,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(r,"__esModule",{value:!0})},o.t=function(r,e){if(1&e&&(r=o(r)),8&e)return r;if(4&e&&"object"==typeof r&&r&&r.__esModule)return r;var n=Object.create(null);if(o.r(n),Object.defineProperty(n,"default",{enumerable:!0,value:r}),2&e&&"string"!=typeof r)for(var t in r)o.d(n,t,function(e){return r[e]}.bind(null,t));return n},o.n=function(r){var e=r&&r.__esModule?function(){return r.default}:function(){return r};return o.d(e,"a",e),e},o.o=function(r,e){return Object.prototype.hasOwnProperty.call(r,e)},o.p="",o(o.s=0)}([function(r,e,o){"use strict";var n=o(1),t=o(5);_rollbarConfig=_rollbarConfig||{},_rollbarConfig.rollbarJsUrl=_rollbarConfig.rollbarJsUrl||"https://cdn.rollbar.com/rollbarjs/refs/tags/v2.26.1/rollbar.min.js",_rollbarConfig.async=void 0===_rollbarConfig.async||_rollbarConfig.async;var a=n.setupShim(window,_rollbarConfig),l=t(_rollbarConfig);window.rollbar=n.Rollbar,a.loadFull(window,document,!_rollbarConfig.async,_rollbarConfig,l)},function(r,e,o){"use strict";var n=o(2),t=o(3);function a(r){return function(){try{return r.apply(this,arguments)}catch(r){try{console.error("[Rollbar]: Internal error",r)}catch(r){}}}}var l=0;function i(r,e){this.options=r,this._rollbarOldOnError=null;var o=l++;this.shimId=function(){return o},"undefined"!=typeof window&&window._rollbarShims&&(window._rollbarShims[o]={handler:e,messages:[]})}var s=o(4),d=function(r,e){return new i(r,e)},c=function(r){return new s(d,r)};function u(r){return a((function(){var e=this,o=Array.prototype.slice.call(arguments,0),n={shim:e,method:r,args:o,ts:new Date};window._rollbarShims[this.shimId()].messages.push(n)}))}i.prototype.loadFull=function(r,e,o,n,t){var l=!1,i=e.createElement("script"),s=e.getElementsByTagName("script")[0],d=s.parentNode;i.crossOrigin="",i.src=n.rollbarJsUrl,o||(i.async=!0),i.onload=i.onreadystatechange=a((function(){if(!(l||this.readyState&&"loaded"!==this.readyState&&"complete"!==this.readyState)){i.onload=i.onreadystatechange=null;try{d.removeChild(i)}catch(r){}l=!0,function(){var e;if(void 0===r._rollbarDidLoad){e=new Error("rollbar.js did not load");for(var o,n,a,l,i=0;o=r._rollbarShims[i++];)for(o=o.messages||[];n=o.shift();)for(a=n.args||[],i=0;i<a.length;++i)if("function"==typeof(l=a[i])){l(e);break}}"function"==typeof t&&t(e)}()}})),d.insertBefore(i,s)},i.prototype.wrap=function(r,e,o){try{var n;if(n="function"==typeof e?e:function(){return e||{}},"function"!=typeof r)return r;if(r._isWrap)return r;if(!r._rollbar_wrapped&&(r._rollbar_wrapped=function(){o&&"function"==typeof o&&o.apply(this,arguments);try{return r.apply(this,arguments)}catch(o){var e=o;throw e&&("string"==typeof e&&(e=new String(e)),e._rollbarContext=n()||{},e._rollbarContext._wrappedSource=r.toString(),window._rollbarWrappedError=e),e}},r._rollbar_wrapped._isWrap=!0,r.hasOwnProperty))for(var t in r)r.hasOwnProperty(t)&&(r._rollbar_wrapped[t]=r[t]);return r._rollbar_wrapped}catch(e){return r}};for(var p="log,debug,info,warn,warning,error,critical,global,configure,handleUncaughtException,handleAnonymousErrors,handleUnhandledRejection,captureEvent,captureDomContentLoaded,captureLoad".split(","),f=0;f<p.length;++f)i.prototype[p[f]]=u(p[f]);r.exports={setupShim:function(r,e){if(r){var o=e.globalAlias||"Rollbar";if("object"==typeof r[o])return r[o];r._rollbarShims={},r._rollbarWrappedError=null;var l=new c(e);return a((function(){e.captureUncaught&&(l._rollbarOldOnError=r.onerror,n.captureUncaughtExceptions(r,l,!0),e.wrapGlobalEventHandlers&&t(r,l,!0)),e.captureUnhandledRejections&&n.captureUnhandledRejections(r,l,!0);var a=e.autoInstrument;return!1!==e.enabled&&(void 0===a||!0===a||function(r){return!("object"!=typeof r||void 0!==r.page&&!r.page)}(a))&&r.addEventListener&&(r.addEventListener("load",l.captureLoad.bind(l)),r.addEventListener("DOMContentLoaded",l.captureDomContentLoaded.bind(l))),r[o]=l,l}))()}},Rollbar:c}},function(r,e,o){"use strict";function n(r,e,o,n){r._rollbarWrappedError&&(n[4]||(n[4]=r._rollbarWrappedError),n[5]||(n[5]=r._rollbarWrappedError._rollbarContext),r._rollbarWrappedError=null);var t=e.handleUncaughtException.apply(e,n);o&&o.apply(r,n),"anonymous"===t&&(e.anonymousErrorsPending+=1)}r.exports={captureUncaughtExceptions:function(r,e,o){if(r){var t;if("function"==typeof e._rollbarOldOnError)t=e._rollbarOldOnError;else if(r.onerror){for(t=r.onerror;t._rollbarOldOnError;)t=t._rollbarOldOnError;e._rollbarOldOnError=t}e.handleAnonymousErrors();var a=function(){var o=Array.prototype.slice.call(arguments,0);n(r,e,t,o)};o&&(a._rollbarOldOnError=t),r.onerror=a}},captureUnhandledRejections:function(r,e,o){if(r){"function"==typeof r._rollbarURH&&r._rollbarURH.belongsToShim&&r.removeEventListener("unhandledrejection",r._rollbarURH);var n=function(r){var o,n,t;try{o=r.reason}catch(r){o=void 0}try{n=r.promise}catch(r){n="[unhandledrejection] error getting `promise` from event"}try{t=r.detail,!o&&t&&(o=t.reason,n=t.promise)}catch(r){}o||(o="[unhandledrejection] error getting `reason` from event"),e&&e.handleUnhandledRejection&&e.handleUnhandledRejection(o,n)};n.belongsToShim=o,r._rollbarURH=n,r.addEventListener("unhandledrejection",n)}}}},function(r,e,o){"use strict";function n(r,e,o){if(e.hasOwnProperty&&e.hasOwnProperty("addEventListener")){for(var n=e.addEventListener;n._rollbarOldAdd&&n.belongsToShim;)n=n._rollbarOldAdd;var t=function(e,o,t){n.call(this,e,r.wrap(o),t)};t._rollbarOldAdd=n,t.belongsToShim=o,e.addEventListener=t;for(var a=e.removeEventListener;a._rollbarOldRemove&&a.belongsToShim;)a=a._rollbarOldRemove;var l=function(r,e,o){a.call(this,r,e&&e._rollbar_wrapped||e,o)};l._rollbarOldRemove=a,l.belongsToShim=o,e.removeEventListener=l}}r.exports=function(r,e,o){if(r){var t,a,l="EventTarget,Window,Node,ApplicationCache,AudioTrackList,ChannelMergerNode,CryptoOperation,EventSource,FileReader,HTMLUnknownElement,IDBDatabase,IDBRequest,IDBTransaction,KeyOperation,MediaController,MessagePort,ModalWindow,Notification,SVGElementInstance,Screen,TextTrack,TextTrackCue,TextTrackList,WebSocket,WebSocketWorker,Worker,XMLHttpRequest,XMLHttpRequestEventTarget,XMLHttpRequestUpload".split(",");for(t=0;t<l.length;++t)r[a=l[t]]&&r[a].prototype&&n(e,r[a].prototype,o)}}},function(r,e,o){"use strict";function n(r,e){this.impl=r(e,this),this.options=e,function(r){for(var e=function(r){return function(){var e=Array.prototype.slice.call(arguments,0);if(this.impl[r])return this.impl[r].apply(this.impl,e)}},o="log,debug,info,warn,warning,error,critical,global,configure,handleUncaughtException,handleAnonymousErrors,handleUnhandledRejection,_createItem,wrap,loadFull,shimId,captureEvent,captureDomContentLoaded,captureLoad".split(","),n=0;n<o.length;n++)r[o[n]]=e(o[n])}(n.prototype)}n.prototype._swapAndProcessMessages=function(r,e){var o,n,t;for(this.impl=r(this.options);o=e.shift();)n=o.method,t=o.args,this[n]&&"function"==typeof this[n]&&("captureDomContentLoaded"===n||"captureLoad"===n?this[n].apply(this,[t[0],o.ts]):this[n].apply(this,t));return this},r.exports=n},function(r,e,o){"use strict";r.exports=function(r){return function(e){if(!e&&!window._rollbarInitialized){for(var o,n,t=(r=r||{}).globalAlias||"Rollbar",a=window.rollbar,l=function(r){return new a(r)},i=0;o=window._rollbarShims[i++];)n||(n=o.handler),o.handler._swapAndProcessMessages(l,o.messages);window[t]=n,window._rollbarInitialized=!0}}}}]);</script>
+<meta content='text/xhtml; charset=utf-8' http-equiv='content-type'>
+<title>Elementary Evolution | learn.concord.org</title>
+<meta content='width=device-width, initial-scale=1' name='viewport'>
+<meta content='no' http-equiv='imagetoolbar'>
+<meta content='all' name='distribution'>
+<meta content='all' name='robots'>
+<meta content='document' name='resource-type'>
+<meta content='true' name='MSSmartTagsPreventParsing'>
+<link href='/assets/favicon-7bcb29d2e4d6b9f8773eb4a57fe34022597000a0e0c6a049568675aa870affe5.ico' rel='shortcut icon'>
+<!-- Open graph tags -->
+<meta content='Elementary Evolution' property='og:title'>
+<meta content='&lt;p&gt;A set of 10 activities help elementary and middle school students learn Darwin&amp;rsquo;s model of natural selection using models of interacting organisms and their environments.&lt;/p&gt;' property='og:description'>
+<meta content='https://s3.amazonaws.com/learn-resources/images/stem-resources/icons/ER-Activity10.jpg' property='og:image'>
+<meta content='learn.concord.org' property='og:site_name'>
+<link rel="stylesheet" href="/assets/application-8ab03d51e0d3a7f91984b4de9689487cdd5ce72fab8e9601f1b65a17746d4b89.css" media="screen, presentation" />
+<link rel="stylesheet" href="/assets/print-f04e76ed8c77fe7275d267563dfce211bdc1c18c7bd60f6e4e6dbb723dce9239.css" media="print" />
+<!-- Include museo fonts. -->
+<script src='https://use.typekit.com/juj7nhw.js'></script>
+<script>
+try{Typekit.load({ async: true });}catch(e){}
+</script>
+<script crossorigin='anonymous' src='https://kit.fontawesome.com/32aedade6e.js'></script>
+<!-- Include scripts that are based on rails data and need to be generated dynamically. They cannot be precompiled. -->
+<script>
+  if (typeof Portal === 'undefined') {
+    Portal = {
+      siteName: "learn.concord.org"
+    }
+  }
+  
+  Portal.oauthProviders = [{"name":"schoology","display_name":"Schoology","directPath":"/users/auth/schoology"},{"name":"google","display_name":"Google","directPath":"/users/auth/google"}];
+  Portal.theme = "learn"; // see theme_helper.rb
+  Portal.enewsSubscriptionEnabled = true;
+  Portal.sitewideAlert = ""
+</script>
+<script id='navigationData' type='application/json'>
+{"name":"Anonymous User","help":{"label":"help","url":"/help","id":"/help","type":"LINK","popOut":true},"greeting":"Welcome,","selected_section":"__ROOT__","request_path":"/evolution","links":[{"type":"LINK","sort":-1,"id":"/help","label":"Help","url":"/help","small":true,"iconName":"icon-help","popOut":true}]}
+</script>
+<script>
+  Portal.API_V1 = {
+    FAKE_ID: "999",
+  
+    COUNTRIES: "/api/v1/countries",
+    SECURITY_QUESTIONS: "/api/v1/security_questions",
+    STUDENTS: "/api/v1/students",
+    STUDENT_CHECK_PASSWORD: "/api/v1/students/999/check_password",
+    studentCheckPassword: function (studentId) {
+      return this.STUDENT_CHECK_PASSWORD.replace(this.FAKE_ID, studentId);
+    },
+    STATES: "/api/v1/states",
+    DISTRICTS: "/api/v1/districts",
+    SCHOOLS: "/api/v1/schools",
+  
+    //
+    // Login and email availability.
+    //
+    EMAILS:         "/api/v1/teachers/email_available",
+    LOGINS:         "/api/v1/teachers/login_available",
+  
+    //
+    // Login and name validation.
+    //
+    LOGIN_VALID:    "/api/v1/teachers/login_valid",
+    NAME_VALID:     "/api/v1/teachers/name_valid",
+  
+    CLASSWORD: "/api/v1/students/check_class_word",
+    COLLABORATIONS: "/api/v1/collaborations",
+    AVAILABLE_COLLABORATORS: "/api/v1/collaborations/available_collaborators",
+  
+    //
+    // Materials
+    //
+    MATERIALS_FEATURED: "/api/v1/materials/featured",
+    MATERIALS_OWN: "/api/v1/materials/own",
+    MATERIALS_BIN_COLLECTIONS: "/api/v1/materials_bin/collections",
+    MATERIALS_BIN_UNOFFICIAL_MATERIALS: "/api/v1/materials_bin/unofficial_materials",
+    MATERIALS_BIN_UNOFFICIAL_MATERIALS_AUTHORS: "/api/v1/materials_bin/unofficial_materials_authors",
+  
+    //
+    // Offerings
+    //
+    OFFERING: "/api/v1/offerings/999",
+    offering: function (offeringId) {
+      return this.OFFERING.replace(this.FAKE_ID, offeringId);
+    },
+    OFFERINGS: "/api/v1/offerings",
+  
+    //
+    // Teachers
+    //
+    TEACHERS: "/api/v1/teachers",
+    TEACHER_CLASSES: "/api/v1/teachers/999/classes",
+    teacherClasses: function (teacherId) {
+      return this.TEACHER_CLASSES.replace(this.FAKE_ID, teacherId);
+    },
+  
+    //
+    // Classes
+    //
+    CLASS: "/api/v1/classes/999",
+    class: function (classId) {
+      return this.CLASS.replace(this.FAKE_ID, classId);
+    },
+  
+    //
+    // Favorites
+    //
+    MATERIALS_ADD_FAVORITE:     "/api/v1/materials/add_favorite",
+    MATERIALS_REMOVE_FAVORITE:  "/api/v1/materials/remove_favorite",
+    MATERIALS_GET_FAVORITE:     "/api/v1/materials/get_favorites",
+  
+    SEARCH: "/api/v1/search/search",
+    ASSIGN_MATERIAL_TO_CLASS: "/api/v1/materials/assign_to_class",
+    MATERIAL_UNASSIGNED_CLASSES: "/api/v1/materials/unassigned_clazzes",
+    MATERIAL_SHOW: "/api/v1/materials/show",
+  
+    //
+    // Reporting
+    //
+    // keep old name for now so as to not break older external reports
+  
+    //
+    // Site Notices
+    //
+    SITE_NOTICES_INDEX: "/api/v1/site_notices/index",
+    SITE_NOTICES_NEW: "/api/v1/site_notices/new",
+    SITE_NOTICES_CREATE: "/api/v1/site_notices/create",
+    SITE_NOTICES_EDIT: "/api/v1/site_notices/edit",
+    GET_NOTICES_FOR_USER: "/api/v1/site_notices/get_notices_for_user",
+    SITE_NOTICES_TOGGLE_DISPLAY: "/api/v1/site_notices/toggle_notice_display",
+  
+    //
+    // Permission Forms
+    //
+    PERMISSION_FORMS: "/api/v1/permission_forms",
+    PERMISSION_FORMS_PROJECTS: "/api/v1/permission_forms/projects",
+    PERMISSION_FORMS_SEARCH_TEACHER: "/api/v1/permission_forms/search_teachers",
+    permissionFormsSearchTeacher(name, limit = 50) {
+      return this.PERMISSION_FORMS_SEARCH_TEACHER + "?name=" + name + "&limit=" + limit;
+    },
+    PERMISSION_FORMS_CLASS_PERMISSION_FORMS: "/api/v1/permission_forms/class_permission_forms",
+    permissionFormsClassPermissionForms(classId) {
+      return this.PERMISSION_FORMS_CLASS_PERMISSION_FORMS + "?class_id=" + classId;
+    },
+    PERMISSION_FORMS_BULK_UPDATE: "/api/v1/permission_forms/bulk_update",
+  
+    //
+    // Projects
+    //
+    PROJECTS: "/api/v1/projects",
+  
+    // Navigation
+    // NavigationHelper#get_navigation_json  see app/helpers/navigation_helper.rb
+    getNavigation: function() {
+      return JSON.parse(document.getElementById('navigationData').innerHTML)
+    },
+  
+    // Logging
+    getLogManagerUrl: function () {
+      return "https://logger.concord.org/logs" || "https://logger.concord.org/logs"
+    },
+  
+    // feedback
+    GET_FEEDBACK_METADATA: "/api/v1/students/get_feedback_metadata"
+  };
+</script>
+
+<script>
+  Portal.currentUser = {
+    get isAnonymous() {
+      return "true" === "true";
+    },
+    get isLoggedIn() {
+      return !this.isAnonymous;
+    },
+    get isAdmin() {
+      return "false" === "true";
+    },
+    get isAdminForAnyProject() {
+      return "false" === "true";
+    },
+    get isManager() {
+      return "false" === "true";
+    },
+    get isResearcher() {
+      return "false" === "true";
+    },
+    get isAuthor() {
+      return "false" === "true";
+    },
+    get isTeacher() {
+      // portal_teacher can return nil which is interpolated to "" string.
+      return "false" === "true";
+    },
+    get isStudent() {
+      // portal_student can return nil which is interpolated to "" string.
+      return "false" === "true";
+    },
+    get firstName() {
+      return "Anonymous";
+    },
+    get lastName() {
+      return "User";
+    },
+    get fullName() {
+      return "User, Anonymous";
+    },
+    get homePath() {
+      return "/";
+    },
+    get userId() {
+      return "1";
+    }
+  };
+</script>
+
+
+<script src="/assets/application-d7b1f71a4c473a0efc41419cc460b2674f0fd7c16bf6e03a6a596f32f0bfa6c7.js"></script>
+<!-- add the external css if defined -->
+
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="fcgKJCt7Bw0mU1l12fghEvRxo_UyvKk5qRsISNwFm-o43t1Z6CNBb6rPU4LInEa59KNgC5-J0NL7L0ijyWVBeQ" />
+<!-- shouldn't probably do this here, do it on domloaded elsewhere..: -->
+<script>
+//<![CDATA[
+window.initTinyMCE = function () { tinyMCE.init({
+    theme : 'advanced',
+    mode : 'textareas',
+    plugins : "paste, safari",
+    width : '100%',
+    height : '100%',
+    editor_deselector : "mceNoEditor",
+    auto_resize : true,
+    remove_script_host : false,
+    relative_urls : false,
+    gecko_spellcheck : true,
+    theme_advanced_resizing : true,
+    theme_advanced_resizing_use_cookie : true,
+    theme_advanced_toolbar_location : 'top',
+    theme_advanced_buttons1 : 'bold,italic,underline,|,sup,sub,|,bullist,numlist,|,link,image,|,pastext, pasteword,selectall,|,code',
+    theme_advanced_buttons2 : '',
+    theme_advanced_buttons3 : '',
+    paste_auto_cleanup_on_paste : true,
+    paste_preprocess : function(pl, o) {
+        // Content string containing the HTML from the clipboard
+        // alert(o.content);
+    },
+    paste_postprocess : function(pl, o) {
+        // Content DOM node containing the DOM structure of the clipboard
+        // alert(o.node.innerHTML);
+    },
+    theme_advanced_statusbar_location : 'bottom',
+    convert_newlines_to_brs : false,
+    convert_fonts_to_spans : true,
+    theme_advanced_path : false,
+    valid_elements: '@[id|class|style|title|dir<ltr?rtl|lang|xml::lang|onclick|ondblclick|onmousedown|onmouseup|onmouseover|onmousemove|onmouseout|onkeypress|onkeydown|onkeyup],a[rel|rev|charset|hreflang|tabindex|accesskey|type|name|href|target|title|class|onfocus|onblur],strong/b,em/i,strike,u,#p,-ol[type|compact],-ul[type|compact],-li,br,img[longdesc|usemap|src|border|alt=|title|hspace|vspace|width|height|align],-sub,-sup,-blockquote,-table[border=0|cellspacing|cellpadding|width|frame|rules|height|align|summary|bgcolor|background|bordercolor],-tr[rowspan|width|height|align|valign|bgcolor|background|bordercolor],tbody,thead,tfoot,#td[colspan|rowspan|width|height|align|valign|bgcolor|background|bordercolor|scope],#th[colspan|rowspan|width|height|align|valign|scope],caption,-div,-span,-code,-pre,address,-h1,-h2,-h3,-h4,-h5,-h6,hr[size|noshade],-font[face|size|color],dd,dl,dt,cite,abbr,acronym,del[datetime|cite],ins[datetime|cite],object[classid|width|height|codebase|*],param[name|value|_value],embed[type|width|height|src|*],script[src|type],map[name],area[shape|coords|href|alt|target],bdo,button,col[align|char|charoff|span|valign|width],colgroup[align|char|charoff|span|valign|width],dfn,fieldset,form[action|accept|accept-charset|enctype|method],input[accept|alt|checked|disabled|maxlength|name|readonly|size|src|type|value],kbd,label[for],legend,noscript,optgroup[label|disabled],option[disabled|label|selected|value],q[cite],samp,select[disabled|multiple|name|size],small,textarea[cols|rows|disabled|name|readonly],tt,var,big,iframe[align<bottom?left?middle?right?top|class|frameborder|height|id|longdesc|marginheight|marginwidth|name|scrolling<auto?no?yes|src|width]'
+})};
+window.initTinyMCE();
+
+//]]>
+</script>
+<script>
+//<![CDATA[
+var AUTH_TOKEN = "B5GkeIZrnMhXy39yaPSR1xZWmivDnT9mhs8lyCTRLgNCh3MFRTPaqttXdYV5kPZ8FoRZ1W6oRo3U-2UjMbH0kA";
+//]]>
+</script>
+<script>
+//<![CDATA[
+var container_type = 'Admin::Project';
+//]]>
+</script>
+<!-- PIE needs to be conditionally included for IE. -->
+<!-- The boxed conditional comment below is required. -->
+<!-- Do NOT remove it unless you know what you're doing. -->
+<!--[if lt IE 10]>
+<script src="/assets/pie/PIE-f01344796a150f91f76d3d061a67efad63017eefbcf92d524fdb25c532e93301.js"></script>
+<![endif]-->
+<!-- Google tag (gtag.js) -->
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-MLQR60T0S4'></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  
+  gtag('config', 'G-MLQR60T0S4');
+</script>
+
+<script>
+//<![CDATA[
+jQuery(function(){jQuery('input[placeholder], textarea[placeholder]').placeholder();});
+//]]>
+</script>
+</head>
+<body class='blank guest-visitor guest-visitor' ng-app='cc-portal'>
+<div id='js_flash' style='display: none;'></div>
+<style>
+  .flash.notice, .flash.warning {
+    font-weight: bold;
+    padding: 2px 10px;
+    margin-bottom: 5px; }
+  
+  .flash.notice {
+    color: #548E16;
+    border: solid 1px #26722D;
+    background-color: #E8FFE7; }
+  
+  .flash.warning {
+    color: #A26710;
+    border: solid 1px #A26710;
+    background-color: #FCF7E2; }
+  
+  .flash span.close {
+    float: right;
+    cursor: pointer;
+    margin-left: 15px; }
+</style>
+<style>
+  .flash.notice, .flash.warning {
+    font-weight: bold;
+    padding: 2px 10px;
+    margin-bottom: 5px; }
+  
+  .flash.notice {
+    color: #548E16;
+    border: solid 1px #26722D;
+    background-color: #E8FFE7; }
+  
+  .flash.warning {
+    color: #A26710;
+    border: solid 1px #A26710;
+    background-color: #FCF7E2; }
+  
+  .flash span.close {
+    float: right;
+    cursor: pointer;
+    margin-left: 15px; }
+</style>
+<style>
+  .flash.notice, .flash.warning {
+    font-weight: bold;
+    padding: 2px 10px;
+    margin-bottom: 5px; }
+  
+  .flash.notice {
+    color: #548E16;
+    border: solid 1px #26722D;
+    background-color: #E8FFE7; }
+  
+  .flash.warning {
+    color: #A26710;
+    border: solid 1px #A26710;
+    background-color: #FCF7E2; }
+  
+  .flash span.close {
+    float: right;
+    cursor: pointer;
+    margin-left: 15px; }
+</style>
+<script>
+  jQuery(function() {
+      jQuery('.flash span.close').click(function(){
+          jQuery('.flash').hide();
+      });
+  });
+</script>
+
+<div id='portal-pages-header' style-alignContent='left'></div>
+<script type='text/javascript'>
+var pageHeaderOptions = {"afterSigninPath":"/evolution","sitewideAlert":""};
+pageHeaderOptions.oauthProviders = Portal.oauthProviders;
+PortalComponents.renderPageHeader( pageHeaderOptions, "portal-pages-header");
+</script>
+
+<div class='landing-page-content'>
+<link rel="stylesheet" href="https://portal-pages.concord.org/site-redesign/site-redesign.css" />
+<style>
+.breadcrumb-menu {
+  margin-bottom: 10px;
+}
+.breadcrumb-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.breadcrumb-menu li {
+  display: inline;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.breadcrumb-menu li:after {
+  content: ' /';
+  color: #0592af;
+}
+.breadcrumb-menu li:last-child:after {
+  content: '';
+}
+.breadcrumb-menu li .icon-arrow-diagonal {
+  color: #0592af;
+  font-size: 10px;
+  margin-right: 2px;
+  transform: rotate(-135deg);
+  transition: .2s;
+}
+.breadcrumb-menu li a {
+  color: #0592af;
+  transition: .2s;
+}
+.breadcrumb-menu li a:hover, .breadcrumb-menu li a:hover .icon-arrow-diagonal {
+  color: #ffc320;
+}
+.portal-pages-collection-page-intro p {
+  font-size: 18px !important;
+  line-height: 1.8em !important;
+}
+
+.portal-pages-collection-page-intro h1 {
+  font-weight: 900;
+}
+.portal-pages-collection-page-intro img {
+  margin-top: 10px;
+}
+.portal-pages-finder-materials-collection-item__description p:nth-child(1) strong { display: none; }
+
+.lightbox__tags {
+  margin-bottom: 20px;
+}
+.lightbox__tags span {
+  background: #eee;
+  clear: left;
+  color: #111;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 300;
+  padding: 5px 10px;
+  text-align: center;
+}
+.lightbox__tags span.time-req {
+  background-image: url(https://learn-resources.concord.org/images/clock.png);
+  background-repeat: no-repeat;
+  background-position: 7px 7px;
+  color: #000;
+  padding-left: 30px;
+}
+.view-resources, .view-resources a {
+  font-weight: 700;
+}
+.view-resources .icon-arrow-diagonal {
+    border: solid 4px #ea6d2f;
+    border-radius: 50%;
+    color: #ea6d2f;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0 0 10px;
+    padding: 9px;
+    transform: rotate(135deg);
+    transition: .2s;
+}
+.view-resources:hover, .view-resources:hover .icon-arrow-diagonal {
+  border-color: #ffc320;
+  color: #ffc320;
+}
+.unit-includes {
+  background:  #f3f3f3;
+  font-size: .9em;
+  margin: 20px 0 20px;
+  padding: 10px 20px 15px;
+}
+.unit-includes h2 {
+  color: #313131;
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 5px;
+  text-align: center;
+}
+ul.checkmarks {
+  columns: 2;
+  list-style: none;
+  margin: 0;
+}
+ul.checkmarks li {
+  display:inline-block;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 0 3px;
+}
+ul.checkmarks li:before {
+  border: solid #2da343;
+  border-width: 0 3px 3px 0;
+  content: '';
+  display: inline-block;
+  height: 10px;
+  margin-right: 8px;
+  transform: rotate(35deg);
+  width: 5px;
+}
+
+#teacher-resources {
+  background: #eee;
+  margin-top: 20px;
+  padding: 0 0 30px;
+}
+#teacher-resources h2 {
+  border-bottom: solid 5px #ccc;
+  color: #313131;
+  text-align: center;
+  margin: 0 auto 20px;
+  padding: 15px 10px 10px;
+  width: 92.75%;
+}
+#teacher-resources h3 {
+  margin-bottom: 20px;
+}
+#teacher-resources div.col-6:nth-of-type(1) {
+  line-height: 1.4;
+  margin-left: 2.63158%;
+  padding: 0 0 0 1.31579%;
+}
+#teacher-resources div.col-6:nth-of-type(2) {
+  line-height: 1.4;
+  margin-left: 0;
+  padding: 0 1.31579% 0 0;
+}
+#teacher-resources div.col-6 p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+#teacher-resources div.col-6 p a {
+  font-weight: 500;
+}
+
+.skew.gray {
+  background: #eee;
+  clear: both;
+  margin-top: 50px;
+  padding-top: 30px;
+  transform: skewY(0deg);
+}
+.skew, .skew .skew-cancel {
+  transform: none;
+}
+.skew.top-only:after {
+  transform: none;
+}
+.skew-cancel {
+  padding: 0;
+}
+@media screen and (max-width: 950px) {
+  #teacher-resources div.col-6:nth-of-type(1) {
+    padding-right: 1.31579%;
+    width: 94.73684%;
+  }
+  #teacher-resources div.col-6:nth-of-type(2) {
+    margin-left: 2.63158%;
+    padding-left: 1.31579%;
+    width: 94.73684%;
+  }
+}
+</style>
+<div class="cols">
+  <div class="breadcrumb-menu col-12">
+    <ul>
+      <li><a href="https://learn.concord.org/"><i class="icon-arrow-diagonal"></i> Find More Educational Resources</a></li>
+    </ul>
+  </div>
+  <div class="portal-pages-collection-page-intro col-7">
+    <h1>Elementary Evolution</h1>
+    <div class="lightbox__tags">
+      <span>Life Science</span>
+      <span>3-4</span>
+      <span>5-8</span>
+      <span>Unit</span>
+      <span class="time-req"> 4 Weeks</span>
+    </div>
+    <p>The Elementary Evolution curriculum helps students learn Darwin’s model of natural selection as the process primarily responsible for evolution. A series of progressively more complex simulations are embedded in scaffolded activities and allow students to explore the connection between variations, adaptations, the interdependence of species, and the results of environmental pressure on populations over time. Students recognize that adaptations are the surprising but predictable outcome of a long series of gradual processes involving small differences between parents and offspring.</p>
+    <p id="teacher-instructions">To prepare to use this curriculum in your class, review the Teacher Resources below. Start with the Evolution Curriculum & Lesson Plans. Then run the Teacher Editions of each computer-based activity, which adds a layer of teacher tips to the student version of the module.</p>
+    <p style="font-style italic; line-height: 1.4 !important;"><small>Note: The original Java-based activities have been converted to run in a web browser. Some activity names have been changed.</small></p>
+  </div><!-- end .col -->
+  <div class="portal-pages-collection-page-intro col-5">
+    <div style="font-size: 14px; line-height: 1.5 !important;"><img src="https://s3.amazonaws.com/learn-resources/images/stem-resources/icons/ER-Activity10.jpg" style="width: 100%;"><br />
+      <span style="display:block; margin-top:10px;">In Experiment with Ecosystems students construct and conduct their own experiments with ecosystems comprising grass, rabbits, and up to two predator species: hawks and foxes.</span>
+      </div>
+    <div class="unit-includes">
+      <h2>Package Includes</h2>
+      <ul class="checkmarks">
+      <li>Teacher Edition</li>
+      <li>Class Dashboard</li>
+      <li>Pre- and Post-Test</li>
+      </ul>
+    </div>
+  </div>
+  <div id="teacher-resources" class="col-12">
+    <h2>Teacher Resources</h2>
+    <div class="col-6">
+        <h3>Theory &amp; Background</h3>
+        <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/11uFg_r6DIg8Ig2VDkS1Qt3eL_OAERzuWhepnRb015RE/">Evolution Curriculum &amp; Lesson Plans</a><br />
+        A list of all resources with links to lesson plans and teacher editions as well as an overview of the online activities.</p>
+        <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1DHkmXPyiQrgTtHIKE4ZlNoozklRRMa7bmBYZ9VdzoEg/">Guide to Mystery Plants</a><br />
+        A guide to the features of the plants and how they are adapted to certain environments.</p>
+        <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1Nv8wCOAFN8HqreaX0YGQHDOxsaNSr5UnrSjwNJkcv78/">Guide to the Virtual Ecosystem</a><br />
+        A guide to the rabbit, hawk, fox, and grass species and how they are adapted to certain environments.</p>
+    </div>
+    <div class="col-6">
+      <h3>Learning Goals &amp; Assessment</h3>
+      <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo/">Evolution Big Ideas &amp; Learning Goals</a><br />
+      Learn about the 11 big ideas of evolution behind this set of activities.</p>
+      <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1C_6hiZzdSF_p6edhJeY_q_SvulFEPlawo7OKSaF7E88/">Class Dashboard Guide</a><br />
+      How to get started with the Class Dashboard and view student work in real time.</p>
+    </div>
+  <p id="get-started" style="clear: both;font-size: 16px;font-style: italic;margin: 10px 45px 0;width: 1100px;"><strong style="font-weight: 500">Ready to get started?</strong> Learn how to <a href="https://learn-resources.concord.org/tutorials/videos/geode/add-a-class.mp4" target="_blank">Set up a Class</a> and <a href="https://learn-resources.s3.amazonaws.com/tutorials/videos/geode/assign-materials.mp4" target="_blank">Assign Materials</a>.</p>
+  </div>
+</div>
+<div id="resources" class="portal-pages-collection-resource-list skew top-only gray">
+  <div class="cols skew-cancel">
+    <div id="collection-1-heading" class="collection-heading col-12">
+      <h2>Activities</h2>
+      <hr class="hr-thick" />
+    </div>
+    <div id="collection-1"></div>
+    <div style="margin-top: 40px;" id="collection-2-heading" class="collection-heading col-12">
+      <h2>Assessments</h2>
+      <hr class="hr-thick" />
+    </div>
+    <div id="collection-2" class="material-list"></div>
+    <div class="material-list-footer col-12">
+      <p><small>This material is based upon work supported by the National Science Foundation under Grant No. DRL-0822213. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</small></p>
+    </div>
+  </div>
+</div>
+<script>
+// Don't show teacher edition to non-teacher users.
+if(Portal.currentUser.isTeacher) {
+  PortalPages.MakeTeacherEditionLinks('#teacher-edition-links a');
+  PortalPages.MakeTeacherEditionLinks('#density-teacher-edition-link a');
+} else {
+  jQuery('#teacher-instructions').html('Registered teachers gain access to the Teacher Edition, with supplemental background materials, teacher tips, and exemplar answers, pre- and post-tests, and the Class Dashboard. Log in now!');
+  jQuery('#collection-2-heading').remove();
+}
+// Don't show teacher edition to non-teacher users.
+if(Portal.currentUser.isTeacher) {
+  PortalPages.MakeTeacherEditionLinks('#teacher-edition-links a');
+  jQuery('#teacher-edition-links, .view-resources, #teacher-resources').show();
+} else {
+  jQuery('#teacher-edition-links, .view-resources, #teacher-resources').remove();
+  jQuery('.teacher-only').remove();
+  jQuery('.intro-text').append('<p>Registered teachers gain access to the Teacher Edition, with supplemental background materials, teacher tips, and exemplar answers, pre- and post-tests, and the Class Dashboard. Log in now!</p>');
+}
+// Last argument is number of visible materials.
+PortalPages.renderMaterialsCollection(119, '#collection-1', {
+  limit: 20,
+  onDataLoad: function (materials) {
+    cleanUpAssignViewAdjustment();
+  },
+  header: ''
+});
+PortalPages.renderMaterialsCollection(120, '#collection-2', {
+  limit: 20,
+  onDataLoad: function (materials) {
+    cleanUpAssignViewAdjustment();
+  },
+  header: ''
+});
+</script>
+</div>
+<script>
+  var isAssignWrapped = window.self !== window.top
+                        && window.self.location.hostname === window.top.location.hostname;
+  jQuery(function() {
+    if (isAssignWrapped) {
+      assignViewAdjustment();
+      var observer = new MutationObserver(function() {
+        setParentIframeHeight();
+      });
+      observer.observe(document.body, { childList: true, attributes: true, subtree: true });
+    }
+  });
+  
+  function assignViewAdjustment() {
+    jQuery("html").addClass("assign-wrapped");
+    jQuery(".skew").removeClass("skew top-only gray");
+    jQuery(".cols").removeClass("cols skew-cancel");
+    jQuery(".col-12").removeClass("col-12");
+    jQuery("#teacher-resources, #student-resources").addClass("assign-wrapped-teacher-materials");
+    jQuery("#teacher-resources h2, #student-resources h2").click(function() {
+      jQuery(this).closest(".assign-wrapped-teacher-materials").toggleClass("open");
+    });
+    if (jQuery('#bin-view').length > 0) {
+      jQuery('#bin-view').css({'margin-top': '10px'});
+      jQuery('#bin-view').css({'margin-right': '0'});
+      jQuery('#bin-view').css({'margin-left': '0'});
+      jQuery('#bin-view').css({'width': '100%'});
+    }
+   }
+  
+  // This function should be called after a materials collection is fully loaded on a
+  // landing page via PortalPages.renderMaterialsCollection(). In the case that the
+  // collection page is embedded in a class's assign lightbox via an iframe, it ensures
+  // that the iframe is resized to show the collection's entire contents.
+  function cleanUpAssignViewAdjustment(options) {
+    if (isAssignWrapped) {
+      setParentIframeHeight();
+      jQuery('#collectionIframe', window.parent.document).css({'visibility': 'visible'});
+      jQuery('#collectionIframeLoading', window.parent.document).css({'display': 'none'});
+    }
+    if (options && options.skipAnimation) {
+      jQuery(".resourceItem").css('transition', 'none').css('opacity', 1);
+      return;
+    }
+    jQuery(".resourceItem").animate({'opacity': 1}, 500);
+  }
+  
+  function setParentIframeHeight() {
+    jQuery('#collectionIframe', window.parent.document).css({'height': document.body.scrollHeight + 'px'});
+  }
+  
+  function showResources() {
+    setTimeout(function () {
+      var resourceItems = document.querySelectorAll('.resourceItem');
+      resourceItems.forEach(function (resourceItem) { resourceItem.style.opacity = 1 });
+    }, 500);
+  }
+</script>
+
+<div id='footer'>
+<div class='footer-inner cols'>
+<div class='col-12'>
+<p>
+&copy;
+2026
+<a id="footer_cc_link" href="https://concord.org">The Concord Consortium</a>. All Rights Reserved.
+<br>
+The Concord Consortium is a 501(c)(3) nonprofit charity registered in the U.S. under EIN 04-3254131.
+<br>
+<a id="privacy-policy-link" target="_blank" rel="noopener" href="https://concord.org/privacy-policy">Privacy Policy</a>
+&middot;
+<a href="/terms-of-use">Terms of Use</a>
+&middot;
+<a id="licensing-link" target="_blank" rel="noopener" href="https://concord.org/licensing/">Licensing</a>
+&middot;
+<a encode="javascript" href="mailto:help@concord.org?subject=Question%20about%20learn.concord.org">Contact</a>
+<div style='margin-top: 10px; opacity: 0.5'>
+Version:
+v2.32.1
+<script>
+  document.write("(React " + window.React.version + ")")
+</script>
+</div>
+</p>
+</div>
+</div>
+</div>
+
+
+</body>
+</html>
