@@ -37,7 +37,8 @@
 //      words "... What do you think now about this idea?" (W17-revisit), then the statement's own words in a second
 //      bubble. A card of the budget, priority 1.
 //    - R-er-suggest (S2, flood's R-suggest): the student's last answer on the page is to one of the 14 claims read on
-//      the page, the model ran after it, and this run did not show it -> point at Play and suggest a run that changes
+//      the page, the model ran after it, and this run did not show it after the answer (a resumed run's readings from
+//      before the answer do not count) -> point at Play and suggest a run that changes
 //      one thing (W17-suggest). A card of the budget, priority 3.
 //    - R-er-display (S4, flood's R-display): the page opens its graph by a press (ER_GRAPH_BUTTONS), the student never
 //      pressed it on the page, and the run's readings changed (a count differs between its first and closing
@@ -320,7 +321,9 @@ export function erCloseNudges(seen: readonly EvidenceEntry[], run: ErRunSpan, cl
   // R-er-suggest: the student's last answer on this page, to a claim read here, with a run since, and this run did not show it.
   const last = answers.filter((a) => a.page === run.page).at(-1);
   if (last !== undefined && ER_SHOWN_CLAIMS.includes(last.claim) && shownPagesOf(last.claim).includes(run.page) && !revisited.has(last.claim)) {
-    if (!shown.some((p) => p.claim === last.claim) && ranBetween(seen, run.page, last.seq, closeSeq)) out.push({ row: "R-er-suggest", claim: last.claim });
+    // Plan 028 SI, measured in the browser (docs/completion/028-SI.md): a Pause then Play RESUMES the same run, so a
+    // run can hold readings from before the answer; only a reading after the answer counts as showing it since.
+    if (!shown.some((p) => p.claim === last.claim && Math.max(...p.seqs) > last.seq) && ranBetween(seen, run.page, last.seq, closeSeq)) out.push({ row: "R-er-suggest", claim: last.claim });
   }
   if (ER_GRAPH_BUTTONS[run.page] !== undefined && !erGraphPressed(seen, run.page) && mine !== undefined && erRunChanged(mine)) out.push({ row: "R-er-display", claim: null });
   if (ER_CONTROL_NUDGES.some((n) => n.page === run.page) && !erControlChanged(seen, run.page)) out.push({ row: "R-er-control", claim: null });

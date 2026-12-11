@@ -282,6 +282,17 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     expect(at("say")[1]! - at("say")[0]!).toBe(ER_REVISIT_STATEMENT_MS);
     expect(at("goHome")[0]! - at("say")[1]!).toBe(ER_NUDGE_HOLD_MS);
   });
+  it("a run resumed after the answer, which showed it only BEFORE the answer: suggest, not revisit (measured in the browser on a7p2)", () => {
+    const w = world("a7p1", NUDGES);
+    w.control("water-level-select", "Most");
+    w.start(grass({ 1: 4, 3: 2 }));
+    w.pause(grass({ 1: 4, 3: 2 }));
+    w.answer("ST-E-035");
+    w.start(grass({ 1: 6 }));
+    w.pause(grass({ 1: 7 }));
+    w.quiet();
+    expect(w.delivered()).toEqual([["R-er-suggest", "ST-E-035"]]);
+  });
   it("neither without an answer, nor for a run that started before the answer; revisit not without words", () => {
     const none = world("a7p1", NUDGES);
     none.control("water-level-select", "Most");
