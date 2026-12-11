@@ -184,10 +184,11 @@ export function claimItems(entries: readonly EvidenceEntry[], claim: string, onS
   return out;
 }
 
-// Plan 025 round 5, SB-axis (unit SB-G): the hour ticks along the bottom of a card graph: round steps (whole hours, then
-// 2, 3, 4, 6, 12, a day and multiples of a day), at most 8 ticks from 0; then, while two labels would be closer than
-// a label's width and a gap (`fontPx` sized, `plotWidthPx` wide), every other tick is dropped. Always holds 0.
-export const HOUR_STEPS: readonly number[] = [1, 2, 3, 4, 6, 12, 24, 48, 72, 96, 120, 168, 336, 672];
+// Plan 025 round 5, SB-axis (unit SB-G): the hour ticks along the bottom of a card graph: round steps (1, 2, 5 times a
+// power of ten: 0, 50, 100, ... hours), at most 8 ticks from 0; then, while two labels would be closer than a label's
+// width and a gap (`fontPx` sized, `plotWidthPx` wide), every other tick is dropped. Always holds 0.
+// (Tried live first with day multiples, 0, 48, 96, ...: read as odd numbers under the word "Hours".)
+export const HOUR_STEPS: readonly number[] = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 export function hourTicks(maxHours: number, plotWidthPx: number, fontPx: number): number[] {
   if (!(maxHours > 0) || !(plotWidthPx > 0)) return [0];
   let step = HOUR_STEPS.find((s) => maxHours / s <= 7) ?? Math.ceil(maxHours / 7);
@@ -246,7 +247,9 @@ export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = 
       const half = (tickLabel(t).length * font * 0.62) / 2;
       add("text", { x: x.toFixed(1), y: tickY.toFixed(1), "text-anchor": x + half > w - 2 ? "end" : "middle", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#3c352d", "data-testid": "story-graph-hour-tick" }, tickLabel(t));
     }
-    if (axisWord) add("text", { x: String(box.x - 8), y: tickY.toFixed(1), "text-anchor": "end", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-axis-word" }, axisWord);
+    // The axis word in the corner left of the first tick, its size cut to fit there (a small graph); left out below 7 px.
+    const wordFont = axisWord ? Math.min(font, Math.floor((box.x - 7) / (axisWord.length * 0.6))) : 0;
+    if (axisWord && wordFont >= 7) add("text", { x: String(box.x - 7), y: tickY.toFixed(1), "text-anchor": "end", "font-size": String(wordFont), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-axis-word" }, axisWord);
     add("text", { x: String(box.x), y: String(box.y - font * 0.6), "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-unit" }, g.unit);
     if (g.stage) {
       const y = yOf(g.stage.value, g.yMax, box).toFixed(1);

@@ -122,10 +122,10 @@ describe("SB-D pure", () => {
 // Plan 025 round 5, SB-axis (unit SB-G): hour ticks along the bottom of a card graph, and the axis word "Hours".
 describe("SB-axis: hour ticks and the axis word", () => {
   it("hourTicks: round steps from 0, at most 8; alternate ticks dropped while the graph is narrow", () => {
-    expect(hourTicks(336, 600, 12)).toEqual([0, 48, 96, 144, 192, 240, 288, 336]);
-    expect(hourTicks(336, 200, 12)).toEqual([0, 96, 192, 288]);
-    expect(hourTicks(336, 90, 12)).toEqual([0, 192]);
-    expect(hourTicks(72, 400, 12)).toEqual([0, 12, 24, 36, 48, 60, 72]);
+    expect(hourTicks(336, 600, 12)).toEqual([0, 50, 100, 150, 200, 250, 300]);
+    expect(hourTicks(336, 200, 12)).toEqual([0, 100, 200, 300]);
+    expect(hourTicks(336, 90, 12)).toEqual([0, 200]);
+    expect(hourTicks(72, 400, 12)).toEqual([0, 20, 40, 60]);
     expect(hourTicks(5, 400, 12)).toEqual([0, 1, 2, 3, 4, 5]);
     expect(hourTicks(0, 400, 12)).toEqual([0]);
     for (const w of [60, 120, 240, 480, 960]) {
@@ -142,6 +142,8 @@ describe("SB-axis: hour ticks and the axis word", () => {
     expect([...svg.querySelectorAll('[data-testid="story-graph-hour-tick"]')].map((t) => t.textContent)).toEqual(hourTicks(336, 320 - 13 * 3.4 - 10, 13).map(String));
     expect(svg.querySelector('[data-testid="story-graph-axis-word"]')!.textContent).toBe("Hours");
     expect(renderGraph(host, g, document).querySelector('[data-testid="story-graph-axis-word"]')).toBeNull();
+    // Its size is cut to fit left of the first tick (13 px font: box.x 44.2, (44.2 - 7) / 3 = 12).
+    expect(svg.querySelector('[data-testid="story-graph-axis-word"]')!.getAttribute("font-size")).toBe("12");
   });
 });
 
