@@ -37,9 +37,14 @@ import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/flooding-model/index.html";
-const LOAD_MS = 600_000;
-const RUN_MS = 1_800_000;
-// Round 4: flood's top-ranked row IF-5; APPROVED by the owner ("Owner's answers on round 4"), so drafts=1 is no longer needed (kept: harmless).
+// BR (named edit; were 600_000 and 1_800_000): a flood page loads in seconds and a run ends in about 25 s (br1), so the
+// bounds are 2 minutes each and no test can sit for hours.
+const LOAD_MS = 120_000;
+const RUN_MS = 120_000;
+// Round 4: flood's top-ranked row IF-5; APPROVED by the owner ("Owner's answers on round 4"), so drafts=1 is not needed.
+// BR (named edit; was "kept: harmless" and every URL with &drafts=1): drafts=1 is in no profile, so a student's page has
+// none; the URLs now carry none, so the run shows the student's page. (In br1, with drafts=1, a "Change my mind" session,
+// plan 024, opened beside the intro triad; its words are all approved, so drafts=1 is not known to be the cause.)
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
 const SHOTS = new URL("../../../docs/completion/029-BR-shots/", import.meta.url);
@@ -108,7 +113,7 @@ test.use({ viewport: { width: 1440, height: 900 } });
 // sequence is decided after a run (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later").
 test("it1 a1p7: intro=1 mounts with flood's rows (IF-5 first)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 60_000);
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1&drafts=1");
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1");
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
   expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual(ROWS);
@@ -116,10 +121,17 @@ test("it1 a1p7: intro=1 mounts with flood's rows (IF-5 first)", async ({ page })
 
 test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", async ({ page }) => {
   test.setTimeout(LOAD_MS + RUN_MS + 120_000);
-  await page.goto("/?sim=flooding-model&page=a2p6&defaults=on&intro=1&drafts=1");
+  await page.goto("/?sim=flooding-model&page=a2p6&defaults=on&intro=1");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  // BR (named edit): a2p6 opens with its context deck (data-deck "flood-a2p6-card"), a modal that took every pointer
+  // event in br1 (the storm menu's click timed out); dismissed as the walk below does.
+  const deck = page.getByTestId("context");
+  if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+    await page.getByTestId("context-start").click({ timeout: 10_000 });
+    await expect(deck).toHaveCount(0);
+  }
   await runToEnd(page, sim, "Long");
   await page.waitForTimeout(30_000);
   expect((await decisions(page)).filter((d) => d.startsWith("R-intro"))).toEqual([]);
@@ -129,7 +141,7 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   test.setTimeout(LOAD_MS + 2 * RUN_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1&drafts=1");
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1");
   const sim = page.frameLocator(SIM);
   const start = sim.locator('[data-testid="start-stop-button"]');
   await expect(start).toBeVisible({ timeout: LOAD_MS });
