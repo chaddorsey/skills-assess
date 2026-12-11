@@ -1167,3 +1167,37 @@ What each means for the build (EP, `docs/completion/030-EP.md`, which records wh
 7. **`BR4-E-adapt`, `BR4-E-author` after-intro.** Not built. A scoped proposal is in `docs/completion/030-EP.md`.
 
 Unchanged and still the owner's word only: this branch is not merged into main, and `intro=1` is in no defaults profile.
+
+## The owner's round-5 answers, and unit EA (2026-12-11)
+
+Source: the owner's round-5 review page https://claude.ai/artifact/HH6Qr1KBGwo1J3YBJfCwp6 (slug
+`83d1741f-2b1d-4ed8-aa25-2b866f53bffb`, collection `answers`, written 2026-12-11T19:05Z to 19:08Z), committed on main
+(`793a9b1c`) as `docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json`; the rows as the owner saw them,
+with each choice's label, in `docs/pedagogy/review/intro-round-5-2026-12-11/extra-sections.json`. Merged into this branch
+at `a9e79331`. Unit EA's note, `docs/completion/030-EA.md`, records what was built and measured; where it and this
+section differ, this section wins.
+
+| Row | Answer | Its label, verbatim | Built in EA |
+|---|---|---|---|
+| `EP-E-candidates` | `approve` | "approve: mark IE-1, IE-2 and IE-3 APPROVED" | IE-1..3 `APPROVED` with the owner's approval record (`intro-triads.json`) |
+| `EP-signs-clear` | `next-start` | "next-start: at the first Start after the answer (as built)" | as built in EP; recorded only |
+| `EP-E-places` | `keep` | "keep: record it for every student" | as built in EP; recorded only |
+| `EP-E-fallback` | `keep-fallback` | "keep-fallback: as on flood (pose the first row anyway)" | as built; recorded only |
+| `EP-scope-per-page` | `once` | "once: one per activity (a1p4 would then pose nothing after a1p3)" | `evidence/intro-sequence.ts introRowsOnFor`: a page poses nothing once an intro row of its activity was shown on another scope page (row `EA-once-reading` asks whether a page whose activity's triad was never shown should still pose its own, as built) |
+| `EP-why-run` | `drop` | "drop: as built" | as built; recorded only |
+| `R5-covered` | `fix` | "Yes: place the signs clear of the model's controls" | evo's intro family stands in the right part of the panel (`layout.ts introFamilySlots`, `family.ts slotsBetween`), only with intro on, on a1p3 and a1p4 |
+| `R5-merge` | `other` | the owner's note, exactly: "Merge and leave intro=1 on for testing" | see below |
+
+**R5-merge, the orchestrator's reading** (recorded in the responses file's `orchestratorReading`): merge branch
+`intro-triads` into main, and put intro ON by default in the defaults profile of each family that has intro rows
+(flood and Evolution Readiness); `intro=0` turns it off. **This lifts the earlier rule "intro=1 in no defaults
+profile".** Built on the branch as its own commit (`45437a48`, "intro ON by default ...") so it can be reverted alone;
+row `EA-intro-default` asks the owner to confirm the reading. This unit does not merge: the orchestrator does.
+
+**The adapt and author points on evo** (`BR4-E-adapt`, `BR4-E-author` = after-intro, round 4), built in EA behind intro
+on, through the rows path and the family-neutral arc presenter: R-adapt (a2p2, a2p7) when a run ends that shows again
+a statement the student answered before it (citing a run), as a ring on "Test this" of that statement's card; R-author
+(a3p2 on) at a run's end that showed none of the held statements, as a ring on the words box, never when a held
+statement cannot be read on the page. Which statements have a reader, and the rows the build's readings raised
+(`EA-adapt-moment`, `EA-adapt-card-hold`, `EA-author-cantell`, `EA-E-places-three`, `EA-E-inspect`, `EA-once-reading`,
+`EA-intro-default`): `docs/completion/030-EA.md` and `docs/completion/030-EA-rows.json`.
