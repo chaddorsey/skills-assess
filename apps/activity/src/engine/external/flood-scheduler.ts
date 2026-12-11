@@ -207,14 +207,37 @@
 //  - OX-D6 (c): option `continuesVisit` (a map switch continues the host visit's cap; a new question restarts it).
 //  - OX-D2 (b): row R-question (flood-situations.ts FLOOD_QUESTION_ROW), a point, dropped by a question set first.
 //  - OX5's Lab span: option `companionSpans` (a companion span read as a run).
-import { FLOOD_TRIADS, type EvidenceEntry, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
+//
+// Plan 030, unit U7 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3; docs/completion/030-U1-U8.md): the
+// INTRO SEQUENCE's rows (flood-situations.ts FLOOD_INTRO_*_ROW), raised only with the situations' option `intro`
+// (intro=1), so without it nothing here changes:
+//  - R-intro-runs and R-intro-save are wordless points: moves of the run's budget and the visit's cap (B9 Q5b's default,
+//    the orchestrator's), priorities 6 and 5 as data; R-intro-runs is dropped by a run's Start ("did it unaided first (a
+//    run started)"), R-intro-save by a run's Start or by a `saved` entry for a run of its page ("did it unaided first (a
+//    save)"): the one place a save drops a candidate ("nothing reacts to a save", plan 005 R6/R21, lifted for this use
+//    only: plan 030 "Owner's answers", B9 Q11);
+//  - R-intro-triad is a CARD (the run's one card: the owner's IT-budget "yes", round 2), due as a card is (D8), and in D5's "priority" order
+//    ranked 1.4: ahead of R-triad (1.5) and R-card (2) ("before any ordinary triad", B1); in "first-come" it sorts with
+//    the triads. One is pending at a time: a later one raised while one waits is not added. Its decision key is
+//    "R-intro-triad:<triggerSeq>" (the support the presenter writes carries "intro:<row>:<saved item>").
+//  - Plan 030 round 2 (the owner's IF-budget "exempt", "Let the intro triad through anyway"; option introTriadOverBudget,
+//    default evidence/intro-sequence.ts INTRO_TRIAD_OVER_BUDGET): R-intro-triad is never suppressed by the budget (the
+//    visit's cap of moves, the run's moves, the run's one card), and still uses them when delivered.
+//  - Plan 030 BR4 (the owner's BR3-budget "follow", "Yes: intro moves do not count against the limit"; option
+//    introUsesVisitCap, default evidence/intro-sequence.ts INTRO_MOVES_USE_VISIT_CAP, false): the three intro rows are
+//    outside the visit's cap of moves (D4 maxVisitMoves): not counted in it, not held back by it. The run's moves and
+//    the run's one card are unchanged. So an ordinary card may follow the intro triad on the same visit.
+import { FLOOD_TRIADS, type EvidenceEntry, type IntroTriadRow, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
 import { heldKey } from "./flood-fade";
+// Plan 030, unit U7: B9 Q5b's defaults for the intro rows. BR4: BR3-budget's.
+import { INTRO_MOVES_USE_VISIT_CAP, INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD, introRowsOn, introSignsUp } from "../../evidence/intro-sequence";
 // Plan 021, unit OX4.
 import { parseViewPage } from "../../curricula/open-pages";
 import { sameQuestion } from "../../evidence/question";
 import { floodOpenClaimOrder, openRelevanceOn } from "./open-hazbot";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
+  INTRO_LIVE_HOLDS,
   createFloodSituations,
   floodClaimOrder,
   floodScaffoldDecisions,
@@ -253,7 +276,12 @@ export type FloodSuppression =
   // Plan 020, unit FD1 (option `fade`): the R-card's claim is covered by a claim of the student's own.
   | "the student's own claim covers it"
   // Plan 021, unit OX4 (OX-D2 (b)): the open page's question point, when the student sets a question first.
-  | "did it unaided first (a question set)";
+  | "did it unaided first (a question set)"
+  // Plan 030, unit U7: the intro save point, when the student saves a run of the page first.
+  | "did it unaided first (a save)"
+  // Plan 030 Part C: R-adapt, when the student adapts the statement first; R-author, when the student writes on the page first.
+  | "did it unaided first (adapted)"
+  | "did it unaided first (wrote)";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -344,6 +372,23 @@ export interface FloodSchedulerOptions {
   //  - (3) a companion's acts stay student acts (isFloodStudentAct, unchanged: they move the quiet interval).
   // Absent (every other page): nothing of a companion's entries is read here, as before.
   readonly companionSpans?: boolean;
+  // Plan 030, unit U7 (B9 Q5b, open; defaults evidence/intro-sequence.ts INTRO_NUDGES_USE_MOVES and
+  // INTRO_TRIAD_TAKES_CARD, both true): whether R-intro-runs / R-intro-save are moves of the budget, and whether
+  // R-intro-triad is the run's card (false: it is under neither the card nor the move budget, and uses neither).
+  readonly introNudgesUseMoves?: boolean;
+  readonly introTriadTakesCard?: boolean;
+  // Plan 030 round 2 (the owner's IF-budget "exempt"; default INTRO_TRIAD_OVER_BUDGET, true): R-intro-triad is never
+  // suppressed by the budget (visit cap, run moves, run card); false: as any card (it may wait for the next visit).
+  readonly introTriadOverBudget?: boolean;
+  // Plan 030 BR4 (the owner's BR3-budget "follow"; default INTRO_MOVES_USE_VISIT_CAP, false): whether the intro rows
+  // (R-intro-runs, R-intro-save, R-intro-triad) count against, and are held back by, the visit's cap of moves. True is
+  // the rule before BR4.
+  readonly introUsesVisitCap?: boolean;
+  // Plan 030 EP (the owner's round-4 R4-card-over-signs = wait, "Yes: the ordinary card waits until the signs are
+  // cleared"): whether a pending candidate WAITS now (it is not due while this says so, and is due again, at its own
+  // time, once it stops). Set by createFloodScaffold and the rows source only with intro=1: an ordinary statement card
+  // while an intro triad's signs are on the screen (evidence/intro-sequence.ts introSignsUp). Absent: nothing waits.
+  readonly waitsFor?: (c: FloodCandidate) => boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -356,6 +401,14 @@ export interface FloodResourceOffers {
 const isResource = (c: FloodCandidate): boolean => c.row === "R-resource";
 // Plan 020, unit PW1.
 const isProve = (c: FloodCandidate): boolean => c.row === "R-prove";
+// Plan 030, unit U7.
+const isIntroTriad = (c: FloodCandidate): boolean => c.row === "R-intro-triad";
+// Plan 030 Part C (flood-situations.ts FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW; raised only with the arc option, intro=1): the
+// arc's two wordless points. Moves of the run's budget and the visit's cap like any point, but, unlike the other points,
+// NEVER delivered while a run is open (not even paused past the peak: the brief's "never during a run"), due no earlier
+// than the run's close, as a counterclaim is; R-adapt dropped by an adaptation of its statement, R-author by a think-box
+// entry on its page (the student did it unaided first).
+const isArcPoint = (c: FloodCandidate): boolean => c.row === "R-adapt" || c.row === "R-author";
 
 interface Pending {
   readonly c: FloodCandidate;
@@ -385,7 +438,17 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const rows = options.rows;
   const rowFor = (id: FloodCandidate["row"]): FloodSituationRow => rows?.find((r) => r.id === id) ?? rowOf(id);
   // RC2: whether this candidate counts against (and uses) the visit's maxMoves.
-  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves);
+  // Plan 030, unit U7: the intro rows by B9 Q5b's options (defaults: the nudges are moves, the triad is the card).
+  const introNudgesUseMoves = options.introNudgesUseMoves ?? INTRO_NUDGES_USE_MOVES;
+  const introTriadTakesCard = options.introTriadTakesCard ?? INTRO_TRIAD_TAKES_CARD;
+  const introFree = (c: FloodCandidate): boolean => ((c.row === "R-intro-runs" || c.row === "R-intro-save") && !introNudgesUseMoves) || (isIntroTriad(c) && !introTriadTakesCard);
+  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c);
+  // Plan 030 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
+  const introTriadOverBudget = options.introTriadOverBudget ?? INTRO_TRIAD_OVER_BUDGET;
+  const overBudget = (c: FloodCandidate): boolean => introTriadOverBudget && isIntroTriad(c);
+  // Plan 030 BR4 (BR3-budget "follow"): whether a delivered candidate uses, and is held back by, the visit's cap.
+  const introUsesVisitCap = options.introUsesVisitCap ?? INTRO_MOVES_USE_VISIT_CAP;
+  const usesVisitCap = (c: FloodCandidate): boolean => usesMoves(c) && (introUsesVisitCap || !(c.row === "R-intro-runs" || c.row === "R-intro-save" || isIntroTriad(c)));
   // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
   const maxProves = options.maxProves ?? 1;
   let proves = 0;
@@ -431,9 +494,10 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 018 FT2: a triad is blocked by any open run. SC1: only with `triadWaitsForClose`; otherwise as a card (D8).
   const isTriad = (c: FloodCandidate): boolean => c.row === "R-triad";
   const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
-  const blockedFor = (c: FloodCandidate): boolean => (companionSpans && spanOpen) || (strictTriad(c) || isProve(c) ? runOf(c.page).open : blockedPage(c.page));
+  const blockedFor = (c: FloodCandidate): boolean => (companionSpans && spanOpen) || (strictTriad(c) || isProve(c) || isArcPoint(c) ? runOf(c.page).open : blockedPage(c.page));
   // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
-  const rank = (c: FloodCandidate): number => (isTriad(c) ? 1.5 : rowFor(c.row).priority);
+  // Plan 030, unit U7: the intro triad at 1.4, ahead of R-triad.
+  const rank = (c: FloodCandidate): number => (isIntroTriad(c) ? 1.4 : isTriad(c) ? 1.5 : rowFor(c.row).priority);
   const key = (c: FloodCandidate) =>
     isResource(c)
       ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}`
@@ -443,13 +507,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
           ? `${c.row}:${c.triggerSeq}:${c.claim ?? ""}`
           : `${c.row}:${c.triggerSeq}`;
   // A card, or a resource offer (RC1), or a counterclaim (PW1): waits while a run blocks it.
-  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c) || isProve(c);
+  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c) || isProve(c) || isArcPoint(c);
   const decide = (c: FloodCandidate, outcome: FloodDecision["outcome"], why: FloodSuppression | null, at: number): FloodDecision => ({ candidate: c, outcome, why, at, decisionKey: key(c) });
 
   const dueOf = (x: Pending): number | null => {
     if (waitsForRun(x.c) && blockedFor(x.c)) return null;
+    // Plan 030 EP (R4-card-over-signs): a card waiting for the intro triad's signs to be cleared.
+    if (options.waitsFor?.(x.c) === true) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
-    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
+    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) || isArcPoint(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
     // Plan 021, unit OX4 (companionSpans): no earlier than the last companion span's close.
     if (waitsForRun(x.c) && companionSpans) t = Math.max(t, spanClosedAt);
     // Plan 020 PW1: never before the page's first run's close, and the next quiet gap after the visit's last card.
@@ -476,7 +542,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   };
 
   const add = (cs: readonly FloodCandidate[]) => {
-    for (const c of cs) if (page !== null && c.page === page) pend.push({ c, order: order++ });
+    for (const c of cs) {
+      if (page === null || c.page !== page) continue;
+      // Plan 030, unit U7: one intro triad pending at a time.
+      if (isIntroTriad(c) && pend.some((x) => isIntroTriad(x.c) && x.c.page === c.page)) continue;
+      pend.push({ c, order: order++ });
+    }
   };
 
   const observe = (e: EvidenceEntry, fired: readonly FloodTriggerFired[], early: readonly FloodCandidate[], candidates: readonly FloodCandidate[]) => {
@@ -511,13 +582,30 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         capQuestion = e;
       }
     }
+    // Plan 030, unit U7: a save of a run of its page drops the pending intro save point.
+    if (e.kind === "saved" && pend.some((x) => rowFor(x.c.row).dropWhen === "saved")) {
+      pend = pend.filter((x) => {
+        if (rowFor(x.c.row).dropWhen === "saved" && x.c.page === e.page) return out.push(decide(x.c, "suppressed", "did it unaided first (a save)", e.at)), false;
+        return true;
+      });
+    }
+    // Plan 030 Part C: an adaptation of its statement drops a pending R-adapt; a think-box entry on its page, R-author.
+    if (e.kind === "thinking" && pend.some((x) => isArcPoint(x.c))) {
+      const from = (e as { from?: unknown }).from;
+      pend = pend.filter((x) => {
+        if (x.c.row === "R-adapt" && typeof from === "string" && from === x.c.claim) return out.push(decide(x.c, "suppressed", "did it unaided first (adapted)", e.at)), false;
+        if (x.c.row === "R-author" && e.rung === x.c.page) return out.push(decide(x.c, "suppressed", "did it unaided first (wrote)", e.at)), false;
+        return true;
+      });
+    }
     // Drops: the student did the thing first.
     if (p !== null && e.kind === "student-event" && e.actor === "student") {
       const started = fired.some((f) => f.trigger === "run-started");
       const value = (e.data as { value?: unknown } | null | undefined)?.value;
       pend = pend.filter((x) => {
         const drop = rowFor(x.c.row).dropWhen;
-        if (drop === "run-started" && started) return out.push(decide(x.c, "suppressed", "did it unaided first (a run started)", e.at)), false;
+        // Plan 030, unit U7: the intro save point is dropped by a Start too (the save window closes).
+        if ((drop === "run-started" || drop === "saved") && started) return out.push(decide(x.c, "suppressed", "did it unaided first (a run started)", e.at)), false;
         if (drop === "looked") {
           const looked = (e.name === "SidePanelTabChanged" && typeof value === "string" && x.c.points.includes(value)) || e.name === "TimeSliderChanged" || (e.name === "MapLayerChanged" && x.c.points.includes("maps"));
           if (looked) return out.push(decide(x.c, "suppressed", "did it unaided first (looked)", e.at)), false;
@@ -533,7 +621,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
               (held.get(x.c.page) ?? held.set(x.c.page, []).get(x.c.page)!).push(x.c);
               out.push(decide(x.c, "suppressed", "held: offered at the next entry", e.at));
             } else out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
-          } else if ((isResource(x.c) || isProve(x.c)) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
+          } else if ((isResource(x.c) || isProve(x.c) || isArcPoint(x.c)) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
           else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
         }
         pend = [];
@@ -635,7 +723,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     let heldNow = false;
     // Plan 020, unit PA1, fix 4: with claimOrder, cards first, and among the cards the page's own claims first.
     if (dec.d5 === "priority") due.sort((a, b) => cardGroup(a.x.c) - cardGroup(b.x.c) || repeatTier(a.x.c) - repeatTier(b.x.c) || rank(a.x.c) - rank(b.x.c) || a.t - b.t || a.x.order - b.x.order);
-    else due.sort((a, b) => a.t - b.t || Number(isProve(a.x.c)) - Number(isProve(b.x.c)) || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || Number(!isTriad(a.x.c)) - Number(!isTriad(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
+    else due.sort((a, b) => a.t - b.t || Number(isProve(a.x.c)) - Number(isProve(b.x.c)) || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || Number(!(isTriad(a.x.c) || isIntroTriad(a.x.c))) - Number(!(isTriad(b.x.c) || isIntroTriad(b.x.c))) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
     const out: FloodDecision[] = [];
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
@@ -680,9 +768,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
           out.push(decide(p.c, "refused", null, t));
         }
       }
-      if (usesMoves(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
-      else if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
-      else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
+      if (usesVisitCap(x.c) && !overBudget(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
+      else if (usesMoves(x.c) && !overBudget(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
+      else if (x.c.card && !introFree(x.c) && !overBudget(x.c) && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
       else if (isProve(x.c) && proves >= maxProves) out.push(decide(x.c, "suppressed", "budget: one counterclaim already this visit", t));
       else if (covered(x.c)) {
@@ -698,10 +786,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         const carried = carry === undefined ? true : carry(x.c, key(x.c));
         if (carried !== true) {
           if (refusedUsesBudget) {
-            if (usesMoves(x.c)) {
-              delivered++;
-              visitMoves++;
-            }
+            if (usesMoves(x.c)) delivered++;
+            if (usesVisitCap(x.c)) visitMoves++;
             if (x.c.card) cards++;
             if (isResource(x.c)) resources++;
             if (isProve(x.c)) proves++;
@@ -713,11 +799,10 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
             out.push({ ...decide(x.c, "refused", null, t), heldUntil: carried.retryAt });
           } else out.push(decide(x.c, "refused", null, t));
         } else {
-          if (usesMoves(x.c)) {
-            delivered++;
-            visitMoves++;
-          }
-          if (x.c.card) cards++;
+          if (usesMoves(x.c)) delivered++;
+          // Plan 030 BR4: the intro rows are outside the visit's cap (usesVisitCap).
+          if (usesVisitCap(x.c)) visitMoves++;
+          if (x.c.card && !introFree(x.c)) cards++;
           if (isResource(x.c)) resources++;
           // Plan 020 PW1.
           if (isProve(x.c)) proves++;
@@ -765,6 +850,19 @@ export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, Floo
   readonly ownClaimsFirst?: boolean;
 }
 
+// Plan 030 EP (the owner's round-4 R4-card-over-signs = wait; docs/pedagogy/review/answers-2026-12-11-evo-round-4/
+// responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json): the scheduler's
+// `waitsFor` for the intro sequence, family-neutral. An ordinary statement card (`holds`: flood's INTRO_LIVE_HOLDS, evo's
+// R-er-card and R-er-revisit) waits while an intro triad of its page has its signs on the screen (introSignsUp over the
+// page's intro rows, the record so far).
+export function introCardWaits(
+  intro: { readonly rows: readonly IntroTriadRow[]; readonly pageOrder: readonly string[]; readonly questionPages?: Readonly<Record<string, string>> },
+  seen: () => readonly EvidenceEntry[],
+  holds: ReadonlySet<string> = INTRO_LIVE_HOLDS as ReadonlySet<string>,
+): (c: FloodCandidate) => boolean {
+  return (c) => holds.has(c.row) && introSignsUp(seen(), introRowsOn(intro.rows, c.page, intro.pageOrder, intro.questionPages));
+}
+
 export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
   const reader = createFloodTriggerReader({ scaffold: true, ...(opts.seenEnough ? { seenEnough: opts.seenEnough } : {}) });
   // Plan 021, unit OX4: the record so far, for the open page's relevance (read only on a view page, cached per length).
@@ -794,6 +892,15 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     // Plan 021, unit OX4 (only on the open page's view).
     ...(opts.continuesVisit === undefined ? {} : { continuesVisit: opts.continuesVisit }),
     ...(opts.companionSpans === true ? { companionSpans: true } : {}),
+    // Plan 030, unit U7 (only with intro=1 do intro rows exist; set only by a caller that names them).
+    ...(opts.introNudgesUseMoves === undefined ? {} : { introNudgesUseMoves: opts.introNudgesUseMoves }),
+    ...(opts.introTriadTakesCard === undefined ? {} : { introTriadTakesCard: opts.introTriadTakesCard }),
+    ...(opts.introTriadOverBudget === undefined ? {} : { introTriadOverBudget: opts.introTriadOverBudget }),
+    // Plan 030 BR4 (BR3-budget; set only by a caller that names it).
+    ...(opts.introUsesVisitCap === undefined ? {} : { introUsesVisitCap: opts.introUsesVisitCap }),
+    // Plan 030 EP (R4-card-over-signs = wait): only with the intro option (intro=1), an ordinary statement card waits
+    // while an intro triad of its page has its signs on the screen (the record so far, `seen`).
+    ...(opts.intro !== undefined ? { waitsFor: introCardWaits(opts.intro, () => seen) } : {}),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

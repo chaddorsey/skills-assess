@@ -29,6 +29,22 @@ export interface ErSpeciesCounts {
   readonly by: { readonly [trait: string]: { readonly [value: string]: number } };
 }
 
+// Per-box places (shell/run.js `places()`; recorded beside the state as `state.places`, NOT inside `modelState()`): per
+// (place, kind) cell, how many organisms and how many have flowers, are mature, are healthy.
+export interface ErPlaceCell {
+  readonly place: number;
+  readonly kind: string;
+  readonly total: number;
+  readonly flowers: number;
+  readonly mature: number;
+  readonly healthy: number;
+}
+export interface ErPlacesRead {
+  readonly by: string;
+  readonly kind: string;
+  readonly cells: readonly ErPlaceCell[];
+}
+
 // One state, as read.
 export interface ErStateRead {
   readonly model: ErIncarnationId;
@@ -40,6 +56,8 @@ export interface ErStateRead {
   // The trait each incarnation's question is about (ER_STATE_FOCUS), with its counts in this state; null when the
   // incarnation names none, or names a trait the state does not count.
   readonly focus: { readonly species: string; readonly trait: string; readonly counts: { readonly [value: string]: number } } | null;
+  // Present ONLY when the input carried valid per-box places (the three five-sunlight models).
+  readonly places?: ErPlacesRead;
 }
 
 // Per incarnation, the kind and the trait its pages are about (the trait that picks the organism's image, K10):
@@ -103,6 +121,17 @@ function readCounts(x: unknown): { [species: string]: ErSpeciesCounts } | null {
   return out;
 }
 
+function readPlaces(x: unknown): ErPlacesRead | null {
+  if (!isObject(x) || typeof x.by !== "string" || typeof x.kind !== "string" || !Array.isArray(x.cells)) return null;
+  const cells: ErPlaceCell[] = [];
+  for (const c of x.cells) {
+    if (!isObject(c) || typeof c.place !== "number" || !Number.isFinite(c.place) || typeof c.kind !== "string") return null;
+    if (!isCount(c.total) || !isCount(c.flowers) || !isCount(c.mature) || !isCount(c.healthy)) return null;
+    cells.push({ place: c.place, kind: c.kind, total: c.total, flowers: c.flowers, mature: c.mature, healthy: c.healthy });
+  }
+  return { by: x.by, kind: x.kind, cells };
+}
+
 // A K10 state, or null. Never throws.
 export function readErState(x: unknown): ErStateRead | null {
   if (!isObject(x)) return null;
@@ -120,6 +149,7 @@ export function readErState(x: unknown): ErStateRead | null {
   const m = model as ErIncarnationId;
   const f = ER_STATE_FOCUS[m];
   const focusCounts = f.trait === null ? undefined : counts[f.species]?.by[f.trait];
+  const places = readPlaces(x.places);
   return {
     model: m,
     date: x.date,
@@ -128,6 +158,7 @@ export function readErState(x: unknown): ErStateRead | null {
     counts,
     settings: isObject(x.settings) ? x.settings : {},
     focus: f.trait !== null && focusCounts !== undefined ? { species: f.species, trait: f.trait, counts: focusCounts } : null,
+    ...(places !== null ? { places } : {}),
   };
 }
 

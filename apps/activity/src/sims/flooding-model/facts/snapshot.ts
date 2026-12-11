@@ -83,6 +83,11 @@ export { deriveRevisitsFrom, revisitBasisFrom, type RevisitMoment };
 // the flood external's rule path (engine/external/flood.ts), which may not
 // import src/claims itself. Not part of any snapshot.
 export { buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck };
+// Plan 030 round 4 (docs/completion/030-R4.md): the seen-enough part over a given claims map (claims/seen-enough-moments.ts
+// `deriveSeenEnough`, unchanged; its `map` parameter), passed through for the intro reader port
+// (./intro-reader.ts), which reads a COPY of the claims map with an intro row's intro-only holds. Not part of any
+// snapshot: no snapshot's bytes or schema change.
+export { deriveSeenEnough as deriveFloodSeenEnough };
 
 // Plan 018, unit F2: options that add parts. `tiers: true` adds `seenEnough`
 // (claims/seen-enough-moments.ts via claims/snapshot-part.ts, on

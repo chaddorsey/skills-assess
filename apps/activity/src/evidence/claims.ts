@@ -16,6 +16,7 @@
 import {
   ATTACHMENT_STANCES,
   CLAIM_FORMS,
+  EVO_PROPOSED_STATEMENTS,
   FLOOD_TRIAD_STATEMENTS,
   QUESTION_MAX_CHARS,
   WILDFIRE_STATEMENTS,
@@ -298,6 +299,25 @@ export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent)
 // wildfire's statements), by id: what a `from` other than claim-<n> may name.
 export const TEST_FROM_IDS: ReadonlySet<string> = new Set<string>([...FLOOD_TRIAD_STATEMENTS, ...WILDFIRE_STATEMENTS].map((r) => r.id));
 
+// Plan 030, Part C, unit C-U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md C1 "Test this", C3 C-U2 "TEST_FROM_IDS
+// from the curriculum's statement table (= round 1 U10b)"): "Test this" reads the CURRICULUM's own statements, so every
+// family with a statement card can use it. The ids a page's "Test this" may take up: the curriculum's K2 statement ids,
+// together with TEST_FROM_IDS (so flood's approved triad proposals, which are posable by its triads but not in its K2
+// table, stay takeable exactly as before). For flood and wildfire the result is TEST_FROM_IDS itself (their K2 ids are
+// already in it: pinned by evidence/claims-arc.test.ts), so their "Test this" is byte-identical.
+export function testFromIdsOf(statements: { readonly ids: readonly string[] } | null | undefined): ReadonlySet<string> {
+  if (statements === null || statements === undefined || statements.ids.every((id) => TEST_FROM_IDS.has(id))) return TEST_FROM_IDS;
+  return new Set<string>([...TEST_FROM_IDS, ...statements.ids]);
+}
+
+// C-U2: what a recorded `from` may name (the record's own check, fromProblem below, which has no curriculum in hand): an
+// id of ANY curriculum's statement table in contracts (flood's with its approved proposals, wildfire's, Evolution
+// Readiness's, PROPOSED). A curriculum whose statements are not in one of these tables would have its adaptations refused
+// by the record: evidence/claims-arc.test.ts pins that every registered curriculum's K2 ids are here. The Lab face's
+// statements are flood's; Connected Bio has none (plan 019 OD12). Widened only by evo's ids: every flood and wildfire id
+// is accepted and refused exactly as before.
+export const STATEMENT_FROM_IDS: ReadonlySet<string> = new Set<string>([...TEST_FROM_IDS, ...EVO_PROPOSED_STATEMENTS.map((r) => r.id)]);
+
 export interface TestContent {
   // The student's own words.
   readonly text: string;
@@ -307,9 +327,10 @@ export interface TestContent {
 
 // A new "I think" statement from "Test this": version 1 of a new id, in the think form, with `from`, no evidence and no
 // starter (the box is free text). Null for blank words or a blank id.
-export function planTestClaim(entries: readonly EvidenceEntry[], c: TestContent): ThinkingDraft | null {
+// C-U2: `ids`, the page's takeable statements (testFromIdsOf(curriculum.statements)); default TEST_FROM_IDS, as before.
+export function planTestClaim(entries: readonly EvidenceEntry[], c: TestContent, ids: ReadonlySet<string> = TEST_FROM_IDS): ThinkingDraft | null {
   const text = textOf(c.text);
-  if (text === "" || !TEST_FROM_IDS.has(c.from)) return null;
+  if (text === "" || !ids.has(c.from) || !STATEMENT_FROM_IDS.has(c.from)) return null;
   return {
     kind: "thinking",
     box: "think",
@@ -518,7 +539,8 @@ export function thinkingClaimProblem(x: unknown): string | null {
 // terms (version 1, think form, no evidence). OX6's message is kept for a value that is neither, so its tests read
 // unedited.
 function fromProblem(x: Record<string, unknown>): string | null {
-  if (typeof x.from !== "string" || !(CLAIM_ID.test(x.from) || TEST_FROM_IDS.has(x.from))) return "from is not claim-<n>";
+  // Plan 030 C-U2: any curriculum's statement (STATEMENT_FROM_IDS; was TEST_FROM_IDS, flood's and wildfire's only).
+  if (typeof x.from !== "string" || !(CLAIM_ID.test(x.from) || STATEMENT_FROM_IDS.has(x.from))) return "from is not claim-<n>";
   if (x.from === x.claim) return "a statement is not brought from itself";
   if (x.version !== 1 || x.previousSeq !== null) return "from is only on a statement's first version";
   if (x.form !== "think") return "a statement brought from another is in the think form";

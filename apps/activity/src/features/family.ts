@@ -63,6 +63,18 @@ export function slotsOver(sim: { x: number; y: number; width: number; height: nu
   return Array.from({ length: n }, (_, i) => ({ x: cx + (i - (n - 1) / 2) * gap, y }));
 }
 
+// Plan 030 EA (the owner's round-5 R5-covered = fix, "Yes: place the signs clear of the model's controls";
+// docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json): the slots spread between two fractions of the
+// simulation's width (`left`, `right`), on the same ground line as slotsOver. Used for the intro triad on a simulation
+// whose layout names `introFamilySlots` (Evolution Readiness: its toolbar sits at the model frame's lower left).
+export function slotsBetween(sim: { x: number; y: number; width: number; height: number }, n: number, left: number, right: number, { ground = 0.82 } = {}): Point[] {
+  const x0 = sim.x + sim.width * left;
+  const x1 = sim.x + sim.width * right;
+  const y = sim.y + sim.height * ground;
+  if (n <= 1) return [{ x: (x0 + x1) / 2, y }];
+  return Array.from({ length: n }, (_, i) => ({ x: x0 + ((x1 - x0) * i) / (n - 1), y }));
+}
+
 // Plan 008, unit A2: the family also offers the operations the dispatcher's
 // family realisers call (FamilyOps, realisers/types.ts), and unit A3 the
 // picks. None of them changes what the debug handle's calls do.
@@ -126,7 +138,9 @@ type LayoutReport = { cols: number; rows: number; px: number; overflow: boolean 
 // `actions.dispatcher.dispatch`). Absent, the handle's `changeMyMind` reports that it cannot dispatch.
 export type FamilyGate = (request: ActionRequest) => { readonly accepted: Promise<unknown>; readonly completed: Promise<unknown> };
 
-export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string, gate?: FamilyGate): Promise<Family> {
+// Plan 030 EA (R5-covered = fix): `place`, where the slots spread (slotsBetween) on this page; null or absent: slotsOver,
+// exactly as before. main.ts passes the layout's `introFamilySlots` only with intro on and on a page of the intro scope.
+export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string, gate?: FamilyGate, place?: { readonly left: number; readonly right: number } | null): Promise<Family> {
   const ids = parseFamily(value);
   const hazbot = await hazbotReady;
   const surface: Surface = ctx.surface;
@@ -150,7 +164,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   // features/actions.ts SurfaceLayout). Absent: centred on the frame and kept inside it, as plan 021 built.
   const familyTable = (ctx.sim.layout as { readonly familyTable?: { readonly centre?: unknown; readonly right?: unknown } }).familyTable;
   const tablePlace = familyTable && typeof familyTable.centre === "number" && typeof familyTable.right === "number" ? { centre: familyTable.centre, right: familyTable.right } : null;
-  const slots = () => slotsOver(surface.rectOf("sim"), members.length, slotOptions);
+  const slots = () => (place ? slotsBetween(surface.rectOf("sim"), members.length, place.left, place.right, slotOptions) : slotsOver(surface.rectOf("sim"), members.length, slotOptions));
   // Plan 008, unit A4: a sibling's body is every mesh it loaded with, named by
   // material (taken now, before any sign exists, so a board and its pole are
   // never part of the body).

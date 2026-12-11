@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {
+      "id": "intro-triads-flood",
+      "title": "Plan 030 intro triads: flood's rows IF-1, IF-2, IF-3 (PROPOSED)",
+      "what": "Each row is three approved flood statements, one per sibling, put up once on an activity's first model page after the student's runs and a saved run, and chosen by that saved run (intro=1, in no defaults profile; drafts=1 while PROPOSED). No new words: every sign is an approved statement in its approved words. Checked IT1-IT12 by scripts/pedagogy-intro-triads.mjs; the full sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved; each recommendation is the builder's, for your decision.",
+      "rows": [
+        {
+          "id": "IF-1",
+          "text": "1. ST-F-001 (TRUE in the model): \"The areas next to the river and lower than it are the ones that flood.\" | 2. ST-F-002 (FALSE in the model): \"Only one spot on the map will flood; the rest of the map stays dry.\" [its approved sign wording; the card reads \"Only the spot I picked will flood; the rest of the map stays dry.\"] | 3. ST-F-032 (TRUE in the model): \"A flood can keep going after the rain stops.\" -- posed on a1p7 (activity a1).",
+          "context": "ST-F-001: within-run, 1 run (\"One run that floods, read at several places.\"), seen-enough condition B computed from the run's series, no setting change; G3 holds rain-amount heavy, storm-length long, starting-water-level medium | ST-F-002 via its counterpart ST-F-001: within-run, 1 run (\"One run that floods, read at several places.\"), seen-enough condition B computed from the run's series, no setting change; G3 holds rain-amount heavy, storm-length long, starting-water-level medium | ST-F-032: within-run, 1 run (\"One run, read before and after the rain ends.\"), seen-enough condition C computed from the run's series, no setting change; G3 holds storm-length short",
+          "flag": "B5 says one heavy, long storm settles all three. G3 holds ST-F-001 at a long storm and ST-F-032 at a short one, and the reader agrees (measured with flood's reader port on synthetic a1p7 runs, apps/activity/src/evidence/intro-sequence.test.ts and src/features/intro-sequence-walk.test.ts): a three-day heavy storm shows ST-F-001 and ST-F-002, not ST-F-032; a one-day storm shows ST-F-032, not ST-F-001 or ST-F-002. So one run settles one pair or the other, not all three; each sign is still one-run workable.",
+          "recommend": "Approve for a trial behind intro=1 as flood's first-page intro triad. Note the flag: one run settles ST-F-001/002 (a long storm) or ST-F-032 (a short storm), not all three."
+        },
+        {
+          "id": "IF-2",
+          "text": "1. ST-F-001 (TRUE in the model): \"The areas next to the river and lower than it are the ones that flood.\" | 2. ST-F-032 (TRUE in the model): \"A flood can keep going after the rain stops.\" | 3. ST-F-033 (TRUE in the model): \"A flood can affect people whose buildings stay dry, by cutting off the roads they need.\" -- posed on a3p4 (activity a3).",
+          "context": "ST-F-001: within-run, 1 run (\"One run that floods, read at several places.\"), seen-enough condition B computed from the run's series, no setting change; G3 holds rain-amount heavy, storm-length long, starting-water-level medium | ST-F-032: within-run, 1 run (\"One run, read before and after the rain ends.\"), seen-enough condition C computed from the run's series, no setting change; G3 holds storm-length short | ST-F-033: within-run, 1 run (\"One run that floods, read at a road and at the dry places it links.\"), seen-enough condition B computed from the run's series, no setting change; G3 holds rain-amount heavy, storm-length long, starting-water-level high, time-period present, levees none",
+          "flag": "B5 placed IF-2 on activity a1 (a1p7), saying ST-F-033's reveal offers all there. reveal-flood.json gives a1p7 offers 'part' for ST-F-033 (missing 'time-period at present'), so on a1 the row fails IT5. It is placed on a3 (a3p4), where all three are offered in full. An all-true a1 alternative is not available among approved statements: ST-F-042 (the other one-run within-run C reader) has G1 truth unknown (fails IT3).",
+          "recommend": "Decide the page: keep it on a3 (a3p4) as built, or drop it. An all-true a1 row is not available among approved statements (ST-F-033 is offered only in part on a1p7; ST-F-042's truth is unknown)."
+        },
+        {
+          "id": "IF-3",
+          "text": "1. ST-F-033 (TRUE in the model): \"A flood can affect people whose buildings stay dry, by cutting off the roads they need.\" | 2. ST-F-017 (FALSE in the model): \"A flood only affects people whose buildings are under water.\" | 3. ST-F-032 (TRUE in the model): \"A flood can keep going after the rain stops.\" -- posed on a3p4 (activity a3).",
+          "context": "ST-F-033: within-run, 1 run (\"One run that floods, read at a road and at the dry places it links.\"), seen-enough condition B computed from the run's series, no setting change; G3 holds rain-amount heavy, storm-length long, starting-water-level high, time-period present, levees none | ST-F-017 via its counterpart ST-F-033: within-run, 1 run (\"One run that floods, read at a road and at the dry places it links.\"), seen-enough condition B computed from the run's series, no setting change; G3 holds rain-amount heavy, storm-length long, starting-water-level high, time-period present, levees none | ST-F-032: within-run, 1 run (\"One run, read before and after the rain ends.\"), seen-enough condition C computed from the run's series, no setting change; G3 holds storm-length short",
+          "flag": "G3 holds ST-F-033 at a long storm with high water in the present period, and ST-F-032 at a short storm; as for IF-1, one run may settle ST-F-033 and ST-F-017 or ST-F-032, not all three (not measured on a3p4).",
+          "recommend": "Approve for a trial behind intro=1 on a3p4 (posed after IF-2 only if IF-2 is dropped or not supported by the saved run). Note the hold flag."
+        }
+      ]
+    }
+  ]
+}

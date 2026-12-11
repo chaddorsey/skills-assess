@@ -395,6 +395,18 @@ export function createErSituationsReader(rows: readonly ErSituationRow[], opts: 
     name: "evolution-readiness",
     rows: rows.map(erSchedulerRowOf),
     triggers: createErTriggerReader,
+    // Plan 030 EP (the owner's round-4 BR4-E-mechanism = port): the run closes the intro rows read (rows-situations.ts
+    // option `intro`, only with intro=1): EC7's fold's closes, a pause or a completion, as R-er-card's (this simulation's
+    // own events only). Each run is named "<page>#<run>", so a run paused and resumed counts once.
+    introCloses() {
+      const runs = createErRunWatcher();
+      return {
+        observe(e) {
+          if (e.kind === "student-event" && (e as { frame?: string }).frame !== undefined) return [];
+          return runs.observe(e).closed.map((r) => ({ page: r.page, startedSeq: r.startedSeq, run: keyOf(r) }));
+        },
+      };
+    },
     candidates() {
       const runs = createErRunWatcher();
       let page: string | null = null;

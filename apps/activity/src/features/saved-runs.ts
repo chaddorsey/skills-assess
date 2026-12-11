@@ -10,9 +10,15 @@
 //    `runPhase`; amendment 74, B5). "Save this moment": while paused.
 //  - Open a card (a <details>), and "Remove from shelf" (an `unsaved` entry;
 //    both entries stay, content is kept).
-// Neither Hazbot nor the page saves or removes anything, and nothing reacts
-// to a save (plan boundaries; R6, R21): no policy row, prompt or engine rule
-// reads these entries, and this module dispatches no action.
+// Neither Hazbot nor the page saves or removes anything (R6), and this module
+// dispatches no action. Nothing reacts to a save (R21) EXCEPT, only with the
+// switch intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off), the two uses plan 030 lifts it for
+// (docs/plans/2026-12-10-030-intro-triads-investigation.md, "Owner's answers",
+// B9 Q11, 2026-12-10): the intro save point (R-intro-save) is dropped by a
+// save and not raised once the page has one, and the intro triad is raised,
+// selected and posed after a save, chosen by the saved run (evidence/
+// intro-sequence.ts; engine/external/flood-situations.ts). No other policy
+// row, prompt or engine rule reads these entries.
 //
 // The picture (K7, V0's method; packages/sim-host/src/bridge/capture.ts) is
 // taken from a task: when a run ends by itself (the `SimulationEnded` entry,

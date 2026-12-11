@@ -54,7 +54,11 @@ test("a1p3 with no switches: deck with its photo, question band, a run, a statem
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   // Plan 028, unit OG (named edit; was "...&page=a1p3&defaults=on"): `opening=0`, the explicit off value.
-  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&opening=0");
+  // Plan 030 EA (named edit; was "...&defaults=on&opening=0"): intro is in evo's profile now (the owner's round-5 R5-merge),
+  // and with it on a1p3 (an intro page) the ordinary statement card waits for the intro sequence (plan 030 BR2), so the
+  // card this test reads in the dock does not come; `intro=0`, the explicit off value, keeps the test what it was. The
+  // intro sequence on a1p3 is e2e/ie1-evo-intro.spec.ts's.
+  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&opening=0&intro=0");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="reset"]')).toHaveCount(1, { timeout: LOAD_MS });
   const frame = erFrame(page);

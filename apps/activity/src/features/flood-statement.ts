@@ -105,7 +105,7 @@
 //    `{kind: "runPoint", startedSeq, atSeq}` (`memberStopPointRun`). Old behaviour, kept for every curriculum without
 //    the flag (flood, the Lab face): amendment 11 is met only by a completed run, and a member curriculum's picker
 //    offers its completed runs only.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle, type SimRunPhases } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, INTRO_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle, type SimRunPhases } from "@hazbot/contracts";
 import { deriveRunCores, shownCitedNumbers, startedRunNumbers } from "../evidence/runs";
 import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
@@ -122,7 +122,9 @@ import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
 import { draftMembersRefusal, scaffoldWording, unfinishedRunLabel, type UnfinishedRunKind } from "./scaffold-words";
 import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
-import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
+import { createFamilyPoser, createIntroTriadPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type IntroTriadPoser, type TriadPoser } from "./statement-family";
+// Plan 030, unit U8: the intro switch.
+import { introOn } from "../evidence/intro-sequence";
 import { runLabel } from "./thinking";
 import { bearsOnRunsIn, mountStatementCard, revisitProblem, revisitsOf, revisitViewOf, statementCurriculum, type RevisitRules } from "./statement-mount";
 import { curriculumOf, resolveSim } from "../curricula/index";
@@ -587,10 +589,30 @@ export function memberRunChoices(runLifecycle: SimRunLifecycle): (entries: reado
   };
 }
 
+// Plan 030 round 4 (docs/completion/030-R4.md Part 2; the owner approved Q2-M1, M2, G1, G2, G3 on 2026-12-11, for intro
+// triads): flood's INTRO-ONLY statements (contracts INTRO_STATEMENTS, generated from the intro-triads file's own
+// statement table, rule IT16) as rows the intro poser and the card can hold. They are in NO ordinary table
+// (FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, the claims map, the approved sign words, "Test this"): only the intro poser
+// (with intro=1) and the card it opens (with intro=1) see them, so nothing ordinary can pose them. No idea node and no
+// claim record, as the approved proposals (PROP-F-*); a claim's responses (agree, disagree, wonder), as every flood
+// claim's.
+export const FLOOD_INTRO_STATEMENT_ROWS = INTRO_STATEMENTS.filter((s) => s.curriculum === "geo-flood-678").map((s) => ({
+  id: s.id,
+  words: s.words,
+  nodeId: null,
+  nodeKind: "intro" as const,
+  pages: [] as readonly string[],
+  responses: ["agree", "disagree", "wonder"] as const,
+}));
+export const FLOOD_INTRO_POSER_TABLE: readonly ((typeof FLOOD_TRIAD_STATEMENTS)[number] | (typeof FLOOD_INTRO_STATEMENT_ROWS)[number])[] = [...FLOOD_TRIAD_STATEMENTS, ...FLOOD_INTRO_STATEMENT_ROWS];
+const isFloodIntroStatement = (id: string): boolean => FLOOD_INTRO_STATEMENT_ROWS.some((r) => r.id === id);
+
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
 // on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
 // statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
 // Plan 028, unit FX: `table` is the curriculum's triad table (`statements.triadTable`); absent, FLOOD_TRIAD_STATEMENTS.
+// Plan 030 round 4: the intro poser passes FLOOD_INTRO_POSER_TABLE, which adds the intro-only statements (below).
+// (Merge of main into intro-triads: both sides had added the same `table` parameter; main's spelling kept.)
 export function floodTriadSignProblem(
   entries: readonly EvidenceEntry[],
   id: unknown,
@@ -672,6 +694,10 @@ export interface FloodStatement {
   readonly bySibling?: (id: unknown, supportSeq?: number | null) => Promise<FamilyPosing | null>;
   // Plan 018, unit FT2, only with `triads=1` and a family: the triad poser (the flood chooser's R-triad poses through it).
   readonly triads?: TriadPoser;
+  // Plan 030, unit U8, only with `intro=1` and the triad poser: the intro poser (the same rules, an intro row adapted:
+  // statement-family.ts createIntroTriadPoser), whether a statement may be its target here (a statement of this page),
+  // and a statement's node kind (for the support's intent). The flood chooser's intro presenter poses through it.
+  readonly intro?: { readonly poser: IntroTriadPoser; targetOk(id: string): boolean; nodeKindOf(id: string): string | null };
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
@@ -753,7 +779,13 @@ export function mountFloodStatement(
       ? undefined
       : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle, ...(stopFlag !== null && adapter.runPhase !== undefined ? { stopPoint: adapter.runPhase } : {}) };
   const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
-  const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? triadTable : statements.table, {
+  // Plan 030 round 4: with intro=1 (and the triads' table), the card can also open an intro-only statement picked from an
+  // intro triad's sign (FLOOD_INTRO_POSER_TABLE); otherwise exactly as before.
+  // Merge of main (plan 028 FX's `triadTable`): only on flood's own triad table. A curriculum that names its own
+  // (Evolution Readiness) has no intro rows and keeps main's table exactly.
+  const introTables = introOn(search) && triadTable === FLOOD_TRIAD_STATEMENTS;
+  const cardTable = triadsHere ? (introTables ? FLOOD_INTRO_POSER_TABLE : triadTable) : statements.table;
+  const card = mountStatementCard(ctx.surface.thinking, record, cardTable, {
     certainty: certaintyOn(search),
     runChoices,
     // Plan 020, unit PA4: the paused or cut run that raised the card, on flood's own table (not the Lab face's: its
@@ -770,7 +802,11 @@ export function mountFloodStatement(
     // curriculum's claims map (statement-mount.ts `bearsOnRunsIn`), so the Lab face's card reads the Lab's map (where
     // ST-F-035 is revealed by a Lab run) and not flood's (where it is cannot-show). Flood's curriculum's map is
     // FLOOD_CLAIM_MAP itself, so flood's card answers exactly as `floodBearsOnRuns` did.
-    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsOf(curriculum) }, askWhy: { search } } : {}),
+    // Plan 030 BR (the first browser run, docs/completion/030-BR.md): an intro-only statement (ST-FI-*, in no claims map)
+    // is read off ONE run by its reader (intro-reader.ts), so a run bears on it: its card offers the run picker, to cite
+    // the saved run, instead of recording "cannot-show" with no picker (as `bearsOnRunsOf` alone said, since the
+    // statement is in no claims map). Only with intro=1 on flood's own triad table; otherwise exactly as before.
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: introTables ? (id: string) => isFloodIntroStatement(id) || bearsOnRunsOf(curriculum)(id) : bearsOnRunsOf(curriculum) }, askWhy: { search } } : {}),
     // Plan 018, I4: only with revisit=1.
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
     // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).
@@ -810,6 +846,8 @@ export function mountFloodStatement(
   };
   // Plan 018, FT1: the triad poser, only with triads=1 and a family.
   let triadPoser: TriadPoser | null = null;
+  // Plan 030, unit U8.
+  let introPoser: FloodStatement["intro"] | null = null;
   // Plan 016, unit L5: a curriculum whose triads are proposed (the Lab face's, OL13) poses them only with drafts=1.
   const triadsDraftRefusal = triadsOn(search) ? draftMembersRefusal(curriculum, ["triads"], search, "triads=1") : null;
   if (triadsDraftRefusal !== null) {
@@ -821,30 +859,51 @@ export function mountFloodStatement(
       ctx.debug.triadsRefused = reason;
       console.warn(reason);
     } else {
-      const triads = createTriadPoser({
+      const base: Omit<Parameters<typeof createTriadPoser>[0], "triads"> & { targetOnPage: (id: string) => boolean } = {
         record,
         dispatch: family.dispatch,
         siblings: family.siblings,
         // Plan 018, FT2: the approved statements and proposals (answer 4).
         table: triadTable,
         signWordings: statements.signWordings,
-        triads: triadBank,
         runOpen: facts.runOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
         pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
         whyNot: (id, extra) => floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
         rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, triadTable),
-        targetOnPage: (id) => {
+        targetOnPage: (id: string) => {
           const pages = statements.table.find((s) => s.id === id)?.pages;
           return pages !== undefined && onPage(pages, rulesPage());
         },
-      });
+      };
+      // Plan 030, unit U8 (was: these options given to createTriadPoser directly, with `triads: triadBank`).
+      const triads = createTriadPoser({ ...base, triads: triadBank });
       triadPoser = triads;
+      // Plan 030, unit U8: the intro poser, only with intro=1.
+      // Plan 030 round 4: over FLOOD_INTRO_POSER_TABLE. An intro-only statement is posed only through its intro row (whose
+      // generated `pages` are where the row is offered and achievable): as a target, the page's run rules without the
+      // page (as a rival's); every other statement exactly as before.
+      if (introTables) {
+        const introRules = (id: string, extra?: { readonly pausedPastPeak?: boolean }) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, FLOOD_INTRO_POSER_TABLE);
+        const introBase = {
+          ...base,
+          table: FLOOD_INTRO_POSER_TABLE,
+          whyNot: (id: string, extra?: { readonly pausedPastPeak?: boolean }) => (isFloodIntroStatement(id) ? introRules(id, extra) : base.whyNot(id, extra)),
+          rivalWhyNot: introRules,
+          targetOnPage: (id: string) => isFloodIntroStatement(id) || base.targetOnPage(id),
+        };
+        introPoser = { poser: createIntroTriadPoser(introBase), targetOk: introBase.targetOnPage, nodeKindOf: (id) => FLOOD_INTRO_POSER_TABLE.find((x) => x.id === id)?.nodeKind ?? null };
+      } else if (introOn(search) && (curriculum.introTriads?.length ?? 0) > 0) {
+        // Plan 030 EP (the owner's round-4 BR4-E-mechanism = port): on another curriculum with intro rows (Evolution
+        // Readiness), the intro poser is the same adapter over the page's own triad poser options (its table, sign
+        // wordings and rules), family-neutral: no intro-only statements there. Without intro=1 nothing here exists.
+        introPoser = { poser: createIntroTriadPoser(base), targetOk: base.targetOnPage, nodeKindOf: (id) => triadTable.find((x) => x.id === id)?.nodeKind ?? null };
+      }
       ctx.debug.triads = triadsDebug(triads, triadBank);
     }
   }
-  const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}) };
+  const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}), ...(introPoser ? { intro: introPoser } : {}) };
   if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
   // Plan 019, unit G2d: on a curriculum whose statement table is not flood's (the Lab face; `members`), bringing a claim
   // back reads that curriculum and simulation (the common rule, statement-mount.ts `revisitProblem`, as wildfire's

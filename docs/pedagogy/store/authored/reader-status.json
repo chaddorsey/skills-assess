@@ -1,0 +1,26 @@
+{
+  "_about": "Plan 030, unit U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md B2, 'Reader table'): whether a run's facts settle a statement by a reader that COMPUTES the result, per simulation and statement: computable, approximate or none. Read by scripts/pedagogy-intro-triads.mjs (rule IT6: every intro-triad sign must be computable). Where a rule in the code or the stores decides it, the status is DERIVED by scripts/pedagogy/reader-status.mjs and is not written here ('derived' names the rule); where none does, the ids are AUTHORED here with their source. A statement listed nowhere is 'none'. Not student-facing; no wording.",
+  "date": "2026-12-10",
+  "sims": {
+    "flooding-model": {
+      "rule": "derived",
+      "derivedFrom": "docs/pedagogy/store/authored/reveal-flood.json: every entry with a seenEnough condition (a misconception read through its counterpart carries the counterpart's condition). The page computes the moment from the run's series (apps/activity/src/claims/seen-enough-moments.ts deriveSeenEnough)."
+    },
+    "lab": {
+      "rule": "derived",
+      "derivedFrom": "packages/contracts/src/sims/lab-facts.ts LAB_SEEN_ENOUGH_RULES: the claims a Lab seen-enough rule reads (apps/activity/src/sims/lab/facts/fold.ts)."
+    },
+    "evolution-readiness": {
+      "rule": "authored",
+      "source": "Four rated computable (ST-E-022 as evidence against, 023, 031, 035) and ten approximate (ST-E-010, 012, 018, 020, 024, 030, 039, 040, 046, 049): docs/completion/028-CR.md 'Per claim', the readers of apps/activity/src/sims/evolution-readiness/facts/shown.ts. ST-E-021 computable: its reader apps/activity/src/sims/evolution-readiness/facts/rise.ts (ER_RISE_STATUS). ST-E-051 approximate: facts/shown.ts's rule for it (read by ST-E-010's rule). ST-E-001, 002, 004, 005, 006, 007, 008 computable: plan 030 unit EP, apps/activity/src/sims/evolution-readiness/facts/boxes.ts (per-box readers over the recorded places). ST-E-014, 015 computable on a one-parent run: plan 030 unit EA, apps/activity/src/sims/evolution-readiness/facts/young.ts (the young's leaf sizes against the one parent's, from the model's own state).",
+      "computable": ["ST-E-001", "ST-E-002", "ST-E-004", "ST-E-005", "ST-E-006", "ST-E-007", "ST-E-008", "ST-E-014", "ST-E-015", "ST-E-021", "ST-E-022", "ST-E-023", "ST-E-031", "ST-E-035"],
+      "approximate": ["ST-E-010", "ST-E-012", "ST-E-018", "ST-E-020", "ST-E-024", "ST-E-030", "ST-E-039", "ST-E-040", "ST-E-046", "ST-E-049", "ST-E-051"]
+    },
+    "wildfire-model": {
+      "rule": "authored",
+      "source": "plan 030 A5.3 and B5: wildfire has no claim-specific reader; its seen-enough moment is one generic condition, fire-stopped-spreading (apps/activity/src/sims/wildfire-model/facts/index.ts, OD9). Plan 030 unit U10a would add ST-W-011, 016 and 018.",
+      "computable": [],
+      "approximate": []
+    }
+  }
+}

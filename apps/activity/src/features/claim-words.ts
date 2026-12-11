@@ -36,6 +36,9 @@ export interface ClaimWordsOptions {
   readonly earlierWord?: ClaimWord | null;
   readonly bringWord?: ClaimWord | null;
   readonly addToStoryboard?: (item: DrawerItem) => void;
+  // Plan 030, Part C, unit C-U2: the statements "Test this" may take up (claim-cards.ts `testFromIds`); absent:
+  // TEST_FROM_IDS, as before. (Merge of main: main lifted the cards' mount here from flood-words.ts.)
+  readonly testFromIds?: ReadonlySet<string>;
 }
 
 export interface ClaimWordsMount {
@@ -88,6 +91,7 @@ export function mountClaimWords(
         debug: ctx.debug,
         ...(o.addToStoryboard ? { addToStoryboard: o.addToStoryboard } : {}),
         ...(o.runSlot === false ? { runSlot: false } : {}),
+        ...(o.testFromIds !== undefined ? { testFromIds: o.testFromIds } : {}),
       });
     }
   }

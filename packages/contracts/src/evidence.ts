@@ -803,7 +803,11 @@ type FloodSeriesKeysAbsent = {
 // the record's `assist` hook as for a `sign-pick`. No ladder target shows any
 // of them, so the stamp is unaided (R19, R21). Nothing in the engine reads
 // them (amendment 73; owner's answer B4), and they never become plan 007's
-// `ideas` items (reading B6). Runtime checks: apps/activity/src/evidence/saved.ts.
+// `ideas` items (reading B6), except, only with intro=1, a `saved` entry in
+// plan 030's two uses (docs/plans/2026-12-10-030-intro-triads-investigation.md,
+// "Owner's answers", B9 Q11): the flood situations drop the intro save point at
+// it and raise the intro triad chosen by it (apps/activity/src/evidence/
+// intro-sequence.ts). Runtime checks: apps/activity/src/evidence/saved.ts.
 
 // Kinds of item.
 export const SAVED_ITEM_KINDS = ["run", "moment"] as const;

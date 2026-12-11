@@ -25,8 +25,10 @@
 //    actions go through the single gate as source `rules` at once, each later step after its wait. No support (as a
 //    pointing move of flood's). The gate records each `action-dispatched` or its own `action-rejected`.
 import { ACTION_SPECS, PROPOSAL_REJECTIONS, type Action, type ActionRequest, type EvidenceDraft, type EvidenceEntry, type MenuPick, type ProposalRejection, type RejectionCode } from "@hazbot/contracts";
-import { createFloodScheduler, type FloodDecision } from "./flood-scheduler";
-import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
+import { createFloodScheduler, introCardWaits, type FloodDecision } from "./flood-scheduler";
+import { isArcRow, isFloodStudentAct, isIntroRow, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
+import { createIntroRaiser, type IntroClose, type IntroRowsOptions } from "./intro-situations";
+import { createArcRaiser, type ArcRowsOptions } from "./arc-situations";
 import type { FloodTriggerFired } from "./flood-triggers";
 import { recordable } from "./propose";
 
@@ -53,6 +55,35 @@ export interface SituationsReader {
   check(entries: readonly EvidenceEntry[], c: FloodCandidate, plan: RowsPlan): RowsPickCheck;
   // Why the candidate is stale now (the student did it first), or null.
   stale?(entries: readonly EvidenceEntry[], c: FloodCandidate): string | null;
+  // Plan 030 EP: the family's run CLOSES, entry by entry (page, start, a key naming the run), for the intro rows
+  // (./intro-situations.ts). Absent: the intro rows are never raised on this face.
+  introCloses?(): { observe(e: EvidenceEntry): readonly IntroClose[] };
+}
+
+// Plan 030 EP (the owner's round-4 BR4-E-mechanism = port): the intro sequence on the rows path, only with intro=1
+// (features/engine.ts). `situations`: the rows, page list, reader port, fade and Start anchor; `holds`: the face's
+// ordinary statement rows, which are not raised while the sequence is live on their page (BR2) and wait while an intro
+// triad's signs are on the screen (R4-card-over-signs = wait); `present`: the page's intro presenter
+// (features/intro-sequence.ts createIntroPresenter, family-neutral).
+export interface RowsIntro {
+  readonly situations: IntroRowsOptions;
+  readonly holds: ReadonlySet<string>;
+  present(row: "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey: string, point?: string): boolean;
+}
+
+// Plan 030 EA (the owner's round-4 BR4-E-adapt and BR4-E-author = after-intro): the arc's two points on the rows path,
+// only with intro on (features/engine.ts). `situations`: the page list, stage boundaries, "Test this"'s statements and
+// the family's per-run reader (./arc-situations.ts); `holds`: the face's ordinary card rows, dropped when raised at the
+// same entry as an R-adapt on the same page, and waiting while one is pending there or its point is held (a new card
+// would replace the card whose "Test this" the point needs);
+// `present`: the page's arc presenter (features/arc.ts createArcPresenter, family-neutral), given the statement whose
+// card must show "Test this" (null for R-author).
+export interface RowsArc {
+  readonly situations: ArcRowsOptions;
+  readonly holds: ReadonlySet<string>;
+  // How long a made R-adapt point stays (features/arc.ts ARC_POINT_HOLD_MS); the held cards wait that long after it.
+  readonly holdMs?: number;
+  present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string, statement: string | null): boolean;
 }
 
 export interface RowsCardPoser {
@@ -75,6 +106,10 @@ export interface RowsSituationsOptions {
   dispatch(request: ActionRequest): unknown;
   schedule(fn: () => void, ms: number): () => void;
   now(): number;
+  // Plan 030 EP: the intro sequence (intro=1). Absent: exactly as before.
+  readonly intro?: RowsIntro;
+  // Plan 030 EA: the arc (intro on). Absent, or a reader with no run closes: exactly as before.
+  readonly arc?: RowsArc;
 }
 
 export type RowsCarryResult = { readonly ok: true; readonly form: "card" | "actions"; readonly supportSeq: number | null } | { readonly ok: false; readonly code: string; readonly reason: string };
@@ -103,7 +138,26 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
   const { record, reader } = opts;
   const triggers = reader.triggers();
   const situations = reader.candidates();
-  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows });
+  // Plan 030 EP: the record so far (the intro holds read it) and the intro raiser, only with the intro option.
+  const seenAll: EvidenceEntry[] = [];
+  const intro = opts.intro !== undefined && reader.introCloses !== undefined ? { o: opts.intro, raiser: createIntroRaiser(opts.intro.situations), closes: reader.introCloses() } : null;
+  let introPage: string | null = null;
+  // Plan 030 EA: the arc raiser and its own watcher of the family's run closes, only with the arc option.
+  const arc = opts.arc !== undefined && reader.introCloses !== undefined ? { o: opts.arc, raiser: createArcRaiser(opts.arc.situations), closes: reader.introCloses() } : null;
+  // Plan 030 EA: the face's ordinary card rows (`arc.holds`) WAIT on a page while an R-adapt is pending there, and for the
+  // point's hold after it is made (`arc.holdMs`), so a new card does not replace the card whose "Test this" Hazbot points
+  // at (measured in the browser, it030ea3/ea4: a card raised at a later close of the same run took the card's place and
+  // the point was refused). The intro's wait, as before, with or without it.
+  const adaptMadeAt = new Map<string, number>();
+  const introWaits = intro !== null ? introCardWaits(intro.o.situations, () => seenAll, intro.o.holds) : null;
+  const arcWaits =
+    arc !== null
+      ? (c: FloodCandidate): boolean =>
+          arc.o.holds.has(c.row as string) &&
+          (scheduler.pending().some((p) => p.row === "R-adapt" && p.page === c.page) || opts.now() < (adaptMadeAt.get(c.page) ?? -Infinity) + (arc.o.holdMs ?? 0))
+      : null;
+  const waitsFor = introWaits === null && arcWaits === null ? null : (c: FloodCandidate): boolean => introWaits?.(c) === true || arcWaits?.(c) === true;
+  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(waitsFor !== null ? { waitsFor } : {}) });
   const log: RowsSourceDecision[] = [];
   const results = new Map<string, RowsCarryResult>();
   // Supports awaiting their uptake: support seq -> the posing's seq.
@@ -132,6 +186,25 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
   const proposalOf = (plan: RowsPlan): unknown =>
     plan.kind === "card" ? { pick: plan.pick, intent: plan.intent } : { pick: plan.pick, actions: plan.steps.flatMap((s) => s.actions) };
   const carryOne = (c: FloodCandidate, decisionKey: string): RowsCarryResult => {
+    // Plan 030 EP: an intro row is the page's intro presenter's to carry (as on flood: flood-situations-source.ts).
+    if (isIntroRow(c.row)) {
+      const ok = intro !== null && intro.o.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey, c.points[0]);
+      return ok ? { ok: true, form: c.card ? "card" : "actions", supportSeq: null } : { ok: false, code: "intro-refused", reason: "intro-refused: the intro presenter could not show it now" };
+    }
+    // Plan 030 EA: an arc point is the page's arc presenter's to carry (as on flood: flood-situations-source.ts).
+    if (isArcRow(c.row)) {
+      const ok = arc !== null && c.points[0] !== undefined && arc.o.present(c.row as "R-adapt" | "R-author", decisionKey, c.points[0], c.claim);
+      if (ok && c.row === "R-adapt" && arc !== null) {
+        adaptMadeAt.set(c.page, opts.now());
+        // Look again once the hold is over, so the waiting card is offered then.
+        const stop = opts.schedule(() => {
+          timers.delete(stop);
+          reschedule();
+        }, (arc.o.holdMs ?? 0) + 1);
+        timers.add(stop);
+      }
+      return ok ? { ok: true, form: "actions", supportSeq: null } : { ok: false, code: "arc-refused", reason: "arc-refused: the arc presenter could not show it now (its control is not shown)" };
+    }
     const entries = record.entries();
     const plan = reader.plan(c);
     const refuse = (code: ProposalRejection, reason: string): RowsCarryResult => {
@@ -194,8 +267,21 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
     result: results.get(d.decisionKey) ?? null,
   });
   const observe = (e: EvidenceEntry) => {
+    seenAll.push(e);
     const fired = triggers.readAll(e);
-    const candidates = situations.observe(e);
+    let candidates = situations.observe(e);
+    if (intro !== null) {
+      const entered = fired.find((f) => f.trigger === "page-entered");
+      if (entered !== undefined && "page" in entered) introPage = entered.page as string;
+      const raised = intro.raiser.observe(e, { closes: intro.closes.observe(e), pageEntered: entered !== undefined, page: e.rung ?? introPage });
+      // BR2 on this path: no ordinary statement card while the intro sequence is live on its page.
+      candidates = [...candidates.filter((c) => !(intro.o.holds.has(c.row as string) && intro.raiser.live(c.page))), ...raised];
+    }
+    if (arc !== null) {
+      const raised = arc.raiser.observe(e, arc.closes.observe(e));
+      const adaptOn = new Set(raised.filter((c) => c.row === "R-adapt").map((c) => c.page));
+      candidates = [...candidates.filter((c) => !(arc.o.holds.has(c.row as string) && adaptOn.has(c.page))), ...raised];
+    }
     const { decisions, reoffer } = scheduler.observe(e, fired, [], candidates);
     for (const d of decisions) log.push(logged(d));
     // Held cards (D8 heldToNextEntry) come back at the page's next entry, raised again at that entry.

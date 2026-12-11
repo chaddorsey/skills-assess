@@ -34,6 +34,8 @@ const MALFORMED: { readonly [member: string]: readonly [unknown, string] } = {
   questions: [{ rows: [{ id: "CQ-F-a1", activity: "a1" }], pages: {}, open: [], wording: { prefix: "W-CQ-", rows: [] } }, "a questions member ({rows: [{id, activity, text, pages}], pages: {<page>: <activity>}, open, wording: {prefix, rows}})"],
   // Plan 020, unit CX1: MALFORMED gains one entry, `context` (K17).
   context: [{ decks: [{ id: "d", kind: "activity", page: "a1p7", slides: [{ id: "s" }], question: null }], wording: [], controls: {} }, "a context member ({decks: [{id, kind, page, slides: [{id, title, sentences}], question}], wording, controls})"],
+  // Plan 030, unit U1: MALFORMED gains one entry, `introTriads` (K18; was: no entry).
+  introTriads: [[{ id: "IF-1", curriculum: "c", activity: "a1", signs: ["S-1", "S-2"], status: "PROPOSED", pages: [] }], "a list of intro triads ([{id, curriculum, activity, signs (three), status, pages, truths}])"],
 };
 
 const throwsFor = (member: string): void => {
@@ -77,6 +79,8 @@ describe("curriculumParts", () => {
   it("throws the stated message for a malformed companions member", () => throwsFor("companions"));
   it("throws the stated message for a malformed questions member", () => throwsFor("questions"));
   it("throws the stated message for a malformed context member", () => throwsFor("context"));
+  // Plan 030, unit U1.
+  it("throws the stated message for a malformed introTriads member", () => throwsFor("introTriads"));
 
   it("accepts the three curricula and every adapter's curriculum", () => {
     for (const c of [wildfireCurriculum, floodCurriculum, cbioCurriculum]) expect(curriculumParts(c)).not.toBeNull();
