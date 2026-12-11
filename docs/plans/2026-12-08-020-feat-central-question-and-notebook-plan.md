@@ -721,3 +721,19 @@ The owner: "1) Remind me of the options? 2) yes. 3) go with your guess."
 - **1: not decided.** The owner asked to see the options again.
 - **2: draft the starter words for WE-4.** Drafts only, shown to no student (unit WF6).
 - **3: CG-F1 approved as built.** ST-F-026 is recorded as `instructionCannotReveal` on a5p5 (and on the retired a5p4), because that page's "extreme" rain is weaker than "heavy". Its "the owner has not answered" notes in `reveal-flood.json` are replaced by this approval (unit WF6).
+
+## The owner approves row 5's runs wording on a2p4 (2026-12-11, verbatim)
+
+Follow-up 1 of the section above ("Remind me of the options?"). The orchestrator put the options for row 5's ask on the
+wind page, a2p4 (the draft row `W-EN-W-row5-ask-a2p4`, entered by unit WF5, `docs/completion/020-WF5.md` section 7),
+as "Keep / A / B":
+- **Keep:** the approved zone sentence, "Look at how each zone burned. Does this change what you think?";
+- **A:** "Look at how each run burned. Does this change what you think?";
+- **B:** "Look at how the fire burned in your last two runs. Does this change what you think?"
+
+The owner: "A is good, yes."
+
+- **Approved:** draft A, as drafted. `W-EN-W-row5-ask-a2p4` becomes approved with the text "Look at how each run burned.
+  Does this change what you think?", and the engine asks it for row 5 on a page compared between runs (a2p4), through
+  the wiring WF5 built (`acrossRunWords.row5Ask`). Every other page keeps the approved zone sentence. Recorded and
+  applied by unit WF6 (`docs/completion/020-WF6.md`), as plan 024 unit AP4 approved `W-EN-W-row2-ask-a2p4`.

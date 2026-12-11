@@ -22,6 +22,8 @@ const D1 = "Both runs had the same wind, so nothing about the wind could make th
 const D2 = "These two runs differ in more than one way. What do you think changed the fire?";
 const D3 = "How does this graph differ from your last run's? What does that tell you about the wind?";
 const WORDS_ON: AcrossRunWords = { row2Tell: D1, row3Ask: D2, row4Ask: D3 };
+// Plan 020, "The owner approves row 5's runs wording on a2p4 (2026-12-11, verbatim)" (unit WF6, added): row 5's run ask.
+const ROW5_RUNS = "Look at how each run burned. Does this change what you think?";
 
 const ctxOf = (entries: readonly EvidenceEntry[], words?: AcrossRunWords, later = 1_000) => {
   const facts = deriveFacts(entries, WIND);
@@ -138,8 +140,10 @@ describe("AP2: a zone page is untouched by the words", () => {
 describe("AP2: features/engine-words.ts", () => {
   // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was "gives the three approved sentences" and toEqual(WORDS_ON)):
   // W-EN-W-row2-ask-a2p4 is approved (draft A), so the page now gives it too, as row2Ask.
-  it("gives the four approved sentences (D2 in the owner's words; plan 024 AP4: and row 2's run ask), with or without drafts=1", () => {
-    for (const search of ["?sim=wildfire-model&page=a2p4&engine=causal", "?engine=causal&drafts=1"]) expect(acrossRunWordsFor(search)).toEqual({ ...WORDS_ON, row2Ask: "Take a look at how each run was set up. What do you notice?" });
+  // Plan 020, "The owner approves row 5's runs wording on a2p4 (2026-12-11, verbatim)" (unit WF6, named edit; was "gives
+  // the four approved sentences ..." without row5Ask): W-EN-W-row5-ask-a2p4 is approved (draft A), so the page gives it too.
+  it("gives the five approved sentences (D2 in the owner's words; plan 024 AP4: and row 2's run ask; plan 020 WF6: and row 5's run ask), with or without drafts=1", () => {
+    for (const search of ["?sim=wildfire-model&page=a2p4&engine=causal", "?engine=causal&drafts=1"]) expect(acrossRunWordsFor(search)).toEqual({ ...WORDS_ON, row2Ask: "Take a look at how each run was set up. What do you notice?", row5Ask: ROW5_RUNS });
     // Plan 020, round 3, WF-a2p4 (named edit; docs/completion/020-SM1.md; was ["approved", "approved", "approved"]): unit
     // SM1's draft row W-EN-W-row2-ask-a2p4 is fourth; a draft, it is left out above (WORDS_ON unchanged).
     expect(WILDFIRE_ENGINE_DRAFT_WORDS.map((r) => [r.id, r.status])).toEqual([
@@ -149,15 +153,18 @@ describe("AP2: features/engine-words.ts", () => {
       // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was "draft"): approved, draft A as drafted.
       ["W-EN-W-row2-ask-a2p4", "approved"],
       // Plan 020, "The owner approves building WF4's recommended package" (unit WF5, named edit; docs/completion/020-WF5.md;
-      // was the four rows above only): WF5's run-worded row-5 ask, a draft, so it is left out above.
-      ["W-EN-W-row5-ask-a2p4", "draft"],
+      // was the four rows above only): WF5's run-worded row-5 ask.
+      // Plan 020, "The owner approves row 5's runs wording on a2p4 (2026-12-11, verbatim)" (unit WF6, named edit; was
+      // "draft"): approved, draft A as drafted ("A is good, yes.").
+      ["W-EN-W-row5-ask-a2p4", "approved"],
     ]);
   });
 
   it("leaves out a draft row, even with drafts=1 (the engine's card cannot mark a draft), and throws on a missing row", () => {
     const rows = WILDFIRE_ENGINE_DRAFT_WORDS.map((r) => (r.id === "W-EN-W-row3-ask-runs" ? { ...r, status: "draft" as const } : r));
     // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was { row2Tell: D1, row4Ask: D3 }): and the approved row2Ask.
-    expect(acrossRunWordsFor("?drafts=1", rows)).toEqual({ row2Tell: D1, row4Ask: D3, row2Ask: "Take a look at how each run was set up. What do you notice?" });
+    // Plan 020 WF6 (named edit; was the three keys without row5Ask): and the approved row5Ask.
+    expect(acrossRunWordsFor("?drafts=1", rows)).toEqual({ row2Tell: D1, row4Ask: D3, row2Ask: "Take a look at how each run was set up. What do you notice?", row5Ask: ROW5_RUNS });
     expect(() => acrossRunWordsFor("", rows.slice(1))).toThrow(/no wording row W-EN-W-row2-tell-a2p4/);
   });
 });
@@ -176,7 +183,8 @@ describe("SM1: row 2's run-worded ask on the wind page (W-EN-W-row2-ask-a2p4, ap
   // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was: the generated table left it out, and an approved copy gave
   // it): the generated table now gives it, with or without drafts=1; a copy returned to draft leaves it out, as before.
   it("given to the engine now that it is approved, with or without drafts=1; left out when a draft", () => {
-    for (const search of ["?sim=wildfire-model&page=a2p4&engine=causal", "?engine=causal&drafts=1"]) expect(acrossRunWordsFor(search)).toEqual({ ...WORDS_ON, row2Ask: ASK });
+    // Plan 020 WF6 (named edit; was { ...WORDS_ON, row2Ask: ASK }): the page also gives the approved row5Ask now.
+    for (const search of ["?sim=wildfire-model&page=a2p4&engine=causal", "?engine=causal&drafts=1"]) expect(acrossRunWordsFor(search)).toEqual({ ...WORDS_ON, row2Ask: ASK, row5Ask: ROW5_RUNS });
     const draft = WILDFIRE_ENGINE_DRAFT_WORDS.map((r) => (r.id === "W-EN-W-row2-ask-a2p4" ? { ...r, status: "draft" as const } : r));
     for (const search of ["", "?drafts=1"]) expect(acrossRunWordsFor(search, draft)).not.toHaveProperty("row2Ask");
   });

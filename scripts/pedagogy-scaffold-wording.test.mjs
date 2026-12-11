@@ -678,8 +678,13 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
     ['W-EN-W-row2-ask-a2p4', 'approved', 'W-EN-W', 2, 'WORDS.row2.nameGapAsk', 'Take a look at how each run was set up. What do you notice?'],
     // Plan 020, "The owner approves building WF4's recommended package (2026-12-11)" (unit WF5, named edit;
     // docs/completion/020-WF5.md; was the four rows above only): WF5's run-worded row-5 ask, a draft for the owner.
-    ['W-EN-W-row5-ask-a2p4', 'draft', 'W-EN-W', 5, 'WORDS.row5.ask', 'Look at how each run burned. Does this change what you think?'],
+    // Plan 020, "The owner approves row 5's runs wording on a2p4 (2026-12-11, verbatim)" (unit WF6, named edit; was
+    // 'draft'): approved, draft A as drafted ("A is good, yes.").
+    ['W-EN-W-row5-ask-a2p4', 'approved', 'W-EN-W', 5, 'WORDS.row5.ask', 'Look at how each run burned. Does this change what you think?'],
   ]);
+  // Plan 020 WF6 (added): its approvedBy names plan 020 and quotes the owner's answer.
+  assert.equal(d.engineDrafts[4].approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
+  assert.match(d.engineDrafts[4].approvedBy.answer, /"A is good, yes\."/);
   // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was assert.equal(d.engineDrafts[3].approvedBy, undefined)): its
   // approvedBy names plan 024 and quotes the round-4 answer (the plan 020 sheet check below is for the first three).
   assert.equal(d.engineDrafts[3].approvedBy.sheet, 'docs/plans/2026-12-09-024-feat-change-my-mind-replaces-prove-plan.md');

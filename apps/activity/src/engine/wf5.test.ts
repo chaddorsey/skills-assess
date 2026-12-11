@@ -239,11 +239,15 @@ describe("WF5: what does not change", () => {
     }
     expect(compared).toBeGreaterThan(100);
   });
+  // Plan 020, "The owner approves row 5's runs wording on a2p4 (2026-12-11, verbatim)" (unit WF6, named edit; was
+  // { ask: WORDS.row5.ask } in the two row-5 lines): M1 is on a2p4, where the page's own words (acrossRunWordsFor) now give
+  // the approved run sentence W-EN-W-row5-ask-a2p4, so row 5 asks it, with the switch on and off alike.
   it("the rows' approved words are the same strings either way", () => {
     const words = (ds: readonly Decision[]) => ds.map((d) => d.words);
     const sc = M1();
-    expect(words(at(sc, "runs", "cards").decisions)).toEqual([{ ask: WORDS.row5.ask }]);
-    expect(words(at(sc, "runs", "page").decisions)).toEqual([{ ask: WORDS.row5.ask }]);
+    const runAsk = "Look at how each run burned. Does this change what you think?";
+    expect(words(at(sc, "runs", "cards").decisions)).toEqual([{ ask: runAsk }]);
+    expect(words(at(sc, "runs", "page").decisions)).toEqual([{ ask: runAsk }]);
     expect(words(at(sc, "first card edited", "cards").decisions)).toEqual([{ tell: WORDS.row7.affirm }]);
     expect(words(at(sc, "second card", "page").decisions)).toEqual([{ tell: WORDS.row7.affirm }]);
     expect(WORDS.row5.ask).toBe("Look at how each zone burned. Does this change what you think?");
