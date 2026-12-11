@@ -11,16 +11,18 @@
 // Every test is held to 5 minutes; every wait is bounded. Pictures to docs/completion/030-EA-shots/.
 // Plan 030 ER2 (the owner's round-6 EA-E-places-three = fund, EA-E-inspect = fund): two more a2p7 tests (intro on). The
 // walk: one seed in the middle box; at the model's "Two of the new plants are wilted" message (run 1 completes; the Ok
-// restarts the model: run 2) Pause; the information tool on the size-4 young and the size-6 young; the carry tool takes
-// the size-4 young and one size-5 young to the bright top box (light 7); Play a little, Pause; the information tool on
-// the same two plants again; Play a little, Pause (run 2's close: size 4 flowers at light 7, size 5 wilts there; one
-// plant inspected before and after its carry to another box; one wilted plant inspected early and late).
+// restarts the model: run 2) Pause; the information tool on the size-4 young (or, when its neighbours' pictures cover
+// it, the size-6 young); the carry tool takes it to the box where it grows well (size 4: the bright top box, light 7;
+// size 6: the dark bottom box, light 5) and one size-5 young to the same box; the information tool on that size-5
+// young; Play a little, Pause; the information tool on the same two plants again; Play a little, Pause (run 2's close:
+// the moved young flowers where size 5 wilts; one plant inspected before and after its carry to another box; one
+// wilted plant inspected early and late).
 //  - ER2-a: then the card for ST-E-019 answered Agree citing a run; Play on to the model's next message ("Try moving your
 //    wilted plants", which completes run 2); its Ok starts run 3; Pause -> R-adapt delivered, a ring on "Test this" of
 //    ST-E-019's card. With HAZBOT_EA1_WRITE=1 (and only then) the record after the walk is written to
 //    fixtures/evolution-readiness/er2-a2p7.json (a real recorded run for
 //    sims/evolution-readiness/facts/er2-recorded.test.ts).
-//  - ER2-b: the same walk; the card for ST-E-017 answered; run 3 as above, the size-4 plant inspected once more while it
+//  - ER2-b: the same walk; the card for ST-E-017 answered; run 3 as above, the moved young inspected once more while it
 //    runs; Pause -> R-adapt delivered on ST-E-017's card.
 // Pictures of ER2 to docs/completion/030-ER2-shots/.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -229,6 +231,8 @@ const FIXTURES = new URL("../../../fixtures/evolution-readiness/", import.meta.u
 const EA1_WRITE = process.env.HAZBOT_EA1_WRITE === "1";
 // The bright top box (light 7): y 65-130 of 490 (sunlight-3-flowerboxes' barriers).
 const TOP_Y = 97;
+// The dark bottom box (light 5): y 330-400.
+const BOTTOM_Y = 365;
 const er2Shot = async (page: Page, name: string) => {
   mkdirSync(ER2_SHOTS, { recursive: true });
   await page.screenshot({ path: new URL(name, ER2_SHOTS).pathname });
@@ -263,14 +267,15 @@ async function closeBubbles(page: Page): Promise<void> {
 // A plant of `size` (gen 2, optionally away from y `notAtY`), with an environment point where the library's own hit
 // test (env.getAgentAt, read only: what the info and carry tools use) finds THAT plant: its picture stands above its
 // location (anchored at the bottom), so the location itself may miss it (measured: it030er2a, no AgentInspected).
-async function find(page: Page, size: number, gen = 2, notAtY?: number): Promise<Plant & { hx: number; hy: number }> {
-  const r = await frame(page).evaluate(
-    ([sz, g, avoid]) => {
+type Where = { notAtY?: number; atY?: number };
+async function tryFind(page: Page, size: number, where: Where = {}): Promise<(Plant & { hx: number; hy: number }) | null> {
+  return frame(page).evaluate(
+    ([sz, g, avoid, near]) => {
       const env = (window as any).model.env;
       for (const a of env.agents as any[]) {
         const p = a.getAllProperties();
         const l = a.getLocation();
-        if (p.size !== sz || p.gen !== g || (avoid !== null && Math.abs(l.y - avoid) <= 30)) continue;
+        if (p.size !== sz || p.gen !== g || (avoid !== null && Math.abs(l.y - avoid) <= 30) || (near !== null && Math.abs(l.y - near) > 30)) continue;
         // Nearest offsets first; a neighbour's picture may cover part of this one (measured, it030er2b: the size-6 young).
         const offs: [number, number][] = [];
         for (let dy = -44; dy <= 4; dy += 4) for (let dx = -16; dx <= 16; dx += 4) offs.push([dx, dy]);
@@ -280,25 +285,28 @@ async function find(page: Page, size: number, gen = 2, notAtY?: number): Promise
       }
       return null;
     },
-    [size, gen, notAtY ?? null] as const,
+    [size, 2, where.notAtY ?? null, where.atY ?? null] as const,
   );
-  if (!r) throw new Error(`no plant of size ${size}, gen ${gen}, that the hit test finds`);
+}
+async function find(page: Page, size: number, where: Where = {}): Promise<Plant & { hx: number; hy: number }> {
+  const r = await tryFind(page, size, where);
+  if (!r) throw new Error(`no plant of size ${size} (${JSON.stringify(where)}) that the hit test finds`);
   return r;
 }
-async function inspectPlant(page: Page, size: number): Promise<void> {
+async function inspectPlant(page: Page, size: number, where: Where = {}): Promise<void> {
   await press(page, "info");
   await closeBubbles(page);
-  const a = await find(page, size);
+  const a = await find(page, size, where);
   const at = await fieldAt(page, a.hx, a.hy);
   const n = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentInspected").length;
   await page.mouse.click(at.x, at.y);
   await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentInspected").length, { timeout: STEP_MS }).toBe(n + 1);
 }
 // Carries a plant so that its location ends at (ex, ey): pressed where the hit test finds it, moved by the difference.
-async function carryPlant(page: Page, size: number, ex: number, ey: number, notAtY?: number): Promise<void> {
+async function carryPlant(page: Page, size: number, ex: number, ey: number, where: Where = {}): Promise<void> {
   await press(page, "carry");
   await closeBubbles(page);
-  const a = await find(page, size, 2, notAtY);
+  const a = await find(page, size, where);
   const from = await fieldAt(page, a.hx, a.hy);
   const to = await fieldAt(page, a.hx + (ex - a.x), a.hy + (ey - a.y));
   const n = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentCarried").length;
@@ -348,7 +356,7 @@ async function waitMessage(page: Page, re: RegExp, ms: number): Promise<string[]
   return seen;
 }
 // The walk of the header, to run 2's last close. Returns run 2's start seq.
-async function walk(page: Page): Promise<number> {
+async function walk(page: Page): Promise<{ size: number; y: number }> {
   const f = frame(page);
   await plant(page, MIDDLE_Y);
   await press(page, "play");
@@ -359,14 +367,19 @@ async function walk(page: Page): Promise<number> {
   const run2 = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "ModelStarted").at(-1)!.seq as number;
   await pauseNow(page);
   note("plants after the young", await plants(f));
-  await inspectPlant(page, 4);
-  await inspectPlant(page, 6);
-  await carryPlant(page, 4, 200, TOP_Y);
-  await carryPlant(page, 5, 420, TOP_Y, TOP_Y);
+  // The young of another size to move: size 4 to the bright top box (light 7, where it grows well), or, when no point of
+  // the size-4 young is free of its neighbours' pictures (the model places the young at random, 20 px apart), size 6
+  // to the dark bottom box (light 5). One size-5 young goes to the same box (it wilts there).
+  const off = (await tryFind(page, 4, { atY: MIDDLE_Y * 490 })) ? { size: 4, y: TOP_Y } : { size: 6, y: BOTTOM_Y };
+  note("moved", off);
+  await inspectPlant(page, off.size);
+  await carryPlant(page, off.size, 200, off.y);
+  await carryPlant(page, 5, 420, off.y, { notAtY: off.y });
+  await inspectPlant(page, 5, { atY: off.y });
   await closeBubbles(page);
   await playFor(page, 12);
-  await inspectPlant(page, 4);
-  await inspectPlant(page, 6);
+  await inspectPlant(page, off.size, { atY: off.y });
+  await inspectPlant(page, 5, { atY: off.y });
   await closeBubbles(page);
   await playFor(page, 4);
   // The page's record takes the frame's events through a message: wait until run 2's last Pause is in it (measured,
@@ -379,9 +392,9 @@ async function walk(page: Page): Promise<number> {
   note("carries", evs.filter((e) => e.name === "AgentCarried").map((e) => ({ seq: e.seq, from: e.data.from, to: e.data.to })));
   note("run 2 places at its last close", evs.filter((e) => e.name === "ModelStopped").at(-1)?.data?.state?.places ?? null);
   // What the walk set up, in the model itself: size 4 flowering in the top box, a size-5 young wilting there.
-  expect(ps.some((p) => p.size === 4 && p.y < 130 && p.flowers)).toBe(true);
-  expect(ps.some((p) => p.size === 5 && p.y < 130 && p.health < 0.99)).toBe(true);
-  return run2;
+  expect(ps.some((p) => p.size === off.size && Math.abs(p.y - off.y) <= 30 && p.flowers)).toBe(true);
+  expect(ps.some((p) => p.size === 5 && Math.abs(p.y - off.y) <= 30 && p.health < 0.99)).toBe(true);
+  return off;
 }
 // The card for `id`, answered Agree citing a run, "Why?" skipped; "Test this" showing.
 async function answer(page: Page, id: string) {
@@ -456,13 +469,13 @@ test("ER2-b a2p7 (intro on): ST-E-017 answered; run 3 inspects the same plant ag
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await ready(page, "a2p7", "1");
-  await walk(page);
+  const off = await walk(page);
   await settle(page);
   const card = await answer(page, "ST-E-017");
   const last = (await record(page)).at(-1)!.seq as number;
   await toRun3(page);
   // The size-4 plant, inspected once more while run 3 runs (older than at its last inspection).
-  await inspectPlant(page, 4);
+  await inspectPlant(page, off.size, { atY: off.y });
   await page.waitForTimeout(1000);
   await closeBubbles(page);
   await pauseNow(page);
