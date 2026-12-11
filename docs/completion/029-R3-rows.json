@@ -80,7 +80,7 @@
     {
      "id": "R3-LIFT",
      "text": "The statements \"When the rain stops, the flood is over\" and \"A flood can keep going after the rain stops\" are now credited after any storm that is still flooding when the rain stops, not only after short storms. They still need that flooding after the rain to be seen in the run.",
-     "context": "In the replay of 2,515 students' records, the moments when a run had shown enough of some statement roughly doubled (3,942 to 7,558), and the card for \"When the rain stops, the flood is over\" went from 7 to 282. Other statements lost some cards and points to them (for example the Route 8 card, 114 to 55), because each run still gets one card. Total moves delivered went from 2,159 to 2,360. The pinned replay number changed; the other pin did not.",
+     "context": "In the replay of 2,515 students' records, the moments when a run had shown enough of some statement roughly doubled (3,942 to 7,558), and the card for \"When the rain stops, the flood is over\" went from 7 to 282. Other statements lost some cards and points to them (for example the Route 8 card, 114 to 55), because each run still gets one card. Total moves delivered went from 2,159 to 2,360. The H2 harness pin changed (cdd032f3 to fdc2d16e); the replay pin did not.",
      "flag": "That card now often comes first on a long-storm run, ahead of the statement about water draining away.",
      "recommend": "accept",
      "choices": [
