@@ -1,0 +1,10 @@
+{
+  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT12; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved.",
+  "date": "2026-12-10",
+  "reviewed_by_owner": false,
+  "curricula": {
+    "geo-flood-678": {
+      "rows": []
+    }
+  }
+}
