@@ -106,13 +106,22 @@ function posedPerRun(d: Drive): number[] {
 const STREAMS = erStreamFiles();
 
 describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
-  it("is the reader the curriculum's rows name, with the one row R-er-card", () => {
+  it("is the reader the curriculum's rows name, with R-er-card and (plan 028 SI) the six nudge rows", () => {
     const situations = erCurriculum.situations as { readonly rows: unknown; readonly defaults: unknown } | undefined;
     expect(situations?.rows).toBe(ER_SITUATION_ROWS);
     expect(situations?.defaults).toBe(ER_SCAFFOLD_DEFAULTS);
     const rd = situationsReaderFor(ER_SITUATION_ROWS);
     expect(rd?.name).toBe("evolution-readiness");
-    expect(rd?.rows.map((r) => [r.id, r.priority, r.card, r.check])).toEqual([["R-er-card", 2, true, "moment"]]);
+    expect(rd?.rows.map((r) => [r.id, r.priority, r.card, r.check])).toEqual([
+      ["R-er-card", 2, true, "moment"],
+      // Plan 028, unit SI (was the one row above): the six nudge rows (their `check: "row"` is carried to the scheduler as "reach").
+      ["R-er-revisit", 1, true, "reach"],
+      ["R-er-suggest", 3, true, "reach"],
+      ["R-er-display", 4, false, "reach"],
+      ["R-er-control", 5, false, "reach"],
+      ["R-er-first-run", 6, false, "reach"],
+      ["R-er-question", 6, false, "reach"],
+    ]);
     expect(erCurriculum.drafts).toContain("situations");
   });
 

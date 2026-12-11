@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "id": "W17-first-run",
+   "text": "Press Play to start the model. Then watch what happens.",
+   "context": "R-er-first-run (P0, no run yet): Hazbot points at Play and says this, 20 s after the student first does something on a page visit (plants, adds, presses a control) when no run was ever started on that page. Not said if the student presses Play first. Any of the 21 curriculum pages."
+  },
+  {
+   "id": "W17-question",
+   "text": "What do you want to find out? Write your question at the top.",
+   "context": "R-er-question (open page question): Hazbot says this (no point) 20 s after a run starts on an open page (a10p1, a10p2) when the page shows the question band (question=1) and the student has not set a question there. Not said if a question is set first."
+  },
+  {
+   "id": "W17-revisit",
+   "text": "Look at your last run. What do you think now about this idea?",
+   "context": "R-er-revisit (revisit): first bubble, said after a run closes (Pause, Reset, or the model stopping) that showed an idea the student answered before running again (one of the 14 ideas read from the model counts). 6 s later a second bubble shows that idea in quotation marks. Pages of those ideas: a2p1, a2p2, a3p1, a3p2, a4p1, a4p2, a5p2, a6p1, a6p2, a7p1, a7p2, a8p1, a8p2, a9p2, a10p1, a10p2."
+  },
+  {
+   "id": "W17-suggest",
+   "text": "Try one more run to test your answer. Change one thing, then watch what happens.",
+   "context": "R-er-suggest (suggest a next run): Hazbot points at Play and says this after a run closes when the student last answered one of those 14 ideas on this page, ran the model again, and that run did not show it. Same pages as the revisit row; in practice only once every idea of the page has been posed, since the statement card takes the run first."
+  },
+  {
+   "id": "W17-display",
+   "text": "Press the graph button to see how the numbers changed in your run.",
+   "context": "R-er-display (graph not looked at): Hazbot points at the graph button and says this after a run closes whose counts changed, on a page whose graph opens with a button the student has not pressed: a1p3 (Make graph) and a4p1 (Show Graph)."
+  },
+  {
+   "id": "W17-control-mountains",
+   "text": "Try a new mountain height. Then run the model again.",
+   "context": "R-er-control (control never changed) on a4p1 and a4p2: after a run closes and the student has never changed the mountain height on the page. Hazbot points at the middle height."
+  },
+  {
+   "id": "W17-control-steer",
+   "text": "Press the arrow buttons to move the rabbit.",
+   "context": "R-er-control on a6p1 and a6p2: after a run closes and the student has never pressed an arrow button. Hazbot points at the up arrow."
+  },
+  {
+   "id": "W17-control-rain",
+   "text": "Try a different amount of rain. Then run the model again.",
+   "context": "R-er-control on a7p1: after a run closes and the student has never changed the rain. Hazbot points at the rain menu."
+  },
+  {
+   "id": "W17-control-dam-build",
+   "text": "Try building the dam. Then run the model again.",
+   "context": "R-er-control on a8p1: after a run closes and the student has never pressed Build Dam. Hazbot points at Build Dam."
+  },
+  {
+   "id": "W17-control-dam-remove",
+   "text": "Try taking the dam away. Then run the model again.",
+   "context": "R-er-control on a8p2: after a run closes and the student has never pressed Remove the Dam. Hazbot points at it."
+  },
+  {
+   "id": "W17-control-remove",
+   "text": "Try taking away one kind of living thing. Then run the model again.",
+   "context": "R-er-control on a10p1 and a10p2: after a run closes and the student has never taken any kind away. Hazbot points at Remove hawks (a10p1) or Remove foxes (a10p2)."
+  }
+ ]
+}

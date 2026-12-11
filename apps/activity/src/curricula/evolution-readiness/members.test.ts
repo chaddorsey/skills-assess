@@ -69,8 +69,10 @@ describe("the members' shape", () => {
     // Plan 026, unit S2 (was 8): W16-film-time, the film's position words.
     // Plan 028, unit RC (named edit; was `toHaveLength(9)`): + 53 draft rows of the resource cards and note (W5-evo-*,
     // W6-evo-*), read by ./resources.ts.
-    expect(parts.wording).toHaveLength(62);
-    expect(parts.wording!.filter((r) => !/^W[56]-evo-/.test(r.id))).toHaveLength(9);
+    // Plan 028, unit SI (was 9 on its branch): + the eleven W17-* draft rows, the nudges' words. Unit INT2 (merge of
+    // RC and SI; was 62 after RC, 20 after SI): 9 + 53 + 11 = 73.
+    expect(parts.wording).toHaveLength(73);
+    expect(parts.wording!.filter((r) => !/^W[56]-evo-/.test(r.id) && !/^W17-/.test(r.id))).toHaveLength(9);
   });
   it("every word member is refused by draftMembersRefusal without drafts=1, and not with it", () => {
     for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) {

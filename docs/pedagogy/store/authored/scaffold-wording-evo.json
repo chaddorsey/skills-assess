@@ -40,6 +40,13 @@
    "sourceColumn": "Source",
    "gapColumn": false,
    "intro": "Plan 028, unit RC: the note the resource tray always holds (features/resources.ts needs one note per table). Lines from the real Teacher Edition and the two teacher guides (Guide to Mystery Plants, Guide to the Virtual Ecosystem), in our words."
+  },
+  {
+   "id": "W17",
+   "title": "Hazbot's nudges: the situations rows beyond the statement card",
+   "sourceColumn": "Source",
+   "gapColumn": false,
+   "intro": "Plan 028, unit SI (the owner's D-situations = yes, \"draft the nudges\"). The words Hazbot says in its bubble when a nudge of the Evolution Readiness situations table is delivered (curricula/evolution-readiness/situations.ts ER_SITUATION_ROWS; engine/external/er-situations-reader.ts). Flood's rows of the same situations are wordless points; these words are new and every one is a draft. Shown only with situations=1 and drafts=1, marked [draft]."
   }
  ],
  "_aboutRows": "The curriculum's K5 `wording` member (EVO_SCAFFOLD_WORDS). The situations rows pose statement cards, whose words are the common rows W1-*, W2-* and W3-* (scaffold-wording-common.json: \"Why?\", \"Skip\", \"None of these\", \"What do you think now?\" and the rest; approved, and plain enough for grade 4), so they are not repeated here. Only the two common rows that say \"day {d}\" have a row of this curriculum's own. Plan 028, unit RC (2026-12-10) adds sections W5 (the resource cards, rows W5-evo-*) and W6 (the \"About this model\" note, rows W6-evo-*), every row a draft, read by the curriculum's resources member.",
@@ -897,6 +904,138 @@
    "status": "draft",
    "basis": "paraphrase",
    "locator": "te:E:5936 teacherTip (A10P4)"
+  },
+  {
+   "id": "W17-first-run",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-first-run is delivered: the student's first act on a page visit with no run yet on the page, after 20 s with no act; Hazbot points at Play. Dropped if the student presses Play first. Any curriculum page.",
+   "a": "\"Press Play to start the model. Then watch what happens.\"",
+   "b": "\"Start the model to see what happens.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Press Play to start the model. Then watch what happens.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-question",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-question is delivered: a run starts on an open page (a10p1, a10p2) with question=1 and no question set there. Words only (no point). Dropped if the student sets a question first.",
+   "a": "\"What do you want to find out? Write your question at the top.\"",
+   "b": "\"Write a question at the top first.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "What do you want to find out? Write your question at the top.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-revisit",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-revisit is delivered: a run closed (pause, reset, or the model's stop) that showed one of the 14 claims read from the model's counts (028-CR), which the student answered before running again. Words only, in two bubbles: these words, then 6 s later the statement's own words in quotation marks (the statement is not in this row, so every bubble keeps to the reading bar: with the statement in one sentence it reached 36 words, measured on ST-E-024). Pages of those claims' reveals.",
+   "a": "\"Look at your last run. What do you think now about this idea?\"",
+   "b": "\"Think about your last run. Do you still think the same about this idea?\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Look at your last run. What do you think now about this idea?",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-suggest",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-suggest is delivered: the student's last answer on the page is to one of those 14 claims, the model ran after it, and that run did not show it. Hazbot points at Play.",
+   "a": "\"Try one more run to test your answer. Change one thing, then watch what happens.\"",
+   "b": "\"Try another run. Change one thing.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Try one more run to test your answer. Change one thing, then watch what happens.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-display",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-display is delivered: a run closed whose counts changed, on a page whose graph opens with a button (a1p3 Make graph, a4p1 Show Graph) the student has not pressed. Hazbot points at the button. Not said if the student presses it first.",
+   "a": "\"Press the graph button to see how the numbers changed in your run.\"",
+   "b": "\"Look at the graph.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Press the graph button to see how the numbers changed in your run.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-control-mountains",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-control is delivered on a4p1 or a4p2: a run closed and the student has never changed the mountain height on the page. Hazbot points at the middle height.",
+   "a": "\"Try a new mountain height. Then run the model again.\"",
+   "b": "\"Change the mountains and run it again.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Try a new mountain height. Then run the model again.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-control-steer",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-control is delivered on a6p1 or a6p2: a run closed and the student has never pressed an arrow button on the page. Hazbot points at the up arrow.",
+   "a": "\"Press the arrow buttons to move the rabbit.\"",
+   "b": "\"Use the arrows to move the rabbit.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Press the arrow buttons to move the rabbit.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-control-rain",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-control is delivered on a7p1: a run closed and the student has never changed the rain on the page. Hazbot points at the rain menu.",
+   "a": "\"Try a different amount of rain. Then run the model again.\"",
+   "b": "\"Change the rain and run it again.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Try a different amount of rain. Then run the model again.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-control-dam-build",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-control is delivered on a8p1: a run closed and the student has never pressed Build Dam on the page. Hazbot points at Build Dam.",
+   "a": "\"Try building the dam. Then run the model again.\"",
+   "b": "\"Build the dam and run it again.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Try building the dam. Then run the model again.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-control-dam-remove",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-control is delivered on a8p2: a run closed and the student has never pressed Remove the Dam on the page. Hazbot points at that button.",
+   "a": "\"Try taking the dam away. Then run the model again.\"",
+   "b": "\"Remove the dam and run it again.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Try taking the dam away. Then run the model again.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W17-control-remove",
+   "section": "W17",
+   "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-control is delivered on a10p1 or a10p2: a run closed and the student has never taken any kind away on the page. Hazbot points at a remove button (hawks on a10p1, foxes on a10p2).",
+   "a": "\"Try taking away one kind of living thing. Then run the model again.\"",
+   "b": "\"Take one kind away and run it again.\"",
+   "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
+   "flag": "sentence",
+   "text": "Try taking away one kind of living thing. Then run the model again.",
+   "parts": [],
+   "status": "draft"
   }
  ],
  "_aboutStarters": "The curriculum's K6 `starters` member (EVO_STARTER_WORDS, prefix W-ST-): the box's six lines, then one row for every id of ER_STARTER_VOCABULARY (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts: 12 variables, 7 outcomes, 3 directions) and for no other id (wording-cover.test.ts).",
