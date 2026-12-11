@@ -107,7 +107,9 @@ async function growYoung(page: Page): Promise<number> {
   note("messages", seen);
   note("tick at the young", await tick(f));
   await dismiss(f);
-  if (await running(f)) await press(page, "pause");
+  // After Ok the model restarts by itself; Pause when its button shows (measured: it may not, then Reset alone).
+  const pause = page.frameLocator(SIM).locator('[data-testid="pause"]').first();
+  if ((await running(f)) && (await pause.isVisible().catch(() => false))) await pause.click({ timeout: STEP_MS });
   await press(page, "reset");
   return startSeq;
 }

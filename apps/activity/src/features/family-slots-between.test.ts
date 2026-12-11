@@ -16,8 +16,9 @@ describe("plan 030 EA: slotsBetween", () => {
   it("one slot: the middle", () => {
     expect(slotsBetween(SIM, 1, 0.5, 0.7)[0]!.x).toBeCloseTo(300 + 945 * 0.6);
   });
-  it("evo's layout names the fractions; every slot is right of the panel's middle", () => {
-    expect(erLayout.introFamilySlots).toEqual({ left: 0.58, right: 0.96 });
-    for (const p of slotsBetween(SIM, 3, erLayout.introFamilySlots.left, erLayout.introFamilySlots.right)) expect(p.x).toBeGreaterThan(SIM.x + SIM.width / 2);
+  it("evo's layout names the fractions; every slot is at or right of the panel's middle", () => {
+    // Measured in the browser (EA, it030ea2): at 0.58 the croc's and the rabbit's signs overlapped on a1p4; 0.5 spreads them.
+    expect(erLayout.introFamilySlots).toEqual({ left: 0.5, right: 0.96 });
+    for (const p of slotsBetween(SIM, 3, erLayout.introFamilySlots.left, erLayout.introFamilySlots.right)) expect(p.x).toBeGreaterThanOrEqual(SIM.x + SIM.width / 2);
   });
 });

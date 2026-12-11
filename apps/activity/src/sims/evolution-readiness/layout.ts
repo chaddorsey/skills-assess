@@ -109,7 +109,7 @@ export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_
   // on, on the intro pages (a1p3, a1p4), the family stands in the right part of the simulation's panel (fractions of its
   // width), clear of the toolbar at the model frame's lower left (Play, the seed buttons, Reset). Read by main.ts and
   // features/family.ts slotsBetween; every other page, and intro off, keep slotsOver as before.
-  introFamilySlots: { left: 0.58, right: 0.96 },
+  introFamilySlots: { left: 0.5, right: 0.96 },
 };
 
 export interface ErSurface {
