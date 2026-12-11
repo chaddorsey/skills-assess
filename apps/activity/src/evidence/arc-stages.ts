@@ -129,6 +129,11 @@ export function heldStatements(entries: readonly EvidenceEntry[]): Set<string> {
 // `answer` (Agree or Disagree, citing a run) to statement `id`, an EARLIER Agree or Disagree citing a run to the same
 // statement, and a seen-enough moment for it (or its counterpart) on a run started after that earlier answer. `moments`
 // are the moments seen so far, by claim and the run that made them.
+// Plan 030 BR4 (the owner's BR3-adapt-cmm "count": "Yes: a 'Change my mind' answer counts"): an answer in a "Change my
+// mind" session is one of these answers. The session records it as a statement answer (a `disagree` citing the runs the
+// student attached, on the counterclaim's posing: features/change-my-mind.ts), so it is read here like a card's, with no
+// rule of its own; a session closed with no run cited writes no answer and counts for nothing. Measured in BR4: this
+// function already read it so before the ruling (features/arc-a2p6-cmm.test.ts; docs/completion/030-BR4.md).
 export function adaptMomentAt(entries: readonly EvidenceEntry[], answer: EvidenceEntry, moments: readonly { readonly claim: string; readonly startedSeq: number }[], counterpart: (id: string) => string | null): boolean {
   if (answer.kind !== "statement" || (answer.response !== "agree" && answer.response !== "disagree") || answer.evidence.length === 0) return false;
   const id = answer.statementId;

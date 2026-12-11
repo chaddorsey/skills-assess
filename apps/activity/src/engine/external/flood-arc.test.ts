@@ -95,6 +95,20 @@ describe("plan 030 C-U3: R-adapt (stage 2)", () => {
     expect(arcDecisions(r2.entries())).toEqual([`R-adapt:${a2.seq} delivered`]);
   });
 
+  // Plan 030 BR4 (the owner's BR3-adapt-cmm "count"; docs/completion/030-BR4.md): the first answer may be a "Change my
+  // mind" session's, recorded in PW1's shape (the counterclaim's support "R-prove:...", its posing, then ONE disagree
+  // citing the session's runs). The jsdom walk on a2p6 is features/arc-a2p6-cmm.test.ts.
+  it("BR4: a \"Change my mind\" answer (a disagree citing a run on a counterclaim's posing) counts as the first answer", () => {
+    const r = new LiveRecord("a2p6", "arc");
+    run(r);
+    const s = r.record.append({ kind: "support", decisionKey: "R-prove:9:ST-F-001", target: "ST-F-001", intent: "rival", ladderRung: 6, source: "rules", presenter: "activity" } as never);
+    const p = r.record.append({ kind: "statement", statementId: "ST-F-001", presenter: "activity", words: "w", response: null, supportSeq: s.seq } as never);
+    r.record.append({ kind: "statement", statementId: "ST-F-001", posedSeq: p.seq, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: s.seq } as never);
+    run(r);
+    const answer = cited(r, "ST-F-001", "agree", [runOrdinal(r)]);
+    expect(arcCands(r.entries())).toEqual([`R-adapt(ST-F-001) @${answer.seq} page:test-this`]);
+  });
+
   it("without the arc option (intro off), nothing of it, and the whole output is unchanged by the option on a stage-1 page", () => {
     const { r } = adaptMoment("a2p6");
     expect(arcCands(r.entries(), {})).toEqual([]);
