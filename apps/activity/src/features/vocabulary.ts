@@ -9,8 +9,9 @@
 // question card, an opened resource card or note, the central question band, a statement card), the FIRST occurrence
 // of each glossed term (whole word, any case, a form the table lists) becomes a small button around the word itself
 // (`.gloss-term`, dotted underline, nothing else changed in the text). Pressing it (a click, Enter or Space) opens the
-// gloss's words in the gloss box (GLOSS_BOX_STYLE, the same box, role "note") beside the word, never over it (the same
-// placement, `placeGloss`); pressing it again, Escape, or a press anywhere else closes it. One box at a time.
+// gloss's words in the gloss box (GLOSS_BOX_STYLE, the same box, role "note") beside the word, never over it (placed
+// by `placeBelow`: directly under the word's line, or above it when there is no room below);
+// pressing it again, Escape, or a press anywhere else closes it. One box at a time.
 // Why "first occurrence per surface": a control gloss is shown once per page visit (features/glosses.ts); a term button
 // is shown, not pushed, so it is marked once in each surface the student may read on its own (a card opened later
 // still has its term marked). Recorded as a question for the owner in docs/completion/028-OG-rows.json.
@@ -19,7 +20,7 @@
 // shown as a draft (`data-wording="draft"`); a write to the record; a dispatch; Hazbot speaking. Debug:
 // __hazbot.vocabulary.
 import type { VocabularyGloss } from "@hazbot/contracts";
-import { GLOSS_BOX_STYLE, glossesOn, placeGloss } from "./glosses";
+import { GLOSS_BOX_STYLE, GLOSS_GAP_PX, glossesOn } from "./glosses";
 
 // The surfaces, each a selector; every element that matches is one surface.
 export const SURFACES: readonly (readonly [name: string, selector: string])[] = [
@@ -60,6 +61,16 @@ export function markSurface(surface: HTMLElement, vocabulary: readonly Vocabular
     }
   }
   return marked;
+}
+
+// Where the box goes: under the word's line, its left edge at the word's (kept inside `bounds`), GLOSS_GAP_PX below;
+// above the word when it does not fit below. Never over the word. (Plan 028 OG's browser run: placeGloss's nearest free
+// spot, with no obstacles in text, put the box over the line above the word, the slide's or card's title.)
+export function placeBelow(word: { x: number; y: number; width: number; height: number }, size: { width: number; height: number }, bounds: { x: number; y: number; width: number; height: number }): { x: number; y: number } {
+  const x = Math.max(bounds.x, Math.min(word.x, bounds.x + bounds.width - size.width));
+  const below = word.y + word.height + GLOSS_GAP_PX;
+  const y = below + size.height <= bounds.y + bounds.height ? below : Math.max(bounds.y, word.y - GLOSS_GAP_PX - size.height);
+  return { x, y };
 }
 
 export interface VocabularyHandle {
@@ -124,7 +135,7 @@ export function mountVocabulary(opts: {
     const b = box.getBoundingClientRect();
     const view = doc.defaultView;
     const bounds = { x: 0, y: 0, width: view?.innerWidth ?? 1024, height: view?.innerHeight ?? 768 };
-    const at = placeGloss(anchor, { width: b.width || 1, height: b.height || 1 }, [], bounds) ?? { x: anchor.x, y: anchor.y + anchor.height + 8 };
+    const at = placeBelow(anchor, { width: b.width || 1, height: b.height || 1 }, bounds);
     Object.assign(box.style, { left: `${at.x}px`, top: `${at.y}px`, visibility: "visible" });
     button.setAttribute("aria-expanded", "true");
     button.setAttribute("aria-describedby", box.id);

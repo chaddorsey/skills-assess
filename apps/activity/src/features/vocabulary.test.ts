@@ -11,7 +11,7 @@ import { ER_VOCABULARY } from "../curricula/evolution-readiness/vocabulary";
 import { ER_CONTEXT } from "../curricula/evolution-readiness/context";
 import { ER_RESOURCES } from "../curricula/evolution-readiness/resources";
 import { GLOSS_BOX_STYLE } from "./glosses";
-import { markSurface, mountVocabulary, shownVocabulary, termPattern } from "./vocabulary";
+import { markSurface, mountVocabulary, placeBelow, shownVocabulary, termPattern } from "./vocabulary";
 
 const G = (id: string, term: string, status: "approved" | "draft" = "approved", forms = [term, `${term}s`]): VocabularyGloss => ({ id, term, forms, text: `${term}: words.`, status });
 const span = (html: string): HTMLElement => {
@@ -194,5 +194,14 @@ describe("Evolution Readiness: where each of the twelve glosses appears", () => 
   });
   it("nine of the twelve appear somewhere; producer, consumer and extinction appear in no rendered text", () => {
     expect(Object.entries(table).filter(([, v]) => v.length === 0).map(([k]) => k)).toEqual(["GL-E-producer", "GL-E-consumer", "GL-E-extinction"]);
+  });
+});
+
+describe("placeBelow: the box under the word's line, else above; never over the word", () => {
+  it("below, left-aligned and kept inside the view; above when there is no room below", () => {
+    const view = { x: 0, y: 0, width: 1000, height: 800 };
+    expect(placeBelow({ x: 100, y: 100, width: 80, height: 20 }, { width: 260, height: 60 }, view)).toEqual({ x: 100, y: 128 });
+    expect(placeBelow({ x: 900, y: 100, width: 80, height: 20 }, { width: 260, height: 60 }, view)).toEqual({ x: 740, y: 128 });
+    expect(placeBelow({ x: 100, y: 760, width: 80, height: 20 }, { width: 260, height: 60 }, view)).toEqual({ x: 100, y: 692 });
   });
 });
