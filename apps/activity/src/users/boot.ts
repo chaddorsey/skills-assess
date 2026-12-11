@@ -17,7 +17,9 @@
 // starts empty. "Bring my existing work in" is NOT offered (rejected: the old record has no user, may mix testers, and
 // a copy would need entry rewriting the record does not allow).
 import { makeUserId, parseUserId, type UserId } from "./id";
-import { createLocalUserStore, noteUser, pageOfRecord, readDirectory, userNamespace, MAX_BACKUPS } from "./local";
+import { createLocalUserStore, noteUser, pageOfRecord, readDirectory, userNamespace, writeDirectory, MAX_BACKUPS } from "./local";
+import { liveIds, markLive } from "./mode";
+import { sharedNamespace } from "./shared";
 import { useUser, type KnownUser, type OpenUser, type UserPlace, type UserStore } from "./seam";
 import { USER_PARAM } from "./switch";
 
@@ -50,6 +52,13 @@ export interface UsersStatus {
   readonly namespace: string;
   readonly known: number;
   readonly maxBackups: number;
+  // Plan 029 DU2: why the backing is local ("forced": users=local; "no-api": the probe found no API), or null (shared).
+  readonly localWhy: "forced" | "no-api" | null;
+  // Plan 029 DU2: the shared backing's sync state (users/seam.ts SyncState), or null on the local backing.
+  readonly sync: string | null;
+  // Plan 029 DU2b (DU-D12): "view" (opened from a link or a typed id, not made or continued here: nothing is written)
+  // or "live".
+  readonly mode: "view" | "live";
 }
 
 export interface UsersDebug {
@@ -61,6 +70,13 @@ export interface UsersDebug {
   switchTo(id: string): Promise<boolean>;
   // Empties the current user, keeping its id (DU-D9), then reloads.
   reset(): Promise<{ readonly backup: number }>;
+  // Plan 029 DU2, "Make my own copy": copies the current user to a new id and reloads as it (on the same page).
+  // Resolves the new id; rejects when the copy cannot be made (on the shared backing, "not-saved" while changes are
+  // still waiting to be sent).
+  copy(): Promise<UserId>;
+  // Plan 029 DU2b, "Continue as this user": this browser opens the user live from now on; the page reloads (what was
+  // done while viewing, in memory only, is dropped). Only in view mode.
+  continueLive(): void;
   status(): UsersStatus;
 }
 
@@ -70,6 +86,11 @@ export interface UsersSession {
   readonly debug: UsersDebug;
   // The address with `user=<id>` (and `sim`, `page` when given), from `href`.
   readonly linkFor: (id: UserId, place?: UserPlace | null) => string;
+  // Plan 029 DU2, "Copy link": a link another person can open (this origin and page, `user=<id>`; on the shared
+  // backing without `page` and `users`, so it opens where the user was last; on the local backing as linkFor).
+  readonly shareLink: (id: UserId) => string;
+  // Plan 029 DU2b: this browser made `id` ("Start it as a new user"): it opens live from now on (users/mode.ts).
+  readonly adopt: (id: UserId) => void;
 }
 
 export interface BootUsersOptions {
@@ -85,6 +106,9 @@ export interface BootUsersOptions {
   readonly nav?: Navigator;
   readonly now?: () => number;
   readonly makeId?: () => UserId;
+  // Plan 029 DU2: the backing (users/page.ts chooses it, users/choose.ts); default this browser's (DU1).
+  readonly store?: UserStore;
+  readonly localWhy?: "forced" | "no-api" | null;
 }
 
 const sessionOrNull = (): Storage | null => {
@@ -102,18 +126,29 @@ export async function bootUsers(o: BootUsersOptions): Promise<UsersSession | nul
   const now = o.now ?? (() => Date.now());
   const makeId = o.makeId ?? (() => makeUserId());
   const href = o.href ?? window.location.href;
-  const store = createLocalUserStore({ local, session: o.session === undefined ? sessionOrNull() : o.session, idb: o.idb === undefined ? globalThis.indexedDB : o.idb, sims: o.sims });
+  // Plan 029 DU2: the line DU1 left to swap: the backing is given (shared) or this browser's.
+  const store = o.store ?? createLocalUserStore({ local, session: o.session === undefined ? sessionOrNull() : o.session, idb: o.idb === undefined ? globalThis.indexedDB : o.idb, sims: o.sims });
 
   const url = new URL(href);
   const given = url.searchParams.get(USER_PARAM);
   const named = parseUserId(given);
   const refused = given !== null && named === null ? given : null;
   let made = false;
-  let id = named ?? readDirectory(local).current;
+  const before = readDirectory(local);
+  let id = named ?? before.current;
   if (id === null) {
     id = makeId();
     made = true;
   }
+  // Plan 029 DU2: an id this browser made or has used is created on a shared backing that does not know it; any
+  // other (someone else's link) is not, and the control says so (users/control.ts).
+  // Plan 029 DU2b (DU-D12): on the shared backing, "used here" means made or continued here (users/mode.ts, the live
+  // ids); any other user opens in VIEW mode. The local backing is unchanged (no view mode, nothing new is written).
+  const shared = store.backing === "shared";
+  const live = shared ? liveIds(local, before.users.map((u) => u.id)) : [];
+  if (shared && made) markLive(local, id);
+  const usedHere = shared ? made || live.includes(id) : made || before.users.some((u) => u.id === id);
+  const askView = shared && !usedHere;
   noteUser(local, id, { current: true });
 
   const linkFor = (target: UserId, place?: UserPlace | null): string => {
@@ -138,13 +173,29 @@ export async function bootUsers(o: BootUsersOptions): Promise<UsersSession | nul
       return null;
     }
   }
+  // Plan 029 DU2: the dashboard and the summary, named a user but no simulation, open the user's last simulation
+  // (`dashboard.html?user=<id>`), as the activity page opens its last page.
+  if (o.page !== "activity" && !url.searchParams.has("sim")) {
+    const place = await store.place(id);
+    if (place && o.sims.includes(place.sim)) {
+      const to = new URL(href);
+      to.searchParams.set("sim", place.sim);
+      to.searchParams.set(USER_PARAM, id);
+      nav.replace(to.toString());
+      return null;
+    }
+  }
   if (given !== id) {
     url.searchParams.set(USER_PARAM, id);
     nav.replaceAddress(url.toString());
   }
 
-  const user = await store.open(id);
+  const user = await store.open(id, askView ? { create: usedHere, view: true } : { create: usedHere });
+  const viewing = user.view !== undefined;
   useUser(user);
+  // Plan 029 DU2: an id the shared place does not know, not started: the browser's list stays as it was (until it is
+  // started as a new user).
+  if (user.sync?.state() === "unknown") writeDirectory(local, before);
 
   const placeNow = (): UserPlace => {
     let page: string | null = null;
@@ -157,7 +208,11 @@ export async function bootUsers(o: BootUsersOptions): Promise<UsersSession | nul
   };
   const rememberHere = (): void => {
     if (o.page !== "activity") return;
-    noteUser(local, user.id, { place: placeNow() });
+    // Plan 029 DU2: through the backing (local: the browser's list; shared: the list and the server).
+    if (user.sync?.state() === "unknown") return;
+    // Plan 029 DU2b: a viewer's page moves never change the user's place.
+    if (viewing) return;
+    void store.remember(user.id, placeNow());
   };
   if (o.page === "activity" && typeof window !== "undefined") window.addEventListener("pagehide", rememberHere);
 
@@ -177,15 +232,28 @@ export async function bootUsers(o: BootUsersOptions): Promise<UsersSession | nul
     create: () => {
       const fresh = makeId();
       rememberHere();
+      if (shared) markLive(local, fresh);
       noteUser(local, fresh, { current: true, place: null });
       nav.assign(linkFor(fresh));
       return fresh;
     },
     switchTo,
     reset: async () => {
+      // Plan 029 DU2b: a viewer cannot empty someone's user (the control does not offer it).
+      if (viewing) throw new Error("viewing");
       const r = await store.reset(user.id);
       nav.reload();
       return r;
+    },
+    copy: async () => {
+      const fresh = makeId();
+      await store.copy(user.id, fresh);
+      const place = o.page === "activity" ? placeNow() : null;
+      rememberHere();
+      if (shared) markLive(local, fresh);
+      noteUser(local, fresh, { current: true, place });
+      nav.assign(place !== null && place.page !== null ? linkFor(fresh, place) : linkFor(fresh));
+      return fresh;
     },
     status: () => ({
       backing: store.backing,
@@ -194,10 +262,30 @@ export async function bootUsers(o: BootUsersOptions): Promise<UsersSession | nul
       sim: o.sim,
       refused,
       made,
-      namespace: userNamespace(user.id),
+      namespace: store.backing === "shared" ? sharedNamespace(user.id) : userNamespace(user.id),
       known: readDirectory(local).users.length,
       maxBackups: MAX_BACKUPS,
+      localWhy: store.backing === "shared" ? null : (o.localWhy ?? null),
+      sync: user.sync?.state() ?? null,
+      mode: viewing ? "view" : "live",
     }),
+    continueLive: () => {
+      if (!viewing) return;
+      markLive(local, user.id);
+      nav.reload();
+    },
   };
-  return { user, store, debug, linkFor };
+  const shareLink = (target: UserId): string => {
+    if (store.backing !== "shared") return linkFor(target);
+    const u = new URL(href);
+    u.searchParams.delete("page");
+    u.searchParams.delete("users");
+    u.searchParams.set("sim", o.sim);
+    u.searchParams.set(USER_PARAM, target);
+    return u.toString();
+  };
+  const adopt = (target: UserId): void => {
+    if (shared) markLive(local, target);
+  };
+  return { user, store, debug, linkFor, shareLink, adopt };
 }

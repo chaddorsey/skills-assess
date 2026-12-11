@@ -290,3 +290,18 @@ Every other item takes its best guess. The items are on the decisions page (`rev
 - **WF3:** wildfire claim cards.
 - **RD1:** the dashboard.
 - **Plan 029's units.**
+
+## Owner's answers after round 6 (2026-12-10, verbatim)
+
+The orchestrator put three options for wildfire's default settings (A: the storyboard alone; B: the storyboard and the
+notebook, so claims, claim cards and the card dock with sparkles come to wildfire by default; C: leave it), and two
+smaller questions (1: approve the draft word "stopped growing"; 2: leave the disabled page link without a tooltip).
+
+The owner: "go with B for wildfire and approve 1&2."
+
+- **Wildfire's profile gains `notebook=1` and `storyboard=1`** (it already has `engine=causal`). The owner chose this
+  knowing what `docs/completion/025-SBH.md` found: on wildfire `notebook=1` also moves the statement card into the
+  claim dock with sparkles, and (020-WF3) replaces wildfire's own thinking box with the claim cards.
+- **`W-SB-wf-stopped` "stopped growing": approved as drafted.**
+- **The disabled "Go to that page to replay it" link stays without a tooltip.**
+- Unit SB-I.

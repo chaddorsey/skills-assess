@@ -880,8 +880,11 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   // Plan 025, round 6, unit SB-H (named edit; was the six drafts W-SB-replay-goto, W-SB-too-large, W-SB-wf-fastest,
   // -hours, -length, -sparks): those six are approved as drafted (round 6, "Words: approved as drafted"); none is a
   // draft now. The one draft is SB-H's new W-SB-wf-stopped "stopped growing" (round 6, WF-peak).
-  assert.deepEqual(drafts, ['W-SB-wf-stopped']);
+  // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)", unit SB-I (named edit; was ['W-SB-wf-stopped']):
+  // "go with B for wildfire and approve 1&2.", item 1 approves W-SB-wf-stopped as drafted. No storyboard draft is left.
+  assert.deepEqual(drafts, []);
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').text, 'stopped growing');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').status, 'approved');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-fastest').status, 'approved');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-hours').text, '{h} hours');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-too-large').text, 'That is too big to keep in the storyboard. Make it smaller, then save again.');
@@ -894,6 +897,15 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   for (const r of d.storyboard) {
     if (r.status !== 'approved') continue;
     assert.equal(r.approvedBy.sheet, PLAN_025, r.id);
+    // Plan 025, "Owner's answers after round 6", unit SB-I (named edit; was the round-5/6 answer for every row):
+    // W-SB-wf-stopped quotes the owner's answer after round 6 and names item 1.
+    if (r.id === 'W-SB-wf-stopped') {
+      assert.ok(r.approvedBy.answer.includes('"go with B for wildfire and approve 1&2."'), r.id);
+      assert.match(r.approvedBy.answer, /Owner's answers after round 6 \(2026-12-10, verbatim\)/, r.id);
+      assert.match(r.approvedBy.answer, /Item 1/, r.id);
+      assert.equal(`"${r.text}"`, r.a, r.id);
+      continue;
+    }
     assert.ok(r.approvedBy.answer.includes('"Decisions review: answers (untouched items = best guess)"'), r.id);
     // Plan 025, round 6, unit SB-H (named edit; was round 5 for every row): the six round-6 rows cite round 6.
     const round6 = ['W-SB-replay-goto', 'W-SB-too-large', 'W-SB-wf-fastest', 'W-SB-wf-hours', 'W-SB-wf-length', 'W-SB-wf-sparks'];

@@ -101,6 +101,20 @@ export function moveNamespace(storage: Storage, from: string, to: string): numbe
   return keys.length;
 }
 
+// Plan 029 DU2: copies every key under `from` to `to` (same rest), in `storage`, leaving `from` as it was.
+export function copyNamespace(storage: Storage, from: string, to: string): number {
+  const keys: string[] = [];
+  for (let i = 0; i < storage.length; i++) {
+    const k = storage.key(i);
+    if (k !== null && k.startsWith(from)) keys.push(k);
+  }
+  for (const k of keys) {
+    const v = storage.getItem(k);
+    if (v !== null) storage.setItem(to + k.slice(from.length), v);
+  }
+  return keys.length;
+}
+
 export function dropNamespace(storage: Storage, ns: string): number {
   const keys: string[] = [];
   for (let i = 0; i < storage.length; i++) {
@@ -282,6 +296,31 @@ export function createLocalUserStore(o: LocalUserStoreOptions): UserStore & { re
     },
     async known() {
       return readDirectory(o.local).users;
+    },
+    // Plan 029 DU2, "Make my own copy": the record, the storyboard copy and the content, to a new namespace. The
+    // tab marks are this tab's and are not copied.
+    async copy(from, to) {
+      if (!isUserId(from) || !isUserId(to) || from === to) throw new Error(`not a new user id: ${JSON.stringify(to)}`);
+      const fromNs = userNamespace(from);
+      const toNs = userNamespace(to);
+      if (namespacedStorage(o.local, toNs).length > 0) throw new Error(`the user ${to} exists`);
+      if (o.idb) {
+        const src = namespacedIdb(o.idb, fromNs);
+        const dest = namespacedIdb(o.idb, toNs);
+        for (const sim of await contentSims(o.idb, fromNs, o.sims)) {
+          const lines = await openContentStore(sim, src).list();
+          if (lines.length === 0) continue;
+          const dst = openContentStore(sim, dest);
+          for (const line of lines) await dst.put(line.content, line.piece, line.value);
+        }
+      }
+      copyNamespace(o.local, fromNs, toNs);
+    },
+    async exists() {
+      return true;
+    },
+    async create() {
+      return true;
     },
   };
   return store;

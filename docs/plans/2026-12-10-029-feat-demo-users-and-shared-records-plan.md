@@ -86,3 +86,22 @@ online place for review and testing" (`docs/REVIEW-CHECKOUT.md`).
 - Write demo users' files inside the repo.
 
 **Bail out and report — do not decide:** a pin moves; a needed entry-kind change; anything that needs a host.
+
+## Owner's answer on opening a shared user (2026-12-10, verbatim)
+
+DU2 found (`docs/completion/029-DU2.md`, Q1) that merely opening someone's user writes to it, because a page load
+appends its own entries. So the person who shared the user gets "changed elsewhere" on their next action. The
+orchestrator put three options:
+- A: open as a viewer first, read-only, with "Continue as this user" and "Make my own copy";
+- B: keep it live, as built;
+- C: live, but reload silently when only background entries were lost.
+
+The owner: "A is the right behavior."
+
+- **DU-D12 (replaces DU-Q3's best guess). A user opened from a link or a typed id opens in VIEW mode.**
+  - Everything is shown as it was left: the page, the notebook, claims, saved runs and their pictures, the storyboard, and the dashboard and summary.
+  - NOTHING is written: not to the server, and not to the user's working copy in a way that later gets sent.
+  - A bar says this is a view of `<id>` and offers **Continue as this user** (becomes live, as DU2 built) and **Make my own copy** (a new id, live).
+- **What is NOT view mode:** a user this browser itself created, or one it chose to continue. Those open live, as now. The browser remembers per id which it is.
+- **In view mode the page is still usable for looking:** open the notebook and the storyboard, flip cards, replay a run. An action that would write (a run, a claim, a storyboard edit) is either let through in memory only and gone at reload, or blocked with the bar's two choices offered. Unit DU2b chooses per kind of action and says which. The viewer must never be led to think work was saved.
+- **Unit DU2b.**

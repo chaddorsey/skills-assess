@@ -70,5 +70,5 @@ export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-SB-wf-hours","status":"approved","text":"{h} hours","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-wf-length","status":"approved","text":"Length","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-wf-sparks","status":"approved","text":"Sparks","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-wf-stopped","status":"draft","text":"stopped growing","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-stopped","status":"approved","text":"stopped growing","parts":[],"statement":null,"placeConfirmed":false},
 ];

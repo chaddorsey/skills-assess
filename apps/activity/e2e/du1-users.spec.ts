@@ -15,7 +15,9 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 900_000;
-const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on&users=1";
+// Plan 029, unit DU2 (named edit): `users=local` (was `users=1`). With DU2 `users=1` uses the shared backing when the
+// dev server has the API; this spec is DU1's, of this browser's (local) backing, which `users=local` forces.
+const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on&users=local";
 const ID_SHAPE = /^[a-z]{2,12}-[a-z]{2,12}-[a-z]{2,12}-[0-9]{2}$/;
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
@@ -57,7 +59,8 @@ async function work(page: Page): Promise<{ saved: number; thinking: number; stor
 }
 async function dashboardEntries(page: Page, id: string): Promise<{ entries: number; user: string }> {
   const dash = await page.context().newPage();
-  await dash.goto(`/dashboard.html?sim=flooding-model&user=${id}`);
+  // Plan 029, unit DU2 (named edit): `&users=local` added, for the same reason as URL_A2P1.
+  await dash.goto(`/dashboard.html?sim=flooding-model&user=${id}&users=local`);
   await dash.waitForFunction(() => (document.querySelector("#dashboard") as HTMLElement | null)?.dataset.entries !== undefined, undefined, { timeout: 60_000 });
   const out = await dash.evaluate(() => ({
     entries: Number((document.querySelector("#dashboard") as HTMLElement).dataset.entries),
