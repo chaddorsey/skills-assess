@@ -67,6 +67,16 @@ export const INTRO_TRIAD_TAKES_CARD = true;
 // delivered (IT-budget: it is the run's card, so a later R-card of the run is suppressed). It still waits for the quiet
 // moment and never comes while a run plays (D8). Read by flood-scheduler.ts (option introTriadOverBudget).
 export const INTRO_TRIAD_OVER_BUDGET = true;
+// Row BR3-budget (plan 030 BR4; the owner's round-3 page, docs/pedagogy/review/answers-2026-12-11-evo-round-3/
+// responses.json, rows as seen in docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json), "After the intro
+// triad is answered, should an ordinary statement card be able to follow in the same visit?": the owner chose "follow" =
+// "Yes: intro moves do not count against the limit" (DECIDED). The limit is the page visit's cap of moves (D4
+// maxVisitMoves, 4 on flood). So the runs nudge, the save nudge and the intro triad are outside that cap: they are not
+// counted in it, and it does not hold them back (as a counterclaim is outside it, plan 020 PA1). Nothing else changes:
+// the nudges are still moves of the run's budget and the intro triad still takes the run's one card (IT-budget), and
+// the intro triad is still never suppressed by the budget (IF-budget). Read by flood-scheduler.ts (option
+// introUsesVisitCap).
+export const INTRO_MOVES_USE_VISIT_CAP = false;
 // B9 Q4: row IT-verdict, "After the run, should anything tell the student what the run showed?": the owner chose "no"
 // = "No verdict, as today" (DECIDED). Nothing in the sequence says what a run showed; the card's "nothing judges the
 // reply" stands. (A constant only so that the answer is named in one place; nothing reads it as true.)

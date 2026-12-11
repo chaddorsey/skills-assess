@@ -235,6 +235,51 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
+  // Plan 030 BR4 (new case; the owner's BR3-budget "follow", "Yes: intro moves do not count against the limit";
+  // evidence/intro-sequence.ts INTRO_MOVES_USE_VISIT_CAP): the runs point, the save point and the intro triad are outside
+  // the visit's cap of moves, so the card that follows the answered intro triad on the same visit is DELIVERED. Runs
+  // here are not watched (no time-slider move), so display points take moves too, as in the browser (030-BR2-shots/07:
+  // run 3's card "suppressed: budget: the visit's cap of moves already reached" before this answer).
+  it("BR4: after the intro triad is answered, the next run's ordinary card is delivered on the same visit (intro moves are outside the visit's cap)", async () => {
+    const p = page(`${INTRO}&ask=1`);
+    const unwatched = () => {
+      p.sync();
+      if (p.starts().length > 0) p.r.restart();
+      p.r.start({ storm: 3 });
+      p.r.end(LONG);
+      p.sync();
+    };
+    unwatched();
+    await p.quiet(30_000);
+    unwatched();
+    // The student waits before saving: the save point is delivered too.
+    await p.quiet(30_000);
+    expect(pointsAt(p.r.entries())).toContain("page:save-run");
+    p.save(p.starts()[1]!);
+    await p.quiet(30_000);
+    expect(showSigns(p.g)).toEqual([IF1]);
+    const shownSeq = p.r.entries().filter((e) => e.kind === "action-dispatched" && e.action.type === "showSigns").at(-1)!.seq;
+    recordSignPick(p.r.record, { sibling: "chick", slot: 0, idea: "ST-FI-001", text: introWords("ST-FI-001"), shownSeq });
+    const card = document.querySelector<HTMLElement>('[data-testid="statement-card"]')!;
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-agree"]')!.click();
+    const select = card.querySelector<HTMLSelectElement>('[data-testid="statement-run"]')!;
+    select.value = [...select.options].map((o) => o.value).filter((v) => v !== "").at(-1)!;
+    select.dispatchEvent(new Event("change"));
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-use-run"]')!.click();
+    await p.quiet(5_000);
+    unwatched();
+    const run3 = p.starts()[2]!;
+    await p.quiet(30_000);
+    const after = p.decisions().filter((d) => /^R-card:(\d+) /.test(d) && Number(/^R-card:(\d+)/.exec(d)![1]) > run3);
+    // Before the answer the visit delivered four moves (a display point, the runs point, the save point, the intro
+    // triad: D4 maxVisitMoves); only the display point is under the cap now. Run 3's first card is delivered (the run's
+    // one card; a second claim's card of the same run is still suppressed by the run's budget, unchanged).
+    expect(p.decisions().filter((d) => / delivered$/.test(d) && !d.startsWith("R-card")).map((d) => d.replace(/:\d+/, ""))).toEqual(["R-display delivered", "R-intro-runs delivered", "R-intro-save delivered", "R-intro-triad delivered"]);
+    expect(after[0]).toMatch(/^R-card:\d+ delivered$/);
+    expect(p.decisions().filter((d) => d.endsWith("budget: the visit's cap of moves already reached"))).toEqual([]);
+    p.chooser.dispose();
+  });
+
   it("BR2: with intro off, the same first run decides the ordinary card (unchanged)", async () => {
     const p = page(`${BASE}&ask=1`);
     p.run(3);

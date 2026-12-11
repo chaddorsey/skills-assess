@@ -223,10 +223,14 @@
 //  - Plan 030 round 2 (the owner's IF-budget "exempt", "Let the intro triad through anyway"; option introTriadOverBudget,
 //    default evidence/intro-sequence.ts INTRO_TRIAD_OVER_BUDGET): R-intro-triad is never suppressed by the budget (the
 //    visit's cap of moves, the run's moves, the run's one card), and still uses them when delivered.
+//  - Plan 030 BR4 (the owner's BR3-budget "follow", "Yes: intro moves do not count against the limit"; option
+//    introUsesVisitCap, default evidence/intro-sequence.ts INTRO_MOVES_USE_VISIT_CAP, false): the three intro rows are
+//    outside the visit's cap of moves (D4 maxVisitMoves): not counted in it, not held back by it. The run's moves and
+//    the run's one card are unchanged. So an ordinary card may follow the intro triad on the same visit.
 import { FLOOD_TRIADS, type EvidenceEntry, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
 import { heldKey } from "./flood-fade";
-// Plan 030, unit U7: B9 Q5b's defaults for the intro rows.
-import { INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD } from "../../evidence/intro-sequence";
+// Plan 030, unit U7: B9 Q5b's defaults for the intro rows. BR4: BR3-budget's.
+import { INTRO_MOVES_USE_VISIT_CAP, INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD } from "../../evidence/intro-sequence";
 // Plan 021, unit OX4.
 import { parseViewPage } from "../../curricula/open-pages";
 import { sameQuestion } from "../../evidence/question";
@@ -375,6 +379,10 @@ export interface FloodSchedulerOptions {
   // Plan 030 round 2 (the owner's IF-budget "exempt"; default INTRO_TRIAD_OVER_BUDGET, true): R-intro-triad is never
   // suppressed by the budget (visit cap, run moves, run card); false: as any card (it may wait for the next visit).
   readonly introTriadOverBudget?: boolean;
+  // Plan 030 BR4 (the owner's BR3-budget "follow"; default INTRO_MOVES_USE_VISIT_CAP, false): whether the intro rows
+  // (R-intro-runs, R-intro-save, R-intro-triad) count against, and are held back by, the visit's cap of moves. True is
+  // the rule before BR4.
+  readonly introUsesVisitCap?: boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -432,6 +440,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 030 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
   const introTriadOverBudget = options.introTriadOverBudget ?? INTRO_TRIAD_OVER_BUDGET;
   const overBudget = (c: FloodCandidate): boolean => introTriadOverBudget && isIntroTriad(c);
+  // Plan 030 BR4 (BR3-budget "follow"): whether a delivered candidate uses, and is held back by, the visit's cap.
+  const introUsesVisitCap = options.introUsesVisitCap ?? INTRO_MOVES_USE_VISIT_CAP;
+  const usesVisitCap = (c: FloodCandidate): boolean => usesMoves(c) && (introUsesVisitCap || !(c.row === "R-intro-runs" || c.row === "R-intro-save" || isIntroTriad(c)));
   // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
   const maxProves = options.maxProves ?? 1;
   let proves = 0;
@@ -749,7 +760,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
           out.push(decide(p.c, "refused", null, t));
         }
       }
-      if (usesMoves(x.c) && !overBudget(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
+      if (usesVisitCap(x.c) && !overBudget(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
       else if (usesMoves(x.c) && !overBudget(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
       else if (x.c.card && !introFree(x.c) && !overBudget(x.c) && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
@@ -767,10 +778,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         const carried = carry === undefined ? true : carry(x.c, key(x.c));
         if (carried !== true) {
           if (refusedUsesBudget) {
-            if (usesMoves(x.c)) {
-              delivered++;
-              visitMoves++;
-            }
+            if (usesMoves(x.c)) delivered++;
+            if (usesVisitCap(x.c)) visitMoves++;
             if (x.c.card) cards++;
             if (isResource(x.c)) resources++;
             if (isProve(x.c)) proves++;
@@ -782,10 +791,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
             out.push({ ...decide(x.c, "refused", null, t), heldUntil: carried.retryAt });
           } else out.push(decide(x.c, "refused", null, t));
         } else {
-          if (usesMoves(x.c)) {
-            delivered++;
-            visitMoves++;
-          }
+          if (usesMoves(x.c)) delivered++;
+          // Plan 030 BR4: the intro rows are outside the visit's cap (usesVisitCap).
+          if (usesVisitCap(x.c)) visitMoves++;
           if (x.c.card && !introFree(x.c)) cards++;
           if (isResource(x.c)) resources++;
           // Plan 020 PW1.
@@ -867,6 +875,8 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     ...(opts.introNudgesUseMoves === undefined ? {} : { introNudgesUseMoves: opts.introNudgesUseMoves }),
     ...(opts.introTriadTakesCard === undefined ? {} : { introTriadTakesCard: opts.introTriadTakesCard }),
     ...(opts.introTriadOverBudget === undefined ? {} : { introTriadOverBudget: opts.introTriadOverBudget }),
+    // Plan 030 BR4 (BR3-budget; set only by a caller that names it).
+    ...(opts.introUsesVisitCap === undefined ? {} : { introUsesVisitCap: opts.introUsesVisitCap }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;
