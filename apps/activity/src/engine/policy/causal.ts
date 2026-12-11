@@ -154,8 +154,9 @@ export interface Decision {
 //  - row2Ask (W-EN-W-row2-ask-a2p4; plan 020 unit SM1, the owner's round 3, WF-a2p4; a DRAFT for the owner): row 2's
 //    rung-6 ask after "find-out", in place of WORDS.row2.nameGapAsk (which speaks of zones). Only where row 2 speaks
 //    (row2Tell given, the wind unchanged); without it row 2 asks the approved zone sentence, as AP2 left it.
-//  - row5Ask (W-EN-W-row5-ask-a2p4; plan 020 unit WF5; a DRAFT for the owner): row 5's ask in place of WORDS.row5.ask
-//    (which speaks of "each zone"). Without it row 5 asks the approved zone sentence, as before.
+//  - row5Ask (W-EN-W-row5-ask-a2p4; plan 020 unit WF5; approved by the owner 2026-12-11, "A is good, yes.", recorded by
+//    plan 020 unit WF6): row 5's ask in place of WORDS.row5.ask (which speaks of "each zone"). Without it row 5 asks the
+//    approved zone sentence, as before.
 export interface AcrossRunWords {
   readonly row2Tell?: string;
   readonly row2Ask?: string;

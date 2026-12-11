@@ -5,6 +5,10 @@ their best guesses (B): "Please do, yes." (plan 020, last section). They are bui
 defaults profile (`docs/completion/020-WF5.md`). WE-4 is not answered and not built. The text below is WF4's proposal as
 written; where it says "nothing is built", read it as of WF4.
 
+**WE-4, 2026-12-11 (unit WF6):** the owner asked for the starter words to be drafted ("2) yes", plan 020, "The owner on
+three follow-ups (2026-12-11, verbatim)"). They and the design for reading a starter-made card as the frame are on
+`docs/pedagogy/review/wildfire-starter-words-2026-12-11.md` (PROPOSED, NOT APPROVED). WE-4 is still not built.
+
 **(As written by WF4:) PROPOSED, NOT APPROVED.** Nothing on this sheet is built. No engine rule, word, switch, profile, fixture or test was
 changed. Each decision ends with a blank **Owner:** line. Until the owner answers, the engine reads claim cards exactly
 as `docs/completion/020-WF3.md` ("The engine") describes.
