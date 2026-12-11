@@ -6,6 +6,7 @@
 // not its playback.
 import { describe, expect, it } from "vitest";
 import {
+  EVO_OPENING,
   FLOOD_OPENING,
   OPENINGS,
   OPENING_WORDS,
@@ -18,6 +19,7 @@ import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
 import { createSurface } from "../surface";
 import { SIMS } from "../sims/index";
+import { curriculumOf } from "../curricula/index";
 import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { guardNetwork } from "../engine/external/world.testkit";
 import { busyOf, createOpeningState, mountOpening, openingFor, openingForm, planAnswer} from "./opening";
@@ -82,10 +84,12 @@ describe("the switch", () => {
 });
 
 describe("which page", () => {
-  it("only the first page of each simulation's first activity: wildfire a2p3, flood a1p7; none on Connected Bio", () => {
+  // Plan 028, unit OP (named edit; was the title "...: wildfire a2p3, flood a1p7; none on Connected Bio" and no
+  // evolution-readiness term in `want`): Evolution Readiness's opening is on a1p1 (contracts EVO_OPENING).
+  it("only the first page of each simulation's first activity: wildfire a2p3, flood a1p7, evolution-readiness a1p1; none on Connected Bio", () => {
     for (const [key, adapter] of Object.entries(SIMS)) {
       for (const p of adapter.pages.list) {
-        const want = (key === "wildfire-model" && p.id === "a2p3") || (key === "flooding-model" && p.id === "a1p7");
+        const want = (key === "wildfire-model" && p.id === "a2p3") || (key === "flooding-model" && p.id === "a1p7") || (key === "evolution-readiness" && p.id === "a1p1");
         expect(openingFor(key, p.id) !== null, `${key} ${p.id}`).toBe(want);
         const w = page(key, p.id, "?opening=beside");
         expect(w.opening !== null, `${key} ${p.id} mounted`).toBe(want);
@@ -94,10 +98,31 @@ describe("which page", () => {
     }
   });
 
-  it("that page is the simulation's default (first listed) page and has the lowest activity number", () => {
+  // Plan 028, unit OP (named edit; was `expect(list[0]!.id).toBe(c.page)` for every opening): Evolution Readiness's
+  // adapter lists its 24 bare model pages (no activity) before the 21 curriculum pages, so its default (first listed)
+  // page is a model, "five-sunlight-one-plant", not a curriculum page. Its opening's page is instead the first of its
+  // curriculum's pages and of its page order (a1p1, the same model). Wildfire and flood keep the original assertion.
+  // Plan 028, unit OP: no drafts=1 is needed (the words are approved; this feature reads no curriculum's `drafts`), and
+  // until evo-opening.mp4 exists the clip's `error` takes the student straight to the two questions.
+  it("evolution-readiness a1p1 mounts its opening without drafts=1; a clip that cannot play goes to the owner's two questions", () => {
+    const w = page("evolution-readiness", "a1p1", "?opening=modal");
+    expect(w.opening!.content).toBe(EVO_OPENING);
+    w.opening!.attach();
+    expect(openingEntries(w.record)).toEqual([expect.objectContaining({ openingId: "evo-opening", phase: "shown", form: "modal" })]);
+    expect(q("opening-video")!.getAttribute("src")).toBe("/opening/evo-opening.mp4");
+    q("opening-video")!.dispatchEvent(new Event("error"));
+    expect(q("opening-questions")!.hidden).toBe(false);
+    expect([...q("opening-questions")!.querySelectorAll("label")].map((l) => l.textContent)).toEqual(EVO_OPENING.questions.map((x) => x.text));
+  });
+
+  it("that page is the simulation's default (first listed) page (evolution-readiness: its curriculum's first page) and has the lowest activity number", () => {
     for (const c of Object.values(OPENINGS)) {
       const list = SIMS[c.sim]!.pages.list as readonly { id: string; sourceActivity?: number }[];
-      expect(list[0]!.id).toBe(c.page);
+      if (c.sim === "evolution-readiness") {
+        const cur = curriculumOf(c.sim)!;
+        expect(cur.pages!.ids[0]).toBe(c.page);
+        expect(cur.pageOrder![0]).toBe(c.page);
+      } else expect(list[0]!.id).toBe(c.page);
       const first = list.find((p) => p.id === c.page)!;
       expect(list.every((p) => (p.sourceActivity ?? Infinity) >= first.sourceActivity!)).toBe(true);
     }
@@ -125,6 +150,21 @@ describe("the owner's wording, fixed", () => {
       "What are some things you wonder about or would like to know about floods?",
     ]);
     expect(OPENING_WORDS.startExploring).toBe("Start Exploring");
+  });
+
+  // Plan 028, unit OP: the Evolution Readiness opening's words are the owner's, approved 2026-12-10
+  // (docs/completion/028-OWNER-ANSWERS-2026-12-10.md, rows D-opening-captions, D-opening-know, D-opening-wonder).
+  it("the Evolution Readiness captions and questions are the owner's words exactly (approved 2026-12-10)", () => {
+    expect(EVO_OPENING.clip.captions).toEqual([
+      "Plants and animals live almost everywhere on Earth.",
+      "Some do well in one place and poorly in another.",
+      "You may have noticed this where you live.",
+    ]);
+    expect(EVO_OPENING.questions.map((x) => [x.id, x.text])).toEqual([
+      ["know", "What do you know about how plants and animals survive in the places they live?"],
+      ["wonder", "What are some things you wonder about or would like to know about how living things survive when a place changes?"],
+    ]);
+    expect(EVO_OPENING).toMatchObject({ id: "evo-opening", sim: "evolution-readiness", page: "a1p1", clip: { src: "/opening/evo-opening.mp4", poster: "/opening/evo-opening.jpg" } });
   });
 
   it("the wildfire credits attribute the three CC BY 2.0 shots to the Bureau of Land Management", () => {
