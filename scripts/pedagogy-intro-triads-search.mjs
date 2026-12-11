@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Plan 029 round 2, Part 2 (docs/completion/029-R2.md): the SYSTEMATIC SEARCH for achievable intro rows. For each page
+// Plan 030 round 2, Part 2 (docs/completion/030-R2.md): the SYSTEMATIC SEARCH for achievable intro rows. For each page
 // of the intro scope (the curriculum's first INTRO_SCOPE_MODEL_PAGES model pages, read from
 // apps/activity/src/evidence/intro-sequence.ts; or the pages given), it lists EVERY approved statement of the
 // curriculum's table with what it has and lacks as an intro sign on that page -- G1 truth (IT3), one run (IT4), offered
@@ -10,7 +10,7 @@
 // With HAZBOT_FLOOD_B1=<dir with curves.json> (the data side's plan 015 unit B1 output, analysis/b1-out; never in the
 // repo), each flood run is also shown with the measured flooded acres of real students' runs of that set-up on that
 // page (curves.json key page|rain|days|start: n runs, peak acres, peak hour). Read only; optional.
-// Plan 029 round 4 (docs/completion/029-R4.md): the candidates also include the curriculum's INTRO-ONLY statements (the
+// Plan 030 round 4 (docs/completion/030-R4.md): the candidates also include the curriculum's INTRO-ONLY statements (the
 // intro file's own table, IT16), and a sign's hold is its intro-only condition where the file's rows carry one (IT15).
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';

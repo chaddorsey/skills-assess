@@ -1,4 +1,4 @@
-// Plan 029 round 4 (docs/completion/029-R4.md Part 2): the five intro-only statements (contracts INTRO_STATEMENTS, the
+// Plan 030 round 4 (docs/completion/030-R4.md Part 2): the five intro-only statements (contracts INTRO_STATEMENTS, the
 // owner's Q2-M1, M2, G1, G2, G3 wordings) on the family's signs, by the same length check as the approved statements and
 // sign wordings (plan 008 amendment 17; ./sign-wording-length.test.ts): `signFits` in `stagger` over the committed
 // browser metrics, on every sibling's board; no overflow, text at least SIGN_TEXT_MIN_PX. A wording counts as MEASURED
@@ -19,7 +19,7 @@ const SIBLINGS = ["chick", "crocodile", "rabbit"] as const;
 const sizes = Object.values(metrics.sizes);
 const capturedChar = (c: string): boolean => sizes.every((s) => s.adv[c] !== undefined);
 const capturedPairs = new Set<string>();
-// Plan 029 BR: + the intro-only statements, captured since the BR browser run (provenance.introStatements; absent before).
+// Plan 030 BR: + the intro-only statements, captured since the BR browser run (provenance.introStatements; absent before).
 for (const t of [...bank.statements.map((s) => s.text), ...((metrics.provenance.signWordings as string[] | undefined) ?? []), ...((metrics.provenance.introStatements as string[] | undefined) ?? [])]) for (let i = 0; i + 1 < t.length; i++) capturedPairs.add(t.slice(i, i + 2));
 const uncapturedPairs = (t: string): string[] => {
   const out = new Set<string>();
@@ -33,12 +33,12 @@ const uncapturedPairs = (t: string): string[] => {
 // Characters the committed metrics never captured (no width at any size): the fit cannot be computed in jsdom at all.
 // ST-FI-001 begins with "E", which no measured statement or sign wording has; the next HAZBOT_WRITE_SIGN_METRICS run (a
 // browser run, owed) must capture it. Its 59 characters are fewer than ST-F-002's sign wording (68), which fits.
-// Plan 029 BR (named edit; was { "ST-FI-001": ["E"] }): the browser capture (family-pages-long.spec.ts with
+// Plan 030 BR (named edit; was { "ST-FI-001": ["E"] }): the browser capture (family-pages-long.spec.ts with
 // HAZBOT_WRITE_SIGN_METRICS=1, queue run br1, 2026-12-11) now takes the intro-only statements, so "E" and their pairs are
 // captured; every intro-only statement is measured, and none is pinned as unmeasurable.
 const UNMEASURABLE: Record<string, string[]> = {};
 
-describe("plan 029 R4: the intro-only statements fit the family's signs (stagger)", () => {
+describe("plan 030 R4: the intro-only statements fit the family's signs (stagger)", () => {
   it("the characters the committed metrics did not capture are pinned (none since the BR capture; was ST-FI-001's capital E)", () => {
     const got = Object.fromEntries(INTRO_STATEMENTS.flatMap((s) => {
       const miss = [...new Set([...s.words].filter((c) => !capturedChar(c)))];

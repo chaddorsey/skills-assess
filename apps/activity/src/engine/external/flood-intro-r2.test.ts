@@ -1,5 +1,5 @@
-// Plan 029 round 2 (docs/plans/2026-12-10-029-intro-triads-investigation.md "Owner's second direction";
-// docs/completion/029-R2.md): the owner's round-2 answers as the scheduler reads them, on SYNTHETIC flood records
+// Plan 030 round 2 (docs/plans/2026-12-10-030-intro-triads-investigation.md "Owner's second direction";
+// docs/completion/030-R2.md): the owner's round-2 answers as the scheduler reads them, on SYNTHETIC flood records
 // (flood-situations.testkit.ts) with the real situations and scheduler (replayFloodScaffold). The rows here are
 // FIXTURES (IntroTriadRow literals), not the authored table: the mechanism is tested apart from which rows the owner
 // approves.
@@ -41,12 +41,12 @@ function ownersCase(): LiveRecord {
   return r;
 }
 
-describe("plan 029 round 2, Part 1: IF-budget exempt (the owner: \"Let the intro triad through anyway\")", () => {
+describe("plan 030 round 2, Part 1: IF-budget exempt (the owner: \"Let the intro triad through anyway\")", () => {
   it("the constant is the owner's answer", () => {
     expect(INTRO_TRIAD_OVER_BUDGET).toBe(true);
   });
 
-  // Plan 029 BR2 (named edit of this branch's own test; was: "with the visit's cap of moves reached (and run 2's moves
+  // Plan 030 BR2 (named edit of this branch's own test; was: "with the visit's cap of moves reached (and run 2's moves
   // and card used) ...", expecting ["R-card delivered", "R-intro-runs delivered", "R-card delivered", "R-intro-save
   // delivered"] before the save and the triad held under the other answer): the owner's BR2 rule holds ordinary cards
   // while the intro sequence is live (flood-situations.ts INTRO_LIVE_HOLDS), so on this record no card takes a move
@@ -83,7 +83,7 @@ function visit(page: string): LiveRecord {
   return r;
 }
 
-describe("plan 029 round 2, Part 3: the intro scope (the first two model pages of the page order)", () => {
+describe("plan 030 round 2, Part 3: the intro scope (the first two model pages of the page order)", () => {
   it("the scope is the first INTRO_SCOPE_MODEL_PAGES = 2 pages of the list: flood a1p7, a2p1", () => {
     expect(INTRO_SCOPE_MODEL_PAGES).toBe(2);
     expect(introScopePages(ORDER)).toEqual(["a1p7", "a2p1"]);

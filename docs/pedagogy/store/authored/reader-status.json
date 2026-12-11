@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 029, unit U2 (docs/plans/2026-12-10-029-intro-triads-investigation.md B2, 'Reader table'): whether a run's facts settle a statement by a reader that COMPUTES the result, per simulation and statement: computable, approximate or none. Read by scripts/pedagogy-intro-triads.mjs (rule IT6: every intro-triad sign must be computable). Where a rule in the code or the stores decides it, the status is DERIVED by scripts/pedagogy/reader-status.mjs and is not written here ('derived' names the rule); where none does, the ids are AUTHORED here with their source. A statement listed nowhere is 'none'. Not student-facing; no wording.",
+  "_about": "Plan 030, unit U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md B2, 'Reader table'): whether a run's facts settle a statement by a reader that COMPUTES the result, per simulation and statement: computable, approximate or none. Read by scripts/pedagogy-intro-triads.mjs (rule IT6: every intro-triad sign must be computable). Where a rule in the code or the stores decides it, the status is DERIVED by scripts/pedagogy/reader-status.mjs and is not written here ('derived' names the rule); where none does, the ids are AUTHORED here with their source. A statement listed nowhere is 'none'. Not student-facing; no wording.",
   "date": "2026-12-10",
   "sims": {
     "flooding-model": {
@@ -18,7 +18,7 @@
     },
     "wildfire-model": {
       "rule": "authored",
-      "source": "plan 029 A5.3 and B5: wildfire has no claim-specific reader; its seen-enough moment is one generic condition, fire-stopped-spreading (apps/activity/src/sims/wildfire-model/facts/index.ts, OD9). Plan 029 unit U10a would add ST-W-011, 016 and 018.",
+      "source": "plan 030 A5.3 and B5: wildfire has no claim-specific reader; its seen-enough moment is one generic condition, fire-stopped-spreading (apps/activity/src/sims/wildfire-model/facts/index.ts, OD9). Plan 030 unit U10a would add ST-W-011, 016 and 018.",
       "computable": [],
       "approximate": []
     }

@@ -1,4 +1,4 @@
-// Plan 029 round 4 (docs/completion/029-R4.md; the owner's answers on round 3's results, plan 029 section "Owner's
+// Plan 030 round 4 (docs/completion/030-R4.md; the owner's answers on round 3's results, plan 030 section "Owner's
 // answers on round 3's results": R3-effect = intro-only, and Q2-M1, M2, G1, G2, G3 approved).
 //  Part 1: the short-storm hold on ST-F-009 / ST-F-032 is lifted ONLY for intro rows (a row's `introHolds`), read only
 //          by the intro reader port; the ordinary reading (FLOOD_CLAIM_MAP) holds the short storm, as before round 3.
@@ -36,7 +36,7 @@ function pageRun(series: TimeCourseSeries = F6, setup: { rain?: string; storm?: 
   return { entries: r.entries(), started };
 }
 
-describe("plan 029 R4 Part 1: the lift is intro-only", () => {
+describe("plan 030 R4 Part 1: the lift is intro-only", () => {
   it("the ordinary claims map holds the short storm on ST-F-009 and ST-F-032 again (pre-round-3 data)", () => {
     for (const id of ["ST-F-009", "ST-F-032"]) {
       const c = FLOOD_CLAIM_MAP.claims.find((x) => x.id === id)!;
@@ -83,7 +83,7 @@ describe("plan 029 R4 Part 1: the lift is intro-only", () => {
   });
 });
 
-describe("plan 029 R4 Part 2: the intro-only statements' readers (one run's series)", () => {
+describe("plan 030 R4 Part 2: the intro-only statements' readers (one run's series)", () => {
   const heavyLong = { "rain-amount": "heavy", "storm-length": "long", "starting-water-level": "medium", "time-period": "past" };
   it("the real a1p7 page run shows all five (M1, M2: peak 1,361 acres < a quarter of 15,815; G1, G2: past the peak; G3: dry to hour 36, flooded from 60)", () => {
     for (const id of ["ST-FI-001", "ST-FI-002", "ST-FI-003", "ST-FI-004", "ST-FI-005"]) expect(introStatementShown(stmt(id), F6_AREA, heavyLong), id).toBe(true);
@@ -123,7 +123,7 @@ describe("plan 029 R4 Part 2: the intro-only statements' readers (one run's seri
   });
 });
 
-describe("plan 029 R4 Part 2: the intro-only statements are in no ordinary table (the scope)", () => {
+describe("plan 030 R4 Part 2: the intro-only statements are in no ordinary table (the scope)", () => {
   const ids = INTRO_STATEMENTS.map((s) => s.id);
   it("five, the owner's approved wordings exactly", () => {
     expect(INTRO_STATEMENTS.map((s) => [s.id, s.words])).toEqual([
@@ -156,7 +156,7 @@ describe("plan 029 R4 Part 2: the intro-only statements are in no ordinary table
   });
 });
 
-describe("plan 029 R4: intro=1 past the intro scope equals intro off (the real rows)", () => {
+describe("plan 030 R4: intro=1 past the intro scope equals intro off (the real rows)", () => {
   function visit(page: string): readonly EvidenceEntry[] {
     const r = new LiveRecord(page, "r4-scope");
     r.start({ storm: 3 }).end(F6);

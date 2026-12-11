@@ -1,4 +1,4 @@
-// Plan 029 round 3 (docs/completion/029-R3.md Q4; the owner's R2-Q4, 2026-12-11, "later"): the Lab face's pages count as
+// Plan 030 round 3 (docs/completion/030-R3.md Q4; the owner's R2-Q4, 2026-12-11, "later"): the Lab face's pages count as
 // later pages of the flood sequence, so the two-page intro scope never includes them. Resolved by how the Lab face
 // relates to the flood curriculum in the code (curricula/index.ts introScopeListOf: a face sharing its curriculum's id
 // counts that curriculum's page order), not by a page id. SYNTHETIC flood records, the real situations and scheduler.
@@ -26,7 +26,7 @@ function visit(page: string): readonly EvidenceEntry[] {
   return r.entries();
 }
 
-describe("plan 029 R3 (Q4): the Lab face's scope is the flood sequence's", () => {
+describe("plan 030 R3 (Q4): the Lab face's scope is the flood sequence's", () => {
   it("the Lab face (same curriculum id, no page order of its own) counts flood's page order; its pages are not in the first two", () => {
     expect(labFace.id).toBe(floodCurriculum.id);
     expect(labFace.pageOrder).toBeUndefined();

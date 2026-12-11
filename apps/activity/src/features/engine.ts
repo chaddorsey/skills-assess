@@ -40,11 +40,11 @@ import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodArcPresenter, type FloodIntroPresenter, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
-// Plan 029 Part C: the arc after the intro pages.
+// Plan 030 Part C: the arc after the intro pages.
 import { createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
 import { testFromIdsOf } from "../evidence/claims";
-// Plan 029, unit U8: the intro sequence (only with intro=1).
+// Plan 030, unit U8: the intro sequence (only with intro=1).
 import { createIntroPresenter, floodIntroReaderFor, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
 import { draftsOn } from "./scaffold-words";
 import { deriveRunCores } from "../evidence/runs";
@@ -586,7 +586,7 @@ function floodLadderPorts(search: string, actions: Partial<Pick<Actions, "bindAs
 // situations source also needs the curriculum's `situations` member (its parameters: the owner's D3 to D10), and the
 // wordless ladder the curriculum's `ladder` member. `mountFloodChooser` is the same function under its old name
 // (main.ts and the unit tests call it so).
-// Plan 029 BR: why intro=1 does nothing on this curriculum (it has no intro rows, K18), or null (intro off, or rows
+// Plan 030 BR: why intro=1 does nothing on this curriculum (it has no intro rows, K18), or null (intro off, or rows
 // exist: flood's presenter states its own refusals).
 export function introCurriculumRefusal(curriculum: Pick<Curriculum, "id" | "introTriads"> | null, search: string): string | null {
   if (!introOn(search) || (curriculum !== null && curriculum.introTriads !== undefined)) return null;
@@ -615,7 +615,7 @@ export function mountSituations(
   // `if (engineFreeFacts(resolveSim(ctx.sim)).facts === null) return null;`): on a simulation whose curriculum names the
   // engine that poses its statements (ENGINE_POSES), situations=1 mounts the situations table with that engine
   // (mountEngineSituations, above); every other refusal, and every case without situations=1, returns null as before.
-  // Plan 029 BR (the merge of main, which brought Evolution Readiness on its real curriculum): intro=1 on a curriculum
+  // Plan 030 BR (the merge of main, which brought Evolution Readiness on its real curriculum): intro=1 on a curriculum
   // with no intro rows (K18 absent: Evolution Readiness, wildfire, the Lab face) is refused with a stated reason on
   // `__hazbot.introRefused`, whichever chooser mounts below (or none). Was: silently nothing. Nothing else changes; flood's
   // own refusals stay mountIntroPresenter's.
@@ -850,10 +850,10 @@ function mountFloodSituations(
         }
       : {}),
   };
-  // Plan 029, unit U8: the intro sequence, only with intro=1 (in no defaults profile) and its requirements met; a
+  // Plan 030, unit U8: the intro sequence, only with intro=1 (in no defaults profile) and its requirements met; a
   // refusal is stated on `__hazbot.introRefused` and the chooser mounts without it, exactly as before.
   const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView);
-  // Plan 029 Part C: the arc (R-adapt, R-author), only with intro=1; independent of the intro presenter's refusals (the
+  // Plan 030 Part C: the arc (R-adapt, R-author), only with intro=1; independent of the intro presenter's refusals (the
   // arc's rows are points at existing controls, not intro rows).
   const arc = mountArcPresenter(ctx, actions, search, openView);
   const external = createFloodExternal({
@@ -895,9 +895,9 @@ function mountFloodSituations(
     ...(openView !== null && questionOn(search) && questionPlace(curriculumFor(ctx.sim)?.questions, curriculumFor(ctx.sim)?.id ?? null, openView.host).kind !== "none"
       ? { questionPoint: createQuestionPoint(document, (request) => actions.dispatcher.dispatch(request as never)) }
       : {}),
-     // Plan 029, U8: the intro sequence, only with intro=1 (mountIntroPresenter).
+     // Plan 030, U8: the intro sequence, only with intro=1 (mountIntroPresenter).
     ...(intro !== null ? { intro } : {}),
-    // Plan 029 Part C: the arc, only with intro=1 (mountArcPresenter).
+    // Plan 030 Part C: the arc, only with intro=1 (mountArcPresenter).
     ...(arc !== null ? { arc } : {}),
   });
   ctx.debug.floodChooser = {
@@ -917,7 +917,7 @@ function mountFloodSituations(
   };
 }
 
-// Plan 029, unit U8 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3.4; docs/completion/029-U1-U8.md): the
+// Plan 030, unit U8 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3.4; docs/completion/030-U1-U8.md): the
 // intro sequence's presenter for the flood situations (features/intro-sequence.ts createIntroPresenter), or null. Only
 // with intro=1. It needs: the card's intro poser (statements=1, triads=1 and a family: the intro triad is put up by the
 // family), a simulation with a saved-runs shelf (its adapter's runRecord and runPhase), the curriculum's intro rows
@@ -944,9 +944,9 @@ function mountIntroPresenter(
   const adapter = resolveSim(ctx.sim);
   if (adapter?.runRecord === undefined || adapter.runPhase === undefined) return refuse("this simulation has no saved-runs shelf (its adapter's runRecord and runPhase)");
   const curriculum = curriculumFor(ctx.sim);
-  // Plan 029 round 2: an empty K18 (every authored row withdrawn: flood today, docs/completion/029-R2.md) is "no intro triads".
-  // Plan 029 round 2 (Part 3, the scope): the page list the scope counts on is K12 `pageOrder`, else K1 `pages.ids`.
-  // Plan 029 round 3 (the owner's R2-Q4): a face of a curriculum (the Lab's) counts the page order of the curriculum it is
+  // Plan 030 round 2: an empty K18 (every authored row withdrawn: flood today, docs/completion/030-R2.md) is "no intro triads".
+  // Plan 030 round 2 (Part 3, the scope): the page list the scope counts on is K12 `pageOrder`, else K1 `pages.ids`.
+  // Plan 030 round 3 (the owner's R2-Q4): a face of a curriculum (the Lab's) counts the page order of the curriculum it is
   // a face of (curricula/index.ts introScopeListOf), so its pages are later pages, never in the scope.
   const scopeList = curriculum === null ? undefined : introScopeListOf(curriculum);
   if (curriculum?.introTriads === undefined || curriculum.introTriads.length === 0 || scopeList === undefined) return refuse("the curriculum has no intro triads (K18) or no page list (K12, K1)");
@@ -954,7 +954,7 @@ function mountIntroPresenter(
   if (rows.length === 0) return refuse(`the curriculum "${curriculum.id}" has its intro triads proposed, not approved (shown only with drafts=1)`);
   const pageOrder = scopeList;
   const questionPages = curriculum.questions?.pages;
-  // Plan 029 round 4: the reader port over these rows (their intro-only holds and intro-only statements: the owner's
+  // Plan 030 round 4: the reader port over these rows (their intro-only holds and intro-only statements: the owner's
   // R3-effect, intro-only; sims/flooding-model/facts/intro-reader.ts), for the save nudge and the selection alike.
   const introReader = floodIntroReaderFor(rows);
   const situations = { rows, pageOrder, ...(questionPages !== undefined ? { questionPages } : {}), reader: introReader, faded: (entries: readonly EvidenceEntry[]) => introFaded(entries, deriveRunCores(entries, adapter.runLifecycle).map((r) => r.core)) };
@@ -975,7 +975,7 @@ function mountIntroPresenter(
   return { situations, present: (row, key, point) => presenter.present(row, key, point) };
 }
 
-// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3; docs/completion/029-C.md): the arc's
+// Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3; docs/completion/030-C.md): the arc's
 // presenter for the flood situations (features/arc.ts), or null. Only with intro=1 (in no defaults profile). It needs a
 // page list the stages are counted on (curricula/index.ts introScopeListOf) and not the open page (in no page order).
 // The stage boundaries are the curriculum's (`arcStages`, else the default); "Test this" takes the curriculum's own

@@ -1,10 +1,10 @@
-// Plan 029 round 2, Part 2 (docs/completion/029-R2.md): the systematic search over flood's approved statements on the
+// Plan 030 round 2, Part 2 (docs/completion/030-R2.md): the systematic search over flood's approved statements on the
 // intro scope's pages, pinned to its findings on HEAD data.
-// Plan 029 round 3 (named edit; docs/completion/029-R3.md, Q1): the owner's R2-Q1 lifted G3's short-storm hold on
+// Plan 030 round 3 (named edit; docs/completion/030-R3.md, Q1): the owner's R2-Q1 lifted G3's short-storm hold on
 // ST-F-009 and ST-F-032 (reveal-flood.json), so on a1p7 three statements qualify at the page's own run (heavy / Long /
 // medium) and exactly one row passes, ST-F-002 / ST-F-009 / ST-F-032 (authored as IF-4). Round 2's pins were: a1p7 only
 // ST-F-002 and no row; a2p1 two groups (ST-F-002 long; ST-F-009 and ST-F-032 short) and no row.
-// Plan 029 round 4 (named edits; docs/completion/029-R4.md): the owner's R3-effect (intro-only) restored G3's short-storm
+// Plan 030 round 4 (named edits; docs/completion/030-R4.md): the owner's R3-effect (intro-only) restored G3's short-storm
 // hold in reveal-flood.json and moved the lift into the intro file's rows (introConditions, IT15), which the search reads
 // (loadIntroContext merges the file's conditions); the five intro-only statements ST-FI-001..005 (IT16) are candidates
 // too. So on a1p7 eight signs qualify at the page's own run and every three of them pass (56 rows); with the ordinary

@@ -1,11 +1,11 @@
-// Plan 029, unit U6 (docs/plans/2026-12-10-029-intro-triads-investigation.md A5.3, B3.4): flood's reader port for the
+// Plan 030, unit U6 (docs/plans/2026-12-10-030-intro-triads-investigation.md A5.3, B3.4): flood's reader port for the
 // intro sequence (evidence/intro-sequence.ts IntroReader). The statement ids one run of `page` has shown enough of: the
 // seen-enough moments of the flood snapshot's `seenEnough` part (claims/seen-enough-moments.ts deriveSeenEnough,
 // unchanged, reached through ./snapshot.ts as every reader outside src/claims reaches it) whose run is that run. An
 // intro sign is a one-run claim (IT4), so only the moment's own run is read (`with` is not). For a saved MOMENT
 // (`pausedSeq`), only reads at or before the pause count. Pure.
 //
-// Plan 029 round 4 (docs/completion/029-R4.md; the owner's answers on round 3's results: R3-effect = intro-only, and
+// Plan 030 round 4 (docs/completion/030-R4.md; the owner's answers on round 3's results: R3-effect = intro-only, and
 // Q2-M1, M2, G1, G2, G3 approved), two additions, both read ONLY through this port (the intro selection, the save
 // nudge's "supports"), never by an ordinary card, triad, reach, tier or report:
 //  1. INTRO-ONLY RUN CONDITIONS (`floodIntroReaderFor(rows)`): a row's `introHolds` replace the sign's G3 hold in a COPY

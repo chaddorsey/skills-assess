@@ -427,7 +427,7 @@ export function createTriadPoser(o: {
   };
 }
 
-// ---- Plan 029, unit U5 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3.4): the intro triads through the
+// ---- Plan 030, unit U5 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3.4): the intro triads through the
 // triad poser above, by an ADAPTER only (nothing above changes). An intro row (contracts IntroTriadRow: three statement
 // ids, no target, no stances, never a row of a dispute triad table) is posed as a TriadLike whose `target` is the sign
 // the caller names (the sign the saved run supports, B3.3, so the target's page rule is the card's, `whyNot`), every

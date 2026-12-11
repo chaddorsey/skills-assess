@@ -38,7 +38,7 @@ export const PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:notebook": { by: "css", selector: '[data-testid="notebook-tabs"]' },
 };
 
-// Plan 029, unit U7 (docs/plans/2026-12-10-029-intro-triads-investigation.md A5.2, B3.2): the intro sequence's page
+// Plan 030, unit U7 (docs/plans/2026-12-10-030-intro-triads-investigation.md A5.2, B3.2): the intro sequence's page
 // anchor, only with intro=1 (features/intro-sequence.ts, evidence/intro-sequence.ts INTRO_SAVE_ANCHOR):
 //  - page:save-run: "Save this run" (features/saved-runs.ts `saved-runs-save-run`), on the shelf or, with notebook=1, in
 //    the notebook's footer (the same element, moved): the wordless point of R-intro-save.
@@ -48,7 +48,7 @@ export const INTRO_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:save-run": { by: "css", selector: '[data-testid="saved-runs-save-run"]' },
 };
 
-// Plan 029, Part C (units C-U3, C-U5; docs/plans/2026-12-10-029-intro-triads-investigation.md C3): the arc's page anchors,
+// Plan 030, Part C (units C-U3, C-U5; docs/plans/2026-12-10-030-intro-triads-investigation.md C3): the arc's page anchors,
 // only with intro=1, beside INTRO_PAGE_ANCHORS (and for the same reason a table of their own):
 //  - page:test-this: the statement card's "Test this" (features/statement.ts `statement-test`, shown on an answered card
 //    when features/claim-test.ts offers it): the wordless point of R-adapt;
@@ -59,7 +59,7 @@ export const ARC_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
 };
 
 // The vocabulary with the page anchors added; refused when an id is already one of its anchors.
-// Plan 029 U7: `extra` (INTRO_PAGE_ANCHORS with intro=1) is added after them; default none, exactly as before.
+// Plan 030 U7: `extra` (INTRO_PAGE_ANCHORS with intro=1) is added after them; default none, exactly as before.
 export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Record<string, AnchorLocator>> = {}): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
   for (const id of [...Object.keys(PAGE_ANCHORS), ...Object.keys(extra)]) {
     if (Object.hasOwn(vocabulary.anchors, id)) return { ok: false, reason: `the page anchor "${id}" is already an anchor of the page` };
@@ -89,11 +89,11 @@ export function withPageTargets(
   // Plan 021, unit OX4 (merged): also without tour=1, when the page shows Hazbot's question point (main.ts: question=1
   // and open-statements=1 on an open page; features/question-point.ts). Default false: exactly as OX5 built it.
   also: boolean = false,
-  // Plan 029, unit U7: with intro=1, the intro anchors too (INTRO_PAGE_ANCHORS), with the page anchors. Default false.
+  // Plan 030, unit U7: with intro=1, the intro anchors too (INTRO_PAGE_ANCHORS), with the page anchors. Default false.
   intro: boolean = false,
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
   if (!tourOn(search) && !also && !intro) return { targets: base, refused: null };
-  // Plan 029 Part C: the arc's anchors with the intro's (intro=1 only).
+  // Plan 030 Part C: the arc's anchors with the intro's (intro=1 only).
   const added = withPageAnchors(base?.vocabulary ?? vocabulary, intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS } : {});
   if (!added.ok) return { targets: base, refused: added.reason };
   return {

@@ -1,4 +1,4 @@
-// Plan 029, unit U4 (docs/plans/2026-12-10-029-intro-triads-investigation.md B7, U4 "Done when": "two runs give
+// Plan 030, unit U4 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U4 "Done when": "two runs give
 // identical bytes; refuses (exit 1) any row failing U3").
 import test from 'node:test';
 import assert from 'node:assert/strict';

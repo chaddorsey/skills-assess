@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Plan 029 BR2 (docs/completion/029-BR2.md, BR-adapt-reach): why the browser saw no statement card on a2p6 after four
+// Plan 030 BR2 (docs/completion/030-BR2.md, BR-adapt-reach): why the browser saw no statement card on a2p6 after four
 // Heavy/Long runs, and which runs DO bring one (and then the adapt point). The real flood card and situations chooser,
 // with flood's whole defaults profile and intro=1, on a SYNTHETIC a2p6 record.
 //  - a2p6's own statements (FLOOD_STATEMENTS whose `pages` hold a2p6: ST-F-007, 010, 011, 012, 013, 034) are the water-
@@ -71,7 +71,7 @@ async function walk(waters: readonly string[], intro: boolean) {
   return { decisions, rejected, answered };
 }
 
-describe("plan 029 BR2: what brings a card, and the adapt point, on a2p6", () => {
+describe("plan 030 BR2: what brings a card, and the adapt point, on a2p6", () => {
   for (const intro of [false, true]) {
     it(`four Heavy/Long runs at the same (medium) water level: no card, only refusals "statement-not-on-page" (intro ${intro ? "on" : "off"})`, async () => {
       const w = await walk(["medium", "medium", "medium", "medium"], intro);

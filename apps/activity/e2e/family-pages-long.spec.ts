@@ -263,7 +263,7 @@ test("the bank in the browser: the page lays every statement out as the Node che
         out[String(px)] = { adv, kern };
       }
       return out;
-      // Plan 029 BR (docs/completion/029-BR.md; 029-R4.md "A browser capture run is owed"): + the intro-only statements
+      // Plan 030 BR (docs/completion/030-BR.md; 030-R4.md "A browser capture run is owed"): + the intro-only statements
       // (contracts INTRO_STATEMENTS, ST-FI-001..005), so their characters (ST-FI-001's capital "E") and pairs are captured.
     }, [...texts, ...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS), ...INTRO_STATEMENTS.map((s) => s.words)]);
     const browser = await page.evaluate(() => navigator.userAgent);
@@ -278,7 +278,7 @@ test("the bank in the browser: the page lays every statement out as the Node che
         statements: bank.provenance.commit,
         // Plan 012 G13c: the sign wordings captured with the bank (their pairs are captured).
         signWordings: [...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS)],
-        // Plan 029 BR: the intro-only statements captured with them (src/features/intro-statement-length.test.ts reads it).
+        // Plan 030 BR: the intro-only statements captured with them (src/features/intro-statement-length.test.ts reads it).
         introStatements: INTRO_STATEMENTS.map((s) => s.words),
       },
       cellPx: Object.fromEntries(SIBLINGS.map((s, i) => [s, cellPx[i]!])),

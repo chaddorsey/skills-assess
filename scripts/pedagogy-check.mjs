@@ -707,7 +707,7 @@ add('G13 triads-evo.json: every claim record served by a triad or given a reason
   ...G13S.checkEvoCommitted(),
 ]);
 
-// Plan 029, unit U3: the intro triads (one new line; the lines above are unchanged), checked by
+// Plan 030, unit U3: the intro triads (one new line; the lines above are unchanged), checked by
 // scripts/pedagogy-intro-triads.mjs (IT1 to IT12), with its owner sheet current; unit U4: and the generated table
 // (packages/contracts/src/statements/intro-triads.ts) is what scripts/pedagogy-intro-triads-table.mjs writes.
 const IT = await import('./pedagogy-intro-triads.mjs');

@@ -39,8 +39,8 @@ export function curriculumOf(simKey: string): Curriculum | null {
   return curriculumFor({ key: simKey });
 }
 
-// Plan 029 round 3 (the owner's R2-Q4, 2026-12-11, "later": the Lab's pages count as later pages of the flood
-// sequence, so they never get intro triads; docs/completion/029-R3.md Q4). The page list an intro scope counts
+// Plan 030 round 3 (the owner's R2-Q4, 2026-12-11, "later": the Lab's pages count as later pages of the flood
+// sequence, so they never get intro triads; docs/completion/030-R3.md Q4). The page list an intro scope counts
 // (evidence/intro-sequence.ts INTRO_SCOPE_MODEL_PAGES): the curriculum's own K12 `pageOrder`; else, when the curriculum
 // is a FACE of a curriculum (another registered simulation names a curriculum object with the same `id` that has a
 // `pageOrder`: flood's Lab face, curricula/geo-flood-678/lab.ts, shares FLOOD_CURRICULUM_ID with floodCurriculum), that

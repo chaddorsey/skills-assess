@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Plan 029, unit U5 (docs/plans/2026-12-10-029-intro-triads-investigation.md B7, U5 "Done when": "unit test: posing
+// Plan 030, unit U5 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U5 "Done when": "unit test: posing
 // IF-1 on a1p7 dispatches one `showSigns` with ideas [ST-F-001, ST-F-002, ST-F-032] in order; `triadsShown` over the
 // intro table finds it; existing `flood-triads.test.ts` passes unedited"). The poser takes an intro row through the
 // adapter (statement-family.ts introTriadLike / createIntroTriadPoser) only; the triad poser itself is unchanged.
@@ -49,7 +49,7 @@ const poserFor = (r: EvidenceRecord, siblings = ["chick", "crocodile", "rabbit"]
   return { g, p };
 };
 
-describe("plan 029 U5: the triad poser takes an intro row (adapter only)", () => {
+describe("plan 030 U5: the triad poser takes an intro row (adapter only)", () => {
   it("posing IF-1 on a1p7 dispatches ONE showSigns with ideas [ST-F-001, ST-F-002, ST-F-032] in order (ST-F-002 in its approved sign wording)", async () => {
     const r = record();
     const { g, p } = poserFor(r);

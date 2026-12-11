@@ -198,7 +198,7 @@ const DF3_SHOTS = new URL("../../../docs/completion/019-DF3-shots/", import.meta
 // Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
 // Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
-// Plan 029 BR (named edit; was ending at "situations=1"): the owner, 2026-12-11, "Yes, add the notebook to the Lab's profile".
+// Plan 030 BR (named edit; was ending at "situations=1"): the owner, 2026-12-11, "Yes, add the notebook to the Lab's profile".
 const LAB_ADDED = ["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1"];
 
 // Save in the words box is visible at 1440x900 without scrolling: neither the thinking region nor the window is

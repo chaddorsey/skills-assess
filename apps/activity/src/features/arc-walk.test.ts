@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3; docs/completion/029-C.md): ONE synthetic
+// Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3; docs/completion/030-C.md): ONE synthetic
 // flood student walked across FIVE model pages with intro=1, end to end on the page's mounts: the real flood card with
 // its intro poser (mountFloodStatement), the real situations chooser (mountFloodChooser: situations, scheduler, source)
 // with the real intro presenter and the real arc presenter (features/arc.ts), driven LIVE under vi's fake clock, on
@@ -127,7 +127,7 @@ const pointsAt = (es: readonly EvidenceEntry[]) => es.filter((e) => e.kind === "
 const showSigns = (g: ReturnType<typeof gate>) => g.requests.filter((q) => q.action.type === "showSigns").map((q) => (q.action as unknown as { signs: { idea: string }[] }).signs.map((s) => s.idea));
 const after = (es: readonly EvidenceEntry[], seq: number) => es.filter((e) => e.seq > seq);
 
-describe("plan 029 Part C: the arc, one student across five model pages (intro=1)", () => {
+describe("plan 030 Part C: the arc, one student across five model pages (intro=1)", () => {
   it("page 1 intro triad; page 3 nothing intro but the adapt point; page 4 the early author point after two unprompted adaptations; page 5 the author point", async () => {
     const s = student();
     // ---- Page 1, a1p7 (stage 1): the intro triad.

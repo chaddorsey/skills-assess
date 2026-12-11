@@ -1,15 +1,15 @@
-# Flood: two new TRUE statements for flood's first page, drafted for the owner (plan 029 round 3, 2026-12-11)
+# Flood: two new TRUE statements for flood's first page, drafted for the owner (plan 030 round 3, 2026-12-11)
 
-Written by hand by plan 029 round 3 (Claude Opus 5.5; `docs/completion/029-R3.md`, section Q2) for the owner. **Nothing
+Written by hand by plan 030 round 3 (Claude Opus 5.5; `docs/completion/030-R3.md`, section Q2) for the owner. **Nothing
 here is approved, entered, or used.** It is not generated and not read by any script: the statement reader
 (`scripts/pedagogy-review-read.mjs`) reads only `flood-statements.md` and files named `flood-statements-additions-*.md`
 or `flood-statements-revisions-*.md`, so nothing here reaches a student, a table or an intro row. This is the form plan
 015 unit A2b used for drafts awaiting the owner (`docs/pedagogy/review/flood-new-claims-2026-12-05.md`).
 
 **Where this comes from.** The owner's answer to R2-Q2 (2026-12-11, verbatim "1-3 yes; 4 later"; recorded in
-`docs/plans/2026-12-10-029-intro-triads-investigation.md`, section "Owner's answers to R2-Q1…Q4"): commission two new
+`docs/plans/2026-12-10-030-intro-triads-investigation.md`, section "Owner's answers to R2-Q1…Q4"): commission two new
 TRUE statements for flood's first model page (a1p7), one a student can see on the MAP and one on the GRAPH during the
-page's prescribed run. R2-Q2's row (`docs/completion/029-R2-rows.json`) named the kinds: where on the map the water goes
+page's prescribed run. R2-Q2's row (`docs/completion/030-R2-rows.json`) named the kinds: where on the map the water goes
 first or furthest; how the flooded area rises and falls over the storm.
 
 **Why no gap entry in `gaps-flood.json`.** A2b's precedent also listed each commissioned claim as a gap of kind

@@ -2,8 +2,8 @@
   "sections": [
     {
       "id": "arc-c",
-      "title": "After the intro pages: adapt, then write your own (plan 029 Part C)",
-      "what": "Part C is built for flood, behind the intro switch (intro=1), which is still in no defaults profile. On flood's 3rd and 4th model pages, Hazbot points without words at the statement card's \"Test this\" button. On the 5th page and later, he points without words at the words box. These are the questions the build could not settle from your answers. Each row has a recommendation. Details: docs/completion/029-C.md.",
+      "title": "After the intro pages: adapt, then write your own (plan 030 Part C)",
+      "what": "Part C is built for flood, behind the intro switch (intro=1), which is still in no defaults profile. On flood's 3rd and 4th model pages, Hazbot points without words at the statement card's \"Test this\" button. On the 5th page and later, he points without words at the words box. These are the questions the build could not settle from your answers. Each row has a recommendation. Details: docs/completion/030-C.md.",
       "rows": [
         {
           "id": "C-adapt-when",
@@ -70,7 +70,7 @@
         {
           "id": "C-wildfire-pieces",
           "text": "Wildfire's stages are set as you asked: intro a2p3, adapt a2p4, write your own a2p5. Wildfire still cannot do the adapt or write steps. It has no claim cards or \"Test this\", its thinking box is not a target Hazbot can point at, and it has no claim readers. Commission those pieces?",
-          "context": "The build was told not to build missing pieces for another family. Wildfire's claim readers are already listed as plan 029 unit U10a.",
+          "context": "The build was told not to build missing pieces for another family. Wildfire's claim readers are already listed as plan 030 unit U10a.",
           "recommend": "commission-later",
           "choices": [
             { "id": "commission-later", "label": "Yes, as a later unit, after the claim readers (U10a)" },

@@ -1,4 +1,4 @@
-// Plan 029 round 3 (docs/completion/029-R3.md Q3; the owner's R2-Q3, 2026-12-11, "yes"): after a run that flooded
+// Plan 030 round 3 (docs/completion/030-R3.md Q3; the owner's R2-Q3, 2026-12-11, "yes"): after a run that flooded
 // nothing, the intro runs nudge points at the setting the page prescribes (FLOOD_PAGE_TABLE `prescribed`, the source the
 // authoring check's IT13 reads) that the run did not use, at that setting's existing anchor (its G14 affordance's);
 // otherwise at Start, as before. The rule is family-neutral (evidence/intro-sequence.ts introRunsPoint); flood's port is
@@ -12,7 +12,7 @@ import type { FloodCandidate } from "./flood-situations";
 import { HEAVY_LONG, LiveRecord, curveSeries } from "./flood-situations.testkit";
 
 const LONG = curveSeries(HEAVY_LONG, 337);
-// A series that never floods (0 acres at every hour): what a1p7's load values give (029-R2.md: 189 real runs, 0 acres).
+// A series that never floods (0 acres at every hour): what a1p7's load values give (030-R2.md: 189 real runs, 0 acres).
 const DRY = curveSeries({ from: 0, peakHour: 1, until: 2, peak: 0 }, 337);
 const IF4: IntroTriadRow = { id: "IF-4", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [false, false, true] };
 const ORDER = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"];
@@ -22,7 +22,7 @@ const runsPoints = (r: LiveRecord, o: FloodScaffoldDriverOptions = INTRO) =>
     .candidates.filter((c: FloodCandidate) => c.row === "R-intro-runs")
     .map((c) => c.points.join(","));
 
-describe("plan 029 R3 (Q3): the shared rule, family-neutral", () => {
+describe("plan 030 R3 (Q3): the shared rule, family-neutral", () => {
   const prescribed = [
     { setting: "a", values: ["x"] },
     { setting: "b", values: ["y", "z"] },
@@ -43,7 +43,7 @@ describe("plan 029 R3 (Q3): the shared rule, family-neutral", () => {
   });
 });
 
-describe("plan 029 R3 (Q3): flood's port reads the page table and the G14 anchors, never a page list", () => {
+describe("plan 030 R3 (Q3): flood's port reads the page table and the G14 anchors, never a page list", () => {
   it("a1p7 prescribes heavy rain, a long storm, a medium level (the page table's own field), each with its existing anchor", () => {
     expect(floodPrescribed("a1p7")).toEqual(FLOOD_PAGE_TABLE.find((r) => r.id === "a1p7")!.prescribed.map((p) => ({ setting: p.setting, values: [...p.values] })));
     expect(floodPrescribed("a1p7").map((p) => [p.setting, p.values])).toEqual([["rain-amount", ["heavy"]], ["storm-length", ["long"]], ["starting-water-level", ["medium"]]]);
@@ -52,7 +52,7 @@ describe("plan 029 R3 (Q3): flood's port reads the page table and the G14 anchor
   });
 });
 
-describe("plan 029 R3 (Q3): R-intro-runs on a1p7", () => {
+describe("plan 030 R3 (Q3): R-intro-runs on a1p7", () => {
   it("a run at the load values (medium rain, medium storm) that floods nothing: the point is at Amount of Rain", () => {
     const r = new LiveRecord("a1p7", "r3");
     r.start({ rain: "medium", storm: 2 }).end(DRY);
@@ -88,14 +88,14 @@ describe("plan 029 R3 (Q3): R-intro-runs on a1p7", () => {
   });
 });
 
-// Plan 029 round 3, Q1: the reader still requires what ST-F-032 says, on a LONG storm. The real a1p7 run (plan 011 F6,
+// Plan 030 round 3, Q1: the reader still requires what ST-F-032 says, on a LONG storm. The real a1p7 run (plan 011 F6,
 // heavy / Long / medium, the run a1p7 prescribes; docs/completion/011-F6-data/run1-series.json) meets C (flooded at or
 // after the rain stops, hour 96) first at hour 96; a long storm whose flooding ends before hour 96 does not meet C.
 import { readFileSync } from "node:fs";
 import { FLOOD_STORM_LENGTHS } from "@hazbot/contracts";
 import { conditionsOfSeries } from "../../sims/flooding-model/facts/seen-enough";
 
-describe("plan 029 R3 (Q1): condition C on a long storm, measured", () => {
+describe("plan 030 R3 (Q1): condition C on a long storm, measured", () => {
   const stop = FLOOD_STORM_LENGTHS.find((l) => l.word === "long")!.rainStopHour;
   it("the real a1p7 page run meets C first at the rain-stop hour 96 (1,359.8 acres then)", () => {
     const raw = JSON.parse(readFileSync(new URL("../../../../../docs/completion/011-F6-data/run1-series.json", import.meta.url), "utf8")) as { area: { y: number }[] };

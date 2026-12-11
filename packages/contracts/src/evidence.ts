@@ -781,7 +781,7 @@ type FloodSeriesKeysAbsent = {
 // of them, so the stamp is unaided (R19, R21). Nothing in the engine reads
 // them (amendment 73; owner's answer B4), and they never become plan 007's
 // `ideas` items (reading B6), except, only with intro=1, a `saved` entry in
-// plan 029's two uses (docs/plans/2026-12-10-029-intro-triads-investigation.md,
+// plan 030's two uses (docs/plans/2026-12-10-030-intro-triads-investigation.md,
 // "Owner's answers", B9 Q11): the flood situations drop the intro save point at
 // it and raise the intro triad chosen by it (apps/activity/src/evidence/
 // intro-sequence.ts). Runtime checks: apps/activity/src/evidence/saved.ts.

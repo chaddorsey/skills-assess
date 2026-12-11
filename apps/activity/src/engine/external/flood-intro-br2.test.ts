@@ -1,4 +1,4 @@
-// Plan 029 BR2 (docs/completion/029-BR2.md; the owner on the first browser run, 2026-12-11: BR-cmm-clash "Yes", and
+// Plan 030 BR2 (docs/completion/030-BR2.md; the owner on the first browser run, 2026-12-11: BR-cmm-clash "Yes", and
 // "on those same pages ordinary statement cards wait until the intro triad is answered"): while the intro sequence is
 // live on a page (the intro option given, the page offers intro rows, no intro triad answered there, not faded), the
 // flood situations raise no ordinary statement card (R-card, R-revisit, R-triad) and no counterclaim (R-prove, which
@@ -35,7 +35,7 @@ function answerIntro(r: LiveRecord, rowId = "IF-X1"): void {
   r.record.append({ kind: "statement", statementId: "ST-F-032", posedSeq: p.seq, response: "agree", evidence: [], noEvidence: "not-seen-yet", prediction: null, assistance: "prompted-content", supportSeq: s.seq } as never);
 }
 
-describe("plan 029 BR2: ordinary cards and the counterclaim wait while the intro sequence is live", () => {
+describe("plan 030 BR2: ordinary cards and the counterclaim wait while the intro sequence is live", () => {
   it("the held rows are the ordinary statement cards and the counterclaim", () => {
     expect([...INTRO_LIVE_HOLDS].sort()).toEqual(["R-card", "R-prove", "R-revisit", "R-triad"]);
   });

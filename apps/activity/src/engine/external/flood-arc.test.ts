@@ -1,6 +1,6 @@
-// Plan 029, Part C, units C-U3 and C-U5 (docs/plans/2026-12-10-029-intro-triads-investigation.md C3 units table):
+// Plan 030, Part C, units C-U3 and C-U5 (docs/plans/2026-12-10-030-intro-triads-investigation.md C3 units table):
 //  C-U3 "scheduler test: answered + later seen-enough on a2p6 -> point at `page:test-this`; none on a1p7 or a4p5; pins
-//        unchanged with the switch off" (the pins: docs/completion/029-C.md, gate table);
+//        unchanged with the switch off" (the pins: docs/completion/030-C.md, gate table);
 //  C-U5 "scheduler test on a4p5: a run with no held statement shown and no claim -> point at the words box".
 // SYNTHETIC flood records (flood-situations.testkit.ts: unit F2's LiveRecord curves, not captured runs), the real
 // situations and scheduler (replayFloodScaffold) with the arc option as features/engine.ts passes it with intro=1.
@@ -42,7 +42,7 @@ const adaptMoment = (page: string) => {
   return { r, answer };
 };
 
-describe("plan 029 Part C: the arc's rows are data apart from the table", () => {
+describe("plan 030 Part C: the arc's rows are data apart from the table", () => {
   it("two rows, neither in FLOOD_SITUATION_ROWS; wordless points (moves, not cards), priority 6, each with its own drop", () => {
     expect(FLOOD_SITUATION_ROWS.some((r) => r.id === "R-adapt" || r.id === "R-author")).toBe(false);
     expect([FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW].map((r) => [r.id, r.card, r.priority, r.dropWhen, r.move])).toEqual([
@@ -52,7 +52,7 @@ describe("plan 029 Part C: the arc's rows are data apart from the table", () => 
   });
 });
 
-describe("plan 029 C-U3: R-adapt (stage 2)", () => {
+describe("plan 030 C-U3: R-adapt (stage 2)", () => {
   it("answered + a later seen-enough on a2p6 -> a point at page:test-this, raised at the re-answer, delivered at the quiet moment", () => {
     const { r, answer } = adaptMoment("a2p6");
     expect(arcCands(r.entries())).toEqual([`R-adapt(ST-F-001) @${answer.seq} page:test-this`]);
@@ -104,7 +104,7 @@ describe("plan 029 C-U3: R-adapt (stage 2)", () => {
   });
 });
 
-describe("plan 029 C-U5: R-author (stage 3)", () => {
+describe("plan 030 C-U5: R-author (stage 3)", () => {
   it("on a4p5: a run with no held statement shown and no claim on the page -> a point at the words box (page:words)", () => {
     const r = new LiveRecord("a4p5", "arc");
     run(r, DRY);

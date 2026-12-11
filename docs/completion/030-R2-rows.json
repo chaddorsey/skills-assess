@@ -2,8 +2,8 @@
   "sections": [
     {
       "id": "r2-intro-rows",
-      "title": "Plan 029 round 2: intro triads for flood's first pages",
-      "what": "No new intro row is proposed. A search of every approved flood statement found none that passes the new achievability check on flood's first two pages (a1p7, a2p1). IF-1, IF-2 and IF-3 are withdrawn, with reasons in the authored file. These rows are the decisions that would make an a1p7 row possible. Full detail: docs/completion/029-R2.md, Part 2.",
+      "title": "Plan 030 round 2: intro triads for flood's first pages",
+      "what": "No new intro row is proposed. A search of every approved flood statement found none that passes the new achievability check on flood's first two pages (a1p7, a2p1). IF-1, IF-2 and IF-3 are withdrawn, with reasons in the authored file. These rows are the decisions that would make an a1p7 row possible. Full detail: docs/completion/030-R2.md, Part 2.",
       "rows": [
         {
           "id": "R2-Q1",
@@ -78,8 +78,8 @@
     },
     {
       "id": "r2-arc",
-      "title": "Plan 029 Part C: after the intro pages (adapt, then write your own)",
-      "what": "A proposed three-stage arc after the intro pages. Nothing is built. Detail and citations: the plan's Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md).",
+      "title": "Plan 030 Part C: after the intro pages (adapt, then write your own)",
+      "what": "A proposed three-stage arc after the intro pages. Nothing is built. Detail and citations: the plan's Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md).",
       "rows": [
         {
           "id": "C-stages",

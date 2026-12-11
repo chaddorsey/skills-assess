@@ -110,12 +110,12 @@ import type { FloodTriggerFired } from "./flood-triggers";
 import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence/prove";
 // Plan 021, unit OX4.
 import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot";
-// Plan 029, unit U7: the intro sequence's shared pure predicates and flood's reader port.
+// Plan 030, unit U7: the intro sequence's shared pure predicates and flood's reader port.
 import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introShown, introTriadAnswered, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
 import { floodIntroReaderFor } from "../../sims/flooding-model/facts/intro-reader";
 import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
-// Plan 029, Part C: the arc's shared pure readers.
+// Plan 030, Part C: the arc's shared pure readers.
 import { ARC_ADAPT_ANCHOR, ARC_AUTHOR_ANCHOR, adaptMomentAt, adaptedFrom, effectiveStage, heldStatements, stageOf, unpromptedAdaptations, wroteOn, type ArcStageBoundaries } from "../../evidence/arc-stages";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
@@ -233,7 +233,7 @@ export const FLOOD_PROVE_ROW: FloodSituationRow = { id: "R-prove", situation: "P
 // option `questionPoint`: Hazbot looks and points at the band, features/question-point.ts), not by the flood external.
 export const FLOOD_QUESTION_ROW: FloodSituationRow = { id: "R-question", situation: "OQ", folds: [], when: ["run-started"], move: "point:question", card: false, priority: 6, check: "reach", dropWhen: "question-set", newMove: false };
 
-// Plan 029, unit U7 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3; docs/completion/029-U1-U8.md): THE INTRO
+// Plan 030, unit U7 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3; docs/completion/030-U1-U8.md): THE INTRO
 // SEQUENCE, raised ONLY when the page gives the situations its intro option (`intro`: intro=1, in no defaults profile,
 // with the curriculum's intro rows; default absent, so without it nothing here changes and the E2/H2 harness, which
 // passes no such option, is unchanged). Not rows of FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as
@@ -257,17 +257,17 @@ export const FLOOD_QUESTION_ROW: FloodSituationRow = { id: "R-question", situati
 //    (the run's one card, B9 Q5b's default), ranked ahead of R-triad and R-card (flood-scheduler.ts), never while a run
 //    is playing (D8: at a pause past the peak, as a card).
 // "Nothing reacts to a save" (plan 005 R6/R21) is lifted for these two uses only (the save point's drop and condition,
-// and the triad's raising and selection): plan 029 "Owner's answers", B9 Q11, 2026-12-10.
+// and the triad's raising and selection): plan 030 "Owner's answers", B9 Q11, 2026-12-10.
 export const FLOOD_INTRO_RUNS_ROW: FloodSituationRow = { id: "R-intro-runs", situation: "IR", folds: [], when: ["run-ended", "run-cut"], move: "offer-first-run", card: false, priority: 6, check: "reach", dropWhen: "run-started", newMove: false };
 export const FLOOD_INTRO_SAVE_ROW: FloodSituationRow = { id: "R-intro-save", situation: "IS", folds: [], when: ["run-ended", "run-cut"], move: "point:save-run", card: false, priority: 5, check: "reach", dropWhen: "saved", newMove: false };
 export const FLOOD_INTRO_TRIAD_ROW: FloodSituationRow = { id: "R-intro-triad", situation: "IT", folds: [], when: ["saved", "run-ended", "run-cut", "page-entered"], move: "pose:intro-triad", card: true, priority: 2, check: "reach", dropWhen: null, newMove: false };
 const INTRO_ROWS: readonly FloodSituationRow[] = [FLOOD_INTRO_RUNS_ROW, FLOOD_INTRO_SAVE_ROW, FLOOD_INTRO_TRIAD_ROW];
-// Plan 029 BR2: the rows held while the intro sequence is live on a page (the ordinary statement cards and the
+// Plan 030 BR2: the rows held while the intro sequence is live on a page (the ordinary statement cards and the
 // counterclaim; see `add` in createFloodSituations' candidates).
 export const INTRO_LIVE_HOLDS: ReadonlySet<FloodCandidateRowId> = new Set<FloodCandidateRowId>(["R-card", "R-revisit", "R-triad", "R-prove"]);
 export const isIntroRow = (id: FloodCandidateRowId): boolean => id === "R-intro-runs" || id === "R-intro-save" || id === "R-intro-triad";
 
-// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
+// Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
 // in "Owner's answers on the arc": C-stages yes, C-adapt test-this, C-point yes, C-author-trigger both): THE ARC after
 // the intro pages, raised ONLY when the page gives the situations its arc option (`arc`: intro=1, in no defaults
 // profile; default absent, so without it nothing here changes and the E2/H2 harness, which passes no such option, is
@@ -333,7 +333,7 @@ export interface FloodCandidate {
   readonly signPair: boolean | null;
   // R-resource only (plan 018 RC1): the resource offer's id (features/resources.ts FLOOD_RESOURCES).
   readonly resource?: string;
-  // R-triad only (plan 018 FT2): the triad's id (contracts FLOOD_TRIADS). Plan 029 U7: R-intro-triad: the intro row the
+  // R-triad only (plan 018 FT2): the triad's id (contracts FLOOD_TRIADS). Plan 030 U7: R-intro-triad: the intro row the
   // record chooses at the raise (the presenter chooses again at delivery, from the record then).
   readonly triad?: string;
   // R-prove only (plan 020 PW1): the counterclaim and its counterpart, when it has one (its pair, as M4 reads pairs).
@@ -386,13 +386,13 @@ export interface FloodSituationsOptions {
   // Plan 021 OX4 (OX-D6 (c)): whether a page-entered at entry `e` continues the host page's visit (a map switch on the
   // open page, open-hazbot.ts floodOpenMapSwitch). Default: never (every entry is a new visit, as before).
   readonly continuesVisit?: (e: EvidenceEntry) => boolean;
-  // Plan 029 U7: the intro sequence (intro=1). Absent: none of its rows is raised.
+  // Plan 030 U7: the intro sequence (intro=1). Absent: none of its rows is raised.
   readonly intro?: FloodIntroSituations;
-  // Plan 029 Part C: the arc (intro=1). Absent: neither R-adapt nor R-author is raised.
+  // Plan 030 Part C: the arc (intro=1). Absent: neither R-adapt nor R-author is raised.
   readonly arc?: FloodArcSituations;
 }
 
-// Plan 029 Part C: what the situations need for the arc.
+// Plan 030 Part C: what the situations need for the arc.
 export interface FloodArcSituations {
   // The curriculum's page list (curricula/index.ts introScopeListOf) and its stage boundaries (evidence/arc-stages.ts
   // arcStagesOf).
@@ -402,7 +402,7 @@ export interface FloodArcSituations {
   readonly testFromIds: ReadonlySet<string>;
 }
 
-// Plan 029 U7: what the situations need for the intro sequence.
+// Plan 030 U7: what the situations need for the intro sequence.
 export interface FloodIntroSituations {
   // The curriculum's intro rows that may be posed (evidence/intro-sequence.ts introEligibleRows), authored order.
   readonly rows: readonly IntroTriadRow[];
@@ -705,13 +705,13 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const add = (out: FloodCandidate[], c: FloodCandidate): void => {
     if (!rowOn(rowOf(c.row))) return;
     if (c.claim !== null && FLOOD_NEVER_POSED.includes(c.claim)) return;
-    // Plan 029 BR2 (the owner on the first browser run: BR-cmm-clash yes; ordinary cards wait): while the intro sequence
+    // Plan 030 BR2 (the owner on the first browser run: BR-cmm-clash yes; ordinary cards wait): while the intro sequence
     // is live on the candidate's page (intro=1, the page offers intro rows, no intro triad answered there yet, not faded),
     // no ordinary statement card (R-card, R-revisit, R-triad) and no counterclaim (R-prove, "Change my mind") is raised.
     // Not recorded in `once`, so the prior paradigm resumes at its next moment once the intro triad is answered. Without
     // the intro option (intro off) nothing here runs.
     if (intro !== null && INTRO_LIVE_HOLDS.has(c.row) && introLive(c.page)) return;
-    // Plan 029 U7: an intro row once per raising entry (its own rules say when; they hold across a visit's runs).
+    // Plan 030 U7: an intro row once per raising entry (its own rules say when; they hold across a visit's runs).
     const k = c.row === "R-triad" ? `R-triad|${c.triad ?? ""}` : isIntroRow(c.row) ? `${c.row}|${c.triggerSeq}` : `${c.row}|${c.claim ?? ""}`;
     if (once.has(k)) return;
     once.add(k);
@@ -857,14 +857,14 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
     add(out, make(rowOf("R-suggest"), c, e, pc.page));
   };
 
-  // ---- Plan 029 U7: the intro sequence (see FLOOD_INTRO_RUNS_ROW). Reads only the record so far (`seen`).
+  // ---- Plan 030 U7: the intro sequence (see FLOOD_INTRO_RUNS_ROW). Reads only the record so far (`seen`).
   const intro = opts.intro ?? null;
-  // Plan 029 round 4: by default, flood's port over the intro rows given (their intro-only holds and intro-only
+  // Plan 030 round 4: by default, flood's port over the intro rows given (their intro-only holds and intro-only
   // statements; sims/flooding-model/facts/intro-reader.ts). Without intro rows nothing here runs.
   const introReader = intro?.reader ?? (intro !== null ? floodIntroReaderFor(intro.rows) : floodIntroReaderFor([]));
   const introRows = (p: string): IntroTriadRow[] => (intro === null ? [] : introRowsOn(intro.rows, p, intro.pageOrder, intro.questionPages));
   // The activity's sequence is over: a row of the page was put up, or it faded.
-  // Plan 029 BR2: the intro sequence is live on page `p` (see `add`).
+  // Plan 030 BR2: the intro sequence is live on page `p` (see `add`).
   const introLive = (p: string): boolean => {
     const rows = introRows(p);
     return rows.length > 0 && !(intro?.faded?.(seen) ?? false) && !introTriadAnswered(seen, rows);
@@ -889,20 +889,20 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       supports: settledSigns(rows, introReader(seen, pc.page, pc.startedSeq, null), INTRO_SAVE_COUNTS).length > 0,
     });
     if (nudge === "R-intro-save") add(out, make(FLOOD_INTRO_SAVE_ROW, null, e, pc.page, { points: [INTRO_SAVE_ANCHOR] }));
-    // Plan 029 round 3 (the owner's R2-Q3): after a run that flooded nothing, at the setting the page prescribes that the
+    // Plan 030 round 3 (the owner's R2-Q3): after a run that flooded nothing, at the setting the page prescribes that the
     // run did not use (sims/flooding-model/facts/intro-runs-point.ts); otherwise at Start, as before.
     else if (nudge === "R-intro-runs") add(out, make(FLOOD_INTRO_RUNS_ROW, null, e, pc.page, { points: [floodIntroRunsPoint(seen, pc.page, pc.startedSeq, pc.seq, "start-stop-button")] }));
     // A triad still owed after a save (held back by the budget or a run): offered again at this close.
     if (!done && saved > 0) introTriadCandidate(e, pc.page, out);
   };
-  // Plan 029 U7 (B3.3 "Hand-off": the intro triad's statements count as posed): once the record shows an intro row put
+  // Plan 030 U7 (B3.3 "Hand-off": the intro triad's statements count as posed): once the record shows an intro row put
   // up on the page, its signs' cards are not raised again on this visit (as the R-card's own once-key).
   const introPosed = (e: EvidenceEntry, p: string): void => {
     if (e.kind !== "action-dispatched" || e.action.type !== "showSigns") return;
     for (const id of introShown([e], introRows(p))) for (const sg of introRows(p).find((r) => r.id === id)!.signs) once.add(`R-card|${sg}`);
   };
 
-  // ---- Plan 029 Part C: the arc (see FLOOD_ADAPT_ROW). Reads only the record so far (`seen`).
+  // ---- Plan 030 Part C: the arc (see FLOOD_ADAPT_ROW). Reads only the record so far (`seen`).
   const arc = opts.arc ?? null;
   const arcStage = (p: string) => (arc === null ? null : effectiveStage(stageOf(arc.pageOrder, p, arc.stages), unpromptedAdaptations(seen)));
   const adaptAt = (e: EvidenceEntry, p: string, out: FloodCandidate[]): void => {
@@ -990,7 +990,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
           if (!runEver.has(p)) facts.push({ fact: "S5", seq: e.seq, page: p, claim: f.statementId });
           if (row?.position.position === "stated-nothing-behind" && (f.response === "agree" || f.response === "disagree")) facts.push({ fact: "S8", seq: e.seq, page: p, claim: f.statementId });
           if (row?.position.path === "P3" && f.response === "agree" && row.kind !== null && "claim" in row.kind && (row.kind.claim === "effect" || row.kind.claim === "condition")) facts.push({ fact: "S6", seq: e.seq, page: p, claim: f.statementId });
-          // Plan 029 Part C, C-U3: R-adapt at the answer (the card now shows "Test this").
+          // Plan 030 Part C, C-U3: R-adapt at the answer (the card now shows "Test this").
           if (arc !== null) adaptAt(e, p, out);
         }
       }
@@ -1004,7 +1004,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         const t = routeTriad(p);
         if (t !== null) add(out, make(FLOOD_TRIAD_ROW, t.target, e, p, { situation: "route", check: "reach", triad: t.id }));
       }
-      // Plan 029 U7: the intro triad at a save of a run of the page, or at a later entry to the page while owed.
+      // Plan 030 U7: the intro triad at a save of a run of the page, or at a later entry to the page while owed.
       if (intro !== null) {
         introPosed(e, p);
         if ((e.kind === "saved" && e.page === p && e.frame === undefined) || fired.some((f) => f.trigger === "page-entered")) introTriadCandidate(e, p, out);

@@ -299,7 +299,7 @@ export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent)
 // wildfire's statements), by id: what a `from` other than claim-<n> may name.
 export const TEST_FROM_IDS: ReadonlySet<string> = new Set<string>([...FLOOD_TRIAD_STATEMENTS, ...WILDFIRE_STATEMENTS].map((r) => r.id));
 
-// Plan 029, Part C, unit C-U2 (docs/plans/2026-12-10-029-intro-triads-investigation.md C1 "Test this", C3 C-U2 "TEST_FROM_IDS
+// Plan 030, Part C, unit C-U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md C1 "Test this", C3 C-U2 "TEST_FROM_IDS
 // from the curriculum's statement table (= round 1 U10b)"): "Test this" reads the CURRICULUM's own statements, so every
 // family with a statement card can use it. The ids a page's "Test this" may take up: the curriculum's K2 statement ids,
 // together with TEST_FROM_IDS (so flood's approved triad proposals, which are posable by its triads but not in its K2
@@ -539,7 +539,7 @@ export function thinkingClaimProblem(x: unknown): string | null {
 // terms (version 1, think form, no evidence). OX6's message is kept for a value that is neither, so its tests read
 // unedited.
 function fromProblem(x: Record<string, unknown>): string | null {
-  // Plan 029 C-U2: any curriculum's statement (STATEMENT_FROM_IDS; was TEST_FROM_IDS, flood's and wildfire's only).
+  // Plan 030 C-U2: any curriculum's statement (STATEMENT_FROM_IDS; was TEST_FROM_IDS, flood's and wildfire's only).
   if (typeof x.from !== "string" || !(CLAIM_ID.test(x.from) || STATEMENT_FROM_IDS.has(x.from))) return "from is not claim-<n>";
   if (x.from === x.claim) return "a statement is not brought from itself";
   if (x.version !== 1 || x.previousSeq !== null) return "from is only on a statement's first version";

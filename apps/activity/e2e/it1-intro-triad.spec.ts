@@ -1,32 +1,32 @@
-// Plan 029, units U7 and U8 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3, B4; docs/completion/029-U1-U8.md):
+// Plan 030, units U7 and U8 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3, B4; docs/completion/030-U1-U8.md):
 // the intro sequence on flood's first model page, a1p7, in a browser. WRITTEN, NOT RUN (no browser slot in round 1 or
 // round 2; the jsdom twin, src/features/intro-sequence-walk.test.ts, passes). A later browser unit runs it and records
 // the result; until then nothing here is verified, and the option label "Short" of the storm-length menu and the
 // timings below are assumptions taken from cg2-route8.spec.ts.
 //
-// Plan 029 round 2 (docs/completion/029-R2.md), updated by reasoning, not run:
+// Plan 030 round 2 (docs/completion/030-R2.md), updated by reasoning, not run:
 //  - IF-1, IF-2 and IF-3 are WITHDRAWN (not achievable, rule IT13; IF-2 and IF-3 also past the intro scope), and the
 //    search found NO achievable row among the approved statements on a1p7 or a2p1, so flood's K18 member is empty and
 //    intro=1 is REFUSED on flood. The first test pins that refusal (it can pass today).
 //  - The walk is kept as test.fixme: it needs an approved, achievable a1p7 row, which needs an owner decision
-//    (docs/completion/029-R2-rows.json: R2-Q1, lifting G3's short-storm hold on ST-F-009 and ST-F-032, would make the
+//    (docs/completion/030-R2-rows.json: R2-Q1, lifting G3's short-storm hold on ST-F-009 and ST-F-032, would make the
 //    near row ST-F-002 / ST-F-009 / ST-F-032 achievable at a1p7's own run; or new statements). ROW below is that near
 //    row, as the walk would read it; under it, ONE run (a1p7's run: heavy, LONG storm, medium water) shows all three,
 //    so the walk's two runs are both long storms. Replace ROW by the row the owner approves and remove .fixme.
 //  - The scope: a page past the first two model pages (a2p6 here, flood's third) shows nothing of the sequence even
 //    with intro=1 (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later ...").
-// Plan 029 round 3 (docs/completion/029-R3.md), updated by reasoning, not run:
+// Plan 030 round 3 (docs/completion/030-R3.md), updated by reasoning, not run:
 //  - The owner's R2-Q1 lifted G3's short-storm hold on ST-F-009 and ST-F-032 and asked for the near row: it is authored
 //    as IF-4 (PROPOSED, so shown with drafts=1), the real row of the generated table. intro=1 is no longer refused on
 //    flood; the round-2 refusal cases are replaced by "mounted, with IF-4" (a1p7) and "mounted, nothing fires past the
 //    scope" (a2p6). The walk is no longer fixme: two Long storms on a1p7 (the page's own run), ROW = IF-4.
-// Plan 029 round 4 (docs/completion/029-R4.md Part 3), updated by reasoning, not run:
+// Plan 030 round 4 (docs/completion/030-R4.md Part 3), updated by reasoning, not run:
 //  - IF-4 is WITHDRAWN (the owner: "still a pretty weak triad"). The rows are IF-5, IF-6, IF-7 (a1p7) and IF-8 (a2p1),
 //    all PROPOSED; ROW is the top-ranked, IF-5 (ST-FI-001 / ST-FI-003 / ST-F-009: two intro-only statements approved by
 //    the owner as Q2-M1 and Q2-G1, and ST-F-009 under its intro-only condition). The selection's target is ST-FI-001,
 //    the first true sign the saved Long-storm run settles, so the pick is sign 1 (index 0), and the card opens on it.
-// Plan 029 BR (docs/completion/029-BR.md), the FIRST browser run of this spec: pictures now go to
-// docs/completion/029-BR-shots/ (was 029-IT1-shots/, never written), one per moment a teacher would see; the walk waits
+// Plan 030 BR (docs/completion/030-BR.md), the FIRST browser run of this spec: pictures now go to
+// docs/completion/030-BR-shots/ (was 030-IT1-shots/, never written), one per moment a teacher would see; the walk waits
 // for each point to be DELIVERED before its picture (was: the save made at once, so the save point was only ever
 // suppressed); the card is answered citing the saved run; an intro-off case and an evo refusal case are added. Edits
 // for what the run showed are named where they are made.
@@ -49,8 +49,8 @@ const RUN_MS = 120_000;
 // plan 024, opened beside the intro triad; its words are all approved, so drafts=1 is not known to be the cause.)
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
-// BR2 (named edit; was 029-BR-shots/, kept as BR's record): this unit's pictures.
-const SHOTS = new URL("../../../docs/completion/029-BR2-shots/", import.meta.url);
+// BR2 (named edit; was 030-BR-shots/, kept as BR's record): this unit's pictures.
+const SHOTS = new URL("../../../docs/completion/030-BR2-shots/", import.meta.url);
 const shot = async (page: Page, name: string) => {
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: new URL(name, SHOTS).pathname });

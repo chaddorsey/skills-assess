@@ -196,7 +196,7 @@ export interface ClaimCardsOptions {
   // button that calls it with the statement's id (`claim-<n>`); without it (no storyboard=1) there is no button and the
   // cards are byte-identical.
   readonly addToStoryboard?: (item: DrawerItem) => void;
-  // Plan 029, Part C, unit C-U2: the statements "Test this" may take up on this page (evidence/claims.ts testFromIdsOf over
+  // Plan 030, Part C, unit C-U2: the statements "Test this" may take up on this page (evidence/claims.ts testFromIdsOf over
   // the curriculum's K2 statements). Absent: TEST_FROM_IDS, as before.
   readonly testFromIds?: ReadonlySet<string>;
   // Plan 020, unit WF3 (docs/completion/020-WF3.md): false leaves the run slot out of a card's edit (wildfire's words box

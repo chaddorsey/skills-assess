@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Plan 029 BR (the owner, 2026-12-11, verbatim: "Yes, add the notebook to the Lab's profile"; plan 029 section "The Lab's
-// profile gains the notebook"; docs/completion/029-BR.md): with no switches in the URL, the Lab's defaults profile now
+// Plan 030 BR (the owner, 2026-12-11, verbatim: "Yes, add the notebook to the Lab's profile"; plan 030 section "The Lab's
+// profile gains the notebook"; docs/completion/030-BR.md): with no switches in the URL, the Lab's defaults profile now
 // carries notebook=1, and the notebook mounts on a Lab page through the same calls main.ts makes for flood's column
 // (no Lab-specific code): the words box and claim cards (features/flood-words.ts), the left column, the REAL saved-runs
 // shelf with the Lab's run phase and run record (features/saved-runs.ts), and the notebook (features/notebook.ts).
@@ -49,7 +49,7 @@ function labPage(search: string) {
   return { debug: debug as unknown as Record<string, unknown>, words, notebook };
 }
 
-describe("plan 029 BR: the Lab's profile gains the notebook", () => {
+describe("plan 030 BR: the Lab's profile gains the notebook", () => {
   it("no switches (the profile on): notebook=1 is added, and the notebook, its tabs, the shelf and the claim cards mount; nothing refused", () => {
     const m = mergeDefaults("?sim=lab&page=a2p5", "lab", { on: true, source: "build" });
     expect(m.added).toContain("notebook=1");

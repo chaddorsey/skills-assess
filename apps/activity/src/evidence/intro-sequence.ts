@@ -1,6 +1,6 @@
-// Plan 029, unit U6 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3, B6): the INTRO SEQUENCE's shared pure
+// Plan 030, unit U6 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3, B6): the INTRO SEQUENCE's shared pure
 // predicates, family-neutral (flood is the first user, not a special case; the Lab, evo and wildfire plug in later
-// through the same predicates and their own reader port, plan 029 U9 and U10a). Pure: no DOM, no clock, no timer, no
+// through the same predicates and their own reader port, plan 030 U9 and U10a). Pure: no DOM, no clock, no timer, no
 // simulation; every input is the record and plain tables.
 //
 // WHERE IT LIVES (a departure from B3.4/B6, which name features/intro-sequence.ts): the flood situations
@@ -18,16 +18,16 @@
 // run; (4) the pick, the card, the student cites the saved run (existing).
 //
 // "Nothing reacts to a save" (plan 005 R6/R21) is LIFTED here, and only here, for exactly two uses (the owner's answer
-// to plan 029 B9 Q11, 2026-12-10, "Yes to all five intro triad recommendations"; plan 029 "Owner's answers"): the save
+// to plan 030 B9 Q11, 2026-12-10, "Yes to all five intro triad recommendations"; plan 030 "Owner's answers"): the save
 // nudge is dropped by a save (and does not fire once the page has one), and the intro triad is selected and posed after
 // a save, by the saved run. Nothing else reads a `saved` entry.
 import type { EvidenceEntry, IntroTriadRow, SavedEntry, SimRunLifecycle } from "@hazbot/contracts";
 
-// ---- The switch (in no defaults profile: plan 029 "Owner's answers"; a profile carrying it is a bail-out).
+// ---- The switch (in no defaults profile: plan 030 "Owner's answers"; a profile carrying it is a bail-out).
 export const INTRO_PARAM = "intro";
 export const introOn = (search: string): boolean => new URLSearchParams(search).get(INTRO_PARAM) === "1";
 
-// ---- The open questions' values (plan 029 B9). Each is ONE constant a later answer changes.
+// ---- The open questions' values (plan 030 B9). Each is ONE constant a later answer changes.
 // B9 Q2 (DECIDED by the owner, 2026-12-10): N = 3. The save nudge may fire from run N - 1 = 2; N is the cap before the
 // fallback.
 export const INTRO_RUNS_N = 3;
@@ -38,18 +38,18 @@ export const INTRO_SAVE_ANYWAY_AFTER_RUN = INTRO_RUNS_N + 1;
 export const INTRO_SAVE_NUDGES_MAX = 2;
 // THE OWNER'S ROUND-2 ANSWERS (2026-12-10, the review page docs/pedagogy/review/evo-round-2-2026-12-10 in the main
 // checkout, section "intro triads", answers in docs/pedagogy/review/answers-2026-12-10-evo-round-2/responses.json;
-// recorded in plan 029 "Owner's second direction"). Each value below is the owner's, no longer the orchestrator's default.
+// recorded in plan 030 "Owner's second direction"). Each value below is the owner's, no longer the orchestrator's default.
 //
 // B9 Q5, second half: row IT-discount, "Does 'a saved run supports a statement' include a run that shows a false
 // statement to be false?", context "Default: the save nudge looks only for true statements the run shows; choosing the
 // triad may use either." The owner chose "yes" = "That default". So, as before and now DECIDED: the save nudge counts
 // only a TRUE sign a run supports; selection may use any sign the saved run settles (a true one preferred). Nothing
-// more than that option says is implemented (docs/completion/029-R2.md, Part 1).
+// more than that option says is implemented (docs/completion/030-R2.md, Part 1).
 export type IntroSignCount = "true-signs" | "any-sign";
 export const INTRO_SAVE_COUNTS: IntroSignCount = "true-signs";
 export const INTRO_SELECT_COUNTS: IntroSignCount = "any-sign";
 // B9 Q3 (DECIDED by the owner, 2026-12-10, round 1) gave "once per activity, on its first model page", faded after two
-// unprompted cites. The owner's second direction (plan 029, 2026-12-10 about 23:55 EST: "the intro triad concept is
+// unprompted cites. The owner's second direction (plan 030, 2026-12-10 about 23:55 EST: "the intro triad concept is
 // something we want to fade after a few pages -- it should return to our prior paradigm after the first couple pages")
 // REPLACES the page part: see INTRO_SCOPE_MODEL_PAGES below. The cite fade is kept as an additional early exit.
 export const INTRO_FADE_CITES = 2;
@@ -79,7 +79,7 @@ export const INTRO_PICKER_POINT = false as const;
 // pedagogy-intro-triads.mjs: every sign's G1 truth exactly true or false), pinned by scripts/pedagogy-intro-triads.test.mjs
 // ("IT-unknown ..."); nothing at run time reads truth beyond the generated `truths`.
 
-// ---- Scope (plan 029 "Owner's second direction", Part 3 of round 2; docs/completion/029-R2.md): the intro sequence
+// ---- Scope (plan 030 "Owner's second direction", Part 3 of round 2; docs/completion/030-R2.md): the intro sequence
 // (R-intro-runs, R-intro-save, the intro triad) is eligible ONLY on the first INTRO_SCOPE_MODEL_PAGES model pages of a
 // curriculum, counted in the curriculum's page order (K12 `pageOrder`; a curriculum without one: its K1 page list).
 // Every page there is a model page (each family's page order lists only the pages that embed its simulation: flood
@@ -133,7 +133,7 @@ export function introShown(entries: readonly EvidenceEntry[], rows: readonly { r
   return out;
 }
 
-// Plan 029 BR2 (the owner on the first browser run, 2026-12-11: BR-cmm-clash yes, and "ordinary statement cards wait
+// Plan 030 BR2 (the owner on the first browser run, 2026-12-11: BR-cmm-clash yes, and "ordinary statement cards wait
 // until the intro triad is answered"): whether an intro triad of `rows` has been ANSWERED: a statement answer (any
 // response) whose support is an intro row's (`decisionKey` "intro:<row id>:..."), i.e. the student answered the card the
 // intro triad's pick opened.
@@ -220,9 +220,9 @@ export function introNudgeAtClose(s: IntroCloseState, n: number = INTRO_RUNS_N):
   return null;
 }
 
-// ---- Plan 029 round 3 (the owner's R2-Q3, 2026-12-11, "yes": "Should the intro nudge after a run that flooded nothing
+// ---- Plan 030 round 3 (the owner's R2-Q3, 2026-12-11, "yes": "Should the intro nudge after a run that flooded nothing
 // point (wordless) at the Amount of Rain or Storm Duration control the page tells them to set, instead of at Start?";
-// docs/completion/029-R3.md Q3): WHERE R-intro-runs points. Family-neutral: the family's port says whether the closing
+// docs/completion/030-R3.md Q3): WHERE R-intro-runs points. Family-neutral: the family's port says whether the closing
 // run showed nothing (flood: its series never above 1 acre), what the page prescribes (flood: the page table's
 // `prescribed`, the source the authoring check's IT13 reads), the values the run used, and the anchor of a setting
 // (flood: its G14 affordance's anchor target). The point goes to the first prescribed setting, in the page's order,

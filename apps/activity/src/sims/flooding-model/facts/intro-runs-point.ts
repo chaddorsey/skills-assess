@@ -1,4 +1,4 @@
-// Plan 029 round 3 (the owner's R2-Q3, 2026-12-11, "yes"; docs/completion/029-R3.md Q3): flood's port for WHERE the
+// Plan 030 round 3 (the owner's R2-Q3, 2026-12-11, "yes"; docs/completion/030-R3.md Q3): flood's port for WHERE the
 // intro runs nudge points (evidence/intro-sequence.ts introRunsPoint, family-neutral). Flood supplies, from data only:
 //  - "flooded nothing": the closing run's own series (its `time-course` entry, whose `endedSeq` is the run's end or cut)
 //    is never above FLOOD_TIME_COURSE_FORMAT.floodedAboveAcres (1 acre, the threshold every flood reader uses); no

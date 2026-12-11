@@ -2,7 +2,7 @@
   "sections": [
     {
       "id": "intro-triads-flood",
-      "title": "Plan 029 intro triads: flood's rows IF-1, IF-2, IF-3 (PROPOSED)",
+      "title": "Plan 030 intro triads: flood's rows IF-1, IF-2, IF-3 (PROPOSED)",
       "what": "Each row is three approved flood statements, one per sibling, put up once on an activity's first model page after the student's runs and a saved run, and chosen by that saved run (intro=1, in no defaults profile; drafts=1 while PROPOSED). No new words: every sign is an approved statement in its approved words. Checked IT1-IT12 by scripts/pedagogy-intro-triads.mjs; the full sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved; each recommendation is the builder's, for your decision.",
       "rows": [
         {

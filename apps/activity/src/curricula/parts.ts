@@ -5,7 +5,7 @@
 //
 // - `simParts(sim)`: the simulation members this plan adds (S8 `facts`, S9 `starterVocabulary`, S11 `curriculum`).
 // - `curriculumParts(curriculum, sim)`: every curriculum member (K1 to K14, K15 since plan 016 unit L2, and K16 since plan 020
-//   unit CQ1, and K18 since plan 029 unit U1; contracts `CURRICULUM_MEMBERS`).
+//   unit CQ1, and K18 since plan 030 unit U1; contracts `CURRICULUM_MEMBERS`).
 //
 // Data only, as the curricula are: it imports nothing from features/ (sims/ may reach it).
 import type { Curriculum, CurriculumMember, SimFacts, StarterVocabulary } from "@hazbot/contracts";
@@ -137,7 +137,7 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
       isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
     shape: "a questions member ({rows: [{id, activity, text, pages}], pages: {<page>: <activity>}, open, wording: {prefix, rows}})",
   },
-  // K18 (plan 029, unit U1): the intro triads, [{id, curriculum, activity, signs (three ids), status, pages, truths}].
+  // K18 (plan 030, unit U1): the intro triads, [{id, curriculum, activity, signs (three ids), status, pages, truths}].
   introTriads: {
     is: (x) =>
       isArrayOf(

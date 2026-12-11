@@ -64,7 +64,7 @@ export const FLOOD_WORDS = {
   nothingYet: "Write something first.",
 } as const;
 
-// Plan 029 BR2 (the owner on the first browser run, BR-evo-test-this: "behind the switch for now"): the statements "Test
+// Plan 030 BR2 (the owner on the first browser run, BR-evo-test-this: "behind the switch for now"): the statements "Test
 // this" may take up on the page. With intro=1, the curriculum's own (evidence/claims.ts testFromIdsOf: Evolution
 // Readiness's ST-E ids too); with intro off, TEST_FROM_IDS itself, exactly as on main (flood and wildfire get
 // TEST_FROM_IDS either way). Was (Part C, C-U2): the curriculum's own on every page.
@@ -128,8 +128,8 @@ export function mountFloodWords(
         ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows)
         : null,
     ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
-    // Plan 029, Part C, unit C-U2: "Test this" reads the curriculum's own statements (flood: TEST_FROM_IDS itself).
-    // Plan 029 BR2 (the owner, BR-evo-test-this: "behind the switch for now"): only with intro=1; otherwise TEST_FROM_IDS.
+    // Plan 030, Part C, unit C-U2: "Test this" reads the curriculum's own statements (flood: TEST_FROM_IDS itself).
+    // Plan 030 BR2 (the owner, BR-evo-test-this: "behind the switch for now"): only with intro=1; otherwise TEST_FROM_IDS.
     testFromIds: testFromIdsFor(search, curriculum?.statements),
   });
 

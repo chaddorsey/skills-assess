@@ -1,4 +1,4 @@
-// Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3.4, B6): the intro sequence on the page, only with
+// Plan 030 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3.4, B6): the intro sequence on the page, only with
 // intro=1 (in no defaults profile). Unit U6: the shared pure predicates live in evidence/intro-sequence.ts (the flood
 // situations, which may import nothing from features/, read them) and flood's reader in
 // sims/flooding-model/facts/intro-reader.ts; both are re-exported here, the module B6 names.
@@ -45,7 +45,7 @@ export interface IntroPresented {
 
 export interface IntroPresenter {
   // Carries a delivered intro candidate out; false when it could not be shown now.
-  // Plan 029 round 3 (the owner's R2-Q3): `point` is the anchor R-intro-runs points at (its candidate's; default Start).
+  // Plan 030 round 3 (the owner's R2-Q3): `point` is the anchor R-intro-runs points at (its candidate's; default Start).
   present(row: IntroRowId, decisionKey: string, point?: string): boolean;
   // What it carried (ids only), for the debug handle.
   carried(): readonly IntroPresented[];
@@ -90,7 +90,7 @@ export function createIntroPresenter(o: {
       const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
       if (!look.ok) return;
       await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;
-      // Plan 029 BR2 (BR-save-point-aim, traced in docs/completion/029-BR2.md): Hazbot's pointAt is a fixed "point"
+      // Plan 030 BR2 (BR-save-point-aim, traced in docs/completion/030-BR2.md): Hazbot's pointAt is a fixed "point"
       // clip played where he stands (packages/stage character.ts pointAt: a three-quarter turn, the gaze, the clip), so
       // from home it cannot reach a control above him in the notebook column. The page's other points at page anchors
       // (the flood tour's `page:question`, `page:notebook`: sims/flooding-model/scripts.ts fiveSteps) ring the control

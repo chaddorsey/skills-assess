@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Plan 029, units U7 and U8, end to end on the page's mounts (docs/plans/2026-12-10-029-intro-triads-investigation.md
+// Plan 030, units U7 and U8, end to end on the page's mounts (docs/plans/2026-12-10-030-intro-triads-investigation.md
 // B7 U8 "Done when": "a `saved` entry for run 2 then a quiet interval with no run open -> one `showSigns` with IF-1's
 // ideas, support `decisionKey` `intro:IF-1:run:<s>:<seq>`; not during a run; not twice; without `intro=1` nothing").
 // The real flood card with its intro poser (mountFloodStatement), the real situations chooser (mountFloodChooser with
@@ -17,12 +17,12 @@
 // R-card. In each run the student moves the time slider (an attention signal), so no display point takes the run's
 // second move (see the budget test below for what happens when one does).
 import { FLOOD_STATEMENTS, INTRO_STATEMENTS, type ActionRequest, type EvidenceEntry } from "@hazbot/contracts";
-// Plan 029 round 3 (named edit of this branch's own test; docs/completion/029-R3.md Q1): the walk runs on the REAL row,
+// Plan 030 round 3 (named edit of this branch's own test; docs/completion/030-R3.md Q1): the walk runs on the REAL row,
 // flood's authored IF-4 (PROPOSED: ST-F-002 / ST-F-009 / ST-F-032, a1), read from the generated INTRO_TRIADS, with no
 // fixture row: the owner's R2-Q1 lifted the short-storm hold on ST-F-009 and ST-F-032, so both runs are the run a1p7
 // tells the student to make, a Long (three-day) storm. Was (round 2): a vi.mock of INTRO_TRIADS with fixture row IF-X1
 // (the same signs), run 2 a one-day storm. Round 3, Q3: one case for the runs point at a prescribed setting.
-// Plan 029 round 4 (named edit of this branch's own test; docs/completion/029-R4.md Part 3): IF-4 is WITHDRAWN (the
+// Plan 030 round 4 (named edit of this branch's own test; docs/completion/030-R4.md Part 3): IF-4 is WITHDRAWN (the
 // owner: "still a pretty weak triad"); the walk runs on round 4's TOP-RANKED real row IF-5 (PROPOSED: ST-FI-001 /
 // ST-FI-003 / ST-F-009; two intro-only statements, approved by the owner as Q2-M1 and Q2-G1, and ST-F-009 under its
 // intro-only condition, hold none), the first of flood's a1 rows in the generated INTRO_TRIADS (IF-5, IF-6, IF-7 on
@@ -118,7 +118,7 @@ function page(search: string) {
 const showSigns = (g: ReturnType<typeof gate>) => g.requests.filter((q) => q.action.type === "showSigns").map((q) => (q.action as unknown as { signs: { idea: string }[] }).signs.map((s) => s.idea));
 const pointsAt = (es: readonly EvidenceEntry[]) => es.filter((e) => e.kind === "action-dispatched" && e.action.type === "pointAt").map((e) => ((e as { action: unknown }).action as { target: { id: string } }).target.id);
 
-describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
+describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
   it("run 1 -> R-intro-runs at Start; run 2 -> R-intro-save at page:save-run; a save drops it; quiet -> ONE showSigns with IF-1's ideas, keyed by the saved run; not twice", async () => {
     const p = page(INTRO);
     expect(p.debug.introRefused).toBeUndefined();
@@ -148,7 +148,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     const show = p.g.requests.find((q) => q.action.type === "showSigns")!.action as unknown as { signs: { idea: string; text: string }[] };
     expect(show.signs.map((s) => s.text)).toEqual([introWords("ST-FI-001"), introWords("ST-FI-003"), FLOOD_STATEMENTS.find((s) => s.id === "ST-F-009")!.words]);
     expect(p.decisions().some((d) => /^R-intro-triad:\d+ delivered$/.test(d))).toBe(true);
-    // Plan 029 BR2 (named edit; was: an R-card "suppressed: budget: one card already this run"): ordinary cards are held
+    // Plan 030 BR2 (named edit; was: an R-card "suppressed: budget: one card already this run"): ordinary cards are held
     // while the intro sequence is live, so no R-card is decided at all before the intro triad is answered.
     expect(p.decisions().filter((d) => /^R-(card|revisit|triad|prove):/.test(d))).toEqual([]);
 
@@ -167,7 +167,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
-  // Plan 029 BR (new case; the first browser run found it): with ask=1 (flood's profile), the card of an intro-only
+  // Plan 030 BR (new case; the first browser run found it): with ask=1 (flood's profile), the card of an intro-only
   // statement picked from the intro triad offers the run picker, so the student can cite the saved run. Before: the card
   // took ST-FI-001 for a statement no run can bear on (it is in no claims map) and recorded Agree at once as uncited,
   // "cannot-show", with no picker.
@@ -203,7 +203,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
-  // Plan 029 BR2 (new cases; the owner on the first browser run: ordinary cards wait until the intro triad is answered;
+  // Plan 030 BR2 (new cases; the owner on the first browser run: ordinary cards wait until the intro triad is answered;
   // the counterclaim's hold is pinned in engine/external/flood-intro-br2.test.ts).
   it("BR2: while the intro sequence is live no ordinary card is decided; after the intro triad is answered, the next run's card is", async () => {
     const p = page(`${INTRO}&ask=1`);
@@ -243,7 +243,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
-  // Plan 029 BR2 (new case; BR-save-point-aim): the intro point rings its control and clears the ring before going home.
+  // Plan 030 BR2 (new case; BR-save-point-aim): the intro point rings its control and clears the ring before going home.
   it("BR2: the runs point is lookAt, pointAt and a ring (pulse) on Start; after the hold, clearPulse then goHome", async () => {
     const p = page(INTRO);
     p.run(3);
@@ -289,9 +289,9 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
-  // Plan 029 round 3, Q1: the row is the real authored one (no fixture), and intro=1 is no longer refused on flood.
+  // Plan 030 round 3, Q1: the row is the real authored one (no fixture), and intro=1 is no longer refused on flood.
   // Round 4 (named edit; was: [IF-4] only): IF-4 is withdrawn; IF-5 (ranked first), IF-6, IF-7 on a1p7 and IF-8 on a2p1.
-  // Plan 029, "Owner's answers on round 4" (named edit; was: all four PROPOSED): IF-5 to IF-8 are APPROVED.
+  // Plan 030, "Owner's answers on round 4" (named edit; was: all four PROPOSED): IF-5 to IF-8 are APPROVED.
   it("the rows are flood's authored round-4 rows from the generated table (IF-5 first), and intro=1 with drafts=1 mounts on a1p7", () => {
     expect(INTRO_TRIADS.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "APPROVED", ["a1p7"]], ["IF-6", "APPROVED", ["a1p7"]], ["IF-7", "APPROVED", ["a1p7"]], ["IF-8", "APPROVED", ["a2p1"]]]);
     expect(INTRO_TRIADS[0]!.signs).toEqual(IF1);
@@ -300,7 +300,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(p.debug.intro.rows).toEqual(["IF-5", "IF-6", "IF-7", "IF-8"]);
   });
 
-  // Plan 029 round 3, Q3 (the owner's R2-Q3): a run at the load values that floods nothing -> the runs point is at the
+  // Plan 030 round 3, Q3 (the owner's R2-Q3): a run at the load values that floods nothing -> the runs point is at the
   // Amount of Rain control (a1p7 prescribes heavy rain), wordless, not at Start.
   it("a run that flooded nothing (medium rain, medium storm): the runs point is at Amount of Rain, not Start", async () => {
     const p = page(INTRO);
@@ -312,7 +312,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
-  // Plan 029, "Owner's answers on round 4" (named edit; was: without drafts=1 refused, "every row PROPOSED"): the four
+  // Plan 030, "Owner's answers on round 4" (named edit; was: without drafts=1 refused, "every row PROPOSED"): the four
   // rows are APPROVED, so intro=1 now mounts without drafts=1; the drafts refusal itself is pinned on fixture rows
   // (evidence/intro-sequence.test.ts introEligibleRows).
   it("refusals: intro=1 without drafts=1 now mounts (the rows are APPROVED); without triads=1 it is refused", () => {

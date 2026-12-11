@@ -1,4 +1,4 @@
-// Plan 029, unit U3 (docs/plans/2026-12-10-029-intro-triads-investigation.md B7, U3 "Done when": "fixtures: IF-1
+// Plan 030, unit U3 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U3 "Done when": "fixtures: IF-1
 // passes, IF-2 (all true) passes, an all-false row fails IT10, a row with ST-F-008 fails IT4, with ST-F-004 fails IT3,
 // with a PROP-* fails IT2, with ST-W-011 fails IT6; node scripts/pedagogy-check.mjs exits 0 on HEAD data").
 //
@@ -22,9 +22,9 @@ const only = (errs, rule) => {
   assert.ok(errs.some((e) => e.includes(`${rule}:`)), `${rule} not among:\n${errs.join('\n')}`);
 };
 
-// Plan 029 round 2 (named edit of this branch's own tests; was "U3: IF-1 passes (a1p7)" and "U3: IF-2, all three true,
+// Plan 030 round 2 (named edit of this branch's own tests; was "U3: IF-1 passes (a1p7)" and "U3: IF-2, all three true,
 // passes (a3p4)"): under rule IT13 (achievable) neither passes any more, and both are WITHDRAWN in the authored file.
-// Plan 029 round 3 (named edit; docs/completion/029-R3.md Q1): with ST-F-032's short-storm hold lifted (the owner's
+// Plan 030 round 3 (named edit; docs/completion/030-R3.md Q1): with ST-F-032's short-storm hold lifted (the owner's
 // R2-Q1), IF-1 no longer fails for its run; it still fails IT13 for its surface (no gauge on a1p7). Was also asserted:
 // "no one run settles every sign: storm-length: ST-F-001 holds long, ST-F-002 holds long, ST-F-032 holds short".
 test('round 2, IT13: IF-1 fails on a1p7, for its surface (no gauge on a1p7); since round 3 not for its run', () => {
@@ -65,11 +65,11 @@ test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and
   assert.deepEqual(checkIntroRows(F, [{ ...w, withdrawn: { date: '2026-12-11', by: 'fixture', reason: 'fixture' } }], ctxF), []);
   assert.ok(checkIntroRows(F, [{ ...IF1, withdrawn: { date: '2026-12-11', by: 'x', reason: 'x' } }], ctxF).some((e) => e.includes('carries no withdrawn record')));
   const doc = JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
-  // Plan 029 round 3 (named edit; was the three WITHDRAWN rows only, and an empty table): IF-4 (PROPOSED) is added; the
+  // Plan 030 round 3 (named edit; was the three WITHDRAWN rows only, and an empty table): IF-4 (PROPOSED) is added; the
   // withdrawn rows are still not generated, so the table holds IF-4 alone.
-  // Plan 029 round 4 (named edit; was IF-4 PROPOSED and the table [IF-4]): IF-4 is WITHDRAWN (the owner: "still a pretty
+  // Plan 030 round 4 (named edit; was IF-4 PROPOSED and the table [IF-4]): IF-4 is WITHDRAWN (the owner: "still a pretty
   // weak triad"); IF-5 to IF-8 are PROPOSED.
-  // Plan 029, "Owner's answers on round 4" (named edit; was IF-5 to IF-8 PROPOSED): the four are APPROVED.
+  // Plan 030, "Owner's answers on round 4" (named edit; was IF-5 to IF-8 PROPOSED): the four are APPROVED.
   assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'WITHDRAWN'], ['IF-5', 'APPROVED'], ['IF-6', 'APPROVED'], ['IF-7', 'APPROVED'], ['IF-8', 'APPROVED']]);
   assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8']);
 });
@@ -90,7 +90,7 @@ test('U3: an all-false row fails IT10', () => {
 
 test('U3: a row with ST-F-008 fails IT4 (four runs)', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'ST-F-008'])], ctxF), 'IT4'));
 test('U3: a row with ST-F-004 fails IT3 (G1 truth unknown)', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'ST-F-004'])], ctxF), 'IT3'));
-// Plan 029 round 2, Part 1: the owner's IT-unknown "no" (2026-12-10: the two Lab statements whose truth is recorded as
+// Plan 030 round 2, Part 1: the owner's IT-unknown "no" (2026-12-10: the two Lab statements whose truth is recorded as
 // unknown may not be intro signs). IT3 already enforces it; pinned here on exactly those two statements.
 test('round 2, IT-unknown (owner: no): ST-F-034 and ST-F-035 (G1 truth unknown) each fail IT3', () => {
   for (const id of ['ST-F-034', 'ST-F-035']) {
@@ -122,11 +122,11 @@ test('U3: the authored file passes, and pedagogy-check exits 0 on HEAD data', ()
   execFileSync(process.execPath, ['scripts/pedagogy-check.mjs'], { cwd: ROOT, stdio: 'pipe' });
 });
 
-// Plan 029 round 3 (named edit; was "round 2, IT13 + IT14: the near row passes only under the what-if of no short-storm
+// Plan 030 round 3 (named edit; was "round 2, IT13 + IT14: the near row passes only under the what-if of no short-storm
 // hold, and only in the intro scope"): the owner's R2-Q1 lifted the hold in reveal-flood.json, so the what-if is now the
 // data. The near row passes the WHOLE check on HEAD data; the authored IF-4 is that row; restoring the old hold (a what-if
 // the other way) makes it fail IT13 again; IT14 still refuses it past the scope.
-// Plan 029 round 4 (named edit; was: IF-4 PROPOSED, passing on HEAD data, and "the old hold would fail it" as a
+// Plan 030 round 4 (named edit; was: IF-4 PROPOSED, passing on HEAD data, and "the old hold would fail it" as a
 // what-if): the owner's R3-effect (intro-only) restored the hold in reveal-flood.json; the row passes only with the
 // intro-only conditions (IT15) of the file's rows, which ctxF merges; with the ordinary holds alone it fails IT13. IF-4
 // itself is WITHDRAWN.
@@ -146,11 +146,11 @@ test('round 3/4, IT13 + IT14: ST-F-002 / ST-F-009 / ST-F-032 passes at a1p7 only
   assert.ok(errs.some((e) => e.includes('IT14: posable only on a1p7, past the intro scope (the first 0 model pages: )')), errs.join('\n'));
 });
 
-// ---- Plan 029 round 4 (docs/completion/029-R4.md): IT15 (intro-only run conditions) and IT16 (intro-only statements).
-const RULING = "The owner's ruling, docs/plans/2026-12-10-029-intro-triads-investigation.md, section x.";
+// ---- Plan 030 round 4 (docs/completion/030-R4.md): IT15 (intro-only run conditions) and IT16 (intro-only statements).
+const RULING = "The owner's ruling, docs/plans/2026-12-10-030-intro-triads-investigation.md, section x.";
 const authored4 = () => JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
 
-// Plan 029, "Owner's answers on round 4" (named edit; was "the four proposed rows" and a filter on PROPOSED): the four rows
+// Plan 030, "Owner's answers on round 4" (named edit; was "the four proposed rows" and a filter on PROPOSED): the four rows
 // are APPROVED, each with its approval record citing that plan section.
 test('round 4: the four rows (APPROVED by the owner, round 4) pass IT1-IT16 on HEAD data; IF-5, IF-6, IF-7 on a1p7, IF-8 on a2p1', () => {
   const doc = authored4();

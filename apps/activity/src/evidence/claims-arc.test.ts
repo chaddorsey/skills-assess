@@ -1,4 +1,4 @@
-// Plan 029, Part C, unit C-U2 (docs/plans/2026-12-10-029-intro-triads-investigation.md C3 units table: "evo
+// Plan 030, Part C, unit C-U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md C3 units table: "evo
 // `planTestClaim` accepts an ST-E id; flood tests unedited"): "Test this" reads the curriculum's own statements.
 import { describe, expect, it } from "vitest";
 import { EVO_PROPOSED_STATEMENTS, FLOOD_TRIAD_STATEMENTS, WILDFIRE_STATEMENTS, type ThinkingEntry } from "@hazbot/contracts";
@@ -9,7 +9,7 @@ import { wildfireCurriculum } from "../curricula/wildfire-830";
 import { LiveRecord, stance } from "../engine/external/flood-situations.testkit";
 import { STATEMENT_FROM_IDS, TEST_FROM_IDS, planTestClaim, testFromIdsOf, thinkingClaimProblem } from "./claims";
 
-describe("plan 029 C-U2: Test this reads the curriculum's statements", () => {
+describe("plan 030 C-U2: Test this reads the curriculum's statements", () => {
   it("evo planTestClaim accepts an ST-E id (with evo's own statements), and the record takes the adaptation", () => {
     const ids = testFromIdsOf(erCurriculum.statements);
     expect(ids.has("ST-E-001")).toBe(true);

@@ -1,7 +1,7 @@
-// Plan 029, unit U7 (docs/plans/2026-12-10-029-intro-triads-investigation.md B7, U7 "Done when": "scheduler tests: after
+// Plan 030, unit U7 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U7 "Done when": "scheduler tests: after
 // run 1 closes with no save, R-intro-runs is raised and dropped by a Start; after run 2 closes showing ST-F-032 and
 // nothing saved, R-intro-save points at `page:save-run`; dropped by a `saved` entry; never raised without `intro=1`
-// (E2/H2 harness output byte-identical)"). The harness half is the pins (docs/completion/029-U1-U8.md, gate table).
+// (E2/H2 harness output byte-identical)"). The harness half is the pins (docs/completion/030-U1-U8.md, gate table).
 // SYNTHETIC flood records (flood-situations.testkit.ts), the real situations and scheduler (replayFloodScaffold).
 import type { EvidenceEntry, IntroTriadRow } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
@@ -28,7 +28,7 @@ const save = (r: LiveRecord, startedSeq: number): EvidenceEntry =>
 const run1 = (r: LiveRecord) => r.start({ storm: 3 }).end(LONG);
 const run2 = (r: LiveRecord) => r.restart().start({ storm: 1 }).end(LONG);
 
-describe("plan 029 U7: the rows are data apart from the table", () => {
+describe("plan 030 U7: the rows are data apart from the table", () => {
   it("three rows, none in FLOOD_SITUATION_ROWS; the points are moves (priorities 6 and 5), the triad a card", () => {
     expect(FLOOD_SITUATION_ROWS.some((r) => r.id.startsWith("R-intro"))).toBe(false);
     expect([FLOOD_INTRO_RUNS_ROW, FLOOD_INTRO_SAVE_ROW, FLOOD_INTRO_TRIAD_ROW].map((r) => [r.id, r.card, r.priority, r.dropWhen])).toEqual([
@@ -39,7 +39,7 @@ describe("plan 029 U7: the rows are data apart from the table", () => {
   });
 });
 
-describe("plan 029 U7: R-intro-runs", () => {
+describe("plan 030 U7: R-intro-runs", () => {
   it("after run 1 closes with no save it is raised (a point at Start) and dropped by a Start", () => {
     const r = new LiveRecord("a1p7", "u7");
     run1(r);
@@ -51,7 +51,7 @@ describe("plan 029 U7: R-intro-runs", () => {
   });
 });
 
-describe("plan 029 U7: R-intro-save", () => {
+describe("plan 030 U7: R-intro-save", () => {
   it("after run 2 closes showing ST-F-032, nothing saved: raised, pointing at page:save-run; delivered at the quiet moment when the budget allows", () => {
     const r = new LiveRecord("a1p7", "u7");
     run1(r);
@@ -59,7 +59,7 @@ describe("plan 029 U7: R-intro-save", () => {
     const close2 = seqOf(r, "SimulationEnded", 1);
     expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-runs @${seqOf(r, "SimulationEnded")} start-stop-button`, `R-intro-save @${close2} page:save-run`]);
     idle(r, 30_000).tab("graph");
-    // Plan 029 BR2 (named edit; was "this run's card and display point take its two moves, so the point is suppressed",
+    // Plan 030 BR2 (named edit; was "this run's card and display point take its two moves, so the point is suppressed",
     // expecting `R-intro-save:<close2> suppressed: budget: two moves already this run`): the ordinary card is held while
     // the intro sequence is live (INTRO_LIVE_HOLDS), so the save point gets a move and is delivered.
     expect(decisions(r.entries())).toEqual([`R-intro-runs:${seqOf(r, "SimulationEnded")} suppressed: did it unaided first (a run started)`, `R-intro-save:${close2} delivered`]);
@@ -107,7 +107,7 @@ describe("plan 029 U7: R-intro-save", () => {
   });
 });
 
-describe("plan 029 U7: never raised without intro=1", () => {
+describe("plan 030 U7: never raised without intro=1", () => {
   it("the same records with no intro option raise no intro row, and every other candidate and decision is as before", () => {
     const r = new LiveRecord("a1p7", "u7");
     run1(r);

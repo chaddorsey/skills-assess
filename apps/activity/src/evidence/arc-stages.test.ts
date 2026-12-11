@@ -1,4 +1,4 @@
-// Plan 029, Part C, unit C-U1 (docs/plans/2026-12-10-029-intro-triads-investigation.md, C3 units table: "pure test: flood
+// Plan 030, Part C, unit C-U1 (docs/plans/2026-12-10-030-intro-triads-investigation.md, C3 units table: "pure test: flood
 // a1p7, a2p1 -> 1; a2p6, a3p4 -> 2; a4p5 and later -> 3"), and the owner's C-wildfire "one-each" as data on wildfire's
 // curriculum; plus the adaptation readers the arc's rows use (C-U3, C-U5).
 import { describe, expect, it } from "vitest";
@@ -11,7 +11,7 @@ import { INTRO_SCOPE_MODEL_PAGES } from "./intro-sequence";
 import { LiveRecord, cited } from "../engine/external/flood-situations.testkit";
 import { planTestClaim } from "./claims";
 
-describe("plan 029 C-U1: stageOf on the curriculum's page list", () => {
+describe("plan 030 C-U1: stageOf on the curriculum's page list", () => {
   it("the constants are the owner's C-stages answer: intro on pages 1-2, adapt on 3-4, write from 5", () => {
     expect(INTRO_SCOPE_MODEL_PAGES).toBe(2);
     expect(ADAPT_UNTIL_MODEL_PAGE).toBe(4);
@@ -41,8 +41,8 @@ describe("plan 029 C-U1: stageOf on the curriculum's page list", () => {
     expect(order.map((p) => stageOf(order, p, arcStagesOf(wildfireCurriculum)))).toEqual([1, 2, 3]);
   });
 
-  // Plan 029 BR (named edit of this branch's own test; was "... its own pages are not listed: no stage (recorded in
-  // 029-C.md)", expecting [null, null]): the owner's C-lab-pages = stage-2 ("both Lab pages are adapt pages, counted by
+  // Plan 030 BR (named edit of this branch's own test; was "... its own pages are not listed: no stage (recorded in
+  // 030-C.md)", expecting [null, null]): the owner's C-lab-pages = stage-2 ("both Lab pages are adapt pages, counted by
   // their place"), as data on the Lab face (`arcStages.places`).
   it("the Lab face counts flood's page order (round 3, R2-Q4); its own pages are placed by data: a2p5 and a3p2 -> 2 (the owner's C-lab-pages)", () => {
     const order = introScopeListOf(labCurriculum)!;
@@ -68,7 +68,7 @@ describe("plan 029 C-U1: stageOf on the curriculum's page list", () => {
   });
 });
 
-describe("plan 029 C-U3/C-U5: adaptations, unprompted, held statements", () => {
+describe("plan 030 C-U3/C-U5: adaptations, unprompted, held statements", () => {
   it("an adaptation is unprompted unless a point at page:test-this came after its card's posing (or a support stamped it)", () => {
     const r = new LiveRecord("a2p6", "arc");
     cited(r, "ST-F-001", "agree", [1]);

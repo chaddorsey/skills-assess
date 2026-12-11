@@ -2,7 +2,7 @@
  "sections": [
   {
    "id": "r3-intro-row",
-   "title": "Plan 029 round 3: the intro triad for flood's first page",
+   "title": "Plan 030 round 3: the intro triad for flood's first page",
    "what": "After you lifted the short-storm condition (R2-Q1), this row passes every check on page a1p7. It is PROPOSED: it shows only with drafts=1 until you approve it.",
    "rows": [
     {
@@ -30,7 +30,7 @@
   },
   {
    "id": "r3-new-statements",
-   "title": "Plan 029 round 3: new true statements for flood's first page (drafts)",
+   "title": "Plan 030 round 3: new true statements for flood's first page (drafts)",
    "what": "You asked for one statement seen on the map and one on the graph. Pick one wording for each, or ask for others. None is used anywhere yet.",
    "rows": [
     {
@@ -74,7 +74,7 @@
   },
   {
    "id": "r3-lift-effect",
-   "title": "Plan 029 round 3: what lifting the short-storm condition changed",
+   "title": "Plan 030 round 3: what lifting the short-storm condition changed",
    "what": "For your information: the effect on the ordinary flood cards, measured on the real-student replay with intro off.",
    "rows": [
     {

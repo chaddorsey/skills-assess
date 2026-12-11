@@ -1,4 +1,4 @@
-// Plan 029, unit U2 (docs/plans/2026-12-10-029-intro-triads-investigation.md B7, U2 "Done when": "a test asserts the
+// Plan 030, unit U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U2 "Done when": "a test asserts the
 // computable sets exactly: flood = ids with `seenEnough` in reveal-flood.json; Lab = {ST-F-034, 035, 043, 044}; evo =
 // {ST-E-022, 023, 031, 035}; wildfire = {}").
 import test from 'node:test';

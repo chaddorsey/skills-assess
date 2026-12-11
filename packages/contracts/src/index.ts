@@ -64,7 +64,7 @@ export * from "./statements/scaffold-wording-wildfire-run-labels";
 export * from "./statements/scaffold-wording-wildfire-engine";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
-// Plan 029, unit U1: the intro triads (generated; a class of their own, never in a dispute triad table).
+// Plan 030, unit U1: the intro triads (generated; a class of their own, never in a dispute triad table).
 export * from "./statements/intro-triads";
 // Plan 016, unit L5: the Lab face's proposed triads (generated).
 export * from "./statements/triads-lab";

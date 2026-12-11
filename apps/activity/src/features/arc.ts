@@ -1,4 +1,4 @@
-// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
+// Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
 // in "Owner's answers on the arc": C-point yes, "Hazbot points, wordlessly, at the adapt and write-your-own controls ...
 // within the move budget"): the PRESENTER that carries the arc's two rows (engine/external/flood-situations.ts
 // FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW) once the scheduler delivers them, only with intro=1 (in no defaults profile).
@@ -52,7 +52,7 @@ export function createArcPresenter(o: { readonly dispatch: Dispatch; readonly do
         const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
         if (!look.ok) return;
         await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;
-        // Plan 029 BR2 (BR-save-point-aim): the control is ringed (`pulse`), as the intro points and the flood tour's page
+        // Plan 030 BR2 (BR-save-point-aim): the control is ringed (`pulse`), as the intro points and the flood tour's page
         // points are; the ring is cleared before he goes home. Was: lookAt and pointAt only (features/intro-sequence.ts).
         await o.dispatch({ source: "rules", action: { type: "pulse", anchor: anchor as never } }).completed;
         timers.set(

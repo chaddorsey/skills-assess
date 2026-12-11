@@ -1,13 +1,13 @@
-// Plan 029 BR (docs/completion/029-BR.md; the owner, 2026-12-11: "Yes, add the notebook to the Lab's profile"): a Lab
+// Plan 030 BR (docs/completion/030-BR.md; the owner, 2026-12-11: "Yes, add the notebook to the Lab's profile"): a Lab
 // page with NO switch in the address, only the defaults profile turned on (`defaults=on`: the Playwright build has the
 // profile off, as er-boots.spec.ts and defaults-on.spec.ts do), shows the notebook (its Claims and Runs tabs), with no
-// `*Refused` key for it. A picture goes to docs/completion/029-BR-shots/.
+// `*Refused` key for it. A picture goes to docs/completion/030-BR-shots/.
 import { mkdirSync } from "node:fs";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 300_000;
-const SHOTS = new URL("../../../docs/completion/029-BR-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-BR-shots/", import.meta.url);
 
 test.use({ viewport: { width: 1440, height: 900 } });
 

@@ -208,24 +208,24 @@
 //  - OX-D2 (b): row R-question (flood-situations.ts FLOOD_QUESTION_ROW), a point, dropped by a question set first.
 //  - OX5's Lab span: option `companionSpans` (a companion span read as a run).
 //
-// Plan 029, unit U7 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3; docs/completion/029-U1-U8.md): the
+// Plan 030, unit U7 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3; docs/completion/030-U1-U8.md): the
 // INTRO SEQUENCE's rows (flood-situations.ts FLOOD_INTRO_*_ROW), raised only with the situations' option `intro`
 // (intro=1), so without it nothing here changes:
 //  - R-intro-runs and R-intro-save are wordless points: moves of the run's budget and the visit's cap (B9 Q5b's default,
 //    the orchestrator's), priorities 6 and 5 as data; R-intro-runs is dropped by a run's Start ("did it unaided first (a
 //    run started)"), R-intro-save by a run's Start or by a `saved` entry for a run of its page ("did it unaided first (a
 //    save)"): the one place a save drops a candidate ("nothing reacts to a save", plan 005 R6/R21, lifted for this use
-//    only: plan 029 "Owner's answers", B9 Q11);
+//    only: plan 030 "Owner's answers", B9 Q11);
 //  - R-intro-triad is a CARD (the run's one card: the owner's IT-budget "yes", round 2), due as a card is (D8), and in D5's "priority" order
 //    ranked 1.4: ahead of R-triad (1.5) and R-card (2) ("before any ordinary triad", B1); in "first-come" it sorts with
 //    the triads. One is pending at a time: a later one raised while one waits is not added. Its decision key is
 //    "R-intro-triad:<triggerSeq>" (the support the presenter writes carries "intro:<row>:<saved item>").
-//  - Plan 029 round 2 (the owner's IF-budget "exempt", "Let the intro triad through anyway"; option introTriadOverBudget,
+//  - Plan 030 round 2 (the owner's IF-budget "exempt", "Let the intro triad through anyway"; option introTriadOverBudget,
 //    default evidence/intro-sequence.ts INTRO_TRIAD_OVER_BUDGET): R-intro-triad is never suppressed by the budget (the
 //    visit's cap of moves, the run's moves, the run's one card), and still uses them when delivered.
 import { FLOOD_TRIADS, type EvidenceEntry, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
 import { heldKey } from "./flood-fade";
-// Plan 029, unit U7: B9 Q5b's defaults for the intro rows.
+// Plan 030, unit U7: B9 Q5b's defaults for the intro rows.
 import { INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD } from "../../evidence/intro-sequence";
 // Plan 021, unit OX4.
 import { parseViewPage } from "../../curricula/open-pages";
@@ -272,9 +272,9 @@ export type FloodSuppression =
   | "the student's own claim covers it"
   // Plan 021, unit OX4 (OX-D2 (b)): the open page's question point, when the student sets a question first.
   | "did it unaided first (a question set)"
-  // Plan 029, unit U7: the intro save point, when the student saves a run of the page first.
+  // Plan 030, unit U7: the intro save point, when the student saves a run of the page first.
   | "did it unaided first (a save)"
-  // Plan 029 Part C: R-adapt, when the student adapts the statement first; R-author, when the student writes on the page first.
+  // Plan 030 Part C: R-adapt, when the student adapts the statement first; R-author, when the student writes on the page first.
   | "did it unaided first (adapted)"
   | "did it unaided first (wrote)";
 
@@ -367,12 +367,12 @@ export interface FloodSchedulerOptions {
   //  - (3) a companion's acts stay student acts (isFloodStudentAct, unchanged: they move the quiet interval).
   // Absent (every other page): nothing of a companion's entries is read here, as before.
   readonly companionSpans?: boolean;
-  // Plan 029, unit U7 (B9 Q5b, open; defaults evidence/intro-sequence.ts INTRO_NUDGES_USE_MOVES and
+  // Plan 030, unit U7 (B9 Q5b, open; defaults evidence/intro-sequence.ts INTRO_NUDGES_USE_MOVES and
   // INTRO_TRIAD_TAKES_CARD, both true): whether R-intro-runs / R-intro-save are moves of the budget, and whether
   // R-intro-triad is the run's card (false: it is under neither the card nor the move budget, and uses neither).
   readonly introNudgesUseMoves?: boolean;
   readonly introTriadTakesCard?: boolean;
-  // Plan 029 round 2 (the owner's IF-budget "exempt"; default INTRO_TRIAD_OVER_BUDGET, true): R-intro-triad is never
+  // Plan 030 round 2 (the owner's IF-budget "exempt"; default INTRO_TRIAD_OVER_BUDGET, true): R-intro-triad is never
   // suppressed by the budget (visit cap, run moves, run card); false: as any card (it may wait for the next visit).
   readonly introTriadOverBudget?: boolean;
 }
@@ -387,9 +387,9 @@ export interface FloodResourceOffers {
 const isResource = (c: FloodCandidate): boolean => c.row === "R-resource";
 // Plan 020, unit PW1.
 const isProve = (c: FloodCandidate): boolean => c.row === "R-prove";
-// Plan 029, unit U7.
+// Plan 030, unit U7.
 const isIntroTriad = (c: FloodCandidate): boolean => c.row === "R-intro-triad";
-// Plan 029 Part C (flood-situations.ts FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW; raised only with the arc option, intro=1): the
+// Plan 030 Part C (flood-situations.ts FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW; raised only with the arc option, intro=1): the
 // arc's two wordless points. Moves of the run's budget and the visit's cap like any point, but, unlike the other points,
 // NEVER delivered while a run is open (not even paused past the peak: the brief's "never during a run"), due no earlier
 // than the run's close, as a counterclaim is; R-adapt dropped by an adaptation of its statement, R-author by a think-box
@@ -424,12 +424,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const rows = options.rows;
   const rowFor = (id: FloodCandidate["row"]): FloodSituationRow => rows?.find((r) => r.id === id) ?? rowOf(id);
   // RC2: whether this candidate counts against (and uses) the visit's maxMoves.
-  // Plan 029, unit U7: the intro rows by B9 Q5b's options (defaults: the nudges are moves, the triad is the card).
+  // Plan 030, unit U7: the intro rows by B9 Q5b's options (defaults: the nudges are moves, the triad is the card).
   const introNudgesUseMoves = options.introNudgesUseMoves ?? INTRO_NUDGES_USE_MOVES;
   const introTriadTakesCard = options.introTriadTakesCard ?? INTRO_TRIAD_TAKES_CARD;
   const introFree = (c: FloodCandidate): boolean => ((c.row === "R-intro-runs" || c.row === "R-intro-save") && !introNudgesUseMoves) || (isIntroTriad(c) && !introTriadTakesCard);
   const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c);
-  // Plan 029 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
+  // Plan 030 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
   const introTriadOverBudget = options.introTriadOverBudget ?? INTRO_TRIAD_OVER_BUDGET;
   const overBudget = (c: FloodCandidate): boolean => introTriadOverBudget && isIntroTriad(c);
   // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
@@ -479,7 +479,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
   const blockedFor = (c: FloodCandidate): boolean => (companionSpans && spanOpen) || (strictTriad(c) || isProve(c) || isArcPoint(c) ? runOf(c.page).open : blockedPage(c.page));
   // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
-  // Plan 029, unit U7: the intro triad at 1.4, ahead of R-triad.
+  // Plan 030, unit U7: the intro triad at 1.4, ahead of R-triad.
   const rank = (c: FloodCandidate): number => (isIntroTriad(c) ? 1.4 : isTriad(c) ? 1.5 : rowFor(c.row).priority);
   const key = (c: FloodCandidate) =>
     isResource(c)
@@ -525,7 +525,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const add = (cs: readonly FloodCandidate[]) => {
     for (const c of cs) {
       if (page === null || c.page !== page) continue;
-      // Plan 029, unit U7: one intro triad pending at a time.
+      // Plan 030, unit U7: one intro triad pending at a time.
       if (isIntroTriad(c) && pend.some((x) => isIntroTriad(x.c) && x.c.page === c.page)) continue;
       pend.push({ c, order: order++ });
     }
@@ -563,14 +563,14 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         capQuestion = e;
       }
     }
-    // Plan 029, unit U7: a save of a run of its page drops the pending intro save point.
+    // Plan 030, unit U7: a save of a run of its page drops the pending intro save point.
     if (e.kind === "saved" && pend.some((x) => rowFor(x.c.row).dropWhen === "saved")) {
       pend = pend.filter((x) => {
         if (rowFor(x.c.row).dropWhen === "saved" && x.c.page === e.page) return out.push(decide(x.c, "suppressed", "did it unaided first (a save)", e.at)), false;
         return true;
       });
     }
-    // Plan 029 Part C: an adaptation of its statement drops a pending R-adapt; a think-box entry on its page, R-author.
+    // Plan 030 Part C: an adaptation of its statement drops a pending R-adapt; a think-box entry on its page, R-author.
     if (e.kind === "thinking" && pend.some((x) => isArcPoint(x.c))) {
       const from = (e as { from?: unknown }).from;
       pend = pend.filter((x) => {
@@ -585,7 +585,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       const value = (e.data as { value?: unknown } | null | undefined)?.value;
       pend = pend.filter((x) => {
         const drop = rowFor(x.c.row).dropWhen;
-        // Plan 029, unit U7: the intro save point is dropped by a Start too (the save window closes).
+        // Plan 030, unit U7: the intro save point is dropped by a Start too (the save window closes).
         if ((drop === "run-started" || drop === "saved") && started) return out.push(decide(x.c, "suppressed", "did it unaided first (a run started)", e.at)), false;
         if (drop === "looked") {
           const looked = (e.name === "SidePanelTabChanged" && typeof value === "string" && x.c.points.includes(value)) || e.name === "TimeSliderChanged" || (e.name === "MapLayerChanged" && x.c.points.includes("maps"));
@@ -863,7 +863,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     // Plan 021, unit OX4 (only on the open page's view).
     ...(opts.continuesVisit === undefined ? {} : { continuesVisit: opts.continuesVisit }),
     ...(opts.companionSpans === true ? { companionSpans: true } : {}),
-    // Plan 029, unit U7 (only with intro=1 do intro rows exist; set only by a caller that names them).
+    // Plan 030, unit U7 (only with intro=1 do intro rows exist; set only by a caller that names them).
     ...(opts.introNudgesUseMoves === undefined ? {} : { introNudgesUseMoves: opts.introNudgesUseMoves }),
     ...(opts.introTriadTakesCard === undefined ? {} : { introTriadTakesCard: opts.introTriadTakesCard }),
     ...(opts.introTriadOverBudget === undefined ? {} : { introTriadOverBudget: opts.introTriadOverBudget }),

@@ -166,10 +166,10 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly questions?: CurriculumQuestions;
   // K17 (plan 020, unit CX1): the context slides (contracts context.ts): activity decks, page cards, the open deck.
   readonly context?: CurriculumContext;
-  // K18 (plan 029, unit U1; docs/plans/2026-12-10-029-intro-triads-investigation.md B2): the intro triads, a class of
+  // K18 (plan 030, unit U1; docs/plans/2026-12-10-030-intro-triads-investigation.md B2): the intro triads, a class of
   // their own (contracts statements/intro-triads.ts), posed once per activity, only on the curriculum's first two model
-  // pages (its page order; plan 029 round 2's scope, apps/activity/src/evidence/intro-sequence.ts
-  // INTRO_SCOPE_MODEL_PAGES), after the student's runs and a saved run (plan 029 B3; features/intro-sequence.ts, only
+  // pages (its page order; plan 030 round 2's scope, apps/activity/src/evidence/intro-sequence.ts
+  // INTRO_SCOPE_MODEL_PAGES), after the student's runs and a saved run (plan 030 B3; features/intro-sequence.ts, only
   // with intro=1). A member, not a field
   // of `statements` or `triads` (B2's rejected R4), so a curriculum can list it in `drafts`. Absent: no intro triad.
   readonly introTriads?: readonly IntroTriadRow[];
@@ -188,7 +188,7 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   // otherwise the common row is, unchanged. Not a member (not in CURRICULUM_MEMBERS): it refines K5 `wording`, so the
   // capability table is unchanged by it. Absent: the common rows only.
   readonly wordingVariants?: { readonly rows: readonly ScaffoldWordRow[]; readonly of: Readonly<Record<string, string>> };
-  // Plan 029, Part C, unit C-U1 (docs/plans/2026-12-10-029-intro-triads-investigation.md, "Owner's answers on the arc":
+  // Plan 030, Part C, unit C-U1 (docs/plans/2026-12-10-030-intro-triads-investigation.md, "Owner's answers on the arc":
   // C-stages yes, C-wildfire one-each): where the arc's stages fall on this curriculum's page list (its K12 `pageOrder`),
   // counted from 1: model pages 1..introPages are stage 1 (intro triads), up to adaptUntilPage stage 2 (adapt a given
   // claim), later pages stage 3 (write one's own). Read only by apps/activity/src/evidence/arc-stages.ts `stageOf`, and
@@ -197,7 +197,7 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly arcStages?: {
     readonly introPages: number;
     readonly adaptUntilPage: number;
-    // Plan 029 BR (the owner's C-lab-pages = stage-2, plan 029 "Owner's answers on Part C's seven choices"): pages of
+    // Plan 030 BR (the owner's C-lab-pages = stage-2, plan 030 "Owner's answers on Part C's seven choices"): pages of
     // this curriculum that the page list does not hold, each counted with the listed page that follows it in the
     // sequence (its place). The Lab face: a2p5 with a2p6, a3p2 with a3p4. Absent: a page off the list has no stage.
     readonly places?: Readonly<Record<string, string>>;
@@ -226,7 +226,7 @@ export type CurriculumDraftPart = "claims.affordances" | "claims.claimAffordance
 // What `Curriculum.drafts` lists: a whole member, or one field of the claims member.
 export type CurriculumDraft = CurriculumMember | CurriculumDraftPart;
 
-// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `questions`, plan 020 unit CQ1; K17 `context`, plan 020 unit CX1; K18 `introTriads`, plan 029 unit U1, last). `curriculumParts` checks each one present.
+// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `questions`, plan 020 unit CQ1; K17 `context`, plan 020 unit CX1; K18 `introTriads`, plan 030 unit U1, last). `curriculumParts` checks each one present.
 export const CURRICULUM_MEMBERS = [
   "pages",
   "statements",
@@ -247,7 +247,7 @@ export const CURRICULUM_MEMBERS = [
   "questions",
   // Plan 020, unit CX1: K17, the context slides.
   "context",
-  // Plan 029, unit U1: K18, the intro triads.
+  // Plan 030, unit U1: K18, the intro triads.
   "introTriads",
 ] as const;
 export type CurriculumMember = (typeof CURRICULUM_MEMBERS)[number];

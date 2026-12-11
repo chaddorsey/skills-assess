@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Plan 029 BR (docs/completion/029-BR.md): after the merge of main, Evolution Readiness runs on its real curriculum with
+// Plan 030 BR (docs/completion/030-BR.md): after the merge of main, Evolution Readiness runs on its real curriculum with
 // a defaults profile. It has no intro rows (K18 absent), so `intro=1` on an evo page must be refused with a stated
 // reason (`__hazbot.introRefused`), not ignored in silence. The same holds for wildfire and the Lab face. Flood, which has
 // intro rows, is not refused by this check (its own refusals are features/engine.ts mountIntroPresenter's, tested in

@@ -1,4 +1,4 @@
-// Plan 029, unit U6 (docs/plans/2026-12-10-029-intro-triads-investigation.md B7, U6 "Done when": "pure tests on
+// Plan 030, unit U6 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U6 "Done when": "pure tests on
 // recorded fixtures: `closedRunsOn` counts closed runs per page; `savedFrom` returns the page's `saved` items minus
 // `unsaved`; flood `supportsOf(entries, startedSeq)` returns ST-F-032 for a fixture run that passed condition C and []
 // for a run cut before the rain ended; for a saved *moment* only reads <= `pausedSeq` count; `selectIntroTriad` returns
@@ -60,7 +60,7 @@ function threeRuns(): LiveRecord {
   return r;
 }
 
-describe("plan 029 U6: the shared predicates", () => {
+describe("plan 030 U6: the shared predicates", () => {
   it("closedRunsOn counts the runs closed on a page (completed or cut by the student), per page", () => {
     const r = threeRuns();
     expect(closedRunsOn(r.entries(), "a1p7", floodRunLifecycle).map((x) => x.startedSeq)).toEqual(starts(r).filter((_, i) => i !== 3)); // the 4th Started is run 3's resume
@@ -125,7 +125,7 @@ describe("plan 029 U6: the shared predicates", () => {
   it("the rows of a page, the anchor, eligibility (APPROVED, or PROPOSED with drafts=1)", () => {
     const IF3: IntroTriadRow = { ...IF1, id: "IF-3", activity: "a3", pages: ["a3p4"] };
     expect(introAnchorPage([IF1, IF3], "a1", ORDER)).toBe("a1p7");
-    // Plan 029 round 2 (named edit of this branch's own test; was: a3's anchor "a3p4"): a3p4 is the 4th model page, past
+    // Plan 030 round 2 (named edit of this branch's own test; was: a3's anchor "a3p4"): a3p4 is the 4th model page, past
     // the intro scope (INTRO_SCOPE_MODEL_PAGES = 2), so activity a3 has no anchor and nothing is posed there.
     expect(introAnchorPage([IF1, IF3], "a3", ORDER)).toBeNull();
     expect(introAnchorPage([IF1, IF3], "a3", ORDER, undefined, 4)).toBe("a3p4");

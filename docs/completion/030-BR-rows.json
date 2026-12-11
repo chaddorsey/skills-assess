@@ -2,8 +2,8 @@
  "sections": [
   {
    "id": "BR",
-   "title": "Plan 029: what the first browser run of the intro sequence showed",
-   "what": "Flood's first model page (a1p7) with intro=1, seen in a real browser for the first time (docs/completion/029-BR.md; pictures in docs/completion/029-BR-shots/). Only the decisions that came up are listed here. Nothing was approved by the build, and intro=1 is still in no defaults profile.",
+   "title": "Plan 030: what the first browser run of the intro sequence showed",
+   "what": "Flood's first model page (a1p7) with intro=1, seen in a real browser for the first time (docs/completion/030-BR.md; pictures in docs/completion/030-BR-shots/). Only the decisions that came up are listed here. Nothing was approved by the build, and intro=1 is still in no defaults profile.",
    "rows": [
     {
      "id": "BR-cmm-clash",

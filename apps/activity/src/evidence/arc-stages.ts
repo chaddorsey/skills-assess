@@ -1,4 +1,4 @@
-// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md, "PART C — after the intro pages", C3 and
+// Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md, "PART C — after the intro pages", C3 and
 // the units C-U1, C-U3, C-U5; the owner's answers in "Owner's answers on the arc", 2026-12-11: C-stages yes, C-adapt
 // test-this, C-point yes, C-author-trigger both, C-wildfire one-each): THE ARC after the intro pages, family-neutral and
 // pure (no DOM, no clock, no timer; every input is the record and plain tables).
@@ -26,12 +26,12 @@ export interface ArcStageBoundaries {
   readonly introPages: number;
   // The last model page of stage 2 (adapt); stage 3 (write one's own) starts after it.
   readonly adaptUntilPage: number;
-  // Plan 029 BR (the owner's C-lab-pages = stage-2): a page off the list, counted with the listed page that follows it
+  // Plan 030 BR (the owner's C-lab-pages = stage-2): a page off the list, counted with the listed page that follows it
   // in the sequence (contracts Curriculum.arcStages.places). Absent: a page off the list has no stage.
   readonly places?: Readonly<Record<string, string>>;
 }
 
-// The owner's C-stages "yes" (plan 029, "Owner's answers on the arc"): intro on pages 1-2, adapt on pages 3-4, write
+// The owner's C-stages "yes" (plan 030, "Owner's answers on the arc"): intro on pages 1-2, adapt on pages 3-4, write
 // from page 5. Part C C3 names the second boundary ADAPT_UNTIL_MODEL_PAGE ("proposed 4").
 export const ADAPT_UNTIL_MODEL_PAGE = 4;
 export const ARC_STAGES_DEFAULT: ArcStageBoundaries = { introPages: INTRO_SCOPE_MODEL_PAGES, adaptUntilPage: ADAPT_UNTIL_MODEL_PAGE };
@@ -40,7 +40,7 @@ export const ARC_STAGES_DEFAULT: ArcStageBoundaries = { introPages: INTRO_SCOPE_
 export const arcStagesOf = (c: Pick<Curriculum, "arcStages"> | null | undefined): ArcStageBoundaries => c?.arcStages ?? ARC_STAGES_DEFAULT;
 
 // C-U1: the stage of `page` on the page list `pageOrder`, or null for a page not on it (the open page's view pages).
-// Plan 029 BR (C-lab-pages = stage-2; was: the Lab's a2p5 and a3p2 had no stage, docs/completion/029-C.md): a page the
+// Plan 030 BR (C-lab-pages = stage-2; was: the Lab's a2p5 and a3p2 had no stage, docs/completion/030-C.md): a page the
 // boundaries place (`places`, data on the curriculum) is counted as the listed page it is placed with.
 export function stageOf(pageOrder: readonly string[], page: string, b: ArcStageBoundaries = ARC_STAGES_DEFAULT): ArcStage | null {
   const placed = pageOrder.includes(page) ? page : b.places?.[page];

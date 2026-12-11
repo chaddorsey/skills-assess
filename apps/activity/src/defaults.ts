@@ -158,7 +158,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   // ask=1, revisit=1, open-statements=1 (no evo spec has run them); flood-ladder=1, fade=1, companion= (flood's tables
   // only; evo has no ladder, fade or companion); open=1 (flood's open page behind a switch; evo's open page a10p9 is a
   // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
-  // a later unit); drafts=1 (in no profile); intro=1 (plan 029, never in a profile); opening= (no simulation's profile
+  // a later unit); drafts=1 (in no profile); intro=1 (plan 030, intro triads; never in a profile); opening= (no simulation's profile
   // names it; since plan 028 unit OG the opening shows by default anyway, from the curriculum's `opening` member: see
   // OPENING_DEFAULT_FORM; was "in no profile, as for flood and wildfire", i.e. no clip without the switch). tour=1 plays the 19 approved page tours; the two the owner has not seen (a3p2, a10p9) still
   // need drafts=1 (sims/evolution-readiness/scripts.ts). situations=1 implies facts (refused on evo, silently).
@@ -201,11 +201,11 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["revisit", "1"],
     ["starters", "1"],
     ["situations", "1"],
-    // Plan 029 BR (the owner, 2026-12-11, verbatim: "Yes, add the notebook to the Lab's profile"; plan 029 section "The
+    // Plan 030 BR (the owner, 2026-12-11, verbatim: "Yes, add the notebook to the Lab's profile"; plan 030 section "The
     // Lab's profile gains the notebook"): appended after the existing entries, as wildfire's was (plan 025 SB-I). With it
     // the Lab's column becomes the notebook (Claims and Runs tabs: features/notebook.ts), its statement card goes into the
     // claim dock (plan 020 CC1), and an answered card shows "Test this" (plan 021 OX9), the control the arc's adapt point
-    // (plan 029 Part C, R-adapt) points at. Was: notebook in no Lab profile.
+    // (plan 030 Part C, R-adapt) points at. Was: notebook in no Lab profile.
     ["notebook", "1"],
   ],
 };

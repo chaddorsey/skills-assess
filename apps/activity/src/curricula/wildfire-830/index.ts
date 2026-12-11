@@ -68,7 +68,7 @@ export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   opening: WILDFIRE_OPENING,
   // K12 (unit A2).
   pageOrder: WILDFIRE_PAGE_ORDER,
-  // Plan 029, Part C, unit C-U1 (the owner's C-wildfire "one-each", plan 029 "Owner's answers on the arc"): with three
+  // Plan 030, Part C, unit C-U1 (the owner's C-wildfire "one-each", plan 030 "Owner's answers on the arc"): with three
   // ordered pages, one page per stage of the arc: intro a2p3, adapt a2p4, write one's own a2p5 (evidence/arc-stages.ts
   // stageOf; read only with intro=1). Data on the curriculum, not a case in shared code.
   arcStages: { introPages: 1, adaptUntilPage: 2 },

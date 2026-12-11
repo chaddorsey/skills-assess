@@ -1,4 +1,4 @@
-// Plan 029, unit U2 (docs/plans/2026-12-10-029-intro-triads-investigation.md B2): the reader-status table, per
+// Plan 030, unit U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md B2): the reader-status table, per
 // simulation: which statements a computable reader settles from one run's facts. Derived where a rule exists (flood:
 // reveal-flood.json's seenEnough; the Lab: LAB_SEEN_ENOUGH_RULES), authored where none does
 // (docs/pedagogy/store/authored/reader-status.json: evolution-readiness, wildfire). Pure over the files read.

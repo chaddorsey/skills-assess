@@ -1,8 +1,8 @@
-// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3; docs/completion/029-C.md): the arc's two
+// Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3; docs/completion/030-C.md): the arc's two
 // wordless points with intro=1, in a browser, on flood's own pages. The jsdom twin, src/features/arc-walk.test.ts, walks
 // all five pages on one record.
 //
-// Plan 029 BR (docs/completion/029-BR.md), REWRITTEN after its first browser run hung for 2 h 21 min (queue run br1,
+// Plan 030 BR (docs/completion/030-BR.md), REWRITTEN after its first browser run hung for 2 h 21 min (queue run br1,
 // killed by the coordinator). Why it could hang: the old single test walked five pages with `test.setTimeout(LOAD_MS * 5
 // + RUN_MS * 7 + 600_000)` (about 4.4 hours) and moved on with `page-change-next`'s `click()`, which has NO timeout of its
 // own (playwright.config.ts sets no actionTimeout). On a1p7 "Next page" stays DISABLED until the posed statement is
@@ -15,8 +15,8 @@
 // BR, after the follow-up run br2 (named edit, NOT yet run): the rain slider's middle mark reads "Med", not "Medium" (br2:
 // both a4p5 tests timed out finding /^Medium$/; the pictures show "Light Med Heavy"). Page 3 failed in br2 for a reason
 // the spec cannot fix: in four Heavy/Long runs on a2p6 no statement card was posed, so there was nothing to answer and
-// no adapt point (docs/completion/029-BR.md).
-// BR2: pictures to docs/completion/029-BR2-shots/.
+// no adapt point (docs/completion/030-BR.md).
+// BR2: pictures to docs/completion/030-BR2-shots/.
 import { mkdirSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -27,7 +27,7 @@ const TEST_MS = 300_000;
 const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const RUN_POLL_MS = 75_000;
-const SHOTS = new URL("../../../docs/completion/029-BR2-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-BR2-shots/", import.meta.url);
 const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : ""}`;
 const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 

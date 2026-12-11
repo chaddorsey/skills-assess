@@ -1,4 +1,4 @@
-# Plan 029 (investigation): intro triads, a first-encounter claim scaffold for every family
+# Plan 030 (investigation): intro triads, a first-encounter claim scaffold for every family
 
 Date: 2026-12-10. Status: **INVESTIGATION AND PROPOSAL. Nothing is built, and nothing here is approved.** Part A
 describes the code as it stands, with a citation for each claim. Part B is a proposal. Every decision in Part B
@@ -756,7 +756,7 @@ What that changes (the orchestrator's reading; the owner's words govern):
 
 # PART C — after the intro pages (investigation and design; NOTHING BUILT)
 
-Written 2026-12-11 in plan 029 round 2 (docs/completion/029-R2.md), under the owner's second direction: "we want to
+Written 2026-12-11 in plan 030 round 2 (docs/completion/030-R2.md), under the owner's second direction: "we want to
 scaffold students to begin to adapt given claims and then ultimately get them soon to creating their own claims after
 that. Adjust activity / triad paradigms following the first activity across simulation types accordingly."
 
@@ -874,7 +874,7 @@ posing; the stages add one move at the right moment and do not replace the R-car
 ### Stage 1, pages 1-2: intro triads (built, behind `intro=1`)
 
 The student picks a given claim and attaches the run they already saved. Status:
-- **Data:** an achievable row per family (none on flood today: docs/completion/029-R2.md).
+- **Data:** an achievable row per family (none on flood today: docs/completion/030-R2.md).
 - **Code:** done for flood; Lab, evo and wildfire ports are U9 and U10.
 
 ### Stage 2, pages 3-4: adapt a given claim
@@ -960,7 +960,7 @@ thinking box; for evo, the words box with approved starters (er-028).
 ## Round 2 built; round 3 questions with the owner (2026-12-11 about 00:15 EST)
 
 Round 2 is on branch `intro-triads` (worktree `/Users/chaddorsey/.hazbot-worktrees/intro-triads`, head `f5d53a1c`;
-note `docs/completion/029-R2.md` there, which also holds Part C of this plan in that branch's copy of this file:
+note `docs/completion/030-R2.md` there, which also holds Part C of this plan in that branch's copy of this file:
 when the two copies differ, merge them, losing neither). Outcome: with the statements approved today no achievable
 intro triad exists on flood's first two model pages (a1p7, a2p1: no gauges; the page's prescribed run is a long
 storm; two near statements are only counted by the reader after a short storm). IF-1, IF-2 and IF-3 are withdrawn;
@@ -969,7 +969,7 @@ flood's list is empty, so `intro=1` is refused on flood. Scope is the first two 
 The owner's questions are on https://claude.ai/artifact/BCPP7KoGZTXgpkPnUvr1P3 (slug
 `52925c68-6dff-4fb1-93b4-a72845ae4016`, collection `answers`; rows in
 `docs/pedagogy/review/intro-triads-round-3-2026-12-11/extra-sections.json`): R2-Q1…Q4, C-stages, C-adapt, C-point,
-C-author-trigger, C-wildfire, R3-IF-3. Nothing further is built on plan 029 until they are answered.
+C-author-trigger, C-wildfire, R3-IF-3. Nothing further is built on plan 030 until they are answered.
 
 ## Owner's answers to R2-Q1…Q4 (2026-12-11 about 00:20 EST, in chat)
 
@@ -982,11 +982,11 @@ pages of the flood sequence, so no intro triads there. The arc questions (C-*) a
 
 ## Round 3 built (2026-12-11)
 
-On branch `intro-triads`; note `docs/completion/029-R3.md` (with `029-R3-rows.json` for the owner's review page). R2-Q1:
+On branch `intro-triads`; note `docs/completion/030-R3.md` (with `030-R3-rows.json` for the owner's review page). R2-Q1:
 the short-storm hold on ST-F-009 and ST-F-032 is lifted in `reveal-flood.json` (owner ruling recorded there); their
 seen-enough C is unchanged. **The flood H2 pin moves `cdd032f38a140ade9ff38dda8ef67aef774323b3` →
 `fdc2d16eb130f111c4f9dce252aee6b81c8e1822`, every difference traced to that lift** (diff and classes in
-`docs/completion/029-R3-data/`); the replay pin `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` holds. Row IF-4 (ST-F-002 /
+`docs/completion/030-R3-data/`); the replay pin `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` holds. Row IF-4 (ST-F-002 /
 ST-F-009 / ST-F-032, PROPOSED) passes IT1-IT14; `intro=1` (with drafts=1) mounts on flood. R2-Q2: drafts in
 `docs/pedagogy/review/flood-new-claims-2026-12-11.md`, nothing entered. R2-Q3: the runs nudge points at the prescribed
 setting after a run that flooded nothing. R2-Q4: the Lab face counts flood's page order. Still open: the arc questions
@@ -1002,7 +1002,7 @@ setting after a run that flooded nothing. R2-Q4: the Lab face counts flood's pag
 `C-author-trigger` both (by page, or earlier after two unprompted adaptations). `C-wildfire` one-each (intro a2p3,
 adapt a2p4, write a2p5). `R3-IF-3` withdrawn (stays withdrawn). With R2-Q1…Q4 above, every question of round 3 is
 answered. Part C's units C-U1…C-U6 (in the copy of this plan on branch `intro-triads`) may be built, after round 3's
-unit (docs/completion/029-R3.md on that branch) has finished in the same worktree.
+unit (docs/completion/030-R3.md on that branch) has finished in the same worktree.
 
 ## Owner's answers on round 3's results (2026-12-11, pasted into chat; the page's export read 06:12Z)
 
@@ -1020,7 +1020,7 @@ C-adapt test-this, C-point yes, C-author-trigger both, C-wildfire one-each, R3-I
 
 ## Round 4 built (2026-12-11)
 
-On branch `intro-triads`; note `docs/completion/029-R4.md` (with `029-R4-rows.json` for the owner's review page).
+On branch `intro-triads`; note `docs/completion/030-R4.md` (with `030-R4-rows.json` for the owner's review page).
 R3-effect (intro-only): ordinary flood is restored to its pre-round-3 state (commit `5a68173b`: reveal-flood.json holds
 the short storm on ST-F-009/032 again; generated tables, 20 fixtures and 17 flood test files back to `87e21a92^`).
 Replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`, and the whole H2
@@ -1029,7 +1029,7 @@ file: a row's `introConditions` (rule IT15), read only by the intro reader port.
 G1, G2, G3) are ST-FI-001..005 in the intro file's own statement table (`statementsScope: "intro-only"`, rule IT16), in
 no ordinary table, posed only through an intro row. IF-4 is WITHDRAWN; IF-5 (M1 / G1 / ST-F-009), IF-6 (G3 / ST-F-009 /
 M1), IF-7 (M1 / G1 / ST-F-032) on a1p7 and IF-8 (G3 / ST-F-009 / M2) on a2p1 are PROPOSED, ranked; the walk test runs on
-IF-5. Still open: the owner's choice of rows, the reader thresholds and learning-point links (029-R4-rows.json), a
+IF-5. Still open: the owner's choice of rows, the reader thresholds and learning-point links (030-R4-rows.json), a
 browser run, and Part C's units.
 
 <!-- The section below was appended 2026-12-11 (Part C round) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
@@ -1043,7 +1043,7 @@ IF-7 and IF-8 are approved** (flood's intro triads: three for the first model pa
 LP-F-C4). The rows may be marked APPROVED on branch `intro-triads` with this section as the record. `intro=1` is
 still in no defaults profile, and the branch is not merged: both remain the owner's word.
 
-<!-- The section below was appended 2026-12-11 (plan 029 BR) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+<!-- The section below was appended 2026-12-11 (plan 030 BR) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
 
 ## Owner's answers on Part C's seven choices (read 2026-12-11 about 01:55 EST from https://claude.ai/artifact/HBf2x3wJGeTEph1WoYWis1, slug `830f1865-bbdc-4ea6-845f-1ace72bf4b90`, 7 documents)
 
@@ -1054,7 +1054,7 @@ adapt pages, counted by their place; today they have no stage, so this is a chan
 `C-wildfire-pieces` commission-later (wildfire's claim cards / "Test this" / pointable box, as a later unit after its
 claim readers, U10a).
 
-<!-- The section below was appended 2026-12-11 (plan 029 BR) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+<!-- The section below was appended 2026-12-11 (plan 030 BR) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
 
 ## The Lab's profile gains the notebook (the owner, 2026-12-11 about 02:00 EST, in chat)
 
@@ -1063,17 +1063,23 @@ the owner answered, verbatim: *"Yes, add the notebook to the Lab's profile"*. So
 defaults profile (a change to the Lab's default experience, by the owner), and the adapt point is then no longer
 refused on the Lab's pages.
 
-<!-- The section below was appended 2026-12-11 (plan 029 BR2) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+<!-- The section below was appended 2026-12-11 (plan 030 BR2) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
 
 ## The owner on the first browser run (2026-12-11 about 09:05 EST, in chat)
 
-Put to the owner from `docs/completion/029-BR.md` and `docs/completion/029-BR-rows.json` (branch `intro-triads`); their words: "1/2) Yes, definitely; 5) defer; 6) behind the switch for now."
+Put to the owner from `docs/completion/030-BR.md` and `docs/completion/030-BR-rows.json` (branch `intro-triads`); their words: "1/2) Yes, definitely; 5) defer; 6) behind the switch for now."
 
 | Row | Answer |
 |---|---|
 | `BR-cmm-clash` | Yes: while the intro sequence is live on a page (intro on, page inside the intro scope, intro triad not yet answered), "Change my mind" does not open. |
-| ordinary card before the triad (seen in `029-BR-shots/02-save-point.png`: an ordinary statement card posed, and "Answer the statement above before going on", before the intro triad) | Yes: on those same pages ordinary statement cards wait until the intro triad is answered. |
+| ordinary card before the triad (seen in `030-BR-shots/02-save-point.png`: an ordinary statement card posed, and "Answer the statement above before going on", before the intro triad) | Yes: on those same pages ordinary statement cards wait until the intro triad is answered. |
 | `BR-lab-adapt` | Defer: no adapt point on the Lab's pages for now. |
 | `BR-evo-test-this` | Behind the switch for now: with `intro` off, evo's "Test this" behaves exactly as on `main`. |
 
 Not decisions, defects to trace and fix: `BR-save-point-aim` (Hazbot's point misses "Save this run" and the words box) and `BR-adapt-reach` (no statement card posed on a2p6 in four Heavy/Long runs, so no adapt point).
+
+<!-- The section below was appended 2026-12-11 (plan 030 BR2) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+
+## Renumbered to plan 030 (the owner, 2026-12-11 about 09:35 EST, in chat)
+
+Another session's work (demo users and shared records, `docs/plans/…-029-feat-demo-users-and-shared-records-plan.md`, merged to `main`) also calls itself plan 029. The owner: "Yes, renumber intro triads to 030." From here this plan is **plan 030**. Files of this plan named `029-*` (completion notes `029-U1-U8.md`, `029-R2.md`, `029-R3.md`, `029-R4.md`, `029-C.md`, `029-C-rows.json`, `029-BR.md`, `029-BR-rows.json`, `029-BR-shots/`) are renamed `030-*` on branch `intro-triads`, with every reference to them. Commit messages already written with "029" are not rewritten; a commit on branch `intro-triads` that says "029" means this plan.
