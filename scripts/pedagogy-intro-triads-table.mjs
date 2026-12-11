@@ -44,6 +44,9 @@ export interface IntroTriadRow {
   readonly status: "PROPOSED" | "APPROVED";
   // Derived: the activity's pages on which every sign is offered in full (IT5), in page order.
   readonly pages: readonly string[];
+  // Derived (plan 029 U6): each sign's G1 truth in the model, in sign order (IT3 makes it true or false). Read by the
+  // save nudge, which counts only a TRUE sign a run supports (B9 Q5, second half; the orchestrator's default).
+  readonly truths: readonly boolean[];
 }
 
 `;
@@ -56,7 +59,7 @@ export function renderIntroTable(doc, readFile) {
   const rows = introTableRows(doc, readFile);
   const body = rows.length === 0
     ? 'export const INTRO_TRIADS: readonly IntroTriadRow[] = [];\n'
-    : `export const INTRO_TRIADS: readonly IntroTriadRow[] = [\n${rows.map((r) => `  { id: ${q(r.id)}, curriculum: ${q(r.curriculum)}, activity: ${q(r.activity)}, signs: ${list(r.signs)}, status: ${q(r.status)}, pages: ${list(r.pages)} },\n`).join('')}];\n`;
+    : `export const INTRO_TRIADS: readonly IntroTriadRow[] = [\n${rows.map((r) => `  { id: ${q(r.id)}, curriculum: ${q(r.curriculum)}, activity: ${q(r.activity)}, signs: ${list(r.signs)}, status: ${q(r.status)}, pages: ${list(r.pages)}, truths: [${r.truths.join(', ')}] },\n`).join('')}];\n`;
   return HEADER + body;
 }
 

@@ -220,7 +220,7 @@ export function introTableRows(doc, readFile = readRoot) {
   const out = [];
   for (const [cur, entry] of Object.entries(doc.curricula)) {
     const ctx = loadIntroContext(cur, readFile, readers);
-    for (const r of entry.rows) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: pagesOf(r, ctx) });
+    for (const r of entry.rows) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: pagesOf(r, ctx), truths: r.signs.map((x) => ctx.claims.get(x).trueInModel === true) });
   }
   return out;
 }

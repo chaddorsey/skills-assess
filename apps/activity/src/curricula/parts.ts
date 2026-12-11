@@ -137,7 +137,7 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
       isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
     shape: "a questions member ({rows: [{id, activity, text, pages}], pages: {<page>: <activity>}, open, wording: {prefix, rows}})",
   },
-  // K18 (plan 029, unit U1): the intro triads, [{id, curriculum, activity, signs (three ids), status, pages}].
+  // K18 (plan 029, unit U1): the intro triads, [{id, curriculum, activity, signs (three ids), status, pages, truths}].
   introTriads: {
     is: (x) =>
       isArrayOf(
@@ -149,9 +149,10 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
           isStrings((r as { signs?: unknown }).signs) &&
           ((r as { signs: readonly string[] }).signs.length === 3) &&
           ((r as { status?: unknown }).status === "PROPOSED" || (r as { status?: unknown }).status === "APPROVED") &&
-          isStrings((r as { pages?: unknown }).pages),
+          isStrings((r as { pages?: unknown }).pages) &&
+          isArrayOf((r as { truths?: unknown }).truths, (b) => typeof b === "boolean"),
       ),
-    shape: "a list of intro triads ([{id, curriculum, activity, signs (three), status, pages}])",
+    shape: "a list of intro triads ([{id, curriculum, activity, signs (three), status, pages, truths}])",
   },
 };
 

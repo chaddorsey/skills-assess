@@ -35,7 +35,7 @@ const MALFORMED: { readonly [member: string]: readonly [unknown, string] } = {
   // Plan 020, unit CX1: MALFORMED gains one entry, `context` (K17).
   context: [{ decks: [{ id: "d", kind: "activity", page: "a1p7", slides: [{ id: "s" }], question: null }], wording: [], controls: {} }, "a context member ({decks: [{id, kind, page, slides: [{id, title, sentences}], question}], wording, controls})"],
   // Plan 029, unit U1: MALFORMED gains one entry, `introTriads` (K18; was: no entry).
-  introTriads: [[{ id: "IF-1", curriculum: "c", activity: "a1", signs: ["S-1", "S-2"], status: "PROPOSED", pages: [] }], "a list of intro triads ([{id, curriculum, activity, signs (three), status, pages}])"],
+  introTriads: [[{ id: "IF-1", curriculum: "c", activity: "a1", signs: ["S-1", "S-2"], status: "PROPOSED", pages: [] }], "a list of intro triads ([{id, curriculum, activity, signs (three), status, pages, truths}])"],
 };
 
 const throwsFor = (member: string): void => {
