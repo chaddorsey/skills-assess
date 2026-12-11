@@ -751,3 +751,204 @@ What that changes (the orchestrator's reading; the owner's words govern):
 3. **The arc after that:** the student adapts given claims, then soon creates their own. What exists for adapting
    and for authoring a claim, per family, and what is missing, is to be investigated and designed; nothing of it is
    built yet.
+
+---
+
+# PART C — after the intro pages (investigation and design; NOTHING BUILT)
+
+Written 2026-12-11 in plan 029 round 2 (docs/completion/029-R2.md), under the owner's second direction: "we want to
+scaffold students to begin to adapt given claims and then ultimately get them soon to creating their own claims after
+that. Adjust activity / triad paradigms following the first activity across simulation types accordingly."
+
+**How this was read.** Read on branch `intro-triads` (code head `b091ae0b`) and on `er-028`
+(`/Users/chaddorsey/.hazbot-worktrees/er-028`, head `881ec7ef`, prefixed `er-028:`). Paths are relative to a
+worktree's root. Citations were gathered by a read-only sweep and spot-checked; where a header comment contradicts the
+code, the code is cited and the comment is called stale.
+
+**The scope this builds on.** The intro scope (Part 3 of round 2) is `INTRO_SCOPE_MODEL_PAGES = 2`, at
+`apps/activity/src/evidence/intro-sequence.ts:82-92`. The arc below begins on the page after it.
+
+## C1. What exists today to ADAPT a given claim, and to AUTHOR one
+
+**Shared machinery.** It is generic in code, but mounted in practice only through flood's column.
+
+### The words box
+
+`apps/activity/src/features/words-box.ts`:
+- free text, an optional run slot, and an optional STARTER;
+- the starter is three dropdowns (variable / outcome / direction) that fill one sentence frame;
+- a hand edit drops the starter (`:2-7`, `:195-221`).
+
+Switch and requirements:
+- switch `starters=1` (`:38`);
+- the simulation's `starterVocabulary` and the curriculum's K6 `starters` (`:9-14`, `:59-60`).
+
+Where it mounts: only through `mountFloodWords` (`features/flood-words.ts:94`). That needs `facts=1` (`:78`, implied by
+`situations=1`) and a simulation with no engine (`:79-83`). **So it never mounts on wildfire.**
+
+### Claim cards
+
+`features/claim-cards.ts`, `evidence/claims.ts`. Switch: `notebook=1` (`claim-cards.ts:14`). Mounted only from
+`flood-words.ts:108`. What a card does:
+- Saving the words box makes an "I claim" card (`claims.ts:268-286`).
+- **Edit in place** changes the card's words and its run slot (`claim-cards.ts:386-406`; `claims.ts:365-371`). A hand
+  edit drops the starter (`claims.ts:358-359`).
+- "Still investigating" turns a claim into "I think" (`claims.ts:376-384`). "Make this a Claim" turns an "I think"
+  with evidence back into a claim (`:386-395`).
+- `claim-attached` / `claim-detached` attach a claim to the QUESTION or a sub-question, not a run (`claims.ts:444-464`).
+- Runs are attached through the attach control (`attach=1`, `claim-cards.ts:417-419`; `features/attach-control.ts:15-21`).
+  The control records saved runs as supports or against.
+- Words: W-CL rows approved (`packages/contracts/src/statements/scaffold-wording-claims.ts:11-30`).
+
+### "Test this"
+
+`features/claim-test.ts`. This is **the one existing "adapt a given claim" move.** On an answered statement card the
+student writes their OWN words beside the approved words, which are shown read-only. The result is saved as an "I think"
+with `from: <statement id>` (`claim-test.ts:6-12`; `claims.ts:288-328`).
+
+Limits:
+- `TEST_FROM_IDS` is flood's and wildfire's statements only (`claims.ts:299`). Evo is excluded here and on
+  `er-028:apps/activity/src/evidence/claims.ts:299`.
+- It is mounted only in flood's and the Lab's column (`main.ts:409-412`).
+- Its words W-CT are approved (`scaffold-wording-claim-test.ts:11-15`). The "all draft" header at `claim-test.ts:5` is
+  stale.
+
+### The central question
+
+`features/question.ts`, switch `question=1`.
+- On an activity page the question is fixed (`question-switch.ts:25-26`).
+- On an open page the student writes a question or chooses one, plus OX3 variable chips (`question.ts:13-29`).
+- Sub-questions are typed by the student (`claim-cards.ts:305-330`; `claims.ts:488-500`).
+- There is no question for wildfire, the Lab or Connected Bio (`question.ts:20-21`).
+
+### Per family
+
+| Family | ADAPT a given claim | AUTHOR a claim | In the defaults profile? |
+|---|---|---|---|
+| Flood | "Test this" (own words from a statement); claim card edit; starter refill; "Change my mind" (`cmm=1`: the sibling's counterclaim answered with free text and cited runs; the claim itself is not editable, `features/change-my-mind.ts:22-25, 42-46`); storyboard arranges and annotates but does not edit claims (`storyboard/cards.ts:3-5`) | words box (free text or starter), claim cards, sub-questions, open page question; "Bring here" copies an earlier claim to the open page as "I think" (`claims.ts:397-442`) | yes: `starters` (`defaults.ts:73`), `notebook` (`:97`), `attach` (`:82`), `question` (`:86`), `open`/`open-statements` (`:68,74`), `cmm` (`:102`), `storyboard` (`:117`) |
+| Wildfire | the thinking box's fill-in frame (variable/outcome/direction; a hand edit clears it, `features/thinking.ts:1-12, 86-88, 387`); runs attach with a stance, built in (`:13-23`); no claim cards, no "Test this", no cmm | free text in the thinking box; no question band, no open page | the box: yes (`engine=causal`, `defaults.ts:120`); `starters=1` (`:131`) is INERT (no K6 member; the words box never mounts) |
+| Lab face | the same starter (W-ST-lab-*, approved, `scaffold-wording-lab-starters.ts:13-25`) | words box only | `starters`, `situations` yes (`defaults.ts:156-157`); no `notebook`/`attach`, so no claim cards or "Test this" by default; no question; no open page |
+| Evo (this branch) | words box with `facts=1`; the starter needs `drafts=1`; claim cards with `notebook=1`; "Test this" CANNOT (not in TEST_FROM_IDS) | words box; questions proposed (drafts) | no evo profile (`defaults.ts:54-159`) |
+| Evo (er-028) | as above, but statements, triads, starters and questions are APPROVED and out of drafts (`er-028:apps/activity/src/curricula/evolution-readiness/index.ts:78-88, 140-148`); "Test this" still excludes evo | words box; questions always present (`:110-113, 165`); open page a10p9 | no evo profile (`er-028:apps/activity/src/defaults.ts`) |
+| Connected Bio | nothing | nothing (page ids only, `curricula/connected-bio-573/index.ts:1-22`; no facts member, so no words box) | no profile |
+
+## C2. The "prior paradigm" on pages 3+
+
+**Flood** (pages a2p6, a3p4, a4p5, a5p2, a5p5, `FLOOD_PAGE_ORDER` at `curricula/geo-flood-678/index.ts:64`; and the
+open page).
+- The same situations rows run on every page: R-first-run, R-slider, R-suggest, R-display, R-card at seen-enough, and
+  R-revisit (`curricula/geo-flood-678/situations.ts:103-110`).
+- Budget: 2 moves and 1 card per run, 4 moves a visit, 20 s quiet (`:44-55`).
+- R-triad replaces an R-card when the student is at P2/P3, plus the route triads TR-F-03 and TR-F-16, once per student
+  (`engine/external/flood-situations.ts:174-201, 667-702`).
+- R-prove (cmm) offers a counterclaim at seen-enough, once per visit (`:203-217`).
+- R-resource: at most one per visit (`:163-172`).
+- R-question: open page only (`:219-231`).
+- So posing is ALWAYS given statements. The student's own claims are reached only by "Test this" and the words box, at
+  the student's initiative.
+- **No row asks the student to adapt or to author.** The only reader of the student's own claims is `fade=1`, which
+  suppresses an R-card a held STARTER covers (`engine/external/flood-fade.ts:1-30`).
+
+**Wildfire.** The causal statement row poses one approved statement per page visit after a completed run
+(`engine/policy/causal.ts:845-865`). `decideTriad` swaps in a triad once per student (`:1025-1059`). Only three pages
+are in order (a2p3, a2p4, a2p5), so with a two-page intro scope **wildfire's "pages 3+" is one page.**
+
+**Lab.**
+- R-lab-card at a Lab seen-enough moment (ST-F-034 on a2p5, ST-F-035 on a3p2) and R-lab-tour
+  (`curricula/geo-flood-678/situations.ts:150-161`).
+- The budget is per visit (`lab.ts:118-120`).
+
+**Evo.**
+- On this branch: R-er-card only, PROPOSED (`curricula/evolution-readiness/situations.ts:1-48`).
+- On er-028: R-er-card plus six nudges, all PROPOSED; no triad row (`er-028:...situations.ts:23-27, 81-89, 101-111,
+  133-140`).
+
+**Connected Bio.** Nothing.
+
+## C3. The proposed arc (family-neutral)
+
+One constant per boundary, counted on the curriculum's page list as the intro scope is: `INTRO_SCOPE_MODEL_PAGES = 2`
+now, then `ADAPT_UNTIL_MODEL_PAGE` (proposed 4). **Stage 3 starts after it.** Every stage keeps the prior paradigm's
+posing; the stages add one move at the right moment and do not replace the R-card / triad rules.
+
+### Stage 1, pages 1-2: intro triads (built, behind `intro=1`)
+
+The student picks a given claim and attaches the run they already saved. Status:
+- **Data:** an achievable row per family (none on flood today: docs/completion/029-R2.md).
+- **Code:** done for flood; Lab, evo and wildfire ports are U9 and U10.
+
+### Stage 2, pages 3-4: adapt a given claim
+
+**What the student changes.** The WORDING of a given statement into their own claim ("Test this"), or the SLOTS of a
+starter pre-filled from the statement's claim record (variable / outcome / direction). Then the student attaches a run.
+
+**Mechanism options:**
+- **(a) Recommended.** A new situations row, `R-adapt`, at a moment when a statement the student ANSWERED (Agree or
+  Disagree, citing a run) has a seen-enough moment on a later run. It is a wordless point at the card's existing
+  "Test this" control.
+  - It uses "Test this" as is (it already saves an "I think" with `from:`, and the cited run can be attached by the
+    attach control).
+  - Needs: the row; a page anchor for "Test this" (as `page:save-run` was added); `TEST_FROM_IDS` read from the
+    curriculum (round 1's U10b) so evo can join; the claim-cards mount outside flood's column for wildfire.
+- **(b)** A pre-filled starter: open the words box with the statement's claim record's variable, outcome and direction
+  selected, the student changes one slot.
+  - Data: the claim records already hold `relation.causes/outcome/direction` (`claims-flood.json`).
+  - Code: a "prefill from statement" entry to the words box. It is family-neutral where K6 starters exist (flood, Lab,
+    evo), and absent on wildfire (its thinking box has its own frame) and Connected Bio.
+- **(c)** Data and config only: put `notebook=1` / `attach=1` in more profiles and rely on the student finding "Test
+  this". No nudge. This is the cheapest, but it is not a scaffold.
+
+**Recommendation:** (a) first, (b) as the option where the statement's record has a clean relation. Data/config alone
+gives only (c).
+
+### Stage 3, page 5 on: author a claim
+
+**When.** From the first model page after `ADAPT_UNTIL_MODEL_PAGE`, or earlier for a student who has adapted twice
+unprompted. This is the same shape of fade as the intro's cite fade.
+
+**What scaffolds it:**
+- the central question (flood: fixed per activity; open page: written);
+- an EMPTY starter;
+- the claim cards' "Make this a Claim" once evidence is attached.
+
+**Hand-off from Stage 2.** A new row, `R-author`, is a wordless point at the words box after a run that showed enough of
+NO statement the student holds and when the student has no claim on the page. On flood, R-suggest already reads "no
+seen-enough moment for the last-answered claim" (`flood-situations.ts:18-22`).
+
+**Data/config alone:** `question=1` and `starters=1` exist for flood. **Code:** the row; for wildfire, a point at the
+thinking box; for evo, the words box with approved starters (er-028).
+
+### Units (each checkable without judgment; none built)
+
+| Unit | Goal | Done when |
+|---|---|---|
+| C-U1 | `ADAPT_UNTIL_MODEL_PAGE` and a stage reader `stageOf(pageOrder, page)` | pure test: flood a1p7, a2p1 -> 1; a2p6, a3p4 -> 2; a4p5 and later -> 3 |
+| C-U2 | `TEST_FROM_IDS` from the curriculum's statement table (= round 1 U10b) | evo `planTestClaim` accepts an ST-E id; flood tests unedited |
+| C-U3 | page anchor `page:test-this`; row `R-adapt` (flood situations, stage 2 only) | scheduler test: answered + later seen-enough on a2p6 -> point at `page:test-this`; none on a1p7 or a4p5; pins unchanged with the switch off |
+| C-U4 | starter prefill from a statement's relation (option b) | words-box test: prefill selects the record's three values; a hand edit drops it |
+| C-U5 | row `R-author` (stage 3) | scheduler test on a4p5: a run with no held statement shown and no claim -> point at the words box |
+| C-U6 | wildfire and evo ports (thinking box point; er-028 rows) | the U3/U5 tests' equivalents per family |
+
+## C4. Per family: how the stages would map after the first activity
+
+| Family | Stage 1 (intro) | Stage 2 (adapt) | Stage 3 (author) | Missing |
+|---|---|---|---|---|
+| Flood | a1p7, a2p1 (no achievable row yet) | a2p6, a3p4 (gauges appear: ST-F-012/013 become readable) | a4p5, a5p2, a5p5, open page | an achievable a1p7 row; R-adapt; R-author |
+| Wildfire | a2p3, a2p4 | a2p5 only (three ordered pages) | none on the ordered pages | claim readers (U10a), claim cards/"Test this" mount, a longer page order (owner) |
+| Lab face | a2p5, a3p2 (its own two pages) | none | none | the Lab's place in flood's sequence (R2-Q4); notebook in its profile |
+| Evo (er-028) | a1p3, a1p4 | a2p2, a2p7 | a3p2 onward (18 pages) | readers for a1 statements, "Test this" for ST-E, an evo profile, all rows still PROPOSED |
+| Connected Bio | none | none | none | approved statements (OD12), readers, a words box (facts member) |
+
+## C5. Questions only the owner can answer (each with a recommendation)
+
+1. **Stage boundaries.** Intro on pages 1-2, adapt on pages 3-4, author from page 5? *Recommend yes,* as two constants
+   on each curriculum's page list.
+2. **What "adapt" means.** Rewriting a given statement in the student's own words ("Test this"), or changing one slot of
+   a pre-filled starter? *Recommend "Test this" first;* the prefill where the record has a clean relation.
+3. **Does Hazbot point at the adapt and author controls** (wordless points, as the intro nudges are)? *Recommend yes,*
+   wordless, under the run's move budget.
+4. **Stage 3's trigger.** By page position alone, or also earlier for a student who adapted twice unprompted?
+   *Recommend both* (page, or the fade).
+5. **Wildfire's short sequence.** With three ordered pages, wildfire would barely reach Stage 2. Extend wildfire's page
+   order, or compress its stages to one page each? *Recommend one page each* (intro a2p3, adapt a2p4, author a2p5) until
+   the order grows.
