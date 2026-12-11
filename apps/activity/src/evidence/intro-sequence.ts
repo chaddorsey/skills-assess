@@ -111,8 +111,11 @@ export function introActivityOf(page: string, questionPages?: Readonly<Record<st
 
 // The rows that may be posed at all: APPROVED, or PROPOSED with drafts=1 (a proposed row is shown only with drafts=1,
 // as every proposed member; a curriculum listing "introTriads" in its `drafts` makes every row proposed).
+// Plan 030 EP (the owner's round-4 BR4-E-IE-a1p3, -a1p4-A, -a1p4-B = candidate, "keep as a candidate until its reader
+// exists"): a CANDIDATE row (every sign's reader now computable, checked by IT6) is posable with intro=1 alone, like an
+// approved row; it is NOT approved (the owner's approval is asked in docs/completion/030-EP-rows.json).
 export function introEligibleRows(rows: readonly IntroTriadRow[], o: { readonly drafts: boolean; readonly memberIsDraft?: boolean }): IntroTriadRow[] {
-  return rows.filter((r) => o.drafts || (r.status === "APPROVED" && o.memberIsDraft !== true));
+  return rows.filter((r) => o.drafts || ((r.status === "APPROVED" || r.status === "CANDIDATE") && o.memberIsDraft !== true));
 }
 
 // B3, as scoped by round 2: the anchor page of an activity: the first page of the intro SCOPE (introScopePages), in the
@@ -122,12 +125,18 @@ export function introAnchorPage(rows: readonly IntroTriadRow[], activity: string
   return introScopePages(pageOrder, scope).find((p) => introActivityOf(p, questionPages) === activity && pages.has(p)) ?? null;
 }
 
-// The rows posed on `page`: `page` in the intro scope, offered there, and `page` its activity's anchor. Empty on every
+// The rows posed on `page`: `page` in the intro scope, and the row of its activity and offered there. Empty on every
 // page past the scope (round 2: the prior paradigm there).
+// Plan 030 EP (the owner's round-4 BR4-E-scope = confirm, "Evolution Readiness's intro pages would be a1p3 ... and
+// a1p4 ..., its first two model pages", with candidate rows for each): EACH intro-scope page that offers a row poses its
+// own intro triad, even when two scope pages share an activity (evo's a1p3 and a1p4 are both activity a1). Was: only
+// the activity's anchor page (introAnchorPage, the first such page) posed, so a1p4 would have posed nothing. On flood the
+// two scope pages are different activities (a1p7, a2p1) and every row is offered on one of them only, so flood's rows of
+// each page are unchanged.
 export function introRowsOn(rows: readonly IntroTriadRow[], page: string, pageOrder: readonly string[], questionPages?: Readonly<Record<string, string>>, scope: number = INTRO_SCOPE_MODEL_PAGES): IntroTriadRow[] {
   if (!introScopePages(pageOrder, scope).includes(page)) return [];
   const activity = introActivityOf(page, questionPages);
-  if (activity === null || introAnchorPage(rows, activity, pageOrder, questionPages, scope) !== page) return [];
+  if (activity === null) return [];
   return rows.filter((r) => r.activity === activity && r.pages.includes(page));
 }
 

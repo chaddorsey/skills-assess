@@ -45,7 +45,7 @@ import { createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
 import { testFromIdsOf } from "../evidence/claims";
 // Plan 030, unit U8: the intro sequence (only with intro=1).
-import { createIntroPresenter, floodIntroReaderFor, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
+import { createIntroPresenter, INTRO_PORTS, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
 import { draftsOn } from "./scaffold-words";
 import { deriveRunCores } from "../evidence/runs";
 import { fadeOn } from "../engine/external/flood-fade";
@@ -653,7 +653,7 @@ export function mountSituations(
       console.warn(reason);
       return null;
     }
-    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader);
+    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page);
   }
   if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView, prove);
   if (!claimsOn(search)) return null;
@@ -741,6 +741,9 @@ export function mountSituations(
 // `window.__hazbot.situationsDraftsOnly` (no `*Refused` key, no console warning), as a draft wording row is simply not
 // shown without drafts=1. The rows put up no words of their own: a card poses an approved statement in its approved
 // words, a tour is wordless. Debug: `window.__hazbot.floodChooser` = { decisions(), status(), reader, drafts }.
+// Plan 030 EP: the rows path's ordinary statement rows held by the intro sequence (BR2) and waiting for its signs
+// (R4-card-over-signs): Evolution Readiness's card and its revisit (curricula/evolution-readiness/situations.ts).
+export const ROWS_INTRO_HOLDS: ReadonlySet<string> = new Set(["R-er-card", "R-er-revisit"]);
 function mountRowsSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "record" | "dispatcher">,
@@ -749,6 +752,8 @@ function mountRowsSituations(
   curriculum: Curriculum,
   decisions: FloodScaffoldDecisions,
   reader: SituationsReader,
+  // Plan 030 EP: the page, for the intro presenter (intro=1 only).
+  page: string = "",
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -768,7 +773,14 @@ function mountRowsSituations(
   if (modelParam(search).kind !== "none") return refuse("situations=1 is refused with model=: the page takes one source, the situations table or a recorded file");
   if (floodStatement === null) return refuse("situations=1 is refused: the page has no statement card");
   const fs = floodStatement;
+  // Plan 030 EP (the owner's round-4 BR4-E-mechanism = port): the intro sequence on this path, only with intro=1 and
+  // its requirements met (the same presenter and refusals as flood's, mountIntroPresenter; a reader that names no run
+  // closes cannot raise the rows). Ordinary rows held: the face's statement card and its revisit (ROWS_INTRO_HOLDS).
+  const introP = reader.introCloses !== undefined ? mountIntroPresenter(ctx, actions, search, fs as Partial<Pick<FloodStatement, "intro">>, decisions, () => page, null) : null;
+  const port = INTRO_PORTS[resolveSim(ctx.sim)?.key ?? ""];
+  const rowsIntro = introP !== null && port !== undefined ? { situations: { ...introP.situations, reader: introP.situations.reader!, startAnchor: port.startAnchor }, holds: ROWS_INTRO_HOLDS, present: introP.present } : null;
   const source = createRowsSituationsSource({
+    ...(rowsIntro !== null ? { intro: rowsIntro } : {}),
     record: actions.record,
     reader,
     defaults: decisions,
@@ -934,6 +946,8 @@ function mountIntroPresenter(
   openView: OpenView | null,
 ): FloodIntroPresenter | null {
   if (!introOn(search)) return null;
+  // Plan 030 EP: the simulation's port (features/intro-sequence.ts INTRO_PORTS: its reader and its Start anchor).
+  const port = INTRO_PORTS[resolveSim(ctx.sim)?.key ?? ""];
   const refuse = (reason: string): null => {
     ctx.debug.introRefused = `intro=1 is refused: ${reason}`;
     console.warn(ctx.debug.introRefused);
@@ -943,6 +957,7 @@ function mountIntroPresenter(
   if (openView !== null) return refuse("the open page is in no curriculum's page order, so never in the intro scope");
   const adapter = resolveSim(ctx.sim);
   if (adapter?.runRecord === undefined || adapter.runPhase === undefined) return refuse("this simulation has no saved-runs shelf (its adapter's runRecord and runPhase)");
+  if (port === undefined) return refuse(`the simulation "${adapter.key}" has no intro port (a reader and a Start anchor, features/intro-sequence.ts INTRO_PORTS)`);
   const curriculum = curriculumFor(ctx.sim);
   // Plan 030 round 2: an empty K18 (every authored row withdrawn: flood today, docs/completion/030-R2.md) is "no intro triads".
   // Plan 030 round 2 (Part 3, the scope): the page list the scope counts on is K12 `pageOrder`, else K1 `pages.ids`.
@@ -956,7 +971,7 @@ function mountIntroPresenter(
   const questionPages = curriculum.questions?.pages;
   // Plan 030 round 4: the reader port over these rows (their intro-only holds and intro-only statements: the owner's
   // R3-effect, intro-only; sims/flooding-model/facts/intro-reader.ts), for the save nudge and the selection alike.
-  const introReader = floodIntroReaderFor(rows);
+  const introReader = port.reader(rows);
   const situations = { rows, pageOrder, ...(questionPages !== undefined ? { questionPages } : {}), reader: introReader, faded: (entries: readonly EvidenceEntry[]) => introFaded(entries, deriveRunCores(entries, adapter.runLifecycle).map((r) => r.core)) };
   const presenter = createIntroPresenter({
     record: actions.record,
@@ -969,7 +984,7 @@ function mountIntroPresenter(
     nodeKindOf: (id) => fs.intro!.nodeKindOf(id),
     pausedPastPeak: decisions.d8.pausedPastPeak,
     runOpen: (entries) => engineFreeFacts(adapter).facts?.runOpen(entries) ?? false,
-    startAnchor: FLOOD_FIRST_RUN_TARGET.id,
+    startAnchor: port.startAnchor,
   });
   ctx.debug.intro = { rows: rows.map((r) => r.id), carried: () => presenter.carried(), showing: () => plain(presenter.showing()) };
   return { situations, present: (row, key, point) => presenter.present(row, key, point) };

@@ -894,6 +894,11 @@ export function mountFloodStatement(
           targetOnPage: (id: string) => isFloodIntroStatement(id) || base.targetOnPage(id),
         };
         introPoser = { poser: createIntroTriadPoser(introBase), targetOk: introBase.targetOnPage, nodeKindOf: (id) => FLOOD_INTRO_POSER_TABLE.find((x) => x.id === id)?.nodeKind ?? null };
+      } else if (introOn(search) && (curriculum.introTriads?.length ?? 0) > 0) {
+        // Plan 030 EP (the owner's round-4 BR4-E-mechanism = port): on another curriculum with intro rows (Evolution
+        // Readiness), the intro poser is the same adapter over the page's own triad poser options (its table, sign
+        // wordings and rules), family-neutral: no intro-only statements there. Without intro=1 nothing here exists.
+        introPoser = { poser: createIntroTriadPoser(base), targetOk: base.targetOnPage, nodeKindOf: (id) => triadTable.find((x) => x.id === id)?.nodeKind ?? null };
       }
       ctx.debug.triads = triadsDebug(triads, triadBank);
     }

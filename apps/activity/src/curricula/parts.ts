@@ -148,7 +148,7 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
           typeof (r as { activity?: unknown }).activity === "string" &&
           isStrings((r as { signs?: unknown }).signs) &&
           ((r as { signs: readonly string[] }).signs.length === 3) &&
-          ((r as { status?: unknown }).status === "PROPOSED" || (r as { status?: unknown }).status === "APPROVED") &&
+          ((r as { status?: unknown }).status === "PROPOSED" || (r as { status?: unknown }).status === "CANDIDATE" || (r as { status?: unknown }).status === "APPROVED") &&
           isStrings((r as { pages?: unknown }).pages) &&
           isArrayOf((r as { truths?: unknown }).truths, (b) => typeof b === "boolean"),
       ),

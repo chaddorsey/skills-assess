@@ -81,21 +81,26 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
 import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
-import { loadContext, firstPersonIn, EVO_SIGN_BAR, signFitOf } from './pedagogy-triads.mjs';
+import { loadContext, loadEvoContext, firstPersonIn, EVO_SIGN_BAR, signFitOf } from './pedagogy-triads.mjs';
 import { readerStatus, statusOf } from './pedagogy/reader-status.mjs';
 import { checkList, measureList } from './pedagogy-reading.mjs';
 
 export const INTRO_FILE = 'docs/pedagogy/store/authored/intro-triads.json';
 export const INTRO_SHEET = 'docs/pedagogy/review/intro-triads.md';
 export const MECHANISM_RULES = ['refutable', 'shown'];
-export const STATUSES = ['PROPOSED', 'APPROVED', 'WITHDRAWN'];
+// Plan 030 EP (the owner's round-4 BR4-E-IE-* = candidate, "keep as a candidate until its reader exists"): a CANDIDATE row
+// is posable with intro=1 alone once every sign has a computable reader (IT6); it is not approved, and carries
+// candidate: { date, by, how } naming the owner's answer.
+export const STATUSES = ['PROPOSED', 'CANDIDATE', 'APPROVED', 'WITHDRAWN'];
 // IT16: the readers an intro-only statement may name, each over ONE run's series (apps/activity/src/sims/flooding-model/
 // facts/intro-reader.ts implements exactly these; packages/contracts IntroStatementReader is their union).
 export const INTRO_READER_KINDS = ['past-the-peak', 'floods-after-rain-start', 'peak-below-fraction'];
 export const INTRO_SURFACE_KINDS = ['map', 'graph'];
 // IT16: the curriculum's reading bar (scripts/pedagogy-reading.mjs header: flood's statement table at 30e055d, 47
 // strings, at most 23 words and 111 characters, mean index 4.74).
-export const READING_BARS = { 'geo-flood-678': { maxWords: 23, maxChars: 111, maxMean: 4.74 } };
+// Plan 030 EP: Evolution Readiness's bar is plan 023 D9's (scripts/pedagogy-reading.mjs header: each string <= 25 words
+// and <= 118 characters; the statement table's mean <= 4.74). Evo has no intro-only statement, so today it reads nothing.
+export const READING_BARS = { 'geo-flood-678': { maxWords: 23, maxChars: 111, maxMean: 4.74 }, 'evolution-readiness-000': { maxWords: 25, maxChars: 118, maxMean: 4.74 } };
 const live = (r) => r.status !== 'WITHDRAWN';
 
 // IT13: the Flood Explorer's value of each setting at load, when neither the page nor the student sets it: the
@@ -112,6 +117,15 @@ export const INTRO_CURRICULA = {
     pageOrder: ['apps/activity/src/curricula/geo-flood-678/index.ts', 'FLOOD_PAGE_ORDER'],
     signWordings: ['packages/contracts/src/statements/sign-wordings.ts', 'FLOOD_SIGN_WORDINGS'],
     affordances: 'docs/pedagogy/store/authored/affordances-flood.json', pageRun: 'flood',
+  },
+  // Plan 030 EP (the owner's round-4 BR4-E-mechanism = port, BR4-E-scope = confirm): Evolution Readiness. Its tables are
+  // read through pedagogy-triads.mjs loadEvoContext (the owner's approved statements); its page order is the page
+  // table's ER_PAGE_ORDER (a filter, so imported, not parsed); its page run is evoPageRun (below).
+  'evolution-readiness-000': {
+    sim: 'evolution-readiness', prefix: 'E', reader: 'evolution-readiness', context: 'evo',
+    pageOrder: ['packages/contracts/src/sims/evolution-readiness-page-table.ts', 'ER_PAGE_ORDER'], pageOrderImported: true,
+    signWordings: ['packages/contracts/src/statements/sign-wordings-evo.ts', 'EVO_SIGN_WORDINGS'],
+    affordances: 'docs/pedagogy/store/authored/affordances-evo.json', pageRun: 'evo',
   },
   'wildfire-830': {
     sim: 'wildfire-model', prefix: 'W', reader: 'wildfire-model',
@@ -135,6 +149,18 @@ function signWordingsOf(readFile, [file, name]) {
 // Flood's page table (packages/contracts/src/sims/flood-page-table.ts, read through Node's type stripping, as
 // scripts/pedagogy-reveal.mjs reads the wildfire table) and pages.json (each page's preset).
 const { FLOOD_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/flood-page-table.ts')).href);
+// Plan 030 EP: Evolution Readiness's page table (no imports of its own), for its page order and page run.
+const { ER_PAGE_TABLE, ER_PAGE_ORDER } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
+
+// Plan 030 EP, IT13 (b) on Evolution Readiness: what the page's own run allows, per setting. The flower-box pages that
+// hold intro rows (a1p3, a1p4) have no control of their own: what a run shows depends only on where the student plants,
+// which every page of the table lets the student do and the reveal names as no setting (every a1 sign's G3 `vary` and
+// `hold` are empty). So the page run has no setting to hold, and IT13 (b) passes when no sign holds a setting; a sign
+// that held one would fail with "no one run settles every sign". Null (no page run) for a page not in the table or open.
+export function evoPageRun(page, table = ER_PAGE_TABLE) {
+  const row = table.find((r) => r.id === page);
+  return row && !row.open ? {} : null;
+}
 
 // IT13: what the page's own run allows, per setting: { allowed: [values], value: the page's run value }.
 export function floodPageRun(page, readFile = readRoot, table = FLOOD_PAGE_TABLE) {
@@ -163,15 +189,15 @@ export function floodPageRun(page, readFile = readRoot, table = FLOOD_PAGE_TABLE
 export function loadIntroContext(curriculum, readFile = readRoot, readers = readerStatus(readFile), surfaces = undefined, statements = undefined, rows = undefined) {
   const c = INTRO_CURRICULA[curriculum];
   if (!c) return null;
-  const base = loadContext(c.sim, readFile);
-  const order = arrayStrings(constBody(readFile(c.pageOrder[0]), c.pageOrder[1]));
+  const base = c.context === 'evo' ? loadEvoContext(readFile) : loadContext(c.sim, readFile);
+  const order = c.pageOrderImported ? [...ER_PAGE_ORDER] : arrayStrings(constBody(readFile(c.pageOrder[0]), c.pageOrder[1]));
   if (!order.length) throw new Error(`intro triads: ${c.pageOrder[1]} not found in ${c.pageOrder[0]}`);
   const affordances = new Map(JSON.parse(readFile(c.affordances)).affordances.map((a) => [a.id, a]));
   const entry = JSON.parse(readFile(INTRO_FILE)).curricula?.[curriculum] ?? {};
   const surf = surfaces ?? entry.surfaces ?? {};
   const stmts = statements ?? entry.statements ?? [];
   const lesson = JSON.parse(readFile(`docs/pedagogy/store/authored/lesson-${c.sim}.json`));
-  const ctx = { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : null) };
+  const ctx = { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : c.pageRun === 'evo' ? evoPageRun(p) : null) };
   ctx.introStatements = new Map((Array.isArray(stmts) ? stmts : []).filter((x) => x && typeof x.id === 'string').map((x) => [x.id, x]));
   ctx.learningPoints = new Set((lesson.learning_points || []).map((l) => l.id));
   ctx.introConditions = conditionsOf(rows ?? entry.rows ?? []);
@@ -301,6 +327,11 @@ export function checkIntroRows(curriculum, rows, ctx) {
       const a = r.approval || {};
       if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '') || !a.by || !a.how) re('is APPROVED, so it needs approval: { date, by, how }');
     } else if (r.approval !== undefined) re('is not APPROVED, so it carries no approval');
+    // Plan 030 EP: a CANDIDATE row names the owner's answer that keeps it a candidate.
+    if (r.status === 'CANDIDATE') {
+      const c = r.candidate || {};
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date || '') || !c.by || !c.how) re('is a CANDIDATE, so it needs candidate: { date, by, how }');
+    } else if (r.candidate !== undefined) re('is not a CANDIDATE, so it carries no candidate record');
     if (typeof r.why !== 'string' || !r.why.trim()) re('has no why');
     if (!ctx.pageOrder.some((p) => activityOf(p) === r.activity)) re(`activity "${r.activity}" has no page in the curriculum's page order`);
     const signs = Array.isArray(r.signs) ? r.signs : [];
@@ -379,10 +410,11 @@ export function checkIntroRows(curriculum, rows, ctx) {
       if (pages.length === 0) for (const p of offered) for (const why of achievableOn(signs, p, ctx).reasons) re(`IT13: not achievable on ${p}: ${why}`);
       else {
         // IT14.
+        // Plan 030 EP (the owner's round-4 BR4-E-scope = confirm: evo's intro pages are a1p3 AND a1p4, both activity a1):
+        // each intro-scope page offering a row poses its own; was: the row also had to be posable on its activity's
+        // ANCHOR (the first such page), which no a1p4 row is. Flood's rows each sit on one scope page, so unchanged.
         const scoped = scopedPagesOf(r, ctx);
-        const anchor = anchorPageOf(r.activity, rows, ctx);
         if (!scoped.length) re(`IT14: posable only on ${pages.join(', ')}, past the intro scope (the first ${ctx.scope} model pages: ${scopePagesOf(ctx).join(', ')})`);
-        else if (!scoped.includes(anchor)) re(`IT14: not posable on ${anchor}, activity ${r.activity}'s anchor in the intro scope (posable on ${scoped.join(', ')})`);
       }
     }
     // IT10, IT11, IT12 (over the signs whose truth is known).
@@ -555,8 +587,8 @@ export function renderIntroSheet(doc, readFile = readRoot) {
     }
     for (const r of entry.rows.filter(live)) {
       const pages = pagesOf(r, ctx);
-      const anchor = anchorPageOf(r.activity, entry.rows, ctx);
-      L.push(`### ${r.id} (activity ${r.activity}; posed on ${anchor ?? 'no page'}) ${r.status === 'APPROVED' ? 'APPROVED' : 'PROPOSED, NOT APPROVED'}`);
+      const posed = scopedPagesOf(r, ctx);
+      L.push(`### ${r.id} (activity ${r.activity}; posed on ${posed.join(', ') || 'no page'}) ${r.status === 'APPROVED' ? 'APPROVED' : r.status === 'CANDIDATE' ? 'CANDIDATE (posable with intro=1), NOT APPROVED' : 'PROPOSED, NOT APPROVED'}`);
       L.push('');
       L.push(`Offered in full on: ${offeredPagesOf(r, ctx).join(', ') || 'none'}. Achievable (IT13) on: ${pages.join(', ') || 'none'}.`);
       L.push('');
@@ -579,6 +611,7 @@ export function renderIntroSheet(doc, readFile = readRoot) {
       L.push('');
       L.push(`Why: ${r.why}`);
       L.push('');
+      if (r.candidate) { L.push(`Candidate: ${r.candidate.date}, ${r.candidate.by}: ${r.candidate.how}`); L.push(''); }
       if (r.flag) { L.push(`Flag: ${r.flag}`); L.push(''); }
       for (const [id, m] of Object.entries(r.mechanism || {})) L.push(`- Mechanism ${id}: ${m.rule}${m.rule === 'shown' ? ` by ${m.shownBy}'s read "${m.read}"` : ` by ${m.refutedBy}: ${m.run}`}.`);
       if (Object.keys(r.mechanism || {}).length) L.push('');

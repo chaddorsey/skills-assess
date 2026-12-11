@@ -1,0 +1,125 @@
+// Plan 030 EP (the owner's round-4 answer BR4-E-mechanism = port, "port: give evo's rows path the three intro rows and
+// the presenter, family-neutral"; docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in
+// docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json): the intro sequence's three rows for the COMMON rows
+// source (engine/external/rows-situations.ts), family-neutral. Flood raises the same rows inside its own situations
+// (flood-situations.ts FLOOD_INTRO_*_ROW and introAtClose, unchanged); this module raises them by the same shared rules
+// (evidence/intro-sequence.ts) for any curriculum on the rows path, given the family's run closes and its reader port.
+// Pure: no DOM, no clock; it reads only the record so far.
+//
+//  - R-intro-runs / R-intro-save at a run's CLOSE on the page (the family's close: on Evolution Readiness the facts
+//    fold's, a pause or a completion, as R-er-card's trigger): introNudgeAtClose over the page's closed runs (each run
+//    counted once, however often it is paused and resumed), its saves, its save nudges, and whether the closing run
+//    supports a TRUE sign of a row of the page (the reader port, INTRO_SAVE_COUNTS). R-intro-runs points at the
+//    family's Start (`startAnchor`), R-intro-save at the page anchor `page:save-run`.
+//  - R-intro-triad at a `saved` entry for a run of the page, at a page entry, and at a later close, while the page's
+//    triad is owed and a save of the page exists; the presenter chooses the row at delivery (selectIntroTriad).
+//  - Once per raising entry, as flood's.
+// The rows are flood's row records (FLOOD_INTRO_*_ROW): the common scheduler reads their priority, card and dropWhen
+// from flood-situations.ts `rowOf`, and applies the owner's budget rulings to them exactly as on flood (IT-budget,
+// IF-budget, BR3-budget).
+import type { EvidenceEntry, IntroTriadRow } from "@hazbot/contracts";
+import {
+  INTRO_SAVE_ANCHOR,
+  INTRO_SAVE_COUNTS,
+  introNudgeAtClose,
+  introRowsOn,
+  introShown,
+  introTriadAnswered,
+  savedFrom,
+  saveNudgesOn,
+  settledSigns,
+  type IntroReader,
+} from "../../evidence/intro-sequence";
+import { FLOOD_INTRO_RUNS_ROW, FLOOD_INTRO_SAVE_ROW, FLOOD_INTRO_TRIAD_ROW, type FloodCandidate, type FloodSituationRow } from "./flood-situations";
+
+export interface IntroRowsOptions {
+  // The curriculum's intro rows that may be posed (introEligibleRows), its page list and page -> activity.
+  readonly rows: readonly IntroTriadRow[];
+  readonly pageOrder: readonly string[];
+  readonly questionPages?: Readonly<Record<string, string>>;
+  readonly reader: IntroReader;
+  readonly faded?: (entries: readonly EvidenceEntry[]) => boolean;
+  // The family's Start anchor (Evolution Readiness: "play", the anchor R-er-first-run points at).
+  readonly startAnchor: string;
+}
+
+// A run closing at an entry: its page, its start, and a key naming the run (to count each run once).
+export interface IntroClose {
+  readonly page: string;
+  readonly startedSeq: number;
+  readonly run: string;
+}
+
+export interface IntroRaiser {
+  // The intro candidates entry `e` raises, given the runs it closes and whether it enters a page.
+  observe(e: EvidenceEntry, o: { readonly closes: readonly IntroClose[]; readonly pageEntered: boolean; readonly page: string | null }): FloodCandidate[];
+  // Plan 030 BR2 (the owner: ordinary statement cards wait until the intro triad is answered), on the rows path: whether
+  // the intro sequence is live on page `p` (rows offered, not faded, no intro triad answered there).
+  live(p: string): boolean;
+}
+
+export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
+  const seen: EvidenceEntry[] = [];
+  const closedRuns = new Map<string, Set<string>>();
+  const once = new Set<string>();
+  const rowsOn = (p: string) => introRowsOn(o.rows, p, o.pageOrder, o.questionPages);
+  const faded = () => o.faded?.(seen) ?? false;
+  const done = (rows: readonly IntroTriadRow[]) => introShown(seen, rows).size > 0 || faded();
+  const make = (row: FloodSituationRow, e: EvidenceEntry, p: string, extra: Partial<FloodCandidate> = {}): FloodCandidate => ({
+    row: row.id,
+    situation: row.situation,
+    folded: null,
+    move: row.move,
+    claim: null,
+    page: p,
+    triggerSeq: e.seq,
+    at: e.at,
+    card: row.card,
+    check: "reach",
+    moment: null,
+    points: [],
+    signPair: null,
+    ...extra,
+  });
+  const add = (out: FloodCandidate[], c: FloodCandidate) => {
+    const k = `${c.row}|${c.triggerSeq}`;
+    if (once.has(k)) return;
+    once.add(k);
+    out.push(c);
+  };
+  const triad = (e: EvidenceEntry, p: string, out: FloodCandidate[]) => {
+    const rows = rowsOn(p);
+    if (rows.length === 0 || done(rows) || savedFrom(seen, p).length === 0) return;
+    add(out, make(FLOOD_INTRO_TRIAD_ROW, e, p, { triad: rows[0]!.id }));
+  };
+  return {
+    observe(e, x) {
+      seen.push(e);
+      const out: FloodCandidate[] = [];
+      for (const c of x.closes) {
+        const rows = rowsOn(c.page);
+        if (rows.length === 0) continue;
+        const runs = closedRuns.get(c.page) ?? closedRuns.set(c.page, new Set()).get(c.page)!;
+        runs.add(c.run);
+        const saved = savedFrom(seen, c.page).length;
+        const nudge = introNudgeAtClose({
+          closed: runs.size,
+          saved,
+          done: done(rows),
+          saveNudges: saveNudgesOn(seen, c.page),
+          supports: settledSigns(rows, o.reader(seen, c.page, c.startedSeq, null), INTRO_SAVE_COUNTS).length > 0,
+        });
+        if (nudge === "R-intro-save") add(out, make(FLOOD_INTRO_SAVE_ROW, e, c.page, { points: [INTRO_SAVE_ANCHOR] }));
+        else if (nudge === "R-intro-runs") add(out, make(FLOOD_INTRO_RUNS_ROW, e, c.page, { points: [o.startAnchor] }));
+        if (!done(rows) && saved > 0) triad(e, c.page, out);
+      }
+      const p = x.page;
+      if (p !== null && ((e.kind === "saved" && e.page === p && e.frame === undefined) || x.pageEntered)) triad(e, p, out);
+      return out;
+    },
+    live(p) {
+      const rows = rowsOn(p);
+      return rows.length > 0 && !faded() && !introTriadAnswered(seen, rows);
+    },
+  };
+}

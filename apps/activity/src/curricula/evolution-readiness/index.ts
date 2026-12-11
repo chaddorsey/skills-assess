@@ -65,6 +65,7 @@ import {
   EVO_SIGN_WORDINGS,
   EVO_STARTER_WORDS,
   EVO_TRIADS,
+  INTRO_TRIADS,
   type Curriculum,
   type CurriculumDraft,
   type CurriculumQuestions,
@@ -197,6 +198,9 @@ export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: Er
   // K10 (EC9, decision D5): the situations table, PROPOSED (in `drafts`): flood's parameters and the row R-er-card,
   // read by engine/external/er-situations-reader.ts (registered in engine/external/situation-readers.ts).
   situations: { defaults: ER_SCAFFOLD_DEFAULTS, rows: ER_SITUATION_ROWS },
+  // Plan 030 EP (the owner's round-4 BR4-E-mechanism = port; BR4-E-IE-* = candidate): K18, evo's intro rows (IE-1 on a1p3;
+  // IE-2 and IE-3 on a1p4), all CANDIDATE: posed only with intro=1 (in no defaults profile), never approved here.
+  introTriads: INTRO_TRIADS.filter((r) => r.curriculum === ER_CURRICULUM_ID),
   // K11 (plan 028, unit OP; was absent): contracts' EVO_OPENING (page a1p3; its captions and questions are the owner's,
   // approved 2026-12-10). Not in `drafts`: features/opening.ts reads no curriculum's `drafts`, and nothing here is a draft.
   opening: EVO_OPENING,

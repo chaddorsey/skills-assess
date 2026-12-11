@@ -438,6 +438,102 @@
         }
       ],
       "statementsScope": "intro-only"
+    },
+    "evolution-readiness-000": {
+      "rows": [
+        {
+          "id": "IE-1",
+          "activity": "a1",
+          "signs": [
+            "ST-E-001",
+            "ST-E-002",
+            "ST-E-004"
+          ],
+          "status": "CANDIDATE",
+          "candidate": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "BR4-E-IE-a1p3 = candidate (label \"candidate: keep as a candidate until its reader exists\") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section \"The owner's round-4 answers\". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved."
+          },
+          "why": "Plan 030 BR4 (docs/completion/030-BR4-rows.json, BR4-E-IE-a1p3), for a1p3 (\"Growing healthy plants\": one seed packet, five boxes of different light): two true statements and one false, the same three as the approved dispute triad TR-E-01. One run that plants the packet in several boxes settles each: flowers in one box and not in another (ST-E-001), alive in one box and dying in another (ST-E-002), a grown plant alive without flowers (ST-E-004 discounted)."
+        },
+        {
+          "id": "IE-2",
+          "activity": "a1",
+          "signs": [
+            "ST-E-005",
+            "ST-E-006",
+            "ST-E-007"
+          ],
+          "status": "CANDIDATE",
+          "candidate": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "BR4-E-IE-a1p4-A = candidate (label \"candidate\") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section \"The owner's round-4 answers\". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved."
+          },
+          "why": "Plan 030 BR4 (BR4-E-IE-a1p4-A), for a1p4 (\"Flower box challenge\": three packets of leaf size 1, 5 and 9): the same three as the approved dispute triad TR-E-03. One run with the packets planted across the boxes settles each: two kinds flowering in different boxes (ST-E-005), the bigger-leaf kind flowering in the darker box (ST-E-006), the big-leaf plants doing worse in the brightest box than in the darkest (ST-E-007 discounted)."
+        },
+        {
+          "id": "IE-3",
+          "activity": "a1",
+          "signs": [
+            "ST-E-001",
+            "ST-E-005",
+            "ST-E-008"
+          ],
+          "status": "CANDIDATE",
+          "candidate": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "BR4-E-IE-a1p4-B = candidate (label \"candidate\") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section \"The owner's round-4 answers\". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved."
+          },
+          "why": "Plan 030 BR4 (BR4-E-IE-a1p4-B), for a1p4: two true statements and one false; ST-E-001 is also on a1p3. One run with the packets planted across the boxes settles each: a kind flowering in one box and not in another (ST-E-001), two kinds flowering in different boxes (ST-E-005), a plant doing worse in a brighter box than in a darker one (ST-E-008 discounted)."
+        }
+      ],
+      "surfaces": {
+        "ST-E-001": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"which plants in which box have flowers at the end of the run\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        },
+        "ST-E-002": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"which plants of one seed packet live, and in which boxes\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        },
+        "ST-E-004": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"plants that are alive but have no flowers, and the box each is in\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        },
+        "ST-E-005": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"which seed packet's plants flower in which box\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        },
+        "ST-E-006": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"in which light each leaf size makes flowers\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        },
+        "ST-E-007": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"how the big-leaf plants do in the brightest box against the darkest\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        },
+        "ST-E-008": {
+          "shows": [
+            "field"
+          ],
+          "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"a plant in the brightest or wettest box that does worse than in a darker or drier one\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        }
+      }
     }
   }
 }

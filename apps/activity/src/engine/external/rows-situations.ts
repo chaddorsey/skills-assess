@@ -25,8 +25,9 @@
 //    actions go through the single gate as source `rules` at once, each later step after its wait. No support (as a
 //    pointing move of flood's). The gate records each `action-dispatched` or its own `action-rejected`.
 import { ACTION_SPECS, PROPOSAL_REJECTIONS, type Action, type ActionRequest, type EvidenceDraft, type EvidenceEntry, type MenuPick, type ProposalRejection, type RejectionCode } from "@hazbot/contracts";
-import { createFloodScheduler, type FloodDecision } from "./flood-scheduler";
-import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
+import { createFloodScheduler, introCardWaits, type FloodDecision } from "./flood-scheduler";
+import { isFloodStudentAct, isIntroRow, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
+import { createIntroRaiser, type IntroClose, type IntroRowsOptions } from "./intro-situations";
 import type { FloodTriggerFired } from "./flood-triggers";
 import { recordable } from "./propose";
 
@@ -53,6 +54,20 @@ export interface SituationsReader {
   check(entries: readonly EvidenceEntry[], c: FloodCandidate, plan: RowsPlan): RowsPickCheck;
   // Why the candidate is stale now (the student did it first), or null.
   stale?(entries: readonly EvidenceEntry[], c: FloodCandidate): string | null;
+  // Plan 030 EP: the family's run CLOSES, entry by entry (page, start, a key naming the run), for the intro rows
+  // (./intro-situations.ts). Absent: the intro rows are never raised on this face.
+  introCloses?(): { observe(e: EvidenceEntry): readonly IntroClose[] };
+}
+
+// Plan 030 EP (the owner's round-4 BR4-E-mechanism = port): the intro sequence on the rows path, only with intro=1
+// (features/engine.ts). `situations`: the rows, page list, reader port, fade and Start anchor; `holds`: the face's
+// ordinary statement rows, which are not raised while the sequence is live on their page (BR2) and wait while an intro
+// triad's signs are on the screen (R4-card-over-signs = wait); `present`: the page's intro presenter
+// (features/intro-sequence.ts createIntroPresenter, family-neutral).
+export interface RowsIntro {
+  readonly situations: IntroRowsOptions;
+  readonly holds: ReadonlySet<string>;
+  present(row: "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey: string, point?: string): boolean;
 }
 
 export interface RowsCardPoser {
@@ -75,6 +90,8 @@ export interface RowsSituationsOptions {
   dispatch(request: ActionRequest): unknown;
   schedule(fn: () => void, ms: number): () => void;
   now(): number;
+  // Plan 030 EP: the intro sequence (intro=1). Absent: exactly as before.
+  readonly intro?: RowsIntro;
 }
 
 export type RowsCarryResult = { readonly ok: true; readonly form: "card" | "actions"; readonly supportSeq: number | null } | { readonly ok: false; readonly code: string; readonly reason: string };
@@ -103,7 +120,11 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
   const { record, reader } = opts;
   const triggers = reader.triggers();
   const situations = reader.candidates();
-  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows });
+  // Plan 030 EP: the record so far (the intro holds read it) and the intro raiser, only with the intro option.
+  const seenAll: EvidenceEntry[] = [];
+  const intro = opts.intro !== undefined && reader.introCloses !== undefined ? { o: opts.intro, raiser: createIntroRaiser(opts.intro.situations), closes: reader.introCloses() } : null;
+  let introPage: string | null = null;
+  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(intro !== null ? { waitsFor: introCardWaits(intro.o.situations, () => seenAll, intro.o.holds) } : {}) });
   const log: RowsSourceDecision[] = [];
   const results = new Map<string, RowsCarryResult>();
   // Supports awaiting their uptake: support seq -> the posing's seq.
@@ -132,6 +153,11 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
   const proposalOf = (plan: RowsPlan): unknown =>
     plan.kind === "card" ? { pick: plan.pick, intent: plan.intent } : { pick: plan.pick, actions: plan.steps.flatMap((s) => s.actions) };
   const carryOne = (c: FloodCandidate, decisionKey: string): RowsCarryResult => {
+    // Plan 030 EP: an intro row is the page's intro presenter's to carry (as on flood: flood-situations-source.ts).
+    if (isIntroRow(c.row)) {
+      const ok = intro !== null && intro.o.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey, c.points[0]);
+      return ok ? { ok: true, form: c.card ? "card" : "actions", supportSeq: null } : { ok: false, code: "intro-refused", reason: "intro-refused: the intro presenter could not show it now" };
+    }
     const entries = record.entries();
     const plan = reader.plan(c);
     const refuse = (code: ProposalRejection, reason: string): RowsCarryResult => {
@@ -194,8 +220,16 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
     result: results.get(d.decisionKey) ?? null,
   });
   const observe = (e: EvidenceEntry) => {
+    seenAll.push(e);
     const fired = triggers.readAll(e);
-    const candidates = situations.observe(e);
+    let candidates = situations.observe(e);
+    if (intro !== null) {
+      const entered = fired.find((f) => f.trigger === "page-entered");
+      if (entered !== undefined && "page" in entered) introPage = entered.page as string;
+      const raised = intro.raiser.observe(e, { closes: intro.closes.observe(e), pageEntered: entered !== undefined, page: e.rung ?? introPage });
+      // BR2 on this path: no ordinary statement card while the intro sequence is live on its page.
+      candidates = [...candidates.filter((c) => !(intro.o.holds.has(c.row as string) && intro.raiser.live(c.page))), ...raised];
+    }
     const { decisions, reoffer } = scheduler.observe(e, fired, [], candidates);
     for (const d of decisions) log.push(logged(d));
     // Held cards (D8 heldToNextEntry) come back at the page's next entry, raised again at that entry.

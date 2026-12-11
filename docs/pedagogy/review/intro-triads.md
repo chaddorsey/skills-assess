@@ -134,3 +134,59 @@ Flag: a2p1 prescribes no storm: at the simulation's load values (medium rain, a 
 - Intro-only condition ST-F-009 (IT15): hold []. The owner, 2026-12-11, R3-effect = intro-only (docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Owner's answers on round 3's results"): "Lift only for intro triads on pages 1-2". For this row only, in the intro checks (IT13), the intro selection and what the intro sequence counts as "this saved run shows this statement", this statement's G3 hold (storm-length short, docs/pedagogy/store/authored/reveal-flood.json, restored by plan 030 round 4) is replaced by the hold given here. reveal-flood.json is unchanged: the ordinary statement card, R-triad, reach, tiers and the produced/attested readings keep reading it. The reader's own seen-enough condition is NOT loosened: C still requires flooding at or after the run's own rain-stop hour.
 
 Check: IT1 to IT15 pass.
+
+## evolution-readiness-000
+
+### IE-1 (activity a1; posed on a1p3) CANDIDATE (posable with intro=1), NOT APPROVED
+
+Offered in full on: a1p3. Achievable (IT13) on: a1p3.
+
+- a1p3: the one run: .
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |
+|---|---|---|---|---|---|---|
+| 1 | ST-E-001 | A plant needs the right amount of light to make flowers. | TRUE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+| 2 | ST-E-002 | The same kind of seed can grow well in one box and die in another. | TRUE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+| 3 | ST-E-004 | A plant that stays alive in a box will make flowers there. | FALSE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+
+Why: Plan 030 BR4 (docs/completion/030-BR4-rows.json, BR4-E-IE-a1p3), for a1p3 ("Growing healthy plants": one seed packet, five boxes of different light): two true statements and one false, the same three as the approved dispute triad TR-E-01. One run that plants the packet in several boxes settles each: flowers in one box and not in another (ST-E-001), alive in one box and dying in another (ST-E-002), a grown plant alive without flowers (ST-E-004 discounted).
+
+Candidate: 2026-12-11, the owner: BR4-E-IE-a1p3 = candidate (label "candidate: keep as a candidate until its reader exists") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "The owner's round-4 answers". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved.
+
+Check: IT1 to IT15 pass.
+
+### IE-2 (activity a1; posed on a1p4) CANDIDATE (posable with intro=1), NOT APPROVED
+
+Offered in full on: a1p4. Achievable (IT13) on: a1p4.
+
+- a1p4: the one run: .
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |
+|---|---|---|---|---|---|---|
+| 1 | ST-E-005 | Different kinds of seed grow best in different boxes. | TRUE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+| 2 | ST-E-006 | The bigger a plant's leaves, the less light it needs to make flowers. | TRUE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+| 3 | ST-E-007 | The plant with the biggest leaves grows best in every place. | FALSE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+
+Why: Plan 030 BR4 (BR4-E-IE-a1p4-A), for a1p4 ("Flower box challenge": three packets of leaf size 1, 5 and 9): the same three as the approved dispute triad TR-E-03. One run with the packets planted across the boxes settles each: two kinds flowering in different boxes (ST-E-005), the bigger-leaf kind flowering in the darker box (ST-E-006), the big-leaf plants doing worse in the brightest box than in the darkest (ST-E-007 discounted).
+
+Candidate: 2026-12-11, the owner: BR4-E-IE-a1p4-A = candidate (label "candidate") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "The owner's round-4 answers". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved.
+
+Check: IT1 to IT15 pass.
+
+### IE-3 (activity a1; posed on a1p4) CANDIDATE (posable with intro=1), NOT APPROVED
+
+Offered in full on: a1p4. Achievable (IT13) on: a1p4.
+
+- a1p4: the one run: .
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |
+|---|---|---|---|---|---|---|
+| 1 | ST-E-001 | A plant needs the right amount of light to make flowers. | TRUE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+| 2 | ST-E-005 | Different kinds of seed grow best in different boxes. | TRUE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+| 3 | ST-E-008 | The more light or water a plant gets, the better it grows. | FALSE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
+
+Why: Plan 030 BR4 (BR4-E-IE-a1p4-B), for a1p4: two true statements and one false; ST-E-001 is also on a1p3. One run with the packets planted across the boxes settles each: a kind flowering in one box and not in another (ST-E-001), two kinds flowering in different boxes (ST-E-005), a plant doing worse in a brighter box than in a darker one (ST-E-008 discounted).
+
+Candidate: 2026-12-11, the owner: BR4-E-IE-a1p4-B = candidate (label "candidate") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "The owner's round-4 answers". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved.
+
+Check: IT1 to IT15 pass.

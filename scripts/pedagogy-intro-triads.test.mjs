@@ -71,7 +71,8 @@ test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and
   // weak triad"); IF-5 to IF-8 are PROPOSED.
   // Plan 030, "Owner's answers on round 4" (named edit; was IF-5 to IF-8 PROPOSED): the four are APPROVED.
   assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'WITHDRAWN'], ['IF-5', 'APPROVED'], ['IF-6', 'APPROVED'], ['IF-7', 'APPROVED'], ['IF-8', 'APPROVED']]);
-  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8']);
+  // Plan 030 EP (named edit; was the four flood ids only): flood's live rows, then Evolution Readiness's three candidates.
+  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8', 'IE-1', 'IE-2', 'IE-3']);
 });
 
 test('U3: IF-2 on a1, as B5 placed it, fails IT5 (ST-F-033 is offered only in part on a1p7)', () => {
@@ -163,7 +164,28 @@ test('round 4: the four rows (APPROVED by the owner, round 4) pass IT1-IT16 on H
     ['IF-7', ['ST-FI-001', 'ST-FI-003', 'ST-F-032'], ['a1p7']],
     ['IF-8', ['ST-FI-005', 'ST-F-009', 'ST-FI-002'], ['a2p1']],
   ]);
-  assert.deepEqual(introTableRows(doc).map((r) => r.truths), [[true, true, false], [true, false, true], [true, true, true], [true, false, true]]);
+  // Plan 030 EP (named edit; was over every row): flood's rows' truths.
+  assert.deepEqual(introTableRows(doc).filter((r) => r.curriculum === F).map((r) => r.truths), [[true, true, false], [true, false, true], [true, true, true], [true, false, true]]);
+});
+
+// Plan 030 EP (the owner's round-4 BR4-E-IE-* = candidate, BR4-E-reader = fund, BR4-E-scope = confirm): Evolution
+// Readiness's three candidate rows pass IT1-IT15 now that their readers exist; IE-1 on a1p3, IE-2 and IE-3 on a1p4 (each
+// intro-scope page poses its own); without the readers (IT6) and without the candidate record they fail.
+test('EP: evo candidates IE-1 (a1p3), IE-2 and IE-3 (a1p4) pass on HEAD data; IT6 and the candidate record are checked', () => {
+  const doc = authored4();
+  const E = 'evolution-readiness-000';
+  const ctxE = loadIntroContext(E);
+  const rows = doc.curricula[E].rows;
+  assert.deepEqual(checkIntroRows(E, rows, ctxE), []);
+  assert.deepEqual(rows.map((r) => [r.id, r.status, r.signs, scopedPagesOf(r, ctxE)]), [
+    ['IE-1', 'CANDIDATE', ['ST-E-001', 'ST-E-002', 'ST-E-004'], ['a1p3']],
+    ['IE-2', 'CANDIDATE', ['ST-E-005', 'ST-E-006', 'ST-E-007'], ['a1p4']],
+    ['IE-3', 'CANDIDATE', ['ST-E-001', 'ST-E-005', 'ST-E-008'], ['a1p4']],
+  ]);
+  const noReaders = { ...ctxE, readers: { ...ctxE.readers, 'evolution-readiness': { computable: new Set(), approximate: new Set() } } };
+  assert.ok(checkIntroRows(E, rows, noReaders).some((x) => x.includes('IT6')));
+  const { candidate: _c, ...bare } = rows[0];
+  assert.ok(checkIntroRows(E, [bare], ctxE).some((x) => x.includes('candidate: { date, by, how }')));
 });
 
 test('round 4, IT15: a row naming ST-F-009 passes IT13 on a1p7 only with its intro-only condition', () => {
