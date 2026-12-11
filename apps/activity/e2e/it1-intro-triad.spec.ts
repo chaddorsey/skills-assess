@@ -25,7 +25,11 @@
 //    all PROPOSED; ROW is the top-ranked, IF-5 (ST-FI-001 / ST-FI-003 / ST-F-009: two intro-only statements approved by
 //    the owner as Q2-M1 and Q2-G1, and ST-F-009 under its intro-only condition). The selection's target is ST-FI-001,
 //    the first true sign the saved Long-storm run settles, so the pick is sign 1 (index 0), and the card opens on it.
-// Pictures to docs/completion/029-IT1-shots/.
+// Plan 029 BR (docs/completion/029-BR.md), the FIRST browser run of this spec: pictures now go to
+// docs/completion/029-BR-shots/ (was 029-IT1-shots/, never written), one per moment a teacher would see; the walk waits
+// for each point to be DELIVERED before its picture (was: the save made at once, so the save point was only ever
+// suppressed); the card is answered citing the saved run; an intro-off case and an evo refusal case are added. Edits
+// for what the run showed are named where they are made.
 import { mkdirSync } from "node:fs";
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -38,7 +42,16 @@ const RUN_MS = 1_800_000;
 // Round 4: flood's top-ranked row IF-5; APPROVED by the owner ("Owner's answers on round 4"), so drafts=1 is no longer needed (kept: harmless).
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
-const SHOTS = new URL("../../../docs/completion/029-IT1-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/029-BR-shots/", import.meta.url);
+const shot = async (page: Page, name: string) => {
+  mkdirSync(SHOTS, { recursive: true });
+  await page.screenshot({ path: new URL(name, SHOTS).pathname });
+};
+const pointsSince = async (page: Page, seq: number): Promise<string[]> =>
+  (await record(page)).filter((e) => e.seq > seq && e.kind === "action-dispatched" && e.action.type === "pointAt").map((e) => e.action.target.id);
+const actionsSince = async (page: Page, seq: number): Promise<string[]> =>
+  (await record(page)).filter((e) => e.seq > seq && e.kind === "action-dispatched").map((e) => `${e.action.type}${e.action.target?.id ? ` ${e.action.target.id}` : ""}${e.action.text ? ` "${e.action.text}"` : ""}`);
+const note = (label: string, v: unknown) => console.log(`IT1-BR ${label} ${JSON.stringify(v)}`);
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -130,28 +143,42 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
   expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual(ROWS);
 
-  // 1. Run 1 (long storm): R-intro-runs is decided (delivered, or suppressed by the run's budget).
-  await runToEnd(page, sim, "Long");
+  // 1. Run 1 (long storm): R-intro-runs is decided (delivered, or suppressed by the run's budget). BR: when delivered,
+  // the picture of Hazbot's point (at Start, or at the prescribed setting after a dry run).
+  const run1 = await runToEnd(page, sim, "Long");
   await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-runs:\d+ (delivered|suppressed)/.test(d)), { timeout: 120_000, intervals: [1000] }).toBe(true);
+  note("after run 1 decisions", (await decisions(page)).filter((d) => d.startsWith("R-")));
+  note("after run 1 points", await pointsSince(page, run1.seq));
+  await page.waitForTimeout(2500);
+  await shot(page, "01-run1-point.png");
 
   // 2. Run 2 (a1p7's run again, a long storm; it shows ST-FI-001 and ST-FI-003, the row's true signs): R-intro-save raised,
-  // pointing at page:save-run.
+  // pointing at page:save-run. BR: wait for it to be DELIVERED, with saving still possible, and take its picture.
   const run2 = await runToEnd(page, sim, "Long");
-  // 3. The student saves run 2 at once.
   const save = page.getByTestId("saved-runs-save-run");
-  await expect(save).toBeEnabled({ timeout: 60_000 });
+  await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-save:\d+ delivered/.test(d)), { timeout: 120_000, intervals: [500] }).toBe(true);
+  await expect(save).toBeEnabled();
+  await page.waitForTimeout(2000);
+  note("save point: points since run 2", await pointsSince(page, run2.seq));
+  note("save point: save button box", await save.boundingBox());
+  await shot(page, "02-save-point.png");
+  // 3. The student saves run 2.
   await clickCentre(page, save);
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "saved" && e.startedSeq === run2.seq), { timeout: 60_000 }).toBe(true);
   const saved = (await record(page)).find((e) => e.kind === "saved" && e.startedSeq === run2.seq)!;
-  await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-save:\d+ suppressed: did it unaided first \(a save\)$/.test(d)), { timeout: 60_000 }).toBe(true);
 
   // 4. The quiet moment: ONE showSigns with the row's ideas; its support names the saved item.
   await expect.poll(() => showSigns(page), { timeout: 120_000, intervals: [1000] }).toEqual([ROW.signs]);
   const support = (await record(page)).find((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))!;
   expect(support.decisionKey).toBe(`intro:${ROW.id}:${saved.item}`);
-  mkdirSync(SHOTS, { recursive: true });
-  await page.waitForTimeout(1500);
-  await page.screenshot({ path: new URL("01-intro-signs.png", SHOTS).pathname });
+  await page.waitForTimeout(2500);
+  // BR: the signs' fit as the page laid them out (family.ts signLayouts: px, cols, rows, overflow), ST-FI-001 included.
+  const layouts = await page.evaluate(() => (window as any).__hazbot.family.signLayouts?.() ?? null);
+  note("sign layouts", layouts);
+  await shot(page, "03-intro-signs.png");
+  const simBox = await page.locator(SIM).boundingBox();
+  if (simBox) await page.screenshot({ path: new URL("03b-intro-signs-sim.png", SHOTS).pathname, clip: simBox });
+  expect(layouts === null ? [] : (layouts as any[]).filter((l) => l !== null && (l.overflow || l.px < 14))).toEqual([]);
 
   // The pick of the row's target (ST-FI-001, sign 1, an intro-only statement) opens its card; nothing judges the reply.
   await page.waitForFunction((i) => !!(window as any).__hazbot.family.hitAreas()?.[i], ROW.pick, { timeout: 120_000 });
@@ -160,8 +187,57 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
     return { x: r.x + r.w / 2, y: r.y + r.h / 2 };
   }, ROW.pick);
   await page.mouse.click(centre.x, centre.y);
-  await expect(page.getByTestId("statement-card")).toBeVisible({ timeout: 60_000 });
-  await page.screenshot({ path: new URL("02-intro-card.png", SHOTS).pathname });
+  const card = page.getByTestId("statement-card");
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(1000);
+  await shot(page, "04-intro-card.png");
   expect((await record(page)).filter((e) => e.kind === "statement" && e.response === null).at(-1)).toMatchObject({ statementId: ROW.target, supportSeq: support.seq });
+
+  // 5. BR: the student agrees and cites the saved run (run 2) through the card's run picker; nothing judges the answer.
+  await card.getByTestId("statement-agree").click();
+  const picker = card.getByTestId("statement-run");
+  await expect(picker).toBeVisible({ timeout: 30_000 });
+  const options = await picker.locator("option").evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent ?? ""]));
+  note("run picker options", options);
+  await picker.selectOption(options.filter(([v]) => v !== "").at(-1)![0]!);
+  await card.getByTestId("statement-use-run").click();
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.statementId === ROW.target && e.response === "agree").length, { timeout: 30_000 }).toBeGreaterThan(0);
+  const answer = (await record(page)).filter((e) => e.kind === "statement" && e.statementId === ROW.target && e.response === "agree").at(-1)!;
+  note("answer entry", answer);
+  await page.waitForTimeout(15_000);
+  note("actions after the answer", await actionsSince(page, answer.seq));
+  await shot(page, "05-intro-card-answered.png");
   expect(errors).toEqual([]);
+});
+
+// BR: with intro off (flood's profile, no intro=1) none of the sequence happens on a1p7: after two Long runs no R-intro
+// decision, no point at the save button, no intro signs.
+test("it1 a1p7 with intro off: two runs, nothing of the intro sequence", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 2 * RUN_MS + 120_000);
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on");
+  const sim = page.frameLocator(SIM);
+  await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
+  await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  const deck = page.getByTestId("context");
+  if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+    await page.getByTestId("context-start").click();
+    await expect(deck).toHaveCount(0);
+  }
+  expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();
+  await runToEnd(page, sim, "Long");
+  await runToEnd(page, sim, "Long");
+  await page.waitForTimeout(30_000);
+  expect((await decisions(page)).filter((d) => d.startsWith("R-intro"))).toEqual([]);
+  expect(await pointsSince(page, 0)).not.toContain("page:save-run");
+  expect((await showSigns(page)).filter((s) => s.some((id) => id.startsWith("ST-FI-")))).toEqual([]);
+  await shot(page, "06-intro-off-a1p7.png");
+});
+
+// BR: Evolution Readiness (on its real curriculum since the merge of main) has no intro rows: intro=1 is refused, stated.
+test("it1 evo a1p3: intro=1 is refused with a stated reason", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 60_000);
+  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&intro=1");
+  await page.waitForFunction(() => typeof (window as any).__hazbot?.introRefused === "string", undefined, { timeout: LOAD_MS, polling: 1000 });
+  expect(await page.evaluate(() => (window as any).__hazbot.introRefused)).toMatch(/^intro=1 is refused: the curriculum "evolution-readiness[^"]*" has no intro triads \(K18\)/);
+  expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();
 });

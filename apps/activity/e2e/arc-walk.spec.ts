@@ -14,7 +14,11 @@
 // nothing of the intro sequence, and after an answered statement is shown again by a later run and re-answered, the
 // wordless point at "Test this" (page:test-this); the student adapts it, then two more answered statements unprompted;
 // page 4 (a3p4) a dry run (the early trigger) -> the point at the words box (page:words); page 5 (a4p5) the same by page.
-// Pictures to docs/completion/029-C-shots/.
+// Plan 029 BR (docs/completion/029-BR.md), the FIRST browser run of this spec: pictures go to docs/completion/029-BR-shots/
+// (was 029-C-shots/, never written); at each point the spec also asserts that its control is VISIBLE ("Test this", the
+// words box) and logs the record's points and decisions (`ARC-BR` lines); page 3 answers the card after each run until
+// the adapt point comes (at most four runs; was exactly two, an assumption); an intro-off case is added. Edits for what
+// the run showed are named where they are made.
 import { mkdirSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -24,7 +28,8 @@ const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 600_000;
 const RUN_MS = 1_800_000;
 const IF5 = ["ST-FI-001", "ST-FI-003", "ST-F-009"];
-const SHOTS = new URL("../../../docs/completion/029-C-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/029-BR-shots/", import.meta.url);
+const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 const url = (p: string) => `/?sim=flooding-model&page=${p}&defaults=on&intro=1`;
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
@@ -126,16 +131,24 @@ test("arc: page 1 intro triad; page 3 the adapt point; page 4 the early author p
   await page.waitForTimeout(30_000);
   expect((await decisions(page)).filter((d) => /^R-(adapt|author):/.test(d))).toEqual([]);
 
-  // ---- Page 3, a2p6: the card of run 1 answered citing it; run 2 shows it again; re-answered -> the point at "Test this".
+  // ---- Page 3, a2p6: an answered statement shown again by a later run and re-answered -> the point at "Test this".
+  // BR: after each run, answer the card on screen (if its Agree is enabled), up to four runs, until the point comes.
   sim = await nextPage(page, "a2p6");
   const enter3 = await lastSeq(page);
-  await runToEnd(page, sim, "Heavy", "Long");
-  await agreeCitingLatest(page);
-  await runToEnd(page, sim, "Heavy", "Long");
-  await agreeCitingLatest(page);
+  for (let k = 0; k < 4 && !(await pointsSince(page, enter3)).includes("page:test-this"); k++) {
+    await runToEnd(page, sim, "Heavy", "Long");
+    await page.waitForTimeout(8_000);
+    const agree = page.getByTestId("statement-card").getByTestId("statement-agree");
+    if ((await agree.isVisible().catch(() => false)) && (await agree.isEnabled().catch(() => false))) await agreeCitingLatest(page);
+    await page.waitForTimeout(8_000);
+    note(`page 3 after run ${k + 1}: decisions`, (await decisions(page)).filter((d) => /^R-(card|revisit|adapt|triad|intro)/.test(d)));
+    note(`page 3 after run ${k + 1}: points`, await pointsSince(page, enter3));
+  }
   await expect.poll(async () => pointsSince(page, enter3), { timeout: 120_000, intervals: [1000] }).toContain("page:test-this");
   expect((await decisions(page)).filter((d) => d.startsWith("R-intro") && Number(/^[^:]+:(\d+)/.exec(d)![1]) > enter3)).toEqual([]);
-  await page.screenshot({ path: new URL("01-adapt-point.png", SHOTS).pathname });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: new URL("10-adapt-point.png", SHOTS).pathname });
+  await expect(page.getByTestId("statement-test")).toBeVisible();
   await adaptOnCard(page, "Water spreads over the low land beside the river.");
   // Two more statements answered and adapted with no point (unprompted): the cards of a third run, if posed.
   for (let k = 0; k < 2; k++) {
@@ -151,12 +164,31 @@ test("arc: page 1 intro triad; page 3 the adapt point; page 4 the early author p
   const enter4 = await lastSeq(page);
   await runToEnd(page, sim, "Medium", "Short");
   await expect.poll(async () => pointsSince(page, enter4), { timeout: 120_000, intervals: [1000] }).toContain("page:words");
-  await page.screenshot({ path: new URL("02-author-point-early.png", SHOTS).pathname });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: new URL("11-author-point-early.png", SHOTS).pathname });
+  await expect(page.getByTestId("flood-words")).toBeVisible();
 
   // ---- Page 5, a4p5: the author point by page.
   sim = await nextPage(page, "a4p5");
   const enter5 = await lastSeq(page);
   await runToEnd(page, sim, "Medium", "Short");
   await expect.poll(async () => pointsSince(page, enter5), { timeout: 120_000, intervals: [1000] }).toContain("page:words");
-  await page.screenshot({ path: new URL("03-author-point.png", SHOTS).pathname });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: new URL("12-author-point.png", SHOTS).pathname });
+  await expect(page.getByTestId("flood-words")).toBeVisible();
+});
+
+// BR: with intro off, a dry run on a4p5 (a stage-3 page) brings no point at the words box and no arc decision.
+test("arc off: a4p5 without intro=1, a dry run: no R-author, no point at the words box", async ({ page }) => {
+  test.setTimeout(LOAD_MS + RUN_MS + 120_000);
+  mkdirSync(SHOTS, { recursive: true });
+  await page.goto(`/?sim=flooding-model&page=a4p5&defaults=on`);
+  const sim = await ready(page);
+  expect(await page.evaluate(() => (window as any).__hazbot.arc ?? null)).toBeNull();
+  const enter = await lastSeq(page).catch(() => 0);
+  await runToEnd(page, sim, "Medium", "Short");
+  await page.waitForTimeout(30_000);
+  expect((await decisions(page)).filter((d) => /^R-(adapt|author):/.test(d))).toEqual([]);
+  expect(await pointsSince(page, enter)).not.toContain("page:words");
+  await page.screenshot({ path: new URL("13-arc-off-a4p5.png", SHOTS).pathname });
 });

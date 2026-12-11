@@ -36,7 +36,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Page, TestInfo } from "@playwright/test";
 import { PNG } from "pngjs";
-import { ANY_ANCHOR_IDS, CBIO_ANCHORS, FLOOD_ANCHORS, FLOOD_BAR_ANCHORS, FLOOD_SIGN_WORDINGS, WILDFIRE_SIGN_WORDINGS } from "@hazbot/contracts";
+import { ANY_ANCHOR_IDS, CBIO_ANCHORS, FLOOD_ANCHORS, FLOOD_BAR_ANCHORS, FLOOD_SIGN_WORDINGS, INTRO_STATEMENTS, WILDFIRE_SIGN_WORDINGS } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
 import { signFits, tableMeasure, type SignMetrics } from "../src/features/sign-length";
 
@@ -263,7 +263,9 @@ test("the bank in the browser: the page lays every statement out as the Node che
         out[String(px)] = { adv, kern };
       }
       return out;
-    }, [...texts, ...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS)]);
+      // Plan 029 BR (docs/completion/029-BR.md; 029-R4.md "A browser capture run is owed"): + the intro-only statements
+      // (contracts INTRO_STATEMENTS, ST-FI-001..005), so their characters (ST-FI-001's capital "E") and pairs are captured.
+    }, [...texts, ...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS), ...INTRO_STATEMENTS.map((s) => s.words)]);
     const browser = await page.evaluate(() => navigator.userAgent);
     const written: SignMetrics = {
       provenance: {
@@ -276,6 +278,8 @@ test("the bank in the browser: the page lays every statement out as the Node che
         statements: bank.provenance.commit,
         // Plan 012 G13c: the sign wordings captured with the bank (their pairs are captured).
         signWordings: [...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS)],
+        // Plan 029 BR: the intro-only statements captured with them (src/features/intro-statement-length.test.ts reads it).
+        introStatements: INTRO_STATEMENTS.map((s) => s.words),
       },
       cellPx: Object.fromEntries(SIBLINGS.map((s, i) => [s, cellPx[i]!])),
       gap,

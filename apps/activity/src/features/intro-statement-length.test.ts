@@ -19,7 +19,8 @@ const SIBLINGS = ["chick", "crocodile", "rabbit"] as const;
 const sizes = Object.values(metrics.sizes);
 const capturedChar = (c: string): boolean => sizes.every((s) => s.adv[c] !== undefined);
 const capturedPairs = new Set<string>();
-for (const t of [...bank.statements.map((s) => s.text), ...((metrics.provenance.signWordings as string[] | undefined) ?? [])]) for (let i = 0; i + 1 < t.length; i++) capturedPairs.add(t.slice(i, i + 2));
+// Plan 029 BR: + the intro-only statements, captured since the BR browser run (provenance.introStatements; absent before).
+for (const t of [...bank.statements.map((s) => s.text), ...((metrics.provenance.signWordings as string[] | undefined) ?? []), ...((metrics.provenance.introStatements as string[] | undefined) ?? [])]) for (let i = 0; i + 1 < t.length; i++) capturedPairs.add(t.slice(i, i + 2));
 const uncapturedPairs = (t: string): string[] => {
   const out = new Set<string>();
   for (let i = 0; i + 1 < t.length; i++) {
