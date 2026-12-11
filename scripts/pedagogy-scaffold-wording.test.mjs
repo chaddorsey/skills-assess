@@ -233,7 +233,9 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   const by = Object.fromEntries(d.rows.map((r) => [r.id, r.status]));
   // Changed: owner 2026-12-07, plan 019 6e (W5-W-risk-words as three approved cards). Was: drafts ['W5-W-risk-words'],
   // approved 15.
-  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), []);
+  // Plan 019, unit AM1 (named edit; the plan's amendment "(the owner, 2026-12-11): the About this model modals"): one draft
+  // row added, W6-W-picture-alt, the alt text of the note's new picture (docs/completion/019-AM1.md). Was: [].
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), ['W6-W-picture-alt']);
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
   // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was 18): the three tray-label rows W5-W-<word>-label are added, approved.
   assert.equal(Object.values(by).filter((s) => s === 'approved').length, 21);
@@ -980,4 +982,27 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   mut((x) => { const r = at(x, 'W-SB-flip'); r.parts = ['a']; }, /W-SB-flip: a storyboard row is one line/);
   mut((x) => { const r = at(x, 'W-SB-flip'); r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
   mut((x) => { x.storyboard.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-SB-<name>/);
+});
+
+// Plan 028, unit LO (docs/completion/028-LO.md; the owner's O-prompts = yes): the real pages' prompts as evo framing rows
+// (the store's `framing`, placed by `framingPlaces`), checked by checkEvoFraming inside checkEvoTable.
+test('LO: the evo framing rows pass; every rule refuses its breach', () => {
+  const d = evoDoc();
+  assert.deepEqual(evoW.checkEvoFraming(d), []);
+  assert.equal(d.framing.length, 50);
+  assert.ok(d.framing.every((r) => r.status === 'draft' && r.approvedBy === undefined));
+  assert.deepEqual(d.framing.filter((r) => r.basis === 'paraphrase').map((r) => r.id), ['W-FR-E-a3p2-card', 'W-FR-E-a8p4-card', 'W-FR-E-a2p7-cap-carry', 'W-FR-E-a3p2-cap-carry']);
+  const ts = read(evoW.EVO_TS_OUT);
+  assert.ok(ts.includes('export const EVO_FRAMING_WORDS: readonly ScaffoldWordRow[] = ['));
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":"W-FR-E-')), d.framing.map(rowLine));
+  const bad = (f, re) => { const x = evoDoc(); f(x); const errs = evoW.checkEvoTable(x); assert.ok(errs.some((m) => re.test(m)), `${re}\n${errs.join('\n')}`); };
+  const at = (x, id) => x.framing.find((r) => r.id === id);
+  bad((x) => { const r = at(x, 'W-FR-E-a6p4-card'); r.text = 'Your challenge: Keep your rabbit alive for 99 seconds.'; r.a = JSON.stringify(r.text); }, /W-FR-E-a6p4-card: said to be verbatim/);
+  bad((x) => { const r = at(x, 'W-FR-E-a8p4-card'); r.paraphraseOf = 'Words that are not on the page.'; }, /W-FR-E-a8p4-card: a paraphrase names the real words/);
+  bad((x) => { x.framingPlaces.tourCaptions.a8p6[0].anchor = 'play-not'; }, /anchor play-not is rung by no step of the a8p6 tour/);
+  bad((x) => { x.framingPlaces.cards.a6p2 = ['W-FR-E-a6p4-card']; }, /W-FR-E-a6p4-card is placed 2 times/);
+  bad((x) => { const r = at(x, 'W-FR-E-a1p3-card'); r.text = 'Your challenge: Keep your rabbit alive for 30 seconds.'; r.a = JSON.stringify(r.text); r.locator = 'A6P2'; x.framingPlaces.cards.a6p2 = ['W-FR-E-a1p3-card']; delete x.framingPlaces.cards.a1p3; }, /card a6p2: W-FR-E-a1p3-card repeats a sentence of deck er-a6/);
+  bad((x) => { at(x, 'W-FR-E-a6p4-card').status = 'approved'; }, /W-FR-E-a6p4-card: status "approved" without the owner's mark/);
+  bad((x) => { x.framingPlaces.cards.a0p1 = []; }, /card page a0p1 is not a page of the page table/);
+  bad((x) => { at(x, 'W-FR-E-a1p3-card').id = 'W-FR-a1p3-card'; }, /row id "W-FR-a1p3-card" is not W-FR-E-<page>-<name>/);
 });

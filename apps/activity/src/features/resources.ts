@@ -83,6 +83,21 @@
 //    build drops them (vite.config.ts). A card marked `onlyWithPictures` (flood's three risk words and impacts gallery,
 //    wildfire's matchstick card) is never due without pictures=1, so without the switch the page is as before.
 //
+// PLAN 019, UNIT AM1 (the plan's last section, "Amendment (the owner, 2026-12-11): the "About this model" modals"; the
+// owner, verbatim: "Also, the About this model modals can be smaller but they need images."; docs/completion/019-AM1.md):
+//  - PICTURES BY DEFAULT: the owner cleared the module's pictures for product use (2026-12-08, recorded in plan 020), so
+//    `pictures=1` is in flood's and wildfire's defaults profiles (src/defaults.ts; not the Lab's or Evolution
+//    Readiness's) and keeps its meaning as a switch (`pictures=` or `pictures=0` in the URL turns it off). The files are
+//    COMMITTED under apps/activity/public/resource-media/ with SOURCES.md, and the production build keeps them
+//    (vite.config.ts's "no-resource-media-in-build" plugin is removed). No picture is internal-test-only now. Where R2
+//    above says "internal testing only", "never committed" or "a production build drops them", read this.
+//  - THE NOTE HAS PICTURES: a note's `media` is shown in its view after the title and before its lines (a card's stay
+//    after its words); the note gets no tray thumbnail. A picture's alt text is its `alt` wording row, shown as the
+//    wording rules allow (`altOf` below); otherwise alt="" as R2 had it.
+//  - THE NOTE'S VIEW IS SMALLER: the dialog carries `data-kind` ("note" or "card"); index.html sizes the note's view to
+//    at most 600 px wide, its height by its content up to a maximum, scrolling inside, text at the same size. A card's
+//    view keeps RC2's large modal (the owner's answer 5 of plan 018 chose it for the cards).
+//
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
 import { isSeriesTimeCourse } from "../evidence/time-course";
@@ -106,11 +121,12 @@ import { curriculumFor, resolveSim } from "../curricula/index";
 
 export const RESOURCES_PARAM = "resources";
 export const resourcesOn = (search: string): boolean => new URLSearchParams(search).get(RESOURCES_PARAM) === "1";
-// Plan 019, unit R2: the module's pictures on the cards, for internal testing only (see the header). In no defaults
-// profile (src/defaults.ts): whether it joins one is the owner's (OD13).
+// Plan 019, unit R2: the module's pictures on the cards (see the header). Plan 019, unit AM1: now in flood's and
+// wildfire's defaults profiles (src/defaults.ts). Was: "for internal testing only ... In no defaults profile".
 export const PICTURES_PARAM = "pictures";
 export const picturesOn = (search: string): boolean => new URLSearchParams(search).get(PICTURES_PARAM) === "1";
-// Where the dev server serves the copied pictures (apps/activity/public/resource-media/, gitignored).
+// Where the page finds the pictures (apps/activity/public/resource-media/, committed since plan 019 unit AM1, with
+// SOURCES.md; was gitignored).
 export const RESOURCE_MEDIA_BASE = "/resource-media/";
 
 // ---- The table ---------------------------------------------------------------------------------------------------
@@ -566,8 +582,19 @@ export function mountResources(
   const noteSpec = table.find((o): o is ResourceNoteSpec => o.kind === "note")!;
 
   // ---- R2: the pictures (pictures=1 only). Each element is removed if its file does not load, so a missing file
-  // leaves the card's words alone and says nothing.
-  const mediaOf = (o: ResourceCard | ResourceNoteSpec): readonly ResourceMedia[] => (pictures && o.kind === "card" ? (o.media ?? []) : []);
+  // leaves the card's words alone and says nothing. AM1: a note's pictures too.
+  const mediaOf = (o: ResourceCard | ResourceNoteSpec): readonly ResourceMedia[] => (pictures ? (o.media ?? []) : []);
+  // AM1: a picture's alt text, from its `alt` row (the curriculum's wording, the common table, then the curriculum's
+  // context wording), as the wording rules allow; a reused row is an approved-reuse whose place is not confirmed.
+  const contextRows = curriculum?.context?.wording ?? [];
+  const altOf = (m: ResourceMedia): ResourceLine | null => {
+    if (m.alt === undefined) return null;
+    const id = m.alt.row;
+    const found = contextRows.find((r) => r.id === id && !(wording ?? []).some((w) => w.id === id)) ?? rowOf(id, wording);
+    const row: ScaffoldWordRow = m.alt.reuse ? { ...found, status: "approved-reuse", placeConfirmed: false } : found;
+    const as = shownAs(row, search);
+    return as === null || row.text === null ? null : { text: row.text, row: row.id, draft: as === "draft" };
+  };
   const mediaEl = (m: ResourceMedia, thumb: boolean): HTMLElement => {
     const el = m.kind === "video" ? document.createElement("video") : document.createElement("img");
     el.dataset.ref = m.ref;
@@ -592,7 +619,11 @@ export function mountResources(
       src.addEventListener("error", drop);
       el.appendChild(src);
     } else {
-      el.alt = "";
+      // AM1: the alt row's words where they may be shown (a draft marked as the page marks drafts); else "".
+      const alt = thumb ? null : altOf(m);
+      el.alt = alt === null ? "" : textOf(alt);
+      if (alt !== null) el.dataset.row = alt.row;
+      if (alt?.draft) el.dataset.wording = "draft";
       el.decoding = "async";
       // Hidden until its file has loaded (index.html), so a slow or missing file never shows an empty box.
       el.addEventListener("load", () => {
@@ -628,8 +659,9 @@ export function mountResources(
     b.dataset.row = title.row;
     if (title.draft) b.dataset.wording = "draft";
     b.textContent = textOf(title);
-    // R2: a thumbnail, the card's first picture (pictures=1 only; never a video), after the title's text.
-    const thumb = mediaOf(o).find((m) => m.kind === "picture");
+    // R2: a thumbnail, the card's first picture (pictures=1 only; never a video), after the title's text. AM1: a card's
+    // only; the note's tray item stays its words.
+    const thumb = o.kind === "card" ? mediaOf(o).find((m) => m.kind === "picture") : undefined;
     if (thumb !== undefined) b.appendChild(mediaEl(thumb, true));
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
@@ -661,6 +693,8 @@ export function mountResources(
     d.className = "resource-view";
     d.dataset.testid = "resource-view";
     d.dataset.offer = o.id;
+    // AM1: "note" or "card"; index.html sizes the note's view smaller.
+    d.dataset.kind = o.kind;
     d.setAttribute("aria-labelledby", "resource-view-title");
     const body = document.createElement("div");
     body.className = "resource-view-body";
@@ -677,6 +711,15 @@ export function mountResources(
     t.addEventListener("click", () => closeView());
     h.appendChild(t);
     body.appendChild(h);
+    // R2: the pictures (pictures=1 only). AM1: a note's come after its title, before its lines; a card's after its words.
+    const shown = mediaOf(o);
+    const box = shown.length > 0 ? document.createElement("div") : null;
+    if (box !== null) {
+      box.className = "resource-view-media";
+      box.dataset.testid = "resource-view-media";
+      for (const m of shown) box.appendChild(mediaEl(m, false));
+      if (o.kind === "note") body.appendChild(box);
+    }
     for (const l of words.lines) {
       const p = document.createElement("p");
       p.textContent = textOf(l);
@@ -685,14 +728,7 @@ export function mountResources(
       body.appendChild(p);
     }
     // R2: the card's pictures after its words (pictures=1 only).
-    const shown = mediaOf(o);
-    if (shown.length > 0) {
-      const box = document.createElement("div");
-      box.className = "resource-view-media";
-      box.dataset.testid = "resource-view-media";
-      for (const m of shown) box.appendChild(mediaEl(m, false));
-      body.appendChild(box);
-    }
+    if (box !== null && o.kind === "card") body.appendChild(box);
     d.appendChild(body);
     // A click outside the body is on the dialog itself (its backdrop): close. Escape closes it natively.
     d.addEventListener("click", (ev) => {

@@ -96,7 +96,8 @@ describe("mergeDefaults: precedence", () => {
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "&drafts=1".
     // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was ending "&starters=1"): the owner, "go with B for wildfire
     // and approve 1&2.", adds notebook=1 and storyboard=1 after starters.
-    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&notebook=1&storyboard=1");
+    // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended after storyboard=1. Was ending "&storyboard=1".
+    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&notebook=1&storyboard=1&pictures=1");
   });
   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
     // Plan 020, unit PA2 (named edit; was with facts: "1", tiers: "1" after statements, and no question): facts and
@@ -122,6 +123,8 @@ describe("mergeDefaults: precedence", () => {
       tour: "1",
       // Plan 025, round 5, SB-profile (unit SB-G, named edit; was: the list ending at tour): storyboard=1 in flood's profile.
       storyboard: "1",
+      // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was: the list ending at storyboard.
+      pictures: "1",
     });
     // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
     expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
@@ -129,6 +132,8 @@ describe("mergeDefaults: precedence", () => {
       engine: "causal", claims: "1", triads: "1", family: "1", ask: "1", revisit: "1", glosses: "1", resources: "1", starters: "1",
       // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was: the list ending at starters): option B, "go with B for wildfire".
       notebook: "1", storyboard: "1",
+      // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was: the list ending at storyboard.
+      pictures: "1",
     });
     // Off: signs=1, model=, script=, opening= (and everything else not listed). Plan 020, unit PA2: and facts, tiers
     // (implied by situations=1) and certainty (retired), in no profile.
@@ -224,15 +229,17 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // slice(-10) ending "fade=1"): cmm=1 replaces prove=1 in place; tour=1 appended after fade.
     // Plan 025, round 5, SB-profile (unit SB-G, named edit; was ending at "tour" / slice(-11) ending "tour=1"):
     // storyboard=1 appended after tour.
-    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context", "notebook", "cmm", "companion", "fade", "tour", "storyboard"]);
-    expect(all("flooding-model").slice(-12)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1"]);
+    // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures appended after storyboard. Was ending at "storyboard" / slice(-12) ending "storyboard=1".
+    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context", "notebook", "cmm", "companion", "fade", "tour", "storyboard", "pictures"]);
+    expect(all("flooding-model").slice(-13)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1", "pictures=1"]);
   });
   it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts" / slice(-6) ending "drafts=1".
     // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was ending "starters" / slice(-5) ending "starters=1"):
     // notebook=1 and storyboard=1 appended after starters ("go with B for wildfire").
-    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "notebook", "storyboard"]);
-    expect(all("wildfire-model").slice(-7)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1"]);
+    // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures appended after storyboard. Was ending at "storyboard" / slice(-7) ending "storyboard=1".
+    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "notebook", "storyboard", "pictures"]);
+    expect(all("wildfire-model").slice(-8)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1"]);
     for (const k of ["open-statements", "nextpage", "situations", "open"]) expect(keys("wildfire-model")).not.toContain(k);
   });
   it("the Lab (OL10): family=1 and the switches whose capability row is on-capable for the Lab, each in flood's profile", () => {
@@ -372,7 +379,8 @@ describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile
     // Plan 024, round 4, CM-Q2 and FR-tour (unit AP4, named edit; was slice(-4, -1) and "prove=1", proveOn true): cmm=1
     // in prove's place, and tour=1 appended after fade=1; prove=1 is no longer added.
     // Plan 025, round 5, SB-profile (unit SB-G, named edit; was slice(-5, -2)): storyboard=1 appended after tour=1.
-    expect(m.added.slice(-6, -3)).toEqual(["notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2"]);
+    // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended after storyboard=1. Was slice(-6, -3).
+    expect(m.added.slice(-7, -4)).toEqual(["notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2"]);
     expect(notebookOn(m.search)).toBe(true);
     expect(proveOn(m.search)).toBe(false);
     expect(cmmOn(m.search)).toBe(true);

@@ -1,0 +1,174 @@
+{
+ "read": "2026-12-11 after 17:01Z, by the orchestrator with the artifact database tool; all 56 documents (every one of the 125 rows is covered: 53 answered directly, 72 by the three section approvals)",
+ "source": "round-3 review page https://claude.ai/artifact/A4sCSmJNRXqDq9qFTb4KcL (slug 496c6a18-fba0-41a1-9a68-2d96ffdc18e1), collection answers, written 2026-12-11T16:55Z to 17:01Z. Rows as the owner saw them: docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json. No answer carries a note or edited text. section--<id> approve-unflagged approves every row of that section with no flag, no custom choices and no answer of its own.",
+ "answers": {
+  "BR3-adapt-cmm": {
+   "choice": "count"
+  },
+  "BR3-budget": {
+   "choice": "follow"
+  },
+  "BR3-pose": {
+   "choice": "ring"
+  },
+  "DB1-answered-a-statement-about-model-limits": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-answered-competing-statements": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-attached-a-claim-resting-on-two-or-more-pieces": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-attached-a-claim-with-evidence": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-cited-an-earlier-run": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-cited-run-bearing-on-claim": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-detached-a-claim-after-new-evidence": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-disagreed-with-a-counterclaim-citing-a-run": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-disagreed-with-a-misconception-citing-a-run": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-made-a-claim-after-investigating": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-marked-a-claim-still-investigating": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-ran-after-framing-an-idea": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-ran-after-wondering": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-ran-pair-differing-in-one-variable": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-ran-pair-differing-in-several-variables": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-ran-pair-differing-in-two-variables": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-repeated-a-set-up": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-returned-to-an-earlier-set-up": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-revised-a-claim-after-new-evidence": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-tested-statement-before-answering": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-touched-materials-by-varying-a-setting": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-touched-space-by-varying-a-setting": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-touched-time-by-varying-a-setting": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-tried-same-change-under-two-circumstances": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-wondered-about-a-statement": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-wrote-a-sub-question": {
+   "choice": "apply-as-it-is"
+  },
+  "DB1-wrote-own-question": {
+   "choice": "apply-as-it-is"
+  },
+  "LO-021-one-side": {
+   "choice": "keep"
+  },
+  "LO-021-runs": {
+   "choice": "yes"
+  },
+  "LO-021-use": {
+   "choice": "later"
+  },
+  "LO-GW-17": {
+   "choice": "keep-as-it-is"
+  },
+  "LO-GW-21": {
+   "choice": "keep-as-it-is"
+  },
+  "LO-GW-22": {
+   "choice": "keep-as-it-is"
+  },
+  "LO-GW-23": {
+   "choice": "keep-as-it-is"
+  },
+  "LO-GW-note-student": {
+   "choice": "leave"
+  },
+  "LO-caption-a9p5": {
+   "choice": "keep"
+  },
+  "LO-captions-play": {
+   "choice": "keep-the-play-captions"
+  },
+  "LO-cards-skip": {
+   "choice": "keep"
+  },
+  "LO-typo-a5p4": {
+   "choice": "fix"
+  },
+  "SB-all-graphs-one": {
+   "choice": "only-with-two-or-more-charts"
+  },
+  "SB-dash-weighed": {
+   "choice": "keep"
+  },
+  "SB-episode-time": {
+   "choice": "from-the-episode-s-start-as-built"
+  },
+  "SB-graph-history": {
+   "choice": "keep"
+  },
+  "SB-time-unit": {
+   "choice": "seconds"
+  },
+  "W-FR-E-a2p7-cap-carry": {
+   "choice": "approve"
+  },
+  "W-FR-E-a3p2-cap-carry": {
+   "choice": "approve"
+  },
+  "W-FR-E-a3p2-card": {
+   "choice": "approve"
+  },
+  "W-FR-E-a8p4-card": {
+   "choice": "approve"
+  },
+  "W-SB-er-moment-unit": {
+   "choice": "approve"
+  },
+  "W-SB-view-graphs": {
+   "choice": "approve"
+  },
+  "section--lo-grass-words": {
+   "choice": "approve-unflagged"
+  },
+  "section--lo-prompts-captions": {
+   "choice": "approve-unflagged"
+  },
+  "section--lo-prompts-cards": {
+   "choice": "approve-unflagged"
+  }
+ }
+}

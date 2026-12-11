@@ -13,7 +13,7 @@ import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
 import { createSurface } from "../surface";
 import { WILDFIRE_RESOURCES } from "../curricula/wildfire-830/resources";
 import { wildfireCurriculum } from "../curricula/wildfire-830/index";
-import { FLOOD_RESOURCES, PICTURES_PARAM, RESOURCE_MEDIA_BASE, cardLines, mountResources, noteLines, resourcesDue, type ExposedOf, type ResourceCard, type ResourceOffer } from "./resources";
+import { FLOOD_RESOURCES, PICTURES_PARAM, RESOURCE_MEDIA_BASE, cardLines, mountResources, noteLines, resourcesDue, type ExposedOf, type ResourceCard, type ResourceNoteSpec, type ResourceOffer } from "./resources";
 
 const wildfire = { key: "wildfire-model" } as Parameters<typeof mountResources>[0]["sim"];
 const flood = { key: "flooding-model" } as Parameters<typeof mountResources>[0]["sim"];
@@ -202,20 +202,29 @@ describe("R2: wildfire's cards and note in the tray", () => {
 });
 
 describe("R2: the module pictures, internal testing only (pictures=1)", () => {
-  it("every picture is marked: its licence, internal-test-only, a file under its curriculum's folder; only CI-a2p5-22294 is established", () => {
+  // Plan 019, unit AM1 (named edit; the plan's amendment "(the owner, 2026-12-11): the "About this model" modals"; the
+  // owner cleared the module's pictures for product use, 2026-12-08): no picture is internal-test-only any more; a
+  // module picture's licence is "cleared" (CI-a2p5-22294 stays "established"), and our own capture "own-capture". Was:
+  // every picture internalTestOnly true and "not-established" but CI-a2p5-22294. The notes' pictures are checked too.
+  it("every picture is marked: its licence, not internal-test-only, a file under its curriculum's folder; CI-a2p5-22294 established, our captures own-capture, the rest cleared", () => {
     for (const [table, folder] of [[FLOOD_RESOURCES, "flood/"], [WILDFIRE_RESOURCES, "wildfire/"]] as const) {
-      for (const c of cards(table)) {
+      for (const c of table.filter((o): o is ResourceCard | ResourceNoteSpec => o.kind === "card" || o.kind === "note")) {
         for (const m of c.media ?? []) {
           expect(m.src.startsWith(folder), m.src).toBe(true);
-          expect(m.internalTestOnly, m.ref).toBe(true);
-          expect(m.licence === "established", m.ref).toBe(m.ref === "CI-a2p5-22294");
+          expect(m.internalTestOnly, m.ref).toBe(false);
+          expect(m.licence, m.ref).toBe(m.ref === "CI-a2p5-22294" ? "established" : m.ref.startsWith("own-capture:") ? "own-capture" : "cleared");
         }
       }
     }
   });
 
-  it("no defaults profile turns pictures on (OD13: the owner's)", () => {
-    for (const [key, params] of Object.entries(DEFAULTS_PROFILE)) expect(params.map(([k]) => k), key).not.toContain(PICTURES_PARAM);
+  // Plan 019, unit AM1 (named edit): pictures=1 is in flood's and wildfire's profiles (the owner's "they need images",
+  // 2026-12-11), in no other. Was: "no defaults profile turns pictures on (OD13: the owner's)".
+  it("flood's and wildfire's profiles turn pictures on; no other profile does", () => {
+    for (const [key, params] of Object.entries(DEFAULTS_PROFILE)) {
+      const on = params.some(([k, v]) => k === PICTURES_PARAM && v === "1");
+      expect(on, key).toBe(key === "flooding-model" || key === "wildfire-model");
+    }
   });
 
   it("without pictures=1 no picture or video is drawn, in the tray or the view", async () => {
@@ -235,8 +244,9 @@ describe("R2: the module pictures, internal testing only (pictures=1)", () => {
     const thumb = item.querySelector("img")!;
     expect(thumb.getAttribute("src")).toBe(`${RESOURCE_MEDIA_BASE}wildfire/FireTriangle.png`);
     expect(thumb.getAttribute("alt")).toBe("");
-    expect(thumb.dataset.licence).toBe("not-established");
-    expect(thumb.dataset.internalTestOnly).toBe("");
+    // Plan 019, unit AM1 (named edit): "cleared", and no internal-test-only mark. Was: "not-established" and "".
+    expect(thumb.dataset.licence).toBe("cleared");
+    expect(thumb.dataset.internalTestOnly).toBeUndefined();
     item.click();
     const view = app.querySelector('[data-testid="resource-view"]')!;
     const body = view.querySelector(".resource-view-body")!;

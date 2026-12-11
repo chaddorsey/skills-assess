@@ -46,12 +46,15 @@ const FLOOD_ADDED = [
   "tour=1",
   // Plan 025, round 5, SB-profile (unit SB-G, named edit; was: the list ending at "tour=1"): the storyboard.
   "storyboard=1",
+  // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): the resource pictures. Was: the list ending at "storyboard=1".
+  "pictures=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts=1".
 // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was ending "starters=1"): the owner, "go with B for wildfire and
 // approve 1&2.": notebook=1 and storyboard=1 appended to wildfire's profile.
-const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1"];
+// Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was ending "storyboard=1".
+const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1"];
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -184,7 +187,7 @@ test("the URL's family wins over the profile's, and the family is mounted once",
   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
   await page.waitForTimeout(SETTLE_MS);
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1"] }); // PA2 named edit: was ending "drafts=1". SB-I named edit (plan 025, "Owner's answers after round 6"): was ending "starters=1"
+  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1"] }); // PA2 named edit: was ending "drafts=1". SB-I named edit (plan 025, "Owner's answers after round 6"): was ending "starters=1". AM1 named edit (plan 019's amendment of 2026-12-11): was ending "storyboard=1"
   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
@@ -236,7 +239,8 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   // Plan 020, unit AP2 (named edit; was slice(-9) ending "companion=lab:a2p5,lab:a3p2"): fade=1 appended (the owner's round 2).
   // Plan 024, round 4, CM-Q2 and FR-tour (unit AP4, named edit; was slice(-10) with "prove=1" and ending "fade=1").
   // Plan 025, round 5, SB-profile (unit SB-G, named edit; was slice(-11) ending "tour=1"): storyboard=1 appended.
-  expect(defaults.added.slice(-12)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1"]);
+  // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was slice(-12) ending "storyboard=1".
+  expect(defaults.added.slice(-13)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1", "pictures=1"]);
   // Plan 020, unit CX2 (named addition): Activity 2's context slides open on entry; dismissed before Save is measured.
   await dismissContext(page, "flood-a2");
   const starter = page.getByTestId("flood-words-starter");

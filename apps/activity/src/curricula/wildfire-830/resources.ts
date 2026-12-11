@@ -17,11 +17,16 @@
 // another of the module's pages (a3p3, a4p1, a4p4, a4p6, a5p5) never fires here; it is kept so the table says what
 // the owner reviewed. Halves of R0's triggers that need what this table cannot read are left out, each said below.
 //
-// Pictures: the module's own (R0's `pictures`, the review sheet's `CI-...` items), downloaded by the orchestrator for
-// internal testing only (/Users/chaddorsey/hazbot-data/wildfire-media/, manifest.tsv), copied by
-// scripts/copy-resource-media.mjs into the gitignored apps/activity/public/resource-media/wildfire/, shown only with
-// pictures=1. None has an established licence (CI-a1p3-369378's credit states CC BY 3.0 US, which nothing here has
-// checked: "not-established").
+// Pictures: the module's own (R0's `pictures`, the review sheet's `CI-...` items), downloaded by the orchestrator
+// (/Users/chaddorsey/hazbot-data/wildfire-media/, manifest.tsv), shown only with pictures=1.
+// Plan 019, unit AM1 (the plan's amendment "(the owner, 2026-12-11): the "About this model" modals"; the owner cleared
+// the module's pictures for product use, 2026-12-08; docs/completion/019-AM1.md): the files are COMMITTED under
+// apps/activity/public/resource-media/wildfire/ (SOURCES.md there gives each one's source and how it was made),
+// pictures=1 is in wildfire's profile, and every module picture is "cleared", none internal-test-only. Three files are
+// re-encoded copies: 2typesofforest and firefighting3 are now JPEG (`.jpg`, was `.png`), and the matchstick video is a
+// smaller copy under the same name. The note's picture is our own capture of the model (below, `about-model`). Was:
+// "for internal testing only ..., copied by scripts/copy-resource-media.mjs into the gitignored
+// apps/activity/public/resource-media/wildfire/ ... None has an established licence ... "not-established"".
 //
 // Data only: imports nothing but contracts types and the common resource types (sims/ may import the curricula).
 import type { ResourceMedia, ResourceOffer, ResourceTrigger } from "../resource-types";
@@ -30,8 +35,9 @@ const media = (ref: string, file: string, kind: ResourceMedia["kind"] = "picture
   ref,
   src: `wildfire/${file}`,
   kind,
-  licence: "not-established",
-  internalTestOnly: true,
+  // AM1: was "not-established" and internalTestOnly true.
+  licence: "cleared",
+  internalTestOnly: false,
 });
 const note = (ref: string) => ({ ref, licence: "licence not established", established: false });
 const TEXT_ONLY_WITHOUT_PICTURES = "without pictures=1 the card is its words only; with it, its pictures are shown (internal testing only)";
@@ -92,7 +98,8 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     // ST-W-022." The owner's B: withheld while the student's latest stance on ST-W-022 is agree.
     triggers: [{ event: "ZoneUpdated", field: "vegetation", values: ["Forest With Suppression"] }, { answer: { statements: ["ST-W-021", "ST-W-022"], responses: WONDER } }],
     contradicts: [{ statement: "ST-W-022", response: "agree" }],
-    media: [media("CI-a1p4-369383", "Wallace_Idaho_1910_fire.jpg"), media("CI-a3p3-369441", "2typesofforest.png")],
+    // AM1: the committed copy of 2typesofforest is JPEG (SOURCES.md). Was "2typesofforest.png".
+    media: [media("CI-a1p4-369383", "Wallace_Idaho_1910_fire.jpg"), media("CI-a3p3-369441", "2typesofforest.jpg")],
   },
   {
     kind: "card",
@@ -174,7 +181,8 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     // Our pages offer neither tool (rungs.json: fireLineAvailable and helitackAvailable "false").
     triggers: [{ event: "FireLineAdded" }, { event: "Helitack" }],
     contradicts: [],
-    media: [media("CI-a4p4-369492", "firefighting3.png")],
+    // AM1: the committed copy is JPEG (SOURCES.md). Was "firefighting3.png".
+    media: [media("CI-a4p4-369492", "firefighting3.jpg")],
   },
   {
     kind: "card",
@@ -229,5 +237,12 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     lineRows: ["W6-W-intro", "W6-W-no-smoke", "W6-W-no-damage", "W6-W-from-above", "W6-W-wind-steady"],
     triggers: [],
     contradicts: [],
+    // Plan 019, unit AM1 (the owner, 2026-12-11, verbatim: "Also, the About this model modals can be smaller but they
+    // need images."): the model itself, from above, as the note's lines say it ("how a fire spreads across the land",
+    // "It shows the land from above"). No module picture shows the Wildfire Explorer (the held module pictures are
+    // photographs, maps and the fire triangle), so this is our own capture of the simulation (e2e/am1-capture.skip.ts;
+    // public/resource-media/SOURCES.md). Its alt text is a new DRAFT row, W6-W-picture-alt (the wildfire wording
+    // table), shown only with drafts=1, marked, until the owner approves it.
+    media: [{ ref: "own-capture:wildfire-fire-spreading", src: "wildfire/model-fire-spreading.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W6-W-picture-alt" } }],
   },
 ];
