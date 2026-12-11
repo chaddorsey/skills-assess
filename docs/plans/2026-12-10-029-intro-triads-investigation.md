@@ -1053,3 +1053,12 @@ as-built. `C-author-held` as-built. `C-prefill` not-now. **`C-lab-pages` stage-2
 adapt pages, counted by their place; today they have no stage, so this is a change, as data on the curriculum.
 `C-wildfire-pieces` commission-later (wildfire's claim cards / "Test this" / pointable box, as a later unit after its
 claim readers, U10a).
+
+<!-- The section below was appended 2026-12-11 (plan 029 BR) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+
+## The Lab's profile gains the notebook (the owner, 2026-12-11 about 02:00 EST, in chat)
+
+Asked whether the Lab should have the notebook, since the adapt point needs "Test this", which lives in the notebook,
+the owner answered, verbatim: *"Yes, add the notebook to the Lab's profile"*. So `notebook=1` joins the Lab face's
+defaults profile (a change to the Lab's default experience, by the owner), and the adapt point is then no longer
+refused on the Lab's pages.
