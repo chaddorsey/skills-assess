@@ -1,0 +1,125 @@
+diff --git a/apps/activity/e2e/ec-evidence.spec.ts b/apps/activity/e2e/ec-evidence.spec.ts
+index da70ba48..e4123b7f 100644
+--- a/apps/activity/e2e/ec-evidence.spec.ts
++++ b/apps/activity/e2e/ec-evidence.spec.ts
+@@ -19,9 +19,9 @@
+ //  6. BG8/K11 after plan 027 (unit AR5): Reset (BG3: ModelReset carries the reading from BEFORE the reset), set up,
+ //     Start, Stop, Save: a10p5's model has `replayAfterReset: "exact"` since plan 027's AR4 (it was "none" under plan
+ //     025), so the moment is `reproducible: true` with a replay piece, its card offers Replay, the film opens and its
+-//     check says `exact`. The honest failure (`reproducible: false`, ER_NOT_REPRODUCIBLE.afterResetNone, no replay
+-//     piece, no Replay) is asserted in test 3 on a2p2, whose model is the one still "none" after a Reset
+-//     (incarnations.json, field-three-plants-breed-true: 19 of 20).
++//     check says `exact`. Test 3 (a2p2, field-three-plants-breed-true) asserts the same after a Reset: since plan 028
++//     M27 that model is `exact` too (20 of 20), so no model is "none" after a Reset and the honest failure
++//     (`reproducible: false`, ER_NOT_REPRODUCIBLE.afterResetNone) is covered by run-record.test.ts only.
+ //
+ // Test 2, BG9 on a5p2 (five-water-three-plants, one of the two models with no checkpoints, incarnations.json
+ // `replayCheckpoints: false`), facts=1 (the shelf's column) and drafts=1: plant, Start, Stop, Save the moment, open it;
+@@ -39,8 +39,6 @@ const SEEK_MS = 150_000;
+ const A10P1 = "/?sim=evolution-readiness&page=a10p5&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1&attach=1";
+ const A5P1 = "/?sim=evolution-readiness&page=a5p2&facts=1&drafts=1";
+ const A2P1 = "/?sim=evolution-readiness&page=a2p2&facts=1&drafts=1";
+-// run-record.ts ER_NOT_REPRODUCIBLE.afterResetNone (BG8).
+-const AFTER_RESET_NONE = "this model's runs do not replay exactly after a reset";
+ const T0 = Date.now();
+ const step = (name: string): void => console.log(`RP8-STEP ${Math.round((Date.now() - T0) / 1000)}s ${name}`);
+ 
+@@ -376,7 +374,7 @@ test("a5p2 (no checkpoints): a seek backward in the film reloads the replay page
+ 
+ // The a2p2 finding (docs/completion/025-RP8.md): a run recorded through the activity page (its frame scaled otherwise
+ // than a standalone replay page) with presses on the field did not replay before shell/replay.js `withFieldRect`.
+-test("a2p2 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is not reproducible", async ({ page, networkGuard }) => {
++test("a2p2 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is reproducible and its film checks exact", async ({ page, networkGuard }) => {
+   test.setTimeout(600_000);
+   const errors: string[] = [];
+   page.on("pageerror", (e) => errors.push(String(e)));
+@@ -411,8 +409,9 @@ test("a2p2 (field presses, recorded in the activity page's scaled frame): the sa
+   await page.getByTestId("replay-close").click({ timeout: 30_000 });
+   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
+ 
+-  // ---- after a Reset (BG8; plan 027 AR5): this model is `replayAfterReset: "none"` (19 of 20 in
+-  // fixtures/evolution-readiness/after-reset-matrix.json), so the save is honest: not reproducible, no Replay.
++  // ---- after a Reset (BG8; plan 027 AR5, plan 028 M27): this model is `replayAfterReset: "exact"` (20 of 20 in
++  // fixtures/evolution-readiness/after-reset-matrix.json, since the shell closes message boxes at a Reset), so the
++  // save is reproducible, offers Replay, and the film's check says exact.
+   await press(page, sim, "reset", "ModelReset");
+   await sim.locator('[data-testid="add-seeds-1"]').click();
+   {
+@@ -425,17 +424,17 @@ test("a2p2 (field presses, recorded in the activity page's scaled frame): the sa
+   const stopped2 = await press(page, sim, "pause", "ModelStopped");
+   const saved2 = await saveMoment(page, stopped2.seq);
+   console.log("AR5-A2P1-SAVED-AFTER-RESET", JSON.stringify(saved2));
+-  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: false, reason: AFTER_RESET_NONE });
+-  expect(saved2.pieces).not.toContain("replay");
+-  await openCard(page, saved2.item);
+-  await expect(card(page, saved2.item)).toHaveAttribute("data-replay", "none");
+-  await expect(card(page, saved2.item).getByTestId("saved-card-replay")).toHaveCount(0);
+-  const shown2 = await cardText(page, saved2.item);
+-  console.log("AR5-A2P1-CARD-AFTER-RESET", JSON.stringify(shown2));
+-  expect(shown2.why).not.toBeNull();
++  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: true, reason: null });
++  expect([...saved2.pieces].sort()).toEqual(["picture", "replay", "state"]);
+   const offers = await page.evaluate(() => (window as any).__hazbot.savedRuns.replayOffers());
+-  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(false);
++  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(true);
+   expect(offers.find((o: any) => o.item === saved.item).offer.shown).toBe(true);
++  const after = await openViewer(page, saved2);
++  console.log("AR5-A2P1-CHECK-AFTER-RESET", JSON.stringify(after.check));
++  expect(after.check).toMatchObject({ op: "checked", item: saved2.item, tick: after.last, result: "exact" });
++  expect((await viewer(page)).failures).toEqual([]);
++  await page.getByTestId("replay-close").click({ timeout: 30_000 });
++  await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
+ 
+   expect((await record(page)).filter((e) => e.kind === "student-event" && e.actor === "hazbot")).toEqual([]);
+   expect(errors).toEqual([]);
+diff --git a/apps/activity/src/sims/evolution-readiness/incarnations.json b/apps/activity/src/sims/evolution-readiness/incarnations.json
+index df2f0e52..eb64b90f 100644
+--- a/apps/activity/src/sims/evolution-readiness/incarnations.json
++++ b/apps/activity/src/sims/evolution-readiness/incarnations.json
+@@ -100,8 +100,7 @@
+       "graph": "bars",
+       "replay": "exact",
+       "replayRewind": "exact",
+-      "replayAfterReset": "none",
+-      "replayEvidence": "Plan 027 AR4, seed 7, queue run ar4-after-reset of er-replay-after-reset.spec.ts at commit 7cc0af74 (fixtures/evolution-readiness/after-reset-matrix.json): exact on 19 of 20 runs that begin at a Reset; run 2 (Reset while running at tick 74) was not: input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page. Cause (docs/completion/027-AR2.md): a message box the model opened before the Reset stays on the page after it, and the recorded press lands on it; the shell does not remove it because that would change what a student sees beyond the info popup closing (plan 027, D7).",
++      "replayAfterReset": "exact",
+       "replayCheckpoints": false,
+       "replayCheckpointsEvidence": "Plan 025 RP5, seed 7, er-replay-checkpoints.spec.ts: restore at tick 60, advance to 120: input at tick 75 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page."
+     },
+diff --git a/docs/completion/027-FINAL.md b/docs/completion/027-FINAL.md
+index 8d9f5efd..588c766a 100644
+--- a/docs/completion/027-FINAL.md
++++ b/docs/completion/027-FINAL.md
+@@ -5,6 +5,8 @@ Plan: `docs/plans/2026-12-10-027-fix-evolution-readiness-replay-after-reset-plan
+ `22c8193e`. No remote. **Nothing was pushed and nothing was merged: the merge into `main` is the owner's word.** No
+ commit was made in `/Users/chaddorsey/Dropbox/dev/hazbot`.
+ 
++**Superseded by plan 028 M27 (2026-12-11): the message-box fix `ae7d94b2` was measured on all 24 models, every one is 20 of 20, `field-three-plants-breed-true` is now `exact` and no model is `none` after a Reset (`docs/completion/028-M27.md`). The text below is as written at the close.**
++
+ Result in one line: after a Reset, 23 of the 24 Evolution Readiness models replay exactly on 20 of 20 measured runs;
+ `field-three-plants-breed-true` is 19 of 20 and is marked `none`, with a named cause that needs an owner's decision.
+ 
+@@ -72,7 +74,7 @@ written by `apps/activity/e2e/er-replay-after-reset.spec.ts` with `HAZBOT_ER_AR_
+ | `five-sunlight-three-plants` | 20 of 20 | exact / exact / exact / true | exact / exact |
+ | `five-sunlight-three-plants-graph` | 20 of 20 | exact / exact / exact / true | exact / exact |
+ | `five-water-three-plants` | 20 of 20 | exact / exact / exact / false | exact / exact |
+-| `field-three-plants-breed-true` | 19 of 20 | exact / exact / exact / false | exact / none |
++| `field-three-plants-breed-true` | 19 of 20 at close; 20 of 20 after M27 | exact / exact / exact / false | exact / none at close; exact after M27 |
+ | `three-sunlight` | 20 of 20 | exact / exact / exact / true | exact / exact |
+ | `field-one-plant-one-sunlight` | 20 of 20 | exact / exact / exact / true | exact / exact |
+ | `field-one-plant-variation` | 20 of 20 | exact / exact / exact / true | exact / exact |
+diff --git a/docs/sims/README.md b/docs/sims/README.md
+index 4eee0301..845187e1 100644
+--- a/docs/sims/README.md
++++ b/docs/sims/README.md
+@@ -283,8 +283,8 @@ supersedes the "Replay results" row of "State after plan 025" where it says `rep
+ 
+ | What | Path | State on 2026-12-10 |
+ |---|---|---|
+-| Measurement of runs begun at a Reset | `apps/activity/e2e/er-replay-after-reset.spec.ts` (run only through `tools/e2e/run-queue.sh`; `HAZBOT_ER_AR_WRITE=1` writes the fixture); `fixtures/evolution-readiness/after-reset-matrix.json` (`er-after-reset-matrix/1`) | 20 runs per model at seed 7, Reset at tick 60+7k, while running on even k and after Stop on odd k. 23 of 24 models are exact on 20 of 20; `field-three-plants-breed-true` is 19 of 20 |
+-| Manifest rule | `apps/activity/src/sims/evolution-readiness/incarnations.json` `replayAfterReset`; `shell/after-reset-matrix.test.ts` | `exact` only at 20 of 20 in the fixture; otherwise `none` with the count and the cause in `replayEvidence`. `none` on one id: `field-three-plants-breed-true` (a model message box left open across the Reset; removing it is an owner's decision, `027-FINAL.md`) |
++| Measurement of runs begun at a Reset | `apps/activity/e2e/er-replay-after-reset.spec.ts` (run only through `tools/e2e/run-queue.sh`; `HAZBOT_ER_AR_WRITE=1` writes the fixture); `fixtures/evolution-readiness/after-reset-matrix.json` (`er-after-reset-matrix/1`) | 20 runs per model at seed 7, Reset at tick 60+7k, while running on even k and after Stop on odd k. All 24 models are exact on 20 of 20 (re-measured by plan 028 M27 with the shell closing message boxes at a Reset; `field-three-plants-breed-true` was 19 of 20 before) |
++| Manifest rule | `apps/activity/src/sims/evolution-readiness/incarnations.json` `replayAfterReset`; `shell/after-reset-matrix.test.ts` | `exact` only at 20 of 20 in the fixture; otherwise `none` with the count and the cause in `replayEvidence`. `none` on no id since plan 028 M27 (`field-three-plants-breed-true` became `exact`; `docs/completion/028-M27.md`) |
+ | Cached Gaussian draw | `shell/record.js` (`gaussianOf`, `start.gaussian`), `shell/replay.js` (`toStart`, `setGaussian`), `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`ErRunStart.gaussian`) | An episode begun at a Reset records the library's cached second Gaussian draw when there is one; the replayer restores it before its Reset. The record format is still `er-record/1`; the state hash is unchanged; records saved under plan 025 load as before |
+ | Info popup at a Reset | `shell/record.js` (`closeInfoPopup`, `watchReset`, `inField`) | The shell closes and removes the info popup at every Reset, on recording and replay pages (the owner's decision D7: the one change a student sees). A press on the popup's canvas is not a field press |
+ | Graph comparison (diagnostic) | `shell/replay.js` (`describeGraph`, `diffGraphs`, `describePage`); `shell/graph-diff.test.ts`; `apps/activity/e2e/er-replay-after-reset-diff.mjs` | Used by AR2 to name the differing state; not used at run time |

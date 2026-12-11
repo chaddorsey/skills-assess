@@ -19,9 +19,9 @@
 //  6. BG8/K11 after plan 027 (unit AR5): Reset (BG3: ModelReset carries the reading from BEFORE the reset), set up,
 //     Start, Stop, Save: a10p5's model has `replayAfterReset: "exact"` since plan 027's AR4 (it was "none" under plan
 //     025), so the moment is `reproducible: true` with a replay piece, its card offers Replay, the film opens and its
-//     check says `exact`. The honest failure (`reproducible: false`, ER_NOT_REPRODUCIBLE.afterResetNone, no replay
-//     piece, no Replay) is asserted in test 3 on a2p2, whose model is the one still "none" after a Reset
-//     (incarnations.json, field-three-plants-breed-true: 19 of 20).
+//     check says `exact`. Test 3 (a2p2, field-three-plants-breed-true) asserts the same after a Reset: since plan 028
+//     M27 that model is `exact` too (20 of 20), so no model is "none" after a Reset and the honest failure
+//     (`reproducible: false`, ER_NOT_REPRODUCIBLE.afterResetNone) is covered by run-record.test.ts only.
 //
 // Test 2, BG9 on a5p2 (five-water-three-plants, one of the two models with no checkpoints, incarnations.json
 // `replayCheckpoints: false`), facts=1 (the shelf's column) and drafts=1: plant, Start, Stop, Save the moment, open it;
@@ -39,8 +39,6 @@ const SEEK_MS = 150_000;
 const A10P1 = "/?sim=evolution-readiness&page=a10p5&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1&attach=1";
 const A5P1 = "/?sim=evolution-readiness&page=a5p2&facts=1&drafts=1";
 const A2P1 = "/?sim=evolution-readiness&page=a2p2&facts=1&drafts=1";
-// run-record.ts ER_NOT_REPRODUCIBLE.afterResetNone (BG8).
-const AFTER_RESET_NONE = "this model's runs do not replay exactly after a reset";
 const T0 = Date.now();
 const step = (name: string): void => console.log(`RP8-STEP ${Math.round((Date.now() - T0) / 1000)}s ${name}`);
 
@@ -376,7 +374,7 @@ test("a5p2 (no checkpoints): a seek backward in the film reloads the replay page
 
 // The a2p2 finding (docs/completion/025-RP8.md): a run recorded through the activity page (its frame scaled otherwise
 // than a standalone replay page) with presses on the field did not replay before shell/replay.js `withFieldRect`.
-test("a2p2 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is not reproducible", async ({ page, networkGuard }) => {
+test("a2p2 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is reproducible and its film checks exact", async ({ page, networkGuard }) => {
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -411,8 +409,9 @@ test("a2p2 (field presses, recorded in the activity page's scaled frame): the sa
   await page.getByTestId("replay-close").click({ timeout: 30_000 });
   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
 
-  // ---- after a Reset (BG8; plan 027 AR5): this model is `replayAfterReset: "none"` (19 of 20 in
-  // fixtures/evolution-readiness/after-reset-matrix.json), so the save is honest: not reproducible, no Replay.
+  // ---- after a Reset (BG8; plan 027 AR5, plan 028 M27): this model is `replayAfterReset: "exact"` (20 of 20 in
+  // fixtures/evolution-readiness/after-reset-matrix.json, since the shell closes message boxes at a Reset), so the
+  // save is reproducible, offers Replay, and the film's check says exact.
   await press(page, sim, "reset", "ModelReset");
   await sim.locator('[data-testid="add-seeds-1"]').click();
   {
@@ -425,17 +424,17 @@ test("a2p2 (field presses, recorded in the activity page's scaled frame): the sa
   const stopped2 = await press(page, sim, "pause", "ModelStopped");
   const saved2 = await saveMoment(page, stopped2.seq);
   console.log("AR5-A2P1-SAVED-AFTER-RESET", JSON.stringify(saved2));
-  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: false, reason: AFTER_RESET_NONE });
-  expect(saved2.pieces).not.toContain("replay");
-  await openCard(page, saved2.item);
-  await expect(card(page, saved2.item)).toHaveAttribute("data-replay", "none");
-  await expect(card(page, saved2.item).getByTestId("saved-card-replay")).toHaveCount(0);
-  const shown2 = await cardText(page, saved2.item);
-  console.log("AR5-A2P1-CARD-AFTER-RESET", JSON.stringify(shown2));
-  expect(shown2.why).not.toBeNull();
+  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: true, reason: null });
+  expect([...saved2.pieces].sort()).toEqual(["picture", "replay", "state"]);
   const offers = await page.evaluate(() => (window as any).__hazbot.savedRuns.replayOffers());
-  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(false);
+  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(true);
   expect(offers.find((o: any) => o.item === saved.item).offer.shown).toBe(true);
+  const after = await openViewer(page, saved2);
+  console.log("AR5-A2P1-CHECK-AFTER-RESET", JSON.stringify(after.check));
+  expect(after.check).toMatchObject({ op: "checked", item: saved2.item, tick: after.last, result: "exact" });
+  expect((await viewer(page)).failures).toEqual([]);
+  await page.getByTestId("replay-close").click({ timeout: 30_000 });
+  await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
 
   expect((await record(page)).filter((e) => e.kind === "student-event" && e.actor === "hazbot")).toEqual([]);
   expect(errors).toEqual([]);
