@@ -105,3 +105,30 @@ The owner: "A is the right behavior."
 - **What is NOT view mode:** a user this browser itself created, or one it chose to continue. Those open live, as now. The browser remembers per id which it is.
 - **In view mode the page is still usable for looking:** open the notebook and the storyboard, flip cards, replay a run. An action that would write (a run, a claim, a storyboard edit) is either let through in memory only and gone at reload, or blocked with the bar's two choices offered. Unit DU2b chooses per kind of action and says which. The viewer must never be led to think work was saved.
 - **Unit DU2b.**
+
+## Owner's answers on three findings, and on the server (2026-12-11, verbatim)
+
+The orchestrator had listed three findings from unit SB-I (`docs/completion/025-SBI.md`), numbered:
+1. the wildfire claim dock covers the time counter, the Zone 1 readout and the wind meter's title while a card waits;
+2. the dispute testing button sits on top of the evidence signal's corner;
+3. the evidence corner's link to the summary does not carry the user id, so with demo users on it would open the summary for the wrong record.
+
+The owner:
+
+> 1) leave until I've seen; 2) move it a little in general to avoid collisions overall; 3) fix this -- it's very
+> important that anyone looking at a user ID can also see the dashboard for that user's evidence and ratings (both
+> the summary dashboard and the researcher dashboard, BTW).
+>
+> Give me the draft words on a page. I'll provide the server once we have everything else finalized.
+
+How the orchestrator reads this:
+- **1. The wildfire dock:** left as built until the owner has seen it.
+- **2. The dispute button:** moved so that it collides with nothing: the evidence corner, the family, the Change my mind panel, the user pill and the view bar. The owner's "in general" is read as: check the lower-right corner's occupants together and place them so none overlap, not only this pair.
+- **3. DU-D13. Anyone looking at a user id can reach both dashboards for that user**, the summary view and the researcher dashboard, showing that user's evidence and ratings.
+  - The evidence corner's link carries the user.
+  - The user panel and the view bar each link to both dashboards for the current user.
+  - Both dashboards work in view mode: reads only, with the compact view bar.
+  - Each dashboard links to the other for the same user, and back to the activity as that user.
+- **The server (DU-Q1):** the owner provides it once everything else is final. Until then the review server's `/api/users` is the only shared backing; nothing is deployed.
+- **Draft words:** on the decisions page, round 7 (`review5/index.html`). This is unit DU4.
+- **Still open** (on that page): the "Saved." message under a claim written while only viewing.
