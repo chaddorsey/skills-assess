@@ -428,6 +428,9 @@ export function storyboardCss(fontUrl: string): string {
 .sb-toggle.sb-pulse { animation: sb-pulse 1.1s var(--sb-ease); }
 /* SB-E: hidden while a page modal (the opening, the context deck, a replay) is up. */
 body:has(dialog:modal) .sb-toggle { visibility: hidden; }
+/* SB-W: on a page with no central-question band (wildfire), the resources tray sits at the top right, under the
+   toggle; it moves down below the toggle. With the band (flood) the tray is already below it. */
+.surface:not(:has(.cq-band)) > .surface-tray { margin-top: 46px; }
 @keyframes sb-pulse {
   0% { box-shadow: 0 0 0 0 rgba(63, 111, 159, 0.55); transform: scale(1); }
   30% { transform: scale(1.12); }
