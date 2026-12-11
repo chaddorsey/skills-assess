@@ -7,10 +7,11 @@
 //  - each of the 21 pages is in the pages of at least 2 statements;
 //  - each LP-E- learning point has at least 1 statement; each MC-E- node has at least 1 statement and cites an entry
 //    id of docs/pedagogy/misconceptions/natural-selection.md or inheritance.md, or carries basis "inferred";
-//  - at least 1 misconception statement on each investigation's pages;
+//  - at least 1 misconception statement on each real activity's pages and on the open pages (plan 028 SQ; was "each
+//    investigation's pages");
 //  - at most 56 statements (the size of statements-wildfire.json);
-//  - questions-evo.json: CQ-E-i1 … CQ-E-i4, PROPOSED, the 19 ordered pages each in exactly one investigation, the open
-//    pages a10p5 and a10p8;
+//  - questions-evo.json: CQ-E-a1 … CQ-E-a10 (plan 028 SQ; was CQ-E-i1 … CQ-E-i4), PROPOSED, the 19 ordered pages each in
+//    exactly one activity's question, the open pages a10p8 and a10p9;
 //  - no statement or question text matches BANNED (plan 023 BG8: one plant or animal does not evolve).
 import { ER_CURRICULUM_PAGE_IDS, ER_OPEN_PAGE_IDS, ER_PAGE_ORDER, ER_PAGE_TABLE } from "@hazbot/contracts";
 import { readFileSync } from "node:fs";
@@ -109,9 +110,12 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
     }
   });
 
-  it("at least 1 misconception statement on each investigation's pages, and on the open pages", () => {
-    for (const group of ["i1", "i2", "i3", "i4", "open"]) {
-      const pages = ER_PAGE_TABLE.filter((r) => r.investigation === group).map((r) => r.id as string);
+  // Plan 028, unit SQ (was "... on each investigation's pages", groups i1 … i4 and open): the investigations are
+  // withdrawn; the groups are now the ten real activities' fixed-question pages and the open pages.
+  it("at least 1 misconception statement on each real activity's pages, and on the open pages", () => {
+    const groups = [...new Set(ER_PAGE_TABLE.filter((r) => !r.open).map((r) => `a${r.sourceActivity}`)), "open"];
+    for (const group of groups) {
+      const pages = ER_PAGE_TABLE.filter((r) => (group === "open" ? r.open : !r.open && `a${r.sourceActivity}` === group)).map((r) => r.id as string);
       expect(pages.length, group).toBeGreaterThan(0);
       const n = rows.filter((s) => s.misconception !== undefined && s.pages.map(pageOf).some((p) => pages.includes(p))).length;
       expect(n, `${group}: misconception statements`).toBeGreaterThanOrEqual(1);
@@ -119,18 +123,20 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
   });
 });
 
-describe("Evolution Readiness: the four central questions (plan 023, EC3)", () => {
-  it("CQ-E-i1 … CQ-E-i4, PROPOSED, each ordered page in exactly one investigation, the two open pages", () => {
+// Plan 028, unit SQ (docs/completion/028-SQ.md; was "the four central questions", CQ-E-i1 … CQ-E-i4, 18 ordered pages,
+// open pages a10p5, a10p8, a10p9): the ten real questions, one per real activity.
+describe("Evolution Readiness: the ten real central questions (plan 028 SQ)", () => {
+  it("CQ-E-a1 … CQ-E-a10, PROPOSED, each ordered page in exactly one activity's question, the two open pages", () => {
     expect(questions.status).toBe("PROPOSED");
-    expect(questions.questions.map((q) => q.id)).toEqual(["CQ-E-i1", "CQ-E-i2", "CQ-E-i3", "CQ-E-i4"]);
+    expect(questions.questions.map((q) => q.id)).toEqual(Array.from({ length: 10 }, (_, i) => `CQ-E-a${i + 1}`));
     for (const q of questions.questions) expect(q.status, q.id).toBe("proposed");
     for (const page of ER_PAGE_ORDER) {
       expect(questions.questions.filter((q) => q.pages.includes(page)).length, page).toBe(1);
     }
-    expect(ER_PAGE_ORDER.length).toBe(18); // plan 028 RN: was 19
-    expect(questions.questions.flatMap((q) => q.pages).length).toBe(18);
-    expect(questions.open.pages).toEqual(["a10p5", "a10p8", "a10p9"]);
-    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p5", "a10p8", "a10p9"]);
+    expect(ER_PAGE_ORDER.length).toBe(19); // plan 028 SQ: was 18 (plan 028 RN: was 19 before that)
+    expect(questions.questions.flatMap((q) => q.pages).length).toBe(19);
+    expect(questions.open.pages).toEqual(["a10p8", "a10p9"]);
+    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p8", "a10p9"]);
   });
 });
 

@@ -61,7 +61,7 @@ describe("the members' shape", () => {
   it("curriculumParts accepts the curriculum with its five word members, alone and on the attached adapter", () => {
     expect(() => curriculumParts(erCurriculum)).not.toThrow();
     const parts = curriculumParts(erCurriculum, erAttachedAdapter)!;
-    expect(parts.questions!.rows).toHaveLength(4);
+    expect(parts.questions!.rows).toHaveLength(10); // plan 028 SQ (was 4): the ten real questions
     expect(parts.context!.decks).toHaveLength(5);
     // Plan 025, unit RP6 (was `toHaveLength(2)`): the five W16-* draft rows of a saved run's card and titles (BG1, BG2)
     // follow the two W15-* rows.
@@ -83,13 +83,14 @@ describe("the members' shape", () => {
 });
 
 describe("K16 questions: the question feature", () => {
-  it("every page of an investigation has that investigation's question; the open pages have none fixed", () => {
+  // Plan 028, unit SQ (docs/completion/028-SQ.md; was "every page of an investigation has that investigation's question",
+  // keyed by `r.investigation`, i1 … i4): every non-open page has its REAL activity's question, keyed a<n>.
+  it("every non-open page has its real activity's question (a<n>); the open pages have none fixed", () => {
     for (const r of ER_PAGE_TABLE) {
       const place = placeOf(erCurriculum, r.id);
-      if (r.investigation === "open") expect(place).toEqual({ kind: "open" });
-      // Plan 023, unit EC9 (BG39) keyed the investigation a101 … a104; plan 028, unit QK (DEC-bg39) keys it by itself
-      // again (was `activity: ER_QUESTION_ACTIVITY[r.investigation]`).
-      else expect(place).toEqual({ kind: "activity", activity: r.investigation, id: `CQ-E-${r.investigation}`, text: EVO_QUESTIONS.find((x) => x.activity === r.investigation)!.text });
+      const a = `a${r.sourceActivity}`;
+      if (r.open) expect(place).toEqual({ kind: "open" });
+      else expect(place).toEqual({ kind: "activity", activity: a, id: `CQ-E-${a}`, text: EVO_QUESTIONS.find((x) => x.activity === a)!.text });
     }
     expect(erCurriculum.questions!.open).toEqual([...ER_OPEN_PAGE_IDS]);
   });
@@ -104,18 +105,20 @@ describe("K16 questions: the question feature", () => {
   // /question-set entry refused: activity is not a<n>/, no band and no entry): the member keys i4 as a104.
   // Plan 028, unit QK (DEC-bg39; was "... one entry (activity a104) is recorded"): evidence/question.ts accepts i1 … i4,
   // so the entry names the investigation itself.
-  it("GAP 1 closed: on a page of an investigation, with drafts=1, the band shows the question and one entry (activity i4) is recorded", () => {
+  // Plan 028, unit SQ (was "(activity i4)", the investigation): a4p3's real activity is a4.
+  it("GAP 1 closed: on a page with a fixed question, with drafts=1, the band shows the question and one entry (activity a4) is recorded", () => {
     expect(ER_QUESTIONS_SHOWN).toBe(true);
     const record = newRecord("a4p3");
     mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p3", search: DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("activity");
-    expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
+    expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "a4")!.text);
     expect(sets(record)).toHaveLength(1);
-    expect(sets(record)[0]).toMatchObject({ activity: "i4" });
+    expect(sets(record)[0]).toMatchObject({ activity: "a4" });
   });
-  it("with drafts=1, an open page shows the draft controls, marked, and the four questions to choose from", () => {
-    const record = newRecord("a10p5");
-    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p5", search: DRAFTS, debug: {} });
+  // Plan 028, unit SQ (was "the four questions", on a10p5, which now has activity 10's fixed question): a10p9.
+  it("with drafts=1, an open page shows the draft controls, marked, and the ten questions to choose from", () => {
+    const record = newRecord("a10p9");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p9", search: DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("open");
     const input = q("cq-input") as HTMLInputElement;
     expect(input.placeholder).toBe("What do you want to find out?");
@@ -137,7 +140,7 @@ describe("K16 questions: the question feature", () => {
     expect(q("cq-choose-link")).toBeNull();
     expect(q("cq-choices")).toBeNull();
     expect(document.querySelectorAll('[data-testid="cq-var"]')).toHaveLength(0);
-    expect(document.body.textContent).not.toMatch(/find out|Pick a question|Why does a plant/);
+    expect(document.body.textContent).not.toMatch(/find out|Pick a question|What do plants need/); // plan 028 SQ (was "Why does a plant", the withdrawn CQ-E-i1)
   });
   it("with drafts=1, a written question on an open page is recorded and its chips start pressed from the keyword table", () => {
     const record = newRecord("a10p8");
@@ -151,12 +154,13 @@ describe("K16 questions: the question feature", () => {
   // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1 again: choosing one of the four questions on an open page is
   // refused by the record (activity i<n>)", expecting `view.choose("i2")` to throw and no entry).
   // Plan 028, unit QK (DEC-bg39; was "(activity a102)", `view.choose("a102")`): keyed by the investigation, i2.
-  it("GAP 1 closed again: choosing one of the four questions on an open page is recorded (activity i2)", () => {
-    const record = newRecord("a10p5");
-    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p5", search: DRAFTS, debug: {} })!;
-    expect(view.choose("i2")).toBe(true);
+  // Plan 028, unit SQ (was "(activity i2)" on a10p5): the real activity key a2, on the open page a10p9.
+  it("GAP 1 closed again: choosing one of the ten questions on an open page is recorded (activity a2)", () => {
+    const record = newRecord("a10p9");
+    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p9", search: DRAFTS, debug: {} })!;
+    expect(view.choose("a2")).toBe(true);
     expect(sets(record)).toHaveLength(1);
-    expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "i2" });
+    expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "a2" });
   });
   // GAP 2 (read from the source, not closed). features/question.ts never reads the curriculum's `drafts`: once GAP 1
   // is closed, a PROPOSED question's words would show on its pages without drafts=1, though `questions` is in
@@ -179,7 +183,7 @@ describe("K16 questions: the question feature", () => {
     try {
       const bare = await load(NO_DRAFTS);
       expect(bare.questions).toBeUndefined();
-      for (const page of ["a4p3", "a10p5"]) {
+      for (const page of ["a4p3", "a10p9"]) {
         const debug: Record<string, unknown> = {};
         expect(mountQuestion({ root, curriculum: bare, record: newRecord(page), page, search: NO_DRAFTS, debug })).toBeNull();
         expect(debug.questionRefused).toMatch(/has no questions member/);
@@ -188,7 +192,7 @@ describe("K16 questions: the question feature", () => {
       const full = await load(DRAFTS);
       expect(full.questions).toBeDefined();
       mountQuestion({ root, curriculum: full, record: newRecord("a4p3"), page: "a4p3", search: DRAFTS, debug: {} });
-      expect(document.body.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
+      expect(document.body.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "a4")!.text);
     } finally {
       window.history.replaceState(null, "", `/${DRAFTS}`);
     }

@@ -50,16 +50,6 @@ describe("the question-set entry (plan 020, CQ1)", () => {
     expect(() => record.append({ kind: "question-set", source: "written", activity: null, text: "" })).toThrow(/question-set entry refused/);
   });
 
-  // Plan 028, unit QK (DEC-bg39 yes; docs/completion/028-QK.md): Evolution Readiness keys its four central questions
-  // by investigation, i1 … i4; those four are accepted beside a<n>, and nothing else is.
-  it("accepts the investigations i1 … i4 as a question's activity, and only those beside a<n>", () => {
-    const ok = { kind: "question-set", source: "activity", activity: "i1", text: null };
-    for (const a of ["i1", "i2", "i3", "i4", "a1", "a101"]) expect([a, questionProblem({ ...ok, activity: a })]).toEqual([a, null]);
-    for (const a of ["i0", "i5", "i10", "i", "I1", "open"]) expect([a, questionProblem({ ...ok, activity: a })]).toEqual([a, "activity is not a<n>"]);
-    const e = record.append({ kind: "question-set", source: "chosen", activity: "i2", text: null });
-    expect(parseExport(exportJsonl(record.entries())).entries.at(-1)).toEqual(e);
-  });
-
   it("is appended in its fixed key order, with no assistance stamp, and read back from the export", () => {
     const e = record.append({ text: null, activity: "a3", source: "chosen", kind: "question-set" });
     expect(Object.keys(e)).toEqual(["seq", "at", "rung", "kind", "source", "activity", "text"]);

@@ -10,7 +10,7 @@
 //    at a `rung` entry; stance-given at an answer. No paused-past-peak (these models have no peak).
 //  - Candidates: at the entry that closes a run on a page, ONE R-er-card candidate (`erCardClaimAt`): the first claim
 //    of the page's statements, in the order of relevance to the question in force there (a chosen question: the
-//    statements of its investigation's pages first; a written one: the claims whose `causes` meet its confirmed
+//    statements of its real activity's pages first (plan 028 SQ; was its investigation's); a written one: the claims whose `causes` meet its confirmed
 //    `variables`, else the PROPOSED keyword table's, first; no question: the map's order), that is not answered, not
 //    yet posed on this visit, and whose moment pick passes (claims/pick.ts checkMomentPick over the record so far,
 //    with this face's map, paths and rule move, channel `rule`). None when a statement was already posed on the page
@@ -175,8 +175,8 @@ export function erPageClaims(page: string): string[] {
 }
 
 // The claims relevant to the question in force on `page` just before `seq` (plan 021 OX3's reading, for this face's
-// tables): a chosen question (activity i1 … i4, the investigation; plan 028 QK, was a101 … a104 by BG39) -> the
-// statements of its investigation's pages (null for any other activity); a written one -> the claims whose `causes`
+// tables): a chosen question (activity a1 … a10, the real activity; plan 028 SQ, was i1 … i4 by plan 028 QK and a101 …
+// a104 by BG39) -> the statements of its activity's pages (null for any other activity); a written one -> the claims whose `causes`
 // meet its confirmed `variables` (an empty list is the student's "none"), else the keyword table's
 // (EVO_QUESTION_VARIABLES). Null: no question, or nothing named (the map's order stands).
 export function erRelevantClaims(entries: readonly EvidenceEntry[], page: string, seq: number): string[] | null {

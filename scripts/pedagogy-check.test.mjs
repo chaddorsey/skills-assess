@@ -161,6 +161,30 @@ test('E2: ST-E ids, lesson:E: pages of the page table, and the reading bar', asy
   assert.match(checkEvoReading({ statements: [] }, { questions: [{ text: long }] }).join('\n'), /questions-evo\.json: 26 words/);
 });
 
+// Plan 028, unit SQ: the owner's one reading exception (plan 028 section 8b, CQ-E-a4's full real question). Honoured
+// only when it names the question's exact text and its quote is in its source file (read through readFile); otherwise
+// it is itself a problem and the bar applies. The real store passes with the exception and fails without it.
+test('E2 (plan 028 SQ): an owner reading exception exempts exactly its text, only with the owner\'s words on disk', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { checkEvoReading, EVO_READING_BAR } = await import('./pedagogy-check.mjs');
+  const { ER_PAGE_TABLE } = await import('../packages/contracts/src/sims/evolution-readiness-page-table.ts');
+  const long = `${Array.from({ length: 20 }, () => 'catch').join(' ')}?`; // 20 words, 120 characters
+  const files = { 'plan.md': 'the owner said: keep the long one' };
+  const read = (f) => { if (!(f in files)) throw new Error('no file'); return files[f]; };
+  const q = (x) => ({ questions: [{ id: 'CQ-E-a4', text: long, ownerReadingException: x }] });
+  const ok = { text: long, source: 'plan.md', quote: 'keep the long one' };
+  const none = { statements: [] };
+  assert.deepEqual(checkEvoReading(none, q(ok), ER_PAGE_TABLE, EVO_READING_BAR, read), []);
+  assert.match(checkEvoReading(none, q(ok)).join('\n'), /120 characters/); // no reader: no exception
+  assert.match(checkEvoReading(none, q({ ...ok, quote: 'not said' }), ER_PAGE_TABLE, EVO_READING_BAR, read).join('\n'), /ownerReadingException does not name its text/);
+  assert.match(checkEvoReading(none, q({ ...ok, text: 'other' }), ER_PAGE_TABLE, EVO_READING_BAR, read).join('\n'), /120 characters/);
+  const rootRead = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const store = JSON.parse(rootRead('docs/pedagogy/store/authored/questions-evo.json'));
+  assert.deepEqual(checkEvoReading(none, store, ER_PAGE_TABLE, EVO_READING_BAR, rootRead), []);
+  assert.deepEqual(store.questions.filter((x) => x.ownerReadingException).map((x) => x.id), ['CQ-E-a4']);
+  assert.match(checkEvoReading(none, store).join('\n'), /131 characters/);
+});
+
 // Plan 023, unit EC5: six new lines name the -evo files, after the 23 lines before them, which print unchanged (the
 // first 21 equal the block docs/completion/023-EC2.md saved before EC2's first edit).
 test('EC5: the 21 old lines print as EC2 saved them; G1, G3, G2, G4, G6 and G8 lines name the -evo files, ok', async () => {

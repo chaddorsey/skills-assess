@@ -87,16 +87,21 @@ test('OX3: the check refuses a status, a missing or reordered variable, an empty
   mut((x) => { x.variables[3].stems.push('rain'); }, /stem "rain" appears twice/);
 });
 
-// Plan 023, unit EC2 (decision D8): Evolution Readiness's questions, PROPOSED, one per investigation of the page table.
+// Plan 023, unit EC2 (decision D8): Evolution Readiness's questions, PROPOSED. Plan 028, unit SQ
+// (docs/completion/028-SQ.md; was one per investigation i1 … i4, 18 ordered pages, open a10p5, a10p8, a10p9): one per
+// real activity a1 … a10, each with its full real question (teacherText) and provenance; 19 ordered pages; open a10p8,
+// a10p9.
 const evoMod = await import('./pedagogy-questions.mjs');
 const evoDoc = () => JSON.parse(read(evoMod.EVO_AUTHORED));
+const ACTS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10'];
 const fullEvo = () => ({
   status: 'PROPOSED',
-  questions: ['i1', 'i2', 'i3', 'i4'].map((i) => ({
-    id: `CQ-E-${i}`, activity: i, text: `Question ${i}?`, status: 'proposed',
-    pages: evoMod.ER_PAGE_TABLE_FOR_TESTS.filter((r) => r.investigation === i).map((r) => r.id),
+  questions: ACTS.map((a) => ({
+    id: `CQ-E-${a}`, activity: a, text: `Question ${a}?`, status: 'proposed', textBasis: 'verbatim',
+    teacherText: `Long question ${a}? Question ${a}?`, basis: 'verbatim', source: 'docs/x.md', locator: 'te:E:1',
+    pages: evoMod.ER_PAGE_TABLE_FOR_TESTS.filter((r) => !r.open && `a${r.sourceActivity}` === a).map((r) => r.id),
   })),
-  open: { pages: ['a10p5', 'a10p8', 'a10p9'] },
+  open: { pages: ['a10p8', 'a10p9'] },
 });
 
 test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.ts is what the generator writes (twice, identical bytes)', () => {
@@ -107,26 +112,32 @@ test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.
   assert.deepEqual(checkCommitted(), []);
 });
 
-test('CQ-E: four proposed rows on the page table\'s investigations pass; the 18 ordered pages each in one; open is a10p5, a10p8, a10p9', () => {
+test('CQ-E: ten proposed rows on the page table\'s real activities pass; the 19 ordered pages each in one; open is a10p8, a10p9', () => {
   const d = fullEvo();
   assert.deepEqual(evoMod.checkEvoQuestions(d), []);
   const pages = d.questions.flatMap((q) => q.pages);
-  assert.equal(pages.length, 18);
-  assert.equal(new Set(pages).size, 18);
+  assert.equal(pages.length, 19);
+  assert.equal(new Set(pages).size, 19);
   const ts = evoMod.renderEvoTs(d);
-  assert.match(ts, /"CQ-E-i4"/);
-  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p5","a10p8","a10p9"\]/);
+  assert.match(ts, /"CQ-E-a10"/);
+  assert.doesNotMatch(ts, /Long question/); // the full real question stays in the store
+  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p8","a10p9"\]/);
 });
 
-test('CQ-E: approved status, a missing investigation, wrong pages, a forbidden word and approvedBy each fail', () => {
+test('CQ-E: approved status, a missing activity, wrong pages, a forbidden word, approvedBy, an investigation key and missing provenance each fail', () => {
   const bad = (f) => { const d = fullEvo(); f(d); return evoMod.checkEvoQuestions(d); };
   assert.match(bad((d) => { d.status = 'APPROVED'; }).join('\n'), /not PROPOSED/);
   assert.match(bad((d) => { d.questions[0].status = 'approved'; }).join('\n'), /is not proposed/);
-  assert.match(bad((d) => { d.questions.pop(); }).join('\n'), /3 questions/);
-  assert.match(bad((d) => { d.questions[1].pages = d.questions[1].pages.slice(1); }).join('\n'), /are not the page table's pages of i2/);
-  assert.match(bad((d) => { d.questions[2].text = 'Which rabbit is wrong?'; }).join('\n'), /forbidden word "wrong"/);
+  assert.match(bad((d) => { d.questions.pop(); }).join('\n'), /9 questions/);
+  assert.match(bad((d) => { d.questions[1].pages = d.questions[1].pages.slice(1); }).join('\n'), /are not the page table's non-open pages of a2/);
+  assert.match(bad((d) => { d.questions[2].text = 'Which rabbit is wrong?'; d.questions[2].teacherText = 'Which rabbit is wrong?'; }).join('\n'), /forbidden word "wrong"/);
   assert.match(bad((d) => { d.questions[3].approvedBy = { sheet: 'x', answer: 'y' }; }).join('\n'), /approvedBy/);
   assert.match(bad((d) => { d.open.pages = ['a10p5']; }).join('\n'), /open pages/);
+  assert.match(bad((d) => { d.questions[0].id = 'CQ-E-i1'; d.questions[0].activity = 'i1'; }).join('\n'), /is not CQ-E-a<n>/);
+  assert.match(bad((d) => { delete d.questions[4].teacherText; }).join('\n'), /no teacherText/);
+  assert.match(bad((d) => { d.questions[4].locator = ''; }).join('\n'), /a source and a locator/);
+  assert.match(bad((d) => { d.questions[5].text = 'Not in it?'; }).join('\n'), /not a part of teacherText/);
+  assert.match(bad((d) => { d.questions[6].textBasis = 'paraphrase'; }).join('\n'), /no paraphraseOf/);
 });
 
 // Plan 023, unit EC8: Evolution Readiness's keyword table.

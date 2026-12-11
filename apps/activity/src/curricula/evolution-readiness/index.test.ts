@@ -11,42 +11,45 @@ import { CURRICULA, curriculumOfClaimsSim } from "../registry";
 import { ER_CURRICULUM_PAGES, erAttachedAdapter } from "./attached";
 import { ER_CURRICULUM_ID, ER_DRAFT_MEMBERS, erCurriculum } from "./index";
 
-// Plan 023 section 2.1: page id -> [incarnation, investigation].
-const SECTION_2_1: Readonly<Record<string, readonly [string, string]>> = {
-  a1p3: ["five-sunlight-one-plant", "i1"],
-  a1p4: ["five-sunlight-three-plants-graph", "i1"],
-  a5p2: ["five-water-three-plants", "i1"],
-  a2p2: ["field-three-plants-breed-true", "i2"],
-  a2p7: ["three-sunlight", "i2"],
-  a3p2: ["three-sunlight", "i2"],
-  a4p2: ["field-one-plant-one-sunlight", "i2"],
-  a3p5: ["field-one-plant-variation", "i2"],
-  a5p4: ["field-water-one-plant-variation", "i2"],
-  a6p2: ["rabbit-controllable", "i3"],
-  a6p4: ["rabbit-controllable-multi", "i3"],
-  a7p3: ["grass-variation", "i3"],
-  a7p5: ["grass-rabbits-variation", "i3"],
-  a9p4: ["hawk-controllable", "i3"],
-  a4p3: ["mountain-sunlight-variation", "i4"],
-  a8p4: ["dam-plants-rabbits", "i4"],
-  a8p6: ["dam-plants-rabbits-reverse", "i4"],
-  a9p5: ["hawk-rabbit-evolution", "i4"],
-  a10p5: ["super-model-no-foxes", "open"],
-  a10p8: ["super-model-foxes-open", "open"],
-  a10p9: ["super-model-foxes-open", "open"],
+// Plan 023 section 2.1: page id -> [incarnation, open?]. Plan 028, unit SQ (docs/completion/028-SQ.md; was
+// [incarnation, investigation], i1 … i4 or "open"): the investigations are withdrawn; a page is open (the student writes
+// or chooses the question) or carries its real activity's question. a10p5 is no longer open (activity 10's question).
+const SECTION_2_1: Readonly<Record<string, readonly [string, boolean]>> = {
+  a1p3: ["five-sunlight-one-plant", false],
+  a1p4: ["five-sunlight-three-plants-graph", false],
+  a5p2: ["five-water-three-plants", false],
+  a2p2: ["field-three-plants-breed-true", false],
+  a2p7: ["three-sunlight", false],
+  a3p2: ["three-sunlight", false],
+  a4p2: ["field-one-plant-one-sunlight", false],
+  a3p5: ["field-one-plant-variation", false],
+  a5p4: ["field-water-one-plant-variation", false],
+  a6p2: ["rabbit-controllable", false],
+  a6p4: ["rabbit-controllable-multi", false],
+  a7p3: ["grass-variation", false],
+  a7p5: ["grass-rabbits-variation", false],
+  a9p4: ["hawk-controllable", false],
+  a4p3: ["mountain-sunlight-variation", false],
+  a8p4: ["dam-plants-rabbits", false],
+  a8p6: ["dam-plants-rabbits-reverse", false],
+  a9p5: ["hawk-rabbit-evolution", false],
+  a10p5: ["super-model-no-foxes", false],
+  a10p8: ["super-model-foxes-open", true],
+  a10p9: ["super-model-foxes-open", true],
 };
-const PAGE_ORDER = ["a1p3", "a1p4", "a2p2", "a2p7", "a3p2", "a3p5", "a4p2", "a4p3", "a5p2", "a5p4", "a6p2", "a6p4", "a7p3", "a7p5", "a8p4", "a8p6", "a9p4", "a9p5"];
+// Plan 028, unit SQ (was 18, ending at a9p5): a10p5 is in the order.
+const PAGE_ORDER = ["a1p3", "a1p4", "a2p2", "a2p7", "a3p2", "a3p5", "a4p2", "a4p3", "a5p2", "a5p4", "a6p2", "a6p4", "a7p3", "a7p5", "a8p4", "a8p6", "a9p4", "a9p5", "a10p5"];
 // Plan 023 D3: the content members, every one PROPOSED.
 // Plan 028, unit RC (named edit; was the list ending at "context"): and "resources", the PROPOSED resource cards.
 const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
 
 describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROVISIONAL", () => {
-  it("has 21 rows with section 2.1's ids, incarnations and investigations, each provisional", () => {
+  it("has 21 rows with section 2.1's ids, incarnations and open flags, each provisional", () => {
     expect(ER_PAGE_TABLE).toHaveLength(21);
     expect([...ER_CURRICULUM_PAGE_IDS].sort()).toEqual(Object.keys(SECTION_2_1).sort());
     for (const r of ER_PAGE_TABLE) {
-      expect([r.id, r.incarnation, r.investigation, r.provisional]).toEqual([r.id, ...SECTION_2_1[r.id]!, true]);
-      expect(["i1", "i2", "i3", "i4", "open"]).toContain(r.investigation);
+      expect([r.id, r.incarnation, r.open, r.provisional]).toEqual([r.id, ...SECTION_2_1[r.id]!, true]);
+      expect("investigation" in r).toBe(false); // plan 028 SQ: nothing depends on an investigation
       expect(ER_INCARNATION_IDS as readonly string[]).toContain(r.incarnation);
       expect(r.id).toMatch(new RegExp(`^a${r.sourceActivity}p\\d$`));
     }
@@ -58,20 +61,21 @@ describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROV
     for (const id of ["dam-plants", "hawk-rabbit-snow", "hawk-rabbit-brown"]) expect(used).not.toContain(id);
   });
 
-  it("the page order is 18 (plan 028 RN: was the paper's 19); the open pages are a10p5, a10p8 and a10p9", () => {
+  // Plan 028, unit SQ (was "the page order is 18 ...; the open pages are a10p5, a10p8 and a10p9").
+  it("the page order is 19 (plan 028 SQ: a10p5 carries activity 10's question); the open pages are a10p8 and a10p9", () => {
     expect(ER_PAGE_ORDER).toEqual(PAGE_ORDER);
-    expect(ER_OPEN_PAGE_IDS).toEqual(["a10p5", "a10p8", "a10p9"]);
+    expect(ER_OPEN_PAGE_IDS).toEqual(["a10p8", "a10p9"]);
   });
 });
 
 describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
-  it("is evolution-readiness-000, titled PROVISIONAL, with the 21 pages and the 18-entry page order", () => {
+  it("is evolution-readiness-000, titled PROVISIONAL, with the 21 pages and the 19-entry page order (plan 028 SQ; was 18)", () => {
     expect(erCurriculum.id).toBe(ER_CURRICULUM_ID);
     expect(ER_CURRICULUM_ID).toBe("evolution-readiness-000");
     expect(erCurriculum.title).toMatch(/PROVISIONAL/);
     expect(erCurriculum.pages!.ids).toEqual([...ER_CURRICULUM_PAGE_IDS]);
     expect(erCurriculum.pageOrder).toEqual(PAGE_ORDER);
-    expect(erCurriculum.pageOrder).toHaveLength(18);
+    expect(erCurriculum.pageOrder).toHaveLength(19);
   });
 
   // Plan 028, unit OP (named edit; was `present.filter((m) => m !== "pages" && m !== "pageOrder")` and no `opening`
@@ -92,7 +96,7 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
     expect(() => curriculumParts(erCurriculum)).not.toThrow();
     const parts = curriculumParts(erCurriculum, erAttachedAdapter)!;
     expect(parts.pages!.ids).toHaveLength(21);
-    expect(parts.pageOrder).toHaveLength(18);
+    expect(parts.pageOrder).toHaveLength(19); // plan 028 SQ (was 18): a10p5 is in the order
     expect(parts.statements!.ids).toEqual(parts.statements!.table.map((s) => s.id));
   });
 

@@ -8,7 +8,11 @@
 //     second of the four questions; the record holds one `question-set`, source "chosen", activity "i2", and the band
 //     shows that question.
 // Plan 028, unit QK (DEC-bg39; docs/completion/028-QK.md): the activities were "a104" and "a102" (plan 023 BG39 keyed
-// the investigations a101 … a104); evidence/question.ts now accepts i1 … i4, so the entries name the investigation.
+// the investigations a101 … a104); QK made them "i4" and "i2".
+// Plan 028, unit SQ (docs/completion/028-SQ.md): the investigations are withdrawn; the questions are the ten real ones,
+// keyed by real activity. Now: 1. a4p3's band shows activity a4's question, entry activity "a4"; 2. the open page is
+// a10p9 (a10p5 carries activity 10's fixed question since SQ), ten questions to choose from, the second is activity
+// "a2". NOT RUN by unit SQ (no browser); edited by reasoning.
 // The spec types and clicks where a student would; it waits on rendered elements and the record.
 import type { Page } from "@playwright/test";
 import { EVO_QUESTIONS } from "@hazbot/contracts";
@@ -29,26 +33,26 @@ async function boot(page: Page, id: string): Promise<void> {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a4p3: the band shows investigation i4's question; one question-set entry, activity i4", async ({ page, networkGuard }) => {
+test("a4p3: the band shows activity a4's question; one question-set entry, activity a4", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   await boot(page, "a4p3");
   await expect(page.getByTestId("central-question")).toHaveAttribute("data-kind", "activity", { timeout: 30_000 });
-  await expect(page.getByTestId("cq-text")).toContainText(textOf("i4"));
+  await expect(page.getByTestId("cq-text")).toContainText(textOf("a4"));
   await expect.poll(async () => (await sets(page)).length, { timeout: 30_000 }).toBe(1);
-  expect((await sets(page))[0]).toMatchObject({ source: "activity", activity: "i4" });
+  expect((await sets(page))[0]).toMatchObject({ source: "activity", activity: "a4" });
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a10p5 (open): choosing the second question records source chosen, activity i2, and shows it", async ({ page, networkGuard }) => {
+test("a10p9 (open): choosing the second question records source chosen, activity a2, and shows it", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
-  await boot(page, "a10p5");
+  await boot(page, "a10p9");
   await expect(page.getByTestId("central-question")).toHaveAttribute("data-kind", "open", { timeout: 30_000 });
   await page.getByTestId("cq-choose-link").click();
   const choices = page.getByTestId("cq-choice");
-  await expect(choices).toHaveCount(4);
+  await expect(choices).toHaveCount(10);
   await choices.nth(1).click();
   await expect.poll(async () => (await sets(page)).length, { timeout: 30_000 }).toBe(1);
-  expect((await sets(page))[0]).toMatchObject({ source: "chosen", activity: "i2" });
-  await expect(page.getByTestId("cq-text")).toContainText(textOf("i2"));
+  expect((await sets(page))[0]).toMatchObject({ source: "chosen", activity: "a2" });
+  await expect(page.getByTestId("cq-text")).toContainText(textOf("a2"));
   expect(networkGuard.violations).toEqual([]);
 });

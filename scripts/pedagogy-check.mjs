@@ -620,7 +620,7 @@ export function checkEvoStore(name, doc, readFile = null) {
 }
 
 // E2: statement and question ids, their pages in the page table, and the reading bar.
-export function checkEvoReading(statements, questions, table = ER_PAGE_TABLE, bar = EVO_READING_BAR) {
+export function checkEvoReading(statements, questions, table = ER_PAGE_TABLE, bar = EVO_READING_BAR, readFile = null) {
   const errs = [];
   const ids = new Set(table.map((r) => r.id));
   const seen = new Set();
@@ -636,7 +636,17 @@ export function checkEvoReading(statements, questions, table = ER_PAGE_TABLE, ba
   }
   const texts = (statements.statements || []).map((s) => s.text).filter((t) => typeof t === 'string');
   for (const e of readingCheck(texts, bar).errs) errs.push(`E2: statements-evo.json: ${e}`);
-  const qs = (questions.questions || []).map((q) => q.text).filter((t) => typeof t === 'string');
+  // Plan 028, unit SQ: the owner's one reading exception. A question whose `ownerReadingException` names its exact text
+  // and quotes the owner's decision from a file that holds the quote (plan 028 section 8b: CQ-E-a4, "the full real
+  // question", 131 characters) is left out of the per-string bar; every other string is held to it. Without a file
+  // reader (readFile null) no exception is honoured.
+  const excepted = (q) => {
+    const x = q?.ownerReadingException;
+    if (!x || x.text !== q.text || typeof x.source !== 'string' || typeof x.quote !== 'string' || !x.quote || readFile === null) return false;
+    try { return readFile(x.source).replace(/\s+/g, ' ').includes(x.quote); } catch { return false; }
+  };
+  for (const q of questions.questions || []) if (q?.ownerReadingException !== undefined && !excepted(q)) errs.push(`E2: ${q.id}: its ownerReadingException does not name its text, or its quote is not in ${q.ownerReadingException?.source}`);
+  const qs = (questions.questions || []).filter((q) => !excepted(q)).map((q) => q.text).filter((t) => typeof t === 'string');
   for (const e of readingCheck(qs, { maxWords: bar.maxWords, maxChars: bar.maxChars }).errs) errs.push(`E2: questions-evo.json: ${e}`);
   return errs;
 }
@@ -660,7 +670,8 @@ add('E8 scaffold-wording-evo.json, question-variables-evo.json and glosses-evo.j
 
 add('E2 statements-evo.json and questions-evo.json: ids, pages in the Evolution Readiness page table, and the reading bar of plan 023 D9 (each at most 25 words and 118 characters; the statements\' mean index at most 4.74)', () => has(STORE, 'authored', 'statements-evo.json'), () =>
   checkEvoReading(readJson(path.join(STORE, 'authored', 'statements-evo.json')),
-    has(STORE, 'authored', 'questions-evo.json') ? readJson(path.join(STORE, 'authored', 'questions-evo.json')) : { questions: [] }));
+    has(STORE, 'authored', 'questions-evo.json') ? readJson(path.join(STORE, 'authored', 'questions-evo.json')) : { questions: [] },
+    ER_PAGE_TABLE, EVO_READING_BAR, (f) => readFileSync(path.join(ROOT, f), 'utf8')));
 
 // ---- Plan 023, unit EC5: Evolution Readiness's claim records, reveal, gaps, dependencies and the two generated tables
 // (six new lines; the 23 lines above are unchanged). Each names its -evo file and runs that script's evo check.

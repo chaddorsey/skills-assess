@@ -178,21 +178,25 @@ describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
     expect(erCardOrder(q, "a10p5", 2)).toEqual(erPageClaims("a10p5"));
   });
 
-  // Plan 028, unit QK (DEC-bg39): the question's activity is the investigation itself (was "a103", BG39).
-  it("a chosen question (i3) puts its investigation's statements first on an open page", () => {
-    const q = [{ seq: 1, at: 1, rung: "a10p8", kind: "question-set", source: "chosen", activity: "i3", text: "x" }] as unknown as EvidenceEntry[];
+  // Plan 028, unit SQ (docs/completion/028-SQ.md; was plan 028 QK's "a chosen question (i3) puts its investigation's
+  // statements first", pages a6p2 … a9p4, and before that "a103", BG39): the question's activity is the real activity.
+  it("a chosen question (a6) puts its activity's statements first on an open page", () => {
+    const q = [{ seq: 1, at: 1, rung: "a10p8", kind: "question-set", source: "chosen", activity: "a6", text: "x" }] as unknown as EvidenceEntry[];
     const rel = erRelevantClaims(q, "a10p8", 2)!;
     expect(rel.length).toBeGreaterThan(0);
-    for (const id of rel) expect((PAGES_OF.get(id) ?? []).some((p) => ["a6p2", "a6p4", "a7p3", "a7p5", "a9p4"].includes(p)), id).toBe(true);
+    for (const id of rel) expect((PAGES_OF.get(id) ?? []).some((p) => ["a6p2", "a6p4"].includes(p)), id).toBe(true);
   });
 
-  // Plan 028, unit QK: a record written before QK names "a103"; it still parses (a<n>) but names no investigation now,
-  // so no claim is relevant by it and the map's order stands.
-  it("a chosen question recorded as a103 (before QK) names no investigation: null, the map's order", () => {
-    const q = [{ seq: 1, at: 1, rung: "a10p8", kind: "question-set", source: "chosen", activity: "a103", text: null }] as unknown as EvidenceEntry[];
-    expect(erRelevantClaims(q, "a10p8", 2)).toBeNull();
-    expect(erCardOrder(q, "a10p8", 2)).toEqual(erPageClaims("a10p8"));
-  });
+  // Plan 028, unit QK: a record written before QK names "a103"; it still parses (a<n>) but names no activity of the
+  // questions, so no claim is relevant by it and the map's order stands. Plan 028, unit SQ: the same for a record written
+  // between QK and SQ, which names an investigation ("i3"; evidence/question.ts now refuses i<n> in a new entry again).
+  for (const old of ["a103", "i3"]) {
+    it(`a chosen question recorded as ${old} names no activity of the questions: null, the map's order`, () => {
+      const q = [{ seq: 1, at: 1, rung: "a10p8", kind: "question-set", source: "chosen", activity: old, text: null }] as unknown as EvidenceEntry[];
+      expect(erRelevantClaims(q, "a10p8", 2)).toBeNull();
+      expect(erCardOrder(q, "a10p8", 2)).toEqual(erPageClaims("a10p8"));
+    });
+  }
 });
 
 // Measured, not a gate (docs/completion/023-EC9.md, "Not verified"): the live card (features/flood-statement.ts

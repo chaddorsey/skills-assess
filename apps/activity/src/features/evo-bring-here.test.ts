@@ -46,7 +46,9 @@ describe("plan 028 FX fix 2: Bring here on Evolution Readiness's open pages", ()
     expect(evo!.text).toBe("Bring here");
   });
 
-  for (const page of ["a10p5", "a10p8"]) {
+  // Plan 028, unit SQ (docs/completion/028-SQ.md; was ["a10p5", "a10p8"]): a10p5 carries activity 10's fixed question
+  // since SQ, so Bring here (an open page's control) is checked on the two open pages a10p8 and a10p9.
+  for (const page of ["a10p8", "a10p9"]) {
     it(`${page} with notebook=1: the mount does not throw; a past claim offers "Bring here [draft]" and the press brings it`, () => {
       const r = withPast(page);
       const w = mount(r, page);

@@ -21,7 +21,7 @@ const KEYS = ["kind", "source", "activity", "text"] as const;
 const OPTIONAL = ["variables"];
 const VARIABLE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const STAMPS = ["seq", "at", "rung"];
-const ACTIVITY = /^(a\d+|i[1-4])$/; // plan 028 QK (DEC-bg39): also Evolution Readiness's investigations i1 … i4
+const ACTIVITY = /^a\d+$/;
 
 const isRecord = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === "object" && !Array.isArray(x);
 const length = (s: string): number => [...s].length;

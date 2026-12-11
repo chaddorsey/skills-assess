@@ -99,7 +99,7 @@ describe("the rows' tables", () => {
     for (const n of ER_CONTROL_NUDGES) expect([n.page, ER_ANCHORS_BY_MODEL[MODEL_OF.get(n.page)! as keyof typeof ER_ANCHORS_BY_MODEL].includes(n.anchor)]).toEqual([n.page, true]);
     for (const [page, b] of Object.entries(ER_GRAPH_BUTTONS)) expect([page, ER_ANCHORS_BY_MODEL[MODEL_OF.get(page)! as keyof typeof ER_ANCHORS_BY_MODEL].includes(b)]).toEqual([page, true]);
     for (const r of ER_PAGE_TABLE) expect(ER_ANCHORS_BY_MODEL[r.incarnation as keyof typeof ER_ANCHORS_BY_MODEL]).toContain("play");
-    expect(ER_QUESTION_NUDGE_PAGES).toEqual(ER_PAGE_TABLE.filter((r) => r.investigation === "open").map((r) => r.id));
+    expect(ER_QUESTION_NUDGE_PAGES).toEqual(ER_PAGE_TABLE.filter((r) => r.open).map((r) => r.id)); // plan 028 SQ (was `r.investigation === "open"`)
   });
   it("every words row a nudge names is a draft row of the curriculum's table; at most 25 words and 118 characters; no `evolve` or `adapt`", () => {
     const named = [...NUDGES.flatMap((r) => (r.words === null ? [] : [r.words])), ...ER_CONTROL_NUDGES.map((n) => n.words)];
@@ -335,9 +335,11 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
   });
 });
 
+// Plan 028, unit SQ (docs/completion/028-SQ.md; was a10p5, which carries activity 10's fixed question since SQ): the
+// open page a10p8 (same events: hawks can be removed there too).
 describe("R-er-question (OQ): a run started on an open page with no question", () => {
-  it("a10p5 with the question band: says the draft words, points at nothing", () => {
-    const w = world("a10p5", NUDGES, { words: WORDS, questionBand: true });
+  it("a10p8 with the question band: says the draft words, points at nothing", () => {
+    const w = world("a10p8", NUDGES, { words: WORDS, questionBand: true });
     w.ev("OrganismsRemoved", { species: "hawks" });
     w.start(plants(1));
     w.quiet();
@@ -346,12 +348,12 @@ describe("R-er-question (OQ): a run started on an open page with no question", (
     expect(w.says()).toEqual([words("W17-question")]);
   });
   it("not raised without the band (question=1), with a question in force, or on a page that is not open; dropped when a question is set first", () => {
-    const off = world("a10p5", NUDGES);
+    const off = world("a10p8", NUDGES);
     off.ev("OrganismsRemoved", { species: "hawks" });
     off.start(plants(1));
     off.quiet();
     expect(off.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const asked = world("a10p5", NUDGES, { words: WORDS, questionBand: true });
+    const asked = world("a10p8", NUDGES, { words: WORDS, questionBand: true });
     asked.r.append({ kind: "question-set", source: "written", activity: null, text: "What if the hawks go?" } as never);
     asked.ev("OrganismsRemoved", { species: "hawks" });
     asked.start(plants(1));
@@ -361,7 +363,7 @@ describe("R-er-question (OQ): a run started on an open page with no question", (
     guided.start(plants(1));
     guided.quiet();
     expect(guided.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const later = world("a10p5", NUDGES, { words: WORDS, questionBand: true });
+    const later = world("a10p8", NUDGES, { words: WORDS, questionBand: true });
     later.ev("OrganismsRemoved", { species: "hawks" });
     later.start(plants(1));
     later.r.append({ kind: "question-set", source: "written", activity: null, text: "What if the hawks go?" } as never);
