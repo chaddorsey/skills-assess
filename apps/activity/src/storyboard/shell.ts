@@ -152,6 +152,7 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
     tiles.hidden = on;
   };
   drawerHandle.addEventListener("click", () => setCollapsed(!drawerCollapsed));
+  setCollapsed(false);
   drawerLabel.addEventListener("click", () => setCollapsed(!drawerCollapsed));
 
   panel.append(head, editor.el, drawer);
@@ -500,7 +501,7 @@ export function storyboardCss(fontUrl: string): string {
   margin-bottom: -1px;
   padding-bottom: 1px;
 }
-.sb-tab-title {
+.storyboard .sb-tab-title {
   font: 400 21px/1 var(--nb-hand);
   color: inherit;
   background: none;
@@ -735,9 +736,9 @@ input.sb-tab-title::placeholder, .sb-tab-title[data-untitled="true"] { color: #a
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  min-height: 92px;
+  min-height: 76px;
   max-height: 168px;
-  padding: 6px 18px 16px;
+  padding: 4px 18px 14px;
   overflow-x: auto;
   overflow-y: hidden;
 }

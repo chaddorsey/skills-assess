@@ -387,7 +387,7 @@ export function mountEditor(o: EditorOptions): Editor {
         ghost.classList.add("sb-ghost");
         ghost.removeAttribute("data-testid");
         ghost.style.width = `${tr.width}px`;
-        (paper.ownerDocument.body ?? paper).append(ghost);
+        (paper.closest(".storyboard") ?? paper.ownerDocument.body ?? paper).append(ghost);
         tile.classList.add("sb-tile-source");
       }
       ghost.style.transform = `translate(${ev.clientX - (sx - tr.left)}px, ${ev.clientY - (sy - tr.top)}px) rotate(-2deg)`;
