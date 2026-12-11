@@ -81,7 +81,9 @@
 import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimAdapter, type SimRunLifecycle, type SimRunPhase, type SimRunPhaseTracker, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
-import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
+import { saveItem, type ContentStore } from "../evidence/content";
+// Plan 029, unit DU1: the content store is the current user's (users/seam.ts); without users=1, openContentStore as before.
+import { openUserContent } from "../users/seam";
 import { browserEngine } from "../evidence/digest";
 import { createRunTracker, deriveRunCores, startedRunNumbers } from "../evidence/runs";
 import {
@@ -522,7 +524,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const member = runRecordOf(ctx.sim);
   if (!member) return null;
   const lifecycle = ctx.sim.runLifecycle ?? null;
-  const content = o.content ?? openContentStore(ctx.sim.key);
+  const content = o.content ?? openUserContent(ctx.sim.key);
   const host = o.host ?? ctx.surface.root;
   const search = o.search ?? pageSearch();
   const W = SAVED_RUNS_WORDS;

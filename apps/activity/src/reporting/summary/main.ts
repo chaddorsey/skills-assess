@@ -11,7 +11,7 @@
 import { readCtRuleSet } from "@hazbot/reporting";
 import rulesJson from "../../../../../packages/reporting/rules/ct-rules-3.json";
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { openContentStore, type ContentStore } from "../../evidence/content";
+import type { ContentStore } from "../../evidence/content";
 import { evidencePrefix } from "../../evidence/store";
 import { isDashboardSim } from "../dashboard/pipeline";
 import { readRecordFrom, recordSignature } from "../dashboard/read";
@@ -20,6 +20,11 @@ import { demoRecord, DEMO_SIM } from "./demo";
 import { buildSummary } from "./model";
 import { SUMMARY_CSS } from "./style";
 import { renderChooser, renderSummary, SIM_LABEL, type RenderOptions } from "./view";
+// Plan 029, unit DU1 (DU-D10): `summary.html?user=<id>` (or users=1) reads that user's record and pictures. Without the
+// switch, exactly as before (users/seam.ts: openUserContent is openContentStore, userRecordStorage is localStorage).
+import { DASHBOARD_SIMS } from "../dashboard/pipeline";
+import { currentUser, openUserContent, userRecordStorage } from "../../users/seam";
+import { usersOn } from "../../users/switch";
 
 const POLL_MS = 2000;
 
@@ -46,7 +51,7 @@ function boot(): void {
   let content: ContentStore | null = null;
   if (!sample) {
     try {
-      content = openContentStore(sim);
+      content = openUserContent(sim);
     } catch {
       content = null;
     }
@@ -83,7 +88,7 @@ function boot(): void {
   const refresh = (): void => {
     let storage: Storage;
     try {
-      storage = window.localStorage;
+      storage = userRecordStorage() ?? window.localStorage;
     } catch {
       root.replaceChildren(document.createTextNode("This browser's storage cannot be read, so there is no record to show."));
       return;
@@ -94,10 +99,12 @@ function boot(): void {
     draw(readRecordFrom(storage, sim));
   };
   window.addEventListener("storage", (e) => {
-    if (e.key === null || e.key.startsWith(prefix)) refresh();
+    if (e.key === null || e.key.startsWith(prefix) || currentUser() !== null) refresh();
   });
   window.setInterval(refresh, POLL_MS);
   refresh();
 }
 
-boot();
+// Plan 029, unit DU1: with users on, the user is chosen and installed first, then the control (users/page.ts).
+if (usersOn(location.search)) void import("../../users/page").then((u) => u.startUsers("summary", new URLSearchParams(location.search).get("sim") ?? DASHBOARD_SIMS[0], DASHBOARD_SIMS, boot));
+else boot();
