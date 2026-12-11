@@ -134,8 +134,9 @@ describe("mergeDefaults: precedence", () => {
     // (implied by situations=1) and certainty (retired), in no profile.
     // Plan 024, round 4, FR-tour (unit AP4, named edit; was with "tour" in this list for every profile): tour=1 is in
     // flood's profile, so "tour" is checked here only for wildfire and the Lab.
+    // Plan 028, unit AP2 (named edit; was "tour" checked for every profile but flood's): tour=1 is in evo's profile too.
     for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
-      for (const [k] of rows) expect([...(sim === "flooding-model" ? [] : ["tour"]), "signs", "model", "script", "opening", "affordance", "inspect", "sim", "page", "facts", "tiers", "certainty"]).not.toContain(k);
+      for (const [k] of rows) expect([...(sim === "flooding-model" || sim === "evolution-readiness" ? [] : ["tour"]), "signs", "model", "script", "opening", "affordance", "inspect", "sim", "page", "facts", "tiers", "certainty"]).not.toContain(k);
     }
   });
 });
@@ -245,8 +246,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       expect(keys("lab")).not.toContain(k);
     }
   });
-  it("only wildfire, flood and the Lab have an entry (Connected Bio none)", () => {
-    expect(Object.keys(DEFAULTS_PROFILE).sort()).toEqual(["flooding-model", "lab", "wildfire-model"]);
+  // Plan 028, unit AP2 (named edit; was "only wildfire, flood and the Lab ...", the three keys): + Evolution Readiness.
+  it("only wildfire, flood, the Lab and Evolution Readiness have an entry (Connected Bio none)", () => {
+    expect(Object.keys(DEFAULTS_PROFILE).sort()).toEqual(["evolution-readiness", "flooding-model", "lab", "wildfire-model"]);
   });
   it("no test switch is in any profile: signs, tour, inspect (plan 018 DF1: signs=1 'TEST SWITCH, never default')", () => {
     for (const sim of Object.keys(DEFAULTS_PROFILE)) {
@@ -263,7 +265,10 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       // of flood's profile (cmm=1 in its place), so "prove" is checked for every profile and "cmm" for wildfire and the Lab.
       // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was "notebook" checked for wildfire too): option B puts
       // notebook=1 in wildfire's profile, so "notebook" is checked only for the Lab.
-      for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...(sim === "flooding-model" ? [] : ["tour", "question", "context", "companion", "cmm", "fade"]), ...(sim === "lab" ? ["notebook"] : [])]) {
+      // Plan 028, unit AP2 (named edit; was the flood-only list for every other profile): evo's profile holds tour,
+      // question and context (and notebook), as flood's does; it holds no companion, cmm or fade.
+      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : ["tour", "question", "context", "companion", "cmm", "fade"];
+      for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike, ...(sim === "lab" ? ["notebook"] : [])]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }

@@ -452,6 +452,14 @@ export const afterRCEvolutionReadiness: Capabilities = {
   resources: ON,
 };
 
+// Plan 028, unit AP2 (named chain link; docs/completion/028-AP2.md): Evolution Readiness has a defaults profile entry
+// (defaults.ts DEFAULTS_PROFILE, the owner's D-defaults = yes), so `defaults`, which was no("defaults profile entry"),
+// is ON. Everything else is RC's.
+export const afterAP2EvolutionReadiness: Capabilities = {
+  ...afterRCEvolutionReadiness,
+  defaults: ON,
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -495,9 +503,10 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
   // Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness` in both lines): `afterRP6EvolutionReadiness`.
   // Plan 028, unit OP (named edit; was `afterRP6EvolutionReadiness` in both lines): `afterOPEvolutionReadiness`.
   // Plan 028, unit RC (named edit; was `afterOPEvolutionReadiness` in both lines after INT2's merge): `afterRCEvolutionReadiness`.
+  // Plan 028, unit AP2 (named edit; was `afterRCEvolutionReadiness` in both lines): `afterAP2EvolutionReadiness`.
   it("pins today's statuses for evolution-readiness", () => {
-    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterRCEvolutionReadiness]);
-    expect(Object.keys(afterRCEvolutionReadiness)).toEqual([...FEATURES]);
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterAP2EvolutionReadiness]);
+    expect(Object.keys(afterAP2EvolutionReadiness)).toEqual([...FEATURES]);
   });
   // Plan 023, unit EC9: the row pinned feature by feature (the "Done when" line: each feature on, or off with its
   // missing list). Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness[f]` and the title "evolution-readiness
@@ -506,9 +515,12 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
   // by row"): `afterOPEvolutionReadiness[f]`; and the opening is available (OP's wiring).
   // Plan 028, unit RC (named edit; was `afterOPEvolutionReadiness[f]` after INT2's merge): `afterRCEvolutionReadiness[f]`;
   // and resources is available (the resources member, PROPOSED).
-  it("evolution-readiness after OP and RC, row by row", () => {
+  // Plan 028, unit AP2 (named edit; was `afterRCEvolutionReadiness[f]` and the title "... after OP and RC, ..."):
+  // `afterAP2EvolutionReadiness[f]`; and the defaults profile entry is there.
+  it("evolution-readiness after OP, RC and AP2, row by row", () => {
     const now = capabilitiesOf(SIMS["evolution-readiness"]!);
-    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterRCEvolutionReadiness[f]]);
+    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterAP2EvolutionReadiness[f]]);
+    expect(now.defaults).toEqual(ON);
     expect(now["saved-runs"]).toEqual(ON);
     expect(now.opening).toEqual(ON);
     expect(now.resources).toEqual(ON);
