@@ -1,8 +1,10 @@
 // Plan 020, unit WF5 (docs/completion/020-WF5.md; the review sheet docs/pedagogy/review/wildfire-engine-claim-cards-2026-12-11.md,
-// "Recommended package", step 1): the common card-move fold (evidence/claims.ts `cardMoves`), which names each move on
-// a claim card as the approved reporting descriptors do (plan 020 RP1/RS3; packages/reporting/src/notebook.ts). The
-// definitions live in ONE place, packages/reporting/src/card-moves.ts, which both reporting's `notebookDrafts` and this
-// fold import.
+// "Recommended package", step 1): the common card-move fold (evidence/card-moves.ts `cardMoves`, re-exported by
+// evidence/claims.ts), which names each move on a claim card as the approved reporting descriptors do (plan 020 RP1/RS3;
+// packages/reporting/src/notebook.ts). The definition lives in ONE place, the data CARD_FORM_MOVES and CARD_REVISION in
+// @hazbot/contracts (evidence.ts), which reporting (packages/reporting/src/card-moves.ts) and this fold both read: the
+// activity may not import @hazbot/reporting outside a reporting/ folder (sims/reporting-boundary.test.ts), and
+// contracts may export no function (contracts.test.ts "the package").
 //  1. One test per move.
 //  2. Reporting's results are unchanged by the factoring: `notebookDrafts` over the repository's record fixtures that
 //     hold claim cards or thinking, and over WF5's scenario records, equals card-moves.reporting-baseline.json, which was

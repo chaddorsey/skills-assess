@@ -1,5 +1,4 @@
-import type { CardMoveFact, CardReadingState, EvidenceEntry, Facts, ThinkingEntry } from "@hazbot/contracts";
-import { REVISED_AFTER_NEW_EVIDENCE } from "@hazbot/reporting";
+import { CARD_REVISION, type CardMoveFact, type CardReadingState, type EvidenceEntry, type Facts, type ThinkingEntry } from "@hazbot/contracts";
 import { cardMoves } from "../../evidence/card-moves";
 
 // Plan 020, unit WF5 (docs/completion/020-WF5.md): the engine's per-card reading of a page's claim cards, the engine
@@ -58,7 +57,7 @@ export function cardReading(entries: readonly EvidenceEntry[], facts: Facts, pag
     }
     const ends = facts.runs.filter((r) => r.endedSeq > old[i - 1]!.seq && r.endedSeq < t.seq).map((r) => r.endedSeq);
     const revised = !t.kept && ends.length > 0;
-    moves.push({ seq: t.seq, claim: null, kind: t.kept ? "kept" : "edit", descriptor: revised ? REVISED_AFTER_NEW_EVIDENCE : null, evidenceSeqs: revised ? ends : [], run: null });
+    moves.push({ seq: t.seq, claim: null, kind: t.kept ? "kept" : "edit", descriptor: revised ? CARD_REVISION.descriptor : null, evidenceSeqs: revised ? ends : [], run: null });
   });
   cards.sort((a, b) => a.firstSeq - b.firstSeq);
   moves.sort((a, b) => a.seq - b.seq);
