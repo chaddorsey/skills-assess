@@ -7,9 +7,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { SavedEntry } from "@hazbot/contracts";
-import type { StoryViewsInput } from "../../storyboard/sources";
-import { storyWord } from "../../storyboard/words";
-import { ER_SERIES_COLORS, ER_STORY_WORD_IDS, erGraphHistoryOf, erStoryViews, renderErChart, sampleAt } from "./story-views";
+import type { StoryViewsInput } from "../storyboard/sources";
+import { storyWord } from "../storyboard/words";
+import { ER_SERIES_COLORS, ER_STORY_WORD_IDS, erGraphHistoryOf, erStoryViews, renderErChart, sampleAt } from "./er-story-views";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -93,7 +93,7 @@ describe("one chart drawn to fill its host", () => {
   });
 
   it("its colours are the shell's series tokens (shell/charts-tokens.css)", () => {
-    const css = readFileSync(join(HERE, "shell", "charts-tokens.css"), "utf8");
+    const css = readFileSync(join(HERE, "..", "sims", "evolution-readiness", "shell", "charts-tokens.css"), "utf8");
     const tokens = Object.fromEntries([...css.matchAll(/--er-series-([a-z-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
     expect(ER_SERIES_COLORS).toEqual(tokens);
   });

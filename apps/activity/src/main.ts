@@ -490,10 +490,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const storyFace = Boolean((adapter.runRecord as SimRunRecord | undefined)?.card.face);
   const storyWildfire = key === "wildfire-model";
   // Plan 028, unit SB (docs/completion/028-SB.md; docs/handoff/025-storyboard-for-evolution-readiness.md): Evolution
-  // Readiness's views provider (sims/evolution-readiness/story-views.ts `erStoryViews`), loaded with the storyboard.
+  // Readiness's views provider (features/er-story-views.ts `erStoryViews`), loaded with the storyboard.
   const storyEvo = key === "evolution-readiness";
   if (storyCurriculum !== null && (storyFace || storyWildfire || storyEvo)) {
-    void loadStoryboard(search, () => Promise.all([import("./storyboard/live"), import("./storyboard/views"), storyEvo ? import("./sims/evolution-readiness/story-views") : Promise.resolve(null)]))?.then(([live, views, evo]) => {
+    void loadStoryboard(search, () => Promise.all([import("./storyboard/live"), import("./storyboard/views"), storyEvo ? import("./features/er-story-views") : Promise.resolve(null)]))?.then(([live, views, evo]) => {
       storyboardMount = live.mountLiveStoryboard({
         search,
         curriculum: storyCurriculum,

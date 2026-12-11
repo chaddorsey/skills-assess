@@ -21,12 +21,13 @@
 // sources' `card.endData`: a run's end, a moment's pause). An item recorded before unit SB has none: then no graph view
 // and no "all graphs", only the pictures (and the timeline, from the end entry's tick).
 //
-// It writes nothing and names no other simulation.
-import { renderPicture, type StoryViewsInput, type StoryViewsProvider } from "../../storyboard/sources";
-import { multiView } from "../../storyboard/views";
-import { momentViewId } from "../../storyboard/moments";
-import type { RunSource, RunView } from "../../storyboard/types";
-import { erClock, erSecondOfTick } from "./run-record";
+// It writes nothing and names no other simulation. It lives here, not under sims/evolution-readiness/, because nothing
+// under sims/ may reach the code that acts toward the student (actions/import-graph.test.ts), which the storyboard does.
+import { renderPicture, type StoryViewsInput, type StoryViewsProvider } from "../storyboard/sources";
+import { multiView } from "../storyboard/views";
+import { momentViewId } from "../storyboard/moments";
+import type { RunSource, RunView } from "../storyboard/types";
+import { erClock, erSecondOfTick } from "../sims/evolution-readiness/run-record";
 
 // ---- The graph history, as the shell's log writes it --------------------------------------------------------------
 

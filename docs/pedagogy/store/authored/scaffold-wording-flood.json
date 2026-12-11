@@ -6467,7 +6467,7 @@
     {
       "id": "W-SB-view-graphs",
       "section": "W-SB",
-      "where": "Evolution Readiness's storyboard cards only (apps/activity/src/sims/evolution-readiness/story-views.ts erStoryViews, plan 028 unit SB), with storyboard=1 on an Evolution Readiness page whose saved run carries its graphs: the name, in an artifact card's view picker, of the one view that shows all of the run's graphs together in a grid (storyboard/views.ts multiView, id graph:all). Each graph alone is named by the chart's own title, which the model already shows above it.",
+      "where": "Evolution Readiness's storyboard cards only (apps/activity/src/features/er-story-views.ts erStoryViews, plan 028 unit SB), with storyboard=1 on an Evolution Readiness page whose saved run carries its graphs: the name, in an artifact card's view picker, of the one view that shows all of the run's graphs together in a grid (storyboard/views.ts multiView, id graph:all). Each graph alone is named by the chart's own title, which the model already shows above it.",
       "a": "\"All graphs\"",
       "b": "\"Every graph\"",
       "source": "Drafted by plan 028 unit SB (docs/completion/028-SB.md) for the brief docs/handoff/025-storyboard-for-evolution-readiness.md, which gives the owner's words verbatim: \"For evolution readiness, it may be any of a number of graphs, or all the graphs in a multi-view, or the model view.\" No approved row names this view.",
@@ -6479,7 +6479,7 @@
     {
       "id": "W-SB-er-moment-unit",
       "section": "W-SB",
-      "where": "Evolution Readiness's storyboard cards only (story-views.ts erStoryViews, plan 028 unit SB): the unit of an artifact card's moment slider and of the moment's label (\"Second 12\"), and the name of a picture a paused replay took (\"Second 12\"). A moment is a whole second of model time, the unit of the models' own line graphs (\"Time (s)\") and of the film's clock. Flood's and wildfire's cards keep W-SB-moment-unit (\"Hour\").",
+      "where": "Evolution Readiness's storyboard cards only (features/er-story-views.ts erStoryViews, plan 028 unit SB): the unit of an artifact card's moment slider and of the moment's label (\"Second 12\"), and the name of a picture a paused replay took (\"Second 12\"). A moment is a whole second of model time, the unit of the models' own line graphs (\"Time (s)\") and of the film's clock. Flood's and wildfire's cards keep W-SB-moment-unit (\"Hour\").",
       "a": "\"Second\"",
       "b": "\"Time (s)\"",
       "source": "Drafted by plan 028 unit SB (docs/completion/028-SB.md). The brief docs/handoff/025-storyboard-for-evolution-readiness.md, \"Known gaps\": moments are counted in hours today; plan 028's round-2 row C-storyboard named \"one open point about time units\" for the owner. Until this row is approved the slider shows the bare number of seconds and a moment picture is named by the film's clock (\"0:12\").",
