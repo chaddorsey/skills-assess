@@ -127,7 +127,9 @@ export const WILDFIRE_STORY_WORDS: StoryWords = {
   "W-SB-wf-length": "Length",
   "W-SB-wf-hours": "{h} hours",
 };
-// Plan 025, round 6, unit SB-H: the WF-peak stat's word, a DRAFT row of the wording store (shown only with drafts=1).
+// Plan 025, round 6, unit SB-H: the WF-peak stat's word, drafted as a DRAFT row of the wording store. Plan 025,
+// "Owner's answers after round 6" (unit SB-I): approved as drafted ("approve 1&2", item 1), so it shows without
+// drafts=1. The map keeps its name; it is now a fixture equal to an approved row.
 export const WILDFIRE_STORY_DRAFT_WORDS: StoryWords = {
   "W-SB-wf-stopped": "stopped growing",
 };
@@ -184,7 +186,8 @@ export function wildfireChips(card: StoryCardFacts, word: (id: string) => string
 // the end (or pause) entry's outcome; a run with none (still running) has the settings only.
 // Plan 025, round 6, WF-peak (unit SB-H; was ", fastest at hour N", `timeOfMaxBurnRate` when `maxBurnRate` > 0): the
 // owner's change, "Show the hour the fire stopped growing instead". The ", stopped growing at hour N" part needs the
-// DRAFT word W-SB-wf-stopped: without drafts=1 it is left out, as are runs that never stopped (`stoppedGrowingHour`).
+// word W-SB-wf-stopped (a draft under SB-H; approved after round 6, unit SB-I); it is left out for runs that never
+// stopped (`stoppedGrowingHour`), and would be left out if the word were "" (a draft without drafts=1).
 export function wildfireStats(card: StoryCardFacts, graph: Graph | null, word: (id: string) => string): RunSource["stats"] {
   const out: { label: string; value: string }[] = [];
   for (const c of wildfireChips(card, word)) {

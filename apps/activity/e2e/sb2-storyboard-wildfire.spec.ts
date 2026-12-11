@@ -16,6 +16,8 @@
 // Plan 025, round 6, unit SB-H (named edits marked "SB-H"; docs/completion/025-SBH.md): the four W-SB-wf words are
 // approved as drafted, so the sparks chip and the length show again without drafts=1. WF-peak (round 6): a zone's
 // hour is the hour its fire stopped growing, whose word is a DRAFT, so without drafts=1 a zone shows its acres only.
+// Plan 025, "Owner's answers after round 6", unit SB-I (named edit marked "SB-I"): that word is approved, so each zone
+// shows "Burned N acres, stopped growing at hour H".
 // Pictures to docs/completion/025-SBW-shots/.
 import { mkdirSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
@@ -122,8 +124,11 @@ test("wildfire: a saved run added to the storyboard, dragged out, Create Card, t
   expect(lines.slice(0, 8)).toEqual(["Zone 1", "Plains, Shrub, Mild Drought", "Zone 2", "Plains, Shrub, Mild Drought", "Wind 0 mph", "", "Sparks", "2"]);
   // SB-H (WF-peak): the zone's hour is now the hour it stopped growing, a DRAFT word (W-SB-wf-stopped); this URL has
   // no drafts=1, so that part is left out, and "fastest" is no longer shown.
-  expect(lines.some((t) => /^Burned [\d,]+ acres$/.test(t))).toBe(true);
-  expect(lines.some((t) => /fastest|stopped growing/.test(t))).toBe(false);
+  // Plan 025, "Owner's answers after round 6", unit SB-I (named edit; was a bare "Burned N acres" zone line and no
+  // "stopped growing"): W-SB-wf-stopped is approved ("approve 1&2", item 1). The run ended by itself and both zones
+  // burned, so each zone line reads "Burned N acres, stopped growing at hour H"; still never "fastest".
+  expect(lines.filter((t) => /^Burned [\d,]+ acres, stopped growing at hour \d+$/.test(t))).toHaveLength(2);
+  expect(lines.some((t) => /fastest/.test(t))).toBe(false);
   expect(lines.slice(-2)[0]).toBe("Length");
   expect(lines.slice(-1)[0]).toMatch(/^\d+ hours$/);
   expect(lines.some((t) => /W-SB|\[draft\]/.test(t))).toBe(false);

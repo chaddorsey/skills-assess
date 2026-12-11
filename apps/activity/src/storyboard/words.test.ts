@@ -37,14 +37,20 @@ describe("plan 025 SB-G: the storyboard's words", () => {
     }
   });
   // SB-H (added): the WF-peak word is a DRAFT row with the default's words.
-  it("SB-H's W-SB-wf-stopped is a draft row with the same words; shown only with drafts=1, marked", () => {
+  // Plan 025, "Owner's answers after round 6", unit SB-I (named edit; was: status "draft", "" without drafts=1 and
+  // "stopped growing [draft]" with it): approved as drafted ("approve 1&2", item 1), shown unmarked either way.
+  it("SB-H's W-SB-wf-stopped is an approved row with the same words (after round 6); shown unmarked", () => {
     for (const [id, text] of Object.entries(WILDFIRE_STORY_DRAFT_WORDS)) {
       const row = STORYBOARD_WORDS.find((r) => r.id === id);
-      expect(row?.status, id).toBe("draft");
+      expect(row?.status, id).toBe("approved");
       expect(row?.text, id).toBe(text);
-      expect(storyWord("")(id), id).toBe("");
-      expect(storyWord("?drafts=1")(id), id).toBe(`${text} [draft]`);
+      expect(storyWord("")(id), id).toBe(text);
+      expect(storyWord("?drafts=1")(id), id).toBe(text);
     }
+  });
+  // Unit SB-I (added): no storyboard row is a draft now.
+  it("no W-SB row is a draft (plan 025, after round 6)", () => {
+    expect(STORYBOARD_WORDS.filter((r) => r.status === "draft").map((r) => r.id)).toEqual([]);
   });
   it("approved words show without drafts=1; the reused claim words are the claim cards' rows", () => {
     const w = storyWord("");
