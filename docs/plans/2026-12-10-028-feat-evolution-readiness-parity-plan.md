@@ -294,3 +294,18 @@ general across wildfire, flood, evolution readiness and connectedbio. Their word
 `docs/plans/2026-12-10-029-intro-triads-investigation.md` (being written by an investigation agent, read-only on
 code). This is not part of plan 028's units: evo's unbuilt triad nudge (unit SI's design, `docs/completion/028-SI.md`
 on branch `er-nudges`) waits for 029's posing rule instead of being built to the old one.
+
+## 8g. The owner's second review page (published 2026-12-10 about 22:11 EST)
+
+The owner: *"If you need answers, create an HTML page for me"*. Round 2 is
+https://claude.ai/artifact/DATkvXE1LBXr8vekEeXKBg (slug `627fd8fd-508b-4f4f-8a44-dbb9861bcc53`, private to the
+owner, capability `db` with collection `answers`, same document shape as round 1: doc id = row id, fields `choice`,
+`note`, `edit`; `section--<id>` with `approve-unflagged`). Built by
+`docs/pedagogy/review/evo-round-2-2026-12-10/build-extra.mjs [worktree] [PIC2 placements file]` then
+`page/build-page.mjs`, from `docs/completion/028-SQ-rows.json`, `028-RC-rows.json`, `028-SI-rows.json` (and
+`028-AP-rows.json` when present) on branch `er-028`. First version: 23 sections, 233 rows: the orchestrator's calls to
+confirm or overrule (`C-*`, including `C-merge`: merging `er-028` into `main`), open questions (`O-*`), the
+dashboard's six (`DB-*`), the intro-triad questions not yet asked (`IT-*`), the opening clip, the ten questions, the
+ten decks, opening questions, learning points, photo placements, resource cards, glosses, nudges, two small words.
+Owed to the page when their units finish: unit AP's rows, unit PIC2's stills, plan 029's flood intro triads.
+Read the answers with the artifact database tool (`db_list`, collection `answers`).
