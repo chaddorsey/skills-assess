@@ -4,23 +4,23 @@
  "entries": [
   {
    "seq": 1,
-   "at": 1797013189310,
+   "at": 1797014150293,
    "rung": null,
    "kind": "session",
-   "sessionId": "26c34da0-11d6-41a0-83a3-e924bf62acd5",
+   "sessionId": "232d1ac1-6bf5-4b1b-ad42-e2c87e7affee",
    "persisted": true,
    "sim": "evolution-readiness"
   },
   {
    "seq": 2,
-   "at": 1797013189311,
+   "at": 1797014150293,
    "rung": "a1p4",
    "kind": "rung",
    "enteredRung": "a1p4"
   },
   {
    "seq": 3,
-   "at": 1797013189414,
+   "at": 1797014150370,
    "rung": "a1p4",
    "kind": "question-set",
    "source": "activity",
@@ -29,13 +29,13 @@
   },
   {
    "seq": 4,
-   "at": 1797013189746,
+   "at": 1797014150613,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "ModelLoaded",
    "data": {
     "model": "five-sunlight-three-plants-graph",
-    "seed": 4017817523,
+    "seed": 3004882738,
     "build": "er/867018e+5+022-ER2",
     "tick": 0,
     "phase": "setup"
@@ -47,7 +47,7 @@
   },
   {
    "seq": 5,
-   "at": 1797013190151,
+   "at": 1797014151088,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -61,7 +61,7 @@
   },
   {
    "seq": 6,
-   "at": 1797013190151,
+   "at": 1797014151089,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -75,7 +75,7 @@
   },
   {
    "seq": 7,
-   "at": 1797013190152,
+   "at": 1797014151090,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -86,7 +86,7 @@
   },
   {
    "seq": 8,
-   "at": 1797013193758,
+   "at": 1797014154694,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -96,7 +96,7 @@
   },
   {
    "seq": 9,
-   "at": 1797013193759,
+   "at": 1797014154695,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -110,7 +110,7 @@
   },
   {
    "seq": 10,
-   "at": 1797013193759,
+   "at": 1797014154695,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -124,7 +124,7 @@
   },
   {
    "seq": 11,
-   "at": 1797013193759,
+   "at": 1797014154695,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -135,7 +135,7 @@
   },
   {
    "seq": 12,
-   "at": 1797013194760,
+   "at": 1797014155672,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -153,7 +153,7 @@
   },
   {
    "seq": 13,
-   "at": 1797013194760,
+   "at": 1797014155673,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -163,7 +163,7 @@
   },
   {
    "seq": 14,
-   "at": 1797013194761,
+   "at": 1797014155673,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "script",
@@ -173,7 +173,7 @@
   },
   {
    "seq": 15,
-   "at": 1797013194828,
+   "at": 1797014155740,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "ModelStarted",
@@ -228,7 +228,7 @@
   },
   {
    "seq": 16,
-   "at": 1797013195993,
+   "at": 1797014156906,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "ModelStopped",
@@ -357,7 +357,7 @@
   },
   {
    "seq": 17,
-   "at": 1797013215994,
+   "at": 1797014176908,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -371,7 +371,7 @@
   },
   {
    "seq": 18,
-   "at": 1797013215995,
+   "at": 1797014176909,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -385,7 +385,7 @@
   },
   {
    "seq": 19,
-   "at": 1797013215995,
+   "at": 1797014176910,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -396,7 +396,7 @@
   },
   {
    "seq": 20,
-   "at": 1797013216092,
+   "at": 1797014177020,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "ModelReset",
@@ -524,7 +524,7 @@
   },
   {
    "seq": 21,
-   "at": 1797013216093,
+   "at": 1797014177021,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -538,7 +538,7 @@
   },
   {
    "seq": 22,
-   "at": 1797013216100,
+   "at": 1797014177027,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -552,7 +552,7 @@
   },
   {
    "seq": 23,
-   "at": 1797013216125,
+   "at": 1797014177054,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -570,7 +570,7 @@
   },
   {
    "seq": 24,
-   "at": 1797013216176,
+   "at": 1797014177088,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -588,7 +588,7 @@
   },
   {
    "seq": 25,
-   "at": 1797013216209,
+   "at": 1797014177121,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -606,7 +606,7 @@
   },
   {
    "seq": 26,
-   "at": 1797013216209,
+   "at": 1797014177121,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -624,7 +624,7 @@
   },
   {
    "seq": 27,
-   "at": 1797013216260,
+   "at": 1797014177155,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "ModelStarted",
@@ -705,7 +705,7 @@
   },
   {
    "seq": 28,
-   "at": 1797013222059,
+   "at": 1797014183004,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -719,7 +719,7 @@
   },
   {
    "seq": 29,
-   "at": 1797013222059,
+   "at": 1797014183006,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -729,7 +729,7 @@
   },
   {
    "seq": 30,
-   "at": 1797013224259,
+   "at": 1797014185171,
    "rung": "a1p4",
    "kind": "student-event",
    "name": "ModelStopped",
@@ -737,7 +737,7 @@
     "by": "student",
     "state": {
      "model": "five-sunlight-three-plants-graph",
-     "date": 143,
+     "date": 144,
      "season": "spring",
      "running": false,
      "counts": {
@@ -980,7 +980,7 @@
       ]
      ]
     },
-    "tick": 143,
+    "tick": 144,
     "phase": "running"
    },
    "actor": "student",
@@ -990,7 +990,7 @@
   },
   {
    "seq": 31,
-   "at": 1797013227597,
+   "at": 1797014188513,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1000,7 +1000,7 @@
   },
   {
    "seq": 32,
-   "at": 1797013228025,
+   "at": 1797014188986,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1010,7 +1010,7 @@
   },
   {
    "seq": 33,
-   "at": 1797013244260,
+   "at": 1797014205172,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1024,7 +1024,7 @@
   },
   {
    "seq": 34,
-   "at": 1797013244260,
+   "at": 1797014205172,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1038,7 +1038,7 @@
   },
   {
    "seq": 35,
-   "at": 1797013244261,
+   "at": 1797014205172,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1049,7 +1049,7 @@
   },
   {
    "seq": 36,
-   "at": 1797013244262,
+   "at": 1797014205173,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1061,7 +1061,7 @@
   },
   {
    "seq": 37,
-   "at": 1797013244262,
+   "at": 1797014205174,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1075,7 +1075,7 @@
   },
   {
    "seq": 38,
-   "at": 1797013244262,
+   "at": 1797014205174,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1089,7 +1089,7 @@
   },
   {
    "seq": 39,
-   "at": 1797013244262,
+   "at": 1797014205174,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1100,12 +1100,12 @@
   },
   {
    "seq": 40,
-   "at": 1797013244348,
+   "at": 1797014205294,
    "rung": "a1p4",
    "kind": "saved",
-   "item": "run:26c34da0-11d6-41a0-83a3-e924bf62acd5:27",
+   "item": "run:232d1ac1-6bf5-4b1b-ad42-e2c87e7affee:27",
    "itemKind": "run",
-   "sessionId": "26c34da0-11d6-41a0-83a3-e924bf62acd5",
+   "sessionId": "232d1ac1-6bf5-4b1b-ad42-e2c87e7affee",
    "startedSeq": 27,
    "pausedSeq": null,
    "page": "a1p4",
@@ -1120,7 +1120,7 @@
   },
   {
    "seq": 41,
-   "at": 1797013244353,
+   "at": 1797014205300,
    "rung": "a1p4",
    "kind": "support",
    "intent": "compare",
@@ -1128,11 +1128,11 @@
    "ladderRung": 6,
    "source": "rules",
    "presenter": "sibling",
-   "decisionKey": "intro:IE-2:run:26c34da0-11d6-41a0-83a3-e924bf62acd5:27"
+   "decisionKey": "intro:IE-2:run:232d1ac1-6bf5-4b1b-ad42-e2c87e7affee:27"
   },
   {
    "seq": 42,
-   "at": 1797013245864,
+   "at": 1797014206775,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1147,7 +1147,7 @@
   },
   {
    "seq": 43,
-   "at": 1797013251149,
+   "at": 1797014212065,
    "rung": "a1p4",
    "kind": "action-dispatched",
    "source": "rules",

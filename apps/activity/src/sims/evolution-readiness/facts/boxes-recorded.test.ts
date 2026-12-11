@@ -23,4 +23,14 @@ describe("plan 030 EP: the per-box readers on the browser's recorded runs", () =
     const pieces = erBoxesOnPage(deriveErFacts(es, "a1p4")).filter((p) => p.run === 2);
     expect(pieces.find((p) => p.claim === "ST-E-007")!.detail.join(" ")).toMatch(/size 9/);
   });
+
+  it("a1p3, run 2 (two seeds each in boxes 1, 2 and 3; paused at tick 140): box 1 flowering, box 2 grown without flowers, box 3 gone (no cell left) -> 001, 002 supported, 004 discounted; the intro triad IE-1 was chosen by this saved run", () => {
+    const es = load("a1p3");
+    const [run1, run2] = startsOn(es, "a1p3");
+    expect(erBoxesIntroReader(es, "a1p3", run1!, null)).toEqual([]);
+    expect(erBoxesIntroReader(es, "a1p3", run2!, null)).toEqual(["ST-E-001", "ST-E-002", "ST-E-004"]);
+    const support = es.find((e) => e.kind === "support" && (e as { decisionKey?: string }).decisionKey?.startsWith("intro:"));
+    expect((support as { decisionKey: string }).decisionKey).toMatch(new RegExp(`^intro:IE-1:run:[^:]+:${run2}$`));
+  });
 });
+

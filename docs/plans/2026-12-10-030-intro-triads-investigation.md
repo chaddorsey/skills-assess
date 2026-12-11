@@ -1117,3 +1117,53 @@ What each means for the build (BR4, `docs/completion/030-BR4.md`):
    raised).
 
 Unchanged and still the owner's word only: this branch is not merged into main, and `intro=1` is in no defaults profile.
+
+<!-- The section below was appended 2026-12-11 (plan 030 EP). -->
+
+## The owner's round-4 answers (2026-12-11; read from the round-4 review page)
+
+Source: the owner's answers on the round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug
+`c68e8e5a-1942-4c82-b88e-4bfb8b822a07`, collection `answers`, written 2026-12-11T17:56Z to 17:59Z), committed on main as
+`docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json` (main `56f27dc3`, merged into this branch at
+`5218aa49`). The rows as the owner saw them, with each choice's label, are in
+`docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json`. No answer carries a note; every answer is the
+recommended choice. The page's other rows (`R4-021-runs`, `R4-a5p4-lead`, `R4-all-graphs-squeeze`, `R4-db-notebook`,
+`R4-du4-spec`) are plan 028's, not this plan's.
+
+| Row | Answer | Its label, verbatim |
+|---|---|---|
+| `R4-adapt-why` | `retry` | "Yes: hold it and fire when \"Why?\" closes" |
+| `R4-card-over-signs` | `wait` | "Yes: the ordinary card waits until the signs are cleared" |
+| `BR4-E-scope` | `confirm` | "confirm: these pages, by the same rule as flood" |
+| `BR4-E-IE-a1p3` | `candidate` | "candidate: keep as a candidate until its reader exists" |
+| `BR4-E-IE-a1p4-A` | `candidate` | "candidate" |
+| `BR4-E-IE-a1p4-B` | `candidate` | "candidate" |
+| `BR4-E-reader` | `fund` | "fund: build per-box readers for the seven a1 statements first" |
+| `BR4-E-mechanism` | `port` | "port: give evo's rows path the three intro rows and the presenter, family-neutral" |
+| `BR4-E-adapt` | `after-intro` | "after-intro: build after the intro port" |
+| `BR4-E-author` | `after-intro` | "after-intro" |
+
+What each means for the build (EP, `docs/completion/030-EP.md`, which records what was built and measured):
+1. **`R4-adapt-why` retry.** The point at "Test this" that falls due while the card's "Why?" box hides it is held and made
+   when "Why?" closes (`features/arc.ts`). It is dropped if the card goes away first or a run is open when "Why?" closes
+   (the arc's points never come during a run; row `EP-why-run` asks the owner).
+2. **`R4-card-over-signs` wait.** Ordinary statement cards wait (the scheduler's `waitsFor`) while an intro triad's signs
+   are on the screen. Nothing cleared them before, so the intro presenter now sends the intro triad's three siblings away
+   (`familyLeave`) at the first Start after the intro triad is answered or passed by (row `EP-signs-clear` asks the
+   owner whether that moment is right).
+3. **`BR4-E-scope` confirm.** Evo's intro pages are a1p3 and a1p4. They share activity a1, so the rule "one intro triad
+   per activity, on its anchor page" would have posed nothing on a1p4. It is now one per intro-scope page that offers a
+   row (`introRowsOn`, check IT14). Flood is unchanged (its two intro pages are different activities). Row
+   `EP-scope-per-page` asks the owner to confirm.
+4. **`BR4-E-IE-*` candidate.** The three rows are status `CANDIDATE`: posed with intro=1 alone once their readers exist
+   (IT6 checks it), never approved by the build. Row `EP-E-candidates` asks for approval.
+5. **`BR4-E-reader` fund.** Per-box readers for ST-E-001, 002, 004, 005, 006, 007, 008
+   (`apps/activity/src/sims/evolution-readiness/facts/boxes.ts`), over a per-box reading the shell now records
+   (`places`, beside the pinned `modelState()`). `reader-status.json` also gains ST-E-021 (computable) and ST-E-051
+   (approximate).
+6. **`BR4-E-mechanism` port.** The runs nudge, save nudge and intro triad on evo's rows path, with the same presenter
+   (`engine/external/intro-situations.ts`, `rows-situations.ts` option `intro`, `features/intro-sequence.ts`
+   INTRO_PORTS). The nudges are wordless points, as on flood, so no new wording was needed.
+7. **`BR4-E-adapt`, `BR4-E-author` after-intro.** Not built. A scoped proposal is in `docs/completion/030-EP.md`.
+
+Unchanged and still the owner's word only: this branch is not merged into main, and `intro=1` is in no defaults profile.

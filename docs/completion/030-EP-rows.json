@@ -1,0 +1,75 @@
+{
+ "sections": [
+  {
+   "id": "EP",
+   "title": "Plan 030 EP: decisions from the evo port and the two flood fixes",
+   "what": "Prepared in plan 030 EP (docs/completion/030-EP.md, branch intro-triads) for the owner's next decision. NOTHING here is approved. intro=1 is in no defaults profile, and branch intro-triads is not merged; both stay the owner's word.",
+   "rows": [
+    {
+     "id": "EP-E-candidates",
+     "text": "Evolution Readiness's three intro triads now have their readers: IE-1 on a1p3 (ST-E-001 / ST-E-002 / ST-E-004), IE-2 on a1p4 (ST-E-005 / ST-E-006 / ST-E-007) and IE-3 on a1p4 (ST-E-001 / ST-E-005 / ST-E-008). Approve them?",
+     "context": "You chose \"candidate: keep as a candidate until its reader exists\" (round 4). The readers exist now (apps/activity/src/sims/evolution-readiness/facts/boxes.ts). The rows are marked CANDIDATE: they are posed with intro=1 only (in no defaults profile) and are NOT approved. Each sign shows an approved statement in its approved words; no new wording. Details: docs/completion/030-EP.md on branch intro-triads.",
+     "recommend": "approve",
+     "choices": [
+      "approve: mark IE-1, IE-2 and IE-3 APPROVED",
+      "keep: leave them CANDIDATE (posed with intro=1 only)",
+      "other: say which"
+     ]
+    },
+    {
+     "id": "EP-signs-clear",
+     "text": "Intro triads (all families): you chose that an ordinary card waits until the intro triad's signs are cleared. Nothing cleared them before. The build now sends the three siblings away (they leave the screen) at the first Start after the intro triad is answered, or passed by. Is that the right moment?",
+     "context": "Before, a pick only lowered the other two signs (they stay on screen, greyed), and an unpicked triad's signs were lowered at the next Start. The new leave reuses the existing family leave (the one \"Change my mind\" uses). The ordinary card waits and comes once the signs are gone. Behind intro=1 only.",
+     "recommend": "next-start",
+     "choices": [
+      "next-start: at the first Start after the answer (as built)",
+      "on-answer: as soon as the intro triad's card is answered",
+      "other: say when"
+     ]
+    },
+    {
+     "id": "EP-E-places",
+     "text": "Evolution Readiness: the per-box reading the readers need is now saved in the record on a1p3, a1p4 (and the same model's graph page) for every student, with or without intro=1. Keep it, or save it only with intro=1?",
+     "context": "The model's own state, counted per flower box: plants, plants with flowers, grown plants and healthy plants, by leaf size. Nothing on screen changes and no wording is added; the model's pinned digests are unchanged. Only the recorded data gains a `places` field on those three models.",
+     "recommend": "keep",
+     "choices": [
+      "keep: record it for every student",
+      "intro-only: record it only with intro=1",
+      "other"
+     ]
+    },
+    {
+     "id": "EP-E-fallback",
+     "text": "Evolution Readiness: if the student saves a run that supports none of a page's intro statements, should the intro triad still be posed?",
+     "context": "Your earlier answer for every family (B9 Q5, fallback i): after one more run and save, pose the first row anyway. The build keeps that on evo. The brief for this unit asked that evo's intro triad be chosen so at least one sign is something the saved run supports; with the fallback that is not guaranteed. The save nudge itself only points when the run supports a true statement (or after run 4).",
+     "recommend": "keep-fallback",
+     "choices": [
+      "keep-fallback: as on flood (pose the first row anyway)",
+      "supported-only: on evo, pose only when the saved run supports a sign",
+      "other"
+     ]
+    },
+    {
+     "id": "EP-scope-per-page",
+     "text": "Intro triads: evo's two intro pages (a1p3 and a1p4) are in the same activity. Each now poses its own intro triad. Is that right?",
+     "context": "Before, only the first intro page of an activity posed one. You confirmed both a1p3 and a1p4 as evo's intro pages (BR4-E-scope), so each page poses its own now. Flood is unchanged: its two intro pages are in different activities.",
+     "recommend": "confirm",
+     "choices": [
+      "confirm: one intro triad per intro page",
+      "once: one per activity (a1p4 would then pose nothing after a1p3)"
+     ]
+    },
+    {
+     "id": "EP-why-run",
+     "text": "Intro triads (flood): the nudge at \"Test this\" now waits while \"Why?\" is open. If the student starts a run before closing \"Why?\", the waiting nudge is dropped (the arc's nudges never come during a run). OK?",
+     "context": "Your answer R4-adapt-why = retry is built: held, and made when \"Why?\" closes. This row is only about the rare case of a run starting first. Behind intro=1 only.",
+     "recommend": "drop",
+     "choices": [
+      "drop: as built",
+      "later: make it after that run ends"
+     ]
+    }
+   ]
+  }
+ ]
+}

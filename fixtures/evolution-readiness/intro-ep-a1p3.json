@@ -1,0 +1,1063 @@
+{
+ "about": "Plan 030 EP: the record of e2e/ie1-evo-intro.spec.ts on a1p3 (intro=1), real recorded runs with per-box places; read by sims/evolution-readiness/facts/boxes-recorded.test.ts.",
+ "page": "a1p3",
+ "entries": [
+  {
+   "seq": 1,
+   "at": 1797014084634,
+   "rung": null,
+   "kind": "session",
+   "sessionId": "60a98907-c4b5-4656-8026-8746e8f49bcb",
+   "persisted": true,
+   "sim": "evolution-readiness"
+  },
+  {
+   "seq": 2,
+   "at": 1797014084634,
+   "rung": "a1p3",
+   "kind": "rung",
+   "enteredRung": "a1p3"
+  },
+  {
+   "seq": 3,
+   "at": 1797014084668,
+   "rung": "a1p3",
+   "kind": "context",
+   "deckId": "er-a1",
+   "phase": "shown",
+   "form": "modal",
+   "trigger": "entry"
+  },
+  {
+   "seq": 4,
+   "at": 1797014084764,
+   "rung": "a1p3",
+   "kind": "question-set",
+   "source": "activity",
+   "activity": "a1",
+   "text": null
+  },
+  {
+   "seq": 5,
+   "at": 1797014085110,
+   "rung": "a1p3",
+   "kind": "context",
+   "deckId": "er-a1",
+   "phase": "dismissed",
+   "shownSeq": 3,
+   "reached": 1,
+   "of": 4
+  },
+  {
+   "seq": 6,
+   "at": 1797014085170,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelLoaded",
+   "data": {
+    "model": "five-sunlight-one-plant",
+    "seed": 777593523,
+    "build": "er/867018e+5+022-ER2",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 7,
+   "at": 1797014085224,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 8,
+   "at": 1797014085274,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 0,
+     "season": "spring",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "7": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 9,
+   "at": 1797014086440,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 21,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "7": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 21,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 10,
+   "at": 1797014106441,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "play"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1797014106442,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "play"
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797014106443,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "play"
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1797014106622,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelReset",
+   "data": {
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 22,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "7": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 22,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 14,
+   "at": 1797014106623,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1797014106629,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "moveTo",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1797014106656,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 17,
+   "at": 1797014106656,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 18,
+   "at": 1797014106656,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 19,
+   "at": 1797014106705,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 20,
+   "at": 1797014106705,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 21,
+   "at": 1797014106722,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 22,
+   "at": 1797014106756,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 0,
+     "season": "spring",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 6,
+       "by": {
+        "size": {
+         "1": 6
+        },
+        "root size": {
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "7": 2,
+         "9": 1
+        },
+        "has flowers": {
+         "false": 6
+        },
+        "health band": {
+         "high": 6
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 2,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 2
+       },
+       {
+        "place": 8,
+        "kind": "1",
+        "total": 2,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 2
+       },
+       {
+        "place": 6,
+        "kind": "1",
+        "total": 2,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 2
+       }
+      ]
+     }
+    },
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 23,
+   "at": 1797014109244,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "MessageShown",
+   "data": {
+    "text": "Great! You found the right flower box for the plant.\n\n Look to see how much sun the plant needs to grow a flower. Try planting the rest of your seeds in the other boxes.",
+    "tick": 45,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 24,
+   "at": 1797014112604,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 25,
+   "at": 1797014112604,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 26,
+   "at": 1797014114755,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "MessageClosed",
+   "data": {
+    "tick": 143,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 27,
+   "at": 1797014114787,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 144,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 4,
+       "by": {
+        "size": {
+         "1": 4
+        },
+        "root size": {
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "7": 1
+        },
+        "has flowers": {
+         "true": 2,
+         "false": 2
+        },
+        "health band": {
+         "high": 2,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 2,
+        "flowers": 2,
+        "mature": 2,
+        "healthy": 2
+       },
+       {
+        "place": 8,
+        "kind": "1",
+        "total": 2,
+        "flowers": 0,
+        "mature": 2,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 144,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 28,
+   "at": 1797014118046,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 29,
+   "at": 1797014118571,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 30,
+   "at": 1797014134788,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "page:save-run"
+    }
+   }
+  },
+  {
+   "seq": 31,
+   "at": 1797014134789,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "page:save-run"
+    }
+   }
+  },
+  {
+   "seq": 32,
+   "at": 1797014134789,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "page:save-run"
+   }
+  },
+  {
+   "seq": 33,
+   "at": 1797014136461,
+   "rung": "a1p3",
+   "kind": "saved",
+   "item": "run:60a98907-c4b5-4656-8026-8746e8f49bcb:22",
+   "itemKind": "run",
+   "sessionId": "60a98907-c4b5-4656-8026-8746e8f49bcb",
+   "startedSeq": 22,
+   "pausedSeq": null,
+   "page": "a1p3",
+   "pieces": [
+    "picture",
+    "replay"
+   ],
+   "reproducible": true,
+   "reason": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 34,
+   "at": 1797014136466,
+   "rung": "a1p3",
+   "kind": "support",
+   "intent": "compare",
+   "target": "ST-E-001",
+   "ladderRung": 6,
+   "source": "rules",
+   "presenter": "sibling",
+   "decisionKey": "intro:IE-1:run:60a98907-c4b5-4656-8026-8746e8f49bcb:22"
+  },
+  {
+   "seq": 35,
+   "at": 1797014136466,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "familyEnter",
+    "siblings": [
+     "chick",
+     "crocodile",
+     "rabbit"
+    ]
+   }
+  },
+  {
+   "seq": 36,
+   "at": 1797014141748,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "showSigns",
+    "presenter": "sibling",
+    "signs": [
+     {
+      "sibling": "chick",
+      "idea": "ST-E-001",
+      "text": "A plant needs the right amount of light to make flowers."
+     },
+     {
+      "sibling": "crocodile",
+      "idea": "ST-E-002",
+      "text": "The same kind of seed can grow well in one box and die in another."
+     },
+     {
+      "sibling": "rabbit",
+      "idea": "ST-E-004",
+      "text": "A plant that stays alive in a box will make flowers there."
+     }
+    ],
+    "layout": "stagger"
+   }
+  },
+  {
+   "seq": 37,
+   "at": 1797014145194,
+   "rung": "a1p3",
+   "kind": "sign-pick",
+   "actor": "student",
+   "sibling": "chick",
+   "slot": 0,
+   "idea": "ST-E-001",
+   "text": "A plant needs the right amount of light to make flowers.",
+   "shownSeq": 36,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 38,
+   "at": 1797014145195,
+   "rung": "a1p3",
+   "kind": "statement",
+   "statementId": "ST-E-001",
+   "presenter": "sibling",
+   "sibling": "chick",
+   "words": "A plant needs the right amount of light to make flowers.",
+   "response": null,
+   "supportSeq": 34,
+   "shownSeq": 36
+  },
+  {
+   "seq": 39,
+   "at": 1797014145196,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lowerSigns",
+    "siblings": [
+     "crocodile",
+     "rabbit"
+    ]
+   }
+  },
+  {
+   "seq": 40,
+   "at": 1797014145256,
+   "rung": "a1p3",
+   "kind": "statement",
+   "statementId": "ST-E-001",
+   "posedSeq": 38,
+   "response": "agree",
+   "evidence": [
+    {
+     "kind": "runPoint",
+     "startedSeq": 22,
+     "atSeq": 27
+    }
+   ],
+   "prediction": null,
+   "assistance": "prompted-content",
+   "supportSeq": 34
+  },
+  {
+   "seq": 41,
+   "at": 1797014145256,
+   "rung": "a1p3",
+   "kind": "uptake",
+   "supportSeq": 34,
+   "outcome": "taken"
+  },
+  {
+   "seq": 42,
+   "at": 1797014146391,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 43,
+   "at": 1797014146412,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 44,
+   "at": 1797014146904,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelReset",
+   "data": {
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 145,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 4,
+       "by": {
+        "size": {
+         "1": 4
+        },
+        "root size": {
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "7": 1
+        },
+        "has flowers": {
+         "true": 2,
+         "false": 2
+        },
+        "health band": {
+         "high": 2,
+         "low": 2
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 2,
+        "flowers": 2,
+        "mature": 2,
+        "healthy": 2
+       },
+       {
+        "place": 8,
+        "kind": "1",
+        "total": 2,
+        "flowers": 0,
+        "mature": 2,
+        "healthy": 0
+       }
+      ]
+     }
+    },
+    "tick": 145,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 45,
+   "at": 1797014146937,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 46,
+   "at": 1797014146987,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 0,
+     "season": "spring",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "2": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 47,
+   "at": 1797014146988,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "familyLeave",
+    "siblings": [
+     "chick",
+     "crocodile",
+     "rabbit"
+    ]
+   }
+  },
+  {
+   "seq": 48,
+   "at": 1797014147654,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 11,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "2": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 11,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  }
+ ]
+}
