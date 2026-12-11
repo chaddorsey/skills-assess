@@ -1,0 +1,97 @@
+// Plan 028 (unit BR, docs/completion/028-BR.md): the context slide decks (plan 020 CX1, `context=1`) on Evolution
+// Readiness, which has no opening member: features/opening.ts `mountOpening` takes `mountWithContext` with no opening
+// content, so the deck goes up alone (the deck modal, `withClip: false`). The decks are the curriculum's K17 member
+// (curricula/evolution-readiness/context.ts, generated; every word a draft, so drafts=1).
+//
+//  1. For each deck's page (a1p1 er-i1, a2p1 er-i2, a6p1 er-i3, a4p1 er-i4, a10p1 er-open), a fresh record: the deck is
+//     up on slide 1 with the deck's slide count in dots; the student presses Next to the last slide and Start Exploring;
+//     the deck is gone and the record holds one `context` shown and one dismissed entry (reached = of = slide count).
+//     The deck's question card is not among the slides: each investigation's question is PROPOSED (features/context.ts
+//     shows only an approved one; 023-EC9.md BG39).
+//  2. a1p2 (er-i1 re-opens there, no deck of its own): no deck at load; the student presses "Read the start again" and
+//     the er-i1 deck is up (trigger "reopen"), then Start Exploring closes it.
+//  3. Without drafts=1 on a1p1: no deck, and `__hazbot.contextRefused` says why.
+// Pictures to docs/completion/028-BR-shots/ (ec-context-*.png).
+import type { Page } from "@playwright/test";
+import { expect, test } from "../../../tools/e2e/fixtures";
+
+const SIM = '[data-testid="sim-frame"]';
+const LOAD_MS = 180_000;
+const SHOTS = new URL("../../../docs/completion/028-BR-shots/", import.meta.url);
+const DECKS = [
+  { page: "a1p1", deck: "er-i1", kind: "activity", slides: 4 },
+  { page: "a2p1", deck: "er-i2", kind: "activity", slides: 3 },
+  { page: "a6p1", deck: "er-i3", kind: "activity", slides: 3 },
+  { page: "a4p1", deck: "er-i4", kind: "activity", slides: 3 },
+  { page: "a10p1", deck: "er-open", kind: "open", slides: 3 },
+] as const;
+
+const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
+const contextEntries = async (page: Page) => (await record(page)).filter((e) => e.kind === "context");
+async function boot(page: Page, url: string) {
+  await page.goto(url);
+  await expect(page.frameLocator(SIM).locator('[data-testid="reset"]')).toHaveCount(1, { timeout: LOAD_MS });
+}
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+for (const d of DECKS) {
+  test(`${d.page}: the ${d.deck} deck goes up alone, steps through ${d.slides} slides, and Start Exploring dismisses it`, async ({ page, networkGuard }) => {
+    test.setTimeout(LOAD_MS + 60_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await boot(page, `/?sim=evolution-readiness&page=${d.page}&drafts=1&context=1`);
+    const deck = page.getByTestId("context");
+    await expect(deck).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("context-dot")).toHaveCount(d.slides);
+    expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: d.deck, kind: d.kind, withClip: false, busy: true, step: 0, steps: d.slides });
+    expect(await page.getByTestId("context-question").count()).toBe(0);
+    await page.mouse.move(2, 2);
+    await page.screenshot({ path: new URL(`ec-context-${d.page}-1.png`, SHOTS).pathname });
+    for (let i = 1; i < d.slides; i++) await page.getByTestId("context-next").click();
+    await expect(page.getByTestId("context-next")).toBeHidden();
+    expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ step: d.slides - 1, reached: d.slides });
+    await page.getByTestId("context-start").click();
+    await expect(deck).toHaveCount(0);
+    const entries = await contextEntries(page);
+    expect(entries).toEqual([
+      expect.objectContaining({ deckId: d.deck, phase: "shown", form: "modal", trigger: "entry" }),
+      expect.objectContaining({ deckId: d.deck, phase: "dismissed", reached: d.slides, of: d.slides }),
+    ]);
+    expect(entries[1].shownSeq).toBe(entries[0].seq);
+    await expect(page.getByTestId("context-reopen")).toBeVisible();
+    expect(errors).toEqual([]);
+    expect(networkGuard.violations).toEqual([]);
+  });
+}
+
+test("a1p2: no deck of its own; Read the start again puts er-i1 up, and Start Exploring closes it", async ({ page, networkGuard }) => {
+  test.setTimeout(LOAD_MS + 60_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "/?sim=evolution-readiness&page=a1p2&drafts=1&context=1");
+  await expect(page.getByTestId("context-reopen")).toBeVisible({ timeout: 30_000 });
+  expect(await page.getByTestId("context").count()).toBe(0);
+  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a1p2" of "evolution-readiness"');
+  await page.getByTestId("context-reopen").click();
+  await expect(page.getByTestId("context")).toBeVisible();
+  await expect(page.getByTestId("context-dot")).toHaveCount(4);
+  await page.mouse.move(2, 2);
+  await page.screenshot({ path: new URL("ec-context-a1p2-reopen.png", SHOTS).pathname });
+  await page.getByTestId("context-start").click();
+  await expect(page.getByTestId("context")).toHaveCount(0);
+  expect(await contextEntries(page)).toEqual([
+    expect.objectContaining({ deckId: "er-i1", phase: "shown", trigger: "reopen" }),
+    expect.objectContaining({ deckId: "er-i1", phase: "dismissed", reached: 1, of: 4 }),
+  ]);
+  expect(errors).toEqual([]);
+  expect(networkGuard.violations).toEqual([]);
+});
+
+test("a1p1 without drafts=1: no deck, and the refusal says why", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 30_000);
+  await boot(page, "/?sim=evolution-readiness&page=a1p1&context=1");
+  await page.waitForFunction(() => (window as any).__hazbot?.contextRefused !== undefined, undefined, { timeout: 30_000 });
+  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe("context=1: no slide of er-i1 may be shown here (its words are drafts: drafts=1 shows them)");
+  expect(await page.getByTestId("context").count()).toBe(0);
+});
