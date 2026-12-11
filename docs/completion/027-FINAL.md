@@ -5,6 +5,8 @@ Plan: `docs/plans/2026-12-10-027-fix-evolution-readiness-replay-after-reset-plan
 `22c8193e`. No remote. **Nothing was pushed and nothing was merged: the merge into `main` is the owner's word.** No
 commit was made in `/Users/chaddorsey/Dropbox/dev/hazbot`.
 
+**Superseded by plan 028 M27 (2026-12-11), on the owner's word ("Mark it as replaying exactly, yes."): the message-box fix `ae7d94b2` was measured on all 24 models, every one is 20 of 20, `field-three-plants-breed-true` is now `exact` and no model is `none` after a Reset (`docs/completion/028-M27.md`). The text below is as written at the close.**
+
 Result in one line: after a Reset, 23 of the 24 Evolution Readiness models replay exactly on 20 of 20 measured runs;
 `field-three-plants-breed-true` is 19 of 20 and is marked `none`, with a named cause that needs an owner's decision.
 
@@ -72,7 +74,7 @@ written by `apps/activity/e2e/er-replay-after-reset.spec.ts` with `HAZBOT_ER_AR_
 | `five-sunlight-three-plants` | 20 of 20 | exact / exact / exact / true | exact / exact |
 | `five-sunlight-three-plants-graph` | 20 of 20 | exact / exact / exact / true | exact / exact |
 | `five-water-three-plants` | 20 of 20 | exact / exact / exact / false | exact / exact |
-| `field-three-plants-breed-true` | 19 of 20 | exact / exact / exact / false | exact / none |
+| `field-three-plants-breed-true` | 19 of 20 at close; 20 of 20 after M27 | exact / exact / exact / false | exact / none at close; exact after M27 |
 | `three-sunlight` | 20 of 20 | exact / exact / exact / true | exact / exact |
 | `field-one-plant-one-sunlight` | 20 of 20 | exact / exact / exact / true | exact / exact |
 | `field-one-plant-variation` | 20 of 20 | exact / exact / exact / true | exact / exact |
@@ -190,3 +192,9 @@ shows is removed. The sim bundle was rebuilt (`npm run build:sim -- evolution-re
   merge and the queue run for this fix; `ae7d94b2` was committed on top of it by plan 027's session ten minutes later,
   before that session saw M27 was at work here. Plan 027's session stopped at that point so that two sessions do not
   measure and write the same fixtures at once.
+
+
+## Watch (plan 028 M27, 2026-12-11)
+
+Owner's word (2026-12-11, about 09:25 EST, in chat): "Mark it as replaying exactly, yes." (field-three-plants-breed-true after a Reset.)
+Known one-off to watch: five-water-three-plants showed `afterReset: "none"` once in 82 samples (er-replay run `m27-rerun-b`, tick 30, recorded digest 3040236894 vs replayed 3426274197, load 8.6); 81 other samples were exact. It stays `exact`; see docs/completion/028-M27.md.

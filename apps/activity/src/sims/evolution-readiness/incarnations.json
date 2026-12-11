@@ -100,8 +100,7 @@
       "graph": "bars",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 027 AR4, seed 7, queue run ar4-after-reset of er-replay-after-reset.spec.ts at commit 7cc0af74 (fixtures/evolution-readiness/after-reset-matrix.json): exact on 19 of 20 runs that begin at a Reset; run 2 (Reset while running at tick 74) was not: input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page. Cause (docs/completion/027-AR2.md): a message box the model opened before the Reset stays on the page after it, and the recorded press lands on it; the shell does not remove it because that would change what a student sees beyond the info popup closing (plan 027, D7).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": false,
       "replayCheckpointsEvidence": "Plan 025 RP5, seed 7, er-replay-checkpoints.spec.ts: restore at tick 60, advance to 120: input at tick 75 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page."
     },
