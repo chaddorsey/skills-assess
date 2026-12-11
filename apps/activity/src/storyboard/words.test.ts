@@ -24,14 +24,16 @@ describe("plan 025 SB-G: the storyboard's words", () => {
       expect(row?.text, id).toBe(text);
     }
   });
-  // Unit SB-G after the merge: SB-R's and SB-W's defaults are DRAFT rows with exactly those words.
-  it("SB-R's and SB-W's default words are draft rows with the same words; shown only with drafts=1", () => {
+  // Unit SB-G after the merge: SB-R's and SB-W's defaults were DRAFT rows with exactly those words.
+  // Plan 025, round 6, unit SB-H (named edit; was: draft rows, "" without drafts=1 and "[draft]" with it): approved as
+  // drafted ("Words: approved as drafted"), so they show unmarked with or without drafts=1.
+  it("SB-R's and SB-W's default words are approved rows with the same words (round 6); shown unmarked", () => {
     for (const [id, text] of Object.entries({ ...JOURNAL_WORDS, ...WILDFIRE_STORY_WORDS })) {
       const row = STORYBOARD_WORDS.find((r) => r.id === id);
-      expect(row?.status, id).toBe("draft");
+      expect(row?.status, id).toBe("approved");
       expect(row?.text, id).toBe(text);
-      expect(storyWord("")(id), id).toBe("");
-      expect(storyWord("?drafts=1")(id), id).toBe(`${text} [draft]`);
+      expect(storyWord("")(id), id).toBe(text);
+      expect(storyWord("?drafts=1")(id), id).toBe(text);
     }
   });
   it("approved words show without drafts=1; the reused claim words are the claim cards' rows", () => {
@@ -41,11 +43,13 @@ describe("plan 025 SB-G: the storyboard's words", () => {
     expect(w("W-CL-claim")).toBe("I claim");
     expect(storyWord("?drafts=1")("W-SB-flip")).toBe("Flip");
   });
-  it("the draft W-SB-replay-goto shows only with drafts=1, marked [draft]", () => {
-    expect(storyWord("")("W-SB-replay-goto")).toBe("");
+  // Plan 025, round 6, unit SB-H (named edit; was: the draft W-SB-replay-goto, "" without drafts=1 and
+  // "Go to that page to replay it [draft]" with it): approved as drafted.
+  it("W-SB-replay-goto is approved (round 6): shown unmarked with or without drafts=1", () => {
+    expect(storyWord("")("W-SB-replay-goto")).toBe("Go to that page to replay it");
     const d = storyWord("?drafts=1")("W-SB-replay-goto");
-    expect(d).toBe("Go to that page to replay it [draft]");
-    expect(isDraftWord(d)).toBe(true);
+    expect(d).toBe("Go to that page to replay it");
+    expect(isDraftWord(d)).toBe(false);
   });
   it("an id that is not a row throws", () => {
     expect(() => storyWord("")("W-SB-nope")).toThrow(/no wording row W-SB-nope/);

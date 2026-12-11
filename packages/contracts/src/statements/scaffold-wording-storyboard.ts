@@ -2,9 +2,8 @@
 // `docs/pedagogy/store/authored/scaffold-wording-flood.json` (its `storyboard`). Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 025, unit SB-G: the words of the storyboard (apps/activity/src/storyboard/), rows W-SB-*, common to every
-// curriculum that mounts it (they name no simulation). Approved in plan 025's round 5, except W-SB-replay-goto, a
-// draft (shown only with drafts=1, marked). apps/activity/src/storyboard/words.ts reads them through
-// features/scaffold-words.ts.
+// curriculum that mounts it (they name no simulation). Approved in plan 025's rounds 5 and 6; a draft row is shown
+// only with drafts=1, marked. apps/activity/src/storyboard/words.ts reads them through features/scaffold-words.ts.
 
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
@@ -52,14 +51,14 @@ export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-SB-remove-drawer","status":"approved","text":"Take out of the drawer","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-replay","status":"approved","text":"Replay","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-replay-elsewhere","status":"approved","text":"This run was made on another page.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-replay-goto","status":"draft","text":"Go to that page to replay it","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-replay-goto","status":"approved","text":"Go to that page to replay it","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-run-gone","status":"approved","text":"This run was removed.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-show-runs","status":"approved","text":"Show runs","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-stat-peak","status":"approved","text":"Highest","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-stat-peak-at","status":"approved","text":"at hour","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-text","status":"approved","text":"Your words","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-toggle","status":"approved","text":"Storyboard","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-too-large","status":"draft","text":"That is too big to keep in the storyboard. Make it smaller, then save again.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-too-large","status":"approved","text":"That is too big to keep in the storyboard. Make it smaller, then save again.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-tool-move","status":"approved","text":"Move","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-tool-type","status":"approved","text":"Type","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-two-views","status":"approved","text":"Two views","parts":[],"statement":null,"placeConfirmed":false},
@@ -67,8 +66,8 @@ export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-SB-view","status":"approved","text":"View","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-view-map","status":"approved","text":"Map","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-view-model","status":"approved","text":"Model","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-wf-fastest","status":"draft","text":"fastest","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-wf-hours","status":"draft","text":"{h} hours","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-wf-length","status":"draft","text":"Length","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-wf-sparks","status":"draft","text":"Sparks","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-fastest","status":"approved","text":"fastest","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-hours","status":"approved","text":"{h} hours","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-length","status":"approved","text":"Length","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-sparks","status":"approved","text":"Sparks","parts":[],"statement":null,"placeConfirmed":false},
 ];
