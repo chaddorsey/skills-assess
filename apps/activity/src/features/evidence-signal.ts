@@ -19,6 +19,7 @@
 // The card and the corner carry no words and are hidden from assistive technology, except the link's label. With
 // "reduce motion" set, no card flies: the corner lifts and settles.
 import { createBrowserStore, evidencePrefix } from "../evidence/store";
+import { currentUser, userRecordStorage } from "../users/seam";
 
 export const SIGNAL_PARAM = "signal";
 export function signalOn(search: string, defaultsOn: boolean): boolean {
@@ -215,7 +216,9 @@ export function mountEvidenceSignal(sim: string, doc: Document = document): Evid
   let worker: Worker | null = null;
   let poll = 0;
   try {
-    const storage = win.localStorage;
+    // Plan 029, unit DU1 (users/seam.ts; added by plan 025 unit SB-I): with demo users on (users=1 or user=<id>), the
+    // current user's record storage, as reporting/summary/main.ts reads it. Without a user, win.localStorage as before.
+    const storage = (currentUser() ? userRecordStorage() : null) ?? win.localStorage;
     const prefix = evidencePrefix(sim);
     worker = new Worker(new URL("../reporting/live/worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = (e: MessageEvent<{ fresh: number; total: number }>) => {

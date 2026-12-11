@@ -4,6 +4,8 @@
 // feature then takes its still path (the corner lifts and settles), which is also the "reduce motion" path.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FLIGHT_MS, LIFT_MS, mountEvidenceSignal, signalOn } from "./evidence-signal";
+import { evidencePrefix } from "../evidence/store";
+import { useUser } from "../users/seam";
 
 afterEach(() => vi.useRealTimers());
 
@@ -49,6 +51,65 @@ describe("mountEvidenceSignal", () => {
     vi.advanceTimersByTime(1500);
     expect(s.state()).toMatchObject({ fired: 2, flying: false });
     expect(a.classList.contains("swallow")).toBe(false);
+    s.dispose();
+  });
+});
+
+// Plan 029, unit DU1 (added by plan 025 unit SB-I): with demo users on, the signal reads the current user's record
+// storage (users/seam.ts userRecordStorage), as reporting/summary/main.ts does; without a user, window.localStorage.
+describe("the record the signal reads (plan 029 DU1)", () => {
+  const posted: { sim: string; entries: { seq: number; note?: string }[] }[] = [];
+  class FakeWorker {
+    onmessage: ((e: MessageEvent) => void) | null = null;
+    postMessage(m: (typeof posted)[number]): void {
+      posted.push(m);
+    }
+    addEventListener(): void {}
+    terminate(): void {}
+  }
+  const memoryStorage = (): Storage => {
+    const m = new Map<string, string>();
+    return {
+      get length() {
+        return m.size;
+      },
+      key: (i: number) => [...m.keys()][i] ?? null,
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, String(v)),
+      removeItem: (k: string) => void m.delete(k),
+      clear: () => m.clear(),
+    };
+  };
+  const SIM = "flooding-model";
+  afterEach(() => {
+    useUser(null);
+    vi.unstubAllGlobals();
+    posted.length = 0;
+    for (const k of Object.keys(localStorage)) if (k.startsWith(evidencePrefix(SIM))) localStorage.removeItem(k);
+  });
+
+  it("without a user: window.localStorage, as before; with one: that user's record storage", () => {
+    vi.stubGlobal("Worker", FakeWorker);
+    localStorage.setItem(`${evidencePrefix(SIM)}00000001`, JSON.stringify({ seq: 1, note: "browser" }));
+    const off = mountEvidenceSignal(SIM);
+    expect(posted.map((m) => m.entries.map((e) => e.note))).toEqual([["browser"]]);
+    off.dispose();
+
+    posted.length = 0;
+    const mine = memoryStorage();
+    mine.setItem(`${evidencePrefix(SIM)}00000001`, JSON.stringify({ seq: 1, note: "user" }));
+    useUser({ id: "demo" as never, record: () => null as never, content: () => null as never, marks: () => null, tabMarks: () => null, recordStorage: () => mine });
+    const on = mountEvidenceSignal(SIM);
+    expect(posted.map((m) => m.entries.map((e) => e.note))).toEqual([["user"]]);
+    on.dispose();
+  });
+
+  it("a user whose backing gives no record storage (a shared backing): window.localStorage", () => {
+    vi.stubGlobal("Worker", FakeWorker);
+    localStorage.setItem(`${evidencePrefix(SIM)}00000001`, JSON.stringify({ seq: 1, note: "browser" }));
+    useUser({ id: "demo" as never, record: () => null as never, content: () => null as never, marks: () => null, tabMarks: () => null, recordStorage: () => null });
+    const s = mountEvidenceSignal(SIM);
+    expect(posted.map((m) => m.entries.map((e) => e.note))).toEqual([["browser"]]);
     s.dispose();
   });
 });
