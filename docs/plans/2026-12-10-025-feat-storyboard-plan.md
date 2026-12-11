@@ -182,3 +182,20 @@ series."
 The orchestrator asked whether to plan on both of these once flood is solid, and the owner answered "yes":
 1. **Wildfire switch-on** (unit SB-W). Mount the storyboard on wildfire with `wildfireStoryViews`, try it on a real wildfire session, and list what is thin: no chips, no stats, no picture at the peak.
 2. **A brief for the evolution readiness session:** `docs/handoff/025-storyboard-for-evolution-readiness.md`. It is written; that session builds the provider. Nothing in it has been tried on that branch.
+
+## Amendment 2 (the owner, 2026-12-10): a drawing belongs to the view it was drawn on
+
+The owner, verbatim:
+
+> Drawings on artifact cards should be tied to the specific thing they were drawn on -- if I draw on a graph and
+> then switch the card to the map, the drawing should not show back up; it should show back up only when I
+> pulldown-toggle back to the graph it was drawn on.
+
+- **SB-D17.** An artifact card keeps its drawings by VIEW id: `ArtifactBlock.drawings` (types.ts), an additive field.
+  - A slot shows only the drawing of the view it is showing. The pencil edits that view's drawing.
+  - Switching the slot's picker to another view hides the drawing and keeps it. Switching back shows it again.
+  - Going from two views to one keeps the hidden view's drawing.
+  - The same view shown in both slots shows the same drawing in both.
+- **Cards saved before this amendment** hold `annotations` per slot. They are read as slot i's shapes belonging to `views[i]`, and are written back as `drawings` at the next save.
+- **Not decided (best guess in force):** a drawing does not depend on the moment. A drawing on the main graph shows at every moment of the slider. A moment picture is its own view (`picture:moment:<step>`), so a drawing on one belongs to that moment's picture only.
+- **Built by SB-E.**
