@@ -250,6 +250,9 @@ export interface ProveOptions {
   readonly root?: HTMLElement;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
   readonly clearTimer?: (t: unknown) => void;
+  // Plan 029, "Owner's answers (2026-12-11)" (unit NB3; DU4's VIEW-saved, "the same treatment"): given by main.ts only
+  // while a demo user is only viewed, it replaces "Saved." after Save. Absent, exactly as before (byte-identical).
+  readonly savedWord?: string;
 }
 
 // Called from main.ts on every page; null, and nothing created, without prove=1. On a page whose statements are not
@@ -463,7 +466,7 @@ export function mountProve(ctx: Pick<FeatureContext, "sim" | "debug">, record: E
       if (p0.supportSeq !== null) record.append({ kind: "uptake", supportSeq: p0.supportSeq, outcome: "taken" });
       posing = null;
       removeAll();
-      announce(W.saved);
+      announce(o.savedWord ?? W.saved);
     });
     close.addEventListener("click", collapse);
     card.addEventListener("keydown", (ev) => {

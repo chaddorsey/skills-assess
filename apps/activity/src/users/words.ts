@@ -64,7 +64,8 @@ export const USER_WORDS = {
   "W-DU3-pill-viewing": "viewing",
   // Plan 029, unit DU4 (DU-D13; docs/completion/029-DU4.md, "The words"): the links to the two dashboards and back to
   // the activity, for the current user, and a dashboard's note for a user with no record of its simulation. "Summary"
-  // and "Researcher dashboard" approved (round 7, DU-links); the other four are new in DU4 and are DRAFTS.
+  // and "Researcher dashboard" approved (round 7, DU-links). The other four were new in DU4 as drafts; APPROVED as
+  // drafted (plan 029, "Owner's answers (2026-12-11, verbatim)": "Draft labels approved."; applied by unit NB3).
   "W-DU4-summary": "Summary",
   "W-DU4-dashboard": "Researcher dashboard",
   "W-DU4-activity": "Activity",
