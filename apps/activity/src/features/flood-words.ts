@@ -32,7 +32,8 @@
 // wildfire's thinking box does, in the same `attachment` entries. Without `attach=1` the box is exactly as before.
 import type { FloodThinkingFact, StarterWording } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
-import { testFromIdsOf } from "../evidence/claims";
+import { TEST_FROM_IDS, testFromIdsOf } from "../evidence/claims";
+import { introOn } from "../evidence/intro-sequence";
 import { floodThinkingFact } from "../sims/flooding-model/facts/thinking";
 import type { FeatureContext } from "../main";
 import { floodFactsOn } from "./flood-facts";
@@ -62,6 +63,14 @@ export const FLOOD_WORDS = {
   alreadySaved: "Already saved.",
   nothingYet: "Write something first.",
 } as const;
+
+// Plan 029 BR2 (the owner on the first browser run, BR-evo-test-this: "behind the switch for now"): the statements "Test
+// this" may take up on the page. With intro=1, the curriculum's own (evidence/claims.ts testFromIdsOf: Evolution
+// Readiness's ST-E ids too); with intro off, TEST_FROM_IDS itself, exactly as on main (flood and wildfire get
+// TEST_FROM_IDS either way). Was (Part C, C-U2): the curriculum's own on every page.
+export function testFromIdsFor(search: string, statements: { readonly ids: readonly string[] } | null | undefined): ReadonlySet<string> {
+  return introOn(search) ? testFromIdsOf(statements) : TEST_FROM_IDS;
+}
 
 export interface FloodWords extends WordsBox {
   thinking(): FloodThinkingFact;
@@ -120,7 +129,8 @@ export function mountFloodWords(
         : null,
     ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
     // Plan 029, Part C, unit C-U2: "Test this" reads the curriculum's own statements (flood: TEST_FROM_IDS itself).
-    testFromIds: testFromIdsOf(curriculum?.statements),
+    // Plan 029 BR2 (the owner, BR-evo-test-this: "behind the switch for now"): only with intro=1; otherwise TEST_FROM_IDS.
+    testFromIds: testFromIdsFor(search, curriculum?.statements),
   });
 
   const feature: FloodWords = {
