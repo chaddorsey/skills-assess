@@ -612,4 +612,9 @@ export function claimActivity(card: Pick<ClaimCard, "page">, activityOf: (page: 
   return card.page === null ? null : activityOf(card.page);
 }
 
+// ---- The common card-move fold (plan 020, unit WF5) ------------------------------------------------------------------
+// In evidence/card-moves.ts, re-exported here: the engine's state reads it, and the import guard
+// (actions/import-graph.test.ts) keeps engine/state's closure off this file's imports (saved.ts names a document).
+export { cardMoves, type CardMove } from "./card-moves";
+
 export type { SubQuestionEntry };
