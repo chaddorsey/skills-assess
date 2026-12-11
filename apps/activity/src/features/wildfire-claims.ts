@@ -56,7 +56,9 @@ export function mountWildfireClaims(
   record: EvidenceRecord,
   page: string,
   search: string,
-  story: { readonly addToStoryboard?: (item: DrawerItem) => void } = {},
+  // Plan 029, round 7, VIEW-saved (unit DU4): `savedWord` (only while a demo user is only viewed) replaces "Saved."
+  // under a claim; absent: as before.
+  story: { readonly addToStoryboard?: (item: DrawerItem) => void; readonly savedWord?: string } = {},
 ): WildfireClaims | null {
   if (!wildfireClaimCardsOn(search)) {
     // The reason, as flood's mount gives it, only when notebook=1 is on and the cards' words may not be shown.
@@ -70,7 +72,7 @@ export function mountWildfireClaims(
   region.setAttribute("aria-label", "What I think so far");
   const mounted = mountClaimWords(ctx, record, page, search, {
     name: WILDFIRE_WORDS_NAME,
-    words: FLOOD_WORDS,
+    words: story.savedWord ? { ...FLOOD_WORDS, saved: story.savedWord } : FLOOD_WORDS,
     runChoices,
     runSlot: false,
     starter: null,

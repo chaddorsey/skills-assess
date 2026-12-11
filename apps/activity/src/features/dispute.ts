@@ -77,15 +77,22 @@ export interface DisputeButton {
 }
 
 const STYLE_ID = "hazbot-dispute-style";
+// Plan 029, unit DU4 (the owner, 2026-12-11, on the button sitting on the evidence signal's corner: "move it a little
+// in general to avoid collisions overall"; docs/completion/029-DU4.md, the lower-right inventory): the button sits
+// LEFT of the evidence corner (was right:10px, on it): its right edge 33 px from the viewport's, clear of the corner at
+// rest (20 px) and hovered (32 px), and still inside the lower-right 60 px that e2e/g9-dispute-button.spec.ts test 5
+// asks of it. Its note sits ABOVE it (was left of it, right:44px, bottom:12px, where it covered the view bar of plan 029
+// DU2b), under the Change my mind / Prove me wrong panels (z-index below theirs) when both show. A testing control: it
+// yields to everything else.
 const CSS = `
-.hz-dispute{position:fixed;right:10px;bottom:10px;z-index:2147483000;width:26px;height:26px;padding:0;border-radius:50%;
+.hz-dispute{position:fixed;right:33px;bottom:10px;z-index:2147483000;width:26px;height:26px;padding:0;border-radius:50%;
   border:1px solid rgba(52,44,34,.35);background:rgba(255,255,255,.7);color:rgba(52,44,34,.9);opacity:.3;cursor:pointer;
   display:grid;place-items:center;transition:opacity .15s ease}
 .hz-dispute:hover,.hz-dispute:focus-visible,.hz-dispute:focus{opacity:1;outline:none}
 .hz-dispute:focus-visible{box-shadow:0 0 0 2px rgba(40,90,160,.8)}
 .hz-dispute[aria-busy="true"]{cursor:progress}
 .hz-dispute svg{width:16px;height:16px;display:block}
-.hz-dispute-note{position:fixed;right:44px;bottom:12px;z-index:2147483000;max-width:320px;padding:4px 8px;border-radius:4px;
+.hz-dispute-note{position:fixed;right:33px;bottom:42px;z-index:2147482985;max-width:320px;padding:4px 8px;border-radius:4px;
   font:12px/1.35 system-ui,sans-serif;background:rgba(40,36,30,.88);color:#fff;pointer-events:none;opacity:0;transition:opacity .4s ease}
 .hz-dispute-note[data-shown="true"]{opacity:1}
 @media (prefers-color-scheme: dark){.hz-dispute{background:rgba(30,30,30,.7);color:rgba(240,236,228,.9);border-color:rgba(240,236,228,.35)}}

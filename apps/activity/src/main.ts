@@ -58,6 +58,10 @@ import type { DrawerItem } from "./storyboard/types";
 import type { SimRunRecord } from "./features/run-record";
 // Plan 029, unit DU1.
 import { usersOn } from "./users/switch";
+// Plan 029, round 7, VIEW-saved (unit DU4): whether the page's demo user is only viewed (seam: already loaded through
+// features/actions.ts; null without users), and the word said under a claim then.
+import { currentUser } from "./users/seam";
+import { userWord } from "./users/words";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -150,6 +154,9 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // late-bound, and only with storyboard=1 (without it no option is passed and nothing of the storyboard exists).
   let storyboardMount: { addToDrawer(item: DrawerItem): void } | null = null;
   const storyAdd = storyboardOn(search) ? { addToStoryboard: (item: DrawerItem) => storyboardMount?.addToDrawer(item) } : {};
+  // Plan 029, round 7, VIEW-saved (unit DU4): while only viewing a demo user, the claim box says "Not saved: you are
+  // viewing" where it would say "Saved."; without users or viewing, no option is passed (byte-identical).
+  const claimOpts = currentUser()?.view !== undefined ? { ...storyAdd, savedWord: userWord("W-DU4-view-not-saved") } : storyAdd;
   let storyShelf: ReturnType<typeof mountSavedRuns> = null;
 
   function registerFeature(feature: Feature): void {
@@ -255,7 +262,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     thinking: () => {
       // Plan 020, unit WF3 (plan 025 round 6, WF-claims): with notebook=1, the claim cards (the same component as
       // flood's) take the place of wildfire's own thinking box (features/wildfire-claims.ts); otherwise its box, as before.
-      if (!mountWildfireClaims(ctx, actions.record, page.id, search, storyAdd)) mountThinking(ctx, actions.record);
+      if (!mountWildfireClaims(ctx, actions.record, page.id, search, claimOpts)) mountThinking(ctx, actions.record);
       statementPoser = mountStatement(
         ctx,
         actions.record,
@@ -367,7 +374,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
-  const floodWords = mountFloodWords(ctx, actions.record, page.id, search, storyAdd);
+  const floodWords = mountFloodWords(ctx, actions.record, page.id, search, claimOpts);
   // Plan 018, unit P3: glosses and keys at first use, only when the URL carries
   // glosses=1 on a flood page (features/glosses.ts): a caption beside the
   // anchor first used, once a visit, never over an anchor; words only through
