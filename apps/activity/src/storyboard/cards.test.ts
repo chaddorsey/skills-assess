@@ -208,7 +208,8 @@ describe("artifact view card (SB-D10)", () => {
     const back = card.querySelector<HTMLElement>(".sbc-back")!;
     expect(back.querySelectorAll("dt").length).toBe(4);
     expect(back.querySelector(".sbc-back-title")!.textContent).toBe("Run 1, Activity 5, page 5");
-    expect(back.querySelectorAll(".sbc-chip").length).toBe(3);
+    // SB-E: the stats list each setting, so the chips are not repeated on the back.
+    expect(back.querySelectorAll(".sbc-chip").length).toBe(0);
     expect(card.querySelector(".sbc-front")!.hasAttribute("inert")).toBe(true);
   });
 

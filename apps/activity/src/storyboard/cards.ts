@@ -231,7 +231,10 @@ function runCard(doc: Document, block: RunBlock, ctx: CardContext): HTMLElement 
   create.disabled = !main;
   create.addEventListener("click", () => {
     if (!main) return;
-    const views: ArtifactBlock["views"] = run.views.some((v) => v.id === "picture:peak") && main.id !== "picture:peak" ? [main.id, "picture:peak"] : [main.id];
+    // Dual by default (SB-D9): the main view beside the picture at the peak, else (SB-E) the run's own picture at
+    // the end / the pause, so a run with no peak picture still opens as two views; single only with no picture.
+    const second = ["picture:peak", "picture:end"].find((id) => id !== main.id && run.views.some((v) => v.id === id));
+    const views: ArtifactBlock["views"] = second ? [main.id, second] : [main.id];
     const art: ArtifactBlock = { id: freshId("art"), kind: "artifact", item: run.item, views, flipped: false, annotations: views.map(() => []) };
     ctx.insertAfter(block.id, [art]);
   });
@@ -437,7 +440,8 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     }
     const stats = el(doc, "dl", { class: "sbc-stats", "data-testid": "sbc-stats" });
     for (const s of run.stats) stats.append(el(doc, "dt", {}, s.label), el(doc, "dd", {}, s.value));
-    body.append(stats, chipList(doc, run));
+    // SB-E: the stats already list each setting (a chip split at ": "); the chips only when there are no stats.
+    body.append(stats, ...(run.stats.length > 0 ? [] : [chipList(doc, run)]));
     const backFoot = el(doc, "div", { class: "sbc-bar sbc-foot" });
     const flipBack = iconButton(doc, "flip", wordOf(ctx.word, "W-SB-flip"), "flip");
     flipBack.addEventListener("click", flip);
