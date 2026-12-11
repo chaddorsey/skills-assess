@@ -22,9 +22,6 @@
 // Nothing here realises an action (`actions/import-graph.test.ts`).
 
 import {
-  FRAME_DIRECTIONS,
-  FRAME_OUTCOMES,
-  FRAME_VARIABLES,
   WILDFIRE_INTERACTIVE_NAME,
   WILDFIRE_STUDENT_ACTS,
   WILDFIRE_VOCABULARY,
@@ -43,6 +40,7 @@ import { wildfireRunRecord } from "./run-record";
 import { wildfireScripts } from "./scripts";
 import { wildfireCurriculum } from "../../curricula/wildfire-830/index";
 import { wildfireFacts } from "./facts/index";
+import { WILDFIRE_STARTER_VOCABULARY } from "./starter-vocabulary";
 
 export const WILDFIRE_KEY = "wildfire-model";
 
@@ -111,11 +109,11 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   // (curricula/parts.ts `engineFreeFacts`), not by this member's absence.
   facts: wildfireFacts,
   // Plan 019, unit A6 (section 3.2, S9): the ids a sentence starter can name, wrapping the thinking frame's own lists
-  // (contracts FRAME_VARIABLES, FRAME_OUTCOMES, FRAME_DIRECTIONS, unchanged). Each variable's setting is its own id:
-  // the frame's variable ids are the settings the engine's facts read (engine/facts).
-  starterVocabulary: {
-    variables: FRAME_VARIABLES.map((id) => ({ id, setting: id })),
-    outcomes: FRAME_OUTCOMES,
-    directions: FRAME_DIRECTIONS,
-  },
+  // (contracts FRAME_VARIABLES, FRAME_OUTCOMES, FRAME_DIRECTIONS). Each variable's setting is its own id: the frame's
+  // variable ids are the settings the engine's facts read (engine/facts).
+  // Plan 020, unit WF7 (docs/completion/020-WF7.md; the starter words sheet's D-3 B, approved by the owner's "build it",
+  // plan 020's section "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11,
+  // verbatim)"): "wind direction" and "the fire's intensity" are left out (was: the three lists whole). The order is the
+  // frame's. The old thinking box (features/thinking.ts) keeps its own lists and is unchanged.
+  starterVocabulary: WILDFIRE_STARTER_VOCABULARY,
 };

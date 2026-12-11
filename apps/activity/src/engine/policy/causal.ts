@@ -415,6 +415,11 @@ export const ROWS: readonly PolicyRow[] = [
       const claim = v.state.claim;
       if (!run || run.fairTest.fair !== true || claim === null) return [];
       if (lookedAgain(v, run, claim)) return [];
+      // Plan 020, unit WF7 (docs/completion/020-WF7.md; the starter words sheet's D-7/D-8, "build it"): with the cards
+      // reading, when every card that stood before the run is a starter-made card about a variable the run did not
+      // change (CardReadingState.byRun[].notAbout, engine/state/cards.ts), the run does not bear on the student's idea:
+      // quiet. A free-text card standing keeps the row as WF5 left it.
+      if (cardsFor(v, run)?.notAbout !== undefined) return [];
       // With a frame, a run since the save must bear on it; free text cannot be read, so any fair run counts.
       if (claim.current.frame !== null && claim.latestRelevantRun?.endedAfterSave !== true) return [];
       // Plan 020, WF5: on a page compared across runs, its run-worded ask when the page gives it (only once approved).
@@ -670,6 +675,9 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     if (claim === null) return v.state.cards !== undefined ? "no claim yet (no card first written on this page)" : "no claim yet (the think box has not been saved on this page)";
     if (v.state.cards !== undefined && lookedAgain(v, run, claim)) return `a card that stood before run ${run.run} ended was looked at again after it (seq ${cardsFor(v, run)?.lookedAgain})`;
     if (lookedAgain(v, run, claim)) return `the claim (version ${claim.current.version}, seq ${claim.current.seq}) was saved or kept after run ${run.run} ended`;
+    // Plan 020, WF7.
+    const notAbout = cardsFor(v, run)?.notAbout;
+    if (notAbout !== undefined) return `run ${run.run} changed none of the variables of the cards that stood before it, each made with the starter (${notAbout.map((c) => `${c.claim}: ${c.variable}`).join(", ")})`;
     if (claim.current.frame !== null && claim.latestRelevantRun?.endedAfterSave !== true) return "no run since the claim was saved varied the claim's own variable";
     return null;
   },

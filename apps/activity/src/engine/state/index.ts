@@ -1,6 +1,6 @@
 import { WILDFIRE_IDEA_NODES, type EvidenceEntry, type Facts, type IdeaNodeRow, type LearnerState, type StudentEventEntry, type ThinkingEntry } from "@hazbot/contracts";
 import { upgradeEntry } from "../../evidence/upgrade";
-import { cardReading, pageThinking } from "./cards";
+import { cardReading, framedCards, pageThinking } from "./cards";
 import { claimState } from "./claim";
 import { evidenceIndex, evidenceItems } from "./evidence";
 import { ideaState, type StatementTable } from "./ideas";
@@ -62,7 +62,8 @@ export function deriveState(
     inquiry,
     targetVariable: facts.targetVariable,
     process: processState(facts, events, read, inquiry, cards ?? undefined),
-    reasoning: reasoningState(facts, thinking),
+    // Plan 020, unit WF7: with the cards reading, the page's own starter-made card versions are read as framed (D-8).
+    reasoning: reasoningState(facts, cards === null ? thinking : framedCards(thinking, cards)),
     claim: claimState(facts, read),
     noticing: noticingState(facts, mine),
     help: { supports: facts.supports, elicitations: facts.elicitations },

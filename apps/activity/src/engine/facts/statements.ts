@@ -14,11 +14,24 @@
 //    agree or disagree to the same posing has followed; or
 //  - a `thinking` entry with a frame (a prediction built in the thinking box)
 //    saved on this page during this visit.
+//
+// Plan 020, unit WF7 (docs/completion/020-WF7.md; the starter words sheet's section 5 and D-8, approved by the owner's
+// "build it"): with `claimReading: "cards"` only, a claim-card version made with the starter (its `starter` ids mapped to
+// a frame, engine/facts/starter-frame.ts) saved on this page during this visit, of a card first written on this
+// page (WE-6), counts as the framed save did. Without the option, exactly as before.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createRunTracker } from "../../evidence/runs";
 import type { StatementSignals } from "../policy/causal";
+import { starterFrame } from "./starter-frame";
 
-export function statementSignals(entries: readonly EvidenceEntry[], page: string | null): StatementSignals {
+export interface StatementSignalOptions {
+  readonly claimReading?: "page" | "cards";
+}
+
+export function statementSignals(entries: readonly EvidenceEntry[], page: string | null, options: StatementSignalOptions = {}): StatementSignals {
+  const cards = options.claimReading === "cards";
+  // Plan 020, WF7: the page each card was first written on (its first version in the record).
+  const cardPage = new Map<string, string | null>();
   const trackers = new Map<string, ReturnType<typeof createRunTracker>>();
   let firstCompletedRunSeq: number | null = null;
   let visitSeq: number | null = null;
@@ -58,6 +71,9 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
       standingWonder.set(e.posedSeq, e.response === "wonder" ? e.seq : null);
     } else if (e.kind === "thinking" && e.rung === page && e.frame !== null) {
       framedThisVisitSeq = e.seq;
+    } else if (cards && e.kind === "thinking" && e.box === "think" && e.claim !== undefined) {
+      if (!cardPage.has(e.claim)) cardPage.set(e.claim, e.rung);
+      if (page !== null && e.rung === page && cardPage.get(e.claim) === page && starterFrame(e.starter) !== null) framedThisVisitSeq = e.seq;
     }
   }
   const signals = [...standingWonder.values(), framedThisVisitSeq].filter((x): x is number => x !== null);

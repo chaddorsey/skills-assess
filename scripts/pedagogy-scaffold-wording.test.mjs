@@ -1055,3 +1055,48 @@ test('LO: the evo framing rows pass; every rule refuses its breach', () => {
   bad((x) => { x.framingPlaces.cards.a0p1 = []; }, /card page a0p1 is not a page of the page table/);
   bad((x) => { at(x, 'W-FR-E-a1p3-card').id = 'W-FR-a1p3-card'; }, /row id "W-FR-a1p3-card" is not W-FR-E-<page>-<name>/);
 });
+
+// Plan 020, unit WF7 (docs/completion/020-WF7.md; plan 020, "The owner approves building wildfire's starter (WE-4) on
+// the best guesses (2026-12-11, verbatim)": "build it"): wildfire's starter rows.
+import { WILDFIRE_STARTERS_TS_OUT, WILDFIRE_STARTER_COPIES, renderWildfireStartersTs } from './pedagogy-scaffold-wording.mjs';
+test('WF7: wildfire\'s starter rows are 16 W-ST-W-*, all approved by "build it"; nine copy flood\'s approved rows; the seven new words exactly; wind direction and intensity nowhere; the check refuses each breach', () => {
+  const wf = () => JSON.parse(read(WILDFIRE_AUTHORED));
+  const d = wf();
+  const flood = new Map(doc().starters.map((r) => [r.id, r]));
+  assert.equal(d.starters.length, 16);
+  for (const r of d.starters) {
+    assert.equal(r.status, 'approved', r.id);
+    assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
+    assert.ok(r.approvedBy.answer.includes('"build it"'), r.id);
+    assert.ok(r.approvedBy.answer.includes("The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"), r.id);
+  }
+  for (const n of WILDFIRE_STARTER_COPIES) {
+    const r = d.starters.find((x) => x.id === `W-ST-W-${n}`);
+    assert.equal(r.copyOf, `W-ST-${n}`);
+    assert.equal(r.text, flood.get(`W-ST-${n}`).text);
+    assert.equal(flood.get(`W-ST-${n}`).status, 'approved');
+  }
+  const words = (kind) => d.starters.filter((r) => r.id.startsWith(`W-ST-W-${kind}-`)).map((r) => r.text);
+  assert.deepEqual(words('variable'), ['drought', 'wind speed', 'terrain steepness', 'vegetation', "the spark's position"]);
+  assert.deepEqual(words('outcome'), ["the fire's spread", 'the area burned']);
+  assert.deepEqual(words('direction'), ['increase', 'decrease', 'stay the same']);
+  const generated = read(WILDFIRE_STARTERS_TS_OUT);
+  assert.equal(renderWildfireStartersTs(d), generated);
+  for (const left of ['wind direction', "the fire's intensity", 'wind-direction', 'intensity']) assert.ok(!generated.includes(left), left);
+  assert.deepEqual(checkWildfireTable(d), []);
+  const mut = (fn, re) => { const x = wf(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.starters[0]; r.status = 'draft'; delete r.approvedBy; }, /W-ST-W-legend: a wildfire starter row is draft/);
+  mut((x) => { x.starters[1].approvedBy.answer = 'yes'; }, /W-ST-W-choose: approvedBy does not name plan 020's section and quote "build it"/);
+  mut((x) => { x.starters[5].text = 'If I change {variable}, then {outcome} will {direction}.'; }, /W-ST-W-sentence: the words are not W-ST-sentence's exactly/);
+  mut((x) => { x.starters[11].text = 'how steep the land is'; }, /W-ST-W-variable-terrain: the words are not its A cell's/);
+  mut((x) => { x.starters.push({ ...x.starters[10], id: 'W-ST-W-variable-wind-direction', a: '"wind direction"', text: 'wind direction' }); }, /W-ST-W-variable-wind-direction: left out by D-3/);
+  mut((x) => { x.starters.push({ ...x.starters[15], id: 'W-ST-W-outcome-heat', a: '"the fire\'s intensity"', text: "the fire's intensity" }); }, /"the fire's intensity" was left out by D-3/);
+  mut((x) => { x.starters.splice(2, 1); }, /W-ST-W-slot-variable: missing/);
+  mut((x) => { x.starters[0].copyOf = 'W-ST-choose'; }, /copyOf W-ST-choose is not the flood row of the same name/);
+  mut((x) => { x.starters[3].id = 'W-ST-W-Slot'; }, /row id "W-ST-W-Slot" is not W-ST-W-<name>/);
+  mut((x) => { x.starters = {}; }, /starters is not a list/);
+  // checkCommitted names the generated table.
+  assert.deepEqual(checkCommitted().filter((m) => m.includes(WILDFIRE_STARTERS_TS_OUT)), []);
+  const files = run((f) => read(f), mkdtempSync(path.join(os.tmpdir(), 'wf7-')));
+  assert.ok(files.includes(WILDFIRE_STARTERS_TS_OUT));
+});
