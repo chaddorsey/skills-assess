@@ -16,7 +16,7 @@ import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { mountLiveStoryboard } from "./live";
 import { createStorySources, SOURCE_WORDS, type StoryCardFacts, type StoryViewsInput, type StoryViewsProvider } from "./sources";
 import { loadStoryboard, storyboardOn } from "./switch";
-import { WILDFIRE_PICTURE_CROP, WILDFIRE_STORY_WORDS, wildfireChips, wildfireStats, wildfireStoryViews } from "./views";
+import { WILDFIRE_PICTURE_CROP, WILDFIRE_STORY_DRAFT_WORDS, WILDFIRE_STORY_WORDS, stoppedGrowingHour, wildfireChips, wildfireStats, wildfireStoryViews } from "./views";
 import { activePage, insertBlock } from "./store";
 import { storyWord } from "./words";
 import type { ArtifactBlock, DrawerItem } from "./types";
@@ -66,26 +66,31 @@ describe("SB-W wildfire chips and stats (pure)", () => {
     expect(wildfireChips(card({ startData: null }), word).map((c) => c.id)).toEqual(["zone-1", "zone-2", "wind"]);
   });
 
-  it("stats: the settings, the card's outcome, per zone the acres and the fastest hour, the run's length", () => {
+  // Plan 025, round 6, WF-peak (unit SB-H; named edit, was "fastest at hour 53" and "fastest at hour 51", the
+  // `timeOfMaxBurnRate`): the hour each zone's fire stopped growing, from its `burnRates` ([.., 0.1] ends at hour 4;
+  // [.., 0.2] at hour 3).
+  it("stats: the settings, the card's outcome, per zone the acres and the hour it stopped growing, the run's length", () => {
     expect(wildfireStats(card(), null, word)).toEqual([
       { label: "Zone 1", value: "Plains, Shrub, Mild Drought" },
       { label: "Zone 2", value: "Plains, Shrub, Mild Drought" },
       { label: "Wind 0 mph", value: "" },
       { label: "Sparks", value: "2" },
       { label: "Burned 10,738 acres", value: "" },
-      { label: "Zone 1", value: "Burned 5,263 acres, fastest at hour 53" },
-      { label: "Zone 2", value: "Burned 5,475 acres, fastest at hour 51" },
+      { label: "Zone 1", value: "Burned 5,263 acres, stopped growing at hour 4" },
+      { label: "Zone 2", value: "Burned 5,475 acres, stopped growing at hour 3" },
       { label: "Length", value: "67 hours" },
     ]);
   });
 
+  // SB-H (named edit; was "..., fastest at hour 53" and "..., fastest at hour 51"): a run stopped early and a moment
+  // were cut, so their fire never stopped by itself: no "stopped growing" part.
   it("a run stopped early and a moment say so in the card's own outcome words; a running one has its settings only", () => {
-    expect(wildfireStats(card({ status: "stopped-early" }), null, word).find((s) => s.label === "Zone 1" && s.value.startsWith("Burned"))!.value).toBe("Burned 5,263 acres before it stopped, fastest at hour 53");
-    expect(wildfireStats(card({ status: "moment" }), null, word).find((s) => s.label === "Zone 2" && s.value.startsWith("Burned"))!.value).toBe("Burned 5,475 acres by the pause, fastest at hour 51");
+    expect(wildfireStats(card({ status: "stopped-early" }), null, word).find((s) => s.label === "Zone 1" && s.value.startsWith("Burned"))!.value).toBe("Burned 5,263 acres before it stopped");
+    expect(wildfireStats(card({ status: "moment" }), null, word).find((s) => s.label === "Zone 2" && s.value.startsWith("Burned"))!.value).toBe("Burned 5,475 acres by the pause");
     expect(wildfireStats(card({ status: "running", outcome: "", endData: null }), null, word).map((s) => s.label)).toEqual(["Zone 1", "Zone 2", "Wind 0 mph", "Sparks"]);
   });
 
-  it("no fastest hour when nothing burned; the graph's last hour when the outcome has no duration", () => {
+  it("no stopped hour when nothing burned (SB-H; was: no fastest hour); the graph's last hour when the outcome has no duration", () => {
     const zones = [{ zoneIndex: 0, burnedAcres: 0, maxBurnRate: 0, timeOfMaxBurnRate: 0 }];
     const s = wildfireStats(card({ endData: { outcome: { zones } } }), { zones: [[[0, 0], [12, 0]]], endHour: 12 }, word);
     expect(s.slice(-2)).toEqual([
@@ -105,14 +110,40 @@ describe("SB-W wildfire chips and stats (pure)", () => {
   // Plan 025, round 6, unit SB-H (named edit; was: without drafts=1 no sparks chip, fastest hour or length; with it
   // "Sparks [draft]: 2" and "Length [draft]" | "67 hours [draft]"): the four are approved as drafted, so they show
   // unmarked with or without drafts=1.
-  it("with the store's words: the sparks chip, the fastest hour and the length show unmarked, with or without drafts=1 (round 6)", () => {
+  // SB-H: the four approved words show unmarked either way; the WF-peak part needs the DRAFT W-SB-wf-stopped, so it
+  // is left out without drafts=1 and marked [draft] with it.
+  it("with the store's words: the sparks chip and the length show unmarked; the stopped hour only with drafts=1, marked (round 6)", () => {
     for (const search of ["?page=a2p4", "?page=a2p4&drafts=1"]) {
       const w = storyWord(search);
       expect(wildfireChips(card(), w).at(-1)!.text, search).toBe("Sparks: 2");
-      const stats = wildfireStats(card(), null, w);
-      expect(stats, search).toEqual(wildfireStats(card(), null, word));
-      for (const x of stats) expect(`${x.label} ${x.value}`).not.toMatch(/W-SB|\{h\}|\[draft\]/);
+      expect(wildfireStats(card(), null, w).at(-1), search).toEqual({ label: "Length", value: "67 hours" });
     }
+    const off = wildfireStats(card(), null, storyWord("?page=a2p4"));
+    expect(off.filter((x) => x.label.startsWith("Zone") && x.value.startsWith("Burned"))).toEqual([
+      { label: "Zone 1", value: "Burned 5,263 acres" },
+      { label: "Zone 2", value: "Burned 5,475 acres" },
+    ]);
+    for (const x of off) expect(`${x.label} ${x.value}`).not.toMatch(/W-SB|\{h\}|\[draft\]|stopped|fastest/);
+    const on = wildfireStats(card(), null, storyWord("?page=a2p4&drafts=1"));
+    expect(on.filter((x) => x.label.startsWith("Zone") && x.value.startsWith("Burned")).map((x) => x.value)).toEqual([
+      "Burned 5,263 acres, stopped growing [draft] at hour 4",
+      "Burned 5,475 acres, stopped growing [draft] at hour 3",
+    ]);
+    expect(on.map((x) => x.value).join(" ")).not.toMatch(/fastest/);
+  });
+
+  it("stoppedGrowingHour: the first hour after which the area does not increase again; only for a run that ended by itself", () => {
+    expect(WILDFIRE_STORY_DRAFT_WORDS).toEqual({ "W-SB-wf-stopped": "stopped growing" });
+    expect(stoppedGrowingHour([0.1, 0.2, 0.3], "finished")).toBe(3);
+    expect(stoppedGrowingHour([0.1, 0.2, 0, 0, 0], "finished")).toBe(2);
+    // It grew again after a pause in growth: the later stop counts.
+    expect(stoppedGrowingHour([0.1, 0, 0, 0.2, 0, 0], "finished")).toBe(4);
+    // Never grew, or no rates.
+    expect(stoppedGrowingHour([0, 0, 0], "finished")).toBeNull();
+    expect(stoppedGrowingHour([], "finished")).toBeNull();
+    expect(stoppedGrowingHour(undefined, "finished")).toBeNull();
+    // A run that never stopped by itself: cut (stopped early), a pause, still open.
+    for (const status of ["stopped-early", "moment", "running"] as const) expect(stoppedGrowingHour([0.1, 0, 0], status), status).toBeNull();
   });
 
   it("the provider returns them with its views when given the card; none without; pictures cropped to the terrain", () => {
@@ -151,7 +182,8 @@ describe("SB-W the provider's chips and stats through the sources", () => {
     const run = sourcesOver(wildfireStoryViews).run("run:s1:3")!;
     expect(run.label).toMatch(/^Run 1/);
     expect(run.chips.map((c) => c.text)).toEqual([...SETUP, "Sparks: 2"]);
-    expect(run.stats.map((s) => `${s.label}|${s.value}`)).toContain("Zone 2|Burned 5,475 acres, fastest at hour 51");
+    // SB-H (named edit; was "..., fastest at hour 51"): WF-peak.
+    expect(run.stats.map((s) => `${s.label}|${s.value}`)).toContain("Zone 2|Burned 5,475 acres, stopped growing at hour 3");
     expect(run.views.map((v) => v.id)).toEqual(["graph:burned"]);
     expect(run.timeline).toEqual({ steps: 4, unit: "Hour" });
   });
@@ -264,12 +296,13 @@ describe("SB-W the storyboard on a wildfire page", () => {
     // "67 hours"): the W-SB-wf words were DRAFT rows, so without drafts=1 the sparks chip, the fastest hour and the
     // length were left out.
     // Plan 025, round 6, unit SB-H (named edit; was [...SETUP], "Burned 5,263 acres" and no "hours" or "fastest"): the
-    // W-SB-wf words are approved, so the sparks chip and the length show without drafts=1.
+    // W-SB-wf words are approved, so the sparks chip and the length show without drafts=1. WF-peak: the zone's hour is
+    // the hour it stopped growing, whose word is a DRAFT, so without drafts=1 that part is left out (no "fastest").
     expect([...document.querySelectorAll('[data-testid="sbc-run"] .sbc-chip')].map((c) => c.textContent)).toEqual([...SETUP, "Sparks: 2"]);
     const stats = [...document.querySelectorAll('[data-testid="sbc-artifact"] [data-testid="sbc-stats"] > *')].map((c) => c.textContent);
-    expect(stats.join(" ")).toMatch(/Burned 5,263 acres, fastest at hour 53/);
+    expect(stats).toContain("Burned 5,263 acres");
     expect(stats.join(" ")).toMatch(/67 hours/);
-    expect(stats.join(" ")).not.toMatch(/W-SB|\[draft\]/);
+    expect(stats.join(" ")).not.toMatch(/W-SB|\[draft\]|fastest|stopped growing/);
     page.mount!.destroy();
   });
 });

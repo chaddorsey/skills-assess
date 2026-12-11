@@ -9,12 +9,13 @@
 //  3. The storyboard opens; the tile is dragged onto the paper (a copy; the tile stays).
 //  4. The run card shows its settings chips (the saved-run card's setup lines and the sparks).
 //  5. Create Card: an artifact card; its first slot switched to "Map" (the picture shows).
-//  6. Flip: the stats side lists the settings, the acres burned per zone with the fastest hour, and the length.
+//  6. Flip: the stats side lists the settings, the acres burned per zone, and the length.
 // Unit SB-G after the merge (named edits marked "SB-G"; docs/completion/025-SBG.md addendum): the W-SB-wf words
 // ("Sparks", "fastest", "Length", "{h} hours") are DRAFT rows of the wording store; this URL has no drafts=1, so the
 // sparks chip, the fastest hour and the length are left out (never an id).
 // Plan 025, round 6, unit SB-H (named edits marked "SB-H"; docs/completion/025-SBH.md): the four W-SB-wf words are
-// approved as drafted, so the sparks chip, the zone's hour and the length show again without drafts=1.
+// approved as drafted, so the sparks chip and the length show again without drafts=1. WF-peak (round 6): a zone's
+// hour is the hour its fire stopped growing, whose word is a DRAFT, so without drafts=1 a zone shows its acres only.
 // Pictures to docs/completion/025-SBW-shots/.
 import { mkdirSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
@@ -117,10 +118,12 @@ test("wildfire: a saved run added to the storyboard, dragged out, Create Card, t
   const lines = await stats.locator("dt, dd").allTextContents();
   // SB-G (named edit; was with "Sparks", "2", a zone "..., fastest at hour N" and "N hours"): those need draft words.
   // SB-H (named edit; was the first 6 lines, a bare "Burned N acres" and no "fastest", "hours" or "Sparks"): the
-  // W-SB-wf words are approved (round 6), so "Sparks" "2", a zone's hour and "Length" "N hours" show; never an id or
-  // a draft mark.
+  // W-SB-wf words are approved (round 6), so "Sparks" "2" and "Length" "N hours" show; never an id or a draft mark.
   expect(lines.slice(0, 8)).toEqual(["Zone 1", "Plains, Shrub, Mild Drought", "Zone 2", "Plains, Shrub, Mild Drought", "Wind 0 mph", "", "Sparks", "2"]);
-  expect(lines.some((t) => /^Burned [\d,]+ acres, fastest at hour \d+$/.test(t))).toBe(true);
+  // SB-H (WF-peak): the zone's hour is now the hour it stopped growing, a DRAFT word (W-SB-wf-stopped); this URL has
+  // no drafts=1, so that part is left out, and "fastest" is no longer shown.
+  expect(lines.some((t) => /^Burned [\d,]+ acres$/.test(t))).toBe(true);
+  expect(lines.some((t) => /fastest|stopped growing/.test(t))).toBe(false);
   expect(lines.slice(-2)[0]).toBe("Length");
   expect(lines.slice(-1)[0]).toMatch(/^\d+ hours$/);
   expect(lines.some((t) => /W-SB|\[draft\]/.test(t))).toBe(false);

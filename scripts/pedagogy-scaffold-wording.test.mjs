@@ -874,12 +874,15 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   const d = doc();
   // Unit SB-G after the merge with SB-R and SB-W (named edit; was 57 rows and only W-SB-replay-goto a draft): five
   // more drafts, SB-R's W-SB-too-large and SB-W's four wildfire words.
-  assert.equal(d.storyboard.length, 62);
+  // Plan 025, round 6, unit SB-H (named edit; was 62): one more row, the draft W-SB-wf-stopped.
+  assert.equal(d.storyboard.length, 63);
   const drafts = d.storyboard.filter((r) => r.status === 'draft').map((r) => r.id);
   // Plan 025, round 6, unit SB-H (named edit; was the six drafts W-SB-replay-goto, W-SB-too-large, W-SB-wf-fastest,
   // -hours, -length, -sparks): those six are approved as drafted (round 6, "Words: approved as drafted"); none is a
-  // draft now.
-  assert.deepEqual(drafts, []);
+  // draft now. The one draft is SB-H's new W-SB-wf-stopped "stopped growing" (round 6, WF-peak).
+  assert.deepEqual(drafts, ['W-SB-wf-stopped']);
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').text, 'stopped growing');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-fastest').status, 'approved');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-hours').text, '{h} hours');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-too-large').text, 'That is too big to keep in the storyboard. Make it smaller, then save again.');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-replay-goto').text, 'Go to that page to replay it');

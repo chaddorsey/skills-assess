@@ -11,7 +11,7 @@ import { SHELL_WORDS } from "./shell";
 import { SOURCE_WORDS } from "./sources";
 import { isDraftWord, storyWord } from "./words";
 import { JOURNAL_WORDS } from "./journal";
-import { WILDFIRE_STORY_WORDS } from "./views";
+import { WILDFIRE_STORY_DRAFT_WORDS, WILDFIRE_STORY_WORDS } from "./views";
 
 const FIXTURES = { ...SHELL_WORDS, ...CARD_WORDS, ...ANNOTATE_WORDS, ...SOURCE_WORDS, ...MOMENT_WORDS, ...ADD_WORDS };
 
@@ -34,6 +34,16 @@ describe("plan 025 SB-G: the storyboard's words", () => {
       expect(row?.text, id).toBe(text);
       expect(storyWord("")(id), id).toBe(text);
       expect(storyWord("?drafts=1")(id), id).toBe(text);
+    }
+  });
+  // SB-H (added): the WF-peak word is a DRAFT row with the default's words.
+  it("SB-H's W-SB-wf-stopped is a draft row with the same words; shown only with drafts=1, marked", () => {
+    for (const [id, text] of Object.entries(WILDFIRE_STORY_DRAFT_WORDS)) {
+      const row = STORYBOARD_WORDS.find((r) => r.id === id);
+      expect(row?.status, id).toBe("draft");
+      expect(row?.text, id).toBe(text);
+      expect(storyWord("")(id), id).toBe("");
+      expect(storyWord("?drafts=1")(id), id).toBe(`${text} [draft]`);
     }
   });
   it("approved words show without drafts=1; the reused claim words are the claim cards' rows", () => {
