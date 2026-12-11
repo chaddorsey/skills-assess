@@ -12,6 +12,10 @@
 //    so a page's stage does not need the earlier pages' record (page 1's intro triad is it1-intro-triad.spec.ts);
 //  - every click, poll and wait carries its own bound (STEP_MS, RUN_POLL_MS); there is no loop without a fixed count;
 //  - the early author trigger on a3p4 (two unprompted adaptations) is left to the jsdom walk.
+// BR, after the follow-up run br2 (named edit, NOT yet run): the rain slider's middle mark reads "Med", not "Medium" (br2:
+// both a4p5 tests timed out finding /^Medium$/; the pictures show "Light Med Heavy"). Page 3 failed in br2 for a reason
+// the spec cannot fix: in four Heavy/Long runs on a2p6 no statement card was posed, so there was nothing to answer and
+// no adapt point (docs/completion/029-BR.md).
 // Pictures to docs/completion/029-BR-shots/.
 import { mkdirSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
@@ -130,7 +134,7 @@ test("arc page 5 (a4p5, stage 3): a dry run with nothing written -> the point at
   mkdirSync(SHOTS, { recursive: true });
   const sim = await ready(page, "a4p5");
   const enter = await lastSeq(page);
-  await runToEnd(page, sim, "Medium", "Short");
+  await runToEnd(page, sim, "Med", "Short");
   await expect.poll(async () => pointsSince(page, enter), { timeout: 60_000, intervals: [1000] }).toContain("page:words");
   note("a4p5 decisions", (await decisions(page)).filter((d) => /^R-/.test(d)));
   await page.waitForTimeout(1500);
@@ -145,7 +149,7 @@ test("arc off: a4p5 without intro=1, a dry run: no R-author, no point at the wor
   const sim = await ready(page, "a4p5", false);
   expect(await page.evaluate(() => (window as any).__hazbot.arc ?? null)).toBeNull();
   const enter = await lastSeq(page);
-  await runToEnd(page, sim, "Medium", "Short");
+  await runToEnd(page, sim, "Med", "Short");
   await page.waitForTimeout(20_000);
   expect((await decisions(page)).filter((d) => /^R-(adapt|author):/.test(d))).toEqual([]);
   expect(await pointsSince(page, enter)).not.toContain("page:words");
