@@ -676,6 +676,9 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
     // run-worded row-2 ask, a draft for the owner; the approvedBy and sheet-count checks below read the approved rows.
     // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was 'draft'): approved, draft A as drafted.
     ['W-EN-W-row2-ask-a2p4', 'approved', 'W-EN-W', 2, 'WORDS.row2.nameGapAsk', 'Take a look at how each run was set up. What do you notice?'],
+    // Plan 020, "The owner approves building WF4's recommended package (2026-12-11)" (unit WF5, named edit;
+    // docs/completion/020-WF5.md; was the four rows above only): WF5's run-worded row-5 ask, a draft for the owner.
+    ['W-EN-W-row5-ask-a2p4', 'draft', 'W-EN-W', 5, 'WORDS.row5.ask', 'Look at how each run burned. Does this change what you think?'],
   ]);
   // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was assert.equal(d.engineDrafts[3].approvedBy, undefined)): its
   // approvedBy names plan 024 and quotes the round-4 answer (the plan 020 sheet check below is for the first three).
@@ -688,7 +691,8 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
   assert.equal(renderWildfireEngineDraftsTs(d), read(WILDFIRE_ENGINE_DRAFTS_TS_OUT));
   assert.equal(renderWildfireEngineDraftsSheet(d), read(d.engineDraftsSheet));
   // Plan 020, round 3, WF-a2p4 (named edit; was 3): the sheet lists SM1's draft row too.
-  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 4);
+  // Plan 020, unit WF5 (named edit; was 4): and WF5's draft row 5.
+  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 5);
   for (const f of [WILDFIRE_TS_OUT, WILDFIRE_RUN_LABELS_TS_OUT]) assert.ok(!read(f).includes('W-EN-W-'));
   for (const list of [d.rows, d.glosses, d.runLabels]) assert.ok(list.every((r) => !r.id.startsWith('W-EN-W-')));
   assert.deepEqual(checkWildfireTable(d), []);
@@ -698,7 +702,8 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
   mut((x) => { x.engineDrafts[1].text = 'These two runs differ.'; }, /W-EN-W-row3-ask-runs: approved text is neither its A cell's words nor words its approvedBy answer quotes/);
   mut((x) => { const r = x.engineDrafts[1]; r.text = 'x'.repeat(141); r.a = `"${r.text}"`; }, /W-EN-W-row3-ask-runs: 141 characters/);
   mut((x) => { const r = x.engineDrafts[0]; r.text = 'Both runs had the same wind, so you can compare the sparks.'; r.a = `"${r.text}"`; }, /"compare" in a row-2 sentence/);
-  mut((x) => { x.engineDrafts[2].row = 5; }, /W-EN-W-row4-ask-runs: row 5 is not 2, 3 or 4/);
+  // Plan 020, unit WF5 (named edit; was row = 5 and /row 5 is not 2, 3 or 4/): row 5 is now allowed (WF5's draft).
+  mut((x) => { x.engineDrafts[2].row = 6; }, /W-EN-W-row4-ask-runs: row 6 is not 2, 3, 4 or 5/);
   mut((x) => { x.engineDrafts[2].stands = 'row4'; }, /W-EN-W-row4-ask-runs: stands does not name/);
   mut((x) => { x.engineDrafts[0].id = 'W-EN-W-Row2'; }, /row id "W-EN-W-Row2" is not W-EN-W-<name>/);
   // Named edit (AP2): the row made a draft again, so the draft-cell check has a row to refuse.

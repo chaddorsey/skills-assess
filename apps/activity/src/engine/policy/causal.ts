@@ -154,11 +154,14 @@ export interface Decision {
 //  - row2Ask (W-EN-W-row2-ask-a2p4; plan 020 unit SM1, the owner's round 3, WF-a2p4; a DRAFT for the owner): row 2's
 //    rung-6 ask after "find-out", in place of WORDS.row2.nameGapAsk (which speaks of zones). Only where row 2 speaks
 //    (row2Tell given, the wind unchanged); without it row 2 asks the approved zone sentence, as AP2 left it.
+//  - row5Ask (W-EN-W-row5-ask-a2p4; plan 020 unit WF5; a DRAFT for the owner): row 5's ask in place of WORDS.row5.ask
+//    (which speaks of "each zone"). Without it row 5 asks the approved zone sentence, as before.
 export interface AcrossRunWords {
   readonly row2Tell?: string;
   readonly row2Ask?: string;
   readonly row3Ask?: string;
   readonly row4Ask?: string;
+  readonly row5Ask?: string;
 }
 
 export interface PolicyContext {
@@ -413,7 +416,9 @@ export const ROWS: readonly PolicyRow[] = [
       if (lookedAgain(v, run, claim)) return [];
       // With a frame, a run since the save must bear on it; free text cannot be read, so any fair run counts.
       if (claim.current.frame !== null && claim.latestRelevantRun?.endedAfterSave !== true) return [];
-      return [decision(5, "notice", "thinking-box", 1, run.endedSeq, { ceiling: 6, words: { ask: WORDS.row5.ask } })];
+      // Plan 020, WF5: on a page compared across runs, its run-worded ask when the page gives it (only once approved).
+      const ask = (acrossRuns(v) ? v.acrossRunWords.row5Ask : undefined) ?? WORDS.row5.ask;
+      return [decision(5, "notice", "thinking-box", 1, run.endedSeq, { ceiling: 6, words: { ask } })];
     },
   },
   {
