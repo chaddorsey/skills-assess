@@ -99,7 +99,7 @@ export function timelineSteps(facts: RunCardFaceFacts): number | null {
 // it): one graph per face graph, then the picture at the peak (runs only), then the item's own picture.
 export function floodStoryViews(input: StoryViewsInput): ReturnType<StoryViewsProvider> {
   const { facts, pictures, faceWord, saved, doc } = input;
-  const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement, at?: number | null) => void renderGraph(host, g, doc, at) }));
+  const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement, at?: number | null) => void renderGraph(host, g, doc, at, input.word("W-SB-axis-hours")) }));
   if (faceWord) {
     const pic = (id: string, src: string | null, wordId: string): void => {
       // A picture ignores `at` (SB-F: moment pictures from the replay).
@@ -172,6 +172,20 @@ export function claimItems(entries: readonly EvidenceEntry[], claim: string, onS
   return out;
 }
 
+// Plan 025 round 5, SB-axis (unit SB-G): the hour ticks along the bottom of a card graph: round steps (whole hours, then
+// 2, 3, 4, 6, 12, a day and multiples of a day), at most 8 ticks from 0; then, while two labels would be closer than
+// a label's width and a gap (`fontPx` sized, `plotWidthPx` wide), every other tick is dropped. Always holds 0.
+export const HOUR_STEPS: readonly number[] = [1, 2, 3, 4, 6, 12, 24, 48, 72, 96, 120, 168, 336, 672];
+export function hourTicks(maxHours: number, plotWidthPx: number, fontPx: number): number[] {
+  if (!(maxHours > 0) || !(plotWidthPx > 0)) return [0];
+  let step = HOUR_STEPS.find((s) => maxHours / s <= 7) ?? Math.ceil(maxHours / 7);
+  const label = fontPx * 0.62 * String(Math.floor(maxHours)).length + fontPx * 0.8;
+  while ((step / maxHours) * plotWidthPx < label && step < maxHours) step *= 2;
+  const out: number[] = [];
+  for (let t = 0; t <= maxHours + 1e-9; t += step) out.push(t);
+  return out;
+}
+
 // ---- DOM: a graph that fills its host ------------------------------------------------------------------------------
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -181,7 +195,9 @@ const SVG = "http://www.w3.org/2000/svg";
 // resized.
 // Amendment 1: with `at` (an hour), a vertical marker at that hour, a dot on the series and the value there with its
 // unit; `at` null or absent draws the whole run.
-export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument, at?: number | null): SVGSVGElement {
+// Round 5, SB-axis (unit SB-G): hour tick labels along the bottom (`hourTicks`) and, given `axisWord` (W-SB-axis-hours,
+// "Hours"), that word in the bottom-left corner beside the first tick. Without `axisWord`, the ticks only.
+export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument, at?: number | null, axisWord?: string): SVGSVGElement {
   const svg = doc.createElementNS(SVG, "svg");
   const attr = (n: Element, a: Record<string, string>): void => {
     for (const [k, v] of Object.entries(a)) n.setAttribute(k, v);
@@ -196,7 +212,7 @@ export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = 
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.replaceChildren();
     const font = Math.max(10, Math.min(14, Math.round(h / 16)));
-    const box: PlotBox = { x: font * 3.4, y: font * 1.8, w: w - font * 3.4 - 10, h: h - font * 1.8 - 10 };
+    const box: PlotBox = { x: font * 3.4, y: font * 1.8, w: w - font * 3.4 - 10, h: h - font * 1.8 - 10 - font * 1.5 };
     const add = (tag: string, a: Record<string, string>, text?: string): void => {
       const n = doc.createElementNS(SVG, tag);
       attr(n, a);
@@ -210,6 +226,15 @@ export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = 
       add("text", { x: String(box.x - 6), y, "text-anchor": "end", "dominant-baseline": "middle", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#3c352d", "data-testid": "story-graph-tick" }, tickLabel(t));
     }
     add("line", { x1: String(box.x), x2: String(box.x), y1: String(box.y), y2: String(box.y + box.h), stroke: "#5a5147", "stroke-width": "1.2" });
+    // SB-axis: the hour ticks and their labels under the plot; a label that would run past the right edge ends there.
+    const tickY = box.y + box.h + font * 1.15;
+    for (const t of hourTicks(g.xMaxHours, box.w, font)) {
+      const x = xOf(t, g.xMaxHours, box);
+      add("line", { x1: x.toFixed(1), x2: x.toFixed(1), y1: String(box.y + box.h), y2: String(box.y + box.h + 4), stroke: "#5a5147", "stroke-width": "1" });
+      const half = (tickLabel(t).length * font * 0.62) / 2;
+      add("text", { x: x.toFixed(1), y: tickY.toFixed(1), "text-anchor": x + half > w - 2 ? "end" : "middle", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#3c352d", "data-testid": "story-graph-hour-tick" }, tickLabel(t));
+    }
+    if (axisWord) add("text", { x: String(box.x - 8), y: tickY.toFixed(1), "text-anchor": "end", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-axis-word" }, axisWord);
     add("text", { x: String(box.x), y: String(box.y - font * 0.6), "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-unit" }, g.unit);
     if (g.stage) {
       const y = yOf(g.stage.value, g.yMax, box).toFixed(1);

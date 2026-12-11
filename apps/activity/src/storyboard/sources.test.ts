@@ -14,7 +14,7 @@ import { floodRunCardFace } from "../sims/flooding-model/run-card-face";
 import type { FeatureContext } from "../main";
 import { peakKey } from "../features/run-cards";
 import { mountSavedRuns, type CapturePort, type ShelfStory } from "../features/saved-runs";
-import { createStorySources, renderGraph, runStats, seriesPeak, SOURCE_WORDS, statValue } from "./sources";
+import { createStorySources, hourTicks, renderGraph, runStats, seriesPeak, SOURCE_WORDS, statValue } from "./sources";
 import { momentKey, momentsIndexKey } from "./moments";
 import type { ReplayOpenOptions } from "../features/replay";
 
@@ -116,6 +116,32 @@ describe("SB-D pure", () => {
     expect(svg.querySelector('[data-testid="story-graph-moment-dot"]')).not.toBeNull();
     expect(svg.querySelector('[data-testid="story-graph-moment-value"]')!.textContent).toBe("13.6 feet");
     expect(renderGraph(host, g, document, null).querySelector('[data-testid="story-graph-moment"]')).toBeNull();
+  });
+});
+
+// Plan 025 round 5, SB-axis (unit SB-G): hour ticks along the bottom of a card graph, and the axis word "Hours".
+describe("SB-axis: hour ticks and the axis word", () => {
+  it("hourTicks: round steps from 0, at most 8; alternate ticks dropped while the graph is narrow", () => {
+    expect(hourTicks(336, 600, 12)).toEqual([0, 48, 96, 144, 192, 240, 288, 336]);
+    expect(hourTicks(336, 200, 12)).toEqual([0, 96, 192, 288]);
+    expect(hourTicks(336, 90, 12)).toEqual([0, 192]);
+    expect(hourTicks(72, 400, 12)).toEqual([0, 12, 24, 36, 48, 60, 72]);
+    expect(hourTicks(5, 400, 12)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(hourTicks(0, 400, 12)).toEqual([0]);
+    for (const w of [60, 120, 240, 480, 960]) {
+      const t = hourTicks(336, w, 12);
+      expect(t[0]).toBe(0);
+      expect(t.length).toBeLessThanOrEqual(8);
+      if (t.length > 1) expect(((t[1]! - t[0]!) / 336) * w).toBeGreaterThanOrEqual(12 * 0.62 * 3 + 12 * 0.8);
+    }
+  });
+  it("renderGraph draws the hour tick labels, and the axis word when given", () => {
+    const host = document.createElement("div");
+    const g = { id: "area", label: "Flood area", unit: "acres", yMax: 2000, yTicks: [0, 1000, 2000], xMaxHours: 336, series: [1, 2, 3], stage: null };
+    const svg = renderGraph(host, g, document, null, "Hours");
+    expect([...svg.querySelectorAll('[data-testid="story-graph-hour-tick"]')].map((t) => t.textContent)).toEqual(hourTicks(336, 320 - 13 * 3.4 - 10, 13).map(String));
+    expect(svg.querySelector('[data-testid="story-graph-axis-word"]')!.textContent).toBe("Hours");
+    expect(renderGraph(host, g, document).querySelector('[data-testid="story-graph-axis-word"]')).toBeNull();
   });
 });
 
