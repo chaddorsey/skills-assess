@@ -49,7 +49,7 @@ function world(page: string, opts: { arc?: boolean; adaptAt?: "run-close" | "ans
   const src = createRowsSituationsSource({
     record: r,
     reader: createLabSituationsReader(LAB_SITUATION_ROWS),
-    defaults: labFace.situations.defaults,
+    defaults: labFace.situations!.defaults,
     poser: { whyNot: () => null, pose },
     dispatch: () => undefined,
     schedule,

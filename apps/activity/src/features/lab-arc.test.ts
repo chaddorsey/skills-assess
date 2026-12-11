@@ -15,7 +15,7 @@
 // run 2 shows it again, Reset; the card puts it up again; the student agrees citing run 2 -> R-adapt: Hazbot's wordless
 // point at "Test this" on ST-F-035's card (lookAt, pointAt, pulse at page:test-this). With intro=0: nothing of it. With
 // run 2 NOT showing it: nothing.
-import type { ActionRequest, EvidenceEntry, LabStateRead, StreamEvent } from "@hazbot/contracts";
+import type { ActionRequest, LabStateRead, StreamEvent } from "@hazbot/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
@@ -99,7 +99,7 @@ function labStudent(intro: "1" | "0" | null) {
     await flush();
   };
   const decisions = (): string[] => ((debug.floodChooser?.decisions() ?? []) as { row: string; claim: string | null; outcome: string }[]).map((d) => `${d.row} ${d.claim} ${d.outcome}`);
-  const answers = () => r.entries().filter((e) => e.kind === "statement" && e.response !== null) as Extract<EvidenceEntry, { kind: "statement" }>[];
+  const answers = () => r.entries().filter((e) => e.kind === "statement" && e.response !== null) as unknown as { statementId: string; response: string; evidence: unknown[] }[];
   return { r, g, card, debug, quiet, run, agree, decisions, answers, chooser };
 }
 const arcActions = (g: ReturnType<typeof gate>) => g.requests.map((q) => [q.action.type, (q.action as { target?: { id?: string }; anchor?: string }).target?.id ?? (q.action as { anchor?: string }).anchor ?? null]);
