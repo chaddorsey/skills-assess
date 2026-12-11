@@ -27,7 +27,7 @@ import { tourOn } from "../../features/tour";
 import { startersOn, starterOffer } from "../../features/words-box";
 import { erAdapter } from "../../sims/evolution-readiness/adapter";
 import { erRunLifecycle } from "../../sims/evolution-readiness/run-lifecycle";
-import { erScriptsAt } from "../../sims/evolution-readiness/scripts";
+import { erScripts } from "../../sims/evolution-readiness/scripts";
 import { ER_STARTER_VOCABULARY } from "../../sims/evolution-readiness/starter-vocabulary";
 import { SIMS } from "../../sims/index";
 import { createSurface } from "../../surface";
@@ -123,11 +123,13 @@ describe("plan 028 AP2: Evolution Readiness's defaults profile", () => {
     expect(document.body.textContent).not.toContain("[draft]");
   });
 
-  it("a3p2 with no switch: slide a3-1 shows its photo with alt \"\" (its alt row is the one draft); nothing else of the deck is a draft", () => {
+  // Plan 028, unit AP2-approve (named edit; was "a3p2 with no switch: slide a3-1 shows its photo with alt \"\" (its alt row is
+  // the one draft); nothing else of the deck is a draft": alt null): the alt row is approved (2026-12-11).
+  it("a3p2 with no switch: slide a3-1 shows its photo with its approved alt text; nothing in the deck is a draft", () => {
     const s = merged("a3p2");
     const deck = erCurriculum.context!.decks.find((d) => d.page === "a3p2")!;
     const a31 = resolveDeck(deck, erCurriculum.context!, erCurriculum, s, false).find((x) => x.id === "a3-1")!;
-    expect([a31.picture!.images, a31.alt]).toEqual([["/context/evolution-readiness/a3-1-photo.jpg"], null]);
+    expect([a31.picture!.images, a31.alt]).toEqual([["/context/evolution-readiness/a3-1-photo.jpg"], { text: "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.", draft: false }]);
   });
 
   it("after a run on a1p3 the resource card arrives unmarked; every card, the note and every nudge has words, unmarked", async () => {
@@ -157,8 +159,10 @@ describe("plan 028 AP2: Evolution Readiness's defaults profile", () => {
     expect(app.textContent).not.toContain("[draft]");
   });
 
-  it("tour=1 from the profile plays the 19 approved page tours; the two the owner has not seen still need drafts=1", () => {
-    expect(Object.keys(erScriptsAt(merged("a1p3")))).toHaveLength(19);
-    expect(Object.keys(erScriptsAt(merged("a1p3", "&drafts=1")))).toHaveLength(21);
+  // Plan 028, unit AP2-approve (named edit; was "tour=1 from the profile plays the 19 approved page tours; the two the
+  // owner has not seen still need drafts=1": 19 tours, and 21 with &drafts=1): all 21 are approved (2026-12-11).
+  it("tour=1 from the profile plays all 21 page tours, with or without drafts=1", () => {
+    expect(merged("a1p3")).toContain("tour=1");
+    expect(Object.keys(erScripts)).toHaveLength(21);
   });
 });

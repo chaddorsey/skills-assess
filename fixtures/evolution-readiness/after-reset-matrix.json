@@ -19,11 +19,11 @@
           false
         ],
         [
-          74,
+          78,
           true
         ],
         [
-          85,
+          84,
           false
         ],
         [
@@ -31,11 +31,11 @@
           true
         ],
         [
-          106,
+          99,
           false
         ],
         [
-          103,
+          102,
           true
         ],
         [
@@ -43,19 +43,19 @@
           false
         ],
         [
-          116,
+          120,
           true
         ],
         [
-          127,
+          134,
           false
         ],
         [
-          130,
+          134,
           true
         ],
         [
-          142,
+          140,
           false
         ],
         [
@@ -63,15 +63,15 @@
           true
         ],
         [
-          155,
+          161,
           false
         ],
         [
-          166,
+          161,
           true
         ],
         [
-          169,
+          171,
           false
         ],
         [
@@ -79,7 +79,7 @@
           true
         ],
         [
-          183,
+          182,
           false
         ],
         [
@@ -102,11 +102,11 @@
           true
         ],
         [
-          71,
+          72,
           false
         ],
         [
-          74,
+          77,
           true
         ],
         [
@@ -118,449 +118,7 @@
           true
         ],
         [
-          106,
-          false
-        ],
-        [
-          103,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          121,
-          true
-        ],
-        [
-          135,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          141,
-          false
-        ],
-        [
-          144,
-          true
-        ],
-        [
-          156,
-          false
-        ],
-        [
-          158,
-          true
-        ],
-        [
-          171,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          189,
-          false
-        ],
-        [
-          190,
-          true
-        ],
-        [
-          196,
-          false
-        ]
-      ]
-    },
-    "five-sunlight-three-plants-graph": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          61,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          85,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          96,
-          false
-        ],
-        [
-          103,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          117,
-          true
-        ],
-        [
-          135,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          146,
-          true
-        ],
-        [
-          156,
-          false
-        ],
-        [
-          159,
-          true
-        ],
-        [
-          170,
-          false
-        ],
-        [
-          177,
-          true
-        ],
-        [
-          183,
-          false
-        ],
-        [
-          186,
-          true
-        ],
-        [
-          199,
-          false
-        ]
-      ]
-    },
-    "five-water-three-plants": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          61,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          86,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          98,
-          false
-        ],
-        [
-          106,
-          true
-        ],
-        [
-          111,
-          false
-        ],
-        [
-          119,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          133,
-          true
-        ],
-        [
-          139,
-          false
-        ],
-        [
-          146,
-          true
-        ],
-        [
-          156,
-          false
-        ],
-        [
-          160,
-          true
-        ],
-        [
-          170,
-          false
-        ],
-        [
-          174,
-          true
-        ],
-        [
-          184,
-          false
-        ],
-        [
-          187,
-          true
-        ],
-        [
-          198,
-          false
-        ]
-      ]
-    },
-    "field-three-plants-breed-true": {
-      "exact": 19,
-      "runs": 20,
-      "failures": [
-        {
-          "run": 2,
-          "resetTick": 74,
-          "wasRunning": true,
-          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page"
-        }
-      ],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          75,
-          false
-        ],
-        [
-          75,
-          false
-        ],
-        [
-          98,
-          false
-        ],
-        [
           105,
-          true
-        ],
-        [
-          111,
-          false
-        ],
-        [
-          123,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          133,
-          true
-        ],
-        [
-          139,
-          false
-        ],
-        [
-          146,
-          true
-        ],
-        [
-          152,
-          false
-        ],
-        [
-          160,
-          true
-        ],
-        [
-          171,
-          false
-        ],
-        [
-          173,
-          true
-        ],
-        [
-          191,
-          false
-        ],
-        [
-          187,
-          true
-        ],
-        [
-          198,
-          false
-        ]
-      ]
-    },
-    "three-sunlight": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          92,
-          true
-        ],
-        [
-          97,
-          false
-        ],
-        [
-          105,
-          true
-        ],
-        [
-          111,
-          false
-        ],
-        [
-          118,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          132,
-          true
-        ],
-        [
-          139,
-          false
-        ],
-        [
-          146,
-          true
-        ],
-        [
-          157,
-          false
-        ],
-        [
-          159,
-          true
-        ],
-        [
-          171,
-          false
-        ],
-        [
-          174,
-          true
-        ],
-        [
-          184,
-          false
-        ],
-        [
-          188,
-          true
-        ],
-        [
-          198,
-          false
-        ]
-      ]
-    },
-    "field-one-plant-one-sunlight": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          78,
-          true
-        ],
-        [
-          85,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          106,
           false
         ],
         [
@@ -568,7 +126,7 @@
           true
         ],
         [
-          114,
+          115,
           false
         ],
         [
@@ -576,11 +134,11 @@
           true
         ],
         [
-          133,
+          127,
           false
         ],
         [
-          131,
+          139,
           true
         ],
         [
@@ -592,94 +150,7 @@
           true
         ],
         [
-          155,
-          false
-        ],
-        [
-          161,
-          true
-        ],
-        [
-          170,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          188,
-          false
-        ],
-        [
-          186,
-          true
-        ],
-        [
-          197,
-          false
-        ]
-      ]
-    },
-    "field-one-plant-variation": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          70,
-          false
-        ],
-        [
-          78,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          91,
-          true
-        ],
-        [
-          106,
-          false
-        ],
-        [
-          103,
-          true
-        ],
-        [
-          113,
-          false
-        ],
-        [
-          121,
-          true
-        ],
-        [
-          127,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          141,
-          false
-        ],
-        [
-          144,
-          true
-        ],
-        [
-          154,
+          160,
           false
         ],
         [
@@ -687,1138 +158,7 @@
           true
         ],
         [
-          169,
-          false
-        ],
-        [
-          176,
-          true
-        ],
-        [
-          182,
-          false
-        ],
-        [
-          193,
-          true
-        ],
-        [
-          195,
-          false
-        ]
-      ]
-    },
-    "field-water-one-plant-variation": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          64,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          78,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          91,
-          true
-        ],
-        [
-          106,
-          false
-        ],
-        [
-          103,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          116,
-          true
-        ],
-        [
-          133,
-          false
-        ],
-        [
-          138,
-          true
-        ],
-        [
-          142,
-          false
-        ],
-        [
-          147,
-          true
-        ],
-        [
-          155,
-          false
-        ],
-        [
-          160,
-          true
-        ],
-        [
-          168,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          182,
-          false
-        ],
-        [
-          187,
-          true
-        ],
-        [
-          195,
-          false
-        ]
-      ]
-    },
-    "rabbit-controllable": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          61,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          85,
-          false
-        ],
-        [
-          92,
-          true
-        ],
-        [
-          97,
-          false
-        ],
-        [
-          105,
-          true
-        ],
-        [
-          111,
-          false
-        ],
-        [
-          117,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          142,
-          false
-        ],
-        [
-          145,
-          true
-        ],
-        [
-          152,
-          false
-        ],
-        [
-          159,
-          true
-        ],
-        [
-          169,
-          false
-        ],
-        [
-          172,
-          true
-        ],
-        [
-          182,
-          false
-        ],
-        [
-          186,
-          true
-        ],
-        [
-          196,
-          false
-        ]
-      ]
-    },
-    "rabbit-controllable-multi": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          96,
-          false
-        ],
-        [
-          104,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          120,
-          true
-        ],
-        [
-          126,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          147,
-          true
-        ],
-        [
-          155,
-          false
-        ],
-        [
-          160,
-          true
-        ],
-        [
-          171,
-          false
-        ],
-        [
-          172,
-          true
-        ],
-        [
-          182,
-          false
-        ],
-        [
-          190,
-          true
-        ],
-        [
-          198,
-          false
-        ]
-      ]
-    },
-    "hawk-controllable": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          63,
-          true
-        ],
-        [
-          70,
-          false
-        ],
-        [
-          76,
-          true
-        ],
-        [
-          86,
-          false
-        ],
-        [
-          91,
-          true
-        ],
-        [
-          99,
-          false
-        ],
-        [
-          102,
-          true
-        ],
-        [
-          112,
-          false
-        ],
-        [
-          120,
-          true
-        ],
-        [
-          127,
-          false
-        ],
-        [
-          133,
-          true
-        ],
-        [
-          139,
-          false
-        ],
-        [
-          147,
-          true
-        ],
-        [
-          153,
-          false
-        ],
-        [
-          160,
-          true
-        ],
-        [
-          167,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          181,
-          false
-        ],
-        [
-          187,
-          true
-        ],
-        [
-          198,
-          false
-        ]
-      ]
-    },
-    "hawk-rabbit-evolution": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          96,
-          false
-        ],
-        [
-          103,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          117,
-          true
-        ],
-        [
-          128,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          149,
-          true
-        ],
-        [
-          161,
-          false
-        ],
-        [
-          167,
-          true
-        ],
-        [
-          169,
-          false
-        ],
-        [
-          172,
-          true
-        ],
-        [
-          187,
-          false
-        ],
-        [
-          190,
-          true
-        ],
-        [
-          196,
-          false
-        ]
-      ]
-    },
-    "mountain-sunlight-variation": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          85,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          97,
-          false
-        ],
-        [
-          105,
-          true
-        ],
-        [
-          111,
-          false
-        ],
-        [
-          117,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          132,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          145,
-          true
-        ],
-        [
-          157,
-          false
-        ],
-        [
-          158,
-          true
-        ],
-        [
           170,
-          false
-        ],
-        [
-          173,
-          true
-        ],
-        [
-          184,
-          false
-        ],
-        [
-          187,
-          true
-        ],
-        [
-          195,
-          false
-        ]
-      ]
-    },
-    "mountain-sunlight-variation-chart": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          61,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          76,
-          true
-        ],
-        [
-          86,
-          false
-        ],
-        [
-          88,
-          true
-        ],
-        [
-          97,
-          false
-        ],
-        [
-          106,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          122,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          145,
-          true
-        ],
-        [
-          155,
-          false
-        ],
-        [
-          167,
-          true
-        ],
-        [
-          169,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          183,
-          false
-        ],
-        [
-          186,
-          true
-        ],
-        [
-          197,
-          false
-        ]
-      ]
-    },
-    "grass-variation": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          64,
-          true
-        ],
-        [
-          70,
-          false
-        ],
-        [
-          78,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          91,
-          true
-        ],
-        [
-          99,
-          false
-        ],
-        [
-          110,
-          true
-        ],
-        [
-          111,
-          false
-        ],
-        [
-          120,
-          true
-        ],
-        [
-          126,
-          false
-        ],
-        [
-          137,
-          true
-        ],
-        [
-          141,
-          false
-        ],
-        [
-          147,
-          true
-        ],
-        [
-          159,
-          false
-        ],
-        [
-          165,
-          true
-        ],
-        [
-          167,
-          false
-        ],
-        [
-          173,
-          true
-        ],
-        [
-          185,
-          false
-        ],
-        [
-          188,
-          true
-        ],
-        [
-          203,
-          false
-        ]
-      ]
-    },
-    "grass-rabbits-variation": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          64,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          78,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          92,
-          true
-        ],
-        [
-          105,
-          false
-        ],
-        [
-          102,
-          true
-        ],
-        [
-          115,
-          false
-        ],
-        [
-          120,
-          true
-        ],
-        [
-          132,
-          false
-        ],
-        [
-          130,
-          true
-        ],
-        [
-          142,
-          false
-        ],
-        [
-          148,
-          true
-        ],
-        [
-          160,
-          false
-        ],
-        [
-          158,
-          true
-        ],
-        [
-          168,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          188,
-          false
-        ],
-        [
-          194,
-          true
-        ],
-        [
-          198,
-          false
-        ]
-      ]
-    },
-    "dam-plants-rabbits": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          60,
-          true
-        ],
-        [
-          71,
-          false
-        ],
-        [
-          75,
-          true
-        ],
-        [
-          86,
-          false
-        ],
-        [
-          89,
-          true
-        ],
-        [
-          97,
-          false
-        ],
-        [
-          102,
-          true
-        ],
-        [
-          113,
-          false
-        ],
-        [
-          119,
-          true
-        ],
-        [
-          125,
-          false
-        ],
-        [
-          132,
-          true
-        ],
-        [
-          140,
-          false
-        ],
-        [
-          147,
-          true
-        ],
-        [
-          155,
-          false
-        ],
-        [
-          158,
-          true
-        ],
-        [
-          167,
-          false
-        ],
-        [
-          173,
-          true
-        ],
-        [
-          183,
-          false
-        ],
-        [
-          186,
-          true
-        ],
-        [
-          196,
-          false
-        ]
-      ]
-    },
-    "dam-plants-rabbits-reverse": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          62,
-          true
-        ],
-        [
-          69,
-          false
-        ],
-        [
-          75,
-          true
-        ],
-        [
-          85,
-          false
-        ],
-        [
-          91,
-          true
-        ],
-        [
-          96,
-          false
-        ],
-        [
-          102,
-          true
-        ],
-        [
-          114,
-          false
-        ],
-        [
-          117,
-          true
-        ],
-        [
-          126,
-          false
-        ],
-        [
-          133,
-          true
-        ],
-        [
-          139,
-          false
-        ],
-        [
-          145,
-          true
-        ],
-        [
-          156,
-          false
-        ],
-        [
-          159,
-          true
-        ],
-        [
-          170,
-          false
-        ],
-        [
-          172,
-          true
-        ],
-        [
-          183,
-          false
-        ],
-        [
-          189,
-          true
-        ],
-        [
-          196,
-          false
-        ]
-      ]
-    },
-    "super-model-foxes-open": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          61,
-          true
-        ],
-        [
-          69,
-          false
-        ],
-        [
-          74,
-          true
-        ],
-        [
-          83,
-          false
-        ],
-        [
-          89,
-          true
-        ],
-        [
-          99,
-          false
-        ],
-        [
-          104,
-          true
-        ],
-        [
-          115,
-          false
-        ],
-        [
-          119,
-          true
-        ],
-        [
-          128,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          142,
-          false
-        ],
-        [
-          154,
-          true
-        ],
-        [
-          155,
-          false
-        ],
-        [
-          159,
-          true
-        ],
-        [
-          169,
-          false
-        ],
-        [
-          177,
-          true
-        ],
-        [
-          189,
-          false
-        ],
-        [
-          186,
-          true
-        ],
-        [
-          201,
-          false
-        ]
-      ]
-    },
-    "super-model-no-foxes": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          63,
-          true
-        ],
-        [
-          70,
-          false
-        ],
-        [
-          76,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          90,
-          true
-        ],
-        [
-          105,
-          false
-        ],
-        [
-          105,
-          true
-        ],
-        [
-          112,
-          false
-        ],
-        [
-          117,
-          true
-        ],
-        [
-          127,
-          false
-        ],
-        [
-          134,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          148,
-          true
-        ],
-        [
-          156,
-          false
-        ],
-        [
-          160,
-          true
-        ],
-        [
-          169,
           false
         ],
         [
@@ -1830,103 +170,16 @@
           false
         ],
         [
-          188,
+          189,
           true
         ],
         [
-          196,
+          198,
           false
         ]
       ]
     },
-    "dam-plants": {
-      "exact": 20,
-      "runs": 20,
-      "failures": [],
-      "resets": [
-        [
-          62,
-          true
-        ],
-        [
-          70,
-          false
-        ],
-        [
-          76,
-          true
-        ],
-        [
-          84,
-          false
-        ],
-        [
-          91,
-          true
-        ],
-        [
-          98,
-          false
-        ],
-        [
-          104,
-          true
-        ],
-        [
-          113,
-          false
-        ],
-        [
-          119,
-          true
-        ],
-        [
-          127,
-          false
-        ],
-        [
-          131,
-          true
-        ],
-        [
-          143,
-          false
-        ],
-        [
-          144,
-          true
-        ],
-        [
-          156,
-          false
-        ],
-        [
-          158,
-          true
-        ],
-        [
-          170,
-          false
-        ],
-        [
-          175,
-          true
-        ],
-        [
-          183,
-          false
-        ],
-        [
-          188,
-          true
-        ],
-        [
-          199,
-          false
-        ]
-      ]
-    },
-    "hawk-rabbit-snow": {
+    "five-sunlight-three-plants-graph": {
       "exact": 20,
       "runs": 20,
       "failures": [],
@@ -1960,23 +213,110 @@
           true
         ],
         [
-          114,
+          113,
           false
         ],
         [
-          120,
+          124,
           true
-        ],
-        [
-          127,
-          false
         ],
         [
           130,
+          false
+        ],
+        [
+          131,
           true
         ],
         [
-          142,
+          141,
+          false
+        ],
+        [
+          146,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          171,
+          false
+        ],
+        [
+          173,
+          true
+        ],
+        [
+          189,
+          false
+        ],
+        [
+          195,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "five-water-three-plants": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          61,
+          true
+        ],
+        [
+          72,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          88,
+          false
+        ],
+        [
+          89,
+          true
+        ],
+        [
+          101,
+          false
+        ],
+        [
+          106,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          133,
+          true
+        ],
+        [
+          139,
           false
         ],
         [
@@ -1984,36 +324,123 @@
           true
         ],
         [
-          154,
+          153,
           false
         ],
         [
-          165,
+          158,
           true
         ],
         [
-          168,
+          166,
           false
         ],
         [
-          175,
+          174,
           true
+        ],
+        [
+          185,
+          false
         ],
         [
           187,
-          false
-        ],
-        [
-          193,
           true
         ],
         [
-          195,
+          198,
           false
         ]
       ]
     },
-    "hawk-rabbit-brown": {
+    "field-three-plants-breed-true": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          75,
+          false
+        ],
+        [
+          75,
+          false
+        ],
+        [
+          97,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          134,
+          true
+        ],
+        [
+          149,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          157,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          173,
+          true
+        ],
+        [
+          184,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "three-sunlight": {
       "exact": 20,
       "runs": 20,
       "failures": [],
@@ -2035,15 +462,15 @@
           false
         ],
         [
-          91,
+          92,
           true
         ],
         [
-          107,
+          97,
           false
         ],
         [
-          103,
+          104,
           true
         ],
         [
@@ -2055,7 +482,7 @@
           true
         ],
         [
-          133,
+          128,
           false
         ],
         [
@@ -2067,19 +494,106 @@
           false
         ],
         [
-          149,
+          145,
           true
         ],
         [
-          161,
+          155,
           false
         ],
         [
-          167,
+          159,
           true
         ],
         [
-          171,
+          169,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          183,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "field-one-plant-one-sunlight": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          126,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          160,
+          false
+        ],
+        [
+          166,
+          true
+        ],
+        [
+          169,
           false
         ],
         [
@@ -2087,7 +601,877 @@
           true
         ],
         [
+          184,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "field-one-plant-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          133,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          187,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "field-water-one-plant-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          110,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          131,
+          false
+        ],
+        [
+          137,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          153,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          177,
+          false
+        ],
+        [
+          173,
+          true
+        ],
+        [
+          185,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "rabbit-controllable": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          117,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          161,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          176,
+          true
+        ],
+        [
+          181,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          199,
+          false
+        ]
+      ]
+    },
+    "rabbit-controllable-multi": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          100,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          117,
+          true
+        ],
+        [
+          127,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          155,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          176,
+          true
+        ],
+        [
           182,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          199,
+          false
+        ]
+      ]
+    },
+    "hawk-controllable": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          63,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          89,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          142,
+          false
+        ],
+        [
+          145,
+          true
+        ],
+        [
+          157,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "hawk-rabbit-evolution": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          106,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          127,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          161,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          181,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          204,
+          false
+        ]
+      ]
+    },
+    "mountain-sunlight-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          115,
+          false
+        ],
+        [
+          117,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          155,
+          false
+        ],
+        [
+          162,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          176,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          190,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "mountain-sunlight-variation-chart": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          100,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          127,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          167,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          181,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "grass-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          63,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          90,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          109,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          130,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          148,
+          false
+        ],
+        [
+          145,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          183,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "grass-rabbits-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          126,
+          false
+        ],
+        [
+          134,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          160,
+          false
+        ],
+        [
+          161,
+          true
+        ],
+        [
+          167,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          181,
           false
         ],
         [
@@ -2095,7 +1479,616 @@
           true
         ],
         [
+          195,
+          false
+        ]
+      ]
+    },
+    "dam-plants-rabbits": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          61,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          86,
+          false
+        ],
+        [
+          88,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          139,
+          false
+        ],
+        [
+          146,
+          true
+        ],
+        [
+          155,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          167,
+          false
+        ],
+        [
+          174,
+          true
+        ],
+        [
+          183,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "dam-plants-rabbits-reverse": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          89,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          161,
+          true
+        ],
+        [
+          166,
+          false
+        ],
+        [
+          174,
+          true
+        ],
+        [
+          180,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
           196,
+          false
+        ]
+      ]
+    },
+    "super-model-foxes-open": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          61,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          86,
+          false
+        ],
+        [
+          88,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          122,
+          true
+        ],
+        [
+          124,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          144,
+          false
+        ],
+        [
+          149,
+          true
+        ],
+        [
+          162,
+          false
+        ],
+        [
+          167,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          177,
+          true
+        ],
+        [
+          184,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "super-model-no-foxes": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          63,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          82,
+          false
+        ],
+        [
+          90,
+          true
+        ],
+        [
+          105,
+          false
+        ],
+        [
+          110,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          131,
+          false
+        ],
+        [
+          137,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          159,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          177,
+          true
+        ],
+        [
+          180,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          199,
+          false
+        ]
+      ]
+    },
+    "dam-plants": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          63,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          90,
+          true
+        ],
+        [
+          100,
+          false
+        ],
+        [
+          106,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          138,
+          false
+        ],
+        [
+          145,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          176,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "hawk-rabbit-snow": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          105,
+          false
+        ],
+        [
+          110,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          126,
+          false
+        ],
+        [
+          137,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          146,
+          true
+        ],
+        [
+          153,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          174,
+          true
+        ],
+        [
+          185,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          203,
+          false
+        ]
+      ]
+    },
+    "hawk-rabbit-brown": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          132,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          159,
+          false
+        ],
+        [
+          161,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          186,
+          false
+        ],
+        [
+          188,
+          true
+        ],
+        [
+          195,
           false
         ]
       ]

@@ -696,7 +696,10 @@ const EVO_APPROVED_WORDING = (() => {
   // Plan 028, unit AP2 (named edit; was round 1's rows only): + the wording rows marked from the owner's round-2 answers
   // (docs/completion/028-AP2-approved.json), each once.
   const ap2 = JSON.parse(read('docs/completion/028-AP2-approved.json'));
-  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow)])];
+  // Plan 028, unit AP2-approve (named edit; was rounds 1 and 2): + round 3, the owner's chat approval of 2026-12-11
+  // (docs/completion/028-AP3-approved.json: W-CX-a3-1-alt).
+  const ap3 = JSON.parse(read('docs/completion/028-AP3-approved.json'));
+  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap3.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow)])];
 })();
 
 test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with every row a draft, and its four outputs are what the generator writes (twice, identical bytes)', () => {
@@ -710,8 +713,10 @@ test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with e
   // Plan 028, unit AP (was: the one row W16-film-time): every row of EVO_APPROVED_WORDING (76 rows: W15, W16, W-PW,
   // W-ST, W-CQ, the five deck controls and the thirteen alt texts carried from approved pictures) carries the owner's mark.
   // Plan 028, unit AP2 (named edit; was 76): every row but one, the draft alt text of slide a3-1's new photo.
-  assert.equal(EVO_APPROVED_WORDING.length, rows.length - 1);
-  assert.deepEqual(rows.filter((r) => !EVO_APPROVED_WORDING.includes(r.id)).map((r) => r.id), ['W-CX-a3-1-alt']);
+  // Plan 028, unit AP2-approve (named edit; was "every row but one" with the one row ['W-CX-a3-1-alt'], rows.length - 1):
+  // the owner approved that alt text on 2026-12-11 ("I approve the alt text and page tours."), so every row is approved.
+  assert.equal(EVO_APPROVED_WORDING.length, rows.length);
+  assert.deepEqual(rows.filter((r) => !EVO_APPROVED_WORDING.includes(r.id)).map((r) => r.id), []);
   for (const r of rows) {
     if (EVO_APPROVED_WORDING.includes(r.id)) { assert.equal(r.status, 'approved', r.id); assert.equal(evoW.evoOwnerApproval(r), null); }
     else { assert.equal(r.status, 'draft', r.id); assert.equal(r.approvedBy, undefined, r.id); }
@@ -774,7 +779,9 @@ test('EC8: the check refuses an approved row, a row over the reading bar, a forb
   assert.match(bad(approve({ sheet, answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/026-OWNER-ANSWERS-2026-12-10.md does not name "row W-ST-legend:"/);
   // Plan 028, unit AP (was: starters[0] set approved with no approvedBy; W-ST-legend now carries the owner's mark): a
   // draft row set approved with no approvedBy.
-  assert.match(bad((d) => { d.context.find((r) => r.status === 'draft').status = 'approved'; }), /approved with no approvedBy|without the owner's mark: no approvedBy/);
+  // Plan 028, unit AP2-approve (named edit; was `d.context.find((r) => r.status === 'draft')`, W-CX-a3-1-alt, the last
+  // draft row): no row is a draft now, so a row's mark is taken off and its status set approved.
+  assert.match(bad((d) => { const r = d.context.find((x) => x.id === 'W-CX-a3-1-alt'); delete r.approvedBy; r.status = 'approved'; }), /approved with no approvedBy|without the owner's mark: no approvedBy/);
   assert.match(bad((d) => { d.starters[0].status = 'approved-reuse'; }), /W-ST-legend: status "approved-reuse" is not draft/);
   assert.equal(evoW.evoOwnerApproval(evoDoc().rows.find((r) => r.id === 'W16-film-time')), null);
   assert.match(bad((d) => { const t = Array(27).fill('word').join(' '); d.context[5].text = t; d.context[5].a = `"${t}"`; }), /reading bar \(plan 023 D9\): 27 words/);
@@ -804,7 +811,9 @@ test('EC8: the check refuses an approved row, a row over the reading bar, a forb
   assert.match(bad((d) => { const s = d.contextDecks[0].slides[1]; s.picture = null; delete s.alt; }), /no picture and no needsPicture/);
   // Plan 028, unit AP (was: d.rows[0], W15-stopped, now approved: the draft-cell rule is for drafts): a draft row.
   // Plan 028, unit AP2 (named edit; was a draft row of `rows`, none left): the one draft row, W-CX-a3-1-alt.
-  assert.match(bad((d) => { [...d.rows, ...d.context].find((r) => r.status === 'draft').text = 'Something else'; }), /text and parts are not what the draft cell holds/);
+  // Plan 028, unit AP2-approve (named edit; was `[...d.rows, ...d.context].find((r) => r.status === 'draft')`, W-CX-a3-1-alt,
+  // the last draft row): none is a draft now, so the test turns one approved row back into a draft with other words.
+  assert.match(bad((d) => { const r = d.context.find((x) => x.id === 'W-CX-a3-1-alt'); r.status = 'draft'; delete r.approvedBy; r.text = 'Something else'; }), /text and parts are not what the draft cell holds/);
 });
 
 test('EC8: flood\'s, wildfire\'s and the common outputs are not among the Evolution Readiness outputs, and build() still returns flood\'s', () => {

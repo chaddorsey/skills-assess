@@ -101,8 +101,9 @@ export const ER_CURRICULUM_ID = "evolution-readiness-000";
 //    glosses of unit RC are not wired (docs/completion/028-AP2.md)"): they are wired as `vocabulary` (below).
 //  - `situations`: R-er-card and R-er-parameters (round 1) and the six nudge rows with their words (round 2, section
 //    "What Hazbot says in six nudges").
-//  - `context`: the ten decks' rows, the stills and photos; ONE row is a draft, the alt text of slide a3-1's new photo
-//    (W-CX-a3-1-alt): without drafts=1 the photo shows with alt="" (features/context.ts, as flood's one draft alt did).
+//  - `context`: the ten decks' rows, the stills and photos. The alt text of slide a3-1's new photo (W-CX-a3-1-alt) was
+//    the one draft row (without drafts=1 the photo showed with alt=""); the owner approved it on 2026-12-11 ("I approve
+//    the alt text and page tours.", plan 028 section 11b), so no row is a draft.
 //    The owner ruled that no slide stays text-only (plan 028 section 8i, point 4).
 //  - `resources`: the fifteen cards and the note, approved (card:passed-down with the owner's edit).
 export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = [];

@@ -98,14 +98,21 @@ const AP_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.
 // alt text of slide a3-1's new photo (W-CX-a3-1-alt), a draft for the owner.
 const AP2_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP2-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string; store?: string }[] }).rows
   .filter((r) => r.apply === true && r.store === "wording").map((r) => r.storeRow!);
-const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED])];
+// Plan 028, unit AP2-approve (named edit; was [...AP2_APPROVED] only, every row approved but W-CX-a3-1-alt): + the wording
+// rows of the owner's chat approval of 2026-12-11 ("I approve the alt text and page tours.", 028-AP3-approved.json): the
+// one alt row, so every row is approved.
+const AP3_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP3-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string; store?: string }[] }).rows
+  .filter((r) => r.apply === true && r.store === "wording").map((r) => r.storeRow!);
+const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED, ...AP3_APPROVED])];
 describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
   it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
     for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, OWNER_APPROVED.includes(r.id) ? "approved" : "draft", null, false]);
     expect(ids(ALL_ROWS.filter((r) => r.status !== "draft")).sort()).toEqual([...OWNER_APPROVED].sort());
-    expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length - 1);
-    expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual(["W-CX-a3-1-alt"]);
+    // Was (AP2): toHaveLength(ALL_ROWS.length - 1) and the one draft row ["W-CX-a3-1-alt"]; now none is a draft.
+    expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length);
+    expect(AP3_APPROVED).toEqual(["W-CX-a3-1-alt"]);
+    expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual([]);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
   // Plan 028, unit AP (named edit; was "... and each is in drafts", all five): starters and questions left drafts.

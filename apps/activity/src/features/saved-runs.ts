@@ -454,6 +454,9 @@ export interface MountSavedRunsOptions {
   // Plan 025, unit SB-D (SB-D7): with it, each card has an "Add to storyboard" button that calls it; without it (no
   // storyboard=1) there is no button and the shelf is byte-identical.
   readonly addToStoryboard?: (item: DrawerItem) => void;
+  // Plan 029, "Owner's answers (2026-12-11)" (unit NB3; DU4's VIEW-saved, "the same treatment"): given by main.ts only
+  // while a demo user is only viewed, it replaces "Saved." after a save. Absent, exactly as before (byte-identical).
+  readonly savedWord?: string;
 }
 
 // The page's simulation parameters as the frame was given them: its `src`
@@ -1319,7 +1322,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       cache.set(id.item, { picture, state: state ?? null, ...(rich ? { peak: cache.get(id.item)?.peak ?? null } : {}) });
       // RN1: the run's picture at the peak, if one was taken (its own key; written after the item is on the shelf).
       if (kind === "run" && peak && peak.startedSeq === target.startedSeq && peak.picture !== null) storePeak(peak);
-      statusText = W.saved;
+      statusText = o.savedWord ?? W.saved;
       // Plan 019, N1: the new card opens its note field, with the prompt.
       editing.clear();
       openNote(id.item, true);
