@@ -1,0 +1,51 @@
+{
+ "read": "2026-12-11 after 17:59Z, by the orchestrator with the artifact database tool; all 15 documents, one per row",
+ "source": "round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), collection answers, written 2026-12-11T17:56Z to 17:59Z. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json. No answer carries a note. Every answer is the recommended choice.",
+ "answers": {
+  "BR4-E-IE-a1p3": {
+   "choice": "candidate"
+  },
+  "BR4-E-IE-a1p4-A": {
+   "choice": "candidate"
+  },
+  "BR4-E-IE-a1p4-B": {
+   "choice": "candidate"
+  },
+  "BR4-E-adapt": {
+   "choice": "after-intro"
+  },
+  "BR4-E-author": {
+   "choice": "after-intro"
+  },
+  "BR4-E-mechanism": {
+   "choice": "port"
+  },
+  "BR4-E-reader": {
+   "choice": "fund"
+  },
+  "BR4-E-scope": {
+   "choice": "confirm"
+  },
+  "R4-021-runs": {
+   "choice": "leave"
+  },
+  "R4-a5p4-lead": {
+   "choice": "keep"
+  },
+  "R4-adapt-why": {
+   "choice": "retry"
+  },
+  "R4-all-graphs-squeeze": {
+   "choice": "stack"
+  },
+  "R4-card-over-signs": {
+   "choice": "wait"
+  },
+  "R4-db-notebook": {
+   "choice": "keep"
+  },
+  "R4-du4-spec": {
+   "choice": "here"
+  }
+ }
+}
