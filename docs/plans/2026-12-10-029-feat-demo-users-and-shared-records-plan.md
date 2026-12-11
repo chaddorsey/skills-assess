@@ -165,3 +165,14 @@ Every other item takes its best guess: approved as drafted. The items are on the
 - **VIEW-saved (untouched: best guess).** While only viewing, the message under a claim reads "Not saved: you are viewing" in place of "Saved.".
 - **DU-links (untouched: best guess).** The two dashboard links are labelled "Summary" and "Researcher dashboard".
 - Applied by unit DU4.
+
+## Owner's answers (2026-12-11, verbatim), and a bug report
+
+> On wildfire (maybe others??) the expanded runs filter now puts the contract arrow behind the notebook/storyboard,
+> so it's not possible to contract again. That needs fixing. The dock covering the time and zone readouts is okay.
+> You can give those messages the same treatment, yes. Draft labels approved.
+
+- **Bug (unit NB3).** In the notebook's wide state (the expanded My runs with its sort and filter), the control that contracts the notebook is covered, so the notebook cannot be contracted. The owner saw it on wildfire and suspects other simulations. The owner did not say what covers it; the orchestrator's first suspect is the storyboard toggle, fixed at the upper right, since `storyboard=1` joined both profiles. Unit NB3 measures before fixing.
+- **The wildfire dock** covering the time and zone readouts while a card waits: accepted as built.
+- **The other "Saved." messages while viewing** get the same treatment as the claim box, "Not saved: you are viewing": the saved-runs shelf, the message after answering a statement card, and Prove me wrong's.
+- **Approved as drafted:** "Activity", "Opens in a new tab", "{id} has no record of {sim} yet." and "It has work in:".
