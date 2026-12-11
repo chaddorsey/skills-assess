@@ -193,3 +193,20 @@ test('reconcile: a missing page and a new page are reported', () => {
   assert.match(r.out, /^missing\ta1p3\t/m);
   assert.match(r.out, /^new\t-\tdam-plants\t/m);
 });
+
+test('reconcile (plan 028 TE): activity-level exports are numbered by ACTIVITY-ORDER.json, not guessed', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'er-rec-'));
+  // Two activity exports whose models belong to provisional activities 3 and 4 in a mixed way: guessing ties to 3.
+  const act = (id, incs) => ({ id, pages: incs.map((inc) => ({ name: inc, sections: [{ embeddables: [{ type: 'MwInteractive', url: `https://example.invalid/populations/${inc}.html` }] }] })) });
+  writeFileSync(path.join(dir, 'concord-activity-20.json'), JSON.stringify(act(20, ['field-one-plant-one-sunlight', 'mountain-sunlight-variation'])));
+  writeFileSync(path.join(dir, 'concord-activity-10.json'), JSON.stringify(act(10, ['three-sunlight', 'field-one-plant-variation'])));
+  const guessed = run(dir).out;
+  assert.match(guessed, /^moved\ta4p1\tmountain-sunlight-variation\tactivity 4 position 1 -> activity 3 position 2$/m);
+  writeFileSync(path.join(dir, 'ACTIVITY-ORDER.json'), JSON.stringify({ order: [1, 2, 10, 20] }));
+  const r = run(dir);
+  assert.equal(r.code, 3);
+  assert.match(r.out, /^same\ta3p2\tfield-one-plant-variation\tactivity 3, position 2$/m);
+  assert.match(r.out, /^moved\ta3p1\tfield-one-plant-one-sunlight\tactivity 3 position 1 -> activity 4 position 1$/m);
+  assert.match(r.out, /^moved\ta2p2\tthree-sunlight\tactivity 2 position 2 -> activity 3 position 1$/m);
+  assert.match(r.md, /numbered by `ACTIVITY-ORDER.json`/);
+});

@@ -1,0 +1,216 @@
+﻿Logo-STEM_Resource_Finder.png 
+
+	Real-Time Teacher Dashboard Guide
+Last Updated: June 20, 2020
+	
+
+	
+
+Introduction
+
+
+While your students are working on activities, you can track their progress via a real-time dashboard. The dashboard will update automatically, providing a quick glance into your students’ performance as they work through the curriculum. The dashboard can also be used before or after class to review student work, assess student understanding, and plan for your next class period. The pre-test and post-tests also have dashboards, which will show you each student’s score on the test.
+
+
+Note 1: With slow networks, it can take up to a minute for your students’ answers to appear in the dashboard view. If your dashboard doesn’t update automatically, reload the page.
+
+
+Note 2: In order to provide feedback to students, you will need to use the “Report” feature that is accessible on the STEM Resource Finder. Feedback will be integrated into the dashboard in October 2020.
+
+
+  
+
+
+
+
+
+Launching the Dashboard
+
+
+When you log in to the STEM Resource Finder, you’ll be taken to the main search page. Click “My Classes” (the home button) to access your class list view.
+
+
+  
+
+
+
+You will see a list of your most recent activity. Click “Classes” in the orange sidebar to expand the list of your classes.
+
+
+  
+
+
+
+
+
+Click the class name that you want, then click “Assignments”. Click “+SHOW DETAIL” to expand the assignment to see the class view.
+
+
+  
+
+
+
+
+
+Click the” Teacher Dashboard” button. The Teacher Dashboard will open in a new window.
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Showing Progress on the Dashboard
+
+
+In the Dashboard, you will see a list of your students and the activities they’ve worked on. Progress bars indicate the amount that each student has completed in each activity. Progress bars are a lighter grey when the activity is not complete and a darker grey when the student has completed the activity. If students have skipped even one question, they will not have a full grey bar.
+
+
+  
+
+
+
+Expand an individual activity by clicking the expand button to the right of the activity name.
+
+
+  
+
+
+
+The expanded activity view provides thumbnails of each student’s response. This is useful in seeing where your students are working.
+
+
+Questions that include snapshots are indicated by a grey circle. Expand the question to flip through student snapshots.
+
+
+Students’ answers to multiple-choice items are automatically scored, providing a green check for correct answers and a red X for incorrect answers. (Note that a grey check will appear if a student has responded to a multiple-choice question that has no specified correct answer.) 
+
+
+The “Correct” column shows the number of correct multiple-choice questions the student answered out of the total possible questions. Only questions that have specific correct answers are included in this ratio.
+
+
+   
+
+
+________________
+
+
+Digging Deeper into Student Responses
+
+
+Click the “Open Students” button in the top left to expand all students’ answers. 
+
+
+To see an individual student’s responses to all questions, click the student’s name. 
+
+
+To see all students’ responses to a single question, click an individual question to expand only that question column.
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Click the expand question button in the top left of each question to expand that question and see answers to only that question.
+
+
+  
+
+
+
+A box showing the full question will open like this:
+
+
+  
+
+
+
+________________
+
+
+Click “Show responses” to see all student responses. Click “Hide responses” to close the pop-up window and return to the Dashboard view.
+
+
+  
+
+
+
+
+
+Multiple-choice items provide a summary view in the expanded question view. Clicking “Show responses” will display responses by student. If the question includes a snapshot of an interactive, you will be able to see your students’ images.
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+Sorting Students
+
+
+Sort the list of students by name, by least progress, or by most progress.
