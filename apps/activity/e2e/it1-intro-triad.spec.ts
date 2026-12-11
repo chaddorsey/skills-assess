@@ -277,11 +277,14 @@ test("it1 a1p7 with intro off: two runs, nothing of the intro sequence", async (
   await shot(page, "06-intro-off-a1p7.png");
 });
 
-// BR: Evolution Readiness (on its real curriculum since the merge of main) has no intro rows: intro=1 is refused, stated.
-test("it1 evo a1p3: intro=1 is refused with a stated reason", async ({ page }) => {
+// BR: Evolution Readiness (on its real curriculum since the merge of main) had no intro rows, so intro=1 was refused.
+// EP (named edit; was "intro=1 is refused with a stated reason", matching /has no intro triads \(K18\)/): the owner's
+// round-4 BR4-E-mechanism = port gives evo its intro rows (IE-1 to IE-3, CANDIDATE); intro=1 now mounts there, nothing is
+// refused. The evo walk itself is e2e/ie1-evo-intro.spec.ts.
+test("it1 evo a1p3: intro=1 mounts with evo's candidate rows (plan 030 EP)", async ({ page }) => {
   test.setTimeout(TEST_MS);
-  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&intro=1");
-  await page.waitForFunction(() => typeof (window as any).__hazbot?.introRefused === "string", undefined, { timeout: LOAD_MS, polling: 1000 });
-  expect(await page.evaluate(() => (window as any).__hazbot.introRefused)).toMatch(/^intro=1 is refused: the curriculum "evolution-readiness[^"]*" has no intro triads \(K18\)/);
-  expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();
+  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&opening=0&intro=1");
+  await page.waitForFunction(() => Array.isArray((window as any).__hazbot?.intro?.rows), undefined, { timeout: LOAD_MS, polling: 1000 });
+  expect(await page.evaluate(() => (window as any).__hazbot.intro.rows)).toEqual(["IE-1", "IE-2", "IE-3"]);
+  expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
 });
