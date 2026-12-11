@@ -937,7 +937,11 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)", unit SB-I (named edit; was ['W-SB-wf-stopped']):
   // "go with B for wildfire and approve 1&2.", item 1 approves W-SB-wf-stopped as drafted. No storyboard draft is left.
   // Plan 028, unit SB (named edit; was []): the two Evolution Readiness drafts, for the owner (028-SB-rows.json).
-  assert.deepEqual(drafts, ['W-SB-view-graphs', 'W-SB-er-moment-unit']);
+  // Plan 028, unit SB2 (named edit; was ['W-SB-view-graphs', 'W-SB-er-moment-unit']): the owner's round-3 answers
+  // (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json) approve both as drafted. No draft is left.
+  assert.deepEqual(drafts, []);
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-view-graphs').text, 'All graphs');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-er-moment-unit').text, 'Second');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').text, 'stopped growing');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').status, 'approved');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-fastest').status, 'approved');
@@ -951,6 +955,15 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   for (const [id, text] of listed) assert.equal(d.storyboard.find((r) => r.id === id)?.text, text, id);
   for (const r of d.storyboard) {
     if (r.status !== 'approved') continue;
+    // Plan 028, unit SB2 (named edit; was the plan-025 sheet for every approved row): Evolution Readiness's two rows
+    // were approved on plan 028's round-3 page; their sheet is the rows as the owner saw them, their answer quotes the
+    // recorded choice (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json).
+    if (r.id === 'W-SB-view-graphs' || r.id === 'W-SB-er-moment-unit') {
+      assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json', r.id);
+      assert.ok(r.approvedBy.answer.includes(`${r.id} = {"choice": "approve"}`), r.id);
+      assert.equal(`"${r.text}"`, r.a, r.id);
+      continue;
+    }
     assert.equal(r.approvedBy.sheet, PLAN_025, r.id);
     // Plan 025, "Owner's answers after round 6", unit SB-I (named edit; was the round-5/6 answer for every row):
     // W-SB-wf-stopped quotes the owner's answer after round 6 and names item 1.

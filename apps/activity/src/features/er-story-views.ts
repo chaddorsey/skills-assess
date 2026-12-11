@@ -5,13 +5,14 @@
 //    (the words the model already shows the student above that chart), drawn to fill the host at any size; with `at`
 //    (a second of model time) a line chart marks that second (a line, a dot and the value on each series) and a bar
 //    chart shows its bars as they stood at that second, with their values;
-//  - all graphs as one view: `multiView("graph:all", W-SB-view-graphs, <the graph views>)` (a DRAFT row: left out
-//    without drafts=1, never shown with an empty label);
+//  - all graphs as one view: `multiView("graph:all", W-SB-view-graphs, <the graph views>)`, only when the run has two
+//    or more charts (unit SB2, the owner's SB-all-graphs-one); W-SB-view-graphs was a DRAFT row under unit SB and is
+//    approved in round 3 (unit SB2), so it shows without drafts=1 (still never with an empty label);
 //  - the model view: the item's own picture as `picture:end` (W-SB-view-model, approved: "Model"), then the pictures
 //    a paused replay took, `picture:moment:<second>`;
 //  - a timeline `{steps, unit}` in whole seconds of model time (the unit of the models' own line graphs, "Time (s)",
-//    and of the film's clock), unit W-SB-er-moment-unit (a DRAFT row: "" without drafts=1, then the moment reads as a
-//    bare number).
+//    and of the film's clock), unit W-SB-er-moment-unit (a DRAFT row under unit SB, approved in round 3, unit SB2:
+//    "Second"; were it "" the moment would read as a bare number).
 // It also gives the card's chips and stats from the shelf card's own lines (run-record.ts `erCardSetup`,
 // `erOutcomeWords`: approved W16 rows), as wildfire's provider does.
 //
@@ -258,7 +259,7 @@ export function renderErChart(host: HTMLElement, h: ErGraphHistory, index: numbe
 
 // ---- The provider --------------------------------------------------------------------------------------------------
 
-// The draft rows this provider needs (docs/pedagogy/store/authored/scaffold-wording-flood.json `storyboard`).
+// The rows this provider needs (drafts under unit SB; approved in round 3, unit SB2) (docs/pedagogy/store/authored/scaffold-wording-flood.json `storyboard`).
 export const ER_STORY_WORD_IDS = ["W-SB-view-graphs", "W-SB-er-moment-unit"] as const;
 
 const chipId = (text: string): string => {
@@ -285,7 +286,10 @@ export function erStoryViews(input: StoryViewsInput): ReturnType<StoryViewsProvi
   }));
   views.push(...graphs);
   const allLabel = word("W-SB-view-graphs");
-  if (graphs.length > 0 && allLabel !== "") views.push(multiView("graph:all", allLabel, graphs));
+  // Plan 028, unit SB2 (the owner's round-3 SB-all-graphs-one = "only-with-two-or-more-charts"; docs/completion/
+  // 028-SB2.md): "All graphs" only when the run has two or more charts (the dam pages), so a one-chart page has no
+  // near-duplicate in the picker. Was `graphs.length > 0`.
+  if (graphs.length >= 2 && allLabel !== "") views.push(multiView("graph:all", allLabel, graphs));
   const end = pictures.end;
   if (end) {
     const label = word("W-SB-view-model");

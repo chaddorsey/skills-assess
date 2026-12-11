@@ -20,7 +20,9 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 
 // Plan 028, unit SB (named edit; was docs/completion/028-DB-shots/, the first version's pictures, kept as they were):
 // the weighed page's pictures go to 028-SB-shots/, prefixed "db-".
-const SHOTS = new URL("../../../docs/completion/028-SB-shots/db-", import.meta.url).pathname;
+// Plan 028, unit SB2 (named edit; was 028-SB-shots/db-, kept as they were): the page after round 3 (27 more descriptors
+// applied, docs/completion/028-SB2.md) goes to 028-SB2-shots/, prefixed "db-".
+const SHOTS = new URL("../../../docs/completion/028-SB2-shots/db-", import.meta.url).pathname;
 const FIXTURE = new URL("../../../fixtures/evolution-readiness/evidence-dashboard.jsonl", import.meta.url).pathname;
 // evidence/store.ts evidencePrefix("evolution-readiness").
 const PREFIX = "hazbot.evidence.evolution-readiness.v1.";

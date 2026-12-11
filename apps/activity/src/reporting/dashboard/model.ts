@@ -232,8 +232,11 @@ export const EVO_DRAFT_NOTE =
   "First version (plan 028, unit DB). Evolution Readiness's content is approved by the owner and reaches a student without drafts=1 (plan 028 unit AP2). This page shows what its reporting extractor makes of the record. Nothing is weighed: no level, no rating and no profile is given, and none is guessed.";
 // Plan 028, unit SB (docs/completion/028-SB.md): the note of the weighed page (the first version's, EVO_DRAFT_NOTE, is
 // kept for the unweighed body, which no simulation takes now). Researcher-facing, as every label of this page.
+// Plan 028, unit SB2 (was "..., with the six shared descriptors the owner applied to it as they are (round 2, DB-2).
+// Items of any other descriptor are shown below and not weighed: the owner asked for a per-descriptor list first
+// (DB-1)."): the owner applied the 27 listed descriptors in round 3 (DB1-* rows, all "apply as it is").
 export const EVO_WEIGHED_NOTE =
-  "Evolution Readiness is weighed by the rules through its activity offer (sims/evolution-readiness/reporting/offers.ts), with the six shared descriptors the owner applied to it as they are (round 2, DB-2). Items of any other descriptor are shown below and not weighed: the owner asked for a per-descriptor list first (DB-1).";
+  "Evolution Readiness is weighed by the rules through its activity offer (sims/evolution-readiness/reporting/offers.ts, with the question and notebook switches guessed from the record as for flood), with the shared descriptors the owner applied to it as they are: six in round 2 (DB-2) and the 27 of the per-descriptor list in round 3 (DB1-*). Items of any other descriptor are shown below and not weighed.";
 export { ER_UNWEIGHED_ITEM };
 export const EVO_MOVES_NOTE =
   "Evolution Readiness has no causal policy (only wildfire's pages have one), so there is no evaluation to show. Below: every move Hazbot made or had refused, as the record holds it, with its decision key and what came of it.";

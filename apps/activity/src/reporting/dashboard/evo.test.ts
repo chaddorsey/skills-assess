@@ -26,7 +26,7 @@ import { streamEvents } from "../../curricula/evolution-readiness/streams.testki
 import { erRunLifecycle } from "../../sims/evolution-readiness/run-lifecycle";
 import { ER_SIM } from "../../sims/evolution-readiness/reporting/extractor";
 import { buildDashboard, EVO_MOVES_NOTE, EVO_NOT_MEASURED, EVO_WEIGHED_NOTE } from "./model";
-import { DASHBOARD_SIMS, erWeighable, isDashboardSim, isWeighed, offerFor, runLive } from "./pipeline";
+import { DASHBOARD_SIMS, erWeighable, isDashboardSim, isWeighed, offerFor, plan020Switches, runLive } from "./pipeline";
 import { erOffer } from "../../sims/evolution-readiness/reporting/offers";
 import { renderChooser, renderDashboard, SIM_LABEL } from "./view";
 
@@ -97,8 +97,12 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
     const live = runLive(entries(), "evolution-readiness", RULES);
     expect(live.problem).toBeNull();
     expect(live.pages.map((p) => p.page)).toEqual(["a7p3", "a1p4"]); // plan 028 INT2: was provisional a1p2, provisional a7p1, provisional a1p3
+    // Plan 028, unit SB2 (named edit; was `toEqual(erOffer(p.page))`): the offer also takes the question/notebook/
+    // counterclaim guess from the record (`plan020Switches`), which the owner's DB1-* notebook rows said applying them
+    // needs. The fixture's a7p3 holds a claim card (a `thinking` entry with `claim`), so its offer has `notebook: true`.
+    expect(live.pages.map((p) => [p.page, p.offer?.notebook ?? false, p.offer?.question ?? null])).toEqual([["a7p3", true, null], ["a1p4", false, null]]);
     for (const p of live.pages) {
-      expect(p.offer).toEqual(erOffer(p.page));
+      expect(p.offer).toEqual({ ...erOffer(p.page), ...plan020Switches(p.page, entries()) });
       expect(p.offerProblem).toBeNull();
       expect(p.extractProblem).toBeNull();
     }
@@ -111,11 +115,15 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
   });
 
   // Plan 028, unit SB (the owner's DB-1 "Not yet: bring me a list"): only the six applied descriptors are weighed.
-  it("SB: an item of a descriptor not applied to Evolution Readiness is not weighed (DB-1)", () => {
+  // Plan 028, unit SB2 (named edit; was false for ran-pair-differing-in-one-variable, repeated-a-set-up,
+  // revised-a-stance-after-a-run and made-a-claim-after-investigating): the owner's round-3 DB1-* rows apply 27 more
+  // (all "apply-as-it-is"), so those are weighed; one never asked (it needs flood's own reader) is still not.
+  it("SB2: an item of a descriptor not applied to Evolution Readiness is not weighed (DB-1; round 3)", () => {
     const live = runLive(entries(), "evolution-readiness", RULES);
     const one = live.items[0]!;
     expect(erWeighable(one)).toBe(true);
-    for (const d of ["ran-pair-differing-in-one-variable", "repeated-a-set-up", "revised-a-stance-after-a-run", "made-a-claim-after-investigating"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(false);
+    for (const d of ["revised-a-stance-after-a-run", "opened-a-gauge", "ran-zones-differing-in-one-variable"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(false);
+    for (const d of ["ran-pair-differing-in-one-variable", "repeated-a-set-up", "made-a-claim-after-investigating", "wondered-about-a-statement", "disagreed-with-a-counterclaim-citing-a-run"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(true);
     for (const d of ["ran-a-set-up", "opened-the-graph", "paused-a-run-midway", "cited-runs-for-a-statement", "cited-a-run-in-the-thinking-box", "gave-a-reason-for-a-stance"]) expect(erWeighable({ ...one, descriptor: d } as EvidenceItem), d).toBe(true);
     // Every rating's basis rests on weighable items only.
     const byId = new Map(live.items.map((i) => [i.id, i]));
@@ -139,16 +147,19 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
   it("SB: levels where the six descriptors give them; the two sections still not measured say why", () => {
     const v = buildDashboard(entries(), "evolution-readiness", RULES, NOW);
     const ct = v.frameworks.find((f) => f.hasLevels)!;
+    // Plan 028, unit SB2 (named edit; was "no-opportunity" for 1.1, 2.2, 4.1 and 4.2): with the 27 DB1-* descriptors
+    // applied, the statement descriptors give 1.1, 2.2, 4.1 and 4.2 a chance on these pages, and the fixture has no item
+    // for them, so they read "not enough evidence". The three levels are unchanged.
     expect(ct.indicators.map((i) => `${i.id}:${i.level?.level ?? i.ratingState}`)).toEqual([
-      "1.1:no-opportunity",
+      "1.1:not-enough-evidence",
       "1.2:Exploring",
       "1.3:Exploring",
       "2.1:no-opportunity",
-      "2.2:no-opportunity",
+      "2.2:not-enough-evidence",
       "3.1:no-opportunity",
       "3.2:Analyzing",
-      "4.1:no-opportunity",
-      "4.2:no-opportunity",
+      "4.1:not-enough-evidence",
+      "4.2:not-enough-evidence",
     ]);
     expect(v.evo).not.toBeNull();
     expect(v.evo!.weighed).toBe(true);

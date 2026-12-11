@@ -100,37 +100,40 @@ describe("one chart drawn to fill its host", () => {
 });
 
 describe("the provider (the brief's list)", () => {
-  it("with drafts=1: each graph by its own title, all graphs, the model, the moment pictures; a timeline in seconds", () => {
-    const out = erStoryViews(input({}, "?drafts=1"));
-    expect(out.views.map((v) => [v.id, v.label])).toEqual([
-      ["graph:graph", "Number of rabbits"],
-      ["graph:chart1", "Rabbits and plants in top of the field"],
-      ["graph:all", "All graphs [draft]"],
-      ["picture:end", "Model"],
-      ["picture:moment:12", "Second [draft] 12"],
-    ]);
-    expect(out.timeline).toEqual({ steps: 20, unit: "Second [draft]" });
-    expect(out.chips).toEqual([{ id: "on-the-field-at-the-start", text: "On the field at the start: 4 rabbits" }]);
-    expect(out.stats).toEqual([
-      { label: "On the field at the start: 4 rabbits", value: "" },
-      { label: "On the field: 6 rabbits", value: "" },
-    ]);
+  // Plan 028, unit SB2 (named edits; docs/completion/028-SB2.md): the owner's round-3 answers approve W-SB-view-graphs
+  // ("All graphs") and W-SB-er-moment-unit ("Second") as drafted, so they show unmarked with or without drafts=1 (was:
+  // "[draft]" with drafts=1, left out / the film's clock "0:12" / unit "" without it); and SB-all-graphs-one =
+  // "only-with-two-or-more-charts": "All graphs" is offered only when the run has two or more charts.
+  it("with or without drafts=1: each graph by its own title, all graphs (two charts), the model, the moment pictures; a timeline in seconds", () => {
+    for (const search of ["", "?drafts=1"]) {
+      const out = erStoryViews(input({}, search));
+      expect(out.views.map((v) => [v.id, v.label]), search).toEqual([
+        ["graph:graph", "Number of rabbits"],
+        ["graph:chart1", "Rabbits and plants in top of the field"],
+        ["graph:all", "All graphs"],
+        ["picture:end", "Model"],
+        ["picture:moment:12", "Second 12"],
+      ]);
+      expect(out.timeline, search).toEqual({ steps: 20, unit: "Second" });
+      expect(out.chips, search).toEqual([{ id: "on-the-field-at-the-start", text: "On the field at the start: 4 rabbits" }]);
+      expect(out.stats, search).toEqual([
+        { label: "On the field at the start: 4 rabbits", value: "" },
+        { label: "On the field: 6 rabbits", value: "" },
+      ]);
+      expect(JSON.stringify(out), search).not.toMatch(/W-SB|\[draft\]/);
+    }
   });
 
-  it("without drafts=1: no draft word is shown; all graphs is left out, a moment reads as the film's clock", () => {
-    const out = erStoryViews(input());
-    expect(out.views.map((v) => [v.id, v.label])).toEqual([
-      ["graph:graph", "Number of rabbits"],
-      ["graph:chart1", "Rabbits and plants in top of the field"],
-      ["picture:end", "Model"],
-      ["picture:moment:12", "0:12"],
-    ]);
-    expect(out.timeline).toEqual({ steps: 20, unit: "" });
-    expect(JSON.stringify(out)).not.toMatch(/W-SB|\[draft\]/);
+  it("SB-all-graphs-one: a run with one chart has no \"All graphs\" view", () => {
+    const one = { ...END, graph: { ...GRAPH, charts: [GRAPH.charts[0]], samples: [[0, [[4]]], [10, [[9]]], [20, [[6]]]] } };
+    for (const search of ["", "?drafts=1"]) {
+      const out = erStoryViews(input({ card: { setup: [], outcome: "", status: "moment", startData: {}, endData: one } }, search));
+      expect(out.views.map((v) => v.id), search).toEqual(["graph:graph", "picture:end", "picture:moment:12"]);
+    }
   });
 
   it("all graphs is one view laying out every graph in a grid, the moment handed to each", () => {
-    const all = erStoryViews(input({}, "?drafts=1")).views.find((v) => v.id === "graph:all")!;
+    const all = erStoryViews(input()).views.find((v) => v.id === "graph:all")!;
     const h = host();
     all.render(h, 12);
     expect([...h.querySelectorAll('[data-testid="story-multiview-cell"]')].map((c) => c.getAttribute("data-view"))).toEqual(["graph:graph", "graph:chart1"]);
@@ -140,17 +143,18 @@ describe("the provider (the brief's list)", () => {
   it("a stop recorded before unit SB (no graph): the pictures only, the timeline from the stop's tick", () => {
     const out = erStoryViews(input({ card: { setup: [], outcome: "", status: "moment", startData: {}, endData: { by: "student", tick: 367 } } }));
     expect(out.views.map((v) => v.id)).toEqual(["picture:end", "picture:moment:12"]);
-    expect(out.timeline).toEqual({ steps: 20, unit: "" });
+    expect(out.timeline).toEqual({ steps: 20, unit: "Second" });
   });
 
   it("a run still running: no timeline", () => {
     expect(erStoryViews(input({ card: { setup: [], outcome: "", status: "running", startData: {}, endData: null } })).timeline).toBeUndefined();
   });
 
-  it("its words are W-SB rows, drafts for the owner", () => {
-    for (const id of ER_STORY_WORD_IDS) {
-      expect(storyWord("")(id), id).toBe("");
-      expect(storyWord("?drafts=1")(id), id).toMatch(/ \[draft\]$/);
+  it("its words are W-SB rows, approved in round 3 (unit SB2; were drafts)", () => {
+    for (const [id, text] of [["W-SB-view-graphs", "All graphs"], ["W-SB-er-moment-unit", "Second"]] as const) {
+      expect(ER_STORY_WORD_IDS).toContain(id);
+      expect(storyWord("")(id), id).toBe(text);
+      expect(storyWord("?drafts=1")(id), id).toBe(text);
     }
   });
 });

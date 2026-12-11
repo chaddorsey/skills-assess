@@ -112,7 +112,9 @@ describe("plan 020 RP1 and RS3: the descriptors of plan 020's evidence", () => {
       ["disagreed-with-a-counterclaim-citing-a-run", "E4", ct("3.1")],
     ]);
     for (const d of DESCRIPTORS.slice(44)) {
-      expect(d.sims).toEqual(["flooding-model"]);
+      // Plan 028, unit SB2 (named edit; was ["flooding-model"]): the owner's round-3 DB1-* rows apply all nine to
+      // Evolution Readiness as they are (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json).
+      expect(d.sims).toEqual(["flooding-model", "evolution-readiness"]);
       for (const ref of d.bearsOn) expect(indicatorProblem(ref)).toBeNull();
     }
     expect(RECORDED_DESCRIPTORS.slice(2).map((d) => [d.id, d.kind, d.bearsOn, d.asWritten])).toEqual([

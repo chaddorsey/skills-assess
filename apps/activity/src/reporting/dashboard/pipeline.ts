@@ -60,12 +60,17 @@ export const ER_NOT_WEIGHED =
 // weighed: weighing it would apply a descriptor the owner has not applied (its indicator may have an opportunity
 // through one of the six, so `rate` would count it rather than refuse it). The per-descriptor list for the owner is
 // docs/completion/028-SB-rows.json (rows DB1-*). Wildfire's and flood's items are all weighed, as before.
+// Plan 028, unit SB2: the owner applied all 27 DB1-* descriptors ("apply-as-it-is"), so their items are weighed now;
+// what is left unweighed is an item of a descriptor that still does not name Evolution Readiness (the check stays so
+// that a descriptor added later is not weighed before it is applied).
 export function erWeighable(item: EvidenceItem): boolean {
   const d = descriptorById(item.descriptor);
   return d === undefined || (d.sims as readonly string[]).includes(ER_SIM);
 }
+// Plan 028, unit SB2 (was "... (the owner's DB-1: a per-descriptor list first, docs/completion/028-SB-rows.json)"):
+// the list was answered in round 3.
 export const ER_UNWEIGHED_ITEM =
-  "not weighed: its descriptor is not applied to Evolution Readiness (the owner's DB-1: a per-descriptor list first, docs/completion/028-SB-rows.json)";
+  "not weighed: its descriptor is not applied to Evolution Readiness (the owner applied six in round 2, DB-2, and the 27 of the per-descriptor list in round 3, DB1-*)";
 
 const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor, [ER_SIM]: erExtractor };
 
@@ -79,8 +84,14 @@ const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: 
 // `erOffer`, plan 023 EC10), as wildfire's is the replay's. It needs no switch guessed from the record: `erOffer` gives
 // the notebook's thinking box on every page and the graph display where the page's model has a graph. Its possible
 // descriptors are the six registered for it (packages/reporting descriptors.ts; extractor.test.ts measures this).
+// Plan 028, unit SB2 (the owner's round-3 DB1-* rows, all "apply-as-it-is"; docs/completion/028-SB2.md): 33 descriptors
+// name Evolution Readiness now. The nine notebook descriptors' rows said applying them "also needs that guess for evo,
+// or the rules would refuse a record that has such an item", so Evolution Readiness's offer takes flood's
+// question/notebook/counterclaim guess from the record (`plan020Switches`, unchanged). A record with no question-set,
+// sub-question, claim attach/detach, claim card or counterclaim on the page (the evo test record included) gives
+// exactly `erOffer(page)`. Was `return erOffer(page);`.
 export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
-  if (sim === ER_SIM) return erOffer(page);
+  if (sim === ER_SIM) return { ...erOffer(page), ...plan020Switches(page, entries) };
   if (sim === FLOOD_SIM) return floodOffer(page, floodSwitchesOf(page, entries));
   return wildfireOffer(page);
 }
