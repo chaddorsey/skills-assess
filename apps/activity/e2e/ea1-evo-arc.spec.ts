@@ -260,28 +260,50 @@ async function closeBubbles(page: Page): Promise<void> {
   const close = f.locator(".bubble .close");
   for (let i = 0; i < (await close.count()); i++) if (await close.nth(i).isVisible().catch(() => false)) await close.nth(i).click({ timeout: STEP_MS }).catch(() => undefined);
 }
-async function find(page: Page, size: number, gen = 2, notAtY?: number): Promise<Plant> {
-  const p = (await plants(frame(page))).find((a) => a.size === size && a.gen === gen && (notAtY === undefined || Math.abs(a.y - notAtY) > 30));
-  if (!p) throw new Error(`no plant of size ${size}, gen ${gen}`);
-  return p;
+// A plant of `size` (gen 2, optionally away from y `notAtY`), with an environment point where the library's own hit
+// test (env.getAgentAt, read only: what the info and carry tools use) finds THAT plant: its picture stands above its
+// location (anchored at the bottom), so the location itself may miss it (measured: it030er2a, no AgentInspected).
+async function find(page: Page, size: number, gen = 2, notAtY?: number): Promise<Plant & { hx: number; hy: number }> {
+  const r = await frame(page).evaluate(
+    ([sz, g, avoid]) => {
+      const env = (window as any).model.env;
+      for (const a of env.agents as any[]) {
+        const p = a.getAllProperties();
+        const l = a.getLocation();
+        if (p.size !== sz || p.gen !== g || (avoid !== null && Math.abs(l.y - avoid) <= 30)) continue;
+        for (const dy of [-12, -8, -16, -4, -20, -24, 0, -30])
+          for (const dx of [0, -3, 3, -6, 6])
+            if (env.getAgentAt(l.x + dx, l.y + dy) === a) return { size: p.size, gen: p.gen, x: l.x, y: l.y, health: p.health, flowers: Boolean(p["has flowers"]), age: p.age, hx: l.x + dx, hy: l.y + dy };
+      }
+      return null;
+    },
+    [size, gen, notAtY ?? null] as const,
+  );
+  if (!r) throw new Error(`no plant of size ${size}, gen ${gen}, that the hit test finds`);
+  return r;
 }
 async function inspectPlant(page: Page, size: number): Promise<void> {
   await press(page, "info");
   await closeBubbles(page);
   const a = await find(page, size);
-  const at = await fieldAt(page, a.x, a.y);
+  const at = await fieldAt(page, a.hx, a.hy);
+  const n = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentInspected").length;
   await page.mouse.click(at.x, at.y);
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentInspected").length, { timeout: STEP_MS }).toBe(n + 1);
 }
+// Carries a plant so that its location ends at (ex, ey): pressed where the hit test finds it, moved by the difference.
 async function carryPlant(page: Page, size: number, ex: number, ey: number, notAtY?: number): Promise<void> {
   await press(page, "carry");
   await closeBubbles(page);
   const a = await find(page, size, 2, notAtY);
-  const from = await fieldAt(page, a.x, a.y);
-  const to = await fieldAt(page, ex, ey);
+  const from = await fieldAt(page, a.hx, a.hy);
+  const to = await fieldAt(page, a.hx + (ex - a.x), a.hy + (ey - a.y));
+  const n = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentCarried").length;
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   for (let i = 1; i <= 6; i++) await page.mouse.move(from.x + ((to.x - from.x) * i) / 6, from.y + ((to.y - from.y) * i) / 6);
   await page.mouse.up();
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "AgentCarried").length, { timeout: STEP_MS }).toBe(n + 1);
 }
 // Pause, whatever the toolbar shows: a model that restarted itself after a message's Ok may show Play while it runs
 // (er-replay-inputs.ts "stop"); then Play (which shows Pause) and Pause.
