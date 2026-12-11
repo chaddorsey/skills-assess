@@ -28,7 +28,7 @@ import { starterOffer, starterSentence } from "../../features/words-box";
 import { ER_STARTER_VOCABULARY } from "../../sims/evolution-readiness/starter-vocabulary";
 import { curriculumParts } from "../parts";
 import { erAttachedAdapter } from "./attached";
-import { ER_QUESTION_ACTIVITY, ER_QUESTIONS_SHOWN, erCurriculum } from "./index";
+import { ER_QUESTIONS_SHOWN, erCurriculum } from "./index";
 
 // Plan 023, unit EC9 (BG40): the address the modules load under (see the header). Runs before the imports above.
 vi.hoisted(() => window.history.replaceState(null, "", "/?question=1&context=1&starters=1&glosses=1&drafts=1"));
@@ -82,8 +82,9 @@ describe("K16 questions: the question feature", () => {
     for (const r of ER_PAGE_TABLE) {
       const place = placeOf(erCurriculum, r.id);
       if (r.investigation === "open") expect(place).toEqual({ kind: "open" });
-      // Plan 023, unit EC9 (BG39; was `activity: r.investigation`): the investigation is keyed a101 … a104.
-      else expect(place).toEqual({ kind: "activity", activity: ER_QUESTION_ACTIVITY[r.investigation], id: `CQ-E-${r.investigation}`, text: EVO_QUESTIONS.find((x) => x.activity === r.investigation)!.text });
+      // Plan 023, unit EC9 (BG39) keyed the investigation a101 … a104; plan 028, unit QK (DEC-bg39) keys it by itself
+      // again (was `activity: ER_QUESTION_ACTIVITY[r.investigation]`).
+      else expect(place).toEqual({ kind: "activity", activity: r.investigation, id: `CQ-E-${r.investigation}`, text: EVO_QUESTIONS.find((x) => x.activity === r.investigation)!.text });
     }
     expect(erCurriculum.questions!.open).toEqual([...ER_OPEN_PAGE_IDS]);
   });
@@ -96,14 +97,16 @@ describe("K16 questions: the question feature", () => {
   // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1: on a page of an investigation the record refuses the
   // question's entry (activity i<n>), so nothing is shown", which expected, with and without drafts=1, a throw
   // /question-set entry refused: activity is not a<n>/, no band and no entry): the member keys i4 as a104.
-  it("GAP 1 closed: on a page of an investigation, with drafts=1, the band shows the question and one entry (activity a104) is recorded", () => {
+  // Plan 028, unit QK (DEC-bg39; was "... one entry (activity a104) is recorded"): evidence/question.ts accepts i1 … i4,
+  // so the entry names the investigation itself.
+  it("GAP 1 closed: on a page of an investigation, with drafts=1, the band shows the question and one entry (activity i4) is recorded", () => {
     expect(ER_QUESTIONS_SHOWN).toBe(true);
     const record = newRecord("a4p1");
     mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p1", search: DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("activity");
     expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
     expect(sets(record)).toHaveLength(1);
-    expect(sets(record)[0]).toMatchObject({ activity: "a104" });
+    expect(sets(record)[0]).toMatchObject({ activity: "i4" });
   });
   it("with drafts=1, an open page shows the draft controls, marked, and the four questions to choose from", () => {
     const record = newRecord("a10p1");
@@ -142,12 +145,13 @@ describe("K16 questions: the question feature", () => {
   });
   // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1 again: choosing one of the four questions on an open page is
   // refused by the record (activity i<n>)", expecting `view.choose("i2")` to throw and no entry).
-  it("GAP 1 closed again: choosing one of the four questions on an open page is recorded (activity a102)", () => {
+  // Plan 028, unit QK (DEC-bg39; was "(activity a102)", `view.choose("a102")`): keyed by the investigation, i2.
+  it("GAP 1 closed again: choosing one of the four questions on an open page is recorded (activity i2)", () => {
     const record = newRecord("a10p1");
     const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p1", search: DRAFTS, debug: {} })!;
-    expect(view.choose("a102")).toBe(true);
+    expect(view.choose("i2")).toBe(true);
     expect(sets(record)).toHaveLength(1);
-    expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "a102" });
+    expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "i2" });
   });
   // GAP 2 (read from the source, not closed). features/question.ts never reads the curriculum's `drafts`: once GAP 1
   // is closed, a PROPOSED question's words would show on its pages without drafts=1, though `questions` is in
@@ -224,6 +228,31 @@ describe("K17 context: the decks as they may be shown", () => {
       // The last card is the investigation's question only once it is approved: a proposed question is left out.
       expect(slides.every((s) => s.kind === "slide")).toBe(true);
     }
+  });
+  // Plan 028, unit QK (DEC-bg39 yes, docs/completion/028-QK.md): each activity deck's `question` key ("i1" … "i4")
+  // names a row of the questions member, so the deck can end on its question once that question is approved. Before
+  // QK the rows were keyed "a101" … "a104" (plan 023 BG39) and no deck found its row, approved or not.
+  it("QK: every activity deck's question key names a row of the questions member (present with drafts=1)", () => {
+    expect(ER_QUESTIONS_SHOWN).toBe(true);
+    const member = erCurriculum.context!;
+    const activityDecks = member.decks.filter((d) => d.kind === "activity");
+    expect(activityDecks.map((d) => d.question)).toEqual(["i1", "i2", "i3", "i4"]);
+    for (const deck of activityDecks) {
+      expect([deck.id, erCurriculum.questions!.rows.find((r) => r.activity === deck.question)?.id]).toEqual([deck.id, `CQ-E-${deck.question}`]);
+    }
+  });
+  it("QK: with its question approved, deck er-i1 on a1p1 ends on that question; while proposed it does not (the rule is kept)", () => {
+    const member = erCurriculum.context!;
+    const deck = member.decks.find((d) => d.id === "er-i1")!;
+    expect(deck.page).toBe("a1p1");
+    const proposed = resolveDeck(deck, member, erCurriculum, DRAFTS, false, "a1p1");
+    expect(proposed.at(-1)!.kind).toBe("slide");
+    // The same curriculum with its question rows approved (as unit AP will make them): the row is found by "i1".
+    const approved = { ...erCurriculum, questions: { ...erCurriculum.questions!, rows: erCurriculum.questions!.rows.map((r) => ({ ...r, status: "approved" as const })) } };
+    const slides = resolveDeck(deck, member, approved, DRAFTS, false, "a1p1");
+    expect(slides.at(-1)).toMatchObject({ id: "er-i1-question", kind: "question" });
+    expect(slides.at(-1)!.sentences[0]).toEqual({ text: "Why does a plant grow well in one place and not in another?", draft: false });
+    expect(slideCount(slides)).toBe(deck.slides.length);
   });
   it("the controls' words are drafts too", () => {
     const w = stepperWords(erCurriculum.context!, erCurriculum, DRAFTS);

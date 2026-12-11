@@ -36,7 +36,6 @@ import {
 import { checkMomentPick, type Carried, type PickCheck } from "../../claims/pick";
 import { buildClaimsPart, buildMomentMenus } from "../../claims/snapshot-part";
 import type { FloodCandidateRowId, FloodSituationRow } from "../../curricula/geo-flood-678/situations";
-import { erInvestigationOfActivity } from "../../curricula/evolution-readiness/index";
 import { ER_PICK_MOVES, type ErSituationRow } from "../../curricula/evolution-readiness/situations";
 import { questionVariables } from "../../evidence/question-variables";
 import { questionInForceAt } from "../../evidence/question";
@@ -140,16 +139,16 @@ export function erPageClaims(page: string): string[] {
 }
 
 // The claims relevant to the question in force on `page` just before `seq` (plan 021 OX3's reading, for this face's
-// tables): a chosen question (activity a101 … a104, BG39) -> the statements of its investigation's pages; a written
-// one -> the claims whose `causes` meet its confirmed `variables` (an empty list is the student's "none"), else the
-// keyword table's (EVO_QUESTION_VARIABLES). Null: no question, or nothing named (the map's order stands).
+// tables): a chosen question (activity i1 … i4, the investigation; plan 028 QK, was a101 … a104 by BG39) -> the
+// statements of its investigation's pages (null for any other activity); a written one -> the claims whose `causes`
+// meet its confirmed `variables` (an empty list is the student's "none"), else the keyword table's
+// (EVO_QUESTION_VARIABLES). Null: no question, or nothing named (the map's order stands).
 export function erRelevantClaims(entries: readonly EvidenceEntry[], page: string, seq: number): string[] | null {
   const q = questionInForceAt(entries, page, seq);
   if (q === null) return null;
   if (q.source === "chosen") {
-    const inv = erInvestigationOfActivity(q.activity);
-    if (inv === null) return null;
-    const pages = Object.entries(EVO_QUESTION_PAGES).filter(([, i]) => i === inv).map(([p]) => p);
+    const pages = Object.entries(EVO_QUESTION_PAGES).filter(([, i]) => i === q.activity).map(([p]) => p);
+    if (pages.length === 0) return null;
     return EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).some((p) => pages.includes(p))).map((s) => s.id);
   }
   const confirmed = (q as { variables?: readonly string[] }).variables;
