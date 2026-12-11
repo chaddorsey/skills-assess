@@ -6,7 +6,8 @@
 // again (evo's facts member counts a paused run as closed: sims/evolution-readiness/facts/runs.ts `erRunOpen`, line 103;
 // flood's differs, which is evo's design and not checked here). The press: the page is loaded afresh on a1p4 with every
 // switch kept; the record carries on with exactly one new `rung` entry (a1p4), at the last seq + 1; the control on a1p4
-// says next a1p4 and counts one change.
+// says next a2p2 and counts one change. (Plan 028 INT2: the rename re-homed provisional a1p2 to a1p4 here, so this
+// line read "next a1p4"; in the real page order the page after a1p4 is a2p2.)
 // Pictures to docs/completion/028-BR-shots/ (ec-nextpage-*.png).
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -60,7 +61,7 @@ test("a1p3 -> a1p4: refused while a run is running, allowed when paused; the pag
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "rung").map((e) => e.enteredRung)).toEqual(["a1p3", "a1p4"]);
   expect(rec.find((e) => e.seq === lastSeq + 1)).toMatchObject({ kind: "rung", enteredRung: "a1p4" });
-  await expect.poll(() => status(page)).toMatchObject({ page: "a1p4", next: "a1p4", shown: true, changes: 1 });
+  await expect.poll(() => status(page)).toMatchObject({ page: "a1p4", next: "a2p2", shown: true, changes: 1 });
   await page.mouse.move(2, 2);
   await page.screenshot({ path: new URL("ec-nextpage-2-a1p4.png", SHOTS).pathname });
   expect(errors).toEqual([]);
