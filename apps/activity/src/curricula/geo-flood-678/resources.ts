@@ -12,13 +12,19 @@ export type { PictureNote, ResourceCard, ResourceDispute, ResourceMedia, Resourc
 
 // Plan 019, unit R2 (plan 018's amendment "(owner: flood's module pictures for internal testing; the held flood cards
 // built)"): flood's module pictures, held outside the repository (/Users/chaddorsey/hazbot-data/flood-media/, its
-// manifest.tsv) and copied for internal testing only by scripts/copy-resource-media.mjs. Shown only with pictures=1.
-const media = (ref: string, file: string, licence: ResourceMedia["licence"] = "not-established"): ResourceMedia => ({
+// manifest.tsv). Shown only with pictures=1.
+// Plan 019, unit AM1 (the plan's amendment "(the owner, 2026-12-11): the "About this model" modals"; the owner cleared
+// the module's pictures for product use, 2026-12-08; docs/completion/019-AM1.md): the files are COMMITTED under
+// apps/activity/public/resource-media/flood/ (SOURCES.md there gives each one's source), pictures=1 is in flood's
+// profile, and no picture is internal-test-only: a module picture is "cleared" (CI-a2p5-22294 stays "established").
+// Was: copied for internal testing only by scripts/copy-resource-media.mjs, `licence` "not-established" by default and
+// `internalTestOnly: true`. The note's picture is our own crop of the model's map (below, `about-model`).
+const media = (ref: string, file: string, licence: ResourceMedia["licence"] = "cleared"): ResourceMedia => ({
   ref,
   src: `flood/${file}`,
   kind: "picture",
   licence,
-  internalTestOnly: true,
+  internalTestOnly: false,
 });
 
 // The four factor claims (plan 018 D19: "the four factor claims (ST-F-001, 008, 011, 014)").
@@ -154,5 +160,13 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     lineRows: ["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream"],
     triggers: [{ stanceNoRunCanShow: true }],
     contradicts: [],
+    // Plan 019, unit AM1 (the owner, 2026-12-11, verbatim: "Also, the About this model modals can be smaller but they
+    // need images."): the model itself, as the note's first line says it ("This model shows where water goes"). No
+    // module picture shows the Flood Explorer (the held module pictures are photographs, maps of Elkader and diagrams),
+    // so this is our own: a 640x320 band cut from plan 020 CX2's committed capture of the model's map near a flood's
+    // peak (public/context/flood/model-past-flood-peak.jpg; public/resource-media/SOURCES.md gives the command). Its
+    // alt text reuses the approved row written for that same picture's slide, W-CX-a2p1-4-alt (the context wording);
+    // the new place is not confirmed by the owner, so it shows only with drafts=1, marked (ResourceMedia `alt.reuse`).
+    media: [{ ref: "own-capture:flood-map-at-peak", src: "flood/model-flood-band.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W-CX-a2p1-4-alt", reuse: true } }],
   },
 ];

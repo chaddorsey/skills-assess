@@ -233,7 +233,9 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   const by = Object.fromEntries(d.rows.map((r) => [r.id, r.status]));
   // Changed: owner 2026-12-07, plan 019 6e (W5-W-risk-words as three approved cards). Was: drafts ['W5-W-risk-words'],
   // approved 15.
-  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), []);
+  // Plan 019, unit AM1 (named edit; the plan's amendment "(the owner, 2026-12-11): the About this model modals"): one draft
+  // row added, W6-W-picture-alt, the alt text of the note's new picture (docs/completion/019-AM1.md). Was: [].
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), ['W6-W-picture-alt']);
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
   // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was 18): the three tray-label rows W5-W-<word>-label are added, approved.
   assert.equal(Object.values(by).filter((s) => s === 'approved').length, 21);
