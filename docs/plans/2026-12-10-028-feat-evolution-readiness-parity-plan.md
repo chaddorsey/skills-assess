@@ -392,3 +392,21 @@ and its clip, captions and questions are content the owner has not supplied or a
 glosses are to be shown, with whatever shared anchor mechanism that needs, wildfire's and flood's glosses unchanged.
 (c) The orchestrator may commit, and merge finished, verified work, when that does not disrupt other sessions;
 pushing is still the owner's. Unit OG, branch `opening-glosses` from `main`.
+
+## 11. Unit OG merged, and the owner's answers on its rows (2026-12-11 about 08:40 EST)
+
+Branch `opening-glosses` was merged into `main` at `500903c8` (not pushed) after the orchestrating session re-ran: tsc for apps/activity (exit 0), vitest for apps/activity (384 files, 5501 passed, 23 skipped), `npm run -s test:scripts` (462 pass, 0 fail), `node scripts/pedagogy-check.mjs` (32 passed), and browser queue run `og028c` at commit `7955bc48` (`nb1-notebook` 4 passed, `flood-saved-runs` 2 passed, `og-defaults-opening` 6 passed). The completion note is `docs/completion/028-OG.md`; screenshots are in `docs/completion/028-OG-shots/`.
+
+Correction recorded with its evidence: `nb1-notebook` and `flood-saved-runs` failed in runs `og028a` and `og028b` only because the git-ignored flood bundle `apps/activity/public/sim/flooding-model` in the main checkout (and in worktrees copied from it) was stale: `grep -rl hazbotRun` found 0 files there and 1 file in the `er-028` worktree's bundle, so flood run ticks stayed at 0. The bundle in the main checkout, `opening-glosses` and `intro-triads` was replaced with the `er-028` worktree's copy at about 08:12 EST; both specs then passed.
+
+The owner, in chat, to five rows of `docs/completion/028-OG-rows.json` as put to them ("Yes to all five OG recommendations"):
+
+| Row | Answer |
+|---|---|
+| `OG-amendment-11` | keep: the default opening does not lift amendment 11; statements still wait for a first run |
+| `OG-form` | modal, with the context slides in the same modal after the clip |
+| `OG-old-records` | accept: a record that dismissed the first deck before unit OG sees the clip once, alone |
+| `OG-gloss-press` | press to open |
+| `OG-gloss-once` | first appearance in each piece of text |
+
+Not put to the owner as questions, so not answered: `OG-seen` (built as: remembered by the dismissal), `OG-gloss-unseen` (producer, consumer, extinction appear in no on-screen text), `OG-cbio-content` (Connected Bio has no opening until the owner supplies clip footage, three captions, two questions and the page).
