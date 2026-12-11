@@ -32,6 +32,17 @@ describe("SB-F multiView", () => {
   });
 });
 
+describe("R4 multiView stack", () => {
+  it("lays the views out in one column when asked to stack", () => {
+    const v = (id: string): RunView => ({ id, label: id, render: (host) => void host.append(id) });
+    const host = document.createElement("div");
+    multiView("graph:all", "All graphs", [v("a"), v("b")], "stack").render(host);
+    const grid = host.querySelector('[data-testid="story-multiview"]') as HTMLElement;
+    expect(grid.dataset.cols).toBe("1");
+    expect(grid.querySelectorAll('[data-testid="story-multiview-cell"]').length).toBe(2);
+  });
+});
+
 describe("SB-F wildfire and Lab providers", () => {
   const graph = { zones: [[[0, 0], [1, 2], [2, 5]] as const, [[0, 0], [1, 1], [2, 1.5]] as const], endHour: 2 };
   it("wildfire: the card's graph, the map picture, the moment pictures; a timeline in hours; a moment marks the graph", () => {

@@ -74,13 +74,13 @@ test("without users: the corner and the dashboards' links are as before, and not
   await expect(page.getByTestId("evidence-corner")).toHaveAttribute("href", `./summary.html?sim=${SIM}`, { timeout: 240_000 });
   await page.goto(`/dashboard.html?sim=${SIM}`);
   await expect(page.getByTestId("dashboard-header")).toBeVisible({ timeout: 60_000 });
-  expect(await page.locator("nav.sims a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(["?sim=wildfire-model", "?sim=flooding-model"]);
+  expect(await page.locator("nav.sims a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(["?sim=wildfire-model", "?sim=flooding-model", "?sim=evolution-readiness"]);
   await expect(page.locator(".hz-users")).toHaveCount(0);
   expect(seen.api).toEqual([]);
 });
 
 test("a user id opens both dashboards: the user's evidence and ratings, as the old way shows them; a viewer writes nothing", async ({ page, browser }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(300_000);
   expect(ROOT, "run with HAZBOT_DEMO_USERS set to a temporary folder").toBeTruthy();
 
   // The fixture: the summary's sample record (src/reporting/summary/demo.ts), built in the browser by the app's code.
@@ -120,7 +120,7 @@ test("a user id opens both dashboards: the user's evidence and ratings, as the o
     [`./?sim=${SIM}&user=${id}`, "_blank"],
   ]);
   // Another simulation keeps the user.
-  expect(await v.locator("nav.sims a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([`?sim=wildfire-model&user=${id}`, `?sim=${SIM}&user=${id}`]);
+  expect(await v.locator("nav.sims a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([`?sim=wildfire-model&user=${id}`, `?sim=${SIM}&user=${id}`, `?sim=evolution-readiness&user=${id}`]);
   await v.screenshot({ path: new URL("../../../docs/completion/029-DU4-shots/e2e-dashboard-view-1440.png", import.meta.url).pathname });
 
   const s = await popup(ctxV, () => v.locator('[data-users="view-bar"] [data-users="to-summary"]').click());
@@ -147,7 +147,7 @@ test("a user id opens both dashboards: the user's evidence and ratings, as the o
 });
 
 test("the activity: the corner and the panel for a live user; the bar for a viewer, its dashboards views, the bar above a modal", async ({ page, browser }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(300_000);
   expect(ROOT, "run with HAZBOT_DEMO_USERS set to a temporary folder").toBeTruthy();
   // 4. A live user (made here).
   await page.goto(`/?sim=${SIM}&page=a2p1&users=1&signal=1`, { waitUntil: "commit" });

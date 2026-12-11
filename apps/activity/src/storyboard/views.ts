@@ -13,7 +13,9 @@ import type { RunSource, RunView, StoryWords, ViewId } from "./types";
 // One RunView that lays out `views` in a grid filling its host (columns: the ceiling of the square root of the count),
 // each in its own cell (position: relative, so an annotator or a view sized by its host works there); `at` is handed
 // to every view. Evolution readiness's "all graphs" is one of these.
-export function multiView(id: ViewId, label: string, views: readonly RunView[]): RunView {
+// Plan 028, unit R4 (the owner's round-4 R4-all-graphs-squeeze = "stack"): `layout: "stack"` puts the views one above
+// the other in one column (full width each) instead of the square grid; layout only. Default "grid" (unchanged).
+export function multiView(id: ViewId, label: string, views: readonly RunView[], layout: "grid" | "stack" = "grid"): RunView {
   return {
     id,
     label,
@@ -21,7 +23,7 @@ export function multiView(id: ViewId, label: string, views: readonly RunView[]):
       const doc = host.ownerDocument;
       const grid = doc.createElement("div");
       grid.dataset.testid = "story-multiview";
-      const cols = Math.max(1, Math.ceil(Math.sqrt(views.length)));
+      const cols = layout === "stack" ? 1 : Math.max(1, Math.ceil(Math.sqrt(views.length)));
       const rows = Math.max(1, Math.ceil(views.length / cols));
       grid.style.cssText = `display:grid;width:100%;height:100%;gap:4px;grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr));`;
       grid.dataset.cols = String(cols);
