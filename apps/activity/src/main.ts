@@ -38,6 +38,7 @@ import { mountGlosses } from "./features/glosses";
 import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
+import { mountEvidenceSignal, signalOn } from "./features/evidence-signal";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
 import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./features/question-switch";
@@ -133,6 +134,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   window.__hazbot = debug;
   debug.defaults = { on: defaults.on, source: defaults.source, added: [...defaults.added], search: defaults.search };
   const ctx: FeatureContext = { sim: adapter, surface, frame, host, debug };
+  // The evidence signal (the owner, 2026-12-10; features/evidence-signal.ts): on every simulation's page, a turned-up
+  // lower-right corner that opens the summary page, and a small card that flies into it when the record gains a piece
+  // of evidence. signal=1|0 decides; with neither, it follows the defaults profile (so it is off under Playwright).
+  // Debug: __hazbot.evidenceSignal.
+  if (signalOn(search, defaults.on)) debug.evidenceSignal = mountEvidenceSignal(key);
   // Plan 025, unit SB-E: the "Add to storyboard" buttons call the storyboard's drawer, mounted later (on demand, below);
   // late-bound, and only with storyboard=1 (without it no option is passed and nothing of the storyboard exists).
   let storyboardMount: { addToDrawer(item: DrawerItem): void } | null = null;

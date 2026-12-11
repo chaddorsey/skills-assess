@@ -57,4 +57,29 @@ describe("renderSummary", () => {
     expect(again.open).toBe(true);
     expect(all(again, "sum-other-example").length).toBe(s.others.length);
   });
+
+  it("shows Just now below the opening, linked to the skill where the newest evidence is set apart; viewed evidence is not shown", () => {
+    const last = Math.max(...demoRecord().map((e) => e.at));
+    const root = document.createElement("main");
+    const fresh: string[] = [];
+    renderSummary(root, sum, { sample: true, keep: "", now: last + 60_000, onFresh: (_el, id) => fresh.push(id) });
+    const strip = root.querySelector('[data-testid="sum-just-now"]')!;
+    expect(strip.previousElementSibling!.getAttribute("data-testid")).toBe("sum-headline");
+    const rows = all(strip, "sum-just-now-row");
+    expect(rows.length).toBeGreaterThan(0);
+    const first = rows[0] as HTMLAnchorElement;
+    const target = [...root.querySelectorAll("[id]")].find((e) => `#${e.id}` === first.getAttribute("href"))!;
+    expect(target.getAttribute("data-testid")).toBe("sum-fresh");
+    expect(target.getAttribute("data-fresh-id")).toBe(first.getAttribute("data-fresh-id"));
+    expect(target.querySelector('[data-testid="sum-fresh-example"] .tag')!.textContent).toMatch(/^Just now · /);
+    expect(fresh).toContain(first.getAttribute("data-fresh-id"));
+    // Six minutes later nothing is "just now"; and nothing is with no time given.
+    for (const now of [last + 6 * 60_000, undefined]) {
+      renderSummary(root, sum, { sample: true, keep: "", ...(now === undefined ? {} : { now }) });
+      expect(all(root, "sum-just-now").length + all(root, "sum-fresh").length).toBe(0);
+    }
+    // Everything viewed: nothing is shown.
+    renderSummary(root, sum, { sample: true, keep: "", now: last + 60_000, seen: new Set(rows.map((r) => r.getAttribute("data-fresh-id")!)) });
+    expect(all(root, "sum-just-now").length).toBe(0);
+  });
 });
