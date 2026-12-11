@@ -1,0 +1,374 @@
+{
+  "sections": [
+    {
+      "id": "sb-words",
+      "title": "Storyboard words for Evolution Readiness (plan 028 unit SB): two drafts",
+      "what": "Shown only with drafts=1 until you approve them. Each graph alone is named by its chart's own title (the words the model already shows above it), and the model picture by the approved \"Model\". docs/completion/028-SB.md.",
+      "rows": [
+        {
+          "id": "W-SB-view-graphs",
+          "text": "\"All graphs\": in an artifact card's view picker, the name of the one view that shows all of the run's graphs together in a grid.",
+          "context": "Your words in the brief: \"it may be any of a number of graphs, or all the graphs in a multi-view, or the model view.\" Without approval this view is left out (never shown with an empty name). Alternative B: \"Every graph\".",
+          "flag": "draft wording",
+          "recommend": "approve",
+          "choices": [
+            "approve",
+            "edit (note)",
+            "reject"
+          ]
+        },
+        {
+          "id": "W-SB-er-moment-unit",
+          "text": "\"Second\": the unit of an evolution readiness storyboard card's moment slider (\"Second 12\") and the name of a picture a paused replay took (\"Second 12\").",
+          "context": "A moment is a whole second of model time: the unit the models' own line graphs use (\"Time (s)\") and the film's clock (\"0:12 of 0:33\"). Without approval the slider shows the bare number (\"12\") and a moment picture is named by the film's clock (\"0:12\"). Alternative B: \"Time (s)\". Flood and wildfire keep \"Hour\".",
+          "flag": "draft wording",
+          "recommend": "approve",
+          "choices": [
+            "approve",
+            "edit (note)",
+            "reject"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sb-decisions",
+      "title": "Storyboard views for Evolution Readiness: choices made while building, yours to confirm",
+      "what": "Each is built and can be undone. docs/completion/028-SB.md says what each changes.",
+      "rows": [
+        {
+          "id": "SB-time-unit",
+          "text": "A storyboard moment on an Evolution Readiness run is a whole second of model time (the round-2 row C-storyboard's \"one open point about time units\").",
+          "context": "Built by making Evolution Readiness's replay member read one model second as one hour of the shared viewer (the brief's first route; run-record.ts erTickMinutes), so the shared code is unchanged; the film's clock reads as before. The other route, the step conversion as an option of every simulation's member, changes the shared contract and goes to plan 025's orchestrator first. A unit other than seconds (a model year, a season) is possible only where a model shows one.",
+          "recommend": "seconds",
+          "choices": [
+            "seconds",
+            "another unit (note)"
+          ]
+        },
+        {
+          "id": "SB-graph-history",
+          "text": "To draw a saved run's graphs, every ModelStopped and ModelReset entry of an Evolution Readiness record now carries the page's charts sampled once per second since the episode began (at most 400 samples; then every other one).",
+          "context": "Before this unit a saved evo run kept no series (only pictures), so no graph could be drawn on a card. Measured in the browser run: see docs/completion/028-SB.md (bytes per stop). It changes what the evidence record holds for evo (data only; no new entry kind, no change to replay, hashes or digests). The alternative is no graph views for evo.",
+          "recommend": "keep",
+          "choices": [
+            "keep",
+            "remove (no graph views)"
+          ]
+        },
+        {
+          "id": "SB-all-graphs-one",
+          "text": "\"All graphs\" is offered whenever a run has a graph, also on every page whose model has one chart only, where it shows that one chart in a grid of one.",
+          "context": "The brief lists it without a condition. Showing it only where a page has two charts (the dam pages) would avoid a near-duplicate in the picker.",
+          "choices": [
+            "always",
+            "only with two or more charts"
+          ]
+        },
+        {
+          "id": "SB-episode-time",
+          "text": "An Evolution Readiness card's moment slider runs from the start of the episode (the page load or the last Reset), not from the run's own Start, because the model's clock and its line graph do.",
+          "context": "So a second run after a pause starts its slider at 0 and shows the first run's part of the graph too, as the model's own graph does. Flood's and wildfire's runs always start at 0.",
+          "choices": [
+            "from the episode's start (as built)",
+            "from the run's own start"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sb-dashboard",
+      "title": "The evo dashboard offer (plan 028 section 9; your DB-2 \"Apply all as they are\" and DB-1 \"Not yet: bring me a list\")",
+      "what": "Evolution Readiness is now weighed on the researcher dashboard through its activity offer, by the six descriptors you applied and no other.",
+      "rows": [
+        {
+          "id": "SB-dash-weighed",
+          "text": "The evo dashboard is now wildfire's and flood's page (the levels band, the systems profile, the drawer, the needs-words list), weighed by the six applied descriptors, with Evolution Readiness's own sections after it: its note, the items not weighed, the student inputs per run, and two boxes still \"not measured\" (claims seen enough, linked pieces).",
+          "context": "On the test record: 1.2 Exploring, 1.3 Exploring, 3.2 Analyzing; the other six critical-thinking indicators \"no opportunity\". The first version's per-indicator counts table (your DB-6 = yes, \"before any descriptor is approved\") is not shown now that six are applied; its counts are the levels band's.",
+          "recommend": "keep",
+          "choices": [
+            "keep",
+            "go back to the unweighed first version"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db1-list",
+      "title": "DB-1: the per-descriptor list you asked for",
+      "what": "Each descriptor below can be made from an Evolution Readiness record by the shared helpers its extractor already calls, and is NOT applied to it: its items are listed on the evo dashboard as \"not weighed\". The six you applied in round 2 (ran-a-set-up, opened-the-graph, paused-a-run-midway, cited-runs-for-a-statement, cited-a-run-in-the-thinking-box, gave-a-reason-for-a-stance) are not repeated. The 20 descriptors that need wildfire's or flood's own controls or readers (zones, gauges, levees, map layers, the time slider, the vegetation key, the graph range, framed ideas, not-seen-yet answers, rain-ground-land variation, linked pieces) cannot fire on Evolution Readiness and are listed in docs/completion/028-SB.md without a question. No recommendation: each is a pedagogy judgment.",
+      "rows": [
+        {
+          "id": "DB1-ran-pair-differing-in-one-variable",
+          "text": "ran-pair-differing-in-one-variable: \"Ran two set-ups that differ in one setting (named on the item).\" Bears on 1.2. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-ran-pair-differing-in-two-variables",
+          "text": "ran-pair-differing-in-two-variables: \"Ran two set-ups that differ in two settings together (named on the item).\" Bears on 1.2, S3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-ran-pair-differing-in-several-variables",
+          "text": "ran-pair-differing-in-several-variables: \"Ran two set-ups that differ in three or more settings (named on the item).\" Bears on 1.2. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-repeated-a-set-up",
+          "text": "repeated-a-set-up: \"Ran the same set-up again.\" Bears on 1.2. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-tried-same-change-under-two-circumstances",
+          "text": "tried-same-change-under-two-circumstances: \"Made the same change in one setting under two different circumstances (both named on the item).\" Bears on 1.2, S2, S3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-returned-to-an-earlier-set-up",
+          "text": "returned-to-an-earlier-set-up: \"Went back to a set-up run earlier, after trying something else.\" Bears on 1.2, S4. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-touched-materials-by-varying-a-setting",
+          "text": "touched-materials-by-varying-a-setting: \"Varied a setting about what the land is made of or holds (materials).\" Bears on S1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-touched-space-by-varying-a-setting",
+          "text": "touched-space-by-varying-a-setting: \"Varied a setting about where things are (space).\" Bears on S1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-touched-time-by-varying-a-setting",
+          "text": "touched-time-by-varying-a-setting: \"Varied a setting about how long something lasts (time).\" Bears on S1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting runsets.ts (runSetDrafts, with evo's setting groups of DB-3); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-wondered-about-a-statement",
+          "text": "wondered-about-a-statement: \"Answered a posed statement with Wonder and a prediction.\" Bears on 1.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-ran-after-wondering",
+          "text": "ran-after-wondering: \"Ran the simulation after wondering about a statement (the first run after it).\" Bears on 1.1, 1.3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-ran-after-framing-an-idea",
+          "text": "ran-after-framing-an-idea: \"Ran the simulation after writing an idea with the fill-in frame (the first run after it).\" Bears on 1.1, 1.3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-cited-run-bearing-on-claim",
+          "text": "cited-run-bearing-on-claim: \"Cited a run whose set-up bears on the kind of claim the statement makes.\" Bears on 2.2, 4.2. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-tested-statement-before-answering",
+          "text": "tested-statement-before-answering: \"Wondered about a statement, ran the simulation, then agreed or disagreed with it.\" Bears on 1.1, 1.3, 4.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-answered-competing-statements",
+          "text": "answered-competing-statements: \"Answered two statements about ideas that compete with each other.\" Bears on 3.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer gives it a chance on NO page: no two evo statements compete (your DB-4 = no), so it cannot fire.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-disagreed-with-a-misconception-citing-a-run",
+          "text": "disagreed-with-a-misconception-citing-a-run: \"Disagreed with a statement of a common misconception, citing a run.\" Bears on 4.2. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer would give it a chance on 20 of the 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-answered-a-statement-about-model-limits",
+          "text": "answered-a-statement-about-model-limits: \"Answered a statement about what the model leaves out or cannot show.\" Bears on S6. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer gives it a chance on NO page today: no evo statement is about the model's limits (erOffer statements carry no `limits`), so it cannot fire.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-cited-an-earlier-run",
+          "text": "cited-an-earlier-run: \"Cited a run that was not their latest when they answered.\" Bears on S4. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting statements.ts (statementDrafts, thinkingDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: wildfire-model, flooding-model. Evolution Readiness's offer (erOffer) would give it a chance on all 21 pages.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-wrote-own-question",
+          "text": "wrote-own-question: \"Wrote their own question to explore on a page with no fixed question (the words are not read).\" Bears on 1.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-wrote-a-sub-question",
+          "text": "wrote-a-sub-question: \"Wrote a sub-question under the activity's question (the words are not read).\" Bears on 1.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-attached-a-claim-with-evidence",
+          "text": "attached-a-claim-with-evidence: \"Attached one of their own claims, with its evidence, to the question or to a sub-question (target, evidence and stance named on the item).\" Bears on 3.2, 2.2. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-attached-a-claim-resting-on-two-or-more-pieces",
+          "text": "attached-a-claim-resting-on-two-or-more-pieces: \"Attached one of their own claims to the question or a sub-question while it rested on two or more pieces of evidence.\" Bears on 2.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-detached-a-claim-after-new-evidence",
+          "text": "detached-a-claim-after-new-evidence: \"Took one of their own claims off the question or a sub-question after a run completed or evidence was attached against it since they attached it (facet since names which; evidenceThen none when its last evidence had been removed).\" Bears on 1.3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-made-a-claim-after-investigating",
+          "text": "made-a-claim-after-investigating: \"Turned an \"I think\" of their own into an \"I claim\" (Make this a Claim) once it had evidence.\" Bears on 3.2, 1.3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-marked-a-claim-still-investigating",
+          "text": "marked-a-claim-still-investigating: \"Turned an \"I claim\" of their own with no evidence yet into an \"I think\" (Still investigating).\" Bears on 1.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-revised-a-claim-after-new-evidence",
+          "text": "revised-a-claim-after-new-evidence: \"Edited a claim of their own after new evidence came in since its previous version (facet after: a completed run, a piece attached).\" Bears on 1.3. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        },
+        {
+          "id": "DB1-disagreed-with-a-counterclaim-citing-a-run",
+          "text": "disagreed-with-a-counterclaim-citing-a-run: \"Answered a counterclaim put to them in the counterclaim card by disagreeing and citing a run (facet reason: given when they wrote one).\" Bears on 3.1. Apply it to Evolution Readiness as it is?",
+          "context": "Made for Evolution Readiness records today by its extractor through packages/reporting notebook.ts (notebookDrafts); shown on the dashboard as \"not weighed\" until you apply it. Registered now for: flooding-model. Evolution Readiness's offer gives it a chance on NO page today: erOffer names no question or notebook switch (flood's offer guesses them from the record, pipeline.ts plan020Switches). Applying it also needs that guess for evo, or the rules would refuse a record that has such an item.",
+          "choices": [
+            "apply as it is",
+            "not for Evolution Readiness",
+            "reword first (say how in a note)"
+          ]
+        }
+      ]
+    }
+  ]
+}
