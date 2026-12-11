@@ -691,9 +691,11 @@ add('G13 triads-evo.json: every claim record served by a triad or given a reason
 ]);
 
 // Plan 029, unit U3: the intro triads (one new line; the lines above are unchanged), checked by
-// scripts/pedagogy-intro-triads.mjs (IT1 to IT12), with its owner sheet current; the generated table's currency joins at U4.
+// scripts/pedagogy-intro-triads.mjs (IT1 to IT12), with its owner sheet current; unit U4: and the generated table
+// (packages/contracts/src/statements/intro-triads.ts) is what scripts/pedagogy-intro-triads-table.mjs writes.
 const IT = await import('./pedagogy-intro-triads.mjs');
-add('IT intro-triads.json: three approved statements per row, each a G1 claim true or false, one run, offered in full on the activity\'s first model page, a computable reader, the mechanism rule, no first person, short, not all false, at most one setting change, a true sign a default run supports; ids only; the owner sheet is what the script writes', () => has(STORE, 'authored', 'intro-triads.json'), () => IT.checkIntroCommitted());
+const ITT = await import('./pedagogy-intro-triads-table.mjs');
+add('IT intro-triads.json: three approved statements per row, each a G1 claim true or false, one run, offered in full on the activity\'s first model page, a computable reader, the mechanism rule, no first person, short, not all false, at most one setting change, a true sign a default run supports; ids only; the owner sheet and intro-triads.ts are what the scripts write', () => has(STORE, 'authored', 'intro-triads.json'), () => [...IT.checkIntroCommitted(), ...ITT.checkIntroTableCommitted()]);
 
 export function runAll() {
   const results = [];
