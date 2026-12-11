@@ -364,3 +364,19 @@ rejection was a slip). ST-E-038 and ST-E-040 use the words the model itself show
 chart legend and labels): the applying unit reads them from the model and uses exactly those. Slide a3-1 gets an
 image: candidates are found and shown to the owner for a yes per file. Intro triads: see plan 029, section "Owner's
 second direction".
+
+## 9. Merged (2026-12-11 about 01:55 EST)
+
+`er-028` (head `6fec3fa0`) was merged into `main` as `96f32d53` by the orchestrator, on the owner's `C-merge` = yes,
+after unit AP2 reported every gate green and 32 browser specs (113 tests) passing with `er-028` 0 commits behind
+`main`. The merged tree is identical to `er-028`'s. Not pushed. The main checkout's git-ignored evo bundle was
+refreshed from the `er-028` worktree; 23 untracked files that were byte-identical to tracked ones were moved aside
+before the merge (session scratchpad, `main-untracked-backup/`). State: evo is on the real Concord sequence, its
+six draft members are released, and it has a defaults profile (`docs/completion/028-AP2.md`).
+**Owed after the merge** (028-AP2.md lists them): the owner's look at one alt row and two page tours
+(`docs/completion/028-AP2-rows.json`); the real pages' prompts (`O-prompts` yes); wiring the twelve approved
+glosses (needs a shared anchor mechanism); a reader for a slow against a fast mountain rise (CL-ST-E-021); an evo
+dashboard offer and the per-descriptor list (`DB-1`); storyboard views (`C-storyboard`); a legible pointing pose;
+the opening clip is not shown with no switches because no simulation's profile includes `opening`; the 24-model
+after-Reset measurement (`O-measure` yes: overnight; branch `er-reset-box`); "roots" in teacher-side triad and
+reveal wording. This section is uncommitted in the main checkout.
