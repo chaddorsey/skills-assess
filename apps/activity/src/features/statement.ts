@@ -472,7 +472,18 @@ export interface StatementCardOptions {
   // choice with a `point` (its label the approved W15 row, its description empty), or null. The card adds it after the
   // completed runs while it is returned. Absent (wildfire's card, the Lab's), exactly as before.
   readonly unfinishedRun?: (entries: readonly EvidenceEntry[], posedSeq: number) => RunChoice | null;
+  // Plan 029, "Owner's answers (2026-12-11)" (unit NB3; DU4's VIEW-saved, "the same treatment"): given by main.ts only
+  // while a demo user is only viewed. After an answer the note reads "<savedWord>. You can answer again." in place of
+  // "Saved. You can answer again." (`viewingNote`), and after "Why?" "<savedWord>" in place of "Saved.". Absent, exactly
+  // as before (byte-identical).
+  readonly savedWord?: string;
 }
+
+// The tail of the approved "Saved. You can answer again." (statement-words.ts), after its first sentence.
+export const ANSWER_AGAIN = W.saved.slice(W.saved.indexOf(". ") + 2);
+// Plan 029, unit NB3: the note after an answer while only viewing, from two approved pieces: the viewing word and the
+// tail above ("Not saved: you are viewing. You can answer again.").
+export const viewingNote = (savedWord: string): string => `${savedWord}. ${ANSWER_AGAIN}`;
 
 export interface EvidenceChoicesOptions {
   // The page's search, for TD5's `drafts=1`.
@@ -904,14 +915,14 @@ export function createStatementCard(
         why.input.value = "";
         state.mode = "why";
         state.citing = null;
-        state.note = W.saved;
+        state.note = options.savedWord !== undefined ? viewingNote(options.savedWord) : W.saved;
         state.update();
         why.input.focus();
         return;
       }
       state.mode = "ask";
       state.citing = null;
-      state.note = W.saved;
+      state.note = options.savedWord !== undefined ? viewingNote(options.savedWord) : W.saved;
       state.update();
       // Keep the keyboard on the card.
       buttons.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus();
@@ -931,7 +942,7 @@ export function createStatementCard(
         if (whyFor !== null && reply !== "") record.append(rationaleDraft(whyFor, why.question, reply));
         why.input.value = "";
         const saved = aw ? wordsOf("W1-saved", aw.search) : null;
-        state.note = saved ? (saved.draft ? `${saved.text} [draft]` : saved.text) : W.saved;
+        state.note = options.savedWord !== undefined ? options.savedWord : saved ? (saved.draft ? `${saved.text} [draft]` : saved.text) : W.saved;
         endWhy();
       });
       why.skip.addEventListener("click", () => {
@@ -1167,6 +1178,9 @@ export function mountStatement(
   record: EvidenceRecord,
   family?: StatementFamily,
   search: string = pageSearch(),
+  // Plan 029, "Owner's answers (2026-12-11)", unit NB3: main.ts gives `savedWord` only while a demo user is only viewed
+  // (StatementCardOptions.savedWord). Absent, exactly as before.
+  viewing: { readonly savedWord?: string } = {},
 ): StatementPoser {
   // Plan 019, unit A4: the card through the one mount (statement-mount.ts), over the page's curriculum's statements
   // (wildfire's, the same table); a caller that gives no simulation (unit tests) gets wildfire's, the card's default.
@@ -1189,6 +1203,7 @@ export function mountStatement(
     certainty: certaintyOn(search),
     ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsIn(map!) }, askWhy: { search }, ...wording } : {}),
     ...(revisitHere ? { revisit: { search }, ...wording } : {}),
+    ...(viewing.savedWord !== undefined ? { savedWord: viewing.savedWord } : {}),
   });
   // Plan 018, unit FT2 (the owner, 2026-12-06, "yes retire it"): wildfire's single sibling sign is retired. With the
   // family on, the engine's statements go on this card unless a triad is posed; the one-sign poser exists only with

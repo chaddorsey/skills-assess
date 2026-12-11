@@ -467,6 +467,10 @@ function injectStyle(doc: Document): void {
   doc.head.append(style);
 }
 
+// Plan 029, unit NB3: how far the wide notebook's contract control moves left on a page without the central-question
+// band, clear of the toggle (nb3-toggle-clear.test.ts checks the gap).
+export const NB3_EXPAND_CLEAR_PX = 44;
+
 // The storyboard's style, injected only when it mounts. The notebook's palette and hand (features/notebook.ts); the
 // graph paper is SB-D14's: a 12 px fine grid, a bolder line every 60 px, pale blue on warm white.
 export function storyboardCss(fontUrl: string): string {
@@ -521,6 +525,13 @@ body:has(dialog:modal) .sb-toggle { visibility: hidden; }
 /* SB-W: on a page with no central-question band (wildfire), the resources tray sits at the top right, under the
    toggle; it moves down below the toggle. With the band (flood) the tray is already below it. */
 .surface:not(:has(.cq-band)) > .surface-tray { margin-top: 46px; }
+/* Plan 029, unit NB3 (the owner's bug report, 2026-12-11; docs/completion/029-NB3.md): on the same pages the WIDE
+   notebook's top row starts at the top, and the toggle sat exactly over its contract control (measured: at 1440x900
+   the control at x 1384..1414, y 22..48, the toggle at 1382..1426, 10..54), so the notebook could not be contracted.
+   The control moves left, clear of the toggle (its right edge 12px left of the toggle's left edge); both stay usable.
+   Narrow, or with the band (flood: the notebook starts below it), nothing changes. The band (features/question.ts) is
+   a child of <body>, not of .surface (measured on flood a2p1), so the test is on body. */
+body:not(:has(.cq-band)) .surface-left[data-notebook="wide"] .notebook-expand { margin-right: ${NB3_EXPAND_CLEAR_PX}px; }
 @keyframes sb-pulse {
   0% { box-shadow: 0 0 0 0 rgba(63, 111, 159, 0.55); transform: scale(1); }
   30% { transform: scale(1.12); }
