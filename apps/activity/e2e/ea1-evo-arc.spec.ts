@@ -271,8 +271,11 @@ async function find(page: Page, size: number, gen = 2, notAtY?: number): Promise
         const p = a.getAllProperties();
         const l = a.getLocation();
         if (p.size !== sz || p.gen !== g || (avoid !== null && Math.abs(l.y - avoid) <= 30)) continue;
-        for (const dy of [-12, -8, -16, -4, -20, -24, 0, -30])
-          for (const dx of [0, -3, 3, -6, 6])
+        // Nearest offsets first; a neighbour's picture may cover part of this one (measured, it030er2b: the size-6 young).
+        const offs: [number, number][] = [];
+        for (let dy = -44; dy <= 4; dy += 4) for (let dx = -16; dx <= 16; dx += 4) offs.push([dx, dy]);
+        offs.sort((p, q) => Math.hypot(p[0], p[1] + 12) - Math.hypot(q[0], q[1] + 12));
+        for (const [dx, dy] of offs)
             if (env.getAgentAt(l.x + dx, l.y + dy) === a) return { size: p.size, gen: p.gen, x: l.x, y: l.y, health: p.health, flowers: Boolean(p["has flowers"]), age: p.age, hx: l.x + dx, hy: l.y + dy };
       }
       return null;
@@ -366,6 +369,9 @@ async function walk(page: Page): Promise<number> {
   await inspectPlant(page, 6);
   await closeBubbles(page);
   await playFor(page, 4);
+  // The page's record takes the frame's events through a message: wait until run 2's last Pause is in it (measured,
+  // it030er2b: written before it, the record ended at the resume).
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event").at(-1)?.name, { timeout: STEP_MS }).toBe("ModelStopped");
   const ps = await plants(f);
   note("plants at run 2's close", ps);
   const evs = (await record(page)).filter((e) => e.kind === "student-event" && e.seq >= run2);
