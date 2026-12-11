@@ -120,6 +120,11 @@ Checked (2026-12-10, worktree `/Users/chaddorsey/.hazbot-worktrees/evidence-sign
     450 ms (1384, 770); 700 ms (1388, 789); 900 ms (1394, 816); 1040 ms (1402, 845), opacity 0.80; 1100 ms
     (1409, 862), opacity 0.54. The Just now checks above were made with the first version of the animation.
 
+Seen by the owner (2026-12-10, after the merge into `main` at `8c03b77b`), verbatim: "This evidence animation all
+looked good to me just now". That is the owner watching the animation at real speed in an ordinary browser, which the
+checks above could not do. It does not say which simulations were tried, and it is not a measurement of the delay
+between an action and the card, so those items below stand.
+
 Not checked, or checked and found wanting:
 
 - **How soon the card follows the action, in an ordinary browser.** Not measured. In the headless Chrome above, the
