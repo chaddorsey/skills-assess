@@ -1,0 +1,50 @@
+{
+ "sections": [
+  {
+   "id": "st-e-038",
+   "title": "ST-E-038 in the model's own words for the grass",
+   "what": "You said (plan 028 section 8i, point 3): \"Make it match the legend/provided text to avoid confusion.\" The words the model shows a student for the three grasses were read from the model itself, and ST-E-038 now uses them. It is applied and approved under your ruling; this row only shows you the result. Nothing waits on you unless you disagree.",
+   "rows": [
+    {
+     "id": "AP2-ST-E-038",
+     "text": "In the model, a small grass plant changes into big grass when the water in the ground changes.",
+     "context": "Was (round 2, unit RC's words): \"In the model, a short grass plant changes into tall grass when the water in the ground changes.\" The model's charts name the three grasses Small, Medium and Big, on the grass page a7p3 (chart \"Grass\", axis \"Grass types\") and on both dam pages a8p4 and a8p6, where this statement is posed (axis \"Organisms\"; read from upstream/evolution-readiness/interactives/models/grass-variation.coffee and dam-plants-rabbits(-reverse).coffee, the built bundle, and the committed stills i4-2.jpg and a7-3.jpg). Your own edit of ST-E-040 uses the same words: \"When the water comes back, small and medium grass grow below the dam again.\" The words agree on every page. The Info tool still says \"roots\" (1, 2, 3) when a student inspects one plant. FALSE in the model (a misconception): no grass plant changes; the mix changes because small and medium grass die where it is dry. The teacher-side claim records CL-ST-E-038 and CL-ST-E-040 were reworded to the same words.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "a3-1-alt",
+   "title": "The alt text of slide a3-1's new photo",
+   "what": "Slide a3-1 (activity 3, \"Plants have variations\") now shows the one photo you approved: USDA ARS \"Collard Leaves\", public domain. Its picture shows to every student. Its alt text (read aloud by screen readers, not seen) is new and is a draft: until you approve it, a student without drafts=1 gets the photo with an empty alt.",
+   "rows": [
+    {
+     "id": "W-CX-a3-1-alt",
+     "text": "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.",
+     "context": "Describes only what is visible. 22 words, 116 characters (the bar is 25 and 118). Source: https://commons.wikimedia.org/wiki/File:Collard_Leaves.jpg (Ann Perry, USDA Agricultural Research Service, 2008); row in apps/activity/public/context/SOURCES.md. The slide's words: \"Some baby plants look like the parent plant and some look a little bit different.\" / \"Variations in size of leaves mean that the offspring can live with different amounts of sunlight.\"",
+     "flag": "New: drafted by unit AP2 after looking at the photo; never seen by you.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "tours-unseen",
+   "title": "Two page tours you have not seen",
+   "what": "These two wordless page tours were never on either review page (they were made when unit SQ added the pages a3p2 and a10p9). They play only with drafts=1. Approve them and every page tour plays for a student.",
+   "rows": [
+    {
+     "id": "TOUR-a3p2",
+     "text": "Page tour on a3p2: Rings and points at add-seeds, carry, play in turn; then points at the model's field; then goes home.",
+     "context": "Page a3p2 \"The Virtual Greenhouse\" (model three-sunlight). The same tour as a2p7, which you approved (same model, same controls). Real page A3P2 asks the student to plant the one seed where it will grow best, press Play, use the Information Tool and move wilted young plants.",
+     "recommend": "approve"
+    },
+    {
+     "id": "TOUR-a10p9",
+     "text": "Page tour on a10p9: Rings and points at add-foxes, remove-foxes, play in turn; then points at the model's field; then goes home.",
+     "context": "Page a10p9 \"Your own experiment\" (model super-model-foxes-open), free play. The same tour as a10p8, which you approved (same model, same controls).",
+     "recommend": "approve"
+    }
+   ]
+  }
+ ]
+}
