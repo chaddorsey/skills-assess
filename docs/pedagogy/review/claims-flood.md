@@ -565,7 +565,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 > Silver City is at more risk only because more people live there.
 
 - **Node:** MC-R-risk-is-people-only: The place with the most people or the most important buildings is the highest risk, whether or not it floods (our wording)
-- **Pages:** a3p4, a5p4
+- **Pages:** a3p4, a5p5
 - **Relation:** Silver City's greater risk comes only from its people, not from more flooding (as the statement says).
   - `time-period` → `flood-area`: no effect
   - Note: Read as denying that the map changes the flood: people are not a setting.
@@ -589,7 +589,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 > The same storm makes the same flood on any map.
 
 - **Node:** MC-F-flood-size-fixed-by-storm: The same storm makes the same flood wherever it falls and whatever the ground is like (our wording)
-- **Pages:** a3p4, a5p4
+- **Pages:** a3p4, a5p5
 - **Relation:** The same storm makes the same flood on any map (as the statement says).
   - `time-period` → `flood-area`: no effect; condition: the same storm, any map
   - Note: The condition holds every storm setting the same; it is no single variable: condition.variable left null.
@@ -608,7 +608,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 > The same storm on the future map will flood Silver Metropolis worse than Silver City today.
 
 - **Node:** K-LP-F-R4 (the learning point above)
-- **Pages:** a5p4
+- **Pages:** a5p5
 - **Relation:** The same storm floods the future map (Silver Metropolis) worse than today's (Silver City).
   - `time-period` → `flood-area`: increases; condition: the same storm
   - Note: The condition holds every storm setting the same; it is no single variable: condition.variable left null.
@@ -629,7 +629,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 > Rain, the shape of the land, the ground and the water table all decide the flood together.
 
 - **Node:** K-LP-F-R5 (the learning point above)
-- **Pages:** a5p4, a5p5
+- **Pages:** a5p5
 - **Relation:** Rain, the shape of the land, the ground and the water table all decide the flood together.
   - `rain-amount` + `starting-water-level` + `time-period` → `flood-area`: depends
   - Note: The shape of the land has no setting (the map is fixed by the page); the ground is read as the map's land (time period).
@@ -650,7 +650,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 > A levee only helps; it cannot make things worse anywhere else.
 
 - **Node:** MC-F-levee-no-side-effect: A levee only protects; it cannot make flooding worse on the other bank or farther down the river (our wording)
-- **Pages:** a4p5, a4p7
+- **Pages:** a4p5
 - **Relation:** A levee only helps; it makes nothing worse anywhere else (as the statement says).
   - `levees` → (none: see notes): no effect
   - Note: Water on the other bank or farther down the river: no outcome id names those places: left null.
@@ -668,7 +668,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 > Protecting one side of the river can push more water onto the other side.
 
 - **Node:** K-LP-F-R6 (the learning point above)
-- **Pages:** a4p7
+- **Pages:** a4p5
 - **Relation:** Protecting one side of the river can push more water onto the other side.
   - `levees` → (none: see notes): increases
   - Note: Water on the other bank: no outcome id names it: left null.
