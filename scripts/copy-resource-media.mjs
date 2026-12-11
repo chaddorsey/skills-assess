@@ -4,19 +4,24 @@
 // owner on pictures"): copy the module pictures the orchestrator downloaded for INTERNAL TESTING ONLY into the folder
 // the dev server serves, so the resource cards can show them with `pictures=1`.
 //
-//   node scripts/copy-resource-media.mjs                 copy from ~/hazbot-data (or $HAZBOT_DATA)
-//   node scripts/copy-resource-media.mjs --from <dir>    copy from <dir>/{wildfire,flood}-media
-//   node scripts/copy-resource-media.mjs --check         copy nothing; exit 1 if a listed file is missing at the source
+// RETIRED AS THE WAY THE APP GETS ITS PICTURES by plan 019, unit AM1 (the plan's amendment "(the owner, 2026-12-11):
+// the "About this model" modals"; docs/completion/019-AM1.md). The owner cleared the module's pictures for product use
+// (2026-12-08, recorded in plan 020), so the pictures the resource tables reference are now COMMITTED under
+// apps/activity/public/resource-media/{flood,wildfire}/, each listed with its source in
+// apps/activity/public/resource-media/SOURCES.md; the folder is no longer git-ignored and the production build keeps
+// it. Several committed files are re-encoded (smaller) copies, so copying the held originals over them would dirty the
+// tree and add files no table names. The command line therefore only CHECKS now: it reports whether each file of the
+// held manifests is still present at the source, and copies nothing. To refresh a committed picture, follow its row in
+// SOURCES.md (the command that made it). Was: `node scripts/copy-resource-media.mjs` copied every listed file into the
+// git-ignored folder. `copyMedia` itself is unchanged (its tests, scripts/copy-resource-media.test.mjs, use a
+// throwaway root).
+//
+//   node scripts/copy-resource-media.mjs                 check ~/hazbot-data (or $HAZBOT_DATA); copy nothing
+//   node scripts/copy-resource-media.mjs --from <dir>    check <dir>/{wildfire,flood}-media
+//   node scripts/copy-resource-media.mjs --check         the same (kept so older instructions still work)
 //
 // Source: <from>/wildfire-media/manifest.tsv and <from>/flood-media/manifest.tsv (tab-separated: id, file, kind, URL,
-// and for flood the fetch status and type). Each listed file that exists beside its manifest is copied, byte for byte,
-// to apps/activity/public/resource-media/<wildfire|flood>/<file>. Nothing is fetched (no network); the source folders
-// are only read.
-//
-// The target folder is GITIGNORED (.gitignore, "apps/activity/public/resource-media"), and the production build drops
-// it (apps/activity/vite.config.ts, plugin "no-resource-media-in-build"): the pictures' licences are not established
-// (except CI-a2p5-22294, the module's own water-table diagram), so no picture file is ever committed or shipped. A
-// card whose file is missing renders its words only (features/resources.ts).
+// and for flood the fetch status and type). Nothing is fetched (no network); the source folders are only read.
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -78,7 +83,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const i = args.indexOf('--from');
   const from = i >= 0 ? args[i + 1] : process.env.HAZBOT_DATA ?? path.join(homedir(), 'hazbot-data');
-  const check = args.includes('--check');
+  // Plan 019, unit AM1: always a check (see the header). Was: `const check = args.includes('--check');`.
+  const check = true;
   const { copied, missing } = copyMedia({ from, check });
   console.log(`${check ? 'found' : 'copied'} ${copied.length} file(s)${check ? '' : ` into ${TARGET}`}; missing ${missing.length}`);
   for (const m of missing) console.log(`  missing: ${m}`);

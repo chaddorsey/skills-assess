@@ -1,0 +1,154 @@
+[
+ {
+  "name": "after-f-1440-flood-note",
+  "w": 600,
+  "h": 611,
+  "scrollH": 611,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/model-flood-band.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "What this model leaves out",
+  "pctW": 42,
+  "pctH": 68
+ },
+ {
+  "name": "after-f-1440-flood-card",
+  "w": 1152,
+  "h": 720,
+  "scrollH": 720,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/watertablediagram.png",
+    "alt": "",
+    "loaded": true,
+    "w": 1056,
+    "h": 337
+   }
+  ],
+  "title": "The water table",
+  "pctW": 80,
+  "pctH": 80
+ },
+ {
+  "name": "after-f-1440-pictures-flood-note",
+  "w": 600,
+  "h": 611,
+  "scrollH": 611,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/model-flood-band.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "What this model leaves out",
+  "pctW": 42,
+  "pctH": 68
+ },
+ {
+  "name": "after-f-1440-pictures-flood-card",
+  "w": 1152,
+  "h": 720,
+  "scrollH": 720,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/watertablediagram.png",
+    "alt": "",
+    "loaded": true,
+    "w": 1056,
+    "h": 337
+   }
+  ],
+  "title": "The water table",
+  "pctW": 80,
+  "pctH": 80
+ },
+ {
+  "name": "after-f-1280-flood-note",
+  "w": 600,
+  "h": 611,
+  "scrollH": 611,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/model-flood-band.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "What this model leaves out",
+  "pctW": 47,
+  "pctH": 76
+ },
+ {
+  "name": "after-f-1280-flood-card",
+  "w": 1024,
+  "h": 640,
+  "scrollH": 640,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/watertablediagram.png",
+    "alt": "",
+    "loaded": true,
+    "w": 928,
+    "h": 296
+   }
+  ],
+  "title": "The water table",
+  "pctW": 80,
+  "pctH": 80
+ },
+ {
+  "name": "after-f-1280-pictures-flood-note",
+  "w": 600,
+  "h": 611,
+  "scrollH": 611,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/model-flood-band.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "What this model leaves out",
+  "pctW": 47,
+  "pctH": 76
+ },
+ {
+  "name": "after-f-1280-pictures-flood-card",
+  "w": 1024,
+  "h": 640,
+  "scrollH": 640,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/watertablediagram.png",
+    "alt": "",
+    "loaded": true,
+    "w": 928,
+    "h": 296
+   }
+  ],
+  "title": "The water table",
+  "pctW": 80,
+  "pctH": 80
+ }
+]

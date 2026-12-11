@@ -34,23 +34,37 @@ export interface PictureNote {
 }
 
 // R2: one picture or video a card can show (the common resource-picture mechanism, flood's and wildfire's). Shown only
-// with the page switch `pictures=1` (features/resources.ts `picturesOn`; in no defaults profile), and only when its
-// file loads: the files are the module's own, downloaded by the orchestrator for INTERNAL TESTING ONLY and copied by
-// scripts/copy-resource-media.mjs into the gitignored apps/activity/public/resource-media/, never committed and
-// dropped from a production build. A missing file leaves the card's words alone, with nothing said about it.
+// with the page switch `pictures=1` (features/resources.ts `picturesOn`), and only when its file loads. A missing file
+// leaves the card's words alone, with nothing said about it.
+// Plan 019, unit AM1 (the plan's amendment "(the owner, 2026-12-11): the "About this model" modals"; the owner cleared
+// the module's pictures for product use, 2026-12-08; docs/completion/019-AM1.md): `pictures=1` is now in flood's and
+// wildfire's defaults profiles, the files are COMMITTED under apps/activity/public/resource-media/ (each listed with its
+// source in that folder's SOURCES.md) and the production build keeps them; the note may carry pictures too
+// (`ResourceNoteSpec.media`), and a picture may name its alt text's wording row (`alt`). Was (R2): "in no defaults
+// profile ... downloaded by the orchestrator for INTERNAL TESTING ONLY and copied by scripts/copy-resource-media.mjs
+// into the gitignored apps/activity/public/resource-media/, never committed and dropped from a production build".
 export interface ResourceMedia {
-  // The module's content-item id (the manifest's first column).
+  // The module's content-item id (the manifest's first column); AM1: "own-capture:<what>" for our own capture of a
+  // simulation.
   readonly ref: string;
-  // The file under /resource-media/: "<wildfire|flood>/<file>" (the manifest's second column).
+  // The file under /resource-media/: "<wildfire|flood>/<file>" (the manifest's second column, or the re-encoded copy's
+  // name SOURCES.md gives).
   readonly src: string;
   readonly kind: "picture" | "video";
   // "established" only where a source the repository holds says so (plan 018: CI-a2p5-22294, the module's own
-  // water-table diagram); every other picture is "not-established".
-  readonly licence: "established" | "not-established";
-  // True for every picture today: a "not-established" one may be shown only while the page is used for internal
-  // testing, and the one "established" picture's licence (non-commercial, with attribution) asks for a credit line,
-  // which would be new words that no wording row holds, so it too is shown only for internal testing.
+  // water-table diagram). AM1: "cleared" for every other module picture (the owner's ruling of 2026-12-08), and
+  // "own-capture" for our own capture of a simulation (the same ruling clears model screenshots). "not-established"
+  // (R2's value for every other module picture) is kept for a picture whose status is not settled; none is today.
+  readonly licence: "established" | "cleared" | "own-capture" | "not-established";
+  // AM1: false for every picture now (the owner's ruling). True would mean "shown only while the page is used for
+  // internal testing" (R2's value for every picture); the page marks such a picture `data-internal-test-only`.
   readonly internalTestOnly: boolean;
+  // AM1: the picture's alt text, a wording row (the curriculum's wording table, then the common table, then the
+  // curriculum's context wording), shown as features/scaffold-words.ts allows: a draft only with drafts=1, marked. With
+  // `reuse`, the row is approved words from another place (flood's note reuses the context slide's alt text for the
+  // same picture): shown as an approved-reuse row whose place is not confirmed, so only with drafts=1, marked, until
+  // the owner confirms the place. Absent, or not shown: alt="" (R2's rule: an alt text is words a wording row holds).
+  readonly alt?: { readonly row: string; readonly reuse?: true };
 }
 
 export interface ResourceCard {
@@ -91,6 +105,9 @@ export interface ResourceNoteSpec {
   readonly tray?: string;
   // Unit M1: as a card's `trayRow` (the tray item's short label; absent: the title).
   readonly trayRow?: string;
+  // Plan 019, unit AM1 (the owner, 2026-12-11: "they need images"): the note's pictures, shown with `pictures=1` after
+  // its title and before its lines (features/resources.ts); never a thumbnail in the tray. Absent: none.
+  readonly media?: readonly ResourceMedia[];
 }
 
 export interface ResourceDispute {

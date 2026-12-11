@@ -1,8 +1,9 @@
 node_modules
 upstream/
 apps/activity/public/sim
-# Plan 019 R2: module pictures for internal testing only (scripts/copy-resource-media.mjs); never committed
-apps/activity/public/resource-media
+# Plan 019 R2 ignored apps/activity/public/resource-media (module pictures for internal testing only). Plan 019 AM1
+# (2026-12-11; the owner cleared the module's pictures, 2026-12-08) commits the files the resource tables name, with
+# SOURCES.md, so the folder is no longer ignored (docs/completion/019-AM1.md).
 dist
 test-results
 playwright-report
