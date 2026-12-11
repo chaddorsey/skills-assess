@@ -32,6 +32,7 @@
 // wildfire's thinking box does, in the same `attachment` entries. Without `attach=1` the box is exactly as before.
 import type { FloodThinkingFact, StarterWording } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
+import { testFromIdsOf } from "../evidence/claims";
 import { floodThinkingFact } from "../sims/flooding-model/facts/thinking";
 import type { FeatureContext } from "../main";
 import { floodFactsOn } from "./flood-facts";
@@ -127,6 +128,8 @@ export function mountFloodWords(
         bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
         debug: ctx.debug,
         ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
+        // Plan 029, Part C, unit C-U2: "Test this" reads the curriculum's own statements (flood: TEST_FROM_IDS itself).
+        testFromIds: testFromIdsOf(curriculum?.statements),
       });
     }
   }
