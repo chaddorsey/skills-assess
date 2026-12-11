@@ -53,6 +53,8 @@ const ICONS: { readonly [name: string]: readonly string[] } = {
   evidence: ["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z", "M15.5 15.5L20 20"],
   claims: ["M4 5h16v11H10l-4 4v-4H4z", "M8 9h8", "M8 12.5h5"],
   attached: ["M8 12.5l5.5-5.5a3 3 0 0 1 4.2 4.2l-7 7a4.6 4.6 0 0 1-6.5-6.5l6.3-6.3"],
+  // Plan 025, unit RD1: the storyboard figure (two pages side by side).
+  storyboard: ["M3 6h8v12H3z", "M13 6h8v12h-8z", "M5 10h4", "M15 10h4"],
   strongest: ["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"],
   growing: ["M4 17l5-5 4 3 7-8", "M15 7h5v5"],
   steady: ["M4 12h16", "M16 8l4 4-4 4"],

@@ -157,7 +157,7 @@ export interface Headline {
   // Said instead of the parts when there is nothing to place yet; null otherwise.
   readonly note: string | null;
 }
-export type FigureIcon = "activities" | "runs" | "evidence" | "claims" | "attached";
+export type FigureIcon = "activities" | "runs" | "evidence" | "claims" | "attached" | "storyboard";
 export interface Figure {
   readonly icon: FigureIcon;
   readonly figure: string;
@@ -677,6 +677,7 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
   const claims = entries.filter((e) => e.kind === "thinking" && e.text.trim() !== "" && e.form === "claim").length;
   const attached = entries.filter((e) => e.kind === "attachment" && e.op === "attach").length;
   const nUnits = units.list.length;
+  const sbPages = v.storyboard.boards.reduce((n, b) => n + b.counts.pages, 0);
   const headline: Headline = {
     activities: nUnits,
     placed: levelled.length,
@@ -691,6 +692,8 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
     { icon: "evidence", figure: String(evidenceIds.size), label: evidenceIds.size === 1 ? "piece of evidence" : "pieces of evidence" },
     ...(claims > 0 ? [{ icon: "claims" as const, figure: String(claims), label: claims === 1 ? "claim written" : "claims written" }] : []),
     ...(attached > 0 ? [{ icon: "attached" as const, figure: String(attached), label: attached === 1 ? "result attached to an idea" : "results attached to ideas" }] : []),
+    // Plan 025, unit RD1 (round 6, SBR-dash): the storyboard's pages, when the student built one (DRAFT words).
+    ...(sbPages > 0 ? [{ icon: "storyboard" as const, figure: String(sbPages), label: sbPages === 1 ? "storyboard page made" : "storyboard pages made" }] : []),
   ];
   return {
     sim: v.sim,
