@@ -398,4 +398,26 @@ describe("with every row: the card and the nudges share a run's budget (one card
     expect(w.delivered().map((d) => d[0])).toEqual(["R-er-revisit"]);
     expect(w.posed).toEqual([]);
   });
+  it("a3p1, nothing planted (the browser spec's suggest case): the card poses ST-E-010, then after a Reset ST-E-012; after both answers and a Reset, an empty run raises the suggestion", () => {
+    const w = world("a3p1", ER_SITUATION_ROWS);
+    const empty: Counts = {};
+    const reset = () => w.ev("ModelReset", { tick: 1, phase: "running", state: { model: "field-one-plant-one-sunlight", date: 0, season: null, running: false, counts: empty, settings: {} } });
+    w.start(empty);
+    w.pause(empty);
+    w.quiet();
+    expect(w.posed).toEqual(["ST-E-010"]);
+    w.answer("ST-E-010");
+    reset();
+    w.start(empty);
+    w.pause(empty);
+    w.quiet();
+    expect(w.posed).toEqual(["ST-E-010", "ST-E-012"]);
+    w.answer("ST-E-012");
+    reset();
+    w.start(empty);
+    w.pause(empty);
+    w.quiet();
+    expect(w.delivered().filter((d) => d[0] === "R-er-suggest")).toEqual([["R-er-suggest", "ST-E-012"]]);
+  });
 });
+
