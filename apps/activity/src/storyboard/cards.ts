@@ -29,6 +29,7 @@ import type {
   ViewId,
 } from "./types";
 import { injectCardStyle } from "./card-style";
+import { momentOfView } from "./moments";
 
 export const CARD_WORDS: StoryWords = {
   "W-SB-create-card": "Create Card",
@@ -256,6 +257,20 @@ export function drawingsOf(b: ArtifactBlock): Readonly<Record<ViewId, readonly S
   return out;
 }
 
+// Plan 025 round 5, SB-moment-pic (unit SB-G; the owner: "Make the slider switch the picture to the nearest captured
+// moment"): the run's captured moment picture (`picture:moment:<step>`) nearest to `at`, ties to the earlier one; null
+// when the run has none.
+export function nearestMomentView(views: readonly { readonly id: ViewId }[], at: number): ViewId | null {
+  let best: { id: ViewId; step: number; d: number } | null = null;
+  for (const v of views) {
+    const step = momentOfView(v.id);
+    if (step === null) continue;
+    const d = Math.abs(step - at);
+    if (best === null || d < best.d || (d === best.d && step < best.step)) best = { id: v.id, step, d };
+  }
+  return best?.id ?? null;
+}
+
 // ---- the artifact view card (SB-D10) --------------------------------------------------------------------------------
 
 function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HTMLElement {
@@ -264,8 +279,10 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
   const card = el(doc, "article", { class: "sbc sbc-art", "data-card": "artifact", "data-item": run.item, "data-testid": "sbc-artifact" });
   let cur = block;
   let session: { destroy(): void } | null = null;
-  // The view layers of the slots drawn now, so a moment change redraws the views in place (Amendment 1).
-  let layers: { layer: HTMLElement; view: RunView }[] = [];
+  // The slots drawn now, so a moment change redraws the views in place (Amendment 1) and moves a moment-picture slot
+  // to the nearest captured moment (round 5, SB-moment-pic) without rebuilding the slider being dragged.
+  interface LiveSlot { readonly i: number; readonly host: HTMLElement; readonly layer: HTMLElement; readonly pick: HTMLSelectElement; view: RunView | undefined; overlay: SVGSVGElement | null }
+  let live: LiveSlot[] = [];
   let momentShown: HTMLElement[] = [];
   let pending: ReturnType<typeof setTimeout> | null = null;
   const momentOf = (b: ArtifactBlock): number | null => (b.moment === undefined || b.moment === null ? null : b.moment);
@@ -306,14 +323,14 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     host.style.position = "relative";
     const layer = el(doc, "div", { class: "sbc-view-layer" });
     host.append(layer);
-    if (view) {
-      view.render(layer, momentOf(cur));
-      layers.push({ layer, view });
-    }
-    ctx.drawShapes(host, shapesOf(cur, viewId));
+    if (view) view.render(layer, momentOf(cur));
+    const overlay = ctx.drawShapes(host, shapesOf(cur, viewId)) ?? null;
+    live.push({ i, host, layer, pick, view, overlay });
 
     pencil.addEventListener("click", () => {
       if (session) return;
+      // The view the slot shows NOW (the slider may have moved a moment-picture slot since it was drawn).
+      const viewId = cur.views[i]!;
       setAnnotating(true, host);
       const end = (): void => {
         const s = session;
@@ -357,13 +374,40 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     });
   };
 
+  // Round 5, SB-moment-pic: a slot showing a captured moment picture shows the one nearest the slider's moment; its
+  // view id changes with it (so it persists, and that picture's own drawing shows: Amendment 2). With "Whole run"
+  // (m null) it keeps the picture it has; a slot on any other view (a graph, the picture at the peak or the end) keeps it.
+  const followMoment = (m: number | null): void => {
+    if (m === null) return;
+    const near = nearestMomentView(run.views, m);
+    if (near === null) return;
+    let views = cur.views;
+    for (const s of live) {
+      const id = views[s.i]!;
+      if (momentOfView(id) === null || id === near) continue;
+      views = views.map((v, k) => (k === s.i ? near : v)) as unknown as ArtifactBlock["views"];
+    }
+    if (views === cur.views) return;
+    cur = withViews(cur, views);
+    for (const s of live) {
+      const id = cur.views[s.i]!;
+      if (s.host.dataset.view === id) continue;
+      s.view = run.views.find((v) => v.id === id);
+      s.host.dataset.view = id;
+      s.pick.value = id;
+      s.overlay?.remove();
+      s.overlay = ctx.drawShapes(s.host, shapesOf(cur, id)) ?? null;
+    }
+  };
+
   // A moment from the slider: the views redraw in place at once; the block is updated after the drag settles.
   const setMoment = (m: number | null, settle: boolean): void => {
     cur = { ...cur, moment: m };
     card.dataset.moment = m === null ? "whole" : String(m);
-    for (const { layer, view } of layers) {
+    followMoment(m);
+    for (const { layer, view } of live) {
       layer.replaceChildren();
-      view.render(layer, m);
+      view?.render(layer, m);
     }
     for (const e of momentShown) {
       e.textContent = momentLabel(m);
@@ -406,7 +450,7 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
   };
 
   const draw = (): void => {
-    layers = [];
+    live = [];
     momentShown = [];
     card.dataset.moment = momentOf(cur) === null ? "whole" : String(momentOf(cur));
     const dual = cur.views.length === 2;

@@ -4,7 +4,7 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ArtifactBlock, CardBlock, CardContext, ClaimBlock, RunBlock, Shape } from "./types";
-import { CARD_WORDS, drawingsOf, renderCard, renderDrawerItem } from "./cards";
+import { CARD_WORDS, drawingsOf, nearestMomentView, renderCard, renderDrawerItem } from "./cards";
 import { CARD_STYLE_ID } from "./card-style";
 import { fakeSources, type FakeSources } from "./fake-sources";
 
@@ -319,6 +319,80 @@ describe("artifact view card (SB-D10)", () => {
     const sources = { ...h.sources, run: (item: string) => (item === "item-1" ? { ...run, timeline: undefined } : h.sources.run(item)) };
     const card = renderCard(dual, { ...h.ctx, sources });
     expect(card.querySelector(".sbc-moment")).toBeNull();
+  });
+});
+
+// Plan 025 round 5, SB-moment-pic (unit SB-G): the slider moves a moment-picture slot to the nearest captured moment.
+describe("SB-moment-pic: the slider and a captured moment picture", () => {
+  const pic = (step: number) => ({ id: `picture:moment:${step}`, label: `Hour ${step}`, render: (host: HTMLElement) => { const d = host.ownerDocument.createElement("div"); d.dataset.fake = `picture:moment:${step}`; host.append(d); } });
+  const withMoments = (h: Harness, steps: number[]): CardContext => {
+    const run = h.sources.run("item-1")!;
+    const sources = { ...h.sources, run: (item: string) => (item === "item-1" ? { ...run, views: [...run.views, ...steps.map(pic)] } : h.sources.run(item)) };
+    return { ...h.ctx, sources };
+  };
+  const momentCard: ArtifactBlock = { id: "m1", kind: "artifact", item: "item-1", views: ["picture:moment:10", "graph:area"], flipped: false, annotations: [[], []], drawings: {}, moment: 10 };
+  const slide = (card: HTMLElement, v: number, settle = true): void => {
+    const range = card.querySelector<HTMLInputElement>('[data-action="moment"]')!;
+    range.value = String(v);
+    range.dispatchEvent(new Event(settle ? "change" : "input"));
+  };
+
+  it("nearestMomentView: the nearest captured moment, ties to the earlier, null with none", () => {
+    const views = [{ id: "graph:area" }, { id: "picture:moment:10" }, { id: "picture:moment:30" }, { id: "picture:peak" }];
+    expect(nearestMomentView(views, 0)).toBe("picture:moment:10");
+    expect(nearestMomentView(views, 19)).toBe("picture:moment:10");
+    expect(nearestMomentView(views, 20)).toBe("picture:moment:10");
+    expect(nearestMomentView(views, 21)).toBe("picture:moment:30");
+    expect(nearestMomentView(views, 99)).toBe("picture:moment:30");
+    expect(nearestMomentView([{ id: "graph:area" }, { id: "picture:peak" }], 5)).toBeNull();
+  });
+
+  it("the slot shows the nearest moment's picture; block.views[i] becomes its view id; the picker shows its hour", () => {
+    const h = harness();
+    const card = renderCard(momentCard, withMoments(h, [10, 30, 60]));
+    document.body.append(card);
+    const host = card.querySelector<HTMLElement>('.sbc-front [data-slot="0"] .sbc-slot-view')!;
+    slide(card, 28);
+    expect(host.dataset.view).toBe("picture:moment:30");
+    expect(host.querySelector('[data-fake="picture:moment:30"]')).not.toBeNull();
+    expect(host.querySelector('[data-fake="picture:moment:10"]')).toBeNull();
+    const pick = card.querySelector<HTMLSelectElement>('.sbc-front [data-slot="0"] select')!;
+    expect(pick.value).toBe("picture:moment:30");
+    expect(pick.selectedOptions[0]!.textContent).toBe("Hour 30");
+    expect(card.querySelector(".sbc-moment-label")!.textContent).toBe("Hour 28");
+    expect(h.update).toHaveBeenLastCalledWith({ ...momentCard, views: ["picture:moment:30", "graph:area"], moment: 28 });
+    // The graph slot keeps its view (and marks the moment).
+    expect(card.querySelector('.sbc-front [data-slot="1"] [data-fake="graph:area"]')!.getAttribute("data-at")).toBe("28");
+    // A tie goes to the earlier picture.
+    slide(card, 45);
+    expect(host.dataset.view).toBe("picture:moment:30");
+  });
+
+  it("each moment picture shows its own drawing (Amendment 2), and the pencil then edits the picture shown", () => {
+    const h = harness();
+    const shape: Shape = { id: "s", tool: "rect", points: [[0, 0], [1, 1]], color: "#c00" };
+    const card = renderCard({ ...momentCard, drawings: { "picture:moment:30": [shape] } }, withMoments(h, [10, 30]));
+    document.body.append(card);
+    slide(card, 31);
+    expect(h.drawShapes).toHaveBeenLastCalledWith(expect.anything(), [shape]);
+    btn(card, "draw").click();
+    expect(h.annotate.mock.calls[0]![1]).toEqual([shape]);
+    h.saves[0]!.save([]);
+    expect(h.update).toHaveBeenLastCalledWith(expect.objectContaining({ views: ["picture:moment:30", "graph:area"], drawings: { "picture:moment:30": [] } }));
+  });
+
+  it("with Whole run the slot keeps its picture; a slot on the picture at the peak is unchanged", () => {
+    const h = harness();
+    const ctx = withMoments(h, [10, 30]);
+    const card = renderCard({ ...momentCard, moment: 30, views: ["picture:moment:30", "graph:area"] }, ctx);
+    document.body.append(card);
+    btn(card, "moment-whole").click();
+    expect(card.querySelector<HTMLElement>('.sbc-front [data-slot="0"] .sbc-slot-view')!.dataset.view).toBe("picture:moment:30");
+    expect(h.update).toHaveBeenLastCalledWith(expect.objectContaining({ views: ["picture:moment:30", "graph:area"], moment: null }));
+    const peak = renderCard({ ...momentCard, views: ["picture:peak", "graph:area"] }, ctx);
+    document.body.append(peak);
+    slide(peak, 30);
+    expect(peak.querySelector<HTMLElement>('.sbc-front [data-slot="0"] .sbc-slot-view')!.dataset.view).toBe("picture:peak");
   });
 });
 
