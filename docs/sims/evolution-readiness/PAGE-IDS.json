@@ -78,6 +78,7 @@
   "apps/activity/src/curricula/evolution-readiness/resources.test.ts",
   "apps/activity/src/curricula/evolution-readiness/resources.ts",
   "apps/activity/src/curricula/evolution-readiness/sign-fit.test.ts",
+  "apps/activity/src/curricula/evolution-readiness/sign-off.test.ts",
   "apps/activity/src/curricula/evolution-readiness/situations.ts",
   "apps/activity/src/curricula/evolution-readiness/stop-point.test.ts",
   "apps/activity/src/curricula/evolution-readiness/streams.test.ts",

@@ -1,0 +1,168 @@
+{
+ "sections": [
+  {
+   "id": "concord-wordings",
+   "title": "Three statement wordings set by your ruling that the Concord curriculum takes precedence",
+   "what": "You ruled (plan 028 sections 8a and 8e) that the real curriculum wins where it speaks. Two statements now use the real curriculum's words for the grass (short, medium, tall); they are applied and approved under that ruling. The third, ST-E-010, was to follow the real page too, but the real wording is false in the model, so your own edit was applied instead. Each is shown so you can see the result; nothing here waits on you unless you disagree.",
+   "rows": [
+    {
+     "id": "ST-E-038",
+     "text": "In the model, a short grass plant changes into tall grass when the water in the ground changes.",
+     "context": "Your edit on the page: \"In the model, a grass plant changes its roots when the water in the ground changes.\" The real texts say short, medium and tall grass and never grass roots (the Guide to the Virtual Ecosystem: \"three variations of grass: Short, Medium, and Tall\"). Applied in unit RC's wording by your ruling. A misconception: false in the model (no grass plant changes its roots; the mix of grass changes because short and medium grass die where it is dry). Its claim record still describes it as \"a grass plant changes its roots\" in teacher words; the meaning is the same misconception.",
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-040",
+     "text": "When the water comes back, short and medium grass grow below the dam again.",
+     "context": "You approved \"When the water comes back, grass with small roots grows below the dam again.\" Applied in unit RC's wording by your ruling (Teacher Edition te:E:5926: \"The area below the dam was no longer too dry to support the medium and short grass.\"). True in the model by its rules (roots 1 and 2 lose survival as the water falls). The charts label the grass Small, Medium and Big, so a student reading a chart sees \"Small\", not \"short\".",
+     "flag": "The charts say Small/Medium/Big; the statement says short and medium.",
+     "recommend": "approve"
+    },
+    {
+     "id": "ST-E-010",
+     "text": "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop.",
+     "context": "Your edit, applied as you wrote it. The plan asked for the real page's wording instead. The real sentence (docs/pedagogy/evolution-readiness/PAGES.md, A2P3 \"Mystery plant life cycle\", page id 106703): \"The Mystery Plants are annual plants. When the Mystery Plants are planted in the best place for them, they grow and produce a flower. The flower drops seeds, and the parent plant dies, before the winter. Offspring plants grow during the following season.\" The wording drafted from it, \"The plants in this field die before winter. Their kind lives on through the seeds they drop.\", is false in the model: the field ends a plant's protection in fall and halves its health at every step of winter (vendor.js lines 35963-35966, \"this.set('health', health * 0.5);\"; sunlight-field.coffee lines 52-54), and the model itself says \"Winter has come and snow has fallen. All your plants have died.\" when winter comes. So the plants die in winter, not before it, and on the 5-step winter page about 3 in 100 live through each winter (the agent review). Your edit matches the model.",
+     "flag": "Kept your edit, not the real page's wording, because \"before winter\" is false in the model.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "st-e-051",
+   "title": "PROP-E-R1 entered as statement ST-E-051",
+   "what": "You answered yes to entering PROP-E-R1 as a statement and edited its words. It is now ST-E-051, in your words, approved, and triad TR-E-07 uses it as its rival sign, so that triad can be posed. Entering it needed teacher-side records that you have not seen; they are listed here.",
+   "rows": [
+    {
+     "id": "ST-E-051",
+     "text": "The plants in this field live through the winter and make flowers again the next year.",
+     "context": "Your words. Page a2p2. False in the model (it denies ST-E-010). Recorded in docs/pedagogy/review/evo-statements-additions-2026-12-10.md.",
+     "recommend": "approve"
+    },
+    {
+     "id": "MC-E-plants-come-back",
+     "text": "A plant that is gone in winter is the same plant that comes back and flowers the next year (our wording)",
+     "context": "A new misconception node, needed because a false statement stands on a misconception. Inferred from the wrong answer the real page A2P3 offers (\"The parent plant dies and it grows back in the spring.\"). Competes with K-LP-E-C5. Teacher-side; no student reads it.",
+     "flag": "New, drafted by unit AP.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CL-ST-E-051",
+     "text": "The plants of one year live through the winter and flower again the next year (the misconception). (FALSE in the model)",
+     "context": "Its claim record, with ST-E-010's three quotations of the model rules; claim kind mechanism; revealed by the same run through a winter (reveal entry ST-E-051, on a2p2). Not marked reviewed by you.",
+     "flag": "New, drafted by unit AP.",
+     "recommend": "approve"
+    },
+    {
+     "id": "TR-E-07",
+     "text": "target: ST-E-010 | against: ST-E-051 | beside: ST-E-011",
+     "context": "You approved TR-E-07. Its rival sign was the proposal PROP-E-R1; it is now the statement ST-E-051, refuted by one field run through a winter.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "changed-since-approval",
+   "title": "Rows whose text or meaning changed after you approved them (left proposed)",
+   "what": "You approved these on 2026-12-10, but later units changed them. Unit AP approves only rows whose text is the one you saw, so each stays proposed until you look again.",
+   "rows": [
+    {
+     "id": "GAP-E-02",
+     "text": "Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).",
+     "context": "What you approved on 2026-12-10: \"Learning points whose statements are all about entries, so no claim record stands on them.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).\". The gap now also lists the nine new learning points that have no statement yet.",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "SW-E-036",
+     "text": "A rabbit eats grass of its own size and leaves the rest.",
+     "context": "How ST-E-036 reads on a sibling's sign. You edited ST-E-036 to \"In this model, each rabbit eats only the grass that matches its size.\", and this sign wording restates the OLD wording. It is no longer used: ST-E-036's new wording fits the signs as it is (it begins with a letter the sign check can measure).",
+     "flag": "Its statement changed; recommend withdrawing it.",
+     "recommend": "reject"
+    },
+    {
+     "id": "LP-E-C5",
+     "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+     "context": "What you approved on 2026-12-10: \"Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.\".",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C6",
+     "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+     "context": "What you approved on 2026-12-10: \"Young are mostly like their parents.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.\".",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C9",
+     "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+     "context": "What you approved on 2026-12-10: \"Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.\".",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C11",
+     "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+     "context": "What you approved on 2026-12-10: \"An animal that cannot find enough food dies, and more animals eating the same food leave less for each.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"Animals that need the same food compete for it, and when the food is limited, not all of them survive.\".",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C14",
+     "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+     "context": "What you approved on 2026-12-10: \"An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.\".",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-R1",
+     "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+     "context": "What you approved on 2026-12-10: \"A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction.\". Today's text (unit RC's rebuild on the real curriculum, swapped in by unit SQ): \"Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.\". Same id, a new meaning: ST-E-006, ST-E-003 and ST-E-050 still point at it.",
+     "flag": "Changed since you approved it; left proposed.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LESSON-pages",
+     "text": "Accept the lesson file's 21 page entries (each page's inquiry type and reason, learning points and background).",
+     "context": "The words are the same, but all 21 page entries were rebuilt by unit RC on the real pages (unit SQ part 4).",
+     "flag": "Content changed; left proposed.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "cannot-apply",
+   "title": "Two answers that could not be applied as data (the claims map stays a draft until they are settled)",
+   "what": "Because of these two rows the `claims` member stays behind drafts=1, so the claims chooser and the affordance tours are still hidden from students.",
+   "rows": [
+    {
+     "id": "CL-ST-E-021",
+     "text": "Plants last when the mountains rise slowly and die out when they rise fast. (TRUE in the model)",
+     "context": "Your edit: \"reveal-evo.json ST-E-021: comparison \"runs\", minimumRuns 2 (one run with the mountains raised slowly, one fast); minimumRunsReason says so.\" A comparison of runs must name a setting that differs between them, and nothing the model records says how fast the mountains rose (the setting `mountain-height` is the last height chosen). Entering your edit needs a new reader that tells a slow rise from a fast one.",
+     "flag": "Needs new work: a \"how fast the mountains rose\" reader.",
+     "recommend": "approve"
+    },
+    {
+     "id": "DE-E-15",
+     "text": "ST-E-030 comes after ST-E-031 (order-only).",
+     "context": "Your answer: \"Curriculum resources found -- use those instead.\" The real pages show ST-E-030 (eaten grass is gone, a6p2) before ST-E-031 (more rabbits, less grass each, a6p4), so following the real curriculum means reversing or dropping this edge. Recommended: drop it (it is order-only and runs backwards against the pages).",
+     "flag": "Your answer is an instruction; say reverse or drop.",
+     "recommend": "reject"
+    }
+   ]
+  },
+  {
+   "id": "a10p8-call",
+   "title": "One structure call made under your delegation",
+   "what": "You said \"Do what's best.\" This call is the orchestrator's, applied by unit AP; it is easy to reverse.",
+   "rows": [
+    {
+     "id": "a10p8-ordered",
+     "text": "Page a10p8 \"The fox experiment\" is an ordered page with activity 10's question; only a10p9 \"Your own experiment\" is an open page.",
+     "context": "The real page A10P8 sets a fixed challenge: \"Your challenge: Determine if both hawks and foxes can survive in the field together.\" (docs/pedagogy/evolution-readiness/PAGES.md). So \"Next page\" now goes a10p5 to a10p8, the question band on a10p8 shows \"How can changes in an ecosystem cause plants and animals to evolve?\", and the write-or-choose question controls appear on a10p9 only.",
+     "recommend": "approve"
+    }
+   ]
+  }
+ ]
+}
