@@ -916,14 +916,17 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   // Unit SB-G after the merge with SB-R and SB-W (named edit; was 57 rows and only W-SB-replay-goto a draft): five
   // more drafts, SB-R's W-SB-too-large and SB-W's four wildfire words.
   // Plan 025, round 6, unit SB-H (named edit; was 62): one more row, the draft W-SB-wf-stopped.
-  assert.equal(d.storyboard.length, 63);
+  // Plan 028, unit SB (named edit; was 63): two DRAFT rows for Evolution Readiness's storyboard views
+  // (docs/completion/028-SB.md), W-SB-view-graphs and W-SB-er-moment-unit.
+  assert.equal(d.storyboard.length, 65);
   const drafts = d.storyboard.filter((r) => r.status === 'draft').map((r) => r.id);
   // Plan 025, round 6, unit SB-H (named edit; was the six drafts W-SB-replay-goto, W-SB-too-large, W-SB-wf-fastest,
   // -hours, -length, -sparks): those six are approved as drafted (round 6, "Words: approved as drafted"); none is a
   // draft now. The one draft is SB-H's new W-SB-wf-stopped "stopped growing" (round 6, WF-peak).
   // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)", unit SB-I (named edit; was ['W-SB-wf-stopped']):
   // "go with B for wildfire and approve 1&2.", item 1 approves W-SB-wf-stopped as drafted. No storyboard draft is left.
-  assert.deepEqual(drafts, []);
+  // Plan 028, unit SB (named edit; was []): the two Evolution Readiness drafts, for the owner (028-SB-rows.json).
+  assert.deepEqual(drafts, ['W-SB-view-graphs', 'W-SB-er-moment-unit']);
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').text, 'stopped growing');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').status, 'approved');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-fastest').status, 'approved');

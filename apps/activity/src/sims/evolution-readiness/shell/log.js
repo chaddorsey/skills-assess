@@ -53,6 +53,14 @@
 // reading is taken when `environment-stop` is dispatched, which `reset` does first, before any agent is removed.
 // Additive: with no `options.getState` (shell/log.test.ts's older cases) no event carries `state`. Nothing per step.
 //
+// Plan 028, unit SB (docs/completion/028-SB.md; the storyboard's views for Evolution Readiness, docs/handoff/
+// 025-storyboard-for-evolution-readiness.md): a graph history. `ModelStopped` and `ModelReset` data also carry `graph`,
+// what the page's charts (charts.js, `window.hazbotGraph.get()`) held at each whole second of model time since the
+// episode began (`graphHistory` below; reset with the episode), so a saved run's storyboard card can draw each chart
+// at any moment of the run. A reset's is read on entry to the library's reset, with its `state`. Additive: with no
+// `options.getGraph` no event carries `graph`; a page with no chart gives none. Read-only: nothing it does touches
+// the model, its random draws or its hashes.
+//
 // `create(options)` makes a logger without installing it, for shell/log.test.ts (jsdom, synthetic
 // events: `acceptSynthetic: true` lets an untrusted event that is not inside another stand for a
 // trusted press). `options.getTick () -> number` gives the tick (0 without it); `install` reads
@@ -156,6 +164,9 @@
     // Plan 025 (BG3), unit RP8: the state reading, or null (no `state` field) without the option.
     var getState = typeof options.getState === "function" ? options.getState : null;
     var resetState = null;
+    // Plan 028, unit SB: the graph history, or null (no `graph` field) without the option.
+    var getGraph = typeof options.getGraph === "function" ? options.getGraph : null;
+    var resetGraph = null;
 
     var running = false;
     var press = null;
@@ -200,8 +211,32 @@
       return out;
     }
 
+    // Plan 028, unit SB: `data` with `graph` added when there is a history (never throws: a failed read adds nothing).
+    function withGraph(data, graph) {
+      if (graph === undefined) {
+        if (!getGraph) return data;
+        try {
+          graph = getGraph();
+        } catch (e) {
+          graph = null;
+        }
+      }
+      if (graph === null || graph === undefined || typeof graph !== "object") return data;
+      var out = {};
+      Object.keys(data).forEach(function (k) { out[k] = data[k]; });
+      out.graph = graph;
+      return out;
+    }
+
     // Called by the reset wrapper (install) on entry to Environment.prototype.reset, before the field is cleared.
     function readBeforeReset() {
+      if (getGraph) {
+        try {
+          resetGraph = getGraph();
+        } catch (e) {
+          resetGraph = null;
+        }
+      }
       if (!getState) return;
       try {
         resetState = getState();
@@ -399,7 +434,7 @@
     function onStop() {
       if (!running) return;
       running = false;
-      log("ModelStopped", withState({ by: press ? "student" : "model" }), { tick: tickNow(), phase: "running" });
+      log("ModelStopped", withGraph(withState({ by: press ? "student" : "model" })), { tick: tickNow(), phase: "running" });
     }
 
     // Capture on `window`: before any listener on `document` (run.js's, which zeroes the tick) sees the reset.
@@ -413,11 +448,15 @@
       // Plan 025 (BG3): the reading taken on entry to the library's reset (null: none, no `state`).
       var state = resetState;
       resetState = null;
+      // Plan 028, unit SB: the graph history taken with it (null: none, no `graph`).
+      var graph = resetGraph;
+      resetGraph = null;
       running = false;
       started = false;
       carrying = null;
       afterDrop = false;
-      log("ModelReset", getState ? withState({}, state) : {}, stamp);
+      var resetData = getState ? withState({}, state) : {};
+      log("ModelReset", getGraph ? withGraph(resetData, graph) : resetData, stamp);
     }
 
     function onAdded(e) {
@@ -486,6 +525,85 @@
     return { attach: attach, detach: detach, loaded: loaded, whenLoaded: whenLoaded, beforeReset: readBeforeReset };
   }
 
+  // ---- Plan 028, unit SB: the graph history ------------------------------------------------------------------------
+  //
+  // `graphHistory(read)`: `read()` gives the charts as charts.js's hook does (`er-charts/1`: {charts: [{id, kind,
+  // region, title, xTitle, yTitle, axis, categories, series: [{name, label, token, values, bars}]}]}) or null.
+  // `sample(tick)` after each completed step takes one sample per whole second of model time (the second of tick t is
+  // floor(t * 54.5 / 1000), run-record.ts ER_MS_PER_TICK; tick 1 is second 0): per chart, per series, a line's latest
+  // finite value (null when none) or a bar chart's row values. `reset()` empties it (a new episode). `read()` gives
+  //   {format: "er-graph-history/1", charts: [{id, kind, region, title, xTitle, yTitle, categories,
+  //    series: [{name, label, token, bars}]}], samples: [[second, [[value per series] per chart]], ...]}
+  // or null before the first sample. The chart descriptions are the latest sample's. Past MAX_SAMPLES samples, every
+  // other one is dropped (the stride doubles), so a long episode stays small; a reader takes the latest sample at or
+  // before a second.
+  var MS_PER_TICK_X10 = 545;
+  var MAX_SAMPLES = 400;
+  function secondOfTick(tick) {
+    return Math.floor((tick * MS_PER_TICK_X10) / 10000);
+  }
+  function graphHistory(read) {
+    var charts = null;
+    var samples = [];
+    var stride = 1;
+    var last = -1;
+    function lastFinite(values) {
+      for (var i = values.length - 1; i >= 0; i--) if (typeof values[i] === "number" && isFinite(values[i])) return values[i];
+      return null;
+    }
+    function num(v) {
+      return typeof v === "number" && isFinite(v) ? v : null;
+    }
+    return {
+      reset: function () {
+        charts = null;
+        samples = [];
+        stride = 1;
+        last = -1;
+      },
+      sample: function (tick) {
+        var s = secondOfTick(tick);
+        if (s === last || s % stride !== 0) return;
+        var snap = null;
+        try {
+          snap = read();
+        } catch (e) {
+          snap = null;
+        }
+        if (!snap || !Array.isArray(snap.charts) || snap.charts.length === 0) return;
+        last = s;
+        charts = snap.charts.map(function (c) {
+          return {
+            id: String(c.id),
+            kind: c.kind === "line" ? "line" : "bars",
+            region: c.region === "top" || c.region === "bottom" ? c.region : null,
+            title: typeof c.title === "string" ? c.title : "",
+            xTitle: typeof c.xTitle === "string" ? c.xTitle : "",
+            yTitle: typeof c.yTitle === "string" ? c.yTitle : "",
+            categories: Array.isArray(c.categories) ? c.categories.map(String) : [],
+            series: (Array.isArray(c.series) ? c.series : []).map(function (x) {
+              return { name: String(x.name), label: typeof x.label === "string" ? x.label : "", token: typeof x.token === "string" ? x.token : null, bars: Array.isArray(x.bars) ? JSON.parse(JSON.stringify(x.bars)) : null };
+            })
+          };
+        });
+        samples.push([s, snap.charts.map(function (c) {
+          return (Array.isArray(c.series) ? c.series : []).map(function (x) {
+            var values = Array.isArray(x.values) ? x.values : [];
+            return c.kind === "line" ? lastFinite(values) : values.map(num);
+          });
+        })]);
+        if (samples.length > MAX_SAMPLES) {
+          stride *= 2;
+          samples = samples.filter(function (x) { return x[0] % stride === 0; });
+        }
+      },
+      read: function () {
+        if (charts === null) return null;
+        return JSON.parse(JSON.stringify({ format: "er-graph-history/1", charts: charts, samples: samples }));
+      }
+    };
+  }
+
   // The page's logger: only on a page whose model is known (the shell wrote the library), through the
   // library's iframe-phone endpoint.
   function install(win) {
@@ -494,6 +612,14 @@
     // Plan 025, unit RP3: a replay instance (`replayMode=true`) posts nothing.
     if (shell.replayMode) return null;
     var endpoint = win.iframePhone.getIFrameEndpoint();
+    // Plan 028, unit SB: the graph history, sampled after each counted step (run.js `onStep`) and emptied at a reset
+    // (as run.js zeroes its tick). Only where run.js installed its hook and charts.js its reader.
+    var run = win.ErRun && win.ErRun.run;
+    var history = run && typeof run.onStep === "function" ? graphHistory(function () { return win.hazbotGraph && typeof win.hazbotGraph.get === "function" ? win.hazbotGraph.get() : null; }) : null;
+    if (history) {
+      run.onStep(history.sample);
+      win.document.addEventListener("environment-reset", history.reset, false);
+    }
     var logger = create({
       window: win,
       model: shell.model,
@@ -501,6 +627,8 @@
       getTick: function () { return win.hazbotRun && typeof win.hazbotRun.current === "function" ? win.hazbotRun.current().tick : 0; },
       // Plan 025 (BG3), unit RP8: the state reading at a start, a stop and (taken on entry to the library's reset) a reset.
       getState: function () { return win.hazbotRun && typeof win.hazbotRun.modelState === "function" ? win.hazbotRun.modelState() : null; },
+      // Plan 028, unit SB: the graph history (below), when the page has the state hook's step listeners.
+      getGraph: history ? history.read : undefined,
       post: function (action, data) { endpoint.post("log", { action: action, data: data }); }
     });
     logger.attach();
@@ -529,6 +657,6 @@
     return true;
   }
 
-  root.ErLog = { BUILD: BUILD, PIN: PIN, PATCH_COUNT: PATCH_COUNT, SHELL_VERSION: SHELL_VERSION, create: create, install: install, wrapReset: wrapReset };
+  root.ErLog = { BUILD: BUILD, PIN: PIN, PATCH_COUNT: PATCH_COUNT, SHELL_VERSION: SHELL_VERSION, create: create, install: install, wrapReset: wrapReset, graphHistory: graphHistory, secondOfTick: secondOfTick };
   if (root.document && root.ErShell) root.ErLog.logger = install(root);
 })(window);

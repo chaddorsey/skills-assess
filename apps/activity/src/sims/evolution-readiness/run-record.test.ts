@@ -33,6 +33,7 @@ import {
   erCardTitle,
   erClock,
   erPositionWords,
+  erSecondOfTick,
   erContinues,
   erDigestOf,
   erOutcomeWords,
@@ -281,12 +282,18 @@ describe("the replay query, the digest, continuation, model time, the instance's
     expect(erContinues(pieceOf(rec(45, [])), pieceOf(rec(30, [])))).toBe(false);
   });
 
-  it("K13: model time is 54.5 ms a tick, in minutes", () => {
+  // Plan 028, unit SB (named edit; was "K13: model time is 54.5 ms a tick, in minutes": t[1] = 54.5 / 60000,
+  // t[1100] = 0.999166): the member reads one model second as one hour of the shared viewer, so the storyboard's moment
+  // (features/replay.ts `hourOf`) is the model second (docs/completion/028-SB.md).
+  it("K13 and SB: model time is 54.5 ms a tick; tickMinutes reads one model second as 60 (an hour of the viewer)", () => {
     const t = erRunRecord.tickMinutes(rec(1100, []));
     expect(t).toHaveLength(1101);
     expect(t[0]).toBe(0);
-    expect(t[1]).toBeCloseTo(54.5 / 60000, 12);
-    expect(t[1100]).toBeCloseTo(0.999166, 5);
+    expect(t[1]).toBeCloseTo((54.5 / 1000) * 60, 9);
+    expect(t[1100]).toBeCloseTo((1100 * 54.5 / 1000) * 60, 6);
+    // The viewer's hour of each tick is the model second, equal to the shell's (log.js secondOfTick) for every tick.
+    for (let i = 0; i <= 1100; i++) expect(Math.floor(t[i]! / 60), String(i)).toBe(erSecondOfTick(i));
+    expect([0, 18, 19, 1100].map(erSecondOfTick)).toEqual([0, 0, 1, 59]);
   });
 
   it("sameRecord: the replay instance's own read (hazbotReplay.read) did what the record says", () => {
@@ -436,7 +443,11 @@ describe("the card's lines (BG2) and the replay view", () => {
         expect(erPositionWords(0, 0, search)).toBe("0:00 of 0:00");
         expect(erPositionWords(1.5, 10, search)).toBe("1:30 of 10:00");
       }
-      expect(erRunRecord.positionWords!(0.2, 0.55)).toBe("0:12 of 0:33");
+      // Plan 028, unit SB (named edit; was `positionWords!(0.2, 0.55)`, real minutes): the member is handed
+      // tickMinutes's values (a model second as 60), so 12 s and 33 s are 720 and 1980.
+      expect(erRunRecord.positionWords!(720, 1980)).toBe("0:12 of 0:33");
+      const t = erRunRecord.tickMinutes({ ticks: 605 } as never);
+      expect(erRunRecord.positionWords!(t[220]!, t[605]!)).toBe(erPositionWords((220 * 54.5) / 60000, (605 * 54.5) / 60000, ""));
       // Plan 028, unit AP (was: only W16-film-time not a draft): every W15 and W16 row is approved now; the curriculum's
       // other rows (W5, W6, W17: new since the owner's review) are drafts.
       // Plan 028, unit AP2 (named edit; was the nine W15 and W16 rows): round 2 approved the rest (W5, W6, W17), so no
