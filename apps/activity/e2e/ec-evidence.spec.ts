@@ -206,9 +206,12 @@ test("a10p5: set up, Start, remove hawks while running, Stop; save the moment; t
   console.log("RP8-CARD", JSON.stringify(shown));
   // BG2's lines from the BG3 readings (run-record.ts erOutcomeWords, erCardSetup; draft rows W16-stop-counts and
   // W16-start-field, shown with drafts=1 and marked).
-  expect(shown.burned).toMatch(/^At the stop: .+ \[draft\]$/);
+  // Plan 028, unit AP (named edit; was "… [draft]"): W16-stop-counts and W16-start-field are approved. NOT RUN.
+  expect(shown.burned).toMatch(/^At the stop: .+$/);
+  expect(shown.burned).not.toContain("[draft]");
   expect(shown.burned).toContain(species["add-rabbits"]);
-  expect(shown.setup[0]).toMatch(/^At the start: .+ \[draft\]$/);
+  expect(shown.setup[0]).toMatch(/^At the start: .+$/);
+  expect(shown.setup[0]).not.toContain("[draft]");
   expect(shown.setup[0]).toContain(species["add-hawks"]);
 
   // ---- 3. the statement card cites the stop point (RP7)
@@ -225,7 +228,7 @@ test("a10p5: set up, Start, remove hawks while running, Stop; save the moment; t
   console.log("RP8-STOP-POINT-LABEL", JSON.stringify(optionText));
   // Plan 026, unit S1: the shelf card of this stop is titled as the statement card labels it (was the shared "Moment
   // in run 1"): one row (W16-title-stopped), one time rule.
-  expect(optionText).toMatch(/^Run 1, stopped at \d+:\d\d \[draft\]$/);
+  expect(optionText).toMatch(/^Run 1, stopped at \d+:\d\d$/); // plan 028 AP (was "… [draft]"): W16-title-stopped approved
   expect(shown.title).toBe(optionText);
   await page.getByTestId("statement-run").selectOption(`point:${started.seq}`);
   await page.getByTestId("statement-use-run").click();

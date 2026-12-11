@@ -23,7 +23,7 @@ export const EVO_QUESTIONS: readonly CentralQuestionRow[] = [
   {"id":"CQ-E-a7","activity":"a7","text":"How does a change in the environment affect the different plants and animals living in that environment?","status":"approved","pages":["a7p3","a7p5"]},
   {"id":"CQ-E-a8","activity":"a8","text":"What does \"natural selection\" mean? How can a population shift when the environment changes?","status":"approved","pages":["a8p4","a8p6"]},
   {"id":"CQ-E-a9","activity":"a9","text":"What adaptation helps the rabbits avoid being eaten by predators?","status":"approved","pages":["a9p4","a9p5"]},
-  {"id":"CQ-E-a10","activity":"a10","text":"How can changes in an ecosystem cause plants and animals to evolve?","status":"approved","pages":["a10p5"]},
+  {"id":"CQ-E-a10","activity":"a10","text":"How can changes in an ecosystem cause plants and animals to evolve?","status":"approved","pages":["a10p5","a10p8"]},
 ];
 
 // Every non-open curriculum page -> its real activity (each in exactly one).
@@ -47,7 +47,8 @@ export const EVO_QUESTION_PAGES: Readonly<Record<string, string>> = {
   "a9p4": "a9",
   "a9p5": "a9",
   "a10p5": "a10",
+  "a10p8": "a10",
 };
 
 // The open pages: no fixed question; the student writes one (the default) or chooses one of EVO_QUESTIONS.
-export const EVO_QUESTION_OPEN_PAGES: readonly string[] = ["a10p8","a10p9"];
+export const EVO_QUESTION_OPEN_PAGES: readonly string[] = ["a10p9"];

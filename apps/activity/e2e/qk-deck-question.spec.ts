@@ -34,7 +34,9 @@ async function boot(page: Page): Promise<void> {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a1p3, drafts=1: deck er-a1 opens; while its question is proposed it ends on a slide; its key a1 names CQ-E-a1", async ({ page, networkGuard }) => {
+// Plan 028, unit AP (named edit; was "while its question is proposed it ends on a slide", status "proposed"): CQ-E-a1 is
+// approved, so the live deck ends on its question card. NOT RUN (no browser in unit AP); edited by reasoning.
+test("a1p3, drafts=1: deck er-a1 opens; its question approved, it ends on the question card; its key a1 names CQ-E-a1", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   await boot(page);
   const deck = page.locator('[data-testid="context"][data-deck="er-a1"]');
@@ -42,8 +44,8 @@ test("a1p3, drafts=1: deck er-a1 opens; while its question is proposed it ends o
   const next = deck.getByTestId("context-next");
   for (let i = 0; i < 20 && (await next.isVisible()); i++) await next.click();
   await expect(next).toBeHidden();
-  await expect(deck.locator(".context-steps > :not([hidden])")).toHaveAttribute("data-testid", "context-slide");
-  await expect(deck.getByTestId("context-question")).toHaveCount(0);
+  await expect(deck.locator(".context-steps > :not([hidden])")).toHaveAttribute("data-testid", "context-question");
+  await expect(deck.getByTestId("context-question")).toContainText(QUESTION);
   const row = await page.evaluate(async () => {
     // The dev server's own module (a string, so that tsc does not resolve the browser path).
     const at = "/src/curricula/evolution-readiness/index.ts";
@@ -52,7 +54,7 @@ test("a1p3, drafts=1: deck er-a1 opens; while its question is proposed it ends o
     const r = m.erCurriculum.questions?.rows.find((x: { activity: string }) => x.activity === deckQ);
     return { deckQ, id: r?.id ?? null, status: r?.status ?? null, text: r?.text ?? null };
   });
-  expect(row).toEqual({ deckQ: "a1", id: "CQ-E-a1", status: "proposed", text: QUESTION });
+  expect(row).toEqual({ deckQ: "a1", id: "CQ-E-a1", status: "approved", text: QUESTION });
   expect(networkGuard.violations).toEqual([]);
 });
 

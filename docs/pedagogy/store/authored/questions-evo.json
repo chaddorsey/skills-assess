@@ -187,7 +187,8 @@
    "id": "CQ-E-a10",
    "activity": "a10",
    "pages": [
-    "a10p5"
+    "a10p5",
+    "a10p8"
    ],
    "text": "How can changes in an ecosystem cause plants and animals to evolve?",
    "status": "approved",
@@ -210,7 +211,6 @@
  ],
  "open": {
   "pages": [
-   "a10p8",
    "a10p9"
   ],
   "write": true,

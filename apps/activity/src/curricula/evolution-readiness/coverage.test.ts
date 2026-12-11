@@ -150,10 +150,12 @@ describe("Evolution Readiness: the ten real central questions (plan 028 SQ)", ()
     for (const page of ER_PAGE_ORDER) {
       expect(questions.questions.filter((q) => q.pages.includes(page)).length, page).toBe(1);
     }
-    expect(ER_PAGE_ORDER.length).toBe(19); // plan 028 SQ: was 18 (plan 028 RN: was 19 before that)
-    expect(questions.questions.flatMap((q) => q.pages).length).toBe(19);
-    expect(questions.open.pages).toEqual(["a10p8", "a10p9"]);
-    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p8", "a10p9"]);
+    // Plan 028, unit AP (named edit; was 19, 19 and the open pages a10p8, a10p9): a10p8 carries CQ-E-a10.
+    expect(ER_PAGE_ORDER.length).toBe(20); // plan 028 SQ: 19; was 18 (plan 028 RN: was 19 before that)
+    expect(questions.questions.flatMap((q) => q.pages).length).toBe(20);
+    expect(questions.questions.find((q) => q.id === "CQ-E-a10")!.pages).toEqual(["a10p5", "a10p8"]);
+    expect(questions.open.pages).toEqual(["a10p9"]);
+    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p9"]);
   });
 });
 

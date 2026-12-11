@@ -336,10 +336,11 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
 });
 
 // Plan 028, unit SQ (docs/completion/028-SQ.md; was a10p5, which carries activity 10's fixed question since SQ): the
-// open page a10p8 (same events: hawks can be removed there too).
+// open page a10p8 (same events: hawks can be removed there too). Plan 028, unit AP (named edit; was a10p8, which carries
+// CQ-E-a10 since AP, the real page's fixed challenge): the open page a10p9 (the same model).
 describe("R-er-question (OQ): a run started on an open page with no question", () => {
-  it("a10p8 with the question band: says the draft words, points at nothing", () => {
-    const w = world("a10p8", NUDGES, { words: WORDS, questionBand: true });
+  it("a10p9 with the question band: says the draft words, points at nothing", () => {
+    const w = world("a10p9", NUDGES, { words: WORDS, questionBand: true });
     w.ev("OrganismsRemoved", { species: "hawks" });
     w.start(plants(1));
     w.quiet();
@@ -348,12 +349,12 @@ describe("R-er-question (OQ): a run started on an open page with no question", (
     expect(w.says()).toEqual([words("W17-question")]);
   });
   it("not raised without the band (question=1), with a question in force, or on a page that is not open; dropped when a question is set first", () => {
-    const off = world("a10p8", NUDGES);
+    const off = world("a10p9", NUDGES);
     off.ev("OrganismsRemoved", { species: "hawks" });
     off.start(plants(1));
     off.quiet();
     expect(off.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const asked = world("a10p8", NUDGES, { words: WORDS, questionBand: true });
+    const asked = world("a10p9", NUDGES, { words: WORDS, questionBand: true });
     asked.r.append({ kind: "question-set", source: "written", activity: null, text: "What if the hawks go?" } as never);
     asked.ev("OrganismsRemoved", { species: "hawks" });
     asked.start(plants(1));
@@ -363,7 +364,7 @@ describe("R-er-question (OQ): a run started on an open page with no question", (
     guided.start(plants(1));
     guided.quiet();
     expect(guided.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const later = world("a10p8", NUDGES, { words: WORDS, questionBand: true });
+    const later = world("a10p9", NUDGES, { words: WORDS, questionBand: true });
     later.ev("OrganismsRemoved", { species: "hawks" });
     later.start(plants(1));
     later.r.append({ kind: "question-set", source: "written", activity: null, text: "What if the hawks go?" } as never);

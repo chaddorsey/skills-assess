@@ -101,7 +101,7 @@ const fullEvo = () => ({
     teacherText: `Long question ${a}? Question ${a}?`, basis: 'verbatim', source: 'docs/x.md', locator: 'te:E:1',
     pages: evoMod.ER_PAGE_TABLE_FOR_TESTS.filter((r) => !r.open && `a${r.sourceActivity}` === a).map((r) => r.id),
   })),
-  open: { pages: ['a10p8', 'a10p9'] },
+  open: { pages: ['a10p9'] }, // plan 028 AP (was ['a10p8', 'a10p9']): a10p8 carries CQ-E-a10
 });
 
 test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.ts is what the generator writes (twice, identical bytes)', () => {
@@ -112,16 +112,18 @@ test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.
   assert.deepEqual(checkCommitted(), []);
 });
 
-test('CQ-E: ten proposed rows on the page table\'s real activities pass; the 19 ordered pages each in one; open is a10p8, a10p9', () => {
+// Plan 028, unit AP (named edit; was 19 ordered pages and open a10p8, a10p9): a10p8 is ordered and carries CQ-E-a10 (the
+// orchestrator's structure call: the real page A10P8 sets a fixed challenge), so 20 ordered pages and one open page.
+test('CQ-E: ten proposed rows on the page table\'s real activities pass; the 20 ordered pages each in one; open is a10p9', () => {
   const d = fullEvo();
   assert.deepEqual(evoMod.checkEvoQuestions(d), []);
   const pages = d.questions.flatMap((q) => q.pages);
-  assert.equal(pages.length, 19);
-  assert.equal(new Set(pages).size, 19);
+  assert.equal(pages.length, 20);
+  assert.equal(new Set(pages).size, 20);
   const ts = evoMod.renderEvoTs(d);
   assert.match(ts, /"CQ-E-a10"/);
   assert.doesNotMatch(ts, /Long question/); // the full real question stays in the store
-  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p8","a10p9"\]/);
+  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p9"\]/);
 });
 
 test('CQ-E: approved status, a missing activity, wrong pages, a forbidden word, approvedBy, an investigation key and missing provenance each fail', () => {

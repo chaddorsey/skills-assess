@@ -152,8 +152,9 @@ describe("K16 questions: the question feature", () => {
     expect(document.body.textContent).not.toMatch(/\[draft\]/);
   });
   it("with drafts=1, a written question on an open page is recorded and its chips start pressed from the keyword table", () => {
-    const record = newRecord("a10p8");
-    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p8", search: DRAFTS, debug: {} })!;
+    // Plan 028, unit AP (was a10p8, ordered since AP): the open page a10p9.
+    const record = newRecord("a10p9");
+    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p9", search: DRAFTS, debug: {} })!;
     expect(view.write("What happens to the rabbits if I take away the foxes?")).toBe(true);
     expect(sets(record)).toHaveLength(1);
     expect(view.status().chips).toEqual(["rabbits", "foxes", "removed"]);

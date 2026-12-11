@@ -120,7 +120,9 @@ export const ER_GRAPH_BUTTONS: { readonly [page: string]: string } = { a1p4: "ma
 // Plan 028 INT2 (the rename's twin rule; was the two old open pages): a10p9 is open too.
 // Plan 028 SQ (docs/completion/028-SQ.md; was ["a10p5", "a10p8", "a10p9"]): a10p5 carries activity 10's real central
 // question (CQ-E-a10), so it is no longer an open page; the open pages are a10p8 and a10p9.
-export const ER_QUESTION_NUDGE_PAGES: readonly string[] = ["a10p8", "a10p9"];
+// Plan 028, unit AP (was ["a10p8", "a10p9"]): a10p8 carries CQ-E-a10 now (the orchestrator's structure call, the real
+// page's fixed challenge); the one open page is a10p9.
+export const ER_QUESTION_NUDGE_PAGES: readonly string[] = ["a10p9"];
 
 // The parameters (K10 `situations.defaults`): flood's, unchanged (above).
 export const ER_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = FLOOD_SCAFFOLD_DEFAULTS;

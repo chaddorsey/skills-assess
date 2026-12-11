@@ -18,8 +18,9 @@
 // - `open`: plan 028 SQ (docs/completion/028-SQ.md; was `investigation`, one of plan 023's four invented
 //   "investigations" i1 to i4 or "open"). The central question of a page is its real activity's (`a<sourceActivity>`,
 //   docs/pedagogy/store/authored/questions-evo.json), except on an open page, where the student writes a question or
-//   chooses one: a10p8 and a10p9 (the open model super-model-foxes-open; a10p9 "Your own experiment" is the real free
-//   play page). a10p5 carries activity 10's own question.
+//   chooses one: a10p9 "Your own experiment", the real free play page. a10p5 and (plan 028 AP, the orchestrator's
+//   structure call; was open) a10p8 "The fox experiment", whose real page sets a fixed challenge, carry activity 10's
+//   own question.
 // - `confidence`: of the activity -> model mapping, as section 1.2's table gives it.
 // - The three incarnations outside the fourth-grade sequence (`dam-plants`, `hawk-rabbit-snow`, `hawk-rabbit-brown`)
 //   have no curriculum page (BG4); they stay plan 022's simulation pages.
@@ -84,7 +85,11 @@ export const ER_PAGE_TABLE = [
   { id: "a9p4", incarnation: "hawk-controllable", sourceActivity: 9, activityTitle: "Evolution: Predators and Prey", pageTitle: "Hunting for prey", open: false, provisional: true, confidence: "high" },
   { id: "a9p5", incarnation: "hawk-rabbit-evolution", sourceActivity: 9, activityTitle: "Evolution: Predators and Prey", pageTitle: "Hunting in a changing environment", open: false, provisional: true, confidence: "high" },
   { id: "a10p5", incarnation: "super-model-no-foxes", sourceActivity: 10, activityTitle: "Evolution: Experiment with Ecosystems", pageTitle: "The missing grass experiment", open: false, provisional: true, confidence: "high" },
-  { id: "a10p8", incarnation: "super-model-foxes-open", sourceActivity: 10, activityTitle: "Evolution: Experiment with Ecosystems", pageTitle: "The fox experiment", open: true, provisional: true, confidence: "high" },
+  // Plan 028, unit AP (the orchestrator's structure call under the owner's delegation of plan 028 section 8e; was
+  // `open: true`): the real page A10P8 sets a fixed challenge ("Your challenge: Determine if both hawks and foxes can
+  // survive in the field together.", docs/pedagogy/evolution-readiness/PAGES.md), so it is an ORDERED page carrying
+  // CQ-E-a10; only a10p9 "Your own experiment" is open.
+  { id: "a10p8", incarnation: "super-model-foxes-open", sourceActivity: 10, activityTitle: "Evolution: Experiment with Ecosystems", pageTitle: "The fox experiment", open: false, provisional: true, confidence: "high" },
   { id: "a10p9", incarnation: "super-model-foxes-open", sourceActivity: 10, activityTitle: "Evolution: Experiment with Ecosystems", pageTitle: "Your own experiment", open: true, provisional: true, confidence: "high" }, // copied from a10p8 by plan 028 RN; its own page records since plan 028 SQ (docs/completion/028-SQ.md, part 6)
 ] as const satisfies readonly ErPageRow[];
 
@@ -93,7 +98,7 @@ export type ErCurriculumPageId = (typeof ER_PAGE_TABLE)[number]["id"];
 // The 21 curriculum page ids, in the table's order (the paper's order of activities, then the ordinal).
 export const ER_CURRICULUM_PAGE_IDS: readonly ErCurriculumPageId[] = ER_PAGE_TABLE.map((r) => r.id);
 
-// K12, "Next page": the paper's order, the two open pages left out (plan 028 SQ: a10p8, a10p9; was a10p5 too) (flood's rule: an open page stands alone, reached by
+// K12, "Next page": the paper's order, the open page left out (plan 028 AP: a10p9; plan 028 SQ: a10p8, a10p9; was a10p5 too) (flood's rule: an open page stands alone, reached by
 // a link; plan 021 OX-D11). Plan 023 section 2.1.
 export const ER_PAGE_ORDER: readonly ErCurriculumPageId[] = ER_PAGE_TABLE.filter((r) => !r.open).map((r) => r.id);
 

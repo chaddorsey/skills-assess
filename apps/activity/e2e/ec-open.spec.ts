@@ -11,7 +11,8 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 180_000;
-const OPEN = "/?sim=evolution-readiness&page=a10p8&question=1&drafts=1";
+// Plan 028, unit AP (named edit; was page=a10p8, ordered since AP): the open page a10p9 (the same model). NOT RUN.
+const OPEN = "/?sim=evolution-readiness&page=a10p9&question=1&drafts=1";
 const QUESTION = "What happens to the rabbits if I take away the foxes?";
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
@@ -19,7 +20,7 @@ const sets = async (page: Page) => (await record(page)).filter((e) => e.kind ===
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a10p8: a written question is recorded, its chips start from the keyword table, and the confirmation records them", async ({ page, networkGuard }) => {
+test("a10p9: a written question is recorded, its chips start from the keyword table, and the confirmation records them", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   await page.goto(OPEN);
   const sim = page.frameLocator(SIM);

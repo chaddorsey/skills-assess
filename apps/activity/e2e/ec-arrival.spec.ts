@@ -18,7 +18,10 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 180_000;
 const SHOTS = new URL("../../../docs/completion/028-BR-shots/", import.meta.url);
-const OPEN = "/?sim=evolution-readiness&page=a10p8&drafts=1&context=1&question=1&nextpage=1&statements=1";
+// Plan 028, unit AP (named edit; was page=a10p8): a10p8 carries CQ-E-a10 since AP (the real page's fixed challenge); the
+// one open page is a10p9. er-a10 now ends on its approved question card, so it has 5 steps (was 4). NOT RUN (no
+// browser in unit AP); edited by reasoning.
+const OPEN = "/?sim=evolution-readiness&page=a10p9&drafts=1&context=1&question=1&nextpage=1&statements=1";
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
 async function boot(page: Page, url: string) {
@@ -28,7 +31,7 @@ async function boot(page: Page, url: string) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a10p8, a fresh record: no deck at load, the re-open control in the question band puts er-a10 up, and no Next page", async ({ page, networkGuard }) => {
+test("a10p9, a fresh record: no deck at load, the re-open control in the question band puts er-a10 up, and no Next page", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -36,14 +39,14 @@ test("a10p8, a fresh record: no deck at load, the re-open control in the questio
   const band = page.getByTestId("central-question");
   await expect(band.getByTestId("context-reopen")).toBeVisible({ timeout: 30_000 });
   expect(await page.getByTestId("context").count()).toBe(0);
-  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a10p8" of "evolution-readiness"');
-  expect(await page.evaluate(() => (window as any).__hazbot.pageChange.status())).toMatchObject({ page: "a10p8", next: null, shown: false, blocked: "no-next-page" });
+  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a10p9" of "evolution-readiness"');
+  expect(await page.evaluate(() => (window as any).__hazbot.pageChange.status())).toMatchObject({ page: "a10p9", next: null, shown: false, blocked: "no-next-page" });
   expect(await page.getByTestId("page-change-next").count()).toBe(0);
   await page.mouse.move(2, 2);
   await page.screenshot({ path: new URL("ec-arrival-1-open-page.png", SHOTS).pathname });
   await band.getByTestId("context-reopen").click();
   await expect(page.getByTestId("context")).toBeVisible();
-  expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: "er-a10", kind: "activity", withClip: false, steps: 4 });
+  expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: "er-a10", kind: "activity", withClip: false, steps: 5 });
   await page.getByTestId("context-start").click();
   await expect(page.getByTestId("context")).toHaveCount(0);
   expect((await record(page)).filter((e) => e.kind === "context")).toEqual([
@@ -59,6 +62,6 @@ test("a10p5, a fresh record: er-a10 is up alone, as any activity deck", async ({
   test.setTimeout(LOAD_MS + 60_000);
   await boot(page, "/?sim=evolution-readiness&page=a10p5&drafts=1&context=1");
   await expect(page.getByTestId("context")).toBeVisible({ timeout: 30_000 });
-  expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: "er-a10", kind: "activity", withClip: false, steps: 4 });
+  expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: "er-a10", kind: "activity", withClip: false, steps: 5 });
   expect(networkGuard.violations).toEqual([]);
 });

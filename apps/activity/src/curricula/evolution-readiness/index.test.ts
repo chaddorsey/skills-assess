@@ -34,11 +34,12 @@ const SECTION_2_1: Readonly<Record<string, readonly [string, boolean]>> = {
   a8p6: ["dam-plants-rabbits-reverse", false],
   a9p5: ["hawk-rabbit-evolution", false],
   a10p5: ["super-model-no-foxes", false],
-  a10p8: ["super-model-foxes-open", true],
+  a10p8: ["super-model-foxes-open", false], // plan 028 AP (was true): ordered, carries CQ-E-a10 (the real page's fixed challenge)
   a10p9: ["super-model-foxes-open", true],
 };
 // Plan 028, unit SQ (was 18, ending at a9p5): a10p5 is in the order.
-const PAGE_ORDER = ["a1p3", "a1p4", "a2p2", "a2p7", "a3p2", "a3p5", "a4p2", "a4p3", "a5p2", "a5p4", "a6p2", "a6p4", "a7p3", "a7p5", "a8p4", "a8p6", "a9p4", "a9p5", "a10p5"];
+// Plan 028, unit AP (named edit; was ending "a10p5", 19 pages): a10p8 is ordered, after a10p5 (20 pages).
+const PAGE_ORDER = ["a1p3", "a1p4", "a2p2", "a2p7", "a3p2", "a3p5", "a4p2", "a4p3", "a5p2", "a5p4", "a6p2", "a6p4", "a7p3", "a7p5", "a8p4", "a8p6", "a9p4", "a9p5", "a10p5", "a10p8"];
 // Plan 023 D3: the content members, every one PROPOSED.
 // Plan 028, unit RC (named edit; was the list ending at "context"): and "resources", the PROPOSED resource cards.
 const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
@@ -65,20 +66,21 @@ describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROV
   });
 
   // Plan 028, unit SQ (was "the page order is 18 ...; the open pages are a10p5, a10p8 and a10p9").
-  it("the page order is 19 (plan 028 SQ: a10p5 carries activity 10's question); the open pages are a10p8 and a10p9", () => {
+  // Plan 028, unit AP (named edit; was "the page order is 19 ...; the open pages are a10p8 and a10p9").
+  it("the page order is 20 (plan 028 SQ: a10p5, plan 028 AP: a10p8 carry activity 10's question); the open page is a10p9", () => {
     expect(ER_PAGE_ORDER).toEqual(PAGE_ORDER);
-    expect(ER_OPEN_PAGE_IDS).toEqual(["a10p8", "a10p9"]);
+    expect(ER_OPEN_PAGE_IDS).toEqual(["a10p9"]);
   });
 });
 
 describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
-  it("is evolution-readiness-000, titled PROVISIONAL, with the 21 pages and the 19-entry page order (plan 028 SQ; was 18)", () => {
+  it("is evolution-readiness-000, titled PROVISIONAL, with the 21 pages and the 20-entry page order (plan 028 AP; SQ: 19; was 18)", () => {
     expect(erCurriculum.id).toBe(ER_CURRICULUM_ID);
     expect(ER_CURRICULUM_ID).toBe("evolution-readiness-000");
     expect(erCurriculum.title).toMatch(/PROVISIONAL/);
     expect(erCurriculum.pages!.ids).toEqual([...ER_CURRICULUM_PAGE_IDS]);
     expect(erCurriculum.pageOrder).toEqual(PAGE_ORDER);
-    expect(erCurriculum.pageOrder).toHaveLength(19);
+    expect(erCurriculum.pageOrder).toHaveLength(20);
   });
 
   // Plan 028, unit OP (named edit; was `present.filter((m) => m !== "pages" && m !== "pageOrder")` and no `opening`
@@ -101,7 +103,7 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
     expect(() => curriculumParts(erCurriculum)).not.toThrow();
     const parts = curriculumParts(erCurriculum, erAttachedAdapter)!;
     expect(parts.pages!.ids).toHaveLength(21);
-    expect(parts.pageOrder).toHaveLength(19); // plan 028 SQ (was 18): a10p5 is in the order
+    expect(parts.pageOrder).toHaveLength(20); // plan 028 AP (SQ: 19; was 18): a10p5 and a10p8 are in the order
     expect(parts.statements!.ids).toEqual(parts.statements!.table.map((s) => s.id));
   });
 

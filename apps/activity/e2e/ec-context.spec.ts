@@ -8,7 +8,8 @@
 //     up on slide 1 with the deck's slide count in dots; the student presses Next to the last slide and Start Exploring;
 //     the deck is gone and the record holds one `context` shown and one dismissed entry (reached = of = slide count).
 //     The deck's question card is not among the slides: each activity's question is PROPOSED (features/context.ts
-//     shows only an approved one; 023-EC9.md BG39).
+//     shows only an approved one; 023-EC9.md BG39). Plan 028, unit AP: every question is approved, so each deck ends
+//     on its question card (one step more).
 //  2. a1p4 (er-a1 re-opens there, no deck of its own): no deck at load; the student presses "Read the start again" and
 //     the er-a1 deck is up (trigger "reopen"), then Start Exploring closes it.
 //  3. Without drafts=1 on a1p3: no deck, and `__hazbot.contextRefused` says why.
@@ -49,20 +50,25 @@ for (const d of DECKS) {
     await boot(page, `/?sim=evolution-readiness&page=${d.page}&drafts=1&context=1`);
     const deck = page.getByTestId("context");
     await expect(deck).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId("context-dot")).toHaveCount(d.slides);
-    expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: d.deck, kind: d.kind, withClip: false, busy: true, step: 0, steps: d.slides });
-    expect(await page.getByTestId("context-question").count()).toBe(0);
+    // Plan 028, unit AP (named edit; was d.slides steps and no question card): every activity's question is approved,
+    // so each deck ends on its question card, one step and one dot more (flood's decks do the same, cx1-context.spec.ts).
+    // NOT RUN (no browser in unit AP); edited by reasoning from features/context.ts and members.test.ts.
+    const steps = d.slides + 1;
+    await expect(page.getByTestId("context-dot")).toHaveCount(steps);
+    expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: d.deck, kind: d.kind, withClip: false, busy: true, step: 0, steps });
+    expect(await page.getByTestId("context-question").count()).toBe(1);
     await page.mouse.move(2, 2);
     await page.screenshot({ path: new URL(`ec-context-${d.page}-1.png`, SHOTS).pathname });
-    for (let i = 1; i < d.slides; i++) await page.getByTestId("context-next").click();
+    for (let i = 1; i < steps; i++) await page.getByTestId("context-next").click();
     await expect(page.getByTestId("context-next")).toBeHidden();
-    expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ step: d.slides - 1, reached: d.slides });
+    await expect(page.getByTestId("context-question")).toBeVisible();
+    expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ step: steps - 1, reached: steps });
     await page.getByTestId("context-start").click();
     await expect(deck).toHaveCount(0);
     const entries = await contextEntries(page);
     expect(entries).toEqual([
       expect.objectContaining({ deckId: d.deck, phase: "shown", form: "modal", trigger: "entry" }),
-      expect.objectContaining({ deckId: d.deck, phase: "dismissed", reached: d.slides, of: d.slides }),
+      expect.objectContaining({ deckId: d.deck, phase: "dismissed", reached: steps, of: steps }),
     ]);
     expect(entries[1].shownSeq).toBe(entries[0].seq);
     await expect(page.getByTestId("context-reopen")).toBeVisible();
@@ -81,14 +87,14 @@ test("a1p4: no deck of its own; Read the start again puts er-a1 up, and Start Ex
   expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a1p4" of "evolution-readiness"');
   await page.getByTestId("context-reopen").click();
   await expect(page.getByTestId("context")).toBeVisible();
-  await expect(page.getByTestId("context-dot")).toHaveCount(3);
+  await expect(page.getByTestId("context-dot")).toHaveCount(4); // plan 028 AP (was 3): + the approved question card
   await page.mouse.move(2, 2);
   await page.screenshot({ path: new URL("ec-context-a1p4-reopen.png", SHOTS).pathname });
   await page.getByTestId("context-start").click();
   await expect(page.getByTestId("context")).toHaveCount(0);
   expect(await contextEntries(page)).toEqual([
     expect.objectContaining({ deckId: "er-a1", phase: "shown", trigger: "reopen" }),
-    expect.objectContaining({ deckId: "er-a1", phase: "dismissed", reached: 1, of: 3 }),
+    expect.objectContaining({ deckId: "er-a1", phase: "dismissed", reached: 1, of: 4 }),
   ]);
   expect(errors).toEqual([]);
   expect(networkGuard.violations).toEqual([]);

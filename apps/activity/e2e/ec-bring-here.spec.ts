@@ -38,7 +38,8 @@ async function shoot(page: Page, name: string) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-for (const open of ["a10p8", "a10p9"]) {
+// Plan 028, unit AP (named edit; was ["a10p8", "a10p9"]): a10p8 carries CQ-E-a10 since AP; the open page is a10p9. NOT RUN.
+for (const open of ["a10p9"]) {
   test(`${open} with notebook=1: everything mounts, and Bring here brings an a1p3 claim onto the open page`, async ({ page, networkGuard }) => {
     test.setTimeout(2 * LOAD_MS + 120_000);
     const errors: string[] = [];
