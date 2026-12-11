@@ -31,6 +31,8 @@ import type {
 } from "./types";
 import { injectCardStyle } from "./card-style";
 import { momentOfView } from "./moments";
+import type { StoryPageNav } from "./sources";
+import { isDraftWord } from "./words";
 
 export const CARD_WORDS: StoryWords = {
   "W-SB-create-card": "Create Card",
@@ -122,6 +124,27 @@ function replayButton(doc: Document, run: RunSource, ctx: { sources: StorySource
     if (run.canReplay) ctx.sources.replay(run.item);
   });
   return b;
+}
+
+// Plan 025 round 5, SB-replay-other (unit SB-G; the owner's note: "Add a question option (and link) to switch to the
+// appropriate page to see the replay"): on a card whose run was made on another page (Replay disabled), the words
+// "This run was made on another page." and beside them a link, "Go to that page to replay it" (W-SB-replay-goto, a
+// DRAFT: only when the word function gives it, i.e. with drafts=1, marked data-wording="draft" and "[draft]"). The link
+// goes to the run's page through the sources (`StoryPageNav`, the activity's own page change). Null otherwise: the
+// card is as before (the words only as the disabled Replay's title).
+function elsewhereNote(doc: Document, run: RunSource, ctx: { sources: StorySources; word(id: string): string }): HTMLElement | null {
+  if (run.canReplay) return null;
+  const nav = ctx.sources as StorySources & Partial<StoryPageNav>;
+  const page = nav.pageElsewhere?.(run.item) ?? null;
+  if (page === null || !nav.goToPage) return null;
+  const text = ctx.word("W-SB-replay-goto");
+  if (!text || text === "W-SB-replay-goto") return null;
+  const note = el(doc, "p", { class: "sbc-elsewhere sbc-inert", "data-testid": "sbc-elsewhere" });
+  const link = el(doc, "button", { type: "button", class: "sbc-link", "data-action": "goto-page", "data-page": page, "data-testid": "sbc-goto-page" }, text);
+  if (isDraftWord(text)) link.dataset.wording = "draft";
+  link.addEventListener("click", () => void nav.goToPage!(page));
+  note.append(el(doc, "span", {}, wordOf(ctx.word, "W-SB-replay-elsewhere")), doc.createTextNode(" "), link);
+  return note;
 }
 
 function gone(doc: Document, kind: CardBlock["kind"], text: string): HTMLElement {
@@ -243,6 +266,8 @@ function runCard(doc: Document, block: RunBlock, ctx: CardContext): HTMLElement 
   });
   bar.append(replayButton(doc, run, ctx), el(doc, "span", { class: "sbc-spacer" }), create);
   card.append(bar);
+  const elsewhere = elsewhereNote(doc, run, ctx);
+  if (elsewhere) card.append(elsewhere);
   return card;
 }
 
@@ -486,7 +511,8 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     flipBtn.addEventListener("click", flip);
     foot.append(one, two, flipBtn, replayButton(doc, run, ctx), el(doc, "span", { class: "sbc-spacer" }), el(doc, "span", { class: "sbc-footnote", "data-testid": "sbc-art-label", title: run.label }, run.label));
     const moment = momentControl();
-    front.append(slots, ...(moment ? [moment] : []), foot);
+    const elsewhere = elsewhereNote(doc, run, ctx);
+    front.append(slots, ...(moment ? [moment] : []), foot, ...(elsewhere ? [elsewhere] : []));
 
     // The back: the run's label, chips and stats in the hand.
     const back = el(doc, "div", { class: "sbc-face sbc-back", "data-testid": "sbc-back" });

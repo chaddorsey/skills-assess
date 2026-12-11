@@ -25,6 +25,9 @@ export interface LiveStoryboardOptions {
   // Companion frames' views (flood: the Lab's).
   readonly frameViews?: Readonly<Record<string, StoryViewsProvider>>;
   readonly debug?: { [feature: string]: unknown };
+  // Plan 025 round 5, SB-replay-other (unit SB-G): the activity's own page change to another page (main.ts:
+  // features/page-change.ts `changeTo`); absent, no card offers the link to a run's page.
+  readonly goToPage?: (page: string) => boolean;
 }
 
 // The artifact card a replay's "Create a card from this moment" adds: the moment's picture, and the run's first graph
@@ -47,6 +50,7 @@ export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
     word,
     ...(o.views ? { views: o.views } : {}),
     frameViews: o.frameViews ?? { lab: labStoryViews },
+    ...(o.goToPage ? { goToPage: o.goToPage } : {}),
     onBeforeReplay: () => mount?.close(),
     onCreateFromMoment: ({ item, moment, view }) => {
       if (!mount) return;

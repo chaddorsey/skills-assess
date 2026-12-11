@@ -343,6 +343,20 @@ export const CARD_CSS = `
   box-shadow: 0 1px 2px rgba(52, 44, 34, 0.07), 0 3px 8px rgba(52, 44, 34, 0.07);
 }
 .sbc-tile .sbc-view { min-height: 0; }
+/* Round 5, SB-replay-other (unit SB-G): the note and the link to the run's page. */
+.sbc-elsewhere { margin: 2px 4px 0; font-size: 12px; line-height: 1.35; color: var(--sbc-soft); }
+.sbc-link {
+  font: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #3f6f9f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.sbc-link:hover, .sbc-link:focus-visible { color: #2c5580; }
+.sbc-link[data-wording="draft"] { color: #8a5a00; }
 /* Round 5, SB-tile (unit SB-G): the graph and the map side by side. */
 .sbc-tile-run[data-split="two"] { width: 232px; }
 .sbc-tile-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; }

@@ -396,6 +396,36 @@ describe("SB-moment-pic: the slider and a captured moment picture", () => {
   });
 });
 
+// Plan 025 round 5, SB-replay-other (unit SB-G): the link to the run's page, a draft word.
+describe("SB-replay-other: a run made on another page", () => {
+  const nav = (h: Harness, gone: string[]) => ({ ...h.sources, pageElsewhere: (item: string) => (item === "item-3" ? "a2p1" : null), goToPage: (page: string) => (gone.push(page), true) });
+  const drafts = (id: string): string => (id === "W-SB-replay-goto" ? "Go to that page to replay it [draft]" : id);
+  const art: ArtifactBlock = { id: "a3", kind: "artifact", item: "item-3", views: ["graph:area"], flipped: false, annotations: [[]], drawings: {} };
+
+  it("Replay stays disabled; beside the words, the draft link goes to the run's page", () => {
+    const h = harness();
+    const gone: string[] = [];
+    for (const block of [{ id: "r3", kind: "run", item: "item-3" } as RunBlock, art]) {
+      const card = renderCard(block, { ...h.ctx, sources: nav(h, gone), word: drafts });
+      expect(btn(card, "replay").disabled).toBe(true);
+      const note = card.querySelector<HTMLElement>('[data-testid="sbc-elsewhere"]')!;
+      expect(note.textContent).toBe("This run was made on another page. Go to that page to replay it [draft]");
+      const link = btn(card, "goto-page");
+      expect(link.dataset.wording).toBe("draft");
+      expect(link.dataset.page).toBe("a2p1");
+      link.click();
+    }
+    expect(gone).toEqual(["a2p1", "a2p1"]);
+  });
+  it("no link without the word (no drafts=1), without a page change, or on a run of this page", () => {
+    const h = harness();
+    const none = (ctx: CardContext, item = "item-3"): boolean => renderCard({ id: "r", kind: "run", item }, ctx).querySelector('[data-testid="sbc-elsewhere"]') === null;
+    expect(none({ ...h.ctx, sources: nav(h, []), word: (id) => (id === "W-SB-replay-goto" ? "" : id) })).toBe(true);
+    expect(none({ ...h.ctx, word: drafts })).toBe(true);
+    expect(none({ ...h.ctx, sources: nav(h, []), word: drafts }, "item-1")).toBe(true);
+  });
+});
+
 describe("drawer tiles", () => {
   // Round 5, SB-tile (unit SB-G, named edit; was "a tiny main graph and the label"): the graph beside the map picture.
   it("a run tile has a tiny main graph beside the picture at the peak, and the label", () => {

@@ -214,6 +214,23 @@ describe("SB-D sources over a flood record and the shelf", () => {
     expect(order.length).toBe(2);
   }, 15_000);
 
+  // Plan 025 round 5, SB-replay-other (unit SB-G): the page a run was made on, when the student can go there.
+  it("pageElsewhere: the run's page when it is another page and a page change is given; goToPage hands it on", async () => {
+    const { story } = mountShelf();
+    const item = await pausedRun("heavy", 1800);
+    const gone: string[] = [];
+    const goToPage = (p: string): boolean => (gone.push(p), true);
+    expect(createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf: story, goToPage }).pageElsewhere(item)).toBeNull();
+    const elsewhere = createStorySources({ record, sim, page: "a2p1", search: "notebook=1", shelf: story, goToPage });
+    expect(elsewhere.pageElsewhere(item)).toBe("a2p6");
+    expect(elsewhere.pageElsewhere("no-such-item")).toBeNull();
+    expect(elsewhere.goToPage("a2p6")).toBe(true);
+    expect(gone).toEqual(["a2p6"]);
+    const noNav = createStorySources({ record, sim, page: "a2p1", search: "notebook=1", shelf: story });
+    expect(noNav.pageElsewhere(item)).toBeNull();
+    expect(noNav.goToPage("a2p6")).toBe(false);
+  }, 15_000);
+
   it("subscribe: one call per burst of record changes; unsubscribed, none", async () => {
     mountShelf();
     const s = createStorySources({ record, sim, page: "a2p6", search: "notebook=1" });

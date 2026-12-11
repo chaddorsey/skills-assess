@@ -63,6 +63,18 @@ export interface StorySourcesOptions {
   // a frame with a provider here is among `runs()` (SB-D left every frame item out); one without stays out. Flood's
   // curriculum gives `{ lab: labStoryViews }` (storyboard/views.ts). The page's own face is never read for them.
   readonly frameViews?: Readonly<Record<string, StoryViewsProvider>>;
+  // Plan 025 round 5, SB-replay-other (unit SB-G): goes to another page of the simulation as the activity's own page
+  // change does (features/page-change.ts `changeTo`); false when refused. Absent: no page can be gone to, and no card
+  // offers the link.
+  readonly goToPage?: (page: string) => boolean;
+}
+
+// Plan 025 round 5, SB-replay-other (unit SB-G): what the sources add beyond types.ts `StorySources` (unchanged), for a
+// card whose run was made on another page: that page, when the student can go there (null otherwise: the run is of
+// this page, unknown, or no page change is given), and the going.
+export interface StoryPageNav {
+  pageElsewhere(item: string): string | null;
+  goToPage(page: string): boolean;
 }
 
 // Amendment 1: the seam a simulation supplies its views through. Given what the sources read of one saved item, it
@@ -287,7 +299,7 @@ export function renderPicture(host: HTMLElement, src: string, alt: string, which
 
 const WATCHED: ReadonlySet<string> = new Set(["thinking", "attachment", "saved", "unsaved", "time-course", "student-event", "session", "rung", "replay", "claim-attached", "claim-detached"]);
 
-export function createStorySources(o: StorySourcesOptions): StorySources {
+export function createStorySources(o: StorySourcesOptions): StorySources & StoryPageNav {
   const word = o.word ?? ((id: string) => SOURCE_WORDS[id] ?? id);
   const viewsOf = o.views ?? floodStoryViews;
   const member = runRecordOf(o.sim);
@@ -415,6 +427,16 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
           },
         },
       });
+    },
+    pageElsewhere(item) {
+      if (!o.goToPage) return null;
+      const saved = onShelf(o.record.entries()).find((s) => s.item === item);
+      const page = saved?.page ? (o.sim.pages.retired?.[saved.page] ?? saved.page) : null;
+      if (page === null || page === o.page || saved?.page === o.page) return null;
+      return o.sim.pages.list.some((x) => (x as { id?: unknown }).id === page) ? page : null;
+    },
+    goToPage(page) {
+      return o.goToPage?.(page) ?? false;
     },
     subscribe(fn) {
       listeners.add(fn);
