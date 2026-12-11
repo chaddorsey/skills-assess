@@ -132,6 +132,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
     // Plan 024, CM1: a "Change my mind" turn is the student's or the sibling's at the table.
     case "cmm-turn":
       return e.who === "student" ? "student" : "sibling";
+    // Plan 025, SB-R: a storyboard edit is the student's.
+    case "storyboard":
+      return "student";
     default:
       return "activity";
   }
@@ -233,6 +236,46 @@ export function actionText(action: unknown): string {
 
 const rungName = (r: number): string => LADDER_RUNGS[r]?.name ?? String(r);
 
+// Plan 025, SB-R: one storyboard op in words for the inspector (ids as written; text clipped; shapes counted).
+function storyboardSummary(e: Extract<EvidenceEntry, { kind: "storyboard" }>): string {
+  switch (e.op) {
+    case "create":
+      return `created (${e.doc.pages.length} page${e.doc.pages.length === 1 ? "" : "s"})`;
+    case "replace":
+      return `replaced whole (${e.doc.pages.length} page${e.doc.pages.length === 1 ? "" : "s"})`;
+    case "page-add":
+      return `page ${e.page} added at ${e.index}${e.title !== "" ? `: "${clip(e.title, 40)}"` : ""}`;
+    case "page-rename":
+      return `page ${e.page} titled "${clip(e.title, 40)}"`;
+    case "page-delete":
+      return `page ${e.page} deleted`;
+    case "page-select":
+      return `page ${e.page} shown`;
+    case "page-order":
+      return `pages reordered (${e.pages.length})`;
+    case "block-insert":
+      return `${e.block.kind} ${e.block.id} added to ${e.page} at ${e.index}${e.via !== null ? ` (${e.via})` : ""}${e.block.kind === "text" && e.block.text !== "" ? `: "${clip(e.block.text, 40)}"` : ""}`;
+    case "block-move":
+      return `${e.block} moved to ${e.index}`;
+    case "block-remove":
+      return `${e.block} removed`;
+    case "text":
+      return `${e.block} text: "${clip(e.text, 50)}"`;
+    case "drawing":
+      return `${e.block} drawing on ${e.view} saved (${e.shapes.length} shape${e.shapes.length === 1 ? "" : "s"})`;
+    case "artifact":
+      return `${e.block} shows ${e.views.join(" + ")}${e.flipped ? ", flipped" : ""}${e.moment !== undefined && e.moment !== null ? `, at ${e.moment}` : ""}`;
+    case "claim":
+      return `${e.block} ${e.expanded ? "expanded" : "collapsed"}, ${e.runs.length} run${e.runs.length === 1 ? "" : "s"} checked`;
+    case "block-update":
+      return `${e.block.kind} ${e.block.id} changed`;
+    case "drawer-add":
+      return `${e.item.kind} ${e.item.ref} added to the drawer`;
+    case "drawer-remove":
+      return `${e.item.kind} ${e.item.ref} removed from the drawer`;
+  }
+}
+
 // What happened, in one line.
 export function summaryOf(e: EvidenceEntry): string {
   switch (e.kind) {
@@ -310,6 +353,9 @@ export function summaryOf(e: EvidenceEntry): string {
       return e.who === "student"
         ? `change my mind ${e.statementId} (#${e.posedSeq}) student${e.move !== null ? ` ${e.move}` : ""}${e.text !== null ? `: "${clip(e.text, 50)}"` : ""}${e.cited.length > 0 ? ` (${e.cited.length} cited)` : ""}`
         : `change my mind ${e.statementId} (#${e.posedSeq}) ${e.who}: ${e.move}${e.said !== undefined ? ` (own words): "${clip(e.said, 50)}"` : ""}`;
+    // Plan 025, SB-R: a storyboard edit op, one line: the op and what it names (never a whole document or drawing).
+    case "storyboard":
+      return `storyboard ${e.curriculum}: ${storyboardSummary(e)}`;
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { removeWithClaim } from "./editor";
 import { momentCard } from "./live";
 import { freshStoryboard } from "./store";
-import { STORY_WORDS, storyWord } from "./words";
+import { storyWord } from "./words";
 import type { Storyboard } from "./types";
 
 describe("plan 025 SB-E", () => {
@@ -28,12 +28,13 @@ describe("plan 025 SB-E", () => {
     expect(momentCard("i", 12, "picture:moment:12", "graph:area")).toMatchObject({ kind: "artifact", item: "i", views: ["picture:moment:12", "graph:area"], annotations: [[], []], drawings: {}, moment: 12, flipped: false });
     expect(momentCard("i", 3, "picture:moment:3", null)).toMatchObject({ views: ["picture:moment:3"], annotations: [[]] });
   });
-  it("one word table: every unit's W-SB words, and the reused approved words", () => {
+  // Unit SB-G (named edit; was: "every unit's W-SB words", read from the merged in-code STORY_WORDS): the words are the
+  // wording store's rows (storyboard/words.test.ts).
+  it("one word function: the W-SB rows of the wording store, and the reused approved words", () => {
     const w = storyWord("");
     expect(w("W-SB-create-card")).toBe("Create Card");
-    expect(w("W-SB-create-from-moment")).toBe(STORY_WORDS["W-SB-create-from-moment"]);
+    expect(w("W-SB-create-from-moment")).toBe("Create a card from this moment");
     expect(w("W-CL-think")).toBeTruthy();
     expect(w("W-CL-think")).not.toBe("W-CL-think");
-    expect(Object.keys(STORY_WORDS).every((k) => k.startsWith("W-SB-"))).toBe(true);
   });
 });

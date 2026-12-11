@@ -863,3 +863,50 @@ test('AP4: the W-CM rows and W-EN-W-row2-ask-a2p4 approved as drafted, approvedB
   const wmut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
   wmut((x) => { x.engineDrafts[3].text = 'Look at the runs.'; }, /W-EN-W-row2-ask-a2p4: approved text is neither its A cell's words nor words its approvedBy answer quotes/);
 });
+
+// Plan 025, unit SB-G (docs/completion/025-SBG.md): the storyboard's words (W-SB-*), under the document's own key
+// `storyboard`, written to their own table. Round 5 (plan 025, "Owner's decisions review, round 5 (2026-12-10,
+// verbatim)"): every W-SB word of docs/completion/025-SBE.md approved as drafted (SB-Q1 untouched, best guess) and the
+// axis word "Hours" (SB-axis); W-SB-replay-goto, the owner's note's link, is a draft. Every other table unchanged.
+import { STORYBOARD_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+const PLAN_025 = 'docs/plans/2026-12-10-025-feat-storyboard-plan.md';
+test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 025 round 5 but W-SB-replay-goto (a draft); their table is rowLine of each', () => {
+  const d = doc();
+  // Unit SB-G after the merge with SB-R and SB-W (named edit; was 57 rows and only W-SB-replay-goto a draft): five
+  // more drafts, SB-R's W-SB-too-large and SB-W's four wildfire words.
+  assert.equal(d.storyboard.length, 62);
+  const drafts = d.storyboard.filter((r) => r.status === 'draft').map((r) => r.id);
+  assert.deepEqual(drafts, ['W-SB-replay-goto', 'W-SB-too-large', 'W-SB-wf-fastest', 'W-SB-wf-hours', 'W-SB-wf-length', 'W-SB-wf-sparks']);
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-hours').text, '{h} hours');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-too-large').text, 'That is too big to keep in the storyboard. Make it smaller, then save again.');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-replay-goto').text, 'Go to that page to replay it');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-axis-hours').text, 'Hours');
+  // Every W-SB word SB-E listed, with its words unchanged.
+  const listed = [...read('docs/completion/025-SBE.md').matchAll(/^\| `(W-SB-[a-z0-9-]+)` \| (.+?) \| [a-z-]+\.ts \|$/gm)].map((m) => [m[1], m[2]]);
+  assert.equal(listed.length, 55);
+  for (const [id, text] of listed) assert.equal(d.storyboard.find((r) => r.id === id)?.text, text, id);
+  for (const r of d.storyboard) {
+    if (r.status !== 'approved') continue;
+    assert.equal(r.approvedBy.sheet, PLAN_025, r.id);
+    assert.ok(r.approvedBy.answer.includes('"Decisions review: answers (untouched items = best guess)"'), r.id);
+    assert.match(r.approvedBy.answer, /round 5 \(2026-12-10, verbatim\)/, r.id);
+    assert.equal(`"${r.text}"`, r.a, r.id);
+  }
+  for (const list of [d.rows, d.starters, d.notebook, d.claimCards, d.changeMyMind, d.framing]) assert.ok(list.every((r) => !r.id.startsWith('W-SB-')));
+  const ts = read(STORYBOARD_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.storyboard.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, CHANGE_MY_MIND_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-SB-'), f);
+  assert.equal(build().storyboardTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  const at = (x, id) => x.storyboard.find((r) => r.id === id);
+  mut((x) => { x.storyboard = {}; }, /storyboard is not a list/);
+  mut((x) => { at(x, 'W-SB-flip').id = 'W-SB-Flip'; }, /row id "W-SB-Flip" is not W-SB-<name>/);
+  mut((x) => { const r = at(x, 'W-SB-flip'); r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-SB-flip: a storyboard row is withdrawn/);
+  mut((x) => { at(x, 'W-SB-flip').text = 'Turn over'; }, /W-SB-flip: approved text is neither its A or B cell's words nor words its approvedBy answer quotes/);
+  mut((x) => { delete at(x, 'W-SB-flip').approvedBy; }, /W-SB-flip: approved with no approvedBy naming the sheet and the answer/);
+  mut((x) => { at(x, 'W-SB-replay-goto').text = 'Go there'; }, /W-SB-replay-goto: text and parts are not what the draft cell holds/);
+  mut((x) => { const r = at(x, 'W-SB-flip'); r.parts = ['a']; }, /W-SB-flip: a storyboard row is one line/);
+  mut((x) => { const r = at(x, 'W-SB-flip'); r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
+  mut((x) => { x.storyboard.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-SB-<name>/);
+});

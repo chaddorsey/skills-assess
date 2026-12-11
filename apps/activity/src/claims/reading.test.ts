@@ -178,7 +178,9 @@ describe("the system-view question and its record entry", () => {
     // adds none, and `opening` stays eighteenth. Was 26 on flood-engine (CQ1 + CX1) and 28 on cl1 (CQ1 + CL1).
     // Plan 024, unit CM1 (CM-D8; a named edit): 29 -> 30, + `cmm-turn` (a "Change my mind" turn), after `replay`; G16
     // still adds none, and `opening` stays eighteenth. Was: `expect(EVIDENCE_KINDS.length).toBe(29);`.
-    expect(EVIDENCE_KINDS.length).toBe(30);
+    // Plan 025, round 5, SB-record (unit SB-R; a named edit): 30 -> 31, + `storyboard` (one edit op of the storyboard),
+    // after `attachment`; G16 still adds none, and `opening` stays eighteenth. Was: `expect(EVIDENCE_KINDS.length).toBe(30);`.
+    expect(EVIDENCE_KINDS.length).toBe(31);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);

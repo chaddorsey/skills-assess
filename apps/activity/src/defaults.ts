@@ -38,6 +38,9 @@
 // in flood's profile (FR-tour) and `cmm=1` replaces `prove=1` there (CM-Q2). Was: `tour=` in the "Not in the profile"
 // list above, for every simulation; it stays out of wildfire's and the Lab's.
 //
+// Plan 025, unit SB-G (the owner's decisions review, round 5, 2026-12-10; docs/completion/025-SBG.md): `storyboard=1`
+// is now in flood's profile (SB-profile, best guess "yes", the W-SB words approved). Was: in no profile.
+//
 // Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
 // word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
 // profile. Was: "not in the profile ... until the owner approves their words and mechanics" (plan 020, unit CX1).
@@ -108,6 +111,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // after the context deck is dismissed (the tour waits on the opening, main.ts). Appended after AP2's fade=1, so the
     // earlier order is kept. Not in wildfire's or the Lab's profile.
     ["tour", "1"],
+    // Plan 025, round 5, SB-profile (unit SB-G; the owner's best guess "yes", the W-SB words approved; docs/completion/
+    // 025-SBG.md): the storyboard (storyboard/switch.ts; the notebook icon at the upper right) on every flood page.
+    // Appended after AP4's tour=1, so the earlier order is kept. Not in wildfire's or the Lab's profile.
+    ["storyboard", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
