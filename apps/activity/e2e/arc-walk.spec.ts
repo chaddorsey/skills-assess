@@ -16,7 +16,7 @@
 // both a4p5 tests timed out finding /^Medium$/; the pictures show "Light Med Heavy"). Page 3 failed in br2 for a reason
 // the spec cannot fix: in four Heavy/Long runs on a2p6 no statement card was posed, so there was nothing to answer and
 // no adapt point (docs/completion/029-BR.md).
-// Pictures to docs/completion/029-BR-shots/.
+// BR2: pictures to docs/completion/029-BR2-shots/.
 import { mkdirSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -27,7 +27,7 @@ const TEST_MS = 300_000;
 const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const RUN_POLL_MS = 75_000;
-const SHOTS = new URL("../../../docs/completion/029-BR-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/029-BR2-shots/", import.meta.url);
 const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : ""}`;
 const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 
@@ -63,9 +63,10 @@ async function pickStorm(page: Page, sim: FrameLocator, word: string): Promise<v
   await expect(sim.getByRole("option")).toHaveCount(0, { timeout: STEP_MS });
   await expect(sim.locator(".MuiBackdrop-root, .MuiPopover-root, .MuiMenu-root")).toHaveCount(0, { timeout: STEP_MS });
 }
-async function runToEnd(page: Page, sim: FrameLocator, rain: string, storm: string): Promise<any> {
+async function runToEnd(page: Page, sim: FrameLocator, rain: string, storm: string, water?: string): Promise<any> {
   if ((await events(page, "SimulationStarted")).length > 0) await clickCentre(page, sim.locator('[data-testid="restart-button"]'));
   await slideTo(page, sim, "rain-intensity", rain);
+  if (water !== undefined) await slideTo(page, sim, "starting-water-level", water);
   await pickStorm(page, sim, storm);
   const before = (await events(page, "SimulationStarted")).length;
   await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
@@ -111,10 +112,14 @@ test("arc page 3 (a2p6, stage 2): an answered statement shown again and re-answe
   const sim = await ready(page, "a2p6");
   expect(await page.evaluate(() => (window as any).__hazbot.arc?.stages ?? null)).toEqual({ introPages: 2, adaptUntilPage: 4 });
   const enter = await lastSeq(page);
-  // At most four runs (a fixed count): after each, answer the card on screen, until the point comes.
-  for (let k = 0; k < 4; k++) {
+  // BR2 (named edit; was four Heavy/Long runs at the page's water level, which br2 and br3 showed bring no card): a2p6's
+  // statements compare starting water levels (src/features/arc-a2p6-reach.test.ts), so the runs alternate Low and High
+  // water. At most five runs (a fixed count): after each, answer the card on screen, until the point comes (jsdom: the
+  // card after run 2, the point after run 4's answer).
+  const waters = ["Low", "High", "Low", "High", "Low"];
+  for (let k = 0; k < waters.length; k++) {
     if ((await pointsSince(page, enter)).includes("page:test-this")) break;
-    await runToEnd(page, sim, "Heavy", "Long");
+    await runToEnd(page, sim, "Heavy", "Long", waters[k]);
     await page.waitForTimeout(6_000);
     note(`run ${k + 1}: answer`, await agreeOnCard(page));
     await page.waitForTimeout(6_000);

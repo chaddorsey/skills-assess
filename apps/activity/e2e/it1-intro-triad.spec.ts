@@ -49,7 +49,8 @@ const RUN_MS = 120_000;
 // plan 024, opened beside the intro triad; its words are all approved, so drafts=1 is not known to be the cause.)
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
-const SHOTS = new URL("../../../docs/completion/029-BR-shots/", import.meta.url);
+// BR2 (named edit; was 029-BR-shots/, kept as BR's record): this unit's pictures.
+const SHOTS = new URL("../../../docs/completion/029-BR2-shots/", import.meta.url);
 const shot = async (page: Page, name: string) => {
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: new URL(name, SHOTS).pathname });
@@ -140,7 +141,7 @@ test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", as
 });
 
 test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (IF-5, two Long storms)", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 2 * RUN_MS + 300_000);
+  test.setTimeout(LOAD_MS + 3 * RUN_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0&intro=1");
@@ -175,6 +176,13 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   await page.waitForTimeout(2000);
   note("save point: points since run 2", await pointsSince(page, run2.seq));
   note("save point: save button box", await save.boundingBox());
+  // BR2 (BR-save-point-aim): the point rings the button (a `.pulse-ring` around it, as the tour's page points do).
+  const ring = page.locator(".pulse-ring").first();
+  await expect(ring).toBeVisible({ timeout: 10_000 });
+  const rb = (await ring.boundingBox())!;
+  const sb = (await save.boundingBox())!;
+  note("save point: ring box", rb);
+  expect(rb.x <= sb.x && rb.y <= sb.y && rb.x + rb.width >= sb.x + sb.width && rb.y + rb.height >= sb.y + sb.height).toBe(true);
   await shot(page, "02-save-point.png");
   // 3. The student saves run 2.
   await clickCentre(page, save);
@@ -189,6 +197,11 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   // BR: the signs' fit as the page laid them out (family.ts signLayouts: px, cols, rows, overflow), ST-FI-001 included.
   const layouts = await page.evaluate(() => (window as any).__hazbot.family.signLayouts?.() ?? null);
   note("sign layouts", layouts);
+  // BR2 (the owner: BR-cmm-clash yes; ordinary cards wait): with the intro triad up and not answered, no ordinary card
+  // and no counterclaim was decided on the page, no "Change my mind" panel is open, and no statement card is shown.
+  expect((await decisions(page)).filter((d) => /^R-(card|revisit|triad|prove):/.test(d))).toEqual([]);
+  await expect(page.locator(".cmm-panel:not([hidden])")).toHaveCount(0);
+  await expect(page.getByTestId("statement-card")).toBeHidden();
   await shot(page, "03-intro-signs.png");
   const simBox = await page.locator(SIM).boundingBox();
   if (simBox) await page.screenshot({ path: new URL("03b-intro-signs-sim.png", SHOTS).pathname, clip: simBox });
@@ -221,6 +234,12 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   await page.waitForTimeout(15_000);
   note("actions after the answer", await actionsSince(page, answer.seq));
   await shot(page, "05-intro-card-answered.png");
+  // BR2: the intro triad answered, the prior paradigm resumes: the next run's ordinary card is decided.
+  const run3 = await runToEnd(page, sim, "Long");
+  await expect.poll(async () => (await decisions(page)).filter((d) => /^R-card:(\d+) /.test(d) && Number(/^R-card:(\d+)/.exec(d)![1]) > run3.seq), { timeout: 90_000, intervals: [1000] }).not.toEqual([]);
+  note("after run 3 decisions", (await decisions(page)).filter((d) => d.startsWith("R-")));
+  await page.waitForTimeout(1500);
+  await shot(page, "07-after-answer-run3.png");
   expect(errors).toEqual([]);
 });
 
