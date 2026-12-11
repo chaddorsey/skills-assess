@@ -16,6 +16,11 @@
 //     (its picture and the graph, at that hour) after the run card, and the storyboard is back.
 //  9. A second page with the plus icon; both pages titled; the drawer is the same; after a reload everything is there.
 //
+// Plan 025 round 5, unit SB-G (named edits, each marked "SB-G"; docs/completion/025-SBG.md): the URL no longer names
+// storyboard=1 (it is in flood's profile); step 3 checks a run tile shows the graph beside the map; step 6 the hour
+// ticks and "Hours"; step 8 that the slider keeps a moment card on its (only) captured picture; step 9 reorders the
+// tabs with Alt+Arrow and back.
+//
 // Pictures to docs/completion/025-SBE-shots/.
 import { mkdirSync } from "node:fs";
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -23,7 +28,8 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 900_000;
-const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on&storyboard=1";
+// SB-G (named edit; was "...&defaults=on&storyboard=1"): storyboard=1 comes from flood's profile.
+const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on";
 const SHOTS = new URL("../../../docs/completion/025-SBE-shots/", import.meta.url);
 
 const shot = async (page: Page, name: string): Promise<void> => {
@@ -137,6 +143,9 @@ test("the storyboard: add, arrange, type, claim runs, artifact cards, drawings p
   await drag(page, tiles.nth(1), 1200, 200);
   await expect(tiles).toHaveCount(3);
   await expect.poll(() => kinds(page)).toEqual(["claim", "run"]);
+  // SB-G (added, SB-tile): a run's tile shows its graph beside its map picture.
+  await expect(page.locator('[data-testid="sbc-tile"][data-tile="run"]').first()).toHaveAttribute("data-split", "two");
+  await expect(page.locator('[data-testid="sbc-tile"][data-tile="run"]').first().locator(".sbc-tile-split > .sbc-view")).toHaveCount(2);
 
   // 4. Type a statement between them; move run 2 to the front by its grip.
   await page.getByTestId("storyboard-tools").locator("button").nth(1).click();
@@ -176,6 +185,9 @@ test("the storyboard: add, arrange, type, claim runs, artifact cards, drawings p
   await range.dispatchEvent("change");
   await expect.poll(async () => (await artBlock()).moment).toBe(60);
   await expect.poll(() => art.getByTestId("story-graph-moment").count()).toBeGreaterThan(0);
+  // SB-G (added, SB-axis): hour ticks along the bottom from 0, and the axis word.
+  await expect(art.getByTestId("story-graph-hour-tick").first()).toHaveText("0");
+  await expect(art.getByTestId("story-graph-axis-word").first()).toHaveText("Hours");
   await art.locator('[data-action="flip"]').first().click();
   await expect.poll(async () => (await artBlock()).flipped).toBe(true);
   await shot(page, "3-flipped");
@@ -229,6 +241,12 @@ test("the storyboard: add, arrange, type, claim runs, artifact cards, drawings p
   expect(moment.moment).toBe(Number(moment.views[0].split(":")[2]));
   await expect(page.getByTestId("sbc-artifact").first().locator(".sbc-slot-view img")).toBeVisible();
   await shot(page, "6-moment-card");
+  // SB-G (added, SB-moment-pic): the slider moved to the start keeps the slot on the run's only captured picture.
+  const momentRange = page.getByTestId("sbc-artifact").first().locator('[data-action="moment"]');
+  await momentRange.fill("0");
+  await momentRange.dispatchEvent("change");
+  await expect.poll(async () => (await doc(page)).pages[0].blocks[1].moment).toBe(0);
+  expect((await doc(page)).pages[0].blocks[1].views[0]).toBe(moment.views[0]);
 
   // 9. A second page; titles; the drawer stays; reload.
   await page.getByTestId("storyboard-tab-title").fill("How rain changes a flood");
@@ -237,6 +255,14 @@ test("the storyboard: add, arrange, type, claim runs, artifact cards, drawings p
   await page.getByTestId("storyboard-tab-title").fill("What the gauges show");
   await page.keyboard.press("Enter");
   await expect(tiles).toHaveCount(3);
+  // SB-G (added, SB-reorder): Alt+ArrowLeft on the focused second tab moves it first; Alt+ArrowRight moves it back.
+  const pageTitles = async (): Promise<string[]> => (await doc(page)).pages.map((p: any) => p.title);
+  await page.getByTestId("storyboard-tab-title").focus();
+  await page.keyboard.press("Alt+ArrowLeft");
+  await expect.poll(pageTitles).toEqual(["What the gauges show", "How rain changes a flood"]);
+  await page.getByTestId("storyboard-tab-title").focus();
+  await page.keyboard.press("Alt+ArrowRight");
+  await expect.poll(pageTitles).toEqual(["How rain changes a flood", "What the gauges show"]);
   await page.reload({ waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.storyboard, undefined, { timeout: LOAD_MS });
   const after = await doc(page);
