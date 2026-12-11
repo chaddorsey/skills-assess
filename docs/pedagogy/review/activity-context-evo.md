@@ -26,7 +26,7 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 
 ## er-i1: investigation i1
 
-- **Shown on:** page `a1p1`, once per student; re-opened from `a1p1`, `a1p2`, `a1p3`, `a5p1`.
+- **Shown on:** page `a1p3`, once per student; re-opened from `a1p3`, `a1p4`, `a5p2`.
 - **Last card:** the central question `CQ-E-i1`, under "Our question" (shown only once the question is approved).
 
 ### Slide i1-1: The greenhouse
@@ -68,7 +68,7 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 
 ## er-i2: investigation i2
 
-- **Shown on:** page `a2p1`, once per student; re-opened from `a2p1`, `a2p2`, `a3p1`, `a3p2`, `a5p2`.
+- **Shown on:** page `a2p2`, once per student; re-opened from `a2p2`, `a2p7`, `a3p2`, `a3p5`, `a4p2`, `a5p4`.
 - **Last card:** the central question `CQ-E-i2`, under "Our question" (shown only once the question is approved).
 
 ### Slide i2-1: A big field
@@ -102,7 +102,7 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 
 ## er-i3: investigation i3
 
-- **Shown on:** page `a6p1`, once per student; re-opened from `a6p1`, `a6p2`, `a7p1`, `a7p2`, `a9p1`.
+- **Shown on:** page `a6p2`, once per student; re-opened from `a6p2`, `a6p4`, `a7p3`, `a7p5`, `a9p4`.
 - **Last card:** the central question `CQ-E-i3`, under "Our question" (shown only once the question is approved).
 
 ### Slide i3-1: A rabbit in a field
@@ -136,7 +136,7 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 
 ## er-i4: investigation i4
 
-- **Shown on:** page `a4p1`, once per student; re-opened from `a4p1`, `a4p2`, `a8p1`, `a8p2`, `a9p2`.
+- **Shown on:** page `a4p3`, once per student; re-opened from `a4p3`, `a8p4`, `a8p6`, `a9p5`.
 - **Last card:** the central question `CQ-E-i4`, under "Our question" (shown only once the question is approved).
 
 ### Slide i4-1: Places change
@@ -170,7 +170,7 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 
 ## er-open: the open pages
 
-- **Shown on:** page `a10p1`, once per student; re-opened from `a10p1`, `a10p2`.
+- **Shown on:** page `a10p5`, once per student; re-opened from `a10p5`, `a10p8`, `a10p9`.
 - **Last card:** none (the student writes or chooses the question).
 
 ### Slide open-1: Your own test

@@ -106,16 +106,16 @@ describe("K16 questions: the question feature", () => {
   // so the entry names the investigation itself.
   it("GAP 1 closed: on a page of an investigation, with drafts=1, the band shows the question and one entry (activity i4) is recorded", () => {
     expect(ER_QUESTIONS_SHOWN).toBe(true);
-    const record = newRecord("a4p1");
-    mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p1", search: DRAFTS, debug: {} });
+    const record = newRecord("a4p3");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p3", search: DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("activity");
     expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
     expect(sets(record)).toHaveLength(1);
     expect(sets(record)[0]).toMatchObject({ activity: "i4" });
   });
   it("with drafts=1, an open page shows the draft controls, marked, and the four questions to choose from", () => {
-    const record = newRecord("a10p1");
-    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p1", search: DRAFTS, debug: {} });
+    const record = newRecord("a10p5");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p5", search: DRAFTS, debug: {} });
     expect(q("central-question")!.dataset.kind).toBe("open");
     const input = q("cq-input") as HTMLInputElement;
     expect(input.placeholder).toBe("What do you want to find out?");
@@ -130,8 +130,8 @@ describe("K16 questions: the question feature", () => {
     expect(chips[4]!.textContent).toBe("which kind I take away [draft]");
   });
   it("without drafts=1, an open page shows none of the controls' words: no prompt, no Save, no link, no chips", () => {
-    const record = newRecord("a10p2");
-    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p2", search: NO_DRAFTS, debug: {} });
+    const record = newRecord("a10p8");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p8", search: NO_DRAFTS, debug: {} });
     expect((q("cq-input") as HTMLInputElement | null)?.placeholder ?? "").toBe("");
     expect(q("cq-save")).toBeNull();
     expect(q("cq-choose-link")).toBeNull();
@@ -140,8 +140,8 @@ describe("K16 questions: the question feature", () => {
     expect(document.body.textContent).not.toMatch(/find out|Pick a question|Why does a plant/);
   });
   it("with drafts=1, a written question on an open page is recorded and its chips start pressed from the keyword table", () => {
-    const record = newRecord("a10p2");
-    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p2", search: DRAFTS, debug: {} })!;
+    const record = newRecord("a10p8");
+    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p8", search: DRAFTS, debug: {} })!;
     expect(view.write("What happens to the rabbits if I take away the foxes?")).toBe(true);
     expect(sets(record)).toHaveLength(1);
     expect(view.status().chips).toEqual(["rabbits", "foxes", "removed"]);
@@ -152,8 +152,8 @@ describe("K16 questions: the question feature", () => {
   // refused by the record (activity i<n>)", expecting `view.choose("i2")` to throw and no entry).
   // Plan 028, unit QK (DEC-bg39; was "(activity a102)", `view.choose("a102")`): keyed by the investigation, i2.
   it("GAP 1 closed again: choosing one of the four questions on an open page is recorded (activity i2)", () => {
-    const record = newRecord("a10p1");
-    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p1", search: DRAFTS, debug: {} })!;
+    const record = newRecord("a10p5");
+    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p5", search: DRAFTS, debug: {} })!;
     expect(view.choose("i2")).toBe(true);
     expect(sets(record)).toHaveLength(1);
     expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "i2" });
@@ -179,7 +179,7 @@ describe("K16 questions: the question feature", () => {
     try {
       const bare = await load(NO_DRAFTS);
       expect(bare.questions).toBeUndefined();
-      for (const page of ["a4p1", "a10p1"]) {
+      for (const page of ["a4p3", "a10p5"]) {
         const debug: Record<string, unknown> = {};
         expect(mountQuestion({ root, curriculum: bare, record: newRecord(page), page, search: NO_DRAFTS, debug })).toBeNull();
         expect(debug.questionRefused).toMatch(/has no questions member/);
@@ -187,7 +187,7 @@ describe("K16 questions: the question feature", () => {
       for (const r of EVO_QUESTIONS) expect(document.body.textContent).not.toContain(r.text);
       const full = await load(DRAFTS);
       expect(full.questions).toBeDefined();
-      mountQuestion({ root, curriculum: full, record: newRecord("a4p1"), page: "a4p1", search: DRAFTS, debug: {} });
+      mountQuestion({ root, curriculum: full, record: newRecord("a4p3"), page: "a4p3", search: DRAFTS, debug: {} });
       expect(document.body.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
     } finally {
       window.history.replaceState(null, "", `/${DRAFTS}`);
@@ -246,15 +246,15 @@ describe("K17 context: the decks as they may be shown", () => {
       expect([deck.id, erCurriculum.questions!.rows.find((r) => r.activity === deck.question)?.id]).toEqual([deck.id, `CQ-E-${deck.question}`]);
     }
   });
-  it("QK: with its question approved, deck er-i1 on a1p1 ends on that question; while proposed it does not (the rule is kept)", () => {
+  it("QK: with its question approved, deck er-i1 on a1p3 ends on that question; while proposed it does not (the rule is kept)", () => {
     const member = erCurriculum.context!;
     const deck = member.decks.find((d) => d.id === "er-i1")!;
-    expect(deck.page).toBe("a1p1");
-    const proposed = resolveDeck(deck, member, erCurriculum, DRAFTS, false, "a1p1");
+    expect(deck.page).toBe("a1p3");
+    const proposed = resolveDeck(deck, member, erCurriculum, DRAFTS, false, "a1p3");
     expect(proposed.at(-1)!.kind).toBe("slide");
     // The same curriculum with its question rows approved (as unit AP will make them): the row is found by "i1".
     const approved = { ...erCurriculum, questions: { ...erCurriculum.questions!, rows: erCurriculum.questions!.rows.map((r) => ({ ...r, status: "approved" as const })) } };
-    const slides = resolveDeck(deck, member, approved, DRAFTS, false, "a1p1");
+    const slides = resolveDeck(deck, member, approved, DRAFTS, false, "a1p3");
     expect(slides.at(-1)).toMatchObject({ id: "er-i1-question", kind: "question" });
     expect(slides.at(-1)!.sentences[0]).toEqual({ text: "Why does a plant grow well in one place and not in another?", draft: false });
     expect(slideCount(slides)).toBe(deck.slides.length);

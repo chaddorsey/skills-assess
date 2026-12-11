@@ -15,7 +15,7 @@ import { erRunLifecycle } from "../sims/evolution-readiness/run-lifecycle";
 import { createSurface } from "../surface";
 import { mountFloodStatement } from "./flood-statement";
 
-const PAGE = "a1p1";
+const PAGE = "a1p3";
 const ON = `?sim=evolution-readiness&page=${PAGE}&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1`;
 const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes(PAGE)).map((s) => s.id);
 const ev = (name: string, data: unknown = null): StreamEvent => ({ name, data, at: 0 });

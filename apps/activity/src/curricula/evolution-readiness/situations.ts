@@ -96,25 +96,29 @@ export interface ErControlNudge {
 }
 const MOUNTAIN_IDS = ["mountains1", "mountains2", "mountains3", "mountains4", "mountains5"];
 const ARROW_IDS = ["up", "left", "right", "down"];
+// Plan 028 INT2 (the rename, scripts/er-028-rename-pages.mjs): the entry of the dropped page a4p2
+// (mountain-sunlight-variation-chart, no real page) is removed, as the script removes a dropped page's own records; the
+// new page a10p9 (super-model-foxes-open, as a10p8) gets its twin's entry, as the script's twin rule does for lists.
 export const ER_CONTROL_NUDGES: readonly ErControlNudge[] = [
-  { page: "a4p1", anchor: "mountains3", ids: MOUNTAIN_IDS, words: "W17-control-mountains" },
-  { page: "a4p2", anchor: "mountains3", ids: MOUNTAIN_IDS, words: "W17-control-mountains" },
-  { page: "a6p1", anchor: "up", ids: ARROW_IDS, words: "W17-control-steer" },
+  { page: "a4p3", anchor: "mountains3", ids: MOUNTAIN_IDS, words: "W17-control-mountains" },
   { page: "a6p2", anchor: "up", ids: ARROW_IDS, words: "W17-control-steer" },
-  { page: "a7p1", anchor: "water-level-select", ids: ["water-level-select", "rain-ok"], words: "W17-control-rain" },
-  { page: "a8p1", anchor: "build-button", ids: ["build-button"], words: "W17-control-dam-build" },
-  { page: "a8p2", anchor: "remove-button", ids: ["remove-button"], words: "W17-control-dam-remove" },
-  { page: "a10p1", anchor: "remove-hawks", ids: [], words: "W17-control-remove" },
-  { page: "a10p2", anchor: "remove-foxes", ids: [], words: "W17-control-remove" },
+  { page: "a6p4", anchor: "up", ids: ARROW_IDS, words: "W17-control-steer" },
+  { page: "a7p3", anchor: "water-level-select", ids: ["water-level-select", "rain-ok"], words: "W17-control-rain" },
+  { page: "a8p4", anchor: "build-button", ids: ["build-button"], words: "W17-control-dam-build" },
+  { page: "a8p6", anchor: "remove-button", ids: ["remove-button"], words: "W17-control-dam-remove" },
+  { page: "a10p5", anchor: "remove-hawks", ids: [], words: "W17-control-remove" },
+  { page: "a10p8", anchor: "remove-foxes", ids: [], words: "W17-control-remove" },
+  { page: "a10p9", anchor: "remove-foxes", ids: [], words: "W17-control-remove" },
 ];
 
 // Plan 028 SI: R-er-display's graph button per page: the pages whose graph is opened by the student's press
 // (sims/evolution-readiness/reporting/extractor.ts ER_GRAPH_CONTROLS: `make-graph`, `chart-visibility`). On every other
 // page a graph, where there is one, is on screen whenever the page shows it, so there is nothing to point at.
-export const ER_GRAPH_BUTTONS: { readonly [page: string]: string } = { a1p3: "make-graph", a4p1: "chart-visibility" };
+export const ER_GRAPH_BUTTONS: { readonly [page: string]: string } = { a1p4: "make-graph", a4p3: "chart-visibility" };
 
 // Plan 028 SI: the open pages, where the central question's band asks the student's own question (R-er-question).
-export const ER_QUESTION_NUDGE_PAGES: readonly string[] = ["a10p1", "a10p2"];
+// Plan 028 INT2 (the rename's twin rule; was the two old open pages): a10p9 is open too.
+export const ER_QUESTION_NUDGE_PAGES: readonly string[] = ["a10p5", "a10p8", "a10p9"];
 
 // The parameters (K10 `situations.defaults`): flood's, unchanged (above).
 export const ER_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = FLOOD_SCAFFOLD_DEFAULTS;

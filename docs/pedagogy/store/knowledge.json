@@ -2033,14 +2033,13 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"basic needs of organisms\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Needs and places\" (a1p1, a1p2, a1p3: a plant flowers only in the flowerbox whose light suits it) and strand \"Food\" (a6p1: the rabbit dies when its hunger passes 99). Wording is ours.",
+   "inferred_from": "the paper's big idea \"basic needs of organisms\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Needs and places\" (a1p3, a1p4: a plant flowers only in the flowerbox whose light suits it) and strand \"Food\" (a6p2: the rabbit dies when its hunger passes 99). Wording is ours.",
    "learning_points": [
     "LP-E-C1"
    ],
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
-    "lesson:E:a6p1"
+    "lesson:E:a1p3",
+    "lesson:E:a6p2"
    ],
    "evidence": []
   },
@@ -2052,16 +2051,15 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"organisms and their environments\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Needs and places\" (the five flowerboxes of a1p1 to a1p3 with light 10, 8, 6, 4, 2; the five boxes of a5p1 with water 0.1 to 1; the field of a2p1 with light 1 to 10). Wording is ours.",
+   "inferred_from": "the paper's big idea \"organisms and their environments\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Needs and places\" (the five flowerboxes of a1p3 to a1p4 with light 10, 8, 6, 4, 2; the five boxes of a5p2 with water 0.1 to 1; the field of a2p2 with light 1 to 10). Wording is ours.",
    "learning_points": [
     "LP-E-C2"
    ],
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
     "lesson:E:a1p3",
-    "lesson:E:a2p1",
-    "lesson:E:a5p1"
+    "lesson:E:a1p4",
+    "lesson:E:a2p2",
+    "lesson:E:a5p2"
    ],
    "evidence": []
   },
@@ -2073,15 +2071,14 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"inter-specific differences\", \"classification of organisms\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Needs and places\" (a1p2, a1p3, a2p1: three seed packs of leaf size 1, 5 and 9, each flowering at a different light; a5p1: three seed packs of root size 1, 5 and 10, each flowering at a different water level). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"inter-specific differences\", \"classification of organisms\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Needs and places\" (a1p4, a2p2: three seed packs of leaf size 1, 5 and 9, each flowering at a different light; a5p2: three seed packs of root size 1, 5 and 10, each flowering at a different water level). Wording is ours.",
    "learning_points": [
     "LP-E-C3"
    ],
    "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a2p1",
-    "lesson:E:a5p1"
+    "lesson:E:a1p4",
+    "lesson:E:a2p2",
+    "lesson:E:a5p2"
    ],
    "evidence": []
   },
@@ -2093,13 +2090,13 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"classification of organisms\", \"inter-specific differences\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Roots and water\" (a5p1, a5p2: the three packs have the same leaf size; root size shows only in the information tool's popup, and health depends on root size against water). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"classification of organisms\", \"inter-specific differences\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Roots and water\" (a5p2, a5p4: the three packs have the same leaf size; root size shows only in the information tool's popup, and health depends on root size against water). Wording is ours.",
    "learning_points": [
     "LP-E-C4"
    ],
    "pages": [
-    "lesson:E:a5p1",
-    "lesson:E:a5p2"
+    "lesson:E:a5p2",
+    "lesson:E:a5p4"
    ],
    "evidence": []
   },
@@ -2111,14 +2108,15 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"life cycle — birth and death\", \"reproduction\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Life cycle\" (a2p1, a3p1: winter kills the plants and the seeds regrow; a2p2: the first plant's six young). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"life cycle — birth and death\", \"reproduction\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Life cycle\" (a2p2, a4p2: winter kills the plants and the seeds regrow; a2p7: the first plant's six young). Wording is ours.",
    "learning_points": [
     "LP-E-C5"
    ],
    "pages": [
-    "lesson:E:a2p1",
     "lesson:E:a2p2",
-    "lesson:E:a3p1"
+    "lesson:E:a2p7",
+    "lesson:E:a3p2",
+    "lesson:E:a4p2"
    ],
    "evidence": []
   },
@@ -2130,14 +2128,15 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"heritability of traits\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Heritability\" (a2p1: the chance of a changed young is 0, so young are the same as the parent; a2p2: four of the six young have the parent's leaf size). Wording is ours.",
+   "inferred_from": "the paper's big idea \"heritability of traits\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Heritability\" (a2p2: the chance of a changed young is 0, so young are the same as the parent; a2p7: four of the six young have the parent's leaf size). Wording is ours.",
    "learning_points": [
     "LP-E-C6"
    ],
    "pages": [
-    "lesson:E:a2p1",
     "lesson:E:a2p2",
-    "lesson:E:a3p1"
+    "lesson:E:a2p7",
+    "lesson:E:a3p2",
+    "lesson:E:a4p2"
    ],
    "evidence": []
   },
@@ -2149,16 +2148,17 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"intra-specific differences\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Variation\" (a2p2: young of leaf sizes 5, 5, 5, 5, 4, 6; a3p2, a5p2: a fixed chance of a changed young; a7p1: grass of three root sizes from one button). Wording is ours.",
+   "inferred_from": "the paper's big idea \"intra-specific differences\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Variation\" (a2p7: young of leaf sizes 5, 5, 5, 5, 4, 6; a3p5, a5p4: a fixed chance of a changed young; a7p3: grass of three root sizes from one button). Wording is ours.",
    "learning_points": [
     "LP-E-C7"
    ],
    "pages": [
-    "lesson:E:a2p2",
+    "lesson:E:a2p7",
     "lesson:E:a3p2",
-    "lesson:E:a5p2",
-    "lesson:E:a7p1",
-    "lesson:E:a7p2"
+    "lesson:E:a3p5",
+    "lesson:E:a5p4",
+    "lesson:E:a7p3",
+    "lesson:E:a7p5"
    ],
    "evidence": []
   },
@@ -2170,16 +2170,17 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"adaptation/evolution\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): the paper's own point, as section 3 records it (\"individual plants do not evolve…; rather, it is the entire population\"), and strand \"Individual vs population\" (a5p1, a2p2: the information tool shows the same leaf and root size before and after a plant is carried; a3p2, a4p1, a9p2: no rule changes a living agent's size or colour). Wording is ours.",
+   "inferred_from": "the paper's big idea \"adaptation/evolution\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): the paper's own point, as section 3 records it (\"individual plants do not evolve…; rather, it is the entire population\"), and strand \"Individual vs population\" (a5p2, a2p7: the information tool shows the same leaf and root size before and after a plant is carried; a3p5, a4p3, a9p5: no rule changes a living agent's size or colour). Wording is ours.",
    "learning_points": [
     "LP-E-C8"
    ],
    "pages": [
-    "lesson:E:a2p2",
+    "lesson:E:a2p7",
     "lesson:E:a3p2",
-    "lesson:E:a4p1",
-    "lesson:E:a5p1",
-    "lesson:E:a9p2"
+    "lesson:E:a3p5",
+    "lesson:E:a4p3",
+    "lesson:E:a5p2",
+    "lesson:E:a9p5"
    ],
    "evidence": []
   },
@@ -2191,18 +2192,17 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"adaptation/evolution\", \"descent with modification\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands \"Population change\", \"Need-driven change\" and \"Selection\" (a3p2, a5p2, a4p1, a4p2: the bar chart of flowering plants by leaf or root size shifts over the years; a8p1, a8p2: the charts of rabbits by size and grass by root size; a9p2: the white and brown series as the snow melts; the chance of a changed young is a fixed constant on every page, plan 023 BG9). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"adaptation/evolution\", \"descent with modification\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands \"Population change\", \"Need-driven change\" and \"Selection\" (a3p5, a5p4, a4p3: the bar chart of flowering plants by leaf or root size shifts over the years; a8p4, a8p6: the charts of rabbits by size and grass by root size; a9p5: the white and brown series as the snow melts; the chance of a changed young is a fixed constant on every page, plan 023 BG9). Wording is ours.",
    "learning_points": [
     "LP-E-C9"
    ],
    "pages": [
-    "lesson:E:a3p2",
-    "lesson:E:a4p1",
-    "lesson:E:a4p2",
-    "lesson:E:a5p2",
-    "lesson:E:a8p1",
-    "lesson:E:a8p2",
-    "lesson:E:a9p2"
+    "lesson:E:a3p5",
+    "lesson:E:a4p3",
+    "lesson:E:a5p4",
+    "lesson:E:a8p4",
+    "lesson:E:a8p6",
+    "lesson:E:a9p5"
    ],
    "evidence": []
   },
@@ -2214,13 +2214,12 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"adaptation/evolution\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Rate of change\" (a4p1, a4p2: the five mountain-height settings and the model's own end messages for plants that died out and for plants that kept up). Wording is ours.",
+   "inferred_from": "the paper's big idea \"adaptation/evolution\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Rate of change\" (a4p3: the five mountain-height settings and the model's own end messages for plants that died out and for plants that kept up). Wording is ours.",
    "learning_points": [
     "LP-E-C10"
    ],
    "pages": [
-    "lesson:E:a4p1",
-    "lesson:E:a4p2"
+    "lesson:E:a4p3"
    ],
    "evidence": []
   },
@@ -2232,14 +2231,14 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"basic needs of organisms\", \"interactions between species\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands \"Food\" and \"Shared food\" (a6p1: one rabbit, a hunger bar and a graph of the plant count; a6p2: a new rabbit joins every 10 seconds; a10p1, a10p2: the grass and rabbit series). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"basic needs of organisms\", \"interactions between species\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands \"Food\" and \"Shared food\" (a6p2: one rabbit, a hunger bar and a graph of the plant count; a6p4: a new rabbit joins every 10 seconds; a10p5, a10p8: the grass and rabbit series). Wording is ours.",
    "learning_points": [
     "LP-E-C11"
    ],
    "pages": [
-    "lesson:E:a6p1",
     "lesson:E:a6p2",
-    "lesson:E:a10p1"
+    "lesson:E:a6p4",
+    "lesson:E:a10p5"
    ],
    "evidence": []
   },
@@ -2251,14 +2250,14 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"intra-specific differences\", \"interactions between species\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Fit to food and rain\" (a7p1: three rain levels and grass of three root sizes; a7p2: rabbits of three sizes against grass A, B and C; a8p1: grass by root size and rabbits by size above and below the dam). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"intra-specific differences\", \"interactions between species\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Fit to food and rain\" (a7p3: three rain levels and grass of three root sizes; a7p5: rabbits of three sizes against grass A, B and C; a8p4: grass by root size and rabbits by size above and below the dam). Wording is ours.",
    "learning_points": [
     "LP-E-C12"
    ],
    "pages": [
-    "lesson:E:a7p1",
-    "lesson:E:a7p2",
-    "lesson:E:a8p1"
+    "lesson:E:a7p3",
+    "lesson:E:a7p5",
+    "lesson:E:a8p4"
    ],
    "evidence": []
   },
@@ -2270,14 +2269,15 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"interactions between species\", \"organisms and their environments\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Chain of effects\" (a8p1: building the dam dries the land below it over ten years; a8p2: removing the dam; a10p1, a10p2: adding or removing grass, rabbits, hawks or foxes). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"interactions between species\", \"organisms and their environments\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Chain of effects\" (a8p4: building the dam dries the land below it over ten years; a8p6: removing the dam; a10p5, a10p8: adding or removing grass, rabbits, hawks or foxes). Wording is ours.",
    "learning_points": [
     "LP-E-C13"
    ],
    "pages": [
-    "lesson:E:a8p1",
-    "lesson:E:a8p2",
-    "lesson:E:a10p2"
+    "lesson:E:a8p4",
+    "lesson:E:a8p6",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "evidence": []
   },
@@ -2289,13 +2289,13 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big ideas \"interactions between species\", \"adaptation/evolution\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands \"Being seen\" and \"Selection\" (a9p1: the count of white and brown rabbits caught on snow, where the model settles a white rabbit's catch by a coin flip, plan 023 BG9; a9p2: a rabbit's chance of being seen changes with its colour as the snow melts). Wording is ours.",
+   "inferred_from": "the paper's big ideas \"interactions between species\", \"adaptation/evolution\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands \"Being seen\" and \"Selection\" (a9p4: the count of white and brown rabbits caught on snow, where the model settles a white rabbit's catch by a coin flip, plan 023 BG9; a9p5: a rabbit's chance of being seen changes with its colour as the snow melts). Wording is ours.",
    "learning_points": [
     "LP-E-C14"
    ],
    "pages": [
-    "lesson:E:a9p1",
-    "lesson:E:a9p2"
+    "lesson:E:a9p4",
+    "lesson:E:a9p5"
    ],
    "evidence": []
   },
@@ -2307,13 +2307,14 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "the paper's big idea \"interactions between species\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Webs\" (a10p1: grass, rabbits and hawks; a10p2: also foxes; each kind has an add and a remove button and a series in the graph). Wording is ours.",
+   "inferred_from": "the paper's big idea \"interactions between species\" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand \"Webs\" (a10p5: grass, rabbits and hawks; a10p8: also foxes; each kind has an add and a remove button and a series in the graph). Wording is ours.",
    "learning_points": [
     "LP-E-C15"
    ],
    "pages": [
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "evidence": []
   },
@@ -2325,17 +2326,17 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the design of the first pages (a1p1: one seed pack and five boxes that differ only in light; a1p2, a5p1: three seed packs that differ in one feature only) and the cross-cutting inquiry strand of section 2.2 (the existing node MC-X-confounded-comparison is its rival). Wording is ours.",
+   "inferred_from": "no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the design of the first pages (a1p3: one seed pack and five boxes that differ only in light; a1p4, a5p2: three seed packs that differ in one feature only) and the cross-cutting inquiry strand of section 2.2 (the existing node MC-X-confounded-comparison is its rival). Wording is ours.",
    "learning_points": [
     "LP-E-P1"
    ],
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
-    "lesson:E:a5p1",
-    "lesson:E:a7p1",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a1p3",
+    "lesson:E:a5p2",
+    "lesson:E:a7p3",
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "evidence": []
   },
@@ -2347,22 +2348,21 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the graphs the models draw (a1p3, a2p1, a3p2, a4p1, a4p2: flowering plants by leaf size; a5p1, a5p2: by root size; a7p1: grass by root size; a8p1, a8p2: two bar charts; a9p1, a9p2: white and brown rabbits) and the paper's point that the group, not the single plant, is what changes. Wording is ours.",
+   "inferred_from": "no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the graphs the models draw (a1p4, a2p2, a3p5, a4p3: flowering plants by leaf size; a5p2, a5p4: by root size; a7p3: grass by root size; a8p4, a8p6: two bar charts; a9p4, a9p5: white and brown rabbits) and the paper's point that the group, not the single plant, is what changes. Wording is ours.",
    "learning_points": [
     "LP-E-P2"
    ],
    "pages": [
-    "lesson:E:a1p3",
-    "lesson:E:a2p1",
-    "lesson:E:a3p2",
-    "lesson:E:a4p2",
-    "lesson:E:a5p1",
+    "lesson:E:a1p4",
+    "lesson:E:a2p2",
+    "lesson:E:a3p5",
     "lesson:E:a5p2",
-    "lesson:E:a7p1",
-    "lesson:E:a8p1",
-    "lesson:E:a8p2",
-    "lesson:E:a9p1",
-    "lesson:E:a9p2"
+    "lesson:E:a5p4",
+    "lesson:E:a7p3",
+    "lesson:E:a8p4",
+    "lesson:E:a8p6",
+    "lesson:E:a9p4",
+    "lesson:E:a9p5"
    ],
    "evidence": []
   },
@@ -2374,16 +2374,16 @@
    "basis": "inferred",
    "source": "docs/completion/023-PLANNING.md",
    "locator": "section 3, \"Eleven big ideas\"",
-   "inferred_from": "no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): what the ordered boxes allow (a1p2, a1p3: leaf sizes 1, 5 and 9 flower at light 10, 6 and 2, so a middle leaf size predicts a middle box) and the reversed pair a8p1 and a8p2 (what building the dam did predicts what removing it does); the curriculum's last activity asks students to \"form hypotheses\" (plan 023 section 2.1). Wording is ours.",
+   "inferred_from": "no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): what the ordered boxes allow (a1p4: leaf sizes 1, 5 and 9 flower at light 10, 6 and 2, so a middle leaf size predicts a middle box) and the reversed pair a8p4 and a8p6 (what building the dam did predicts what removing it does); the curriculum's last activity asks students to \"form hypotheses\" (plan 023 section 2.1). Wording is ours.",
    "learning_points": [
     "LP-E-R1"
    ],
    "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a8p2",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a1p4",
+    "lesson:E:a8p6",
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "evidence": []
   }

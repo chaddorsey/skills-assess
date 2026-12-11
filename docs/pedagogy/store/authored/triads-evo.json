@@ -64,7 +64,7 @@
    "namesMechanism": false,
    "truth": false,
    "truthNote": "It denies ST-E-010, which the claim record holds true in the model: in winter a plant's health is halved at every step (\"this.set('health', health * 0.5);\", quoted in claims-evo.json), so the plants of one year are gone and next year's plants grow from the seeds they dropped.",
-   "why": "The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p1 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. \"The plant comes back each year\" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say."
+   "why": "The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p2 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. \"The plant comes back each year\" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say."
   }
  ],
  "signWordings": [
@@ -211,8 +211,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p1",
-     "a1p2"
+     "a1p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -329,8 +328,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p2",
-     "a5p1"
+     "a5p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -448,8 +446,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p2",
-     "a1p3"
+     "a1p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -457,7 +454,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-04",
-     "differs": "TR-E-04 has the other rival (more light or water is better) and reads the graph; it also fits the boxes of different water (a5p1), a second living system for the same target."
+     "differs": "TR-E-04 has the other rival (more light or water is better) and reads the graph; it also fits the boxes of different water (a5p2), a second living system for the same target."
     }
    ],
    "signFit": {
@@ -571,8 +568,8 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p3",
-     "a5p1"
+     "a1p4",
+     "a5p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -695,8 +692,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p2",
-     "a1p3"
+     "a1p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -816,7 +812,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a5p1"
+     "a5p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -942,7 +938,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p1"
+     "a2p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1066,8 +1062,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p2",
-     "a3p2"
+     "a2p7",
+     "a3p2",
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1185,8 +1182,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p2",
-     "a3p2"
+     "a2p7",
+     "a3p2",
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1304,8 +1302,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p2",
-     "a3p2"
+     "a2p7",
+     "a3p2",
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1433,7 +1432,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a3p2"
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1557,7 +1556,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a5p2"
+     "a5p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1680,8 +1679,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a4p1",
-     "a4p2"
+     "a4p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1805,7 +1803,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a4p1"
+     "a4p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1930,7 +1928,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a8p1"
+     "a8p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry; the target among grass and rabbits; TR-E-16 is the same target among rabbits and hawks"
    },
@@ -1938,7 +1936,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-16",
-     "differs": "TR-E-16 sets the same target among rabbits and hawks (a9p2): the rival is about fur color, and the companion is about counting."
+     "differs": "TR-E-16 sets the same target among rabbits and hawks (a9p5): the rival is about fur color, and the companion is about counting."
     }
    ],
    "signFit": {
@@ -2054,7 +2052,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a9p2"
+     "a9p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement; the target among rabbits and hawks; TR-E-15 is the same target among grass and rabbits"
    },
@@ -2062,7 +2060,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-15",
-     "differs": "TR-E-15 sets the same target among grass and rabbits (a8p1): the rival is about roots, and the companion is the chain from water to grass to rabbits."
+     "differs": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about roots, and the companion is the chain from water to grass to rabbits."
     }
    ],
    "signFit": {
@@ -2184,7 +2182,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a8p1"
+     "a8p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -2301,7 +2299,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a8p2"
+     "a8p6"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -2419,7 +2417,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a6p1"
+     "a6p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2545,7 +2543,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a6p2"
+     "a6p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2663,7 +2661,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a7p1"
+     "a7p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2782,7 +2780,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a7p2"
+     "a7p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2899,7 +2897,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a9p1"
+     "a9p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -3027,7 +3025,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a9p2"
+     "a9p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -3150,8 +3148,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a10p1",
-     "a10p2"
+     "a10p5",
+     "a10p8",
+     "a10p9"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -3272,8 +3271,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a10p1",
-     "a10p2"
+     "a10p5",
+     "a10p8",
+     "a10p9"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },

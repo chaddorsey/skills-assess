@@ -3,17 +3,17 @@
   "seed": 7,
   "slides": [
     {
-      "slide": "i1-1", "page": "a1p1",
+      "slide": "i1-1", "page": "a1p3",
       "what": "the greenhouse as it loads: five empty flower boxes, the sun beside each, brightest at the top",
       "steps": [["shot", "i1-1.jpg", "field"]]
     },
     {
-      "slide": "i1-2", "page": "a1p2", "scale": 2,
+      "slide": "i1-2", "page": "a1p4", "scale": 2,
       "what": "a close look at the two lowest boxes and the toolbar under them, with its three seed packs",
       "steps": [["shot", "i1-2.jpg", "env@0,0.55,0.55,1"]]
     },
     {
-      "slide": "i1-3", "page": "a1p2",
+      "slide": "i1-3", "page": "a1p4",
       "what": "one seed of each of the three packs planted in every box, Play, Pause at tick 10: young plants in all five boxes",
       "steps": [
         ["tap", "add-seeds-1"], ["field", 0.3, 0.16, 0.3, 0.35, 0.3, 0.53, 0.3, 0.71, 0.3, 0.875],
@@ -24,12 +24,12 @@
       ]
     },
     {
-      "slide": "i1-4", "page": "a5p1",
+      "slide": "i1-4", "page": "a5p2",
       "what": "the five tall water boxes as they load, with the drop under each showing how much water it gets (toolbar cut off)",
       "steps": [["shot", "i1-4.jpg", "env@0,0,1,0.905"]]
     },
     {
-      "slide": "i2-1", "page": "a2p1",
+      "slide": "i2-1", "page": "a2p2",
       "what": "the big field: three seeds of each pack planted in a row (pack 3 near the dim top, pack 1 in the middle, pack 2 near the bright bottom), Play, Pause in the first summer: flowering plants in three rows, the suns down its side brighter toward the bottom",
       "steps": [
         ["tap", "add-seeds-3"], ["field", 0.3, 0.15, 0.55, 0.15, 0.8, 0.15],
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "slide": "i2-2", "page": "a2p1",
+      "slide": "i2-2", "page": "a2p2",
       "what": "a pair: three seeds of the first pack planted in one row, Play; the field in its first summer (flowering plants), then, after the model's winter message's Ok, the same field four ticks into the next winter (snow; the model does not stop then, so no Pause)",
       "steps": [
         ["tap", "add-seeds-1"], ["field", 0.25, 0.6, 0.5, 0.6, 0.75, 0.6],
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "slide": "i2-3", "page": "a2p1", "scale": 2,
+      "slide": "i2-3", "page": "a2p2", "scale": 2,
       "what": "a pair, close up on the same part of the field: the same three seeds and Play as i2-2; in the first fall the parent plants with the seeds they dropped, then (after the winter message's Ok) the next summer, young plants grown where the seeds fell",
       "steps": [
         ["tap", "add-seeds-1"], ["field", 0.25, 0.6, 0.5, 0.6, 0.75, 0.6],
@@ -65,22 +65,22 @@
       ]
     },
     {
-      "slide": "i3-1", "page": "a6p1",
+      "slide": "i3-1", "page": "a6p2",
       "what": "the rabbit field, Play, the up arrow pressed six times, Pause at tick 40: the rabbit on the grass, the arrow buttons, hunger bar and graph beside it",
       "steps": [["tap", "play"], ["tap", "up"], ["tap", "up"], ["tap", "up"], ["tap", "up"], ["tap", "up"], ["tap", "up"], ["until", "hazbotRun.current().tick >= 40"], ["tap", "pause"], ["shot", "i3-1.jpg", "stage"]]
     },
     {
-      "slide": "i3-2", "page": "a6p1", "scale": 2,
+      "slide": "i3-2", "page": "a6p2", "scale": 2,
       "what": "Play, the rabbit not moved, Pause once its hunger (100 minus its energy) reaches 60: the panel beside the field (time, arrow buttons, the hunger bar risen toward Very hungry)",
       "steps": [["tap", "play"], ["until", "100 - model.rabbit.get('energy') >= 60", 60000], ["tap", "pause"], ["shot", "i3-2.jpg", "hunger-panel"]]
     },
     {
-      "slide": "i3-3", "page": "a9p1",
+      "slide": "i3-3", "page": "a9p4",
       "what": "the hawk model: Play, the mouse moved over the field (the hawk follows it), Pause at tick 90: the hawk among white and brown rabbits on snowy grass, with its rabbits graph",
       "steps": [["tap", "play"], ["hover", 0.5, 0.5], ["until", "hazbotRun.current().tick >= 45"], ["hover", 0.3, 0.4], ["until", "hazbotRun.current().tick >= 90"], ["tap", "pause"], ["shot", "i3-3.jpg", "stage"]]
     },
     {
-      "slide": "i4-1", "page": "a4p1",
+      "slide": "i4-1", "page": "a4p3",
       "what": "the mountain model: Seeds, Play, at the first summer after tick 120 the second mountain height pressed, Pause: a row of mountains across the field, the plants still on both sides",
       "steps": [
         ["tap", "add-seeds"], ["tap", "play"],
@@ -90,12 +90,12 @@
       ]
     },
     {
-      "slide": "i4-2", "page": "a8p1",
+      "slide": "i4-2", "page": "a8p4",
       "what": "the dam model: Grass, Rabbits, Build Dam, Play, Pause at tick 230: the dam across the river, water held above it, the water gauge and the two graphs",
       "steps": [["tap", "add-grass"], ["tap", "add-rabbits"], ["tap", "build-button"], ["tap", "play"], ["until", "hazbotRun.current().tick >= 230"], ["tap", "pause"], ["shot", "i4-2.jpg", "stage"]]
     },
     {
-      "slide": "i4-3", "page": "a9p2",
+      "slide": "i4-3", "page": "a9p5",
       "what": "a pair from one run of the snow model (the owner rejected the first still, 2026-12-10: its graph already showed the brown rabbits falling): Grass, Rabbits, Hawks, Play, Pause at tick 1-2 while the white and brown counts are still equal (15 and 15; checked) and cut the graph; then Play, Pause at tick 20 and cut the field (rabbits grown big enough to see, two hawks)",
       "steps": [
         ["tap", "add-grass"], ["tap", "add-rabbits"], ["tap", "add-hawks"], ["tap", "play"],
@@ -107,17 +107,17 @@
       ]
     },
     {
-      "slide": "open-1", "page": "a10p1",
+      "slide": "open-1", "page": "a10p5",
       "what": "the open model: Grass, Rabbits, Hawks pressed, Play, Pause at tick 30: all three kinds on the field, the add buttons and the Remove buttons under them",
       "steps": [["tap", "add-grass"], ["tap", "add-rabbits"], ["tap", "add-hawks"], ["tap", "play"], ["until", "hazbotRun.current().tick >= 30"], ["tap", "pause"], ["shot", "open-1.jpg", "stage"]]
     },
     {
-      "slide": "open-2", "app": "/?sim=evolution-readiness&page=a10p1&question=1&drafts=1", "page": "a10p1", "scale": 2,
+      "slide": "open-2", "app": "/?sim=evolution-readiness&page=a10p5&question=1&drafts=1", "page": "a10p5", "scale": 2,
       "what": "the activity's question band on the open page (question=1&drafts=1), a question typed and Save pressed, so the panel asking what you will change shows its choices (two start pressed, from the keyword table)",
       "steps": [["fill", "cq-input", "What happens to the rabbits if there are no hawks?"], ["tap", "cq-save"], ["wait", 800], ["shot", "open-2.jpg", "question"]]
     },
     {
-      "slide": "open-3", "page": "a10p1", "scale": 2,
+      "slide": "open-3", "page": "a10p5", "scale": 2,
       "what": "the open model's graph: Grass, Rabbits, Hawks, Play, Pause at tick 350: a line for each kind over about 20 seconds",
       "steps": [["tap", "add-grass"], ["tap", "add-rabbits"], ["tap", "add-hawks"], ["tap", "play"], ["until", "hazbotRun.current().tick >= 350"], ["tap", "pause"], ["shot", "open-3.jpg", "graph"]]
     }

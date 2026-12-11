@@ -80,7 +80,7 @@ describe("the refusal table per page (plan 028, unit GR; was: every graph action
   });
 
   it("the actions outside the graph keep plan 022's refusals (camera, region highlight, predicates)", () => {
-    const table = capabilityRefusals(erAdapter, "a9p2");
+    const table = capabilityRefusals(erAdapter, "a9p5");
     expect(Object.keys(table).sort()).toEqual(["clearHighlight", "highlight", "hold", "restoreView", "setGraphRange", "view"]);
     expect(reasonOf(table, { type: "view", region: { name: "field" } })).toBe('view is refused: the simulation "evolution-readiness" has no camera capability');
     expect(reasonOf(table, { type: "clearHighlight" })).toBe('clearHighlight is refused: the simulation "evolution-readiness" has no highlight capability');

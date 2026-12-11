@@ -735,7 +735,7 @@ test('EC8: every student-facing string is within 25 words and 118 characters; th
 test('EC8: one deck per investigation, on its first page, and one for the open pages', () => {
   const d = evoDoc();
   assert.deepEqual(d.contextDecks.map((x) => [x.id, x.kind, x.page, x.question]), [
-    ['er-i1', 'activity', 'a1p1', 'i1'], ['er-i2', 'activity', 'a2p1', 'i2'], ['er-i3', 'activity', 'a6p1', 'i3'], ['er-i4', 'activity', 'a4p1', 'i4'], ['er-open', 'open', 'a10p1', null],
+    ['er-i1', 'activity', 'a1p3', 'i1'], ['er-i2', 'activity', 'a2p2', 'i2'], ['er-i3', 'activity', 'a6p2', 'i3'], ['er-i4', 'activity', 'a4p3', 'i4'], ['er-open', 'open', 'a10p5', null],
   ]);
 });
 

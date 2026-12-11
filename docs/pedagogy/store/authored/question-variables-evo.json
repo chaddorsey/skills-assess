@@ -1,5 +1,5 @@
 {
- "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), unit EC8: the keyword table that PRE-SELECTS the variable chips under a question the student wrote on an open page of Evolution Readiness (a10p1, a10p2); plan 021 OX3's mechanism, as flood's question-variables-flood.json. PROPOSED, NOT APPROVED (plan 023 D3): the owner reviews it. Never shown to a student: it only decides which of the twelve chips start pressed; the student confirms or changes them. Generated into packages/contracts/src/statements/question-variables-evo.ts by `node scripts/pedagogy-questions.mjs`; never edit that file by hand.",
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), unit EC8: the keyword table that PRE-SELECTS the variable chips under a question the student wrote on an open page of Evolution Readiness (a10p5, a10p8); plan 021 OX3's mechanism, as flood's question-variables-flood.json. PROPOSED, NOT APPROVED (plan 023 D3): the owner reviews it. Never shown to a student: it only decides which of the twelve chips start pressed; the student confirms or changes them. Generated into packages/contracts/src/statements/question-variables-evo.ts by `node scripts/pedagogy-questions.mjs`; never edit that file by hand.",
  "status": "PROPOSED",
  "sim": "evolution-readiness",
  "date": "2026-12-09",

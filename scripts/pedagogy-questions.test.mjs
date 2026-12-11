@@ -96,7 +96,7 @@ const fullEvo = () => ({
     id: `CQ-E-${i}`, activity: i, text: `Question ${i}?`, status: 'proposed',
     pages: evoMod.ER_PAGE_TABLE_FOR_TESTS.filter((r) => r.investigation === i).map((r) => r.id),
   })),
-  open: { pages: ['a10p1', 'a10p2'] },
+  open: { pages: ['a10p5', 'a10p8', 'a10p9'] },
 });
 
 test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.ts is what the generator writes (twice, identical bytes)', () => {
@@ -107,15 +107,15 @@ test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.
   assert.deepEqual(checkCommitted(), []);
 });
 
-test('CQ-E: four proposed rows on the page table\'s investigations pass; the 19 ordered pages each in one; open is a10p1, a10p2', () => {
+test('CQ-E: four proposed rows on the page table\'s investigations pass; the 18 ordered pages each in one; open is a10p5, a10p8, a10p9', () => {
   const d = fullEvo();
   assert.deepEqual(evoMod.checkEvoQuestions(d), []);
   const pages = d.questions.flatMap((q) => q.pages);
-  assert.equal(pages.length, 19);
-  assert.equal(new Set(pages).size, 19);
+  assert.equal(pages.length, 18);
+  assert.equal(new Set(pages).size, 18);
   const ts = evoMod.renderEvoTs(d);
   assert.match(ts, /"CQ-E-i4"/);
-  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p1","a10p2"\]/);
+  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p5","a10p8","a10p9"\]/);
 });
 
 test('CQ-E: approved status, a missing investigation, wrong pages, a forbidden word and approvedBy each fail', () => {
@@ -126,7 +126,7 @@ test('CQ-E: approved status, a missing investigation, wrong pages, a forbidden w
   assert.match(bad((d) => { d.questions[1].pages = d.questions[1].pages.slice(1); }).join('\n'), /are not the page table's pages of i2/);
   assert.match(bad((d) => { d.questions[2].text = 'Which rabbit is wrong?'; }).join('\n'), /forbidden word "wrong"/);
   assert.match(bad((d) => { d.questions[3].approvedBy = { sheet: 'x', answer: 'y' }; }).join('\n'), /approvedBy/);
-  assert.match(bad((d) => { d.open.pages = ['a10p1']; }).join('\n'), /open pages/);
+  assert.match(bad((d) => { d.open.pages = ['a10p5']; }).join('\n'), /open pages/);
 });
 
 // Plan 023, unit EC8: Evolution Readiness's keyword table.

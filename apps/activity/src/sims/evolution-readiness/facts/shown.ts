@@ -128,7 +128,7 @@ function newValues(run: ErRunFacts, species: string, trait: string, keep: (earli
 
 const rules: ErShownRule[] = [
   {
-    // "Almost all the plants die in winter. Their kind lives on through the seeds they drop." (a2p1, a3p1, a3p2, a5p2)
+    // "Almost all the plants die in winter. Their kind lives on through the seeds they drop." (a2p2, a4p2, a3p5, a5p4)
     claim: "ST-E-010",
     status: "approximate",
     note:
@@ -148,7 +148,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "Most young plants have the same leaf size as their parent." (a2p1, a2p2, a3p1, a3p2)
+    // "Most young plants have the same leaf size as their parent." (a2p2, a2p7, a4p2, a3p5)
     claim: "ST-E-012",
     status: "approximate",
     note:
@@ -170,7 +170,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // MISCONCEPTION "Young plants get the leaf size they need for the spot where they grow." (a2p2, a3p2)
+    // MISCONCEPTION "Young plants get the leaf size they need for the spot where they grow." (a2p7, a3p5)
     claim: "ST-E-018",
     status: "approximate",
     note:
@@ -188,11 +188,11 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted." (a3p2, a5p2)
+    // "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted." (a3p5, a5p4)
     claim: "ST-E-020",
     status: "approximate",
     note:
-      "Read as: leaf sizes (root sizes on a5p2) that no earlier reading of the run counted appear at a later one, and the plant count rose. Where in the field the new plants grow (the claim's field-top and field-bottom) is not in the state, so the spread itself is not read.",
+      "Read as: leaf sizes (root sizes on a5p4) that no earlier reading of the run counted appear at a later one, and the plant count rose. Where in the field the new plants grow (the claim's field-top and field-bottom) is not in the state, so the spread itself is not read.",
     read(run) {
       const fe = firstAndEnd(run);
       if (fe === null) return null;
@@ -204,21 +204,21 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // MISCONCEPTION "Young plants with new leaf sizes show up because the light has changed and the plants need them." (a4p1, a4p2)
+    // MISCONCEPTION "Young plants with new leaf sizes show up because the light has changed and the plants need them." (a4p3)
     claim: "ST-E-022",
     status: "computable",
     note: null,
     read: (run) => newSizeWithMountainsLow(run),
   },
   {
-    // "A few young plants have a new leaf size even when the light stays the same." (a4p1, a4p2)
+    // "A few young plants have a new leaf size even when the light stays the same." (a4p3)
     claim: "ST-E-023",
     status: "computable",
     note: null,
     read: (run) => newSizeWithMountainsLow(run),
   },
   {
-    // "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years." (a4p1, a4p2, a8p1, a9p2)
+    // "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years." (a4p3, a8p4, a9p5)
     claim: "ST-E-024",
     status: "approximate",
     note:
@@ -237,11 +237,11 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "Grass that a rabbit eats is gone from the field." (a6p1, a6p2)
+    // "Grass that a rabbit eats is gone from the field." (a6p2, a6p4)
     claim: "ST-E-030",
     status: "approximate",
     note:
-      "Read as: with a rabbit in the field (and on a6p1 steered by the student), the grass count at the closing reading is below the first reading's. The count is the field's: grass that grows back hides some that was eaten, and no single plant is followed.",
+      "Read as: with a rabbit in the field (and on a6p2 steered by the student), the grass count at the closing reading is below the first reading's. The count is the field's: grass that grows back hides some that was eaten, and no single plant is followed.",
     read(run, page) {
       const fe = firstAndEnd(run);
       if (fe === null) return null;
@@ -254,7 +254,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "When more rabbits come to a field, there is less grass for each one." (a6p2)
+    // "When more rabbits come to a field, there is less grass for each one." (a6p4)
     claim: "ST-E-031",
     status: "computable",
     note: null,
@@ -271,7 +271,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "Grass plants are not all alike. Some are small and some are big." (a7p1, a7p2)
+    // "Grass plants are not all alike. Some are small and some are big." (a7p3, a7p5)
     claim: "ST-E-035",
     status: "computable",
     note: null,
@@ -282,7 +282,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "Less water changes the grass first. Then the new mix of grass changes the rabbits." (a8p1; hold: dam built)
+    // "Less water changes the grass first. Then the new mix of grass changes the rabbits." (a8p4; hold: dam built)
     claim: "ST-E-039",
     status: "approximate",
     note:
@@ -304,7 +304,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "When the water comes back, grass with small roots grows below the dam again." (a8p2; hold: dam removed)
+    // "When the water comes back, grass with small roots grows below the dam again." (a8p6; hold: dam removed)
     claim: "ST-E-040",
     status: "approximate",
     note:
@@ -319,7 +319,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones." (a9p2)
+    // "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones." (a9p5)
     claim: "ST-E-046",
     status: "approximate",
     note:
@@ -337,7 +337,7 @@ const rules: ErShownRule[] = [
     },
   },
   {
-    // "Taking away one kind of living thing changes how many there are of the others." (a10p1, a10p2; hold: removed)
+    // "Taking away one kind of living thing changes how many there are of the others." (a10p5, a10p8; hold: removed)
     claim: "ST-E-049",
     status: "approximate",
     note:

@@ -17,27 +17,27 @@
    ],
    "targetsBasis": "ER_REGION_NAMES `field`: \"the whole canvas, on every incarnation\" (packages/sim-host/src/sims/evolution-readiness/regions.ts, plan 022 ER4).",
    "pages": [
-    "a1p1",
-    "a1p2",
     "a1p3",
-    "a2p1",
+    "a1p4",
     "a2p2",
-    "a3p1",
+    "a2p7",
     "a3p2",
-    "a4p1",
+    "a3p5",
     "a4p2",
-    "a5p1",
+    "a4p3",
     "a5p2",
-    "a6p1",
+    "a5p4",
     "a6p2",
-    "a7p1",
-    "a7p2",
-    "a8p1",
-    "a8p2",
-    "a9p1",
-    "a9p2",
-    "a10p1",
-    "a10p2"
+    "a6p4",
+    "a7p3",
+    "a7p5",
+    "a8p4",
+    "a8p6",
+    "a9p4",
+    "a9p5",
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "pagesBasis": "Every curriculum page shows its model's field; the 26 reveal entries that read `field` (reveal-evo.json) sit on pages of every investigation.",
    "tour": [
@@ -81,15 +81,15 @@
   {
    "id": "graph",
    "kind": "display",
-   "name": "The graph (a chart beside the model; on a4p1 it is shown and hidden by a checkbox)",
+   "name": "The graph (a chart beside the model; on a4p3 it is shown and hidden by a checkbox)",
    "targets": [
     "anchor:chart-visibility"
    ],
-   "targetsBasis": "ER_ANCHORS `chart-visibility`, the checkbox that shows the chart on mountain-sunlight-variation (layout.ts ER_ANCHORS_BY_MODEL). The charts themselves carry no data-testid, and `make-graph` (five-sunlight-three-plants-graph, a1p3) is on a page no graph claim lists.",
+   "targetsBasis": "ER_ANCHORS `chart-visibility`, the checkbox that shows the chart on mountain-sunlight-variation (layout.ts ER_ANCHORS_BY_MODEL). The charts themselves carry no data-testid, and `make-graph` (five-sunlight-three-plants-graph, a1p4) is on a page no graph claim lists.",
    "pages": [
-    "a4p1"
+    "a4p3"
    ],
-   "pagesBasis": "The only page where a graph claim (ST-E-021 to ST-E-024) and a graph control meet. On the other graph pages (a4p2, a6p1, a6p2, a7p1, a8p1, a8p2, a9p2, a10p1, a10p2) the chart is always shown and has no anchor to point at.",
+   "pagesBasis": "The only page where a graph claim (ST-E-021 to ST-E-024) and a graph control meet. On the other graph pages (a4p3, a6p2, a6p4, a7p3, a8p4, a8p6, a9p5, a10p5, a10p8) the chart is always shown and has no anchor to point at.",
    "tour": [
     "lookAt anchor:chart-visibility",
     "pointAt anchor:chart-visibility",
@@ -109,14 +109,14 @@
     "event": "ControlChanged",
     "dataKey": null
    },
-   "useBasis": "The shell logs the checkbox as ControlChanged {id: \"chart-visibility\", value} (shell/log.js); the use rule reads the event name only (claims/affordances.ts: a dataKey is a key present in the data, and every ControlChanged has `id`), so on a4p1 any control change (the mountain radios too) counts as a use.",
+   "useBasis": "The shell logs the checkbox as ControlChanged {id: \"chart-visibility\", value} (shell/log.js); the use rule reads the event name only (claims/affordances.ts: a dataKey is a key present in the data, and every ControlChanged has `id`), so on a4p3 any control change (the mountain radios too) counts as a use.",
    "notes": [
-    "On a4p1 the mountain radios are ControlChanged too, so \"used\" is read loosely there (see useBasis)."
+    "On a4p3 the mountain radios are ControlChanged too, so \"used\" is read loosely there (see useBasis)."
    ],
    "options": [
     {
      "id": "A",
-     "what": "Ring the \"show the graph\" checkbox on a4p1, then go home."
+     "what": "Ring the \"show the graph\" checkbox on a4p3, then go home."
     },
     {
      "id": "B",
@@ -168,14 +168,14 @@
   {
    "id": "rain",
    "kind": "setting",
-   "name": "Rain (the \"Amount of rain\" menu and its OK button, a7p1)",
+   "name": "Rain (the \"Amount of rain\" menu and its OK button, a7p3)",
    "targets": [
     "anchor:water-level-select",
     "anchor:rain-ok"
    ],
    "targetsBasis": "ER_ANCHORS `water-level-select` and `rain-ok` on grass-variation (layout.ts).",
    "pages": [
-    "a7p1"
+    "a7p3"
    ],
    "pagesBasis": "grass-variation is the only curriculum incarnation with a rain control (ST-E-033, ST-E-034).",
    "tour": [
@@ -224,15 +224,15 @@
   {
    "id": "dam",
    "kind": "setting",
-   "name": "The dam (the \"Build Dam\" button, a8p1)",
+   "name": "The dam (the \"Build Dam\" button, a8p4)",
    "targets": [
     "anchor:build-button"
    ],
-   "targetsBasis": "ER_ANCHORS `build-button` on dam-plants-rabbits (layout.ts). The reverse model's `remove-button` is on a8p2 only, and one tour plays on every page it lists.",
+   "targetsBasis": "ER_ANCHORS `build-button` on dam-plants-rabbits (layout.ts). The reverse model's `remove-button` is on a8p6 only, and one tour plays on every page it lists.",
    "pages": [
-    "a8p1"
+    "a8p4"
    ],
-   "pagesBasis": "ST-E-039 holds the dam built on a8p1; ST-E-040 holds it removed on a8p2, where the page tour tour-a8p2 rings the remove button.",
+   "pagesBasis": "ST-E-039 holds the dam built on a8p4; ST-E-040 holds it removed on a8p6, where the page tour tour-a8p6 rings the remove button.",
    "tour": [
     "lookAt anchor:build-button",
     "pointAt anchor:build-button",
@@ -254,16 +254,16 @@
    },
    "useBasis": "The shell logs the button as ControlChanged {id: \"build-button\"} (fixtures/evolution-readiness/log-stream-dam-plants-rabbits.jsonl; facts/settings.ts reads `dam`).",
    "notes": [
-    "On a8p1 the highlight radios are ControlChanged too, so \"used\" is read loosely there (see the graph row)."
+    "On a8p4 the highlight radios are ControlChanged too, so \"used\" is read loosely there (see the graph row)."
    ],
    "options": [
     {
      "id": "A",
-     "what": "Ring Build Dam on a8p1 (and leave the remove button to tour-a8p2)."
+     "what": "Ring Build Dam on a8p4 (and leave the remove button to tour-a8p6)."
     },
     {
      "id": "B",
-     "what": "Ring Remove the Dam on a8p2 instead."
+     "what": "Ring Remove the Dam on a8p6 instead."
     },
     {
      "id": "C",
@@ -271,20 +271,21 @@
     }
    ],
    "bestGuess": "A",
-   "bestGuessWhy": "Building the dam is the act the investigation starts from; a8p2 opens with the dam built."
+   "bestGuessWhy": "Building the dam is the act the investigation starts from; a8p6 opens with the dam built."
   },
   {
    "id": "removed",
    "kind": "setting",
-   "name": "Taking a kind away (the remove buttons of the toolbar, a10p1 and a10p2)",
+   "name": "Taking a kind away (the remove buttons of the toolbar, a10p5 and a10p8)",
    "targets": [
     "anchor:remove-rabbits",
     "anchor:remove-hawks"
    ],
-   "targetsBasis": "ER_ANCHORS `remove-rabbits` and `remove-hawks`, on both super-model incarnations (layout.ts ER_TOOLBAR_BY_MODEL); `remove-foxes` is on a10p2 only.",
+   "targetsBasis": "ER_ANCHORS `remove-rabbits` and `remove-hawks`, on both super-model incarnations (layout.ts ER_TOOLBAR_BY_MODEL); `remove-foxes` is on a10p8 only.",
    "pages": [
-    "a10p1",
-    "a10p2"
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "pagesBasis": "The two open pages (ST-E-049).",
    "tour": [
@@ -320,7 +321,7 @@
     },
     {
      "id": "B",
-     "what": "Ring every remove button the page has (four on a10p2)."
+     "what": "Ring every remove button the page has (four on a10p8)."
     },
     {
      "id": "C",
@@ -333,8 +334,8 @@
  ],
  "pageTours": [
   {
-   "page": "a1p1",
-   "script": "tour-a1p1",
+   "page": "a1p3",
+   "script": "tour-a1p3",
    "tour": [
     "lookAt anchor:add-seeds",
     "pointAt anchor:add-seeds",
@@ -372,57 +373,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a1p2",
-   "script": "tour-a1p2",
-   "tour": [
-    "lookAt anchor:add-seeds-1",
-    "pointAt anchor:add-seeds-1",
-    "pulse add-seeds-1",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:add-seeds-2",
-    "pointAt anchor:add-seeds-2",
-    "pulse add-seeds-2",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:add-seeds-3",
-    "pointAt anchor:add-seeds-3",
-    "pulse add-seeds-3",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:play",
-    "pointAt anchor:play",
-    "pulse play",
-    "wait 2s",
-    "clearPulse",
-    "lookAt region:field:0",
-    "pointAt region:field:0",
-    "wait 1500ms",
-    "clearPulse",
-    "goHome"
-   ],
-   "plain": "Rings and points at add-seeds-1, add-seeds-2, add-seeds-3, play in turn; then points at the model's field; then goes home.",
-   "basis": "Three seed packs, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
-   "options": [
-    {
-     "id": "A",
-     "what": "As written: the controls, then the field."
-    },
-    {
-     "id": "B",
-     "what": "Only Play and the field."
-    },
-    {
-     "id": "C",
-     "what": "No page tour."
-    }
-   ],
-   "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
-  },
-  {
-   "page": "a1p3",
-   "script": "tour-a1p3",
+   "page": "a1p4",
+   "script": "tour-a1p4",
    "tour": [
     "lookAt anchor:add-seeds-1",
     "pointAt anchor:add-seeds-1",
@@ -465,8 +417,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a2p1",
-   "script": "tour-a2p1",
+   "page": "a2p2",
+   "script": "tour-a2p2",
    "tour": [
     "lookAt anchor:add-seeds-1",
     "pointAt anchor:add-seeds-1",
@@ -509,8 +461,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a2p2",
-   "script": "tour-a2p2",
+   "page": "a2p7",
+   "script": "tour-a2p7",
    "tour": [
     "lookAt anchor:add-seeds",
     "pointAt anchor:add-seeds",
@@ -553,50 +505,6 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a3p1",
-   "script": "tour-a3p1",
-   "tour": [
-    "lookAt anchor:add-seeds",
-    "pointAt anchor:add-seeds",
-    "pulse add-seeds",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:info",
-    "pointAt anchor:info",
-    "pulse info",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:play",
-    "pointAt anchor:play",
-    "pulse play",
-    "wait 2s",
-    "clearPulse",
-    "lookAt region:field:0",
-    "pointAt region:field:0",
-    "wait 1500ms",
-    "clearPulse",
-    "goHome"
-   ],
-   "plain": "Rings and points at add-seeds, info, play in turn; then points at the model's field; then goes home.",
-   "basis": "Add seeds, the look-closer tool, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
-   "options": [
-    {
-     "id": "A",
-     "what": "As written: the controls, then the field."
-    },
-    {
-     "id": "B",
-     "what": "Only Play and the field."
-    },
-    {
-     "id": "C",
-     "what": "No page tour."
-    }
-   ],
-   "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
-  },
-  {
    "page": "a3p2",
    "script": "tour-a3p2",
    "tour": [
@@ -605,6 +513,51 @@
     "pulse add-seeds",
     "wait 2s",
     "clearPulse",
+    "lookAt anchor:carry",
+    "pointAt anchor:carry",
+    "pulse carry",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:play",
+    "pointAt anchor:play",
+    "pulse play",
+    "wait 2s",
+    "clearPulse",
+    "lookAt region:field:0",
+    "pointAt region:field:0",
+    "wait 1500ms",
+    "clearPulse",
+    "goHome"
+   ],
+   "plain": "Rings and points at add-seeds, carry, play in turn; then points at the model's field; then goes home.",
+   "basis": "Add seeds, the carry tool, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
+   "options": [
+    {
+     "id": "A",
+     "what": "As written: the controls, then the field."
+    },
+    {
+     "id": "B",
+     "what": "Only Play and the field."
+    },
+    {
+     "id": "C",
+     "what": "No page tour."
+    }
+   ],
+   "bestGuess": "A",
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "copied_from": "copied from a2p7 by plan 028 RN; needs its own content"
+  },
+  {
+   "page": "a3p5",
+   "script": "tour-a3p5",
+   "tour": [
+    "lookAt anchor:add-seeds",
+    "pointAt anchor:add-seeds",
+    "pulse add-seeds",
+    "wait 2s",
+    "clearPulse",
     "lookAt anchor:info",
     "pointAt anchor:info",
     "pulse info",
@@ -641,8 +594,52 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a4p1",
-   "script": "tour-a4p1",
+   "page": "a4p2",
+   "script": "tour-a4p2",
+   "tour": [
+    "lookAt anchor:add-seeds",
+    "pointAt anchor:add-seeds",
+    "pulse add-seeds",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:info",
+    "pointAt anchor:info",
+    "pulse info",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:play",
+    "pointAt anchor:play",
+    "pulse play",
+    "wait 2s",
+    "clearPulse",
+    "lookAt region:field:0",
+    "pointAt region:field:0",
+    "wait 1500ms",
+    "clearPulse",
+    "goHome"
+   ],
+   "plain": "Rings and points at add-seeds, info, play in turn; then points at the model's field; then goes home.",
+   "basis": "Add seeds, the look-closer tool, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
+   "options": [
+    {
+     "id": "A",
+     "what": "As written: the controls, then the field."
+    },
+    {
+     "id": "B",
+     "what": "Only Play and the field."
+    },
+    {
+     "id": "C",
+     "what": "No page tour."
+    }
+   ],
+   "bestGuess": "A",
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+  },
+  {
+   "page": "a4p3",
+   "script": "tour-a4p3",
    "tour": [
     "lookAt anchor:mountains1",
     "pointAt anchor:mountains1",
@@ -690,52 +687,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a4p2",
-   "script": "tour-a4p2",
-   "tour": [
-    "lookAt anchor:mountains1",
-    "pointAt anchor:mountains1",
-    "pulse mountains1",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:add-seeds",
-    "pointAt anchor:add-seeds",
-    "pulse add-seeds",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:play",
-    "pointAt anchor:play",
-    "pulse play",
-    "wait 2s",
-    "clearPulse",
-    "lookAt region:field:0",
-    "pointAt region:field:0",
-    "wait 1500ms",
-    "clearPulse",
-    "goHome"
-   ],
-   "plain": "Rings and points at mountains1, add-seeds, play in turn; then points at the model's field; then goes home.",
-   "basis": "A mountain-height button, add seeds, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
-   "options": [
-    {
-     "id": "A",
-     "what": "As written: the controls, then the field."
-    },
-    {
-     "id": "B",
-     "what": "Only Play and the field."
-    },
-    {
-     "id": "C",
-     "what": "No page tour."
-    }
-   ],
-   "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
-  },
-  {
-   "page": "a5p1",
-   "script": "tour-a5p1",
+   "page": "a5p2",
+   "script": "tour-a5p2",
    "tour": [
     "lookAt anchor:add-seeds-x",
     "pointAt anchor:add-seeds-x",
@@ -783,8 +736,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a5p2",
-   "script": "tour-a5p2",
+   "page": "a5p4",
+   "script": "tour-a5p4",
    "tour": [
     "lookAt anchor:add-seeds",
     "pointAt anchor:add-seeds",
@@ -809,50 +762,6 @@
    ],
    "plain": "Rings and points at add-seeds, info, play in turn; then points at the model's field; then goes home.",
    "basis": "Add seeds, the look-closer tool, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
-   "options": [
-    {
-     "id": "A",
-     "what": "As written: the controls, then the field."
-    },
-    {
-     "id": "B",
-     "what": "Only Play and the field."
-    },
-    {
-     "id": "C",
-     "what": "No page tour."
-    }
-   ],
-   "bestGuess": "A",
-   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
-  },
-  {
-   "page": "a6p1",
-   "script": "tour-a6p1",
-   "tour": [
-    "lookAt anchor:play",
-    "pointAt anchor:play",
-    "pulse play",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:up",
-    "pointAt anchor:up",
-    "pulse up",
-    "wait 2s",
-    "clearPulse",
-    "lookAt anchor:hunger-slider",
-    "pointAt anchor:hunger-slider",
-    "pulse hunger-slider",
-    "wait 2s",
-    "clearPulse",
-    "lookAt region:field:0",
-    "pointAt region:field:0",
-    "wait 1500ms",
-    "clearPulse",
-    "goHome"
-   ],
-   "plain": "Rings and points at play, up, hunger-slider in turn; then points at the model's field; then goes home.",
-   "basis": "Play, an arrow button that steers the rabbit, then the hunger bar. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
    "options": [
     {
      "id": "A",
@@ -915,8 +824,52 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a7p1",
-   "script": "tour-a7p1",
+   "page": "a6p4",
+   "script": "tour-a6p4",
+   "tour": [
+    "lookAt anchor:play",
+    "pointAt anchor:play",
+    "pulse play",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:up",
+    "pointAt anchor:up",
+    "pulse up",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:hunger-slider",
+    "pointAt anchor:hunger-slider",
+    "pulse hunger-slider",
+    "wait 2s",
+    "clearPulse",
+    "lookAt region:field:0",
+    "pointAt region:field:0",
+    "wait 1500ms",
+    "clearPulse",
+    "goHome"
+   ],
+   "plain": "Rings and points at play, up, hunger-slider in turn; then points at the model's field; then goes home.",
+   "basis": "Play, an arrow button that steers the rabbit, then the hunger bar. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
+   "options": [
+    {
+     "id": "A",
+     "what": "As written: the controls, then the field."
+    },
+    {
+     "id": "B",
+     "what": "Only Play and the field."
+    },
+    {
+     "id": "C",
+     "what": "No page tour."
+    }
+   ],
+   "bestGuess": "A",
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+  },
+  {
+   "page": "a7p3",
+   "script": "tour-a7p3",
    "tour": [
     "lookAt anchor:water-level-select",
     "pointAt anchor:water-level-select",
@@ -964,8 +917,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a7p2",
-   "script": "tour-a7p2",
+   "page": "a7p5",
+   "script": "tour-a7p5",
    "tour": [
     "lookAt anchor:add-grass-a",
     "pointAt anchor:add-grass-a",
@@ -1003,8 +956,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a8p1",
-   "script": "tour-a8p1",
+   "page": "a8p4",
+   "script": "tour-a8p4",
    "tour": [
     "lookAt anchor:build-button",
     "pointAt anchor:build-button",
@@ -1047,8 +1000,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a8p2",
-   "script": "tour-a8p2",
+   "page": "a8p6",
+   "script": "tour-a8p6",
    "tour": [
     "lookAt anchor:remove-button",
     "pointAt anchor:remove-button",
@@ -1086,8 +1039,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a9p1",
-   "script": "tour-a9p1",
+   "page": "a9p4",
+   "script": "tour-a9p4",
    "tour": [
     "lookAt anchor:play",
     "pointAt anchor:play",
@@ -1120,8 +1073,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a9p2",
-   "script": "tour-a9p2",
+   "page": "a9p5",
+   "script": "tour-a9p5",
    "tour": [
     "lookAt anchor:add-rabbits",
     "pointAt anchor:add-rabbits",
@@ -1164,8 +1117,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a10p1",
-   "script": "tour-a10p1",
+   "page": "a10p5",
+   "script": "tour-a10p5",
    "tour": [
     "lookAt anchor:add-grass",
     "pointAt anchor:add-grass",
@@ -1208,8 +1161,8 @@
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
   },
   {
-   "page": "a10p2",
-   "script": "tour-a10p2",
+   "page": "a10p8",
+   "script": "tour-a10p8",
    "tour": [
     "lookAt anchor:add-foxes",
     "pointAt anchor:add-foxes",
@@ -1250,6 +1203,51 @@
    ],
    "bestGuess": "A",
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md)."
+  },
+  {
+   "page": "a10p9",
+   "script": "tour-a10p9",
+   "tour": [
+    "lookAt anchor:add-foxes",
+    "pointAt anchor:add-foxes",
+    "pulse add-foxes",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:remove-foxes",
+    "pointAt anchor:remove-foxes",
+    "pulse remove-foxes",
+    "wait 2s",
+    "clearPulse",
+    "lookAt anchor:play",
+    "pointAt anchor:play",
+    "pulse play",
+    "wait 2s",
+    "clearPulse",
+    "lookAt region:field:0",
+    "pointAt region:field:0",
+    "wait 1500ms",
+    "clearPulse",
+    "goHome"
+   ],
+   "plain": "Rings and points at add-foxes, remove-foxes, play in turn; then points at the model's field; then goes home.",
+   "basis": "Add foxes, remove foxes, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
+   "options": [
+    {
+     "id": "A",
+     "what": "As written: the controls, then the field."
+    },
+    {
+     "id": "B",
+     "what": "Only Play and the field."
+    },
+    {
+     "id": "C",
+     "what": "No page tour."
+    }
+   ],
+   "bestGuess": "A",
+   "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
+   "copied_from": "copied from a10p8 by plan 028 RN; needs its own content"
   }
  ],
  "general": [

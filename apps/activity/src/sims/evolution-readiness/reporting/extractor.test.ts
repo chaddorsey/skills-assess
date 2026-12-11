@@ -150,13 +150,15 @@ describe("the Evolution Readiness extractor over the 21 pages' streams, each ext
 const PINNED_DESCRIPTOR_COUNTS: Record<string, number> = {
   "cited-runs-for-a-statement": 24,
   "opened-the-graph": 1,
-  "paused-a-run-midway": 28,
-  "ran-a-set-up": 13,
-  "repeated-a-set-up": 3,
+  // Plan 028 RN / INT2 (the rename; was 28, 13, 3): the two dropped pages' streams are out, copies of a2p7's and
+  // a10p8's are in (as RN measured on its tree).
+  "paused-a-run-midway": 30,
+  "ran-a-set-up": 10,
+  "repeated-a-set-up": 2,
 };
 
 describe("what the extractor reads, on small records of its own", () => {
-  // A record on a1p2 (five-sunlight-three-plants): a session, the page, and the given stream events, 1 s apart.
+  // A record on a1p4 (five-sunlight-three-plants): a session, the page, and the given stream events, 1 s apart.
   function build(page: string, events: readonly [string, unknown][]): EvidenceEntry[] {
     const lines = events.map(([name, data], i) => JSON.stringify({ name, data, at: 1796950000000 + i * 1000 })).join("\n") + "\n";
     return erStreamRecord(lines, page);
@@ -165,7 +167,7 @@ describe("what the extractor reads, on small records of its own", () => {
   const load = ["ModelLoaded", { model: "five-sunlight-three-plants", seed: 1, build: "er/test" }] as [string, unknown];
 
   it("a run reset by the student is a completed run; two runs that differ in the seed planted are a pair differing in one setting", () => {
-    const items = extract("a1p2", [
+    const items = extract("a1p4", [
       load,
       ["OrganismsAdded", { species: "varied plants", count: 1, button: "add-1" }],
       ["ModelStarted", {}],
@@ -182,19 +184,19 @@ describe("what the extractor reads, on small records of its own", () => {
   });
 
   it("a run only paused is no completed run, and the pause is an item", () => {
-    const items = extract("a1p2", [load, ["ModelStarted", {}], ["ModelStopped", { by: "student" }]]);
+    const items = extract("a1p4", [load, ["ModelStarted", {}], ["ModelStopped", { by: "student" }]]);
     expect(items.map((i) => i.descriptor)).toEqual(["paused-a-run-midway"]);
   });
 
   it("the graph opened by Make graph, and by Show Graph on its odd presses only", () => {
-    const a = extract("a1p3", [load, ["ControlChanged", { id: "make-graph", value: "Make graph" }], ["ControlChanged", { id: "make-graph", value: "Make graph" }]]);
+    const a = extract("a1p4", [load, ["ControlChanged", { id: "make-graph", value: "Make graph" }], ["ControlChanged", { id: "make-graph", value: "Make graph" }]]);
     expect(a.filter((i) => i.descriptor === "opened-the-graph")).toHaveLength(2);
-    const b = extract("a4p2", [load, ["ControlChanged", { id: "chart-visibility", value: "Show Graph" }], ["ControlChanged", { id: "chart-visibility", value: "Hide Graph" }], ["ControlChanged", { id: "chart-visibility", value: "Show Graph" }]]);
+    const b = extract("a4p3", [load, ["ControlChanged", { id: "chart-visibility", value: "Show Graph" }], ["ControlChanged", { id: "chart-visibility", value: "Hide Graph" }], ["ControlChanged", { id: "chart-visibility", value: "Show Graph" }]]);
     expect(b.filter((i) => i.descriptor === "opened-the-graph").map((i) => i.seqs[0])).toEqual([4, 6]); // seqs: 1 session, 2 page, 3 load, 4-6 the presses
   });
 
   it("a stance's text is never read: changing a wonder's prediction text changes no item", () => {
-    const f = FILES.find((x) => x.page === "a1p2")!;
+    const f = FILES.find((x) => x.page === "a1p4")!;
     const x = extended(f);
     const wonder = (text: string): EvidenceEntry[] => [
       ...x.entries,
@@ -219,7 +221,7 @@ describe("what the extractor reads, on small records of its own", () => {
 // registers the simulation there, this test fails on purpose and the weighing can be added to the metric above.
 describe("the weighing, as section 4 leaves it", () => {
   it("an Evolution Readiness offer has no possible descriptor, and rate() refuses the items", () => {
-    const f = FILES.find((x) => x.page === "a8p1")!;
+    const f = FILES.find((x) => x.page === "a8p4")!;
     const record = recordOf(extended(f).entries, f.page);
     const items = erExtractor.extract(record);
     expect(possibleDescriptors(erOffer(f.page))).toEqual([]);

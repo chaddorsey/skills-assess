@@ -2,7 +2,7 @@
 // (docs/completion/028-PIC.md, "Seen in the app"). NOT part of any run (the name does not match `*.spec.ts`). From
 // apps/activity, with a dev server on 5517 and public/sim/evolution-readiness present:
 //   CAP_MATCH=er-context-app-shots.skip.ts npx playwright test --config=er-context-capture.config.ts
-// For each deck's page (a1p1, a2p1, a6p1, a4p1, a10p1) at `context=1&drafts=1&question=1`: the deck mounts; every slide
+// For each deck's page (a1p3, a2p2, a6p2, a4p3, a10p5) at `context=1&drafts=1&question=1`: the deck mounts; every slide
 // is stepped to with Next and each of its pictures has loaded (naturalWidth > 0) with a "[draft]" alt text; one slide
 // per deck (SHOT) is photographed, the whole 1280x800 window, into docs/completion/028-PIC-shots/<page>-<slide>.png.
 import { mkdirSync } from "node:fs";

@@ -19,7 +19,7 @@ Whether a plant makes flowers depends on the light of the box it grows in.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: which plants in which box have flowers at the end of the run at flowerbox-1, flowerbox-2, flowerbox-3, flowerbox-4, flowerbox-5; outcome `flowers`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a1p1, a1p2, a1p3.
+- Pages: a1p3, a1p4.
 - Owner: approve | change:
 
 ## ST-E-002
@@ -30,7 +30,7 @@ One kind of seed lives in some boxes and dies in others.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: which plants of one seed packet live, and in which boxes at flowerbox-1, flowerbox-2, flowerbox-3, flowerbox-4, flowerbox-5; outcome `plants-survive`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a1p1, a1p2, a5p1.
+- Pages: a1p3, a5p2.
 - Owner: approve | change:
 
 ## ST-E-004
@@ -41,7 +41,7 @@ Staying alive in a box is enough to make flowers there (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: plants that are alive but have no flowers, and the box each is in at flowerbox-1, flowerbox-2, flowerbox-3, flowerbox-4, flowerbox-5; outcome `flowers`.
 - Events: ModelStarted, ModelStopped.
-- Pages: a1p1, a1p2, a1p3, a5p1.
+- Pages: a1p3, a1p4, a5p2.
 - Owner: approve | change:
 
 ## ST-E-005
@@ -52,7 +52,7 @@ Which box suits a seed depends on which kind of seed it is.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: which seed packet's plants flower in which box at flowerbox-1, flowerbox-2, flowerbox-3, flowerbox-4, flowerbox-5; outcome `flowers`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a1p2, a1p3, a5p1.
+- Pages: a1p4, a5p2.
 - Owner: approve | change:
 
 ## ST-E-006
@@ -63,7 +63,7 @@ The bigger the leaves, the less light the plant needs to flower.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: in which light each leaf size makes flowers; outcome `flowers`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a1p2, a1p3, a2p1.
+- Pages: a1p4, a2p2.
 - Owner: approve | change:
 
 ## ST-E-007
@@ -74,7 +74,7 @@ The packet with the biggest leaves grows best wherever it is planted (the miscon
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: how the big-leaf plants do in the brightest box against the darkest; outcome `plant-health`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a1p2, a1p3, a2p1.
+- Pages: a1p4, a2p2.
 - Owner: approve | change:
 
 ## ST-E-008
@@ -85,7 +85,7 @@ More light or water always makes a plant grow better (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: a plant in the brightest or wettest box that does worse than in a darker or drier one at flowerbox-1, flowerbox-2, flowerbox-3, flowerbox-4, flowerbox-5; outcome `plant-health`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a1p2, a1p3, a5p1.
+- Pages: a1p4, a5p2.
 - Owner: approve | change:
 
 ## ST-E-010
@@ -95,9 +95,9 @@ Winter kills nearly every plant; the kind goes on in the seeds they dropped.
 - Layer: **state**. It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: the plants before and after winter, and the young that grow in spring; outcome `population`.
-- Reads the message: the winter message (a2p1 only).
+- Reads the message: the winter message (a2p2 only).
 - Events: ModelStarted, MessageShown.
-- Pages: a2p1, a3p1 (part; lacks display message), a3p2 (part; lacks display message), a5p2 (part; lacks display message).
+- Pages: a2p2, a3p5 (part; lacks display message), a4p2 (part; lacks display message), a5p4 (part; lacks display message).
 - Owner: approve | change:
 
 ## ST-E-011
@@ -108,7 +108,7 @@ A plant leaves young only through its flowers and the seeds they make.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: whether a plant with no flower leaves young the next year; outcome `flowers`.
 - Events: ModelStarted, MessageShown.
-- Pages: a2p1, a2p2, a3p2.
+- Pages: a2p2, a2p7, a3p2, a3p5.
 - Owner: approve | change:
 
 ## ST-E-012
@@ -119,7 +119,7 @@ Most young copy their parent's leaf size.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: the leaf size of young plants against their parent's; outcome `trait-mix`.
 - Events: ToolSelected, AgentInspected.
-- Pages: a2p1, a2p2, a3p1, a3p2.
+- Pages: a2p2, a2p7, a3p2, a3p5, a4p2.
 - Owner: approve | change:
 
 ## ST-E-013
@@ -130,7 +130,7 @@ Moving a plant to another box does not change its root size.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: the root size the info tool shows before and after the plant is carried.
 - Events: ToolSelected, AgentCarried, AgentInspected.
-- Pages: a2p2, a5p1.
+- Pages: a2p7, a3p2, a5p2.
 - Owner: approve | change:
 
 ## ST-E-014
@@ -141,7 +141,7 @@ A few young have a leaf size one step from the parent's.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: the leaf sizes of the young, read with the info tool.
 - Events: ToolSelected, AgentInspected.
-- Pages: a2p2, a3p2.
+- Pages: a2p7, a3p2, a3p5.
 - Owner: approve | change:
 
 ## ST-E-015
@@ -152,7 +152,7 @@ All the young of one parent are alike (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: two young of one parent that differ, read with the info tool.
 - Events: ToolSelected, AgentInspected.
-- Pages: a2p2, a3p2, a5p2.
+- Pages: a2p7, a3p2, a3p5, a5p4.
 - Owner: approve | change:
 
 ## ST-E-016
@@ -163,7 +163,7 @@ A plant in light that does not suit it changes its own leaf size (the misconcept
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: one plant's leaf size, inspected early and late in a run.
 - Events: ToolSelected, AgentInspected.
-- Pages: a2p2, a3p2.
+- Pages: a2p7, a3p2, a3p5.
 - Owner: approve | change:
 
 ## ST-E-017
@@ -174,7 +174,7 @@ A plant's leaf size stays the same from birth to death.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: one plant's leaf size, inspected early and late in a run.
 - Events: ToolSelected, AgentInspected.
-- Pages: a2p2, a3p2.
+- Pages: a2p7, a3p2, a3p5.
 - Owner: approve | change:
 
 ## ST-E-018
@@ -185,7 +185,7 @@ Young get the leaf size their spot needs (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: where the changed young land, against the light there; outcome `trait-mix`.
 - Events: ToolSelected, AgentInspected.
-- Pages: a2p2, a3p2.
+- Pages: a2p7, a3p2, a3p5.
 - Owner: approve | change:
 
 ## ST-E-019
@@ -196,7 +196,7 @@ A young plant unlike its parent can flower where the parent wilts.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: a young plant of another leaf size flowering where its parent wilted; outcome `flowers`.
 - Events: ModelStarted, ModelStopped.
-- Pages: a2p2, a3p2, a5p2.
+- Pages: a2p7, a3p2, a3p5, a5p4.
 - Owner: approve | change:
 
 ## ST-E-020
@@ -207,7 +207,7 @@ From one packet, young of new sizes spread over the years into light or water wh
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: where plants grow after several years, against where the first ones were planted at field-top, field-bottom; outcome `trait-mix`.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a3p2, a5p2.
+- Pages: a3p5, a5p4.
 - Owner: approve | change:
 
 ## ST-E-021
@@ -220,7 +220,7 @@ Plants last when the mountains rise slowly and die out when they rise fast.
 - Reads the graph: the count of flowering plants on each side over the run (series flowers-by-leaf-size); outcome `plants-survive`.
 - Events: ControlChanged, MessageShown, ModelStopped.
 - Controls: mountains1, mountains2, mountains3, mountains4, mountains5.
-- Pages: a4p1, a4p2 (part; lacks display message).
+- Pages: a4p3.
 - Owner: approve | change:
 
 ## ST-E-022
@@ -232,7 +232,7 @@ New leaf sizes appear because the light changed and the plants need them (the mi
 - Reads the graph: the leaf sizes counted before the mountains change (series flowers-by-leaf-size); outcome `trait-mix`.
 - Events: ModelStarted, ControlChanged.
 - Controls: mountains1.
-- Pages: a4p1, a4p2.
+- Pages: a4p3.
 - Owner: approve | change:
 
 ## ST-E-023
@@ -244,7 +244,7 @@ Young with a new leaf size appear even when the light does not change.
 - Reads the graph: the leaf sizes counted while the light is the same everywhere (series flowers-by-leaf-size); outcome `trait-mix`.
 - Events: ModelStarted.
 - Controls: mountains1.
-- Pages: a4p1, a4p2.
+- Pages: a4p3.
 - Owner: approve | change:
 
 ## ST-E-024
@@ -255,7 +255,7 @@ No one organism changes its leaf size, roots or fur color; the group's mix chang
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the graph: the counts by leaf size, roots or fur color over the years (series flowers-by-leaf-size, by-size-top, by-size-bottom, white-rabbits, brown-rabbits); outcome `trait-mix`.
 - Events: ModelStarted, ModelStopped.
-- Pages: a4p1, a4p2, a8p1, a9p2.
+- Pages: a4p3, a8p4, a9p5.
 - Owner: approve | change:
 
 ## ST-E-026
@@ -266,7 +266,7 @@ A plant moved to a box that does not suit it changes its roots (the misconceptio
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: the root size the info tool shows before and after the plant is carried.
 - Events: ToolSelected, AgentCarried, AgentInspected.
-- Pages: a5p1.
+- Pages: a5p2.
 - Owner: approve | change:
 
 ## ST-E-027
@@ -277,7 +277,7 @@ Root size, which cannot be seen, decides where a plant grows well.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: which plants grow well where, with leaves that look the same; outcome `plant-health`.
 - Events: ModelStarted, AgentInspected.
-- Pages: a5p1, a5p2.
+- Pages: a5p2, a5p4.
 - Owner: approve | change:
 
 ## ST-E-028
@@ -289,7 +289,7 @@ A rabbit that finds no grass for too long dies.
 - Reads the message: the model's message: the bunny found enough food, or died; outcome `animals-survive`.
 - Events: ControlChanged, MessageShown, ModelStopped.
 - Controls: up, left, right, down.
-- Pages: a6p1.
+- Pages: a6p2.
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
@@ -302,7 +302,7 @@ One meal keeps a rabbit from getting hungry again (the misconception).
 - Reads the field: the hunger bar rising again after the rabbit has eaten.
 - Events: ControlChanged, ModelStarted.
 - Controls: hunger-slider.
-- Pages: a6p1, a6p2.
+- Pages: a6p2, a6p4.
 - Owner: approve | change:
 
 ## ST-E-030
@@ -314,7 +314,7 @@ Grass a rabbit eats is gone.
 - Reads the graph: the number of plants in the field falling as the rabbit eats (series plants); outcome `population`.
 - Events: ControlChanged, ModelStarted.
 - Controls: up, left, right, down.
-- Pages: a6p1, a6p2.
+- Pages: a6p2, a6p4.
 - Owner: approve | change:
 
 ## ST-E-031
@@ -325,7 +325,7 @@ More rabbits leave less grass for each.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the graph: the grass and rabbit lines as rabbits are added (series plants, rabbits); outcome `population`.
 - Events: ModelStarted, ModelStopped.
-- Pages: a6p2.
+- Pages: a6p4.
 - Owner: approve | change:
 
 ## ST-E-032
@@ -337,7 +337,7 @@ Rabbits leave grass for one another so each gets enough (the misconception).
 - Reads the message: the model's message that the bunny did not find enough food; outcome `animals-survive`.
 - Events: ControlChanged, MessageShown, ModelStopped.
 - Controls: up, left, right, down.
-- Pages: a6p2.
+- Pages: a6p4.
 - Owner: approve | change:
 
 ## ST-E-033
@@ -350,7 +350,7 @@ The amount of rain decides which grasses do well.
 - Reads the graph: the counts of small, medium and big grass in each run (series grass); outcome `plants-survive`.
 - Events: ControlChanged, OrganismsAdded, ModelStarted, ModelStopped.
 - Controls: water-level-select, rain-ok.
-- Pages: a7p1.
+- Pages: a7p3.
 - Owner: approve | change:
 
 ## ST-E-034
@@ -363,7 +363,7 @@ Rain does the same to every grass plant (the misconception).
 - Reads the graph: small, medium and big grass in one run with less than the most rain (series grass); outcome `plants-survive`.
 - Events: ControlChanged, ModelStarted, ModelStopped.
 - Controls: water-level-select, rain-ok.
-- Pages: a7p1.
+- Pages: a7p3.
 - Owner: approve | change:
 
 ## ST-E-035
@@ -374,7 +374,7 @@ The grass plants differ: small, medium and big.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: small, medium and big grass in the field; outcome `trait-mix`.
 - Events: OrganismsAdded, ModelStarted.
-- Pages: a7p1, a7p2.
+- Pages: a7p3, a7p5.
 - Owner: approve | change:
 
 ## ST-E-036
@@ -385,7 +385,7 @@ Each rabbit eats only the grass of its own size.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: which grass each rabbit eats and which it leaves.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a7p2.
+- Pages: a7p5.
 - Owner: approve | change:
 
 ## ST-E-037
@@ -396,7 +396,7 @@ The biggest rabbit eats every kind of grass (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: the big rabbit passing small and medium grass.
 - Events: OrganismsAdded, ModelStarted, ModelStopped.
-- Pages: a7p2.
+- Pages: a7p5.
 - Owner: approve | change:
 
 ## ST-E-038
@@ -407,7 +407,7 @@ A grass plant changes its roots when the ground water changes (the misconception
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: one grass plant's roots, inspected before and after the water drops.
 - Events: ToolSelected, AgentInspected.
-- Pages: a8p1, a8p2.
+- Pages: a8p4, a8p6.
 - Owner: approve | change:
 
 ## ST-E-039
@@ -420,7 +420,7 @@ Less water changes the mix of grass below the dam first, and then the mix of rab
 - Reads the graph: the grass and rabbit counts by size above and below the dam over the years (series by-size-top, by-size-bottom) at dam-above, dam-below; outcome `trait-mix`.
 - Events: ControlChanged, ModelStarted.
 - Controls: build-button.
-- Pages: a8p1.
+- Pages: a8p4.
 - Owner: approve | change:
 
 ## ST-E-040
@@ -433,7 +433,7 @@ With the water back, small-root grass grows below the dam again.
 - Reads the graph: the small-root grass below the dam in the years after it is removed (series by-size-bottom) at dam-below; outcome `trait-mix`.
 - Events: ControlChanged, ModelStarted.
 - Controls: remove-button.
-- Pages: a8p2.
+- Pages: a8p6.
 - Owner: approve | change:
 
 ## ST-E-042
@@ -444,7 +444,7 @@ On snow the hawk catches brown rabbits more easily than white ones.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the message: the model's count of white and brown rabbits caught; outcome `rabbits-caught`.
 - Events: MessageShown, ModelStopped.
-- Pages: a9p1.
+- Pages: a9p4.
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
@@ -456,7 +456,7 @@ White and brown rabbits are equally easy to catch (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the message: the model's count of white and brown rabbits caught; outcome `rabbits-caught`.
 - Events: MessageShown, ModelStopped.
-- Pages: a9p1.
+- Pages: a9p4.
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
@@ -468,7 +468,7 @@ White rabbits turn brown as the snow melts (the misconception).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the field: one white rabbit inspected before and after the snow melts.
 - Events: ToolSelected, AgentInspected, MessageShown.
-- Pages: a9p2.
+- Pages: a9p5.
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
@@ -481,7 +481,7 @@ As the snow melts more brown rabbits are left, because hawks catch more white on
 - Reads the graph: the white and brown rabbit lines as the snow melts (series white-rabbits, brown-rabbits); outcome `trait-mix`.
 - Reads the message: the model's message that all the snow is gone.
 - Events: MessageShown, ModelStarted.
-- Pages: a9p2.
+- Pages: a9p5.
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
@@ -493,7 +493,7 @@ A field keeps itself in balance so no kind of animal dies out (the misconception
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the graph: a line of the graph that falls to zero (series rabbits, hawks, foxes); outcome `animals-survive`.
 - Events: OrganismsAdded, ModelStarted, MessageShown.
-- Pages: a10p1, a10p2.
+- Pages: a10p5, a10p8, a10p9.
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
@@ -505,7 +505,7 @@ With no rabbits to eat, the hawks die out.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Reads the graph: the hawks line after the rabbits are gone (series hawks, rabbits); outcome `animals-survive`.
 - Events: OrganismsAdded, ModelStarted, MessageShown.
-- Pages: a9p2, a10p1, a10p2.
+- Pages: a9p5, a10p5, a10p8, a10p9.
 - Owner: approve | change:
 
 ## ST-E-049
@@ -517,5 +517,5 @@ Taking one kind away changes how many there are of the others.
 - Holds `removed`: plants or rabbits or hawks or foxes.
 - Reads the graph: the other kinds' lines after one kind is removed (series plants, rabbits, hawks, foxes); outcome `population`.
 - Events: OrganismsRemoved, ModelStarted, ModelStopped.
-- Pages: a10p1, a10p2.
+- Pages: a10p5, a10p8, a10p9.
 - Owner: approve | change:

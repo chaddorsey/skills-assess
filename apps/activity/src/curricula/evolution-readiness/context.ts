@@ -17,7 +17,7 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
   {
     id: "er-i1",
     kind: "activity",
-    page: "a1p1",
+    page: "a1p3",
     slides: [
       {"id":"i1-1","title":"W-CX-i1-1-title","alt":"W-CX-i1-1-alt","sentences":["W-CX-i1-1-body-1","W-CX-i1-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-1.jpg"]}},
       {"id":"i1-2","title":"W-CX-i1-2-title","alt":"W-CX-i1-2-alt","sentences":["W-CX-i1-2-body-1","W-CX-i1-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-2.jpg"]}},
@@ -25,55 +25,55 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
       {"id":"i1-4","title":"W-CX-i1-4-title","alt":"W-CX-i1-4-alt","sentences":["W-CX-i1-4-body-1"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-4.jpg"]}},
     ],
     question: "i1",
-    reopenOn: ["a1p1","a1p2","a1p3","a5p1"],
+    reopenOn: ["a1p3","a1p4","a5p2"],
   },
   {
     id: "er-i2",
     kind: "activity",
-    page: "a2p1",
+    page: "a2p2",
     slides: [
       {"id":"i2-1","title":"W-CX-i2-1-title","alt":"W-CX-i2-1-alt","sentences":["W-CX-i2-1-body-1","W-CX-i2-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-1.jpg"]}},
       {"id":"i2-2","title":"W-CX-i2-2-title","alt":"W-CX-i2-2-alt","sentences":["W-CX-i2-2-body-1","W-CX-i2-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-2-summer.jpg","/context/evolution-readiness/i2-2-winter.jpg"]}},
       {"id":"i2-3","title":"W-CX-i2-3-title","alt":"W-CX-i2-3-alt","sentences":["W-CX-i2-3-body-1","W-CX-i2-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-3-parent.jpg","/context/evolution-readiness/i2-3-young.jpg"]}},
     ],
     question: "i2",
-    reopenOn: ["a2p1","a2p2","a3p1","a3p2","a5p2"],
+    reopenOn: ["a2p2","a2p7","a3p2","a3p5","a4p2","a5p4"],
   },
   {
     id: "er-i3",
     kind: "activity",
-    page: "a6p1",
+    page: "a6p2",
     slides: [
       {"id":"i3-1","title":"W-CX-i3-1-title","alt":"W-CX-i3-1-alt","sentences":["W-CX-i3-1-body-1","W-CX-i3-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-1.jpg"]}},
       {"id":"i3-2","title":"W-CX-i3-2-title","alt":"W-CX-i3-2-alt","sentences":["W-CX-i3-2-body-1","W-CX-i3-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-2.jpg"]}},
       {"id":"i3-3","title":"W-CX-i3-3-title","alt":"W-CX-i3-3-alt","sentences":["W-CX-i3-3-body-1","W-CX-i3-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-3.jpg"]}},
     ],
     question: "i3",
-    reopenOn: ["a6p1","a6p2","a7p1","a7p2","a9p1"],
+    reopenOn: ["a6p2","a6p4","a7p3","a7p5","a9p4"],
   },
   {
     id: "er-i4",
     kind: "activity",
-    page: "a4p1",
+    page: "a4p3",
     slides: [
       {"id":"i4-1","title":"W-CX-i4-1-title","alt":"W-CX-i4-1-alt","sentences":["W-CX-i4-1-body-1","W-CX-i4-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-1.jpg"]}},
       {"id":"i4-2","title":"W-CX-i4-2-title","alt":"W-CX-i4-2-alt","sentences":["W-CX-i4-2-body-1","W-CX-i4-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-2.jpg"]}},
       {"id":"i4-3","title":"W-CX-i4-3-title","alt":"W-CX-i4-3-alt","sentences":["W-CX-i4-3-body-1","W-CX-i4-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-3-field.jpg","/context/evolution-readiness/i4-3-graph.jpg"]}},
     ],
     question: "i4",
-    reopenOn: ["a4p1","a4p2","a8p1","a8p2","a9p2"],
+    reopenOn: ["a4p3","a8p4","a8p6","a9p5"],
   },
   {
     id: "er-open",
     kind: "open",
-    page: "a10p1",
+    page: "a10p5",
     slides: [
       {"id":"open-1","title":"W-CX-open-1-title","alt":"W-CX-open-1-alt","sentences":["W-CX-open-1-body-1","W-CX-open-1-body-2","W-CX-open-1-body-3"],"picture":{"source":"model","images":["/context/evolution-readiness/open-1.jpg"]}},
       {"id":"open-2","title":"W-CX-open-2-title","alt":"W-CX-open-2-alt","sentences":["W-CX-open-2-body-1","W-CX-open-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/open-2.jpg"]}},
       {"id":"open-3","title":"W-CX-open-3-title","alt":"W-CX-open-3-alt","sentences":["W-CX-open-3-body-1"],"picture":{"source":"model","images":["/context/evolution-readiness/open-3.jpg"]}},
     ],
     question: null,
-    reopenOn: ["a10p1","a10p2"],
+    reopenOn: ["a10p5","a10p8","a10p9"],
   },
 ];
 

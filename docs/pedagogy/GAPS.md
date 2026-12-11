@@ -180,17 +180,17 @@ The ladder is realisable in full. The gaps are evidence and representation:
 | Marker | Occurrences | Where |
 |---|---|---|
 | `needs:an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)` | 4 | misconceptions.json; E |
-| `needs:the bar chart of flowering plants by leaf size and the mountain-height setting on a4p1 and a4p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the die-out messages on a9p2 and the remove buttons and series of a10p1 and a10p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the hunger bar of a6p1 and a6p2 (model state; no surface.json entry for evolution-readiness yet)` | 1 | misconceptions.json; E |
-| `needs:the information tool on a2p2 and a3p2 and the carry tool on a2p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the information tool on a2p2, a3p2 and a5p2 and the bar chart of a3p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the information tool on one grass plant and the two bar charts on a8p1 and a8p2; the information tool on one rabbit and the two rabbit series on a9p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the plants graph, the hunger bar and the end message of a6p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the rain-level choice and the bar chart of grass by kind on a7p1; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the scripted six young and the carry tool on a2p2, the information tool on a3p2; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the tally message and the white and brown graph on a9p1; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
-| `needs:the three grass buttons A, B, C and the three rabbits of a7p2 (no chart and no message on that page); no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the bar chart of flowering plants by leaf size and the mountain-height setting on a4p3; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the die-out messages on a9p5 and the remove buttons and series of a10p5 and a10p8; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the hunger bar of a6p2 and a6p4 (model state; no surface.json entry for evolution-readiness yet)` | 1 | misconceptions.json; E |
+| `needs:the information tool on a2p7 and a3p5 and the carry tool on a2p7; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the information tool on a2p7, a3p5 and a5p4 and the bar chart of a3p5; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the information tool on one grass plant and the two bar charts on a8p4 and a8p6; the information tool on one rabbit and the two rabbit series on a9p5; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the plants graph, the hunger bar and the end message of a6p4; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the rain-level choice and the bar chart of grass by kind on a7p3; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the scripted six young and the carry tool on a2p7, the information tool on a3p5; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the tally message and the white and brown graph on a9p4; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
+| `needs:the three grass buttons A, B, C and the three rabbits of a7p5 (no chart and no message on that page); no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
 
 ### More than one simulation, or none named
 

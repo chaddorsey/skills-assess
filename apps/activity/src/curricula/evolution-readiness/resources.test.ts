@@ -92,17 +92,17 @@ describe("plan 028 RC: the Evolution Readiness resource table", () => {
     expect(n.lines).toHaveLength(6);
   });
 
-  it("a run that ends on a1p1 makes the shade-and-sun card due; on a6p1 no card", () => {
-    const a = erRecord("a1p1");
+  it("a run that ends on a1p3 makes the shade-and-sun card due; on a6p2 no card", () => {
+    const a = erRecord("a1p3");
     a.run();
-    expect(resourcesDue(a.record.entries(), "a1p1", ER_RESOURCES, { lifecycle: erRunLifecycle }).due.map((d) => d.offer)).toEqual(["shade-and-sun"]);
-    const b = erRecord("a6p1");
+    expect(resourcesDue(a.record.entries(), "a1p3", ER_RESOURCES, { lifecycle: erRunLifecycle }).due.map((d) => d.offer)).toEqual(["shade-and-sun"]);
+    const b = erRecord("a6p2");
     b.run();
-    expect(resourcesDue(b.record.entries(), "a6p1", ER_RESOURCES, { lifecycle: erRunLifecycle }).due).toEqual([]);
+    expect(resourcesDue(b.record.entries(), "a6p2", ER_RESOURCES, { lifecycle: erRunLifecycle }).due).toEqual([]);
   });
 
   it("mounted with resources=1 alone, nothing renders even after a run ends", async () => {
-    const m = mountEr("a1p1", "?resources=1");
+    const m = mountEr("a1p3", "?resources=1");
     m.run();
     await m.h.idle();
     expect(m.debug.resourcesRefused).toBeUndefined();
@@ -110,8 +110,8 @@ describe("plan 028 RC: the Evolution Readiness resource table", () => {
     expect(trayTitles()).toEqual([]);
   });
 
-  it("mounted with resources=1 and drafts=1, a run's end on a1p1 brings the card, marked [draft], ushered by Hazbot", async () => {
-    const m = mountEr("a1p1", "?resources=1&drafts=1");
+  it("mounted with resources=1 and drafts=1, a run's end on a1p3 brings the card, marked [draft], ushered by Hazbot", async () => {
+    const m = mountEr("a1p3", "?resources=1&drafts=1");
     m.run();
     await m.h.idle();
     expect(trayTitles()).toEqual(["Plants for shade and plants for sun [draft]"]);

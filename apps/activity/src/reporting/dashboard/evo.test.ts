@@ -4,8 +4,9 @@
 //
 // The record is fixtures/evolution-readiness/evidence-dashboard.jsonl, written here by the app's own evidence record
 // (evidence/record.ts, with plan 022's lifecycle) from three of the curriculum's synthetic streams
-// (curricula/evolution-readiness/streams/): a1p2-three-seed-packs, a7p1-most-and-least-rain and a1p3-graph-after-run,
-// in that order, one page each; then on a7p1 the page's first PROPOSED statement posed, an "agree" citing a7p1's last
+// (curricula/evolution-readiness/streams/): a7p3-most-and-least-rain and a1p4-graph-after-run (plan 028 INT2: the stream of provisional a1p2, three-seed-packs, was first;
+// its page has no real page and was removed by the rename),
+// in that order, one page each; then on a7p3 the page's first PROPOSED statement posed, an "agree" citing a7p3's last
 // completed run, a "Why?" reply to it, and a claim in the notebook. The clock is fixed: each entry 1 s after the last.
 //
 // Regenerate: cd apps/activity && HAZBOT_WRITE_FIXTURES=1 npx vitest run src/reporting/dashboard/evo.test.ts
@@ -35,12 +36,14 @@ const NOW = 1796990000000;
 const FILE = here("../../../../../fixtures/evolution-readiness/evidence-dashboard.jsonl");
 const STREAMS = here("../../curricula/evolution-readiness/streams/");
 const WRITE = process.env.HAZBOT_WRITE_FIXTURES === "1";
+// Plan 028 INT2 (the rename, scripts/er-028-rename-pages.mjs): the first page was provisional a1p2 with its stream
+// "three-seed-packs"; provisional a1p2 has no real page and the rename removed the page and its stream, so its entry is
+// removed here as well (the pins below were re-measured on the rebuilt fixture).
 const PAGES = [
-  ["a1p2", "a1p2-three-seed-packs.jsonl"],
-  ["a7p1", "a7p1-most-and-least-rain.jsonl"],
-  ["a1p3", "a1p3-graph-after-run.jsonl"],
+  ["a7p3", "a7p3-most-and-least-rain.jsonl"],
+  ["a1p4", "a1p4-graph-after-run.jsonl"],
 ] as const;
-const STATEMENT_PAGE = "a7p1";
+const STATEMENT_PAGE = "a7p3";
 
 function buildEvoDashboardRecord(): readonly EvidenceEntry[] {
   let t = 1796980000000;
@@ -86,10 +89,10 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
   });
 
   it("gives no offer, so no page is rated and `rate` is never called", () => {
-    expect(() => offerFor("evolution-readiness", "a7p1", [])).toThrow(ER_NOT_WEIGHED);
+    expect(() => offerFor("evolution-readiness", "a7p3", [])).toThrow(ER_NOT_WEIGHED);
     const live = runLive(entries(), "evolution-readiness", RULES);
     expect(live.problem).toBeNull();
-    expect(live.pages.map((p) => p.page)).toEqual(["a1p2", "a7p1", "a1p3"]);
+    expect(live.pages.map((p) => p.page)).toEqual(["a7p3", "a1p4"]); // plan 028 INT2: was provisional a1p2, provisional a7p1, provisional a1p3
     for (const p of live.pages) {
       expect(p.offer).toBeNull();
       expect(p.offerProblem).toBe(ER_NOT_WEIGHED);
@@ -128,16 +131,16 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
   });
 
   // Measured on the fixture (2026-12-10) and pinned: what the extractor makes of it, as the dashboard shows it.
+  // Plan 028 INT2 (re-measured after the rename removed the entry of provisional a1p2; was 46 entries, three pages, 2
+  // completed runs, 44 open, 2 cut short, items 3/6/2, eleven descriptors, indicators 1.2:3 1.3:1 3.2:2 S1:1 S4:6, five
+  // run-input rows of which the first two were the dropped page's).
   it("pins what the dashboard shows for the fixture", () => {
     const es = entries();
     const v = buildDashboard(es, "evolution-readiness", RULES, NOW);
-    expect(es).toHaveLength(46);
-    expect([v.header.pages, v.header.completedRuns, v.header.runOpen, v.header.runsCutShort]).toEqual([["a1p2", "a7p1", "a1p3"], 2, 44, 2]);
-    expect(v.pages.map((p) => [p.page, p.items])).toEqual([["a1p2", 3], ["a7p1", 6], ["a1p3", 2]]);
+    expect(es).toHaveLength(30);
+    expect([v.header.pages, v.header.completedRuns, v.header.runOpen, v.header.runsCutShort]).toEqual([["a7p3", "a1p4"], 1, 28, 1]);
+    expect(v.pages.map((p) => [p.page, p.items])).toEqual([["a7p3", 6], ["a1p4", 2]]);
     expect(runLive(es, "evolution-readiness", RULES).items.map((i) => i.descriptor)).toEqual([
-      "paused-a-run-midway",
-      "ran-a-set-up",
-      "paused-a-run-midway",
       "paused-a-run-midway",
       "ran-a-set-up",
       "paused-a-run-midway",
@@ -147,8 +150,8 @@ describe("Evolution Readiness on the dashboard, first version (plan 028, DB)", (
       "paused-a-run-midway",
       "opened-the-graph",
     ]);
-    expect(v.evo!.indicators.filter((i) => i.items > 0).map((i) => `${i.id}:${i.items}`)).toEqual(["1.2:3", "1.3:1", "3.2:2", "S1:1", "S4:6"]);
-    expect(v.evo!.runInputs.map((r) => [r.page, r.run, r.interventions])).toEqual([["a1p2", 1, 6], ["a1p2", 2, 2], ["a7p1", 1, 3], ["a7p1", 2, 3], ["a1p3", 1, 7]]);
+    expect(v.evo!.indicators.filter((i) => i.items > 0).map((i) => `${i.id}:${i.items}`)).toEqual(["1.2:2", "1.3:1", "3.2:2", "S1:1", "S4:4"]);
+    expect(v.evo!.runInputs.map((r) => [r.page, r.run, r.interventions])).toEqual([["a7p3", 1, 3], ["a7p3", 2, 3], ["a1p4", 1, 7]]);
     expect([v.recorded.length, v.draft.length, v.moves.length, v.inquiry.any]).toEqual([0, 0, 0, true]);
   });
 });
@@ -178,8 +181,9 @@ describe("Evolution Readiness's page, rendered", () => {
     expect(rows).toHaveLength(15);
     for (const r of rows) expect(r.lastElementChild!.textContent).toBe("not weighed");
     expect([...root.querySelectorAll(".sims a")].map((a) => a.textContent)).toEqual(["Wildfire", "Flood", "Evolution Readiness"]);
-    expect(root.querySelectorAll('[data-testid="dash-evo-input"]')).toHaveLength(5);
-    expect(root.querySelectorAll('[data-testid="dash-evidence-log"] [data-testid="dash-item"]')).toHaveLength(11);
+    // Plan 028 INT2 (the fixture without the dropped page's entry; was 5 and 11): the run-input rows and the items pinned above.
+    expect(root.querySelectorAll('[data-testid="dash-evo-input"]')).toHaveLength(3);
+    expect(root.querySelectorAll('[data-testid="dash-evidence-log"] [data-testid="dash-item"]')).toHaveLength(8);
     expect(root.querySelector('[data-testid="dash-inquiry"]')).not.toBeNull();
     expect(root.querySelector('[data-testid="dash-moves-note"]')!.textContent).toBe(EVO_MOVES_NOTE);
   });

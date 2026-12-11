@@ -184,7 +184,8 @@ export const FLOOD_OPENING = {
 export const EVO_OPENING = {
   id: "evo-opening",
   sim: "evolution-readiness",
-  page: "a1p1",
+  // Plan 028 INT2 (scripts/er-028-rename-pages.mjs mapping; was "a1p1"): the real page number of the same page.
+  page: "a1p3",
   clip: {
     src: "/opening/evo-opening.mp4",
     poster: "/opening/evo-opening.jpg",

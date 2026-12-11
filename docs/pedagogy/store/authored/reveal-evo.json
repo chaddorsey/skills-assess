@@ -67,15 +67,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p1",
-     "offers": "all"
-    },
-    {
-     "page": "a1p2",
-     "offers": "all"
-    },
-    {
      "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a1p4",
      "offers": "all"
     }
    ],
@@ -131,15 +127,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p1",
+     "page": "a1p3",
      "offers": "all"
     },
     {
-     "page": "a1p2",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -194,19 +186,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p1",
-     "offers": "all"
-    },
-    {
-     "page": "a1p2",
-     "offers": "all"
-    },
-    {
      "page": "a1p3",
      "offers": "all"
     },
     {
-     "page": "a5p1",
+     "page": "a1p4",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -262,15 +250,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -319,15 +303,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a2p1",
+     "page": "a2p2",
      "offers": "all"
     }
    ],
@@ -376,15 +356,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a2p1",
+     "page": "a2p2",
      "offers": "all"
     }
    ],
@@ -440,15 +416,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -488,7 +460,7 @@
     },
     {
      "display": "message",
-     "what": "the winter message (a2p1 only)"
+     "what": "the winter message (a2p2 only)"
     }
    ],
    "events": [
@@ -500,25 +472,25 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p1",
+     "page": "a2p2",
      "offers": "all"
     },
     {
-     "page": "a3p1",
+     "page": "a3p5",
      "offers": "part",
      "missing": [
       "display message"
      ]
     },
     {
-     "page": "a3p2",
+     "page": "a4p2",
      "offers": "part",
      "missing": [
       "display message"
      ]
     },
     {
-     "page": "a5p2",
+     "page": "a5p4",
      "offers": "part",
      "missing": [
       "display message"
@@ -569,15 +541,19 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p1",
-     "offers": "all"
-    },
-    {
      "page": "a2p2",
      "offers": "all"
     },
     {
+     "page": "a2p7",
+     "offers": "all"
+    },
+    {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -625,19 +601,23 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p1",
-     "offers": "all"
-    },
-    {
      "page": "a2p2",
      "offers": "all"
     },
     {
-     "page": "a3p1",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p2",
      "offers": "all"
     }
    ],
@@ -685,11 +665,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
-     "page": "a5p1",
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -736,11 +720,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -787,7 +775,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
@@ -795,7 +783,11 @@
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -842,11 +834,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -893,11 +889,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -945,11 +945,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -997,7 +1001,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
@@ -1005,7 +1009,11 @@
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -1058,11 +1066,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a3p2",
+     "page": "a3p5",
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -1125,15 +1133,8 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
+     "page": "a4p3",
      "offers": "all"
-    },
-    {
-     "page": "a4p2",
-     "offers": "part",
-     "missing": [
-      "display message"
-     ]
     }
    ],
    "basis": {
@@ -1185,11 +1186,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
-     "offers": "all"
-    },
-    {
-     "page": "a4p2",
+     "page": "a4p3",
      "offers": "all"
     }
    ],
@@ -1241,11 +1238,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
-     "offers": "all"
-    },
-    {
-     "page": "a4p2",
+     "page": "a4p3",
      "offers": "all"
     }
    ],
@@ -1300,19 +1293,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
+     "page": "a4p3",
      "offers": "all"
     },
     {
-     "page": "a4p2",
+     "page": "a8p4",
      "offers": "all"
     },
     {
-     "page": "a8p1",
-     "offers": "all"
-    },
-    {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     }
    ],
@@ -1360,7 +1349,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -1408,11 +1397,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -1466,7 +1455,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p1",
+     "page": "a6p2",
      "offers": "all"
     }
    ],
@@ -1518,11 +1507,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p1",
+     "page": "a6p2",
      "offers": "all"
     },
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1578,11 +1567,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p1",
+     "page": "a6p2",
      "offers": "all"
     },
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1634,7 +1623,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1688,7 +1677,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1761,7 +1750,7 @@
    "minimumRunsReason": "Two runs with different rain make the comparison (any two of the three amounts: two runs in different groups of compare pair).",
    "availableOn": [
     {
-     "page": "a7p1",
+     "page": "a7p3",
      "offers": "all"
     }
    ],
@@ -1830,7 +1819,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p1",
+     "page": "a7p3",
      "offers": "all"
     }
    ],
@@ -1884,11 +1873,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p1",
+     "page": "a7p3",
      "offers": "all"
     },
     {
-     "page": "a7p2",
+     "page": "a7p5",
      "offers": "all"
     }
    ],
@@ -1936,7 +1925,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p2",
+     "page": "a7p5",
      "offers": "all"
     }
    ],
@@ -1984,7 +1973,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p2",
+     "page": "a7p5",
      "offers": "all"
     }
    ],
@@ -2031,11 +2020,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a8p1",
+     "page": "a8p4",
      "offers": "all"
     },
     {
-     "page": "a8p2",
+     "page": "a8p6",
      "offers": "all"
     }
    ],
@@ -2100,7 +2089,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a8p1",
+     "page": "a8p4",
      "offers": "all"
     }
    ],
@@ -2169,7 +2158,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a8p2",
+     "page": "a8p6",
      "offers": "all"
     }
    ],
@@ -2223,7 +2212,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p1",
+     "page": "a9p4",
      "offers": "all"
     }
    ],
@@ -2274,7 +2263,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p1",
+     "page": "a9p4",
      "offers": "all"
     }
    ],
@@ -2325,7 +2314,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     }
    ],
@@ -2384,7 +2373,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     }
    ],
@@ -2441,11 +2430,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a10p1",
+     "page": "a10p5",
      "offers": "all"
     },
     {
-     "page": "a10p2",
+     "page": "a10p8",
+     "offers": "all"
+    },
+    {
+     "page": "a10p9",
      "offers": "all"
     }
    ],
@@ -2501,15 +2494,19 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     },
     {
-     "page": "a10p1",
+     "page": "a10p5",
      "offers": "all"
     },
     {
-     "page": "a10p2",
+     "page": "a10p8",
+     "offers": "all"
+    },
+    {
+     "page": "a10p9",
      "offers": "all"
     }
    ],
@@ -2574,11 +2571,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a10p1",
+     "page": "a10p5",
      "offers": "all"
     },
     {
-     "page": "a10p2",
+     "page": "a10p8",
+     "offers": "all"
+    },
+    {
+     "page": "a10p9",
      "offers": "all"
     }
    ],

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// @vitest-environment-options {"url": "http://localhost/?sim=evolution-readiness&page=a10p1&drafts=1"}
+// @vitest-environment-options {"url": "http://localhost/?sim=evolution-readiness&page=a10p5&drafts=1"}
 // Plan 028, unit FX, fix 2 (the owner's D-fix-open-page = both, 2026-12-10; docs/completion/028-FX.md): on Evolution
-// Readiness's open pages a10p1 and a10p2 with notebook=1, the words box's mount threw "scaffoldWords: no wording row
+// Readiness's open pages a10p5 and a10p8 with notebook=1, the words box's mount threw "scaffoldWords: no wording row
 // W-CQ-bring-here" (features/flood-words.ts → features/scaffold-words.ts), and nothing mounted after it
 // (docs/completion/028-BR.md). (a) evo's question words now carry the row, a draft with flood's words; (b) the guard in
 // flood-words.ts hides the control when a curriculum has no such row (evo-bring-here-guard.test.ts).
@@ -23,7 +23,7 @@ const on = (page: string) => `?sim=evolution-readiness&page=${page}&drafts=1&que
 let t = 1_796_900_000_000;
 const withPast = (page: string): EvidenceRecord => {
   const r = createRecord({ store: createMemoryStore([], "evolution-readiness"), now: () => ++t, sessionId: "fx-bring", runLifecycle: erRunLifecycle });
-  r.setRung("a1p1");
+  r.setRung("a1p3");
   r.append(planNewClaim(r.entries(), { text: PAST, evidence: [] })!);
   r.setRung(page);
   return r;
@@ -46,7 +46,7 @@ describe("plan 028 FX fix 2: Bring here on Evolution Readiness's open pages", ()
     expect(evo!.text).toBe("Bring here");
   });
 
-  for (const page of ["a10p1", "a10p2"]) {
+  for (const page of ["a10p5", "a10p8"]) {
     it(`${page} with notebook=1: the mount does not throw; a past claim offers "Bring here [draft]" and the press brings it`, () => {
       const r = withPast(page);
       const w = mount(r, page);

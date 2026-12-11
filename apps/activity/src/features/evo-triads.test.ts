@@ -20,7 +20,7 @@ import { mountFloodStatement } from "./flood-statement";
 import type { StatementFamily } from "./statement";
 import type { TriadPoseResult } from "./statement-family";
 
-const PAGE = "a1p1";
+const PAGE = "a1p3";
 const ON = `?sim=evolution-readiness&page=${PAGE}&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1&family=1&triads=1`;
 const row = (id: string) => EVO_PROPOSED_STATEMENTS.find((s) => s.id === id)!;
 const ev = (name: string, data: unknown = null): StreamEvent => ({ name, data, at: 0 });
@@ -51,7 +51,7 @@ function gate(record: EvidenceRecord) {
   };
   return { requests, dispatch };
 }
-// One run on a1p1, paused by the student (evo's facts member counts it closed: sims/evolution-readiness/facts/runs.ts).
+// One run on a1p3, paused by the student (evo's facts member counts it closed: sims/evolution-readiness/facts/runs.ts).
 function oneRun(r: EvidenceRecord): void {
   r.appendStreamEvent(ev("ModelLoaded", { model: "five-sunlight-one-plant" }));
   r.appendStreamEvent(ev("OrganismsAdded", { species: "plants", count: 1, tick: 0, phase: "setup" }));
@@ -66,7 +66,7 @@ describe("plan 028 FX fix 1: triads on Evolution Readiness read the curriculum's
     expect(labFace.statements!.triadTable).toBeUndefined();
   });
 
-  it("TR-E-01 on a1p1 after a paused run: three signs from evo's table; a pick poses the rival and the card opens with its words", async () => {
+  it("TR-E-01 on a1p3 after a paused run: three signs from evo's table; a pick poses the rival and the card opens with its words", async () => {
     const ctx = { sim: erAdapter as never, surface: createSurface(app), debug: {} as Record<string, any> };
     const r = erRecord();
     const g = gate(r);
@@ -88,7 +88,7 @@ describe("plan 028 FX fix 1: triads on Evolution Readiness read the curriculum's
     expect(card.querySelector('[data-testid="statement-card-text"]')!.textContent).toBe(row("ST-E-004").words);
   });
 
-  it("with triads=1 the page's card still poses a statement of a1p1 (was: refused, the card's table was flood's)", () => {
+  it("with triads=1 the page's card still poses a statement of a1p3 (was: refused, the card's table was flood's)", () => {
     const ctx = { sim: erAdapter as never, surface: createSurface(app), debug: {} as Record<string, any> };
     const r = erRecord();
     const g = gate(r);

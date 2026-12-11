@@ -9,7 +9,7 @@
 // "not weighed"; the inputs per run; the pages all unrated; the evidence log's 11 items. Pictures at 1440 light, full
 // page and dark, and at 700: docs/completion/028-DB-shots/.
 //
-// Test 2, live: tab 1 is the activity, a10p1 with drafts=1 (super-model-no-foxes); tab 2 is
+// Test 2, live: tab 1 is the activity, a10p5 with drafts=1 (super-model-no-foxes); tab 2 is
 // /dashboard.html?sim=evolution-readiness in the same context. The student adds grass and rabbits, Starts and Stops
 // (a pause): the dashboard shows the page, a run open, and the item `paused-a-run-midway` naming the start and the pause
 // by their seqs (read from the activity's own record). The dashboard writes no storage key.
@@ -24,7 +24,7 @@ const PREFIX = "hazbot.evidence.evolution-readiness.v1.";
 const STEP_MS = 30_000;
 const LOAD_MS = 180_000;
 const SIM = '[data-testid="sim-frame"]';
-const A10P1 = "/?sim=evolution-readiness&page=a10p1&drafts=1";
+const A10P1 = "/?sim=evolution-readiness&page=a10p5&drafts=1";
 // pipeline.ts ER_NOT_WEIGHED.
 const NOT_WEIGHED = "Evolution Readiness is not weighed yet: no reporting descriptor is registered for this simulation";
 const entries = readFileSync(FIXTURE, "utf8")
@@ -60,8 +60,10 @@ test("DB: Evolution Readiness on the dashboard, a seeded synthetic record: what 
   await seed(page);
   await expect(page.locator("h1")).toHaveText("Researcher dashboard: Evolution Readiness (evolution-readiness)");
   await expect(page.getByTestId("dash-evo-note")).toContainText("Nothing is weighed");
-  await expect(page.getByTestId("dash-pages")).toHaveText("a1p2, a7p1, a1p3");
-  await expect(page.getByTestId("dash-completed-runs")).toHaveText("2");
+  // Plan 028 INT2 (the fixture rebuilt without the dropped page, provisional a1p2; src/reporting/dashboard/evo.test.ts pins the same
+  // values; was provisional a1p2, provisional a7p1, provisional a1p3, 2 completed runs, S4 6, 5 run inputs, 3 page rows, 11 items).
+  await expect(page.getByTestId("dash-pages")).toHaveText("a7p3, a1p4");
+  await expect(page.getByTestId("dash-completed-runs")).toHaveText("1");
   await expect(page.getByTestId("dash-rules")).toContainText(NOT_WEIGHED);
   // No level, ladder, tile, chance or glance anywhere.
   await expect(page.locator(".ladder, .lvl, [data-level], [data-testid='dash-indicator'], [data-testid='dash-glance'], [data-testid='dash-systems']")).toHaveCount(0);
@@ -72,16 +74,16 @@ test("DB: Evolution Readiness on the dashboard, a seeded synthetic record: what 
   // The counts, all "not weighed".
   await expect(page.getByTestId("dash-evo-indicator")).toHaveCount(15);
   await expect(page.locator('[data-testid="dash-evo-indicator"] td:last-child')).toHaveText(Array(15).fill("not weighed"));
-  await expect(page.locator('[data-testid="dash-evo-indicator"][data-ind="S4"]')).toHaveAttribute("data-items", "6");
-  await expect(page.getByTestId("dash-evo-input")).toHaveCount(5);
+  await expect(page.locator('[data-testid="dash-evo-indicator"][data-ind="S4"]')).toHaveAttribute("data-items", "4");
+  await expect(page.getByTestId("dash-evo-input")).toHaveCount(3);
   await expect(page.getByTestId("dash-inquiry")).toBeVisible();
   await page.screenshot({ path: `${SHOTS}01-1440-light.png` });
 
   // The folds: pages all unrated; every item once.
   for (const k of ["dash-pages-section", "dash-evidence-log", "dash-linked"]) await page.getByTestId(k).locator("summary").click();
-  await expect(page.locator('[data-testid="dash-page-table"] tbody tr td:nth-child(2)')).toHaveText(["no", "no", "no"]);
+  await expect(page.locator('[data-testid="dash-page-table"] tbody tr td:nth-child(2)')).toHaveText(["no", "no"]);
   await expect(page.locator('[data-testid="dash-page-table"] tbody tr td:nth-child(4)').first()).toContainText(NOT_WEIGHED);
-  await expect(page.locator('[data-testid="dash-evidence-log"] [data-testid="dash-item"]')).toHaveCount(11);
+  await expect(page.locator('[data-testid="dash-evidence-log"] [data-testid="dash-item"]')).toHaveCount(8);
   await expect(page.locator('[data-testid="dash-linked"] [data-testid="dash-not-measured"]')).toBeVisible();
   await page.screenshot({ path: `${SHOTS}02-1440-light-full.png`, fullPage: true });
 
@@ -120,7 +122,7 @@ test("DB: the Evolution Readiness dashboard in a second tab follows the activity
   const keysBefore = await nonEvidenceKeys(page);
   await dash.goto("/dashboard.html?sim=evolution-readiness");
   await expect(dash.getByTestId("dashboard-header")).toBeVisible({ timeout: STEP_MS });
-  await expect(dash.getByTestId("dash-pages")).toContainText("a10p1", { timeout: STEP_MS });
+  await expect(dash.getByTestId("dash-pages")).toContainText("a10p5", { timeout: STEP_MS });
   await expect(dash.getByTestId("dash-run-open")).toHaveText("no");
 
   await press(page, "add-grass", "OrganismsAdded");
@@ -134,8 +136,8 @@ test("DB: the Evolution Readiness dashboard in a second tab follows the activity
   const item = dash.locator('[data-testid="dash-evidence-log"] [data-testid="dash-item"][data-descriptor="paused-a-run-midway"]');
   await expect(item).toHaveCount(1, { timeout: STEP_MS });
   await expect(item).toHaveAttribute("data-seqs", `${started.seq},${stopped.seq}`);
-  await expect(item).toHaveAttribute("data-page", "a10p1");
-  await expect(dash.locator('[data-testid="dash-evo-input"][data-page="a10p1"]')).toHaveCount(1);
+  await expect(item).toHaveAttribute("data-page", "a10p5");
+  await expect(dash.locator('[data-testid="dash-evo-input"][data-page="a10p5"]')).toHaveCount(1);
   await expect(dash.locator(".ladder, .lvl, [data-level]")).toHaveCount(0);
   expect(await nonEvidenceKeys(page)).toEqual(keysBefore);
   expect(errors).toEqual([]);

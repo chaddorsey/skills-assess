@@ -13,7 +13,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant needs the right amount of light to make flowers.
 
-- Node: K-LP-E-C1. Pages: a1p1, a1p2, a1p3.
+- Node: K-LP-E-C1. Pages: a1p3, a1p4.
 - Relation: Whether a plant makes flowers depends on the light of the box it grows in. Causes: none named; outcome: `flowers`; direction: depends.
   - The light is the flowerbox's (regions flowerbox-1 to flowerbox-5); the record holds no light setting, so causes is empty.
 - True in the model: **true**. Evidence:
@@ -25,7 +25,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant that stays alive in a box will make flowers there.
 
-- Node: MC-E-alive-means-right-place. Pages: a1p1, a1p2, a1p3, a5p1.
+- Node: MC-E-alive-means-right-place. Pages: a1p3, a1p4, a5p2.
 - Relation: Staying alive in a box is enough to make flowers there (the misconception). Causes: none named; outcome: `flowers`; direction: no effect.
   - A plant one box from its best light lives (health 0.9, at least 0.87) but makes no flowers (below 0.95).
 - True in the model: **false**. Evidence:
@@ -40,7 +40,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A rabbit that goes too long without grass to eat will die.
 
-- Node: K-LP-E-C1. Pages: a6p1.
+- Node: K-LP-E-C1. Pages: a6p2.
 - Relation: A rabbit that finds no grass for too long dies. Causes: `steering`; outcome: `animals-survive`; direction: depends.
   - BG9: the death is scripted for the steered rabbit (it is immortal until its hunger passes 99); the library's own starving is not what kills it.
 - True in the model: **true**. Evidence:
@@ -54,7 +54,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A rabbit that has eaten once will not get hungry again.
 
-- Node: MC-E-one-meal-lasts. Pages: a6p1, a6p2.
+- Node: MC-E-one-meal-lasts. Pages: a6p2, a6p4.
 - Relation: One meal keeps a rabbit from getting hungry again (the misconception). Causes: none named; outcome: `animals-survive`; direction: no effect.
   - Energy falls by the metabolism every step whatever was eaten; the hunger bar rises again.
 - True in the model: **false**. Evidence:
@@ -69,7 +69,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > The same kind of seed can grow well in one box and die in another.
 
-- Node: K-LP-E-C2. Pages: a1p1, a1p2, a5p1.
+- Node: K-LP-E-C2. Pages: a1p3, a5p2.
 - Relation: One kind of seed lives in some boxes and dies in others. Causes: `seed-type`; outcome: `plants-survive`; direction: depends.
   - The box is the place (flowerbox regions); seed-type names the packet.
 - True in the model: **true**. Evidence:
@@ -81,7 +81,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > The more light or water a plant gets, the better it grows.
 
-- Node: MC-E-more-is-better. Pages: a1p2, a1p3, a5p1.
+- Node: MC-E-more-is-better. Pages: a1p4, a5p2.
 - Relation: More light or water always makes a plant grow better (the misconception). Causes: none named; outcome: `plant-health`; direction: increases.
   - Health falls as the light (or water) moves away from the plant's best in either direction.
 - True in the model: **false**. Evidence:
@@ -97,7 +97,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Different kinds of seed grow best in different boxes.
 
-- Node: K-LP-E-C3. Pages: a1p2, a1p3, a5p1.
+- Node: K-LP-E-C3. Pages: a1p4, a5p2.
 - Relation: Which box suits a seed depends on which kind of seed it is. Causes: `seed-type`; outcome: `flowers`; direction: depends.
   - The other factor is the box (flowerbox regions), which the record holds no setting for.
 - True in the model: **true**. Evidence:
@@ -110,7 +110,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > The plant with the biggest leaves grows best in every place.
 
-- Node: MC-E-biggest-grows-best. Pages: a1p2, a1p3, a2p1.
+- Node: MC-E-biggest-grows-best. Pages: a1p4, a2p2.
 - Relation: The packet with the biggest leaves grows best wherever it is planted (the misconception). Causes: `seed-type`; outcome: `plant-health`; direction: increases; condition: in every place.
   - Leaf size 9 does best at light 2 and has health 0.6 at light 10.
 - True in the model: **false**. Evidence:
@@ -124,7 +124,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Each rabbit eats grass of its own size and leaves the rest.
 
-- Node: K-LP-E-C3. Pages: a7p2.
+- Node: K-LP-E-C3. Pages: a7p5.
 - Relation: Each rabbit eats only the grass of its own size. Causes: none named; outcome: `animals-survive`; direction: none.
   - A rabbit's prey is grass whose roots equal its size; the three rabbits are sizes 1, 2 and 3.
 - True in the model: **true**. Evidence:
@@ -136,7 +136,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > The biggest rabbit can eat all three kinds of grass.
 
-- Node: MC-E-biggest-eats-all. Pages: a7p2.
+- Node: MC-E-biggest-eats-all. Pages: a7p5.
 - Relation: The biggest rabbit eats every kind of grass (the misconception). Causes: none named; outcome: `animals-survive`; direction: none.
   - The size-3 rabbit's prey is only grass with roots 3.
 - True in the model: **false**. Evidence:
@@ -150,9 +150,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Roots can decide where a plant grows well, even when the leaves look the same.
 
-- Node: K-LP-E-C4. Pages: a5p1, a5p2.
+- Node: K-LP-E-C4. Pages: a5p2, a5p4.
 - Relation: Root size, which cannot be seen, decides where a plant grows well. Causes: none named; outcome: `plant-health`; direction: depends.
-  - On a5p1 every packet has leaf size 5; roots 1, 5 and 10 decide the best water.
+  - On a5p2 every packet has leaf size 5; roots 1, 5 and 10 decide the best water.
 - True in the model: **true**. Evidence:
   - `diff = Math.abs(size - (water*10))` (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md; interactives/environments/water-flowerboxes.coffee lines 36-39)
   - `new Trait {name: "size", default: 5}` (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md; interactives/models/five-water-three-plants.coffee lines 42-43)
@@ -165,7 +165,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Almost all the plants die in winter. Their kind lives on through the seeds they drop.
 
-- Node: K-LP-E-C5. Pages: a2p1, a3p1, a3p2, a5p2.
+- Node: K-LP-E-C5. Pages: a2p2, a3p5, a4p2, a5p4.
 - Relation: Winter kills nearly every plant; the kind goes on in the seeds they dropped. Causes: none named; outcome: `plants-survive`; direction: none; condition: in winter.
   - A season, not a setting: the record holds it in model state (season). No direction: a mechanism over a year.
 - True in the model: **true**. Evidence:
@@ -178,7 +178,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant that makes no flower leaves no young for the next year.
 
-- Node: K-LP-E-C5. Pages: a2p1, a2p2, a3p2.
+- Node: K-LP-E-C5. Pages: a2p2, a2p7, a3p2, a3p5.
 - Relation: A plant leaves young only through its flowers and the seeds they make. Causes: none named; outcome: `flowers`; direction: none.
   - Seeds are made only by a plant with flowers; a wilted plant gets no chance of flowering.
 - True in the model: **true**. Evidence:
@@ -193,9 +193,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Most young plants have the same leaf size as their parent.
 
-- Node: K-LP-E-C6. Pages: a2p1, a2p2, a3p1, a3p2.
+- Node: K-LP-E-C6. Pages: a2p2, a2p7, a3p2, a3p5, a4p2.
 - Relation: Most young copy their parent's leaf size. Causes: none named; outcome: `trait-mix`; direction: none.
-  - Young copy the parent; a trait changes only by a fixed small chance (0 on a2p1, 0.2 on a3p1, 0.3 on a3p2; a2p2 scripts 4 of 6 young at the parent's size).
+  - Young copy the parent; a trait changes only by a fixed small chance (0 on a2p2, 0.2 on a4p2, 0.3 on a3p5; a2p7 scripts 4 of 6 young at the parent's size).
 - True in the model: **true**. Evidence:
   - `clone.set(prop, this._props[prop]);` (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md; vendor.js lines 35239-35245) A young one starts as a copy of its parent's properties.
   - `plantSpecies.defs.CHANCE_OF_MUTATION = 0` (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md; interactives/models/field-three-plants-breed-true.coffee lines 17-17)
@@ -209,9 +209,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A few young plants have leaves a bit bigger or smaller than their parent's.
 
-- Node: K-LP-E-C7. Pages: a2p2, a3p2.
+- Node: K-LP-E-C7. Pages: a2p7, a3p2, a3p5.
 - Relation: A few young have a leaf size one step from the parent's. Causes: none named; outcome: `trait-mix`; direction: none.
-  - a2p2: the six young are sizes 5, 5, 5, 5, 4, 6; a3p2: chance 0.3 of one step.
+  - a2p7: the six young are sizes 5, 5, 5, 5, 4, 6; a3p5: chance 0.3 of one step.
 - True in the model: **true**. Evidence:
   - `child.set('size', 4)` (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md; interactives/models/three-sunlight.coffee lines 142-147)
   - `plantSpecies.defs.CHANCE_OF_MUTATION = 0.3` (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md; interactives/models/field-one-plant-variation.coffee lines 17-17)
@@ -221,9 +221,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > All the young of one plant are just like each other.
 
-- Node: MC-E-one-kind-all-same. Pages: a2p2, a3p2, a5p2.
+- Node: MC-E-one-kind-all-same. Pages: a2p7, a3p2, a3p5, a5p4.
 - Relation: All the young of one parent are alike (the misconception). Causes: none named; outcome: `trait-mix`; direction: no effect.
-  - a2p2 makes two young of other sizes; a3p2 and a5p2 change a trait by chance 0.3.
+  - a2p7 makes two young of other sizes; a3p5 and a5p4 change a trait by chance 0.3.
 - True in the model: **false**. Evidence:
   - `child.set('size', 4)` (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md; interactives/models/three-sunlight.coffee lines 142-147)
   - `plantSpecies.defs.CHANCE_OF_MUTATION = 0.3` (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md; interactives/models/field-one-plant-variation.coffee lines 17-17)
@@ -235,7 +235,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Grass plants are not all alike. Some are small and some are big.
 
-- Node: K-LP-E-C7. Pages: a7p1, a7p2.
+- Node: K-LP-E-C7. Pages: a7p3, a7p5.
 - Relation: The grass plants differ: small, medium and big. Causes: none named; outcome: `trait-mix`; direction: none.
   - The grass button plants roots 1, 2 or 3 at random.
 - True in the model: **true**. Evidence:
@@ -249,7 +249,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant keeps the same root size when it is moved to a new box.
 
-- Node: K-LP-E-C8. Pages: a2p2, a5p1.
+- Node: K-LP-E-C8. Pages: a2p7, a3p2, a5p2.
 - Relation: Moving a plant to another box does not change its root size. Causes: `place`; outcome: none named; direction: no effect.
   - Outcome: the plant's own root size, read with the info tool; no outcome id names one organism's trait.
 - True in the model: **true**. Evidence:
@@ -261,7 +261,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant in the wrong light changes its leaf size to fit.
 
-- Node: MC-E-individual-changes-to-fit. Pages: a2p2, a3p2.
+- Node: MC-E-individual-changes-to-fit. Pages: a2p7, a3p2, a3p5.
 - Relation: A plant in light that does not suit it changes its own leaf size (the misconception). Causes: none named; outcome: none named; direction: none.
   - The light sets health only; no rule sets a plant's leaf size after it is made.
 - True in the model: **false**. Evidence:
@@ -274,7 +274,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant keeps the same leaf size all its life.
 
-- Node: K-LP-E-C8. Pages: a2p2, a3p2.
+- Node: K-LP-E-C8. Pages: a2p7, a3p2, a3p5.
 - Relation: A plant's leaf size stays the same from birth to death. Causes: none named; outcome: none named; direction: no effect; condition: all its life.
   - Set only when the young one is made (copy, then a chance of one step).
 - True in the model: **true**. Evidence:
@@ -286,7 +286,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.
 
-- Node: K-LP-E-C8. Pages: a4p1, a4p2, a8p1, a9p2.
+- Node: K-LP-E-C8. Pages: a4p3, a8p4, a9p5.
 - Relation: No one organism changes its leaf size, roots or fur color; the group's mix changes. Causes: none named; outcome: `trait-mix`; direction: none; condition: over many years.
   - Traits are set only at birth; the count graphs show the mix of the group.
 - True in the model: **true**. Evidence:
@@ -299,7 +299,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A plant in the wrong box changes its roots to fit that box.
 
-- Node: MC-E-individual-changes-to-fit. Pages: a5p1.
+- Node: MC-E-individual-changes-to-fit. Pages: a5p2.
 - Relation: A plant moved to a box that does not suit it changes its roots (the misconception). Causes: `place`; outcome: none named; direction: none.
   - The water rules set health only; root size is set at birth.
 - True in the model: **false**. Evidence:
@@ -312,7 +312,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A grass plant changes its roots when the water in the ground changes.
 
-- Node: MC-E-individual-changes-to-fit. Pages: a8p1, a8p2.
+- Node: MC-E-individual-changes-to-fit. Pages: a8p4, a8p6.
 - Relation: A grass plant changes its roots when the ground water changes (the misconception). Causes: `dam`; outcome: none named; direction: none.
   - The dam's water sets survival and growth only; roots are set at birth.
 - True in the model: **false**. Evidence:
@@ -325,7 +325,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > White rabbits turn brown when the snow melts.
 
-- Node: MC-E-individual-changes-to-fit. Pages: a9p2.
+- Node: MC-E-individual-changes-to-fit. Pages: a9p5.
 - Relation: White rabbits turn brown as the snow melts (the misconception). Causes: none named; outcome: none named; direction: none; condition: when the snow melts.
   - Fur color is set at birth (the rabbits' chance of change is 0). BG9: once the snow is more than half gone the model adds brown rabbits itself ("faking here"), which can look like a change.
 - True in the model: **false**. Evidence:
@@ -342,9 +342,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Young plants get the leaf size they need for the spot where they grow.
 
-- Node: MC-E-young-get-what-they-need. Pages: a2p2, a3p2.
+- Node: MC-E-young-get-what-they-need. Pages: a2p7, a3p2, a3p5.
 - Relation: Young get the leaf size their spot needs (the misconception). Causes: none named; outcome: `trait-mix`; direction: none.
-  - The change at birth is by a fixed chance and never reads the place; on a2p2 the young's sizes are fixed by birth order.
+  - The change at birth is by a fixed chance and never reads the place; on a2p7 the young's sizes are fixed by birth order.
 - True in the model: **false**. Evidence:
   - `if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {` (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md; vendor.js lines 35248-35254) A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place.
   - `child.set('size', 4)` (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md; interactives/models/three-sunlight.coffee lines 142-147)
@@ -356,9 +356,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A young plant that differs from its parent can grow well where the parent would wilt.
 
-- Node: K-LP-E-C9. Pages: a2p2, a3p2, a5p2.
+- Node: K-LP-E-C9. Pages: a2p7, a3p2, a3p5, a5p4.
 - Relation: A young plant unlike its parent can flower where the parent wilts. Causes: none named; outcome: `flowers`; direction: none.
-  - a2p2: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers.
+  - a2p7: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers.
 - True in the model: **true**. Evidence:
   - `flowers = agent.get('age') > agent.species.defs.MATURITY_AGE and agent.get('health') >= 0.99` (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md; interactives/environments/sunlight-3-flowerboxes.coffee lines 41-41)
   - `child.set('size', 4)` (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md; interactives/models/three-sunlight.coffee lines 142-147)
@@ -369,7 +369,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.
 
-- Node: K-LP-E-C9. Pages: a3p2, a5p2.
+- Node: K-LP-E-C9. Pages: a3p5, a5p4.
 - Relation: From one packet, young of new sizes spread over the years into light or water where the first plants wilted. Causes: none named; outcome: `trait-mix`; direction: none; condition: over many years.
   - A trait changes by chance 0.3 at birth; a wilted plant cannot flower; young land away from the parent.
 - True in the model: **true**. Evidence:
@@ -383,7 +383,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Young plants with new leaf sizes show up because the light has changed and the plants need them.
 
-- Node: MC-E-young-get-what-they-need. Pages: a4p1, a4p2.
+- Node: MC-E-young-get-what-they-need. Pages: a4p3.
 - Relation: New leaf sizes appear because the light changed and the plants need them (the misconception). Causes: `mountain-height`; outcome: `trait-mix`; direction: none.
   - The chance of a new leaf size is the constant 0.21, before and after the mountains change.
 - True in the model: **false**. Evidence:
@@ -396,7 +396,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A few young plants have a new leaf size even when the light stays the same.
 
-- Node: K-LP-E-C9. Pages: a4p1, a4p2.
+- Node: K-LP-E-C9. Pages: a4p3.
 - Relation: Young with a new leaf size appear even when the light does not change. Causes: none named; outcome: `trait-mix`; direction: none; condition: with the mountains low, the light the same everywhere.
   - Light 6 everywhere before the mountains rise; the chance 0.21 is the same.
 - True in the model: **true**. Evidence:
@@ -410,7 +410,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > When a place changes slowly, the living things there can last. When it changes fast, they can die out.
 
-- Node: K-LP-E-C10. Pages: a4p1, a4p2.
+- Node: K-LP-E-C10. Pages: a4p3.
 - Relation: Plants last when the mountains rise slowly and die out when they rise fast. Causes: `mountain-height`; outcome: `plants-survive`; direction: depends; condition: how fast the mountains rise.
   - The rate is the time between the student's height changes; the record holds each ControlChanged with its seq.
 - True in the model: **true**. Evidence:
@@ -425,9 +425,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > When more rabbits come to a field, there is less grass for each one.
 
-- Node: K-LP-E-C11. Pages: a6p2.
+- Node: K-LP-E-C11. Pages: a6p4.
 - Relation: More rabbits leave less grass for each. Causes: `rabbits`; outcome: `population`; direction: decreases.
-  - True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p2.
+  - True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p4.
 - True in the model: **true**. Evidence:
   - `@addRabbit()` (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md; interactives/models/rabbit-controllable-multi.coffee lines 140-141)
   - `agent.die();` (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md; vendor.js lines 35574-35580)
@@ -437,7 +437,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Rabbits leave grass for each other, so every rabbit gets enough.
 
-- Node: MC-E-animals-share-fairly. Pages: a6p2.
+- Node: MC-E-animals-share-fairly. Pages: a6p4.
 - Relation: Rabbits leave grass for one another so each gets enough (the misconception). Causes: none named; outcome: `animals-survive`; direction: none.
   - An animal eats the prey it reaches; no rule shares food. The steered rabbit can starve among the others.
 - True in the model: **false**. Evidence:
@@ -450,9 +450,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Hawks die out when there are no rabbits for them to eat.
 
-- Node: K-LP-E-C11. Pages: a9p2, a10p1, a10p2.
+- Node: K-LP-E-C11. Pages: a9p5, a10p5, a10p8, a10p9.
 - Relation: With no rabbits to eat, the hawks die out. Causes: none named; outcome: `animals-survive`; direction: none; condition: when there are no rabbits.
-  - a9p2: the model's own die-out message; a10p1 and a10p2 by the rules (no prey, no energy, no mating), mostly by age on a10p1 (EC3, EC4).
+  - a9p5: the model's own die-out message; a10p5 and a10p8 by the rules (no prey, no energy, no mating), mostly by age on a10p5 (EC3, EC4).
 - True in the model: **true**. Evidence:
   - `Uh oh, all the hawks have died!` (docs/sims/evolution-readiness/inputs/messages.json)
   - `@setProperty(allHawks, "is immortal", true)` (docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md; interactives/models/hawk-rabbit-evolution.coffee lines 225-226)
@@ -466,7 +466,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > How much rain falls decides which kinds of grass grow well.
 
-- Node: K-LP-E-C12. Pages: a7p1.
+- Node: K-LP-E-C12. Pages: a7p3.
 - Relation: The amount of rain decides which grasses do well. Causes: `rain`; outcome: `plants-survive`; direction: depends.
   - Most, Medium and Least rain are water 10, 8.5 and 6.7; small roots lose survival first as it dries.
 - True in the model: **true**. Evidence:
@@ -478,7 +478,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Rain helps or hurts every grass plant in the same way.
 
-- Node: MC-E-one-kind-all-same. Pages: a7p1.
+- Node: MC-E-one-kind-all-same. Pages: a7p3.
 - Relation: Rain does the same to every grass plant (the misconception). Causes: `rain`; outcome: `plants-survive`; direction: no effect.
   - At Medium and Least rain the three root sizes get different chances of survival; only at Most are they the same.
 - True in the model: **false**. Evidence:
@@ -494,7 +494,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Less water changes the grass first. Then the new mix of grass changes the rabbits.
 
-- Node: K-LP-E-C13. Pages: a8p1.
+- Node: K-LP-E-C13. Pages: a8p4.
 - Relation: Less water changes the mix of grass below the dam first, and then the mix of rabbits. Causes: `dam`; outcome: `trait-mix`; direction: none.
   - The water below the dam falls each year; small then medium roots lose; each rabbit eats grass of its own size.
 - True in the model: **true**. Evidence:
@@ -507,7 +507,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > When the water comes back, grass with small roots grows below the dam again.
 
-- Node: K-LP-E-C13. Pages: a8p2.
+- Node: K-LP-E-C13. Pages: a8p6.
 - Relation: With the water back, small-root grass grows below the dam again. Causes: `dam`; outcome: `trait-mix`; direction: increases.
   - True by the rules, not a run (EC3, EC4): removing the dam removes the barrier, the water returns to 10, and grass seeds land up to 200 px away.
 - True in the model: **true**. Evidence:
@@ -522,7 +522,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > On snow, a hawk catches brown rabbits more easily than white rabbits.
 
-- Node: K-LP-E-C14. Pages: a9p1.
+- Node: K-LP-E-C14. Pages: a9p4.
 - Relation: On snow the hawk catches brown rabbits more easily than white ones. Causes: none named; outcome: `rabbits-caught`; direction: none; condition: on snow.
   - BG9: a click catches a brown rabbit always and a white one on a coin flip; nothing about being seen is drawn.
 - True in the model: **true**. Evidence:
@@ -535,7 +535,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Brown rabbits and white rabbits are just as easy for a hawk to catch.
 
-- Node: MC-E-looks-do-not-matter. Pages: a9p1.
+- Node: MC-E-looks-do-not-matter. Pages: a9p4.
 - Relation: White and brown rabbits are equally easy to catch (the misconception). Causes: none named; outcome: `rabbits-caught`; direction: no effect.
   - BG9: brown is always caught, white half the time, by a coin flip.
 - True in the model: **false**. Evidence:
@@ -548,7 +548,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.
 
-- Node: K-LP-E-C14. Pages: a9p2.
+- Node: K-LP-E-C14. Pages: a9p5.
 - Relation: As the snow melts more brown rabbits are left, because hawks catch more white ones. Causes: none named; outcome: `trait-mix`; direction: none; condition: as the snow melts.
   - The chance of being seen moves with the snow. BG9: the model also adds brown rabbits itself once the snow is more than half gone, so part of the change is not the hawks'.
 - True in the model: **true**. Evidence:
@@ -565,7 +565,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Grass that a rabbit eats is gone from the field.
 
-- Node: K-LP-E-C15. Pages: a6p1, a6p2.
+- Node: K-LP-E-C15. Pages: a6p2, a6p4.
 - Relation: Grass a rabbit eats is gone. Causes: `steering`; outcome: `population`; direction: decreases.
   - An eaten plant dies; the plants line of the graph falls.
 - True in the model: **true**. Evidence:
@@ -576,9 +576,9 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > A field keeps itself in balance, so no kind of animal there dies out.
 
-- Node: MC-E-field-keeps-balance. Pages: a10p1, a10p2.
+- Node: MC-E-field-keeps-balance. Pages: a10p5, a10p8, a10p9.
 - Relation: A field keeps itself in balance so no kind of animal dies out (the misconception). Causes: none named; outcome: `animals-survive`; direction: none.
-  - Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p1; grass growth by count) make balance look likelier than the rules alone.
+  - Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p5; grass growth by count) make balance look likelier than the rules alone.
 - True in the model: **false**. Evidence:
   - `@_setProperty allRabbits, "chance of being seen", 0.001` (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md; interactives/models/super-model-no-foxes.coffee lines 239-239)
   - `@_showEndMessage()` (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md; interactives/models/super-model-no-foxes.coffee lines 198-199)
@@ -592,7 +592,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > Taking away one kind of living thing changes how many there are of the others.
 
-- Node: K-LP-E-C15. Pages: a10p1, a10p2.
+- Node: K-LP-E-C15. Pages: a10p5, a10p8, a10p9.
 - Relation: Taking one kind away changes how many there are of the others. Causes: `removed`; outcome: `population`; direction: depends.
   - Each kind has a remove button; hawks and foxes eat rabbits, rabbits eat grass.
 - True in the model: **true**. Evidence:
@@ -606,7 +606,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 > The bigger a plant's leaves, the less light it needs to make flowers.
 
-- Node: K-LP-E-R1. Pages: a1p2, a1p3, a2p1.
+- Node: K-LP-E-R1. Pages: a1p4, a2p2.
 - Relation: The bigger the leaves, the less light the plant needs to flower. Causes: `seed-type`; outcome: `flowers`; direction: decreases.
   - Leaf size is the packet's trait (size); the best light is 11 minus the leaf size.
 - True in the model: **true**. Evidence:

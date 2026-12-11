@@ -506,8 +506,8 @@ test('evo: the check catches an unserved claim, a copied wording, a wrong truth,
   has(checkEvoTriads(d, ctx), /TR-E-20: sign 2: ST-E-032 names a mechanism: the sign must say how a run settles it/);
 
   d = fresh();
-  tr(d, 'TR-E-19').fits.pages.push('a6p2'); // ST-E-028's reveal entry is offered on a6p1 only
-  has(checkEvoTriads(d, ctx), /TR-E-19: fits.pages has a6p2, but G3 does not list it as offering all of ST-E-028/);
+  tr(d, 'TR-E-19').fits.pages.push('a6p4'); // ST-E-028's reveal entry is offered on a6p2 only
+  has(checkEvoTriads(d, ctx), /TR-E-19: fits.pages has a6p4, but G3 does not list it as offering all of ST-E-028/);
 
   d = fresh();
   tr(d, 'TR-E-19').fits.pages = ['a2p9'];

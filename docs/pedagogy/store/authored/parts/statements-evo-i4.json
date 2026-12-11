@@ -1,5 +1,5 @@
 {
- "_about": "Plan 023, unit EC3, author d: statements for investigation i4 \"When a place changes\" (pages a4p1, a4p2, a8p1, a8p2, a9p2) and for the open-exploration pages (a10p1, a10p2). PROPOSED: wording is ours (inferred) and nothing here is approved by the owner. Ids are temporary; the orchestrator merges the four parts into authored/statements-evo.json and numbers ST-E-001 onward in page order. None is marked right or wrong for a student; what each is in the model is said in inferred_from.",
+ "_about": "Plan 023, unit EC3, author d: statements for investigation i4 \"When a place changes\" (pages a4p3, a8p4, a8p6, a9p5) and for the open-exploration pages (a10p5, a10p8). PROPOSED: wording is ours (inferred) and nothing here is approved by the owner. Ids are temporary; the orchestrator merges the four parts into authored/statements-evo.json and numbers ST-E-001 onward in page order. None is marked right or wrong for a student; what each is in the model is said in inferred_from.",
  "status": "PROPOSED",
  "statements": [
   {
@@ -7,8 +7,7 @@
    "text": "When a place changes slowly, the living things there can last. When it changes fast, they can die out.",
    "knowledge": "K-LP-E-C10",
    "pages": [
-    "lesson:E:a4p1",
-    "lesson:E:a4p2"
+    "lesson:E:a4p3"
    ],
    "responses": [
     "agree and support",
@@ -18,15 +17,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 4 (a4p1, a4p2). Settled by the five mountain-height settings and the end messages of docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md (quoted lines 135-179: plants die out on one or both sides after a quick change; success needs height 4 with at least 10 healthy plants on each side for more than a year); message texts in docs/sims/evolution-readiness/inputs/messages.json under mountain-sunlight-variation. Test: raise the mountains one step every few seasons in one run and all at once in another. The chance of a changed young is a fixed constant (0.21), not a response to the change (plan 023 BG9)."
+   "inferred_from": "Activity 4 (a4p3). Settled by the five mountain-height settings and the end messages of docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md (quoted lines 135-179: plants die out on one or both sides after a quick change; success needs height 4 with at least 10 healthy plants on each side for more than a year); message texts in docs/sims/evolution-readiness/inputs/messages.json under mountain-sunlight-variation. Test: raise the mountains one step every few seasons in one run and all at once in another. The chance of a changed young is a fixed constant (0.21), not a response to the change (plan 023 BG9)."
   },
   {
    "id": "TMP-i4-02",
    "text": "Young plants with new leaf sizes show up because the light has changed and the plants need them.",
    "misconception": "MC-E-young-change-on-need",
    "pages": [
-    "lesson:E:a4p1",
-    "lesson:E:a4p2"
+    "lesson:E:a4p3"
    ],
    "responses": [
     "agree and support",
@@ -36,15 +34,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 4 (a4p1, a4p2); plan 023 section 2.2, strand \"Need-driven change\". False in the model: docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md quoted line 34 sets CHANCE_OF_MUTATION to the constant 0.21, the same at every mountain height, so young with other leaf sizes appear before any change. Test: leave the mountains low for several years and read the bar chart of leaf sizes (or inspect young plants) before the first change."
+   "inferred_from": "Activity 4 (a4p3); plan 023 section 2.2, strand \"Need-driven change\". False in the model: docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md quoted line 34 sets CHANCE_OF_MUTATION to the constant 0.21, the same at every mountain height, so young with other leaf sizes appear before any change. Test: leave the mountains low for several years and read the bar chart of leaf sizes (or inspect young plants) before the first change."
   },
   {
    "id": "TMP-i4-03",
    "text": "A few young plants have a new leaf size even when the light stays the same.",
    "knowledge": "K-LP-E-C9",
    "pages": [
-    "lesson:E:a4p1",
-    "lesson:E:a4p2"
+    "lesson:E:a4p3"
    ],
    "responses": [
     "agree and support",
@@ -54,17 +51,16 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 4 (a4p1, a4p2); the rival of the need-driven idea. True in the model: docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md quoted line 34 (CHANCE_OF_MUTATION 0.21, fixed; root size not mutatable) applies at mountain height 1, where the light is 6 on both sides. Test: plant the one seed pack (leaf size 5), never touch the mountains, and watch the bar chart of flowering plants by leaf size over several summers. The rate is a fixed constant of the model (plan 023 BG9)."
+   "inferred_from": "Activity 4 (a4p3); the rival of the need-driven idea. True in the model: docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md quoted line 34 (CHANCE_OF_MUTATION 0.21, fixed; root size not mutatable) applies at mountain height 1, where the light is 6 on both sides. Test: plant the one seed pack (leaf size 5), never touch the mountains, and watch the bar chart of flowering plants by leaf size over several summers. The rate is a fixed constant of the model (plan 023 BG9)."
   },
   {
    "id": "TMP-i4-04",
    "text": "One plant or animal keeps the body it was born with. The group is what changes over many years.",
    "knowledge": "K-LP-E-C8",
    "pages": [
-    "lesson:E:a4p1",
-    "lesson:E:a4p2",
-    "lesson:E:a8p1",
-    "lesson:E:a9p2"
+    "lesson:E:a4p3",
+    "lesson:E:a8p4",
+    "lesson:E:a9p5"
    ],
    "responses": [
     "agree and support",
@@ -74,15 +70,15 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activities 4, 8 and 9 (a4p1, a4p2, a8p1, a9p2): the same claim in three living systems. True in the models: a trait is set at birth and no rule changes leaf size, root size, rabbit size or colour afterwards (docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md: change comes by mutation of young; docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md: rules set survival and growth by water and roots, not the roots themselves; docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md: the rule sets a rabbit's chance of being seen from its colour, not its colour). Test: inspect one plant or rabbit with the information tool before and after the change, and compare with the chart of the whole group. In a9p2 the model silently adds rabbits (plan 023 BG9), which changes the group's counts but no single rabbit."
+   "inferred_from": "Activities 4, 8 and 9 (a4p3, a8p4, a9p5): the same claim in three living systems. True in the models: a trait is set at birth and no rule changes leaf size, root size, rabbit size or colour afterwards (docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md: change comes by mutation of young; docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md: rules set survival and growth by water and roots, not the roots themselves; docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md: the rule sets a rabbit's chance of being seen from its colour, not its colour). Test: inspect one plant or rabbit with the information tool before and after the change, and compare with the chart of the whole group. In a9p5 the model silently adds rabbits (plan 023 BG9), which changes the group's counts but no single rabbit."
   },
   {
    "id": "TMP-i4-05",
    "text": "A grass plant changes its roots when the water in the ground changes.",
    "misconception": "MC-E-individual-changes-to-fit",
    "pages": [
-    "lesson:E:a8p1",
-    "lesson:E:a8p2"
+    "lesson:E:a8p4",
+    "lesson:E:a8p6"
    ],
    "responses": [
     "agree and support",
@@ -92,14 +88,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 8 (a8p1 water falls, a8p2 water rises). False in the models: docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md and docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md (\"Rules tie chance of survival and growth rate to water and roots (environment dam)\"); the roots value of a plant is never set after birth, and the grass species has no chance of changed young in these models. Test: inspect one grass plant below the dam with the information tool in an early year and a later year; the bar chart of plants per root size changes while each plant's roots do not."
+   "inferred_from": "Activity 8 (a8p4 water falls, a8p6 water rises). False in the models: docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md and docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md (\"Rules tie chance of survival and growth rate to water and roots (environment dam)\"); the roots value of a plant is never set after birth, and the grass species has no chance of changed young in these models. Test: inspect one grass plant below the dam with the information tool in an early year and a later year; the bar chart of plants per root size changes while each plant's roots do not."
   },
   {
    "id": "TMP-i4-06",
    "text": "Less water changes the grass first. Then the new mix of grass changes the rabbits.",
    "knowledge": "K-LP-E-C13",
    "pages": [
-    "lesson:E:a8p1"
+    "lesson:E:a8p4"
    ],
    "responses": [
     "agree and support",
@@ -109,14 +105,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 8 (a8p1); plan 023 section 2.2, strand \"Chain of effects\". True in the model: after \"Build Dam\" the water below falls year by year (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md); the environment's rules cut survival and growth of grass with small and medium roots as water falls, and each rabbit eats grass matched to its size, so small and medium rabbits below the dam lose their food. Test: build the dam and read the bottom chart (rabbits per size, plants per root size) each year, against the top chart, where the water does not change. The model keeps a few big rabbits alive by hidden rules (plan 023 BG9); the order grass-then-rabbits is not affected."
+   "inferred_from": "Activity 8 (a8p4); plan 023 section 2.2, strand \"Chain of effects\". True in the model: after \"Build Dam\" the water below falls year by year (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md); the environment's rules cut survival and growth of grass with small and medium roots as water falls, and each rabbit eats grass matched to its size, so small and medium rabbits below the dam lose their food. Test: build the dam and read the bottom chart (rabbits per size, plants per root size) each year, against the top chart, where the water does not change. The model keeps a few big rabbits alive by hidden rules (plan 023 BG9); the order grass-then-rabbits is not affected."
   },
   {
    "id": "TMP-i4-07",
    "text": "When the water comes back, grass with small roots grows below the dam again.",
    "knowledge": "K-LP-E-C13",
    "pages": [
-    "lesson:E:a8p2"
+    "lesson:E:a8p6"
    ],
    "responses": [
     "agree and support",
@@ -126,14 +122,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 8 (a8p2). Held true from the model's rules, NOT from a run: docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md (the field starts filled by the model with the dam built; \"Remove the Dam\" raises the water below over ten years); below the dam the start holds grass with big roots, and grass young can land some way from the parent, so small-root grass from above can take hold once the water is high enough for it to live and grow. Test: remove the dam and read the bottom chart's plants per root size in year 1 and year 10. A measurement in EC5 should confirm it; if runs show no return, the claim is false in the model and should be kept as such or dropped."
+   "inferred_from": "Activity 8 (a8p6). Held true from the model's rules, NOT from a run: docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md (the field starts filled by the model with the dam built; \"Remove the Dam\" raises the water below over ten years); below the dam the start holds grass with big roots, and grass young can land some way from the parent, so small-root grass from above can take hold once the water is high enough for it to live and grow. Test: remove the dam and read the bottom chart's plants per root size in year 1 and year 10. A measurement in EC5 should confirm it; if runs show no return, the claim is false in the model and should be kept as such or dropped."
   },
   {
    "id": "TMP-i4-08",
    "text": "White rabbits turn brown when the snow melts.",
    "misconception": "MC-E-individual-changes-to-fit",
    "pages": [
-    "lesson:E:a9p2"
+    "lesson:E:a9p5"
    ],
    "responses": [
     "agree and support",
@@ -143,14 +139,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 9 (a9p2); plan 023 section 2.2, strand \"Change in a lifetime\". False in the model: docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 71-73 change a rabbit's \"chance of being seen\" by its colour as the snow melts; no rule changes \"color\". Test: follow one white rabbit with the information tool as the snow melts, and compare with the graph of white and brown rabbits. The model silently adds rabbits when fewer than 9 are left, two of them given the colour that suits the snow at that time (plan 023 BG9), so brown rabbits can appear without brown parents; still no rabbit changes colour."
+   "inferred_from": "Activity 9 (a9p5); plan 023 section 2.2, strand \"Change in a lifetime\". False in the model: docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 71-73 change a rabbit's \"chance of being seen\" by its colour as the snow melts; no rule changes \"color\". Test: follow one white rabbit with the information tool as the snow melts, and compare with the graph of white and brown rabbits. The model silently adds rabbits when fewer than 9 are left, two of them given the colour that suits the snow at that time (plan 023 BG9), so brown rabbits can appear without brown parents; still no rabbit changes colour."
   },
   {
    "id": "TMP-i4-09",
    "text": "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.",
    "knowledge": "K-LP-E-C14",
    "pages": [
-    "lesson:E:a9p2"
+    "lesson:E:a9p5"
    ],
    "responses": [
     "agree and support",
@@ -160,17 +156,16 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 9 (a9p2); plan 023 section 2.2, strand \"Selection\". True in the model: docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 71-73 and 131 (every 10 seconds brownness rises by 0.1; a white rabbit's chance of being seen is brownness x 0.6 and a brown one's is 0.6 - brownness x 0.6); the end message asks for the counts of each colour (docs/sims/evolution-readiness/inputs/messages.json, hawk-rabbit-evolution line 127). Test: add grass, rabbits and hawks and read the graph of white and brown rabbits to the end. Model mechanism differs (plan 023 BG9): rabbits and hawks are silently topped up and the colours of added rabbits are partly set by the script, so the counts are not pure parent-to-young."
+   "inferred_from": "Activity 9 (a9p5); plan 023 section 2.2, strand \"Selection\". True in the model: docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 71-73 and 131 (every 10 seconds brownness rises by 0.1; a white rabbit's chance of being seen is brownness x 0.6 and a brown one's is 0.6 - brownness x 0.6); the end message asks for the counts of each colour (docs/sims/evolution-readiness/inputs/messages.json, hawk-rabbit-evolution line 127). Test: add grass, rabbits and hawks and read the graph of white and brown rabbits to the end. Model mechanism differs (plan 023 BG9): rabbits and hawks are silently topped up and the colours of added rabbits are partly set by the script, so the counts are not pure parent-to-young."
   },
   {
    "id": "TMP-i4-10",
    "text": "Counting all the plants or animals shows a change that looking at one cannot show.",
    "knowledge": "K-LP-E-P2",
    "pages": [
-    "lesson:E:a4p2",
-    "lesson:E:a8p1",
-    "lesson:E:a8p2",
-    "lesson:E:a9p2"
+    "lesson:E:a8p4",
+    "lesson:E:a8p6",
+    "lesson:E:a9p5"
    ],
    "responses": [
     "agree and support",
@@ -180,15 +175,16 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activities 4, 8 and 9: the pages whose chart or graph is the evidence (a4p2 bar chart of flowering plants by leaf size, always shown, docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation-chart.md; a8p1 and a8p2 two bar charts of rabbits per size and plants per root size, docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md and docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; a9p2 graph of white and brown rabbits, docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md). True in the models: one inspected plant or rabbit never changes its trait, while the counts by trait shift. Test: inspect one, then read the chart, before and after the change. Limits: a4p2's chart has no bar for leaf size 10; a8's charts show plants as 1.5 times their count."
+   "inferred_from": "Activities 4, 8 and 9: the pages whose chart or graph is the evidence (a4p3 bar chart of flowering plants by leaf size, always shown, docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation-chart.md; a8p4 and a8p6 two bar charts of rabbits per size and plants per root size, docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md and docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; a9p5 graph of white and brown rabbits, docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md). True in the models: one inspected plant or rabbit never changes its trait, while the counts by trait shift. Test: inspect one, then read the chart, before and after the change. Limits: a4p3's chart has no bar for leaf size 10; a8's charts show plants as 1.5 times their count."
   },
   {
    "id": "TMP-i4-11",
    "text": "Taking away one kind of living thing changes how many there are of the others.",
    "knowledge": "K-LP-E-C15",
    "pages": [
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "responses": [
     "agree and support",
@@ -198,16 +194,17 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 10, open pages (a10p1 grass, rabbits, hawks; a10p2 adds foxes); plan 023 section 2.2, strand \"Webs\". Settled by the remove buttons and the three- or four-series graph (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md): rabbits eat grass, hawks and foxes eat rabbits. Test: let the numbers settle, remove one kind, and read the other series. Model mechanism differs (plan 023 BG9): hidden constants hold the numbers in check (offspring, metabolism and chance of being seen change with the counts; grass below 60 is re-seeded), so the size of an effect is partly the model's own tuning."
+   "inferred_from": "Activity 10, open pages (a10p5 grass, rabbits, hawks; a10p8 adds foxes); plan 023 section 2.2, strand \"Webs\". Settled by the remove buttons and the three- or four-series graph (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md): rabbits eat grass, hawks and foxes eat rabbits. Test: let the numbers settle, remove one kind, and read the other series. Model mechanism differs (plan 023 BG9): hidden constants hold the numbers in check (offspring, metabolism and chance of being seen change with the counts; grass below 60 is re-seeded), so the size of an effect is partly the model's own tuning."
   },
   {
    "id": "TMP-i4-12",
    "text": "A field keeps itself in balance, so no kind of animal there dies out.",
    "misconception": "MC-E-field-keeps-balance",
    "pages": [
-    "lesson:E:a9p2",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a9p5",
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "responses": [
     "agree and support",
@@ -217,16 +214,17 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activities 9 and 10 (a9p2, a10p1, a10p2); plan 023 section 2.2, strand \"For the good of the kind\". False in the models: a kind can die out, and the models say so (docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 168-177 and 209-216: all the rabbits, all the animals, or all the hawks die; docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md and docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md: an end message follows a kind dying out that the student did not remove). Test: add rabbits with no grass, or hawks with no rabbits, or remove the rabbits from under the hawks. Model mechanism differs (plan 023 BG9): hidden rules and silent top-ups do hold numbers steady in many runs, so the idea looks true until a food is taken away."
+   "inferred_from": "Activities 9 and 10 (a9p5, a10p5, a10p8); plan 023 section 2.2, strand \"For the good of the kind\". False in the models: a kind can die out, and the models say so (docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 168-177 and 209-216: all the rabbits, all the animals, or all the hawks die; docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md and docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md: an end message follows a kind dying out that the student did not remove). Test: add rabbits with no grass, or hawks with no rabbits, or remove the rabbits from under the hawks. Model mechanism differs (plan 023 BG9): hidden rules and silent top-ups do hold numbers steady in many runs, so the idea looks true until a food is taken away."
   },
   {
    "id": "TMP-i4-13",
    "text": "Hawks die out when there are no rabbits for them to eat.",
    "knowledge": "K-LP-E-C11",
    "pages": [
-    "lesson:E:a9p2",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a9p5",
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "responses": [
     "agree and support",
@@ -236,15 +234,16 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activities 9 and 10 (a9p2, a10p1, a10p2). In a9p2 settled by docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 209-216 (hawks added with no rabbits die, and the model asks whether there were rabbits to eat; a hawk is topped up and kept alive only while rabbits exist). In a10p1 and a10p2 held true from the rules, not from a run: hawks' only food is rabbits and the remove button takes the rabbits away (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md); hidden rules lower the hawks' use of energy when hawks are few, so the die-out may be slow. Test: add hawks alone, or remove all rabbits, and read the hawk series."
+   "inferred_from": "Activities 9 and 10 (a9p5, a10p5, a10p8). In a9p5 settled by docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 209-216 (hawks added with no rabbits die, and the model asks whether there were rabbits to eat; a hawk is topped up and kept alive only while rabbits exist). In a10p5 and a10p8 held true from the rules, not from a run: hawks' only food is rabbits and the remove button takes the rabbits away (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md); hidden rules lower the hawks' use of energy when hawks are few, so the die-out may be slow. Test: add hawks alone, or remove all rabbits, and read the hawk series."
   },
   {
    "id": "TMP-i4-14",
    "text": "To find out what one kind does, change that kind and keep the rest the same.",
    "knowledge": "K-LP-E-P1",
    "pages": [
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "responses": [
     "agree and support",
@@ -254,16 +253,17 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 10, open pages (a10p1, a10p2), where the student designs the test: each kind has its own add and remove button (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Test: compare a run in which one kind alone is removed with a run in which two are removed at once; in the second, the graph cannot say which removal did what. The existing cross-cutting node MC-X-confounded-comparison is the rival idea."
+   "inferred_from": "Activity 10, open pages (a10p5, a10p8), where the student designs the test: each kind has its own add and remove button (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Test: compare a run in which one kind alone is removed with a run in which two are removed at once; in the second, the graph cannot say which removal did what. The existing cross-cutting node MC-X-confounded-comparison is the rival idea."
   },
   {
    "id": "TMP-i4-15",
    "text": "What happened in one test can help tell what will happen in the next one.",
    "knowledge": "K-LP-E-R1",
    "pages": [
-    "lesson:E:a8p2",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a8p6",
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "responses": [
     "agree and support",
@@ -273,7 +273,7 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 8 (a8p2) and the open pages (a10p1, a10p2). On a8p2 the student can predict, from what building the dam did on a8p1, what removing it will do, and then watch (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; the lesson file types a8p2 as forecasting). On a10p1 and a10p2 a result with hawks removed can be used to predict a run with foxes or rabbits removed (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Settled by whether a prediction written before a run matches the chart or graph after it; runs differ by chance, so a match is likely, not certain."
+   "inferred_from": "Activity 8 (a8p6) and the open pages (a10p5, a10p8). On a8p6 the student can predict, from what building the dam did on a8p4, what removing it will do, and then watch (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; the lesson file types a8p6 as forecasting). On a10p5 and a10p8 a result with hawks removed can be used to predict a run with foxes or rabbits removed (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Settled by whether a prediction written before a run matches the chart or graph after it; runs differ by chance, so a match is likely, not certain."
   }
  ]
 }

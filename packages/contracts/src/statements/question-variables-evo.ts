@@ -2,7 +2,7 @@
 // `docs/pedagogy/store/authored/question-variables-evo.json`. Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 023, unit EC8: the keyword table that pre-selects the variable chips under a question the student wrote on an
-// open page of Evolution Readiness (a10p1, a10p2). Status PROPOSED: NOT APPROVED, the owner reviews it (plan 023 D3).
+// open page of Evolution Readiness (a10p5, a10p8, a10p9). Status PROPOSED: NOT APPROVED, the owner reviews it (plan 023 D3).
 // Never shown to a student. The rule is apps/activity/src/evidence/question-variables.ts `questionVariables`, as for
 // flood's table (question-variables-flood.ts).
 

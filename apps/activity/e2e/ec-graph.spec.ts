@@ -3,16 +3,16 @@
 // as er-actions.spec.ts does), and is refused, saying why, where a page cannot.
 //
 // Measured, per page (docs/completion/028-GR.md, "Browser spec"):
-//  - a9p2 (hawk-rabbit-evolution, a line chart always shown): after the student runs the model, openGraph succeeds and
+//  - a9p5 (hawk-rabbit-evolution, a line chart always shown): after the student runs the model, openGraph succeeds and
 //    presses nothing; highlightGraph `white-rabbits` (whole) lays one halo under that line only and the bridge's
 //    graph snapshot says it is marked; `brown-rabbits` (steepest) halos a stretch of the line; while the student runs
 //    the model again the halo follows the line as it grows; clearGraphHighlight removes it; closeGraph and
 //    setGraphRange are refused with reasons naming why;
-//  - a4p1 (mountain-sunlight-variation, the chart hidden behind the model's own "Show Graph" button): openGraph presses
+//  - a4p3 (mountain-sunlight-variation, the chart hidden behind the model's own "Show Graph" button): openGraph presses
 //    the button once (the chart shows, the button says "Hide Graph"); highlightGraph halos the bars; closeGraph hides
 //    it again; highlightGraph while it is hidden is refused;
-//  - a8p1 (dam-plants-rabbits, two bar charts): highlightGraph `rabbits` halos the rabbits' bars in both;
-//  - a1p1 (five-sunlight-one-plant, no chart): all five graph actions are refused naming the page and the model.
+//  - a8p4 (dam-plants-rabbits, two bar charts): highlightGraph `rabbits` halos the rabbits' bars in both;
+//  - a1p3 (five-sunlight-one-plant, no chart): all five graph actions are refused naming the page and the model.
 //  - On every page: Hazbot's actions add no student-event (none is `actor: "hazbot"`); the shell's episode record
 //    (`hazbotRun.record()`: its inputs, ticks and hashes, what a saved run and its exact replay are made from) and the
 //    chart store (`hazbotGraph.get()`) are the same before and after Hazbot's actions.
@@ -104,9 +104,9 @@ async function pressedNothing(page: Page, before: number): Promise<void> {
   expect(events.filter((e) => e.actor === "hazbot")).toEqual([]);
 }
 
-test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepest, follow a run, clear; close and range refused", async ({ page }) => {
+test("a9p5 (hawk-rabbit-evolution, line chart): open, highlight whole and steepest, follow a run, clear; close and range refused", async ({ page }) => {
   test.setTimeout(900_000);
-  await boot(page, "a9p2", "hawk-rabbit-evolution");
+  await boot(page, "a9p5", "hawk-rabbit-evolution");
   await populate(page, ["add-grass", "add-rabbits"]);
   await run(page, 10_000, 1);
   const before = (await studentEvents(page)).length;
@@ -123,7 +123,7 @@ test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepe
   expect(h1.map((h) => h.series)).toEqual(["0"]);
   expect(h1[0]!.points).toBe(line0);
   expect((await graph(page))?.highlight).toEqual({ zone: zone("white-rabbits") });
-  await shot(page, "a9p2-1-white-rabbits-whole");
+  await shot(page, "a9p5-1-white-rabbits-whole");
 
   const steep = await dispatch(page, { type: "highlightGraph", series: "brown-rabbits", stretch: "steepest" });
   expect(result(steep), "highlightGraph brown-rabbits steepest").toMatchObject({ ok: true });
@@ -136,7 +136,7 @@ test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepe
   // A stretch: consecutive points of the line, fewer than the whole line.
   expect(line1!.includes(h2[0]!.points!)).toBe(true);
   expect(h2[0]!.points!.split(" ").length).toBeLessThan(line1!.split(" ").length);
-  await shot(page, "a9p2-2-brown-rabbits-steepest");
+  await shot(page, "a9p5-2-brown-rabbits-steepest");
 
   await pressedNothing(page, before);
   expect(await runState(page), "the episode record and the chart store are unchanged by Hazbot's actions").toEqual(state);
@@ -144,7 +144,7 @@ test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepe
   const close = await dispatch(page, { type: "closeGraph" });
   expect(result(close)).toMatchObject({ ok: false, reason: expect.stringContaining("always shown") });
   const range = await dispatch(page, { type: "setGraphRange", range: "all" });
-  expect(result(range)).toMatchObject({ ok: false, reason: expect.stringContaining('on the page "a9p2"') });
+  expect(result(range)).toMatchObject({ ok: false, reason: expect.stringContaining('on the page "a9p5"') });
   console.log("GR-REFUSED", JSON.stringify({ close: result(close), range: result(range) }));
 
   // The whole white-rabbits line again; the student runs the model on: the halo follows the growing line.
@@ -155,7 +155,7 @@ test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepe
   console.log("GR-FOLLOW", JSON.stringify({ before: line0?.split(" ").length, after: grown?.split(" ").length, halo: h3[0]?.points?.split(" ").length }));
   expect(grown!.split(" ").length).toBeGreaterThan(line0!.split(" ").length);
   expect(h3.map((h) => h.points)).toEqual([grown]);
-  await shot(page, "a9p2-3-follows-the-run");
+  await shot(page, "a9p5-3-follows-the-run");
   const state2 = await runState(page);
   const before3 = (await studentEvents(page)).length;
 
@@ -167,9 +167,9 @@ test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepe
   expect(await runState(page)).toEqual(state2);
 });
 
-test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; highlight the bars; closeGraph hides it", async ({ page }) => {
+test("a4p3 (mountain-sunlight-variation): openGraph presses Show Graph once; highlight the bars; closeGraph hides it", async ({ page }) => {
   test.setTimeout(900_000);
-  await boot(page, "a4p1", "mountain-sunlight-variation");
+  await boot(page, "a4p3", "mountain-sunlight-variation");
   // The student plants seeds across the field (the Seeds button, then presses on the field), then runs the model, so
   // the chart has bars to mark.
   await populate(page, ["add-seeds"]);
@@ -179,7 +179,7 @@ test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; hig
   const sim = page.frameLocator(SIM);
   const toggle = sim.locator('[data-testid="chart-visibility"]');
   expect((await graph(page))?.open, "the chart starts hidden").toBe(false);
-  await shot(page, "a4p1-1-hidden");
+  await shot(page, "a4p3-1-hidden");
 
   const open = await dispatch(page, { type: "openGraph" });
   expect(result(open), "openGraph").toMatchObject({ ok: true });
@@ -197,7 +197,7 @@ test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; hig
   console.log("GR-MOUNTAIN", JSON.stringify({ halos: h.length, bars, snapshot: (await graph(page))?.highlight }));
   expect(h.length).toBe(bars);
   expect(bars).toBeGreaterThan(0);
-  await shot(page, "a4p1-2-opened-and-highlighted");
+  await shot(page, "a4p3-2-opened-and-highlighted");
 
   const close = await dispatch(page, { type: "closeGraph" });
   expect(result(close), "closeGraph").toMatchObject({ ok: true });
@@ -206,15 +206,15 @@ test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; hig
   const hidden = await dispatch(page, { type: "highlightGraph", series: "flowers-by-leaf-size", stretch: "whole" });
   expect(result(hidden)).toMatchObject({ ok: false, reason: expect.stringContaining("is not drawn now") });
   console.log("GR-MOUNTAIN-CLOSED", JSON.stringify(result(hidden)));
-  await shot(page, "a4p1-3-closed");
+  await shot(page, "a4p3-3-closed");
 
   await pressedNothing(page, before);
   expect(await runState(page), "the episode record and the chart store are unchanged by Hazbot's actions").toEqual(state);
 });
 
-test("a8p1 (dam-plants-rabbits, two bar charts): highlight rabbits marks both halves", async ({ page }) => {
+test("a8p4 (dam-plants-rabbits, two bar charts): highlight rabbits marks both halves", async ({ page }) => {
   test.setTimeout(900_000);
-  await boot(page, "a8p1", "dam-plants-rabbits");
+  await boot(page, "a8p4", "dam-plants-rabbits");
   await populate(page, ["add-grass", "add-rabbits"]);
   await run(page, 10_000, 1);
   const before = (await studentEvents(page)).length;
@@ -228,14 +228,14 @@ test("a8p1 (dam-plants-rabbits, two bar charts): highlight rabbits marks both ha
     expect(halves.length).toBeGreaterThan(0);
     expect(new Set(halves.map((x) => x.series))).toEqual(new Set(["0"]));
   }
-  await shot(page, "a8p1-rabbits-both-halves");
+  await shot(page, "a8p4-rabbits-both-halves");
   await pressedNothing(page, before);
   expect(await runState(page)).toEqual(state);
 });
 
-test("a1p1 (five-sunlight-one-plant, no chart): all five graph actions are refused naming the page and the model", async ({ page }) => {
+test("a1p3 (five-sunlight-one-plant, no chart): all five graph actions are refused naming the page and the model", async ({ page }) => {
   test.setTimeout(600_000);
-  await boot(page, "a1p1", "five-sunlight-one-plant");
+  await boot(page, "a1p3", "five-sunlight-one-plant");
   const before = (await studentEvents(page)).length;
   const reasons: Record<string, string | undefined> = {};
   for (const a of [
@@ -247,7 +247,7 @@ test("a1p1 (five-sunlight-one-plant, no chart): all five graph actions are refus
   ]) {
     const r = result(await dispatch(page, a));
     reasons[a.type] = r?.reason;
-    expect(r, a.type).toMatchObject({ ok: false, reason: `${a.type} is refused: on the page "a1p1" its model (five-sunlight-one-plant) draws no graph` });
+    expect(r, a.type).toMatchObject({ ok: false, reason: `${a.type} is refused: on the page "a1p3" its model (five-sunlight-one-plant) draws no graph` });
   }
   console.log("GR-NONE", JSON.stringify(reasons));
   const rejected = (await record(page)).filter((e) => e.kind === "action-rejected");

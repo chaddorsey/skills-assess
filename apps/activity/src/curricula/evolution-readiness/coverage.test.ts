@@ -10,7 +10,7 @@
 //  - at least 1 misconception statement on each investigation's pages;
 //  - at most 56 statements (the size of statements-wildfire.json);
 //  - questions-evo.json: CQ-E-i1 … CQ-E-i4, PROPOSED, the 19 ordered pages each in exactly one investigation, the open
-//    pages a10p1 and a10p2;
+//    pages a10p5 and a10p8;
 //  - no statement or question text matches BANNED (plan 023 BG8: one plant or animal does not evolve).
 import { ER_CURRICULUM_PAGE_IDS, ER_OPEN_PAGE_IDS, ER_PAGE_ORDER, ER_PAGE_TABLE } from "@hazbot/contracts";
 import { readFileSync } from "node:fs";
@@ -127,10 +127,10 @@ describe("Evolution Readiness: the four central questions (plan 023, EC3)", () =
     for (const page of ER_PAGE_ORDER) {
       expect(questions.questions.filter((q) => q.pages.includes(page)).length, page).toBe(1);
     }
-    expect(ER_PAGE_ORDER.length).toBe(19);
-    expect(questions.questions.flatMap((q) => q.pages).length).toBe(19);
-    expect(questions.open.pages).toEqual(["a10p1", "a10p2"]);
-    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p1", "a10p2"]);
+    expect(ER_PAGE_ORDER.length).toBe(18); // plan 028 RN: was 19
+    expect(questions.questions.flatMap((q) => q.pages).length).toBe(18);
+    expect(questions.open.pages).toEqual(["a10p5", "a10p8", "a10p9"]);
+    expect([...ER_OPEN_PAGE_IDS]).toEqual(["a10p5", "a10p8", "a10p9"]);
   });
 });
 

@@ -113,19 +113,19 @@ describe("the rows' tables", () => {
       expect(text.length).toBeLessThanOrEqual(118);
       expect(text).not.toMatch(/evolv|adapt|species|offspring|extinct|environment|population|trait|predator|prey/i);
     }
-    expect(erNudgeWordsRow(ER_SITUATION_ROWS, "R-er-control", "a7p1")).toBe("W17-control-rain");
+    expect(erNudgeWordsRow(ER_SITUATION_ROWS, "R-er-control", "a7p3")).toBe("W17-control-rain");
     // R-er-revisit's second bubble: the statement's own words, quoted; each of the 14 within the bar too.
     for (const c of ER_SHOWN_CLAIMS) {
       const t = TEXT_OF.get(c)!;
       expect([c, t.split(/\s+/).length <= 25, t.length + 2 <= 118]).toEqual([c, true, true]);
     }
-    expect(erNudgeAnchor("R-er-question", "a10p1")).toBeNull();
+    expect(erNudgeAnchor("R-er-question", "a10p5")).toBeNull();
   });
 });
 
 describe("R-er-first-run (P0): a first act with no run on the page", () => {
   it("a seed planted, then 20 s of quiet: Hazbot looks and points at Play and says the draft words; then goes home", () => {
-    const w = world("a1p1", NUDGES);
+    const w = world("a1p3", NUDGES);
     w.ev("OrganismsAdded", { species: "varied plants" });
     w.quiet();
     expect(w.delivered()).toEqual([["R-er-first-run", null]]);
@@ -135,13 +135,13 @@ describe("R-er-first-run (P0): a first act with no run on the page", () => {
     expect(w.sent[3]!.at - w.sent[0]!.at).toBe(ER_NUDGE_HOLD_MS);
   });
   it("dropped when the student starts the model first; never raised when the page already had a run", () => {
-    const w = world("a1p1", NUDGES);
+    const w = world("a1p3", NUDGES);
     w.ev("OrganismsAdded", { species: "varied plants" });
     w.start(plants(1));
     w.quiet();
     expect(w.decisions().filter((d) => d.row === "R-er-first-run").map((d) => [d.outcome, d.why])).toEqual([["suppressed", "did it unaided first (a run started)"]]);
     expect(w.says()).toEqual([]);
-    const v = world("a1p1", NUDGES);
+    const v = world("a1p3", NUDGES);
     v.start(plants(1));
     v.pause(plants(1));
     v.ev("OrganismsAdded", { species: "varied plants" });
@@ -149,7 +149,7 @@ describe("R-er-first-run (P0): a first act with no run on the page", () => {
     expect(v.decisions().filter((d) => d.row === "R-er-first-run")).toEqual([]);
   });
   it("without words (no drafts=1): a wordless point at Play", () => {
-    const w = world("a1p1", NUDGES, {});
+    const w = world("a1p3", NUDGES, {});
     w.ev("OrganismsAdded", { species: "varied plants" });
     w.quiet();
     expect(w.points()).toEqual(["play"]);
@@ -158,8 +158,8 @@ describe("R-er-first-run (P0): a first act with no run on the page", () => {
 });
 
 describe("R-er-control (S1): a run closed and the page's control never changed", () => {
-  it("a4p1: points at the middle mountain height and says to try a new height", () => {
-    const w = world("a4p1", NUDGES);
+  it("a4p3: points at the middle mountain height and says to try a new height", () => {
+    const w = world("a4p3", NUDGES);
     w.start(plants(4));
     w.pause(plants(4));
     w.quiet();
@@ -167,14 +167,14 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     expect(w.points()).toEqual(["mountains3"]);
     expect(w.says()).toEqual([words("W17-control-mountains")]);
   });
-  it("a4p1: not raised when the student changed the height first; held stale when changed after the close", () => {
-    const w = world("a4p1", NUDGES);
+  it("a4p3: not raised when the student changed the height first; held stale when changed after the close", () => {
+    const w = world("a4p3", NUDGES);
     w.control("mountains5");
     w.start(plants(4));
     w.pause(plants(4));
     w.quiet();
     expect(w.decisions().filter((d) => d.row === "R-er-control")).toEqual([]);
-    const v = world("a4p1", NUDGES);
+    const v = world("a4p3", NUDGES);
     v.start(plants(4));
     v.pause(plants(4));
     v.control("mountains2");
@@ -183,14 +183,14 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     expect([d.outcome, d.result?.ok === false ? d.result.reason : null]).toEqual(["refused", "pick-not-available: did it unaided first (changed the control)"]);
     expect(v.says()).toEqual([]);
   });
-  it("a10p1: a removal counts as the change; without one, points at Remove hawks", () => {
-    const w = world("a10p1", NUDGES);
+  it("a10p5: a removal counts as the change; without one, points at Remove hawks", () => {
+    const w = world("a10p5", NUDGES);
     w.start(plants(1));
     w.pause(plants(1));
     w.quiet();
     expect(w.points()).toEqual(["remove-hawks"]);
     expect(w.says()).toEqual([words("W17-control-remove")]);
-    const v = world("a10p1", NUDGES);
+    const v = world("a10p5", NUDGES);
     v.ev("OrganismsRemoved", { species: "hawks" });
     v.start(plants(1));
     v.pause(plants(1));
@@ -198,7 +198,7 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     expect(v.decisions().filter((d) => d.row === "R-er-control")).toEqual([]);
   });
   it("once per visit: a second run's close raises nothing more", () => {
-    const w = world("a8p1", NUDGES);
+    const w = world("a8p4", NUDGES);
     w.start(plants(1));
     w.pause(plants(1));
     w.quiet();
@@ -208,8 +208,8 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     expect(w.decisions().filter((d) => d.row === "R-er-control")).toHaveLength(1);
     expect(w.points()).toEqual(["build-button"]);
   });
-  it("a page with no such control (a1p1) raises none", () => {
-    const w = world("a1p1", NUDGES);
+  it("a page with no such control (a1p3) raises none", () => {
+    const w = world("a1p3", NUDGES);
     w.start(plants(1));
     w.pause(plants(1));
     w.quiet();
@@ -218,8 +218,8 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
 });
 
 describe("R-er-display (S4): a run whose counts changed, the page's graph never opened", () => {
-  it("a1p3: points at Make graph and says to open it", () => {
-    const w = world("a1p3", NUDGES);
+  it("a1p4: points at Make graph and says to open it", () => {
+    const w = world("a1p4", NUDGES);
     w.start(plants(3));
     w.pause(plants(5));
     w.quiet();
@@ -228,25 +228,27 @@ describe("R-er-display (S4): a run whose counts changed, the page's graph never 
     expect(w.says()).toEqual([words("W17-display")]);
   });
   it("not raised when the counts did not change, when the graph was opened first, or on a page with no graph button", () => {
-    const same = world("a1p3", NUDGES);
+    const same = world("a1p4", NUDGES);
     same.start(plants(3));
     same.pause(plants(3));
     same.quiet();
     expect(same.decisions().filter((d) => d.row === "R-er-display")).toEqual([]);
-    const looked = world("a1p3", NUDGES);
+    const looked = world("a1p4", NUDGES);
     looked.control("make-graph", "Make graph");
     looked.start(plants(3));
     looked.pause(plants(5));
     looked.quiet();
     expect(looked.decisions().filter((d) => d.row === "R-er-display")).toEqual([]);
-    const none = world("a1p2", NUDGES);
+    // Plan 028 INT2 (was provisional a1p2, the dropped page, which the rename's text rule re-homed to a1p4, a page WITH a graph
+    // button): a1p3 (five-sunlight-one-plant), a page of the same activity with no graph button, as provisional a1p2 was.
+    const none = world("a1p3", NUDGES);
     none.start(plants(3));
     none.pause(plants(5));
     none.quiet();
     expect(none.decisions().filter((d) => d.row === "R-er-display")).toEqual([]);
   });
   it("an old record (no state readings): not raised (the trigger is state-based)", () => {
-    const w = world("a1p3", NUDGES);
+    const w = world("a1p4", NUDGES);
     w.ev("ModelStarted", {});
     w.ev("ModelStopped", { by: "student" });
     w.quiet();
@@ -255,10 +257,10 @@ describe("R-er-display (S4): a run whose counts changed, the page's graph never 
 });
 
 describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and what the next run showed (unit CR)", () => {
-  // a7p1 (grass-variation): ST-E-035 is shown by a reading with two or more root sizes (facts/shown.ts). The rain is
+  // a7p3 (grass-variation): ST-E-035 is shown by a reading with two or more root sizes (facts/shown.ts). The rain is
   // changed first, so R-er-control stays out.
   it("suggest: answered ST-E-035, then a run with one root size: points at Play and suggests a run that changes one thing", () => {
-    const w = world("a7p1", NUDGES);
+    const w = world("a7p3", NUDGES);
     w.control("water-level-select", "Most");
     w.answer("ST-E-035");
     w.start(grass({ 1: 4 }));
@@ -269,7 +271,7 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     expect(w.says()).toEqual([words("W17-suggest")]);
   });
   it("revisit: answered ST-E-035, then a run that showed it: the question, then the statement in a second bubble", () => {
-    const w = world("a7p1", NUDGES);
+    const w = world("a7p3", NUDGES);
     w.control("water-level-select", "Most");
     w.answer("ST-E-035");
     w.start(grass({ 1: 4, 3: 2 }));
@@ -282,8 +284,8 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     expect(at("say")[1]! - at("say")[0]!).toBe(ER_REVISIT_STATEMENT_MS);
     expect(at("goHome")[0]! - at("say")[1]!).toBe(ER_NUDGE_HOLD_MS);
   });
-  it("a run resumed after the answer, which showed it only BEFORE the answer: suggest, not revisit (measured in the browser on a7p2)", () => {
-    const w = world("a7p1", NUDGES);
+  it("a run resumed after the answer, which showed it only BEFORE the answer: suggest, not revisit (measured in the browser on a7p5)", () => {
+    const w = world("a7p3", NUDGES);
     w.control("water-level-select", "Most");
     w.start(grass({ 1: 4, 3: 2 }));
     w.pause(grass({ 1: 4, 3: 2 }));
@@ -294,20 +296,20 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     expect(w.delivered()).toEqual([["R-er-suggest", "ST-E-035"]]);
   });
   it("neither without an answer, nor for a run that started before the answer; revisit not without words", () => {
-    const none = world("a7p1", NUDGES);
+    const none = world("a7p3", NUDGES);
     none.control("water-level-select", "Most");
     none.start(grass({ 1: 4, 3: 2 }));
     none.pause(grass({ 1: 4, 3: 5 }));
     none.quiet();
     expect(none.decisions().filter((d) => d.row !== "R-er-first-run")).toEqual([]);
-    const before = world("a7p1", NUDGES);
+    const before = world("a7p3", NUDGES);
     before.control("water-level-select", "Most");
     before.start(grass({ 1: 4, 3: 2 }));
     before.answer("ST-E-035");
     before.pause(grass({ 1: 4, 3: 5 }));
     before.quiet();
     expect(before.decisions().filter((d) => d.row !== "R-er-first-run")).toEqual([]);
-    const wordless = world("a7p1", NUDGES, {});
+    const wordless = world("a7p3", NUDGES, {});
     wordless.control("water-level-select", "Most");
     wordless.answer("ST-E-035");
     wordless.start(grass({ 1: 4, 3: 2 }));
@@ -315,8 +317,8 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     wordless.quiet();
     expect(wordless.decisions().filter((d) => d.row !== "R-er-first-run")).toEqual([]);
   });
-  it("a claim no reader of unit CR reads (ST-E-033 on a7p1): no suggestion", () => {
-    const w = world("a7p1", NUDGES);
+  it("a claim no reader of unit CR reads (ST-E-033 on a7p3): no suggestion", () => {
+    const w = world("a7p3", NUDGES);
     w.control("water-level-select", "Most");
     w.answer("ST-E-033");
     w.start(grass({ 1: 4 }));
@@ -325,17 +327,17 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     expect(w.decisions().filter((d) => d.row !== "R-er-first-run")).toEqual([]);
   });
   it("the row check: a claim of the map with an answer; refused otherwise", () => {
-    const e = [{ seq: 1, at: 1, rung: "a7p1", kind: "statement", statementId: "ST-E-035", response: "agree", posedSeq: 0 }] as unknown as EvidenceEntry[];
-    expect(checkErNudge(e, { row: "R-er-suggest" as never, page: "a7p1", claim: "ST-E-035", move: "nudge:er" })).toEqual({ ok: true });
-    expect(checkErNudge([], { row: "R-er-suggest" as never, page: "a7p1", claim: "ST-E-035", move: "nudge:er" }).ok).toBe(false);
-    expect(checkErNudge(e, { row: "R-er-control" as never, page: "a1p1", claim: null, move: "nudge:er" }).ok).toBe(false);
-    expect(checkErNudge(e, { row: "R-er-control" as never, page: "a4p1", claim: null, move: "pose:flood-card" }).ok).toBe(false);
+    const e = [{ seq: 1, at: 1, rung: "a7p3", kind: "statement", statementId: "ST-E-035", response: "agree", posedSeq: 0 }] as unknown as EvidenceEntry[];
+    expect(checkErNudge(e, { row: "R-er-suggest" as never, page: "a7p3", claim: "ST-E-035", move: "nudge:er" })).toEqual({ ok: true });
+    expect(checkErNudge([], { row: "R-er-suggest" as never, page: "a7p3", claim: "ST-E-035", move: "nudge:er" }).ok).toBe(false);
+    expect(checkErNudge(e, { row: "R-er-control" as never, page: "a1p3", claim: null, move: "nudge:er" }).ok).toBe(false);
+    expect(checkErNudge(e, { row: "R-er-control" as never, page: "a4p3", claim: null, move: "pose:flood-card" }).ok).toBe(false);
   });
 });
 
 describe("R-er-question (OQ): a run started on an open page with no question", () => {
-  it("a10p1 with the question band: says the draft words, points at nothing", () => {
-    const w = world("a10p1", NUDGES, { words: WORDS, questionBand: true });
+  it("a10p5 with the question band: says the draft words, points at nothing", () => {
+    const w = world("a10p5", NUDGES, { words: WORDS, questionBand: true });
     w.ev("OrganismsRemoved", { species: "hawks" });
     w.start(plants(1));
     w.quiet();
@@ -344,22 +346,22 @@ describe("R-er-question (OQ): a run started on an open page with no question", (
     expect(w.says()).toEqual([words("W17-question")]);
   });
   it("not raised without the band (question=1), with a question in force, or on a page that is not open; dropped when a question is set first", () => {
-    const off = world("a10p1", NUDGES);
+    const off = world("a10p5", NUDGES);
     off.ev("OrganismsRemoved", { species: "hawks" });
     off.start(plants(1));
     off.quiet();
     expect(off.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const asked = world("a10p1", NUDGES, { words: WORDS, questionBand: true });
+    const asked = world("a10p5", NUDGES, { words: WORDS, questionBand: true });
     asked.r.append({ kind: "question-set", source: "written", activity: null, text: "What if the hawks go?" } as never);
     asked.ev("OrganismsRemoved", { species: "hawks" });
     asked.start(plants(1));
     asked.quiet();
     expect(asked.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const guided = world("a1p1", NUDGES, { words: WORDS, questionBand: true });
+    const guided = world("a1p3", NUDGES, { words: WORDS, questionBand: true });
     guided.start(plants(1));
     guided.quiet();
     expect(guided.decisions().filter((d) => d.row === "R-er-question")).toEqual([]);
-    const later = world("a10p1", NUDGES, { words: WORDS, questionBand: true });
+    const later = world("a10p5", NUDGES, { words: WORDS, questionBand: true });
     later.ev("OrganismsRemoved", { species: "hawks" });
     later.start(plants(1));
     later.r.append({ kind: "question-set", source: "written", activity: null, text: "What if the hawks go?" } as never);
@@ -369,16 +371,16 @@ describe("R-er-question (OQ): a run started on an open page with no question", (
 });
 
 describe("with every row: the card and the nudges share a run's budget (one card, two moves)", () => {
-  it("a4p1, first close: the statement card (priority 2) and the control nudge (5) both go; the card first", () => {
-    const w = world("a4p1", ER_SITUATION_ROWS);
+  it("a4p3, first close: the statement card (priority 2) and the control nudge (5) both go; the card first", () => {
+    const w = world("a4p3", ER_SITUATION_ROWS);
     w.start(plants(4));
     w.pause(plants(4));
     w.quiet();
     expect(w.delivered().map((d) => d[0])).toEqual(["R-er-card", "R-er-control"]);
     expect(w.posed).toHaveLength(1);
   });
-  it("a7p1: while a statement of the page is unanswered, the card takes the run's one card and the suggestion is suppressed", () => {
-    const w = world("a7p1", ER_SITUATION_ROWS);
+  it("a7p3: while a statement of the page is unanswered, the card takes the run's one card and the suggestion is suppressed", () => {
+    const w = world("a7p3", ER_SITUATION_ROWS);
     w.control("water-level-select", "Most");
     w.answer("ST-E-035");
     w.start(grass({ 1: 4 }));
@@ -388,8 +390,8 @@ describe("with every row: the card and the nudges share a run's budget (one card
     expect(rows).toContainEqual(["R-er-card", "delivered"]);
     expect(rows).toContainEqual(["R-er-suggest", "suppressed"]);
   });
-  it("a7p1: revisit (priority 1) goes before the card; the card waits for the next run", () => {
-    const w = world("a7p1", ER_SITUATION_ROWS);
+  it("a7p3: revisit (priority 1) goes before the card; the card waits for the next run", () => {
+    const w = world("a7p3", ER_SITUATION_ROWS);
     w.control("water-level-select", "Most");
     w.answer("ST-E-035");
     w.start(grass({ 1: 4, 3: 2 }));
@@ -398,8 +400,8 @@ describe("with every row: the card and the nudges share a run's budget (one card
     expect(w.delivered().map((d) => d[0])).toEqual(["R-er-revisit"]);
     expect(w.posed).toEqual([]);
   });
-  it("a3p1, nothing planted (the browser spec's suggest case): the card poses ST-E-010, then after a Reset ST-E-012; after both answers and a Reset, an empty run raises the suggestion", () => {
-    const w = world("a3p1", ER_SITUATION_ROWS);
+  it("a4p2, nothing planted (the browser spec's suggest case): the card poses ST-E-010, then after a Reset ST-E-012; after both answers and a Reset, an empty run raises the suggestion", () => {
+    const w = world("a4p2", ER_SITUATION_ROWS);
     const empty: Counts = {};
     const reset = () => w.ev("ModelReset", { tick: 1, phase: "running", state: { model: "field-one-plant-one-sunlight", date: 0, season: null, running: false, counts: empty, settings: {} } });
     w.start(empty);

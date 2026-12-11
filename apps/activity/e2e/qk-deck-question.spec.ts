@@ -1,11 +1,11 @@
 // Plan 028, unit QK (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md; the owner's DEC-bg39 yes,
-// 2026-12-10; docs/completion/028-QK.md): Evolution Readiness's context deck er-i1 on a1p1 and its question card.
+// 2026-12-10; docs/completion/028-QK.md): Evolution Readiness's context deck er-i1 on a1p3 and its question card.
 //
 // The deck's last card is the investigation's central question, looked up by the deck's `question` key ("i1") in the
 // curriculum's questions member, and shown only when that row's status is "approved" (features/context.ts
 // resolveDeck). Before QK the member's rows were keyed "a101" … "a104" (plan 023 BG39), so no deck found its row.
 // Today every evo question is PROPOSED, and QK changes no status (that is unit AP's), so:
-//  1. Live, a1p1 with context=1&drafts=1: the deck er-i1 opens; stepped to its end, its last step is a slide and there
+//  1. Live, a1p3 with context=1&drafts=1: the deck er-i1 opens; stepped to its end, its last step is a slide and there
 //     is no question card (the approved-only rule is kept); and the app's own questions member, read in the page,
 //     has the row "CQ-E-i1" under the deck's key "i1".
 //  2. Rendered with the app's own modules (the dev server's, the same instances the page runs), the same deck built
@@ -19,7 +19,7 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 180_000;
-const URL = "/?sim=evolution-readiness&page=a1p1&context=1&drafts=1";
+const URL = "/?sim=evolution-readiness&page=a1p3&context=1&drafts=1";
 const QUESTION = "Why does a plant grow well in one place and not in another?";
 const SHOTS = join(process.cwd(), "../../docs/completion/028-QK-shots");
 
@@ -30,7 +30,7 @@ async function boot(page: Page): Promise<void> {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a1p1, drafts=1: deck er-i1 opens; while its question is proposed it ends on a slide; its key i1 names CQ-E-i1", async ({ page, networkGuard }) => {
+test("a1p3, drafts=1: deck er-i1 opens; while its question is proposed it ends on a slide; its key i1 names CQ-E-i1", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   await boot(page);
   const deck = page.locator('[data-testid="context"][data-deck="er-i1"]');
@@ -67,7 +67,7 @@ test("deck er-i1 built from the app's modules with its question approved ends on
     const approved = { ...cur, questions: { ...cur.questions, rows: cur.questions.rows.map((r: object) => ({ ...r, status: "approved" })) } };
     const deck = cur.context.decks.find((d: { id: string }) => d.id === "er-i1");
     const search = window.location.search;
-    const slides = c.resolveDeck(deck, cur.context, approved, search, false, "a1p1");
+    const slides = c.resolveDeck(deck, cur.context, approved, search, false, "a1p3");
     const stepper = c.buildStepper(slides, c.stepperWords(cur.context, cur, search), true);
     const modal = c.buildDeckModal(stepper, "modal", "qk-er-i1", () => undefined);
     modal.root.dataset.testid = "qk-context";

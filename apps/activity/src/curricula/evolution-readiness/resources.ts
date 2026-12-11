@@ -7,8 +7,10 @@
 //
 // The cards are cut from the real Concord reading pages (docs/pedagogy/evolution-readiness/PAGES.md; a card's comment
 // names its real page `A<activity>P<page>`, which is NOT our page id) and placed on our pages by
-// docs/sims/evolution-readiness/RECONCILE.md. Our page ids are the PROVISIONAL table's (a1p1 ... a10p2); unit SQ of
-// plan 028 rebuilds the sequence from the real activities, and the `pages` below must then be re-read against it.
+// docs/sims/evolution-readiness/RECONCILE.md. Plan 028 INT2: our page ids are now the real page numbers
+// (scripts/er-028-rename-pages.mjs; docs/sims/evolution-readiness/PAGE-IDS.json), so a card's real page and its
+// trigger pages are in one numbering; triggers on the two dropped pages (provisional a1p2, provisional a4p2) were
+// removed, the cards still showing on their surviving pages.
 //
 // Triggers need no facts member: the first run that ends (a Reset or the model's own stop; ../../sims/evolution-
 // readiness/run-lifecycle.ts) on one of the card's pages, or a Wonder on a statement the card speaks to. A card falls
@@ -35,10 +37,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "shade-and-sun",
     titleRow: "W5-evo-shade-and-sun-title",
     textRows: ["W5-evo-shade-and-sun-1", "W5-evo-shade-and-sun-2"],
-    // Real page A1P2. R1P2 comes just before R1P3, which is our a1p1 (RECONCILE.md: a1p1 same, a1p3 moved to R1P4); a1p2 has no real page and sits between them.
+    // Real page A1P2. R1P2 comes just before R1P3, which is our a1p3; the page after it with a model is our a1p4 (the dropped provisional a1p2 had no real page).
     pictures: [suggested("An openly licensed photo of a hosta in shade beside one of artemisia in sun (for example from Wikimedia Commons, CC BY or CC BY-SA, credit kept). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a1p1", "a1p3"] } }, { answer: { statements: ["ST-E-006", "ST-E-007"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a1p3", "a1p4"] } }, { answer: { statements: ["ST-E-006", "ST-E-007"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -46,10 +48,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "passed-down",
     titleRow: "W5-evo-passed-down-title",
     textRows: ["W5-evo-passed-down-1", "W5-evo-passed-down-2"],
-    // Real page A2P4. R2P4 follows R2P2, which is our a2p1 (same model, field-three-plants-breed-true).
+    // Real page A2P4. R2P4 follows R2P2, which is our a2p2 (same model, field-three-plants-breed-true).
     pictures: [suggested("An openly licensed photo of a parent plant beside its seedlings, the same leaf shape on both. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a2p1"] } }, { answer: { statements: ["ST-E-012"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a2p2"] } }, { answer: { statements: ["ST-E-012"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -57,10 +59,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "puppies",
     titleRow: "W5-evo-puppies-title",
     textRows: ["W5-evo-puppies-1", "W5-evo-puppies-2"],
-    // Real page A2P5. R2P5 comes just before R2P7, which is our a2p2 (three-sunlight).
+    // Real page A2P5. R2P5 comes just before R2P7, which is our a2p7 (three-sunlight).
     pictures: [suggested("An openly licensed photo of one litter of puppies of different colours (the real page shows one; its file has no stated licence). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a2p2"] } }, { answer: { statements: ["ST-E-015"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a2p7"] } }, { answer: { statements: ["ST-E-015"], responses: WONDER } }],
     contradicts: [{ statement: "ST-E-015", response: "agree" }],
   },
   {
@@ -68,10 +70,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "red-lettuce",
     titleRow: "W5-evo-red-lettuce-title",
     textRows: ["W5-evo-red-lettuce-1", "W5-evo-red-lettuce-2"],
-    // Real page A2P6. R2P6 comes just before R2P7, which is our a2p2. Big idea 7, bullet 3 (people choosing which plants have young); no model shows it.
+    // Real page A2P6. R2P6 comes just before R2P7, which is our a2p7. Big idea 7, bullet 3 (people choosing which plants have young); no model shows it.
     pictures: [suggested("An openly licensed photo of red leaf lettuce beside green lettuce. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a2p2"] } }],
+    triggers: [{ runCompleted: { pages: ["a2p7"] } }],
     contradicts: [],
   },
   {
@@ -79,10 +81,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "cactus-flytrap",
     titleRow: "W5-evo-cactus-flytrap-title",
     textRows: ["W5-evo-cactus-flytrap-1", "W5-evo-cactus-flytrap-2"],
-    // Real page A3P3. R3P3 sits between R3P2 (the second use of three-sunlight, which we have no page for) and R3P5, which is our a3p2 (field-one-plant-variation).
+    // Real page A3P3. R3P3 sits between R3P2 (the second use of three-sunlight, which we have no page for) and R3P5, which is our a3p5 (field-one-plant-variation).
     pictures: [suggested("Openly licensed photos of a cactus and of a Venus flytrap (Wikimedia Commons has both under CC licences). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a3p2"] } }],
+    triggers: [{ runCompleted: { pages: ["a3p5"] } }],
     contradicts: [],
   },
   {
@@ -90,10 +92,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "deep-wide-roots",
     titleRow: "W5-evo-deep-wide-roots-title",
     textRows: ["W5-evo-deep-wide-roots-1", "W5-evo-deep-wide-roots-2"],
-    // Real page A5P3. R5P3 sits between R5P2 (our a5p1, five-water-three-plants) and R5P4 (our a5p2, field-water-one-plant-variation).
+    // Real page A5P3. R5P3 sits between R5P2 (our a5p2, five-water-three-plants) and R5P4 (our a5p4, field-water-one-plant-variation).
     pictures: [suggested("An openly licensed drawing or photo of a desert plant's long taproot beside a wetland plant's shallow spreading roots. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a5p1", "a5p2"] } }, { answer: { statements: ["ST-E-027"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a5p2", "a5p4"] } }, { answer: { statements: ["ST-E-027"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -101,10 +103,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "darwins-finches",
     titleRow: "W5-evo-darwins-finches-title",
     textRows: ["W5-evo-darwins-finches-1", "W5-evo-darwins-finches-2"],
-    // Real page A3P6. R3P6 follows R3P5, which is our a3p2.
+    // Real page A3P6. R3P6 follows R3P5, which is our a3p5.
     pictures: [suggested("The finch heads from Darwin's Journal of Researches (1845), public domain by age (Wikimedia Commons). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a3p2"] } }, { answer: { statements: ["ST-E-020"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a3p5"] } }, { answer: { statements: ["ST-E-020"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -112,10 +114,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "slow-and-fast",
     titleRow: "W5-evo-slow-and-fast-title",
     textRows: ["W5-evo-slow-and-fast-1", "W5-evo-slow-and-fast-2"],
-    // Real page A4P1. R4P1 opens "Changes in the Environment": its next pages are R4P2 (our a3p1, moved there by RECONCILE.md) and R4P3 (our a4p1, the mountains); a4p2 is the mountains again with a chart.
+    // Real page A4P1. R4P1 opens "Changes in the Environment": its next pages are R4P2 (our a4p2, moved there by RECONCILE.md) and R4P3 (our a4p3, the mountains); the dropped provisional a4p2 was the mountains again with a chart.
     pictures: [suggested("An openly licensed photo of a desert or a mountain range, and one of a river in flood. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a3p1", "a4p1"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a4p2", "a4p3"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -123,10 +125,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "dinosaurs",
     titleRow: "W5-evo-dinosaurs-title",
     textRows: ["W5-evo-dinosaurs-1", "W5-evo-dinosaurs-2"],
-    // Real page A4P9. R4P9 closes the activity whose model page R4P3 is our a4p1; it is the real case of a place changing too fast.
+    // Real page A4P9. R4P9 closes the activity whose model page R4P3 is our a4p3; it is the real case of a place changing too fast.
     pictures: [suggested("A public-domain painting of the meteor impact (NASA has published such artwork). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a4p1"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a4p3"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -134,10 +136,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "elephants-manatees",
     titleRow: "W5-evo-elephants-manatees-title",
     textRows: ["W5-evo-elephants-manatees-1", "W5-evo-elephants-manatees-2"],
-    // Real page A4P8. R4P7 and R4P8 follow R4P3 (our a4p1): after the mountains split the field, the real unit names the middle plant as the common ancestor of two new plants, then gives elephants and manatees.
+    // Real page A4P8. R4P7 and R4P8 follow R4P3 (our a4p3): after the mountains split the field, the real unit names the middle plant as the common ancestor of two new plants, then gives elephants and manatees.
     pictures: [suggested("Openly licensed photos of an elephant's foot and a manatee's flipper with its nails (the real page pairs them). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a4p1"] } }],
+    triggers: [{ runCompleted: { pages: ["a4p3"] } }],
     contradicts: [],
   },
   {
@@ -145,10 +147,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "living-nonliving",
     titleRow: "W5-evo-living-nonliving-title",
     textRows: ["W5-evo-living-nonliving-1", "W5-evo-living-nonliving-2"],
-    // Real page A7P1. R6P7 follows R6P4 (our a6p2); R7P1 opens the activity whose model page R7P3 is our a7p1 (the rain levels).
+    // Real page A7P1. R6P7 follows R6P4 (our a6p4); R7P1 opens the activity whose model page R7P3 is our a7p3 (the rain levels).
     pictures: [suggested("An openly licensed photo of animals at a waterhole (the real page shows one), so living and nonliving parts can be pointed to. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a6p2", "a7p1"] } }, { answer: { statements: ["ST-E-033"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a6p4", "a7p3"] } }, { answer: { statements: ["ST-E-033"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -156,10 +158,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "why-dams",
     titleRow: "W5-evo-why-dams-title",
     textRows: ["W5-evo-why-dams-1", "W5-evo-why-dams-2"],
-    // Real page A8P4. R8P4 is our a8p1 (dam-plants-rabbits) and R8P6 our a8p2 (dam-plants-rabbits-reverse). The lesson plan adds that dams are not bad in themselves.
+    // Real page A8P4. R8P4 is our a8p4 (dam-plants-rabbits) and R8P6 our a8p6 (dam-plants-rabbits-reverse). The lesson plan adds that dams are not bad in themselves.
     pictures: [suggested("A public-domain photo of a hydroelectric dam (United States government photos, such as the Bureau of Reclamation's, are public domain). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a8p1", "a8p2"] } }, { answer: { statements: ["ST-E-039"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a8p4", "a8p6"] } }, { answer: { statements: ["ST-E-039"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -167,10 +169,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "food-energy",
     titleRow: "W5-evo-food-energy-title",
     textRows: ["W5-evo-food-energy-1", "W5-evo-food-energy-2", "W5-evo-food-energy-3"],
-    // Real page A9P2. R9P2 comes before R9P4 (our a9p1); the food chain is the frame of every later page (R9P5 our a9p2, R10P5 our a10p1, R10P8 our a10p2).
+    // Real page A9P2. R9P2 comes before R9P4 (our a9p4); the food chain is the frame of every later page (R9P5 our a9p5, R10P5 our a10p5, R10P8 our a10p8).
     pictures: [suggested("A plain sun, grass, rabbit, hawk chain drawn in our own flat style from our models' art (no outside picture needed), or openly licensed photos of each. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a9p1", "a9p2", "a10p1", "a10p2"] } }, { answer: { statements: ["ST-E-048"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a9p4", "a9p5", "a10p5", "a10p8"] } }, { answer: { statements: ["ST-E-048"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -178,10 +180,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "camouflage",
     titleRow: "W5-evo-camouflage-title",
     textRows: ["W5-evo-camouflage-1", "W5-evo-camouflage-2"],
-    // Real page A9P3. R9P3 comes just before R9P4 (our a9p1, hawk-controllable) and R9P5 (our a9p2, hawk-rabbit-evolution).
+    // Real page A9P3. R9P3 comes just before R9P4 (our a9p4, hawk-controllable) and R9P5 (our a9p5, hawk-rabbit-evolution).
     pictures: [suggested("An openly licensed photo of a snowshoe hare in its white winter coat on snow. Not fetched (the real page's \"Can you find the rabbit\" photo has no stated licence).")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a9p1", "a9p2"] } }, { answer: { statements: ["ST-E-042", "ST-E-043"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a9p4", "a9p5"] } }, { answer: { statements: ["ST-E-042", "ST-E-043"], responses: WONDER } }],
     contradicts: [{ statement: "ST-E-043", response: "agree" }],
   },
   {
@@ -189,10 +191,10 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     id: "more-eaten-than-hunters",
     titleRow: "W5-evo-more-eaten-than-hunters-title",
     textRows: ["W5-evo-more-eaten-than-hunters-1", "W5-evo-more-eaten-than-hunters-2"],
-    // Real page A10P8. R10P8 is our a10p2 (super-model-foxes-open).
+    // Real page A10P8. R10P8 is our a10p8 (super-model-foxes-open).
     pictures: [suggested("An openly licensed photo of a red fox. Not fetched (the real page's fox is an iStock photo, which must not be used).")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a10p2"] } }],
+    triggers: [{ runCompleted: { pages: ["a10p8"] } }],
     contradicts: [],
   },
   // Last, as flood's and wildfire's: the "About this model" note (features/resources.ts needs one note in a table).

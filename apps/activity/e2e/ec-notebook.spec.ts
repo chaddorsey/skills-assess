@@ -1,11 +1,11 @@
 // Plan 028 (unit BR, docs/completion/028-BR.md): the notebook (plan 020 NB1, `notebook=1`) and the claim dock (plan 020
-// CC1) on an Evolution Readiness activity page, a1p1 (five-sunlight-one-plant), with every switch the EC9 review URL
+// CC1) on an Evolution Readiness activity page, a1p3 (five-sunlight-one-plant), with every switch the EC9 review URL
 // carries plus notebook=1 and attach=1 (evo has no defaults profile, so each is in the URL; drafts=1 for its words).
 //
 // The student: sees the notebook with "My claims" open, turns to "My runs" and back; writes a claim and presses Save
 // (a claim card, claim-1, in the list; one `thinking` entry); plants one seed in the top box, presses Play, waits until
 // the model's date passes 10 and presses Pause (as ec-statements.spec.ts). The situations row R-er-card then poses one of
-// a1p1's statements: the statement card is in the claim dock (not in the thinking region). The student answers Wonder
+// a1p3's statements: the statement card is in the claim dock (not in the thinking region). The student answers Wonder
 // with a prediction;
 // then saves the run from the notebook's footer, and the notebook turns to "My runs" with one card on the shelf.
 // Waits are on conditions; the spec reads the record and debug handles, never calls one to make anything happen.
@@ -19,9 +19,9 @@ const FRAME_PATH = "/sim/evolution-readiness/index.html";
 const LOAD_MS = 180_000;
 const SHOTS = new URL("../../../docs/completion/028-BR-shots/", import.meta.url);
 const URL_ON =
-  "/?sim=evolution-readiness&page=a1p1&drafts=1&question=1&starters=1&glosses=1&claims=1&statements=1&facts=1&tiers=1&situations=1&notebook=1&attach=1";
+  "/?sim=evolution-readiness&page=a1p3&drafts=1&question=1&starters=1&glosses=1&claims=1&statements=1&facts=1&tiers=1&situations=1&notebook=1&attach=1";
 const TEXT = "The plant in the brightest box grows the most flowers.";
-const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes("a1p1"));
+const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes("a1p3"));
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
 const erFrame = (page: Page): Frame => {
@@ -38,7 +38,7 @@ const shot = async (page: Page, name: string) => {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a1p1: the notebook holds the student's claim and saved run, and the posed statement card sits in the claim dock", async ({ page, networkGuard }) => {
+test("a1p3: the notebook holds the student's claim and saved run, and the posed statement card sits in the claim dock", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -70,7 +70,7 @@ test("a1p1: the notebook holds the student's claim and saved run, and the posed 
   await expect(page.getByTestId("flood-words-text")).toHaveValue("");
   const thinking = (await record(page)).filter((e) => e.kind === "thinking" && e.claim === "claim-1");
   expect(thinking).toHaveLength(1);
-  expect(thinking[0]).toMatchObject({ rung: "a1p1", text: TEXT, version: 1 });
+  expect(thinking[0]).toMatchObject({ rung: "a1p3", text: TEXT, version: 1 });
   await shot(page, "02-claim");
 
   // 3. A seed, Play, Pause: the posed statement card is in the dock.

@@ -8,47 +8,47 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 ### Content
 
-- **LP-E-C1** Living things need certain things from the place they live, such as light, water or food, to grow and to stay alive. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "basic needs of organisms" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Needs and places" (a1p1, a1p2, a1p3: a plant flowers only in the flowerbox whose light suits it) and strand "Food" (a6p1: the rabbit dies when its hunger passes 99). Wording is ours.)*
-- **LP-E-C2** Places differ in light, water and food, and a living thing grows well only where the place gives what it needs. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "organisms and their environments" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Needs and places" (the five flowerboxes of a1p1 to a1p3 with light 10, 8, 6, 4, 2; the five boxes of a5p1 with water 0.1 to 1; the field of a2p1 with light 1 to 10). Wording is ours.)*
-- **LP-E-C3** Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "inter-specific differences", "classification of organisms" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Needs and places" (a1p2, a1p3, a2p1: three seed packs of leaf size 1, 5 and 9, each flowering at a different light; a5p1: three seed packs of root size 1, 5 and 10, each flowering at a different water level). Wording is ours.)*
-- **LP-E-C4** A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "classification of organisms", "inter-specific differences" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Roots and water" (a5p1, a5p2: the three packs have the same leaf size; root size shows only in the information tool's popup, and health depends on root size against water). Wording is ours.)*
-- **LP-E-C5** Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "life cycle — birth and death", "reproduction" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Life cycle" (a2p1, a3p1: winter kills the plants and the seeds regrow; a2p2: the first plant's six young). Wording is ours.)*
-- **LP-E-C6** Young are mostly like their parents. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "heritability of traits" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Heritability" (a2p1: the chance of a changed young is 0, so young are the same as the parent; a2p2: four of the six young have the parent's leaf size). Wording is ours.)*
-- **LP-E-C7** Living things of one kind are not all the same, and a few young differ a little from their parents. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "intra-specific differences" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Variation" (a2p2: young of leaf sizes 5, 5, 5, 5, 4, 6; a3p2, a5p2: a fixed chance of a changed young; a7p1: grass of three root sizes from one button). Wording is ours.)*
-- **LP-E-C8** One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "adaptation/evolution" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): the paper's own point, as section 3 records it ("individual plants do not evolve…; rather, it is the entire population"), and strand "Individual vs population" (a5p1, a2p2: the information tool shows the same leaf and root size before and after a plant is carried; a3p2, a4p1, a9p2: no rule changes a living agent's size or colour). Wording is ours.)*
-- **LP-E-C9** Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "adaptation/evolution", "descent with modification" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands "Population change", "Need-driven change" and "Selection" (a3p2, a5p2, a4p1, a4p2: the bar chart of flowering plants by leaf or root size shifts over the years; a8p1, a8p2: the charts of rabbits by size and grass by root size; a9p2: the white and brown series as the snow melts; the chance of a changed young is a fixed constant on every page, plan 023 BG9). Wording is ours.)*
-- **LP-E-C10** A group of living things can keep up with a place that changes slowly, and can die out when the place changes fast. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "adaptation/evolution" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Rate of change" (a4p1, a4p2: the five mountain-height settings and the model's own end messages for plants that died out and for plants that kept up). Wording is ours.)*
-- **LP-E-C11** An animal that cannot find enough food dies, and more animals eating the same food leave less for each. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "basic needs of organisms", "interactions between species" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands "Food" and "Shared food" (a6p1: one rabbit, a hunger bar and a graph of the plant count; a6p2: a new rabbit joins every 10 seconds; a10p1, a10p2: the grass and rabbit series). Wording is ours.)*
-- **LP-E-C12** Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "intra-specific differences", "interactions between species" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Fit to food and rain" (a7p1: three rain levels and grass of three root sizes; a7p2: rabbits of three sizes against grass A, B and C; a8p1: grass by root size and rabbits by size above and below the dam). Wording is ours.)*
-- **LP-E-C13** A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "interactions between species", "organisms and their environments" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Chain of effects" (a8p1: building the dam dries the land below it over ten years; a8p2: removing the dam; a10p1, a10p2: adding or removing grass, rabbits, hawks or foxes). Wording is ours.)*
-- **LP-E-C14** An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "interactions between species", "adaptation/evolution" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands "Being seen" and "Selection" (a9p1: the count of white and brown rabbits caught on snow, where the model settles a white rabbit's catch by a coin flip, plan 023 BG9; a9p2: a rabbit's chance of being seen changes with its colour as the snow melts). Wording is ours.)*
-- **LP-E-C15** The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "interactions between species" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Webs" (a10p1: grass, rabbits and hawks; a10p2: also foxes; each kind has an add and a remove button and a series in the graph). Wording is ours.)*
+- **LP-E-C1** Living things need certain things from the place they live, such as light, water or food, to grow and to stay alive. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "basic needs of organisms" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Needs and places" (a1p3, a1p4: a plant flowers only in the flowerbox whose light suits it) and strand "Food" (a6p2: the rabbit dies when its hunger passes 99). Wording is ours.)*
+- **LP-E-C2** Places differ in light, water and food, and a living thing grows well only where the place gives what it needs. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "organisms and their environments" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Needs and places" (the five flowerboxes of a1p3 to a1p4 with light 10, 8, 6, 4, 2; the five boxes of a5p2 with water 0.1 to 1; the field of a2p2 with light 1 to 10). Wording is ours.)*
+- **LP-E-C3** Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "inter-specific differences", "classification of organisms" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Needs and places" (a1p4, a2p2: three seed packs of leaf size 1, 5 and 9, each flowering at a different light; a5p2: three seed packs of root size 1, 5 and 10, each flowering at a different water level). Wording is ours.)*
+- **LP-E-C4** A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "classification of organisms", "inter-specific differences" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Roots and water" (a5p2, a5p4: the three packs have the same leaf size; root size shows only in the information tool's popup, and health depends on root size against water). Wording is ours.)*
+- **LP-E-C5** Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "life cycle — birth and death", "reproduction" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Life cycle" (a2p2, a4p2: winter kills the plants and the seeds regrow; a2p7: the first plant's six young). Wording is ours.)*
+- **LP-E-C6** Young are mostly like their parents. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "heritability of traits" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Heritability" (a2p2: the chance of a changed young is 0, so young are the same as the parent; a2p7: four of the six young have the parent's leaf size). Wording is ours.)*
+- **LP-E-C7** Living things of one kind are not all the same, and a few young differ a little from their parents. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "intra-specific differences" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Variation" (a2p7: young of leaf sizes 5, 5, 5, 5, 4, 6; a3p5, a5p4: a fixed chance of a changed young; a7p3: grass of three root sizes from one button). Wording is ours.)*
+- **LP-E-C8** One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "adaptation/evolution" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): the paper's own point, as section 3 records it ("individual plants do not evolve…; rather, it is the entire population"), and strand "Individual vs population" (a5p2, a2p7: the information tool shows the same leaf and root size before and after a plant is carried; a3p5, a4p3, a9p5: no rule changes a living agent's size or colour). Wording is ours.)*
+- **LP-E-C9** Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "adaptation/evolution", "descent with modification" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands "Population change", "Need-driven change" and "Selection" (a3p5, a5p4, a4p3: the bar chart of flowering plants by leaf or root size shifts over the years; a8p4, a8p6: the charts of rabbits by size and grass by root size; a9p5: the white and brown series as the snow melts; the chance of a changed young is a fixed constant on every page, plan 023 BG9). Wording is ours.)*
+- **LP-E-C10** A group of living things can keep up with a place that changes slowly, and can die out when the place changes fast. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "adaptation/evolution" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Rate of change" (a4p3: the five mountain-height settings and the model's own end messages for plants that died out and for plants that kept up). Wording is ours.)*
+- **LP-E-C11** An animal that cannot find enough food dies, and more animals eating the same food leave less for each. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "basic needs of organisms", "interactions between species" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands "Food" and "Shared food" (a6p2: one rabbit, a hunger bar and a graph of the plant count; a6p4: a new rabbit joins every 10 seconds; a10p5, a10p8: the grass and rabbit series). Wording is ours.)*
+- **LP-E-C12** Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "intra-specific differences", "interactions between species" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Fit to food and rain" (a7p3: three rain levels and grass of three root sizes; a7p5: rabbits of three sizes against grass A, B and C; a8p4: grass by root size and rabbits by size above and below the dam). Wording is ours.)*
+- **LP-E-C13** A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "interactions between species", "organisms and their environments" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Chain of effects" (a8p4: building the dam dries the land below it over ten years; a8p6: removing the dam; a10p5, a10p8: adding or removing grass, rabbits, hawks or foxes). Wording is ours.)*
+- **LP-E-C14** An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big ideas "interactions between species", "adaptation/evolution" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strands "Being seen" and "Selection" (a9p4: the count of white and brown rabbits caught on snow, where the model settles a white rabbit's catch by a coin flip, plan 023 BG9; a9p5: a rabbit's chance of being seen changes with its colour as the snow melts). Wording is ours.)*
+- **LP-E-C15** The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from the paper's big idea "interactions between species" (the eleven big ideas as section 3 lists them; the paper itself is not saved, plan 023 BG21), and what the pages' models can show (plan 023 section 2.2): strand "Webs" (a10p5: grass, rabbits and hawks; a10p8: also foxes; each kind has an add and a remove button and a series in the graph). Wording is ours.)*
 
 ### Practice
 
-- **LP-E-P1** To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the design of the first pages (a1p1: one seed pack and five boxes that differ only in light; a1p2, a5p1: three seed packs that differ in one feature only) and the cross-cutting inquiry strand of section 2.2 (the existing node MC-X-confounded-comparison is its rival). Wording is ours.)*
-- **LP-E-P2** Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the graphs the models draw (a1p3, a2p1, a3p2, a4p1, a4p2: flowering plants by leaf size; a5p1, a5p2: by root size; a7p1: grass by root size; a8p1, a8p2: two bar charts; a9p1, a9p2: white and brown rabbits) and the paper's point that the group, not the single plant, is what changes. Wording is ours.)*
+- **LP-E-P1** To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the design of the first pages (a1p3: one seed pack and five boxes that differ only in light; a1p4, a5p2: three seed packs that differ in one feature only) and the cross-cutting inquiry strand of section 2.2 (the existing node MC-X-confounded-comparison is its rival). Wording is ours.)*
+- **LP-E-P2** Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): the graphs the models draw (a1p4, a2p2, a3p5, a4p3: flowering plants by leaf size; a5p2, a5p4: by root size; a7p3: grass by root size; a8p4, a8p6: two bar charts; a9p4, a9p5: white and brown rabbits) and the paper's point that the group, not the single plant, is what changes. Wording is ours.)*
 
 ### Reasoning
 
-- **LP-E-R1** A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): what the ordered boxes allow (a1p2, a1p3: leaf sizes 1, 5 and 9 flower at light 10, 6 and 2, so a middle leaf size predicts a middle box) and the reversed pair a8p1 and a8p2 (what building the dam did predicts what removing it does); the curriculum's last activity asks students to "form hypotheses" (plan 023 section 2.1). Wording is ours.)*
+- **LP-E-R1** A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction. *(inferred; docs/completion/023-PLANNING.md, section 3, "Eleven big ideas"; from no big idea of the paper names this; and what the pages' models can show (plan 023 section 2.2): what the ordered boxes allow (a1p4: leaf sizes 1, 5 and 9 flower at light 10, 6 and 2, so a middle leaf size predicts a middle box) and the reversed pair a8p4 and a8p6 (what building the dam did predicts what removing it does); the curriculum's last activity asks students to "form hypotheses" (plan 023 section 2.1). Wording is ours.)*
 
 ## How the scaffolds fade across the sequence
 
-- Tools arrive in stages: the three greenhouse pages (a1p1 to a1p3) have no tools; the information tool comes with the field (a2p1); the carry tool is on a2p2 and a5p1; graphs begin on a1p3 behind a "Make graph" button and are always in view from a4p2. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a)*
-- The living system grows in stages: one kind of seed (a1p1), three kinds (a1p2), seasons and young (a2p1), changed young (a2p2, a3p2), a place that changes (a4p1), animals (a6p1), two kinds that depend on each other (a7p2, a8p1), hunters (a9p1), and at last three or four kinds the student adds and removes freely (a10p1, a10p2). *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, sections 1a and 3)*
+- Tools arrive in stages: the three greenhouse pages (a1p3 to a1p4) have no tools; the information tool comes with the field (a2p2); the carry tool is on a2p7 and a5p2; graphs begin on a1p4 behind a "Make graph" button and are always in view from a4p3. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a)*
+- The living system grows in stages: one kind of seed (a1p3), three kinds (a1p4), seasons and young (a2p2), changed young (a2p7, a3p5), a place that changes (a4p3), animals (a6p2), two kinds that depend on each other (a7p5, a8p4), hunters (a9p4), and at last three or four kinds the student adds and removes freely (a10p5, a10p8). *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, sections 1a and 3)*
 - What supports the student-facing pages gave (questions, prompts, snapshots) is not known: no export of the curriculum is on this machine. The only scaffolds on record are the models' own messages (docs/sims/evolution-readiness/inputs/messages.json); they are not listed per page here. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, sections 2 and 5)*
 
 ## Notes
 
 - PROVISIONAL. The learning points are our wording of the paper's eleven big ideas, as docs/completion/023-PLANNING.md section 3 lists them, joined with what each page's model can show (plan 023 section 2.2). The paper's text is not saved (plan 023 BG21), so no learning point is verbatim. When the owner saves the paper, the content points can be re-based. *(inferred; docs/completion/023-PLANNING.md, section 3; from plan 023 section 5, BG21, and unit EC3's block in section 8)*
 - Where each of the eleven big ideas sits: basic needs C1, C11; life cycle and reproduction C5; organisms and their environments C2, C13; classification of organisms C3, C4 (kinds told apart by build, seen or hidden; no page has students sort organisms into classes); inter-specific differences C3, C4; interactions between species C11 to C15; intra-specific differences C7, C12; adaptation/evolution C8, C9, C10, C14; heritability C6; descent with modification C9. *(inferred; docs/completion/023-PLANNING.md, section 3; from the learning points of this file against the list of big ideas)*
-- Inquiry types are our judgement from each model's controls and messages; no source types the tasks. Most pages are causal; a4p1 and a4p2 are filed as mitigation (choose a pace that avoids a loss) and a8p2 as forecasting (a8p1 gives the grounds for a prediction). The two open pages are filed as causal. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1a and 3; from the page table of section 1a and the typing guidance used for wildfire and flood (causal, forecasting, mitigation))*
-- Not made a learning point: that a model's runs differ by chance, so one run cannot settle a claim. The existing cross-cutting node MC-X-single-run carries the rival idea; statements on it can be tied to that node. A learning point for it would need a knowledge statement on a page where chance shows (a9p1's coin flip, a3p2's changed young), which this file does not promise. *(inferred; docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md, section 2.2, row "Inquiry"; from the coverage rule of unit EC3 (each learning point needs at least one statement) against what the i1 pages can show: their outcomes are fixed by rule)*
+- Inquiry types are our judgement from each model's controls and messages; no source types the tasks. Most pages are causal; a4p3 are filed as mitigation (choose a pace that avoids a loss) and a8p6 as forecasting (a8p4 gives the grounds for a prediction). The two open pages are filed as causal. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1a and 3; from the page table of section 1a and the typing guidance used for wildfire and flood (causal, forecasting, mitigation))*
+- Not made a learning point: that a model's runs differ by chance, so one run cannot settle a claim. The existing cross-cutting node MC-X-single-run carries the rival idea; statements on it can be tied to that node. A learning point for it would need a knowledge statement on a page where chance shows (a9p4's coin flip, a3p5's changed young), which this file does not promise. *(inferred; docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md, section 2.2, row "Inquiry"; from the coverage rule of unit EC3 (each learning point needs at least one statement) against what the i1 pages can show: their outcomes are fixed by rule)*
 
 ## Simulation pages
 
-### A1P1 — The Virtual Greenhouse: five-sunlight-one-plant (`lesson:E:a1p1`)
+### A1P3 — Evolution: Variation in Plants: five-sunlight-one-plant (`lesson:E:a1p3`)
 
 **Inquiry type:** causal. One kind of seed is tried in five boxes that differ only in light, to find where it flowers and so what it needs. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the model's one seed pack, five flowerboxes of light 10, 8, 6, 4, 2, and its messages about finding the right flower box (inputs/model-rules/five-sunlight-one-plant.md))*
 
@@ -56,7 +56,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One seed pack (leaf size 1, 20 seeds) and five flowerboxes of light 10, 8, 6, 4 and 2; no tools; the plants make no seeds. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a1p1)*
+- One seed pack (leaf size 1, 20 seeds) and five flowerboxes of light 10, 8, 6, 4 and 2; no tools; the plants make no seeds. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a1p3)*
 
 **Student-generated evidence:**
 
@@ -66,25 +66,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A1P2 — The Virtual Greenhouse: five-sunlight-three-plants (`lesson:E:a1p2`)
-
-**Inquiry type:** causal. Three kinds of seed are compared across the same five boxes, to explain why each flowers in a different one. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from three seed packs that differ only in leaf size (1, 5, 9) in the same five boxes (inputs/model-rules/five-sunlight-three-plants.md))*
-
-**Learning points:** LP-E-C1, LP-E-C2, LP-E-C3, LP-E-P1, LP-E-R1
-
-**Background supplied or assumed:**
-
-- Three seed packs (leaf size 1, 5 and 9; 20 seeds each) and the same five flowerboxes; no tools, no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a1p2)*
-
-**Student-generated evidence:**
-
-| Item | Kind | Prompt or content | Captured by our record |
-|---|---|---|---|
-
-**Evidence from students:** no student evidence yet
-
-
-### A1P3 — The Virtual Greenhouse: five-sunlight-three-plants-graph (`lesson:E:a1p3`)
+### A1P4 — Evolution: Variation in Plants: five-sunlight-three-plants-graph (`lesson:E:a1p4`)
 
 **Inquiry type:** causal. The same comparison, read from a bar graph that counts flowering plants of each kind. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the "Make graph" button and the bar chart of flowering plants by leaf size (inputs/model-rules/five-sunlight-three-plants-graph.md))*
 
@@ -92,7 +74,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- The three seed packs and five flowerboxes of a1p2, plus a "Make graph" button and a bar chart of flowering plants by leaf size (1, 5 and 9). *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a1p3)*
+- The three seed packs and five flowerboxes of a1p4, plus a "Make graph" button and a bar chart of flowering plants by leaf size (1, 5 and 9). *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a1p4)*
 
 **Student-generated evidence:**
 
@@ -102,7 +84,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A2P1 — The Virtual Field: field-three-plants-breed-true (`lesson:E:a2p1`)
+### A2P2 — Evolution: Changes over Generations: field-three-plants-breed-true (`lesson:E:a2p2`)
 
 **Inquiry type:** causal. Three kinds of seed are planted in a field whose light changes from top to bottom, to explain where each kind lasts through the winters. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from three seed packs, a field with light 1 to 10, seasons, and no chance of changed young (inputs/model-rules/field-three-plants-breed-true.md))*
 
@@ -110,7 +92,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Three seed packs (leaf size 5, 1, 9) in a field with light 1 to 10 down the rows; four seasons; winter kills the plants; young are always the same as the parent; the information tool; a bar chart of flowering plants by leaf size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a2p1)*
+- Three seed packs (leaf size 5, 1, 9) in a field with light 1 to 10 down the rows; four seasons; winter kills the plants; young are always the same as the parent; the information tool; a bar chart of flowering plants by leaf size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a2p2)*
 
 **Student-generated evidence:**
 
@@ -120,7 +102,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A2P2 — The Virtual Field: three-sunlight (`lesson:E:a2p2`)
+### A2P7 — Evolution: Changes over Generations: three-sunlight (`lesson:E:a2p7`)
 
 **Inquiry type:** causal. One plant has six young; the student looks at why two of them wilt and where they grow well. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the scripted six young of leaf sizes 5, 5, 5, 5, 4, 6, the three boxes of light 7, 6, 5, the information and carry tools, and the model's question about leaf size (inputs/model-rules/three-sunlight.md))*
 
@@ -128,7 +110,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One seed (leaf size 5) and three flowerboxes of light 7, 6 and 5; the script gives the plant six young of leaf sizes 5, 5, 5, 5, 4 and 6; the information and carry tools; eight scripted messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a2p2)*
+- One seed (leaf size 5) and three flowerboxes of light 7, 6 and 5; the script gives the plant six young of leaf sizes 5, 5, 5, 5, 4 and 6; the information and carry tools; eight scripted messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a2p7)*
 
 **Student-generated evidence:**
 
@@ -138,15 +120,15 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A3P1 — Mystery Plant Adaptation: field-one-plant-one-sunlight (`lesson:E:a3p1`)
+### A3P2 — Evolution: Plant Adaptations: three-sunlight (`lesson:E:a3p2`)
 
-**Inquiry type:** causal. One kind of plant is grown in a field with the same light everywhere, to see how it spreads from year to year. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from one seed pack, uniform light 6, seasons, no messages and no graph (inputs/model-rules/field-one-plant-one-sunlight.md))*
+**Inquiry type:** causal. One plant has six young; the student looks at why two of them wilt and where they grow well. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the scripted six young of leaf sizes 5, 5, 5, 5, 4, 6, the three boxes of light 7, 6, 5, the information and carry tools, and the model's question about leaf size (inputs/model-rules/three-sunlight.md))*
 
-**Learning points:** LP-E-C5, LP-E-C6
+**Learning points:** LP-E-C5, LP-E-C6, LP-E-C7, LP-E-C8
 
 **Background supplied or assumed:**
 
-- One seed pack (leaf size 5, 40 seeds) in a field with light 6 everywhere and mountains at the sides; the information tool; no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a3p1)*
+- One seed (leaf size 5) and three flowerboxes of light 7, 6 and 5; the script gives the plant six young of leaf sizes 5, 5, 5, 5, 4 and 6; the information and carry tools; eight scripted messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a3p2)*
 
 **Student-generated evidence:**
 
@@ -156,7 +138,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A3P2 — Mystery Plant Adaptation: field-one-plant-variation (`lesson:E:a3p2`)
+### A3P5 — Evolution: Plant Adaptations: field-one-plant-variation (`lesson:E:a3p5`)
 
 **Inquiry type:** causal. One kind of plant is grown in a field whose light changes from top to bottom, to explain how its young come to live all across it. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from one seed pack, light 1 to 10, a 0.3 chance of a changed young, and a bar chart of flowering plants by leaf size (inputs/model-rules/field-one-plant-variation.md))*
 
@@ -164,7 +146,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One seed pack (leaf size 5) in a field with light 1 to 10 down the rows; seasons; a fixed chance (0.3) that a young plant's leaf size differs; the information tool; a bar chart of flowering plants by leaf size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a3p2)*
+- One seed pack (leaf size 5) in a field with light 1 to 10 down the rows; seasons; a fixed chance (0.3) that a young plant's leaf size differs; the information tool; a bar chart of flowering plants by leaf size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a3p5)*
 
 **Student-generated evidence:**
 
@@ -174,7 +156,25 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A4P1 — Changes in the Environment: mountain-sunlight-variation (`lesson:E:a4p1`)
+### A4P2 — Evolution: Changes in the Environment: field-one-plant-one-sunlight (`lesson:E:a4p2`)
+
+**Inquiry type:** causal. One kind of plant is grown in a field with the same light everywhere, to see how it spreads from year to year. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from one seed pack, uniform light 6, seasons, no messages and no graph (inputs/model-rules/field-one-plant-one-sunlight.md))*
+
+**Learning points:** LP-E-C5, LP-E-C6
+
+**Background supplied or assumed:**
+
+- One seed pack (leaf size 5, 40 seeds) in a field with light 6 everywhere and mountains at the sides; the information tool; no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a4p2)*
+
+**Student-generated evidence:**
+
+| Item | Kind | Prompt or content | Captured by our record |
+|---|---|---|---|
+
+**Evidence from students:** no student evidence yet
+
+
+### A4P3 — Evolution: Changes in the Environment: mountain-sunlight-variation (`lesson:E:a4p3`)
 
 **Inquiry type:** mitigation. The student raises the mountains at a pace of their choosing, with the aim that the plants on both sides last. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the five mountain-height settings and the model's messages for plants that died out and for plants that kept up (inputs/model-rules/mountain-sunlight-variation.md); typed mitigation because the task is to choose settings that avoid a loss)*
 
@@ -182,7 +182,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One seed pack (leaf size 5); five mountain heights that set the light on the left and right (6/6 up to 10/2); a fixed chance (0.21) of a changed young; the information tool; a bar chart behind a "Show Graph" button; seven end messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a4p1)*
+- One seed pack (leaf size 5); five mountain heights that set the light on the left and right (6/6 up to 10/2); a fixed chance (0.21) of a changed young; the information tool; a bar chart behind a "Show Graph" button; seven end messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a4p3)*
 
 **Student-generated evidence:**
 
@@ -192,25 +192,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A4P2 — Changes in the Environment: mountain-sunlight-variation-chart (`lesson:E:a4p2`)
-
-**Inquiry type:** mitigation. The same task as a4p1 with the bar chart of leaf sizes always in view. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the same model file as a4p1; only the page differs, the chart being always visible (inputs/model-rules/mountain-sunlight-variation-chart.md))*
-
-**Learning points:** LP-E-C9, LP-E-C10, LP-E-P2
-
-**Background supplied or assumed:**
-
-- The model of a4p1 with the bar chart of flowering plants by leaf size always shown. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a4p2)*
-
-**Student-generated evidence:**
-
-| Item | Kind | Prompt or content | Captured by our record |
-|---|---|---|---|
-
-**Evidence from students:** no student evidence yet
-
-
-### A5P1 — Mystery Plant Mystery: five-water-three-plants (`lesson:E:a5p1`)
+### A5P2 — Evolution: Variation and Inheritance: five-water-three-plants (`lesson:E:a5p2`)
 
 **Inquiry type:** causal. Three kinds of seed that look the same are tried in five boxes that differ in water, to find what hidden difference decides where each flowers. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from three seed packs that differ only in root size (1, 5, 10), five boxes of water 0.1 to 1, the information and carry tools, the bar chart by root size, and the model's messages about wilted plants (inputs/model-rules/five-water-three-plants.md))*
 
@@ -218,7 +200,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Three seed packs (root size 1, 5 and 10; the same leaf size) and five boxes of water 0.1, 0.25, 0.5, 0.75 and 1; roots show only in the information tool; the carry tool moves a plant to another box; a bar chart of flowering plants by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a5p1)*
+- Three seed packs (root size 1, 5 and 10; the same leaf size) and five boxes of water 0.1, 0.25, 0.5, 0.75 and 1; roots show only in the information tool; the carry tool moves a plant to another box; a bar chart of flowering plants by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a5p2)*
 
 **Student-generated evidence:**
 
@@ -228,7 +210,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A5P2 — Mystery Plant Mystery: field-water-one-plant-variation (`lesson:E:a5p2`)
+### A5P4 — Evolution: Variation and Inheritance: field-water-one-plant-variation (`lesson:E:a5p4`)
 
 **Inquiry type:** causal. One kind of plant is grown in a field whose water changes from side to side, to explain how its young come to live across it. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from one seed pack of root size 1, water by column, a 0.3 chance of a changed young, and a bar chart by root size (inputs/model-rules/field-water-one-plant-variation.md))*
 
@@ -236,7 +218,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One seed pack (root size 1, 20 seeds, "Money remaining: $20") in a field with water by column; seasons; a fixed chance (0.3) that a young plant's root size differs; the information tool; a bar chart of flowering plants by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a5p2)*
+- One seed pack (root size 1, 20 seeds, "Money remaining: $20") in a field with water by column; seasons; a fixed chance (0.3) that a young plant's root size differs; the information tool; a bar chart of flowering plants by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a5p4)*
 
 **Student-generated evidence:**
 
@@ -246,7 +228,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A6P1 — The Virtual Ecosystem: rabbit-controllable (`lesson:E:a6p1`)
+### A6P2 — Evolution: A Virtual Ecosystem: rabbit-controllable (`lesson:E:a6p2`)
 
 **Inquiry type:** causal. The student steers one rabbit to grass, to find what keeps it alive for 30 seconds. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the arrow keypad, the hunger bar, the timer, and the two end messages (inputs/model-rules/rabbit-controllable.md))*
 
@@ -254,7 +236,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One rabbit moved by an arrow keypad; a hunger bar; a timer; a graph of the plant count; the model stops at 30 seconds or when the rabbit dies. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a6p1)*
+- One rabbit moved by an arrow keypad; a hunger bar; a timer; a graph of the plant count; the model stops at 30 seconds or when the rabbit dies. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a6p2)*
 
 **Student-generated evidence:**
 
@@ -264,7 +246,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A6P2 — The Virtual Ecosystem: rabbit-controllable-multi (`lesson:E:a6p2`)
+### A6P4 — Evolution: A Virtual Ecosystem: rabbit-controllable-multi (`lesson:E:a6p4`)
 
 **Inquiry type:** causal. The same task while more rabbits join, to explain why the rabbit lasts a shorter time. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from a new rabbit every 10 seconds and the end message naming the survival time and the number of rabbits (inputs/model-rules/rabbit-controllable-multi.md))*
 
@@ -272,7 +254,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- The rabbit, keypad, hunger bar, timer and graph of a6p1; a new rabbit joins every 10 seconds; the model stops when the controlled rabbit dies. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a6p2)*
+- The rabbit, keypad, hunger bar, timer and graph of a6p2; a new rabbit joins every 10 seconds; the model stops when the controlled rabbit dies. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a6p4)*
 
 **Student-generated evidence:**
 
@@ -282,7 +264,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A7P1 — Variations and Adaptations: grass-variation (`lesson:E:a7p1`)
+### A7P3 — Evolution: Variations and Adaptations: grass-variation (`lesson:E:a7p3`)
 
 **Inquiry type:** causal. Grass is grown under three amounts of rain, to explain which variety of grass is left under each. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the rain choice (Most, Medium, Least), grass of root sizes 1, 2, 3 and the bar chart of grass by root size (inputs/model-rules/grass-variation.md))*
 
@@ -290,7 +272,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One grass button (root size 1, 2 or 3 at random) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p1)*
+- One grass button (root size 1, 2 or 3 at random) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p3)*
 
 **Student-generated evidence:**
 
@@ -300,7 +282,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A7P2 — Variations and Adaptations: grass-rabbits-variation (`lesson:E:a7p2`)
+### A7P5 — Evolution: Variations and Adaptations: grass-rabbits-variation (`lesson:E:a7p5`)
 
 **Inquiry type:** causal. Three sizes of rabbit are set against three varieties of grass, to find which rabbit eats which grass. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the three add buttons A, B, C and the three rabbits of sizes 1, 2, 3 (inputs/model-rules/grass-rabbits-variation.md))*
 
@@ -308,7 +290,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Three grass buttons A, B and C (root size 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p2)*
+- Three grass buttons A, B and C (root size 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p5)*
 
 **Student-generated evidence:**
 
@@ -318,7 +300,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A8P1 — Natural Selection: dam-plants-rabbits (`lesson:E:a8p1`)
+### A8P4 — Evolution: Natural Selection: dam-plants-rabbits (`lesson:E:a8p4`)
 
 **Inquiry type:** causal. A dam is built and the land below it dries over ten years, to explain how the grass and then the rabbits change on each side. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the "Build Dam" button, the year counter and the two bar charts of rabbits by size and grass by root size, top and bottom (inputs/model-rules/dam-plants-rabbits.md))*
 
@@ -326,7 +308,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Grass and rabbit buttons; a "Build Dam" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits by size and grass by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a8p1)*
+- Grass and rabbit buttons; a "Build Dam" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits by size and grass by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a8p4)*
 
 **Student-generated evidence:**
 
@@ -336,15 +318,15 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A8P2 — Natural Selection: dam-plants-rabbits-reverse (`lesson:E:a8p2`)
+### A8P6 — Evolution: Natural Selection: dam-plants-rabbits-reverse (`lesson:E:a8p6`)
 
-**Inquiry type:** forecasting. The dam is removed; the student can say beforehand, from a8p1, what the returning water will do, and then watch. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the "Remove the Dam" button on a field the model has already filled, the reverse of a8p1 (inputs/model-rules/dam-plants-rabbits-reverse.md); typed forecasting because the earlier page gives the grounds for a prediction)*
+**Inquiry type:** forecasting. The dam is removed; the student can say beforehand, from a8p4, what the returning water will do, and then watch. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the "Remove the Dam" button on a field the model has already filled, the reverse of a8p4 (inputs/model-rules/dam-plants-rabbits-reverse.md); typed forecasting because the earlier page gives the grounds for a prediction)*
 
 **Learning points:** LP-E-C9, LP-E-C13, LP-E-P2, LP-E-R1
 
 **Background supplied or assumed:**
 
-- A field the model has filled, with the dam already built; a "Remove the Dam" button after which the water below rises over ten years; the two bar charts of a8p1; no add buttons. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a8p2)*
+- A field the model has filled, with the dam already built; a "Remove the Dam" button after which the water below rises over ten years; the two bar charts of a8p4; no add buttons. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a8p6)*
 
 **Student-generated evidence:**
 
@@ -354,7 +336,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A9P1 — Predators and Prey: hawk-controllable (`lesson:E:a9p1`)
+### A9P4 — Evolution: Predators and Prey: hawk-controllable (`lesson:E:a9p4`)
 
 **Inquiry type:** causal. The student hunts white and brown rabbits on snow as a hawk, to explain why more of one colour are caught. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the mouse-driven hawk, the end message counting white and brown rabbits caught, and the catch rule (a brown rabbit always, a white one by a coin flip: inputs/model-rules/hawk-controllable.md))*
 
@@ -362,7 +344,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- A hawk that follows the mouse and catches on a click; white and brown rabbits on snow; "Rabbits caught"; a graph of white and brown rabbits; the model stops at 20 seconds. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a9p1)*
+- A hawk that follows the mouse and catches on a click; white and brown rabbits on snow; "Rabbits caught"; a graph of white and brown rabbits; the model stops at 20 seconds. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a9p4)*
 
 **Student-generated evidence:**
 
@@ -372,7 +354,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A9P2 — Predators and Prey: hawk-rabbit-evolution (`lesson:E:a9p2`)
+### A9P5 — Evolution: Predators and Prey: hawk-rabbit-evolution (`lesson:E:a9p5`)
 
 **Inquiry type:** causal. Hawks hunt white and brown rabbits while the snow melts, to explain how the numbers of each colour change. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the chance of being seen by colour as the snow melts every 10 seconds, the graph of white and brown rabbits and the end messages (inputs/model-rules/hawk-rabbit-evolution.md))*
 
@@ -380,7 +362,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Grass, rabbit and hawk buttons; the snow melts in steps every 10 seconds; a rabbit's chance of being seen depends on its colour and the snow; the information tool; a graph of white and brown rabbits; the model adds rabbits and hawks without saying so. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a9p2)*
+- Grass, rabbit and hawk buttons; the snow melts in steps every 10 seconds; a rabbit's chance of being seen depends on its colour and the snow; the information tool; a graph of white and brown rabbits; the model adds rabbits and hawks without saying so. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a9p5)*
 
 **Student-generated evidence:**
 
@@ -390,7 +372,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A10P1 — Experiment with Ecosystems: super-model-no-foxes (`lesson:E:a10p1`)
+### A10P5 — Evolution: Experiment with Ecosystems: super-model-no-foxes (`lesson:E:a10p5`)
 
 **Inquiry type:** causal. Open: the student sets a question about grass, rabbits and hawks and designs the test, most often what adding or removing one kind does to the others. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the add and remove buttons for each kind and the three-series graph (inputs/model-rules/super-model-no-foxes.md); the paper's last activity has students "form hypotheses" and "design experiments" (plan 023 section 2.1); filed under causal because the tests the model offers are of cause)*
 
@@ -398,7 +380,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Add and remove buttons for grass, rabbits and hawks; the information tool; a graph of the three kinds; an end message every 400 steps and after a kind dies out; hidden rules that hold the numbers in check. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a10p1)*
+- Add and remove buttons for grass, rabbits and hawks; the information tool; a graph of the three kinds; an end message every 400 steps and after a kind dies out; hidden rules that hold the numbers in check. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a10p5)*
 
 **Student-generated evidence:**
 
@@ -408,15 +390,33 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 **Evidence from students:** no student evidence yet
 
 
-### A10P2 — Experiment with Ecosystems: super-model-foxes-open (`lesson:E:a10p2`)
+### A10P8 — Evolution: Experiment with Ecosystems: super-model-foxes-open (`lesson:E:a10p8`)
 
-**Inquiry type:** causal. Open: as a10p1, with foxes as a second hunter. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the add and remove buttons for four kinds and the four-series graph (inputs/model-rules/super-model-foxes-open.md); filed under causal as a10p1)*
+**Inquiry type:** causal. Open: as a10p5, with foxes as a second hunter. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the add and remove buttons for four kinds and the four-series graph (inputs/model-rules/super-model-foxes-open.md); filed under causal as a10p5)*
 
 **Learning points:** LP-E-C13, LP-E-C15, LP-E-P1, LP-E-R1
 
 **Background supplied or assumed:**
 
-- Add and remove buttons for grass, rabbits, hawks and foxes; the information tool; a graph of the four kinds; an end message every 350 steps and after a kind dies out; hidden rules that hold the numbers in check. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a10p2)*
+- Add and remove buttons for grass, rabbits, hawks and foxes; the information tool; a graph of the four kinds; an end message every 350 steps and after a kind dies out; hidden rules that hold the numbers in check. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a10p8)*
+
+**Student-generated evidence:**
+
+| Item | Kind | Prompt or content | Captured by our record |
+|---|---|---|---|
+
+**Evidence from students:** no student evidence yet
+
+
+### A10P9 — Evolution: Experiment with Ecosystems: super-model-foxes-open (`lesson:E:a10p9`)
+
+**Inquiry type:** causal. Open: as a10p5, with foxes as a second hunter. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the add and remove buttons for four kinds and the four-series graph (inputs/model-rules/super-model-foxes-open.md); filed under causal as a10p5)*
+
+**Learning points:** LP-E-C13, LP-E-C15, LP-E-P1, LP-E-R1
+
+**Background supplied or assumed:**
+
+- Add and remove buttons for grass, rabbits, hawks and foxes; the information tool; a graph of the four kinds; an end message every 350 steps and after a kind dies out; hidden rules that hold the numbers in check. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a10p9)*
 
 **Student-generated evidence:**
 

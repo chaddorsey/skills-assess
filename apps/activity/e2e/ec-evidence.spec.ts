@@ -2,7 +2,7 @@
 // attach, film"): Evolution Readiness's saved moments, the stop point on the statement card, the attach control and the
 // film (the shared viewer, features/replay.ts), with real presses, asserted on the record's entries.
 //
-// Test 1, on a10p1 (super-model-no-foxes; open exploration) with the switches the statement card needs (as
+// Test 1, on a10p5 (super-model-no-foxes; open exploration) with the switches the statement card needs (as
 // ec-statements.spec.ts: claims, statements, facts, tiers, situations; drafts=1) and attach=1 (BG6):
 //  1. set up (grass, rabbits, hawks), Start, remove the hawks while running, Stop. BG3: ModelStarted, ModelStopped
 //     carry a state reading (`data.state.counts`).
@@ -17,13 +17,13 @@
 //     super-model-no-foxes has checkpoints (incarnations.json `replayCheckpoints`), so the viewer goes back from a
 //     checkpoint (its seek trace `via`, logged); the reload of BG9 is test 2's.
 //  6. BG8/K11 after plan 027 (unit AR5): Reset (BG3: ModelReset carries the reading from BEFORE the reset), set up,
-//     Start, Stop, Save: a10p1's model has `replayAfterReset: "exact"` since plan 027's AR4 (it was "none" under plan
+//     Start, Stop, Save: a10p5's model has `replayAfterReset: "exact"` since plan 027's AR4 (it was "none" under plan
 //     025), so the moment is `reproducible: true` with a replay piece, its card offers Replay, the film opens and its
 //     check says `exact`. The honest failure (`reproducible: false`, ER_NOT_REPRODUCIBLE.afterResetNone, no replay
-//     piece, no Replay) is asserted in test 3 on a2p1, whose model is the one still "none" after a Reset
+//     piece, no Replay) is asserted in test 3 on a2p2, whose model is the one still "none" after a Reset
 //     (incarnations.json, field-three-plants-breed-true: 19 of 20).
 //
-// Test 2, BG9 on a5p1 (five-water-three-plants, one of the two models with no checkpoints, incarnations.json
+// Test 2, BG9 on a5p2 (five-water-three-plants, one of the two models with no checkpoints, incarnations.json
 // `replayCheckpoints: false`), facts=1 (the shelf's column) and drafts=1: plant, Start, Stop, Save the moment, open it;
 // a seek backward goes `via: "load"`, i.e. sim-host's erRunHook reloads the used replay frame (the replay page's
 // `hazbotReplay.id` changes) and lands on the asked tick; a seek forward lands too; the check says `exact`.
@@ -36,9 +36,9 @@ const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/evolution-readiness/index.html";
 const LOAD_MS = 180_000;
 const SEEK_MS = 150_000;
-const A10P1 = "/?sim=evolution-readiness&page=a10p1&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1&attach=1";
-const A5P1 = "/?sim=evolution-readiness&page=a5p1&facts=1&drafts=1";
-const A2P1 = "/?sim=evolution-readiness&page=a2p1&facts=1&drafts=1";
+const A10P1 = "/?sim=evolution-readiness&page=a10p5&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1&attach=1";
+const A5P1 = "/?sim=evolution-readiness&page=a5p2&facts=1&drafts=1";
+const A2P1 = "/?sim=evolution-readiness&page=a2p2&facts=1&drafts=1";
 // run-record.ts ER_NOT_REPRODUCIBLE.afterResetNone (BG8).
 const AFTER_RESET_NONE = "this model's runs do not replay exactly after a reset";
 const T0 = Date.now();
@@ -164,7 +164,7 @@ async function openViewer(page: Page, saved: any): Promise<{ last: number; check
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; the card cites the stop point; attach; the film plays and seeks; after a Reset the save is reproducible and its film checks exact", async ({ page, networkGuard }) => {
+test("a10p5: set up, Start, remove hawks while running, Stop; save the moment; the card cites the stop point; attach; the film plays and seeks; after a Reset the save is reproducible and its film checks exact", async ({ page, networkGuard }) => {
   test.setTimeout(900_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -199,7 +199,7 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   // ---- 2. Save this moment
   const saved = await saveMoment(page, stopped.seq);
   console.log("RP8-SAVED", JSON.stringify(saved));
-  expect(saved).toMatchObject({ itemKind: "moment", startedSeq: started.seq, pausedSeq: stopped.seq, page: "a10p1", reproducible: true, reason: null });
+  expect(saved).toMatchObject({ itemKind: "moment", startedSeq: started.seq, pausedSeq: stopped.seq, page: "a10p5", reproducible: true, reason: null });
   expect([...saved.pieces].sort()).toEqual(["picture", "replay", "state"]);
   expect(saved.item).toBe(`moment:${saved.sessionId}:${started.seq}:${stopped.seq}`);
   const shown = await cardText(page, saved.item);
@@ -280,7 +280,7 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   const forwardMs = await seek(page, forward);
   expect((await viewer(page)).tick).toBe(forward);
   const status = await viewer(page);
-  console.log("RP8-SEEK", JSON.stringify({ test: "a10p1", last, back, backMs, played, forward, forwardMs, seeks: status.seeks, checkpoints: status.checkpoints, failures: status.failures }));
+  console.log("RP8-SEEK", JSON.stringify({ test: "a10p5", last, back, backMs, played, forward, forwardMs, seeks: status.seeks, checkpoints: status.checkpoints, failures: status.failures }));
   expect(status.failures).toEqual([]);
   const sought = (await record(page)).filter((e) => e.kind === "replay" && e.op === "sought" && e.item === saved.item).map((e) => e.tick);
   expect(sought).toEqual([back, forward]);
@@ -325,7 +325,7 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a5p1 (no checkpoints): a seek backward in the film reloads the replay page (BG9) and lands on the asked tick; a seek forward lands too", async ({ page, networkGuard }) => {
+test("a5p2 (no checkpoints): a seek backward in the film reloads the replay page (BG9) and lands on the asked tick; a seek forward lands too", async ({ page, networkGuard }) => {
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -357,7 +357,7 @@ test("a5p1 (no checkpoints): a seek backward in the film reloads the replay page
   const forward = Math.min(last, back + 10);
   const forwardMs = await seek(page, forward);
   const status = await viewer(page);
-  console.log("RP8-SEEK", JSON.stringify({ test: "a5p1", last, back, backMs, forward, forwardMs, replayIds: [before, after], seeks: status.seeks, checkpoints: status.checkpoints, failures: status.failures }));
+  console.log("RP8-SEEK", JSON.stringify({ test: "a5p2", last, back, backMs, forward, forwardMs, replayIds: [before, after], seeks: status.seeks, checkpoints: status.checkpoints, failures: status.failures }));
   // BG9: the backward seek loaded the record again into a reloaded page.
   const backTrace = status.seeks.find((x: any) => x.to === back);
   expect(backTrace.via).toBe("load");
@@ -371,9 +371,9 @@ test("a5p1 (no checkpoints): a seek backward in the film reloads the replay page
   expect(networkGuard.violations).toEqual([]);
 });
 
-// The a2p1 finding (docs/completion/025-RP8.md): a run recorded through the activity page (its frame scaled otherwise
+// The a2p2 finding (docs/completion/025-RP8.md): a run recorded through the activity page (its frame scaled otherwise
 // than a standalone replay page) with presses on the field did not replay before shell/replay.js `withFieldRect`.
-test("a2p1 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is not reproducible", async ({ page, networkGuard }) => {
+test("a2p2 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is not reproducible", async ({ page, networkGuard }) => {
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));

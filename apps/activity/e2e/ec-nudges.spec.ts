@@ -5,15 +5,15 @@
 // words are PROPOSED). The switches are the statement card's (as ec-statements.spec.ts: claims, statements, facts,
 // tiers, situations), so the card and the nudges share each run's budget as they will.
 //
-//  1. a1p1: a seed planted and nothing else: R-er-first-run points at Play and says W17-first-run.
-//  2. a4p1: Play, Pause, with the mountains never changed: R-er-control points at mountains3 and says
+//  1. a1p3: a seed planted and nothing else: R-er-first-run points at Play and says W17-first-run.
+//  2. a4p3: Play, Pause, with the mountains never changed: R-er-control points at mountains3 and says
 //     W17-control-mountains (the card of the run is posed too).
-//  3. a1p3: seeds, Play, Pause with the plants' counts changed and Make graph never pressed: R-er-display points at
+//  3. a1p4: seeds, Play, Pause with the plants' counts changed and Make graph never pressed: R-er-display points at
 //     make-graph and says W17-display.
-//  4. a10p1 with question=1: a run started with no question: R-er-question says W17-question.
-//  5. a7p2: two root sizes of grass, Play, Pause; the card poses ST-E-035 and the student agrees citing the stop;
+//  4. a10p5 with question=1: a run started with no question: R-er-question says W17-question.
+//  5. a7p5: two root sizes of grass, Play, Pause; the card poses ST-E-035 and the student agrees citing the stop;
 //     Reset, the two grasses again, Play, Pause: R-er-revisit says W17-revisit, then the statement in a second bubble.
-//  6. a3p1, nothing planted: Play, Pause (card ST-E-010, answered), Reset, Play, Pause (card ST-E-012, answered),
+//  6. a4p2, nothing planted: Play, Pause (card ST-E-010, answered), Reset, Play, Pause (card ST-E-012, answered),
 //     Reset, Play, Pause: the run showed neither, so R-er-suggest points at Play and says W17-suggest.
 // Each nudge's picture is saved to docs/completion/028-SI-shots/. Every wait is on a condition.
 import type { Frame, Page } from "@playwright/test";
@@ -61,7 +61,7 @@ async function press(page: Page, sim: ReturnType<Page["frameLocator"]>, testid: 
 }
 
 // Play, until the run's tick has advanced by `ticks` (then Pause) or the model stops itself; returns the ModelStopped
-// entry. (a4p1's model with no plants stops itself at tick 30: measured in this spec's first queue run.)
+// entry. (a4p3's model with no plants stops itself at tick 30: measured in this spec's first queue run.)
 async function run(page: Page, sim: ReturnType<Page["frameLocator"]>, frame: Frame, ticks: number): Promise<any> {
   const from = await tickOf(frame);
   const stops = (await events(page, "ModelStopped")).length;
@@ -138,11 +138,11 @@ const shoot = (page: Page, name: string) => page.screenshot({ path: new URL(name
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a1p1: a seed and nothing else: Hazbot points at Play and says the first-run words", async ({ page, networkGuard }) => {
+test("a1p3: a seed and nothing else: Hazbot points at Play and says the first-run words", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim, frame } = await boot(page, ADDRESS("a1p1"));
+  const { sim, frame } = await boot(page, ADDRESS("a1p3"));
   // One seed in the top flower box, as ec-statements.spec.ts plants it.
   await sim.locator('[data-testid="add-seeds"]').click();
   const canvas = sim.locator("#environment canvas").first();
@@ -159,11 +159,11 @@ test("a1p1: a seed and nothing else: Hazbot points at Play and says the first-ru
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a4p1: a run with the mountains never changed: Hazbot points at a mountain height and says the control words", async ({ page, networkGuard }) => {
+test("a4p3: a run with the mountains never changed: Hazbot points at a mountain height and says the control words", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim, frame } = await boot(page, ADDRESS("a4p1"));
+  const { sim, frame } = await boot(page, ADDRESS("a4p3"));
   const stopped = await run(page, sim, frame, 40);
   const d = await delivered(page, "R-er-control");
   expect(d.points).toEqual(["mountains3"]);
@@ -176,12 +176,12 @@ test("a4p1: a run with the mountains never changed: Hazbot points at a mountain 
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a1p3: seeds, a run whose counts changed, the graph never opened: Hazbot points at Make graph and says the display words", async ({ page, networkGuard }) => {
+test("a1p4: seeds, a run whose counts changed, the graph never opened: Hazbot points at Make graph and says the display words", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim, frame } = await boot(page, ADDRESS("a1p3"));
-  // A seed of each of the three packs in the top flower box (as a1p1's), in the model's coordinates.
+  const { sim, frame } = await boot(page, ADDRESS("a1p4"));
+  // A seed of each of the three packs in the top flower box (as a1p3's), in the model's coordinates.
   const canvas = sim.locator("#environment canvas").first();
   const box = (await canvas.boundingBox())!;
   const width = await frame.evaluate(() => (window as any).model.env.width as number);
@@ -203,11 +203,11 @@ test("a1p3: seeds, a run whose counts changed, the graph never opened: Hazbot po
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a10p1 with question=1: a run started with no question: Hazbot says the question words", async ({ page, networkGuard }) => {
+test("a10p5 with question=1: a run started with no question: Hazbot says the question words", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim } = await boot(page, ADDRESS("a10p1", "&question=1"));
+  const { sim } = await boot(page, ADDRESS("a10p5", "&question=1"));
   await expect(page.getByTestId("central-question")).toBeVisible({ timeout: 30_000 });
   for (const testid of ["add-grass", "add-rabbits"]) await press(page, sim, testid, "OrganismsAdded");
   await press(page, sim, "play", "ModelStarted");
@@ -220,11 +220,11 @@ test("a10p1 with question=1: a run started with no question: Hazbot says the que
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a7p2: two root sizes; the card's ST-E-035 answered; after a Reset a new run shows it: Hazbot says the revisit words, then the statement", async ({ page, networkGuard }) => {
+test("a7p5: two root sizes; the card's ST-E-035 answered; after a Reset a new run shows it: Hazbot says the revisit words, then the statement", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 420_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim, frame } = await boot(page, ADDRESS("a7p2"));
+  const { sim, frame } = await boot(page, ADDRESS("a7p5"));
   for (const [b, x] of [["add-grass-a", 0.3], ["add-grass-c", 0.7], ["add-grass-a", 0.35], ["add-grass-c", 0.65]] as const) await add(page, sim, b, x, 0.5);
   await run(page, sim, frame, 5);
   await answerCard(page, "ST-E-035");
@@ -243,15 +243,15 @@ test("a7p2: two root sizes; the card's ST-E-035 answered; after a Reset a new ru
   expect(networkGuard.violations).toEqual([]);
 });
 
-// Was on a8p2 (ST-E-038, then ST-E-040). Measured in queue runs si6 and si7: after the dam's removal, every run showed
+// Was on a8p6 (ST-E-038, then ST-E-040). Measured in queue runs si6 and si7: after the dam's removal, every run showed
 // ST-E-040 (its reader reads the whole field's small-root grass, which rose in 4 of 4 runs, even one paused at once),
-// so R-er-revisit came each time and the suggestion never could. a3p1 has two statements, both read by unit CR
+// so R-er-revisit came each time and the suggestion never could. a4p2 has two statements, both read by unit CR
 // (ST-E-010, ST-E-012), and a run on an empty field shows neither.
-test("a3p1: both statements answered, then a run on the empty field that shows neither: Hazbot points at Play and suggests a run that changes one thing", async ({ page, networkGuard }) => {
+test("a4p2: both statements answered, then a run on the empty field that shows neither: Hazbot points at Play and suggests a run that changes one thing", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 600_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const { sim, frame } = await boot(page, ADDRESS("a3p1"));
+  const { sim, frame } = await boot(page, ADDRESS("a4p2"));
   await run(page, sim, frame, 10);
   await answerCard(page, "ST-E-010");
   await press(page, sim, "reset", "ModelReset");

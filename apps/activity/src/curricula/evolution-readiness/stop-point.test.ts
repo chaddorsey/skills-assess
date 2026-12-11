@@ -21,7 +21,7 @@ import { ER_MS_PER_TICK } from "../../sims/evolution-readiness/run-record";
 import { createSurface } from "../../surface";
 import { ER_STOP_POINT, erCurriculum } from "./index";
 
-const PAGE = "a1p1";
+const PAGE = "a1p3";
 const ON = `?sim=evolution-readiness&page=${PAGE}&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1`;
 const NO_DRAFTS = `?sim=evolution-readiness&page=${PAGE}&claims=1&statements=1&facts=1&tiers=1&situations=1`;
 const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes(PAGE)).map((s) => s.id);
@@ -54,7 +54,7 @@ function pausedRun(r: EvidenceRecord, stopData: unknown = { by: "student", tick:
   return { startedSeq: started.seq, stopSeq: stop.seq };
 }
 
-describe("plan 025 RP7: the stop point on the statement card (a1p1, one run paused and never reset)", () => {
+describe("plan 025 RP7: the stop point on the statement card (a1p3, one run paused and never reset)", () => {
   it("the flag is the curriculum's, and its model time per step is the simulation's (K13)", () => {
     expect(erCurriculum.statementAcceptsStopPoint).toBe(ER_STOP_POINT);
     expect(stopPointOf(erCurriculum)).toEqual(ER_STOP_POINT);

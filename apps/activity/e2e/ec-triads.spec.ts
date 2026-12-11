@@ -1,12 +1,12 @@
 // Plan 028, unit FX, fix 1 (the owner's D-fix-triads = yes, 2026-12-10; docs/completion/028-FX.md): triads on an
-// Evolution Readiness page. Before the fix (docs/completion/028-BR.md, "Triads"), with `family=1&triads=1` on a1p1 every
+// Evolution Readiness page. Before the fix (docs/completion/028-BR.md, "Triads"), with `family=1&triads=1` on a1p3 every
 // triad was refused ("proposal-sign: ST-E-001 is in no statement table of this page") and R-er-card's statement card was
 // refused too, so the page showed no card at all.
 //
-// The student, on a1p1 with the EC9 review switches plus family=1 and triads=1: plants one seed, presses Play, waits
-// until the model's date passes 10 and presses Pause (as ec-notebook.spec.ts). R-er-card then poses a statement of a1p1:
+// The student, on a1p3 with the EC9 review switches plus family=1 and triads=1: plants one seed, presses Play, waits
+// until the model's date passes 10 and presses Pause (as ec-notebook.spec.ts). R-er-card then poses a statement of a1p3:
 // the card appears (it is in the thinking region; no notebook here). The student answers Wonder with a prediction.
-// Then a triad of a1p1 whose target is not the statement just posed is posed through the debug handle
+// Then a triad of a1p3 whose target is not the statement just posed is posed through the debug handle
 // `__hazbot.triads.pose(id)`: evo has no situations row that poses a triad (its only row is R-er-card), and the handle is
 // pose:triad's listed channel ("debug-handle", contracts POSE_TRIAD_MOVE), as flood-triads.spec.ts poses flood's. Three
 // signs go up, the student clicks the first sign (the target), and the card opens with the target's words.
@@ -20,7 +20,7 @@ const FRAME_PATH = "/sim/evolution-readiness/index.html";
 const LOAD_MS = 180_000;
 const SHOTS = new URL("../../../docs/completion/028-FX-shots/", import.meta.url);
 const URL_ON =
-  "/?sim=evolution-readiness&page=a1p1&drafts=1&question=1&starters=1&glosses=1&claims=1&statements=1&facts=1&tiers=1&situations=1&family=1&triads=1";
+  "/?sim=evolution-readiness&page=a1p3&drafts=1&question=1&starters=1&glosses=1&claims=1&statements=1&facts=1&tiers=1&situations=1&family=1&triads=1";
 const words = (id: string) => EVO_PROPOSED_STATEMENTS.find((s) => s.id === id)!.words;
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
@@ -56,7 +56,7 @@ async function pickSign(page: Page, slot: number) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a1p1 with family=1&triads=1: R-er-card's card still appears, and a triad is posed, its target picked, its card opened", async ({ page, networkGuard }) => {
+test("a1p3 with family=1&triads=1: R-er-card's card still appears, and a triad is posed, its target picked, its card opened", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -68,7 +68,7 @@ test("a1p1 with family=1&triads=1: R-er-card's card still appears, and a triad i
   expect(await page.evaluate(() => (window as any).__hazbot.triadsRefused ?? null)).toBeNull();
   await expect.poll(() => page.evaluate(() => Boolean((window as any).__hazbot.triads)), { timeout: 30_000 }).toBe(true);
 
-  // 1. A seed, Play, Pause: R-er-card poses a statement of a1p1 and the card appears (was: refused with triads=1).
+  // 1. A seed, Play, Pause: R-er-card poses a statement of a1p3 and the card appears (was: refused with triads=1).
   await sim.locator('[data-testid="add-seeds"]').click();
   const canvas = sim.locator("#environment canvas").first();
   const box = (await canvas.boundingBox())!;
@@ -94,7 +94,7 @@ test("a1p1 with family=1&triads=1: R-er-card's card still appears, and a triad i
   await card.getByTestId("statement-save-prediction").click();
   await expect.poll(async () => (await record(page)).find((e) => e.kind === "statement" && e.posedSeq === posed.seq)?.response ?? null, { timeout: 30_000 }).toBe("wonder");
 
-  // 3. A triad of a1p1 whose target is not the statement just posed (TR-E-01: ST-E-001; TR-E-02: ST-E-002).
+  // 3. A triad of a1p3 whose target is not the statement just posed (TR-E-01: ST-E-001; TR-E-02: ST-E-002).
   const triad = EVO_TRIADS.find((t) => (t.id === "TR-E-01" || t.id === "TR-E-02") && t.target !== posed.statementId)!;
   expect(await page.evaluate((id) => (window as any).__hazbot.triads.whyNot(id), triad.id)).toBeNull();
   const res = await page.evaluate((id) => (window as any).__hazbot.triads.pose(id), triad.id);

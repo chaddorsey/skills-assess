@@ -1,12 +1,12 @@
 // Plan 023, unit EC9 (section 8 EC9; section 9 item 7; queue submission Q1): Evolution Readiness's statement card,
 // raised by its situations row R-er-card (engine/external/er-situations-reader.ts; PROPOSED, so every URL carries
-// drafts=1), on a1p1 (five-sunlight-one-plant), with the switches the common situations mount needs
+// drafts=1), on a1p3 (five-sunlight-one-plant), with the switches the common situations mount needs
 // (claims, statements, facts, tiers, situations; features/engine.ts `floodSituationsMissing`).
 //
 // The student plants one seed in the top flower box (as er-boots.spec.ts does), presses Play, waits until the model's
 // date passes 10 and presses Pause (the reader's run closes: best guess EC7-2). Then, within 60 s (the scheduler's
 // 20 s quiet interval after the student's last act, and margin): exactly one `support` entry of source "rules" and
-// intent compare or rival, then one posing `statement` whose statement is one of a1p1's (EVO_PROPOSED_STATEMENTS
+// intent compare or rival, then one posing `statement` whose statement is one of a1p3's (EVO_PROPOSED_STATEMENTS
 // `pages`), and the card is on screen. Nothing before the Pause poses a statement.
 //
 // Plan 025, unit RP7 (K4: the evidence unit is the stop point). Was: Pause, THEN Reset, so the run COMPLETED by plan
@@ -22,8 +22,8 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/evolution-readiness/index.html";
 const LOAD_MS = 180_000;
-const URL_ON = "/?sim=evolution-readiness&page=a1p1&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1";
-const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes("a1p1")).map((s) => s.id);
+const URL_ON = "/?sim=evolution-readiness&page=a1p3&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1";
+const A1P1 = EVO_PROPOSED_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes("a1p3")).map((s) => s.id);
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
 const erFrame = (page: Page): Frame => {
@@ -35,7 +35,7 @@ const eventSeq = async (page: Page, name: string): Promise<number | null> => (aw
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a1p1: a seed, Play, Pause: one rules support and one posing of an a1p1 statement within 60 s; none before the Pause", async ({ page, networkGuard }) => {
+test("a1p3: a seed, Play, Pause: one rules support and one posing of an a1p3 statement within 60 s; none before the Pause", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 240_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));

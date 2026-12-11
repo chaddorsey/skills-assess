@@ -127,9 +127,9 @@ describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
 
   it("its triggers: page entered; a run started, ended at a pause, started again at the resume, ended at the model's stop; cut by a load; a stance", () => {
     const rd = createErTriggerReader();
-    const e = (seq: number, x: Record<string, unknown>) => ({ seq, at: seq, rung: "a1p1", ...x }) as unknown as EvidenceEntry;
+    const e = (seq: number, x: Record<string, unknown>) => ({ seq, at: seq, rung: "a1p3", ...x }) as unknown as EvidenceEntry;
     const ev = (seq: number, name: string, data: unknown = {}) => e(seq, { kind: "student-event", name, data, actor: "student" });
-    expect(rd.readAll(e(1, { kind: "rung", enteredRung: "a1p1" })).map((f) => f.trigger)).toEqual(["page-entered"]);
+    expect(rd.readAll(e(1, { kind: "rung", enteredRung: "a1p3" })).map((f) => f.trigger)).toEqual(["page-entered"]);
     expect(rd.readAll(ev(2, "ModelStarted")).map((f) => f.trigger)).toEqual(["run-started"]);
     expect(rd.readAll(ev(3, "ModelStopped", { by: "student" })).map((f) => f.trigger)).toEqual(["run-ended"]);
     expect(rd.readAll(ev(4, "ModelStarted")).map((f) => f.trigger)).toEqual(["run-started"]);
@@ -157,41 +157,41 @@ describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
     }
   }
 
-  it("a10p1 with a written question whose confirmed variables are [\"removed\"]: the first statement posed is a claim whose causes have `removed` (ST-E-049), where with no question it is the map's first (ST-E-047)", () => {
-    const s = STREAMS.find((x) => x.page === "a10p1")!;
-    const plain = drive("a10p1", streamEvents(s.text));
+  it("a10p5 with a written question whose confirmed variables are [\"removed\"]: the first statement posed is a claim whose causes have `removed` (ST-E-049), where with no question it is the map's first (ST-E-047)", () => {
+    const s = STREAMS.find((x) => x.page === "a10p5")!;
+    const plain = drive("a10p5", streamEvents(s.text));
     expect(plain.posed[0]?.id).toBe("ST-E-047");
-    const asked = drive("a10p1", streamEvents(s.text), (r) => {
+    const asked = drive("a10p5", streamEvents(s.text), (r) => {
       r.append({ kind: "question-set", source: "written", activity: null, text: "What happens when a kind is taken away?", variables: ["removed"] } as never);
     });
     expect(asked.posed[0]?.id).toBe("ST-E-049");
     expect(CAUSES_OF.get(asked.posed[0]!.id)).toContain("removed");
   });
 
-  // The plan's line names `foxes`; no claim of the map has `foxes` among its causes (claims-evo.json, EC5), and a10p1's
+  // The plan's line names `foxes`; no claim of the map has `foxes` among its causes (claims-evo.json, EC5), and a10p5's
   // model (super-model-no-foxes) has no foxes. Measured and reported as not met (docs/completion/023-EC9.md). The
   // reading is shown with `foxes` here: the relevant claims are none, so the map's order stands.
-  it("a10p1 with variables [\"foxes\"]: no claim of the map has foxes among its causes, so no claim is relevant and the order is the map's", () => {
+  it("a10p5 with variables [\"foxes\"]: no claim of the map has foxes among its causes, so no claim is relevant and the order is the map's", () => {
     expect(EVO_CLAIM_MAP.claims.filter((c) => c.causes.includes("foxes"))).toEqual([]);
-    const q = [{ seq: 1, at: 1, rung: "a10p1", kind: "question-set", source: "written", activity: null, text: "What do foxes do?", variables: ["foxes"] }] as unknown as EvidenceEntry[];
-    expect(erRelevantClaims(q, "a10p1", 2)).toEqual([]);
-    expect(erCardOrder(q, "a10p1", 2)).toEqual(erPageClaims("a10p1"));
+    const q = [{ seq: 1, at: 1, rung: "a10p5", kind: "question-set", source: "written", activity: null, text: "What do foxes do?", variables: ["foxes"] }] as unknown as EvidenceEntry[];
+    expect(erRelevantClaims(q, "a10p5", 2)).toEqual([]);
+    expect(erCardOrder(q, "a10p5", 2)).toEqual(erPageClaims("a10p5"));
   });
 
   // Plan 028, unit QK (DEC-bg39): the question's activity is the investigation itself (was "a103", BG39).
   it("a chosen question (i3) puts its investigation's statements first on an open page", () => {
-    const q = [{ seq: 1, at: 1, rung: "a10p2", kind: "question-set", source: "chosen", activity: "i3", text: "x" }] as unknown as EvidenceEntry[];
-    const rel = erRelevantClaims(q, "a10p2", 2)!;
+    const q = [{ seq: 1, at: 1, rung: "a10p8", kind: "question-set", source: "chosen", activity: "i3", text: "x" }] as unknown as EvidenceEntry[];
+    const rel = erRelevantClaims(q, "a10p8", 2)!;
     expect(rel.length).toBeGreaterThan(0);
-    for (const id of rel) expect((PAGES_OF.get(id) ?? []).some((p) => ["a6p1", "a6p2", "a7p1", "a7p2", "a9p1"].includes(p)), id).toBe(true);
+    for (const id of rel) expect((PAGES_OF.get(id) ?? []).some((p) => ["a6p2", "a6p4", "a7p3", "a7p5", "a9p4"].includes(p)), id).toBe(true);
   });
 
   // Plan 028, unit QK: a record written before QK names "a103"; it still parses (a<n>) but names no investigation now,
   // so no claim is relevant by it and the map's order stands.
   it("a chosen question recorded as a103 (before QK) names no investigation: null, the map's order", () => {
-    const q = [{ seq: 1, at: 1, rung: "a10p2", kind: "question-set", source: "chosen", activity: "a103", text: null }] as unknown as EvidenceEntry[];
-    expect(erRelevantClaims(q, "a10p2", 2)).toBeNull();
-    expect(erCardOrder(q, "a10p2", 2)).toEqual(erPageClaims("a10p2"));
+    const q = [{ seq: 1, at: 1, rung: "a10p8", kind: "question-set", source: "chosen", activity: "a103", text: null }] as unknown as EvidenceEntry[];
+    expect(erRelevantClaims(q, "a10p8", 2)).toBeNull();
+    expect(erCardOrder(q, "a10p8", 2)).toEqual(erPageClaims("a10p8"));
   });
 });
 
@@ -201,7 +201,10 @@ describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
 // (EC7's best guess EC7-2). On these streams the card this reader raises first comes before any completed run, and
 // would be refused in the browser, on exactly the 14 streams EC7 listed with no completed run (023-EC7.md).
 describe("the live card's completed-run rule against the reader's first card (measured)", () => {
-  it("the first card of 14 of the 24 streams comes before any run has completed (ER3); 10 after", () => {
+  // Plan 028 RN / INT2 (the rename; was 14 of 24, 10 after, and the list in the old ids): the dropped pages' two
+  // streams are gone and the new pages a3p2 and a10p9 carry copies of their twins' streams (both before a completed
+  // run), so 16 of 24; the list is in the new names' order.
+  it("the first card of 16 of the 24 streams comes before any run has completed (ER3); 8 after", () => {
     const before: string[] = [];
     for (const s of STREAMS) {
       const d = drive(s.page, streamEvents(s.text));
@@ -209,20 +212,22 @@ describe("the live card's completed-run rule against the reader's first card (me
       if (deriveRunCores(upTo, erRunLifecycle).length === 0) before.push(s.file.replace(/\.jsonl$/, ""));
     }
     expect(before).toEqual([
-      "a10p1-remove-the-hawks",
-      "a10p2-add-then-remove-foxes",
-      "a1p1-all-seeds-used",
-      "a1p1-first-box-then-right-box",
-      "a1p3-graph-after-run",
-      "a2p1-winter-and-seeds",
-      "a2p2-six-young-two-wilted",
-      "a3p1-one-light-field",
-      "a3p2-spread-across-field",
-      "a5p1-carry-wilted-plants",
-      "a7p2-three-grasses",
-      "a8p1-build-dam",
-      "a8p2-remove-dam",
-      "a9p2-snow-melts",
+      "a10p5-remove-the-hawks",
+      "a10p8-add-then-remove-foxes",
+      "a10p9-add-then-remove-foxes",
+      "a1p3-all-seeds-used",
+      "a1p3-first-box-then-right-box",
+      "a1p4-graph-after-run",
+      "a2p2-winter-and-seeds",
+      "a2p7-six-young-two-wilted",
+      "a3p2-six-young-two-wilted",
+      "a3p5-spread-across-field",
+      "a4p2-one-light-field",
+      "a5p2-carry-wilted-plants",
+      "a7p5-three-grasses",
+      "a8p4-build-dam",
+      "a8p6-remove-dam",
+      "a9p5-snow-melts",
     ]);
   });
 });

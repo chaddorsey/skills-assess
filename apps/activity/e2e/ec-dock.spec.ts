@@ -3,7 +3,7 @@
 // the docked card sat at the top of the simulation's slot, right of the notebook, and covered the start of the page-title
 // strip and the top box's sun marker: evo's shell centres its frame (`.er-frame`) in the slot with margins.
 //
-// For each of a1p1, a4p1, a6p1 and a10p1, at 1440x900 and at 1280x800, the student (a fresh record) opens the page with
+// For each of a1p3, a4p3, a6p2 and a10p5, at 1440x900 and at 1280x800, the student (a fresh record) opens the page with
 // the EC9 review switches plus notebook=1, presses Play, waits until the model's date has moved on by 2 and presses Pause
 // (and, if no card has come 45 s later, makes one more such run). The
 // situations row R-er-card poses a statement of the page and the card goes into the claim dock. The spec then reads the
@@ -29,7 +29,7 @@ const erFrame = (page: Page): Frame => {
 };
 
 for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
-  for (const p of ["a1p1", "a4p1", "a6p1", "a10p1"]) {
+  for (const p of ["a1p3", "a4p3", "a6p2", "a10p5"]) {
     test(`${p} at ${vp.width}x${vp.height}: the docked card keeps off the simulation's frame`, async ({ page, networkGuard }) => {
       test.setTimeout(LOAD_MS + 180_000);
       const errors: string[] = [];
@@ -93,7 +93,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       type Box = { left: number; top: number; right: number; bottom: number };
       const meets = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
       // Where the window leaves room beside or below the frame, the card is off the frame; where it does not (measured at
-      // 1280x800 on a1p1, a4p1, a10p1), it is over the frame's lower half. Never over the title strip.
+      // 1280x800 on a1p3, a4p3, a10p5), it is over the frame's lower half. Never over the title strip.
       const onFrame = meets(g.dock, g.content);
       console.log(`ec-dock ${p} ${vp.width}x${vp.height} ${onFrame ? "over-lower-half" : "clear"} ${JSON.stringify(g)}`);
       expect(meets(g.dock, g.header), JSON.stringify(g)).toBe(false);

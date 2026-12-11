@@ -346,14 +346,14 @@ describe("the card's lines (BG2) and the replay view", () => {
   });
   // Unit RP8, the owner's two decisions of 2026-12-10 (docs/completion/025-RP8.md).
   it("RP8: the shelf identifies a run by ModelStarted and a moment by ModelStopped; a moment's state is the stop entry's reading", () => {
-    const at = { at: 0, rung: "a10p1" };
+    const at = { at: 0, rung: "a10p5" };
     const entries = [
       { kind: "session", seq: 1, sessionId: "s1", ...at },
       { kind: "student-event", seq: 2, name: "ModelStarted", data: {}, ...at },
       { kind: "student-event", seq: 3, name: "ModelStopped", data: { by: "student", state: stateOf("super-model-no-foxes", { rabbits: 86 }) }, ...at },
       { kind: "student-event", seq: 4, name: "ModelReset", data: {}, ...at },
     ] as unknown as EvidenceEntry[];
-    expect(itemOf(entries, 2)).toMatchObject({ item: "run:s1:2", itemKind: "run", page: "a10p1" });
+    expect(itemOf(entries, 2)).toMatchObject({ item: "run:s1:2", itemKind: "run", page: "a10p5" });
     expect(itemOf(entries, 2, 3)).toMatchObject({ item: "moment:s1:2:3", itemKind: "moment" });
     expect(itemOf(entries, 2, 4)).toBeNull();
     expect(itemOf(entries, 3)).toBeNull();
@@ -369,14 +369,14 @@ describe("the card's lines (BG2) and the replay view", () => {
   // Plan 026, units S1 and S2 (docs/completion/026-S0.md corrects two example figures of the plan: tick 55 reads "0:02"
   // and 0.545 minutes reads "0:32" by the rule; tick 56 and 0.55 minutes give the strings the plan quotes).
   describe("plan 026: the card's own title (S1) and the film's clock (S2)", () => {
-    const at = { at: 0, rung: "a10p1" };
+    const at = { at: 0, rung: "a10p5" };
     const stream = (stopData: unknown): EvidenceEntry[] =>
       [
         { kind: "session", seq: 1, sessionId: "s1", ...at },
         { kind: "student-event", seq: 2, name: "ModelStarted", data: { tick: 0, phase: "setup" }, ...at },
         { kind: "student-event", seq: 3, name: "ModelStopped", data: stopData, ...at },
       ] as unknown as EvidenceEntry[];
-    const moment = { kind: "saved", seq: 4, item: "moment:s1:2:3", itemKind: "moment", sessionId: "s1", startedSeq: 2, pausedSeq: 3, page: "a10p1", pieces: ["picture"], reproducible: true, reason: null, ...at } as never;
+    const moment = { kind: "saved", seq: 4, item: "moment:s1:2:3", itemKind: "moment", sessionId: "s1", startedSeq: 2, pausedSeq: 3, page: "a10p5", pieces: ["picture"], reproducible: true, reason: null, ...at } as never;
     const context = (sim: unknown) => ({ loadSeq: 1, liveStartedSeq: 2, pageLabel: () => "", timeOf: () => "10:42", sim: sim as never });
     const withSearch = <T>(search: string, f: () => T): T => {
       const was = window.location.search;

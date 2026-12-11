@@ -1,5 +1,5 @@
 // Plan 023, unit EC9 (plan 019 S10, the Lab's sims/lab/scripts.ts pattern): Evolution Readiness's authored scripts, by
-// the name a page asks for. Today one wordless page tour per curriculum page, `tour-a1p1` … `tour-a10p2`, played by
+// the name a page asks for. Today one wordless page tour per curriculum page, `tour-a1p3` … `tour-a10p8`, played by
 // features/tour.ts when the page is entered with `tour=1` (features/tour-mount.ts).
 //
 // The tours are authored in docs/pedagogy/store/authored/affordances-evo.json (`pageTours`, PROPOSED: the owner's sheet

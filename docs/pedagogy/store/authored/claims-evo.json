@@ -49,9 +49,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p1",
-    "a1p2",
-    "a1p3"
+    "a1p3",
+    "a1p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -106,9 +105,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p1",
-    "a1p2",
-    "a5p1"
+    "a1p3",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -196,10 +194,9 @@
    },
    "flags": [],
    "pages": [
-    "a1p1",
-    "a1p2",
     "a1p3",
-    "a5p1"
+    "a1p4",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -261,9 +258,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a5p1"
+    "a1p4",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -318,9 +314,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a2p1"
+    "a1p4",
+    "a2p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -406,9 +401,8 @@
    },
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a2p1"
+    "a1p4",
+    "a2p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -489,9 +483,8 @@
    },
    "flags": [],
    "pages": [
-    "a1p2",
-    "a1p3",
-    "a5p1"
+    "a1p4",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -553,10 +546,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p1",
-    "a3p1",
-    "a3p2",
-    "a5p2"
+    "a2p2",
+    "a3p5",
+    "a4p2",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -615,9 +608,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p1",
     "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -641,7 +635,7 @@
     "condition": null,
     "plain": "Most young copy their parent's leaf size.",
     "notes": [
-     "Young copy the parent; a trait changes only by a fixed small chance (0 on a2p1, 0.2 on a3p1, 0.3 on a3p2; a2p2 scripts 4 of 6 young at the parent's size)."
+     "Young copy the parent; a trait changes only by a fixed small chance (0 on a2p2, 0.2 on a4p2, 0.3 on a3p5; a2p7 scripts 4 of 6 young at the parent's size)."
     ]
    },
    "trueInModel": true,
@@ -685,10 +679,11 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p1",
     "a2p2",
-    "a3p1",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5",
+    "a4p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -744,8 +739,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
-    "a5p1"
+    "a2p7",
+    "a3p2",
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -769,7 +765,7 @@
     "condition": null,
     "plain": "A few young have a leaf size one step from the parent's.",
     "notes": [
-     "a2p2: the six young are sizes 5, 5, 5, 5, 4, 6; a3p2: chance 0.3 of one step."
+     "a2p7: the six young are sizes 5, 5, 5, 5, 4, 6; a3p5: chance 0.3 of one step."
     ]
    },
    "trueInModel": true,
@@ -798,8 +794,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -823,7 +820,7 @@
     "condition": null,
     "plain": "All the young of one parent are alike (the misconception).",
     "notes": [
-     "a2p2 makes two young of other sizes; a3p2 and a5p2 change a trait by chance 0.3."
+     "a2p7 makes two young of other sizes; a3p5 and a5p4 change a trait by chance 0.3."
     ]
    },
    "trueInModel": false,
@@ -882,9 +879,10 @@
    },
    "flags": [],
    "pages": [
-    "a2p2",
+    "a2p7",
     "a3p2",
-    "a5p2"
+    "a3p5",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -971,8 +969,9 @@
    },
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1030,8 +1029,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1055,7 +1055,7 @@
     "condition": null,
     "plain": "Young get the leaf size their spot needs (the misconception).",
     "notes": [
-     "The change at birth is by a fixed chance and never reads the place; on a2p2 the young's sizes are fixed by birth order."
+     "The change at birth is by a fixed chance and never reads the place; on a2p7 the young's sizes are fixed by birth order."
     ]
    },
    "trueInModel": false,
@@ -1108,8 +1108,9 @@
    },
    "flags": [],
    "pages": [
-    "a2p2",
-    "a3p2"
+    "a2p7",
+    "a3p2",
+    "a3p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1133,7 +1134,7 @@
     "condition": null,
     "plain": "A young plant unlike its parent can flower where the parent wilts.",
     "notes": [
-     "a2p2: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers."
+     "a2p7: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers."
     ]
    },
    "trueInModel": true,
@@ -1169,9 +1170,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a2p2",
+    "a2p7",
     "a3p2",
-    "a5p2"
+    "a3p5",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1241,8 +1243,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a3p2",
-    "a5p2"
+    "a3p5",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1305,8 +1307,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2"
+    "a4p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1380,8 +1381,7 @@
    },
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2"
+    "a4p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1437,8 +1437,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2"
+    "a4p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1503,10 +1502,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a4p1",
-    "a4p2",
-    "a8p1",
-    "a9p2"
+    "a4p3",
+    "a8p4",
+    "a9p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1595,7 +1593,7 @@
    },
    "flags": [],
    "pages": [
-    "a5p1"
+    "a5p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1619,7 +1617,7 @@
     "condition": null,
     "plain": "Root size, which cannot be seen, decides where a plant grows well.",
     "notes": [
-     "On a5p1 every packet has leaf size 5; roots 1, 5 and 10 decide the best water."
+     "On a5p2 every packet has leaf size 5; roots 1, 5 and 10 decide the best water."
     ]
    },
    "trueInModel": true,
@@ -1655,8 +1653,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a5p1",
-    "a5p2"
+    "a5p2",
+    "a5p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1719,7 +1717,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a6p1"
+    "a6p2"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1789,8 +1787,8 @@
    },
    "flags": [],
    "pages": [
-    "a6p1",
-    "a6p2"
+    "a6p2",
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1838,8 +1836,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a6p1",
-    "a6p2"
+    "a6p2",
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1865,7 +1863,7 @@
     "condition": null,
     "plain": "More rabbits leave less grass for each.",
     "notes": [
-     "True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p2."
+     "True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p4."
     ]
    },
    "trueInModel": true,
@@ -1894,7 +1892,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a6p2"
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -1963,7 +1961,7 @@
    },
    "flags": [],
    "pages": [
-    "a6p2"
+    "a6p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2018,7 +2016,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a7p1"
+    "a7p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2101,7 +2099,7 @@
    },
    "flags": [],
    "pages": [
-    "a7p1"
+    "a7p3"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2154,8 +2152,8 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a7p1",
-    "a7p2"
+    "a7p3",
+    "a7p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2208,7 +2206,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a7p2"
+    "a7p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2271,7 +2269,7 @@
    },
    "flags": [],
    "pages": [
-    "a7p2"
+    "a7p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2360,8 +2358,8 @@
    },
    "flags": [],
    "pages": [
-    "a8p1",
-    "a8p2"
+    "a8p4",
+    "a8p6"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2423,7 +2421,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a8p1"
+    "a8p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2485,7 +2483,7 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a8p2"
+    "a8p6"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2542,7 +2540,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p1"
+    "a9p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2607,7 +2605,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p1"
+    "a9p4"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2703,7 +2701,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p2"
+    "a9p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2774,7 +2772,7 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a9p2"
+    "a9p5"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2798,7 +2796,7 @@
     "condition": null,
     "plain": "A field keeps itself in balance so no kind of animal dies out (the misconception).",
     "notes": [
-     "Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p1; grass growth by count) make balance look likelier than the rules alone."
+     "Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p5; grass growth by count) make balance look likelier than the rules alone."
     ]
    },
    "trueInModel": false,
@@ -2865,8 +2863,9 @@
     "model-mechanism-differs"
    ],
    "pages": [
-    "a10p1",
-    "a10p2"
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2893,7 +2892,7 @@
     },
     "plain": "With no rabbits to eat, the hawks die out.",
     "notes": [
-     "a9p2: the model's own die-out message; a10p1 and a10p2 by the rules (no prey, no energy, no mating), mostly by age on a10p1 (EC3, EC4)."
+     "a9p5: the model's own die-out message; a10p5 and a10p8 by the rules (no prey, no energy, no mating), mostly by age on a10p5 (EC3, EC4)."
     ]
    },
    "trueInModel": true,
@@ -2936,9 +2935,10 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a9p2",
-    "a10p1",
-    "a10p2"
+    "a9p5",
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
@@ -2993,8 +2993,9 @@
    "counterpart": null,
    "flags": [],
    "pages": [
-    "a10p1",
-    "a10p2"
+    "a10p5",
+    "a10p8",
+    "a10p9"
    ],
    "basis": {
     "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",

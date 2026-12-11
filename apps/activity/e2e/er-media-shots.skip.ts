@@ -25,36 +25,36 @@ async function playedPast(page: Page, t: number) {
   return videoState(page);
 }
 
-test("evo a1p1, opening=modal: the clip plays with its captions, then the questions, then the credits", async ({ page }) => {
-  await page.goto("/?sim=evolution-readiness&page=a1p1&opening=modal");
+test("evo a1p3, opening=modal: the clip plays with its captions, then the questions, then the credits", async ({ page }) => {
+  await page.goto("/?sim=evolution-readiness&page=a1p3&opening=modal");
   await expect(page.getByTestId("opening")).toBeVisible({ timeout: LOAD_MS });
   await expect(page.getByTestId("opening-video")).toHaveAttribute("src", "/opening/evo-opening.mp4");
   for (const [t, name] of [[2.4, "clip-caption-1"], [7.4, "clip-caption-2"], [12.4, "clip-caption-3"]] as const) {
     const s = await playedPast(page, t);
     console.log(`MEDIA ${name}: ${JSON.stringify(s)}`);
     expect(s.error).toBeNull();
-    await page.screenshot({ path: join(OUT, `a1p1-modal-${name}.png`) });
+    await page.screenshot({ path: join(OUT, `a1p3-modal-${name}.png`) });
   }
   // The clip ends on its own and the questions come up.
   await expect(page.getByTestId("opening-questions")).toBeVisible({ timeout: 30_000 });
   console.log(`MEDIA ended: ${JSON.stringify(await videoState(page))}`);
-  await page.screenshot({ path: join(OUT, "a1p1-modal-questions.png") });
+  await page.screenshot({ path: join(OUT, "a1p3-modal-questions.png") });
   const credits = page.getByTestId("opening-credits");
   await credits.locator("summary").click();
   await expect(credits.locator("li")).toHaveCount(4);
   console.log(`MEDIA credits text: ${JSON.stringify(await credits.innerText())}`);
   console.log(`MEDIA credits links: ${JSON.stringify(await credits.locator("a").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href")])))}`);
   await credits.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: join(OUT, "a1p1-modal-credits.png") });
+  await page.screenshot({ path: join(OUT, "a1p3-modal-credits.png") });
 });
 
-test("evo a1p1, opening=modal with context=1&drafts=1: the clip, then deck er-i1 inside the opening", async ({ page }) => {
-  await page.goto("/?sim=evolution-readiness&page=a1p1&opening=modal&context=1&drafts=1");
+test("evo a1p3, opening=modal with context=1&drafts=1: the clip, then deck er-i1 inside the opening", async ({ page }) => {
+  await page.goto("/?sim=evolution-readiness&page=a1p3&opening=modal&context=1&drafts=1");
   await expect(page.getByTestId("opening")).toBeVisible({ timeout: LOAD_MS });
   const s = await playedPast(page, 2.4);
   console.log(`MEDIA deck-case clip: ${JSON.stringify(s)}`);
   expect(s.error).toBeNull();
-  await page.screenshot({ path: join(OUT, "a1p1-modal-context-clip.png") });
+  await page.screenshot({ path: join(OUT, "a1p3-modal-context-clip.png") });
   await expect(page.locator('[data-testid="context-slide"]').first()).toBeVisible({ timeout: 30_000 });
-  await page.screenshot({ path: join(OUT, "a1p1-modal-context-after-clip.png") });
+  await page.screenshot({ path: join(OUT, "a1p3-modal-context-after-clip.png") });
 });

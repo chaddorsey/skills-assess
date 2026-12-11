@@ -74,11 +74,23 @@ export function reconcile(prov, exportsJson, ids, order = null) {
   const rank = new Map(); const exp = [];
   for (const e of embeds) { const r = (rank.get(e.activity) || 0) + 1; rank.set(e.activity, r); exp.push({ ...e, ordinal: r }); }
   const provRank = (p) => prov.pages.filter((x) => x.activity === p.activity && x.ordinal < p.ordinal).length + 1;
-  const rows = []; const used = new Set();
+  // Plan 028 INT2: an incarnation may stand on two pages (three-sunlight on a2p7 and a3p2, super-model-foxes-open on
+  // a10p8 and a10p9, since plan 028 RN). Pages are matched to embeds in two passes: first an embed of the same
+  // incarnation in the page's own activity, then any embed of that incarnation left over; each in the table's order.
+  // A single first-come pass would hand a3p2's embed to a2p7 when a2p7's own embed is missing, and report the wrong
+  // page as missing.
+  const rows = []; const used = new Set(); const match = new Map();
+  for (const sameActivity of [true, false]) {
+    for (const p of prov.pages) {
+      if (match.has(p.id)) continue;
+      const k = exp.findIndex((e, i) => !used.has(i) && e.incarnation === p.incarnation && (!sameActivity || e.activity === p.activity));
+      if (k >= 0) { used.add(k); match.set(p.id, k); }
+    }
+  }
   for (const p of prov.pages) {
-    const k = exp.findIndex((e, i) => !used.has(i) && e.incarnation === p.incarnation);
-    if (k < 0) { rows.push({ status: 'missing', page: p.id, incarnation: p.incarnation, detail: `provisional activity ${p.activity}; no embed in the export` }); continue; }
-    used.add(k); const e = exp[k];
+    const k = match.get(p.id);
+    if (k === undefined) { rows.push({ status: 'missing', page: p.id, incarnation: p.incarnation, detail: `provisional activity ${p.activity}; no embed in the export` }); continue; }
+    const e = exp[k];
     if (e.activity === p.activity && e.ordinal === provRank(p)) rows.push({ status: 'same', page: p.id, incarnation: p.incarnation, detail: `activity ${p.activity}, position ${e.ordinal}` });
     else rows.push({ status: 'moved', page: p.id, incarnation: p.incarnation, detail: `activity ${p.activity} position ${provRank(p)} -> activity ${e.activity} position ${e.ordinal}` });
   }

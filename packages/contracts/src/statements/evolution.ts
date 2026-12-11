@@ -15,7 +15,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant needs the right amount of light to make flowers.",
     nodeId: "K-LP-E-C1",
     nodeKind: "knowledge",
-    pages: ["a1p1", "a1p2", "a1p3"],
+    pages: ["a1p3", "a1p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -23,7 +23,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "The same kind of seed can grow well in one box and die in another.",
     nodeId: "K-LP-E-C2",
     nodeKind: "knowledge",
-    pages: ["a1p1", "a1p2", "a5p1"],
+    pages: ["a1p3", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -31,7 +31,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "To find a seed's best box, plant that same kind of seed in every box.",
     nodeId: "K-LP-E-P1",
     nodeKind: "knowledge",
-    pages: ["a1p1", "a1p2", "a5p1"],
+    pages: ["a1p3", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -39,7 +39,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant that stays alive in a box will make flowers there.",
     nodeId: "MC-E-alive-means-right-place",
     nodeKind: "misconception",
-    pages: ["a1p1", "a1p2", "a1p3", "a5p1"],
+    pages: ["a1p3", "a1p4", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -47,7 +47,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Different kinds of seed grow best in different boxes.",
     nodeId: "K-LP-E-C3",
     nodeKind: "knowledge",
-    pages: ["a1p2", "a1p3", "a5p1"],
+    pages: ["a1p4", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -55,7 +55,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "The bigger a plant's leaves, the less light it needs to make flowers.",
     nodeId: "K-LP-E-R1",
     nodeKind: "knowledge",
-    pages: ["a1p2", "a1p3", "a2p1"],
+    pages: ["a1p4", "a2p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -63,7 +63,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "The plant with the biggest leaves grows best in every place.",
     nodeId: "MC-E-biggest-grows-best",
     nodeKind: "misconception",
-    pages: ["a1p2", "a1p3", "a2p1"],
+    pages: ["a1p4", "a2p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -71,7 +71,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "The more light or water a plant gets, the better it grows.",
     nodeId: "MC-E-more-is-better",
     nodeKind: "misconception",
-    pages: ["a1p2", "a1p3", "a5p1"],
+    pages: ["a1p4", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -79,7 +79,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A tall bar on the graph means many plants of that kind made flowers.",
     nodeId: "K-LP-E-P2",
     nodeKind: "knowledge",
-    pages: ["a1p3", "a5p1"],
+    pages: ["a1p4", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -87,7 +87,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Almost all the plants die in winter. Their kind lives on through the seeds they drop.",
     nodeId: "K-LP-E-C5",
     nodeKind: "knowledge",
-    pages: ["a2p1", "a3p1", "a3p2", "a5p2"],
+    pages: ["a2p2", "a3p5", "a4p2", "a5p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -95,7 +95,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant that makes no flower leaves no young for the next year.",
     nodeId: "K-LP-E-C5",
     nodeKind: "knowledge",
-    pages: ["a2p1", "a2p2", "a3p2"],
+    pages: ["a2p2", "a2p7", "a3p2", "a3p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -103,7 +103,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Most young plants have the same leaf size as their parent.",
     nodeId: "K-LP-E-C6",
     nodeKind: "knowledge",
-    pages: ["a2p1", "a2p2", "a3p1", "a3p2"],
+    pages: ["a2p2", "a2p7", "a3p2", "a3p5", "a4p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -111,7 +111,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant keeps the same root size when it is moved to a new box.",
     nodeId: "K-LP-E-C8",
     nodeKind: "knowledge",
-    pages: ["a2p2", "a5p1"],
+    pages: ["a2p7", "a3p2", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -119,7 +119,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A few young plants have leaves a bit bigger or smaller than their parent's.",
     nodeId: "K-LP-E-C7",
     nodeKind: "knowledge",
-    pages: ["a2p2", "a3p2"],
+    pages: ["a2p7", "a3p2", "a3p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -127,7 +127,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "All the young of one plant are just like each other.",
     nodeId: "MC-E-one-kind-all-same",
     nodeKind: "misconception",
-    pages: ["a2p2", "a3p2", "a5p2"],
+    pages: ["a2p7", "a3p2", "a3p5", "a5p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -135,7 +135,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant in the wrong light changes its leaf size to fit.",
     nodeId: "MC-E-individual-changes-to-fit",
     nodeKind: "misconception",
-    pages: ["a2p2", "a3p2"],
+    pages: ["a2p7", "a3p2", "a3p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -143,7 +143,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant keeps the same leaf size all its life.",
     nodeId: "K-LP-E-C8",
     nodeKind: "knowledge",
-    pages: ["a2p2", "a3p2"],
+    pages: ["a2p7", "a3p2", "a3p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -151,7 +151,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Young plants get the leaf size they need for the spot where they grow.",
     nodeId: "MC-E-young-get-what-they-need",
     nodeKind: "misconception",
-    pages: ["a2p2", "a3p2"],
+    pages: ["a2p7", "a3p2", "a3p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -159,7 +159,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A young plant that differs from its parent can grow well where the parent would wilt.",
     nodeId: "K-LP-E-C9",
     nodeKind: "knowledge",
-    pages: ["a2p2", "a3p2", "a5p2"],
+    pages: ["a2p7", "a3p2", "a3p5", "a5p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -167,7 +167,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.",
     nodeId: "K-LP-E-C9",
     nodeKind: "knowledge",
-    pages: ["a3p2", "a5p2"],
+    pages: ["a3p5", "a5p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -175,7 +175,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "When a place changes slowly, the living things there can last. When it changes fast, they can die out.",
     nodeId: "K-LP-E-C10",
     nodeKind: "knowledge",
-    pages: ["a4p1", "a4p2"],
+    pages: ["a4p3"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -183,7 +183,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Young plants with new leaf sizes show up because the light has changed and the plants need them.",
     nodeId: "MC-E-young-get-what-they-need",
     nodeKind: "misconception",
-    pages: ["a4p1", "a4p2"],
+    pages: ["a4p3"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -191,7 +191,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A few young plants have a new leaf size even when the light stays the same.",
     nodeId: "K-LP-E-C9",
     nodeKind: "knowledge",
-    pages: ["a4p1", "a4p2"],
+    pages: ["a4p3"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -199,7 +199,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.",
     nodeId: "K-LP-E-C8",
     nodeKind: "knowledge",
-    pages: ["a4p1", "a4p2", "a8p1", "a9p2"],
+    pages: ["a4p3", "a8p4", "a9p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -207,7 +207,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Counting all the plants or animals shows a change that looking at one cannot show.",
     nodeId: "K-LP-E-P2",
     nodeKind: "knowledge",
-    pages: ["a4p2", "a8p1", "a8p2", "a9p2"],
+    pages: ["a8p4", "a8p6", "a9p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -215,7 +215,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A plant in the wrong box changes its roots to fit that box.",
     nodeId: "MC-E-individual-changes-to-fit",
     nodeKind: "misconception",
-    pages: ["a5p1"],
+    pages: ["a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -223,7 +223,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Roots can decide where a plant grows well, even when the leaves look the same.",
     nodeId: "K-LP-E-C4",
     nodeKind: "knowledge",
-    pages: ["a5p1", "a5p2"],
+    pages: ["a5p2", "a5p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -231,7 +231,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A rabbit that goes too long without grass to eat will die.",
     nodeId: "K-LP-E-C1",
     nodeKind: "knowledge",
-    pages: ["a6p1"],
+    pages: ["a6p2"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -239,7 +239,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A rabbit that has eaten once will not get hungry again.",
     nodeId: "MC-E-one-meal-lasts",
     nodeKind: "misconception",
-    pages: ["a6p1", "a6p2"],
+    pages: ["a6p2", "a6p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -247,7 +247,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Grass that a rabbit eats is gone from the field.",
     nodeId: "K-LP-E-C15",
     nodeKind: "knowledge",
-    pages: ["a6p1", "a6p2"],
+    pages: ["a6p2", "a6p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -255,7 +255,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "When more rabbits come to a field, there is less grass for each one.",
     nodeId: "K-LP-E-C11",
     nodeKind: "knowledge",
-    pages: ["a6p2"],
+    pages: ["a6p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -263,7 +263,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Rabbits leave grass for each other, so every rabbit gets enough.",
     nodeId: "MC-E-animals-share-fairly",
     nodeKind: "misconception",
-    pages: ["a6p2"],
+    pages: ["a6p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -271,7 +271,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "How much rain falls decides which kinds of grass grow well.",
     nodeId: "K-LP-E-C12",
     nodeKind: "knowledge",
-    pages: ["a7p1"],
+    pages: ["a7p3"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -279,7 +279,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Rain helps or hurts every grass plant in the same way.",
     nodeId: "MC-E-one-kind-all-same",
     nodeKind: "misconception",
-    pages: ["a7p1"],
+    pages: ["a7p3"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -287,7 +287,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Grass plants are not all alike. Some are small and some are big.",
     nodeId: "K-LP-E-C7",
     nodeKind: "knowledge",
-    pages: ["a7p1", "a7p2"],
+    pages: ["a7p3", "a7p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -295,7 +295,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Each rabbit eats grass of its own size and leaves the rest.",
     nodeId: "K-LP-E-C3",
     nodeKind: "knowledge",
-    pages: ["a7p2"],
+    pages: ["a7p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -303,7 +303,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "The biggest rabbit can eat all three kinds of grass.",
     nodeId: "MC-E-biggest-eats-all",
     nodeKind: "misconception",
-    pages: ["a7p2"],
+    pages: ["a7p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -311,7 +311,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A grass plant changes its roots when the water in the ground changes.",
     nodeId: "MC-E-individual-changes-to-fit",
     nodeKind: "misconception",
-    pages: ["a8p1", "a8p2"],
+    pages: ["a8p4", "a8p6"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -319,7 +319,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Less water changes the grass first. Then the new mix of grass changes the rabbits.",
     nodeId: "K-LP-E-C13",
     nodeKind: "knowledge",
-    pages: ["a8p1"],
+    pages: ["a8p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -327,7 +327,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "When the water comes back, grass with small roots grows below the dam again.",
     nodeId: "K-LP-E-C13",
     nodeKind: "knowledge",
-    pages: ["a8p2"],
+    pages: ["a8p6"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -335,7 +335,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "On snow, a hawk catches brown rabbits more easily than white rabbits.",
     nodeId: "K-LP-E-C14",
     nodeKind: "knowledge",
-    pages: ["a9p1"],
+    pages: ["a9p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -343,7 +343,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Brown rabbits and white rabbits are just as easy for a hawk to catch.",
     nodeId: "MC-E-looks-do-not-matter",
     nodeKind: "misconception",
-    pages: ["a9p1"],
+    pages: ["a9p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -351,7 +351,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "One hunt is enough to tell which rabbits a hawk catches most.",
     nodeId: "MC-X-single-run",
     nodeKind: "misconception",
-    pages: ["a9p1"],
+    pages: ["a9p4"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -359,7 +359,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "White rabbits turn brown when the snow melts.",
     nodeId: "MC-E-individual-changes-to-fit",
     nodeKind: "misconception",
-    pages: ["a9p2"],
+    pages: ["a9p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -367,7 +367,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.",
     nodeId: "K-LP-E-C14",
     nodeKind: "knowledge",
-    pages: ["a9p2"],
+    pages: ["a9p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -375,7 +375,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "A field keeps itself in balance, so no kind of animal there dies out.",
     nodeId: "MC-E-field-keeps-balance",
     nodeKind: "misconception",
-    pages: ["a10p1", "a10p2"],
+    pages: ["a10p5", "a10p8", "a10p9"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -383,7 +383,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Hawks die out when there are no rabbits for them to eat.",
     nodeId: "K-LP-E-C11",
     nodeKind: "knowledge",
-    pages: ["a9p2", "a10p1", "a10p2"],
+    pages: ["a9p5", "a10p5", "a10p8", "a10p9"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -391,7 +391,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "Taking away one kind of living thing changes how many there are of the others.",
     nodeId: "K-LP-E-C15",
     nodeKind: "knowledge",
-    pages: ["a10p1", "a10p2"],
+    pages: ["a10p5", "a10p8", "a10p9"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -399,7 +399,7 @@ export const EVO_PROPOSED_STATEMENTS = [
     words: "To find out what one kind does, change that kind and keep the rest the same.",
     nodeId: "K-LP-E-P1",
     nodeKind: "knowledge",
-    pages: ["a10p1", "a10p2"],
+    pages: ["a10p5", "a10p8", "a10p9"],
     responses: ["agree", "disagree", "wonder"],
   },
 ] as const satisfies readonly StatementRow[];

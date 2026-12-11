@@ -51,7 +51,7 @@ Serves claim records: ST-E-001, ST-E-004, ST-E-002.
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-001, ST-E-004, ST-E-002 (in the record); words in an open answer, NEEDS A READER (human or model): light, flowers, alive, wilted.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-001 not yet answered; has not yet said which box is best for a seed.
-- **Where:** a1p1, a1p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a1p3. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-001 sign fit unmeasured; ST-E-004 sign fit unmeasured; ST-E-002 sign fit unmeasured.
@@ -74,7 +74,7 @@ Serves claim records: ST-E-028, ST-E-029, ST-E-030.
 - **Fits a student who shows interest by:** varied steering (in the record); a Wonder on ST-E-028, ST-E-029, ST-E-030 (in the record); words in an open answer, NEEDS A READER (human or model): hungry, eat, dies, grass.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-028 not yet answered; has not yet let the rabbit go without grass.
-- **Where:** a6p1. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a6p2. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-028 sign fit unmeasured; ST-E-029 sign fit unmeasured; ST-E-030 sign fit unmeasured; ST-E-028 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see.
@@ -99,7 +99,7 @@ Serves claim records: ST-E-021, ST-E-022, ST-E-023.
 - **Fits a student who shows interest by:** varied plants, mountain-height, speed (in the record); a Wonder on ST-E-021, ST-E-022, ST-E-023 (in the record); words in an open answer, NEEDS A READER (human or model): slowly, fast, die out, keep up.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-021 not yet answered; has raised the mountains at one pace only.
-- **Where:** a4p1. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a4p3. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-021 sign fit unmeasured; ST-E-022 sign fit unmeasured; ST-E-023 sign fit unmeasured.
@@ -124,7 +124,7 @@ Serves claim records: ST-E-031, ST-E-032, ST-E-030.
 - **Fits a student who shows interest by:** varied rabbits, steering (in the record); a Wonder on ST-E-031, ST-E-032, ST-E-030 (in the record); words in an open answer, NEEDS A READER (human or model): share, enough, each, more rabbits.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-031 not yet answered; has not yet added more rabbits.
-- **Where:** a6p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a6p4. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-031 sign fit unmeasured; ST-E-032 sign fit unmeasured; ST-E-030 sign fit unmeasured.
@@ -147,7 +147,7 @@ Serves claim records: ST-E-048, ST-E-047, ST-E-049.
 - **Fits a student who shows interest by:** varied removed, rabbits, hawks (in the record); a Wonder on ST-E-048, ST-E-047, ST-E-049 (in the record); words in an open answer, NEEDS A READER (human or model): hawks, no rabbits, balance, die out.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-048 not yet answered; has not yet seen a kind die out.
-- **Where:** a10p1, a10p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a10p5, a10p8, a10p9. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-048 sign fit unmeasured; ST-E-047 sign fit unmeasured; ST-E-049 sign fit unmeasured; ST-E-047 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see.
@@ -172,7 +172,7 @@ Serves claim records: ST-E-033, ST-E-034, ST-E-035.
 - **Fits a student who shows interest by:** varied rain (in the record); a Wonder on ST-E-033, ST-E-034, ST-E-035 (in the record); words in an open answer, NEEDS A READER (human or model): rain, every plant, same way, which grass.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-033 not yet answered; has run at one amount of rain only.
-- **Where:** a7p1. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a7p3. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-033 sign fit unmeasured; ST-E-034 sign fit unmeasured; ST-E-035 sign fit unmeasured.
@@ -197,7 +197,7 @@ Serves claim records: ST-E-039, ST-E-038.
 - **Fits a student who shows interest by:** varied dam, speed (in the record); a Wonder on ST-E-039, ST-E-038, ST-E-025 (in the record); words in an open answer, NEEDS A READER (human or model): dam, first, then, rabbits.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-039 not yet answered; has not yet read the graphs below the dam over several years.
-- **Where:** a8p1. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
+- **Where:** a8p4. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-039 sign fit unmeasured; ST-E-038 sign fit unmeasured; ST-E-025 sign fit unmeasured.
@@ -220,7 +220,7 @@ Serves claim records: ST-E-040, ST-E-038.
 - **Fits a student who shows interest by:** varied dam, speed (in the record); a Wonder on ST-E-040, ST-E-038, ST-E-025 (in the record); words in an open answer, NEEDS A READER (human or model): comes back, small roots, again, dam.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-040 not yet answered; has not yet removed the dam and run on.
-- **Where:** a8p2. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
+- **Where:** a8p6. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-040 sign fit unmeasured; ST-E-038 sign fit unmeasured; ST-E-025 sign fit unmeasured.
@@ -245,7 +245,7 @@ Serves claim records: ST-E-042, ST-E-043.
 - **Fits a student who shows interest by:** varied steering (in the record); a Wonder on ST-E-042, ST-E-043, ST-E-044 (in the record); words in an open answer, NEEDS A READER (human or model): easier, see, one hunt, just as easy.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-042 not yet answered; has hunted once only.
-- **Where:** a9p1. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
+- **Where:** a9p4. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-042 sign fit unmeasured; ST-E-043 sign fit unmeasured; ST-E-044 sign fit unmeasured; ST-E-042 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see; ST-E-043 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see.
@@ -268,7 +268,7 @@ Serves claim records: ST-E-046, ST-E-045, ST-E-024.
 - **Fits a student who shows interest by:** varied rabbits, hawks, speed (in the record); a Wonder on ST-E-046, ST-E-045, ST-E-024 (in the record); words in an open answer, NEEDS A READER (human or model): turn brown, caught, snow melts, left.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-046 not yet answered; has not yet run until the snow is gone.
-- **Where:** a9p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a9p5. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-046 sign fit unmeasured; ST-E-045 sign fit unmeasured; ST-E-024 sign fit unmeasured; ST-E-046 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see; ST-E-045 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see.
@@ -293,7 +293,7 @@ Serves claim records: ST-E-049, ST-E-047.
 - **Fits a student who shows interest by:** varied removed, plants, rabbits, hawks, foxes (in the record); a Wonder on ST-E-049, ST-E-047, ST-E-050 (in the record); words in an open answer, NEEDS A READER (human or model): balance, take away, die out, the others.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-049 not yet answered; has not yet removed a kind.
-- **Where:** a10p1, a10p2. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
+- **Where:** a10p5, a10p8, a10p9. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-049 sign fit unmeasured; ST-E-047 sign fit unmeasured; ST-E-050 sign fit unmeasured; ST-E-047 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see.
@@ -318,7 +318,7 @@ Serves claim records: ST-E-002, ST-E-008.
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-002, ST-E-008, ST-E-003 (in the record); words in an open answer, NEEDS A READER (human or model): more light, more water, best box, every box.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-002 not yet answered; has planted in one or two boxes only.
-- **Where:** a1p2, a5p1. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
+- **Where:** a5p2. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-002 sign fit unmeasured; ST-E-008 sign fit unmeasured; ST-E-003 sign fit unmeasured.
@@ -343,11 +343,11 @@ Serves claim records: ST-E-005, ST-E-007, ST-E-006.
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-005, ST-E-007, ST-E-006 (in the record); words in an open answer, NEEDS A READER (human or model): biggest, leaves, every place, different boxes.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-005 not yet answered; has not yet planted all three kinds of seed.
-- **Where:** a1p2, a1p3. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a1p4. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-005 sign fit unmeasured; ST-E-007 sign fit unmeasured; ST-E-006 sign fit unmeasured.
-- **Other triads for this target:** TR-E-04 (TR-E-04 has the other rival (more light or water is better) and reads the graph; it also fits the boxes of different water (a5p1), a second living system for the same target.)
+- **Other triads for this target:** TR-E-04 (TR-E-04 has the other rival (more light or water is better) and reads the graph; it also fits the boxes of different water (a5p2), a second living system for the same target.)
 - **Basis:** claims-evo.json: ST-E-005 (true), ST-E-007 (false), ST-E-006 (true). reveal-evo.json: ST-E-005, ST-E-007, ST-E-006.
 
 Owner: keep | change: | drop
@@ -365,7 +365,7 @@ Serves claim records: ST-E-005, ST-E-008.
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-005, ST-E-008, ST-E-009 (in the record); words in an open answer, NEEDS A READER (human or model): graph, bar, more water, more light.
 - **Already holds:** has run the model on the page until it stopped or was paused; has planted in the boxes and seen flowers.
 - **Not yet:** ST-E-005 not yet answered; has not yet read the graph of flowers.
-- **Where:** a1p3, a5p1. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
+- **Where:** a1p4, a5p2. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-005 sign fit unmeasured; ST-E-008 sign fit unmeasured; ST-E-009 sign fit unmeasured.
@@ -389,7 +389,7 @@ Serves claim records: ST-E-036, ST-E-037, ST-E-035.
 - **Fits a student who shows interest by:** varied rabbits (in the record); a Wonder on ST-E-036, ST-E-037, ST-E-035 (in the record); words in an open answer, NEEDS A READER (human or model): biggest, all kinds, own size, leaves.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-036 not yet answered; has not yet followed one rabbit across the field.
-- **Where:** a7p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a7p5. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-036 sign fit unmeasured; ST-E-037 sign fit unmeasured; ST-E-035 sign fit unmeasured.
@@ -414,7 +414,7 @@ Serves claim records: ST-E-027, ST-E-026, ST-E-013.
 - **Fits a student who shows interest by:** varied plants, seed-type, place (in the record); a Wonder on ST-E-027, ST-E-026, ST-E-013 (in the record); words in an open answer, NEEDS A READER (human or model): roots, water, move, same leaves.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-027 not yet answered; has not yet looked at a plant's roots with the info tool.
-- **Where:** a5p1. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a5p2. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-027 sign fit unmeasured; ST-E-026 sign fit unmeasured; ST-E-013 sign fit unmeasured.
@@ -439,7 +439,7 @@ Serves claim records: ST-E-010, ST-E-011.
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-010, ST-E-011 (in the record); words in an open answer, NEEDS A READER (human or model): winter, snow, seeds, come back.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-010 not yet answered; has not yet run the field past the first winter.
-- **Where:** a2p1. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a2p2. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-010 sign fit unmeasured; PROP-E-R1 sign fit proposed: unmeasured; ST-E-011 sign fit unmeasured.
@@ -464,7 +464,7 @@ Serves claim records: ST-E-012, ST-E-018, ST-E-014.
 - **Fits a student who shows interest by:** varied plants (in the record); a Wonder on ST-E-012, ST-E-018, ST-E-014 (in the record); words in an open answer, NEEDS A READER (human or model): young, parent, same, need.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-012 not yet answered; has not yet read the young with the info tool.
-- **Where:** a2p2, a3p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a2p7, a3p2, a3p5. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-012 sign fit unmeasured; ST-E-018 sign fit unmeasured; ST-E-014 sign fit unmeasured.
@@ -489,7 +489,7 @@ Serves claim records: ST-E-014, ST-E-015, ST-E-012.
 - **Fits a student who shows interest by:** varied plants (in the record); a Wonder on ST-E-014, ST-E-015, ST-E-012 (in the record); words in an open answer, NEEDS A READER (human or model): all the same, different, a few, young.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-014 not yet answered; has not yet read more than one young plant.
-- **Where:** a2p2, a3p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a2p7, a3p2, a3p5. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-014 sign fit unmeasured; ST-E-015 sign fit unmeasured; ST-E-012 sign fit unmeasured.
@@ -514,7 +514,7 @@ Serves claim records: ST-E-017, ST-E-016, ST-E-019.
 - **Fits a student who shows interest by:** varied plants (in the record); a Wonder on ST-E-017, ST-E-016, ST-E-019 (in the record); words in an open answer, NEEDS A READER (human or model): changes, its leaves, to fit, all its life.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-017 not yet answered; has not yet read the same plant twice.
-- **Where:** a2p2, a3p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a2p7, a3p2, a3p5. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-017 sign fit unmeasured; ST-E-016 sign fit unmeasured; ST-E-019 sign fit unmeasured.
@@ -537,11 +537,11 @@ Serves claim records: ST-E-024, ST-E-038, ST-E-039.
 - **Fits a student who shows interest by:** varied dam, speed (in the record); a Wonder on ST-E-024, ST-E-038, ST-E-039 (in the record); words in an open answer, NEEDS A READER (human or model): changes its roots, the group, one plant, years.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-024 not yet answered; has not yet built the dam and run for years.
-- **Where:** a8p1. From reveal-evo.json: the pages that offer all of every sign's entry; the target among grass and rabbits; TR-E-16 is the same target among rabbits and hawks.
+- **Where:** a8p4. From reveal-evo.json: the pages that offer all of every sign's entry; the target among grass and rabbits; TR-E-16 is the same target among rabbits and hawks.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-024 sign fit unmeasured; ST-E-038 sign fit unmeasured; ST-E-039 sign fit unmeasured.
-- **Other triads for this target:** TR-E-16 (TR-E-16 sets the same target among rabbits and hawks (a9p2): the rival is about fur color, and the companion is about counting.)
+- **Other triads for this target:** TR-E-16 (TR-E-16 sets the same target among rabbits and hawks (a9p5): the rival is about fur color, and the companion is about counting.)
 - **Basis:** claims-evo.json: ST-E-024 (true), ST-E-038 (false), ST-E-039 (true). reveal-evo.json: ST-E-024, ST-E-038, ST-E-039.
 
 Owner: keep | change: | drop
@@ -559,11 +559,11 @@ Serves claim records: ST-E-024, ST-E-045.
 - **Fits a student who shows interest by:** varied rabbits, hawks, speed (in the record); a Wonder on ST-E-024, ST-E-045, ST-E-025 (in the record); words in an open answer, NEEDS A READER (human or model): turn brown, one rabbit, the group, count.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-024 not yet answered; has not yet read one rabbit before and after the melt.
-- **Where:** a9p2. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement; the target among rabbits and hawks; TR-E-15 is the same target among grass and rabbits.
+- **Where:** a9p5. From reveal-evo.json: the pages that offer all of every sign's entry and pose the "about" statement; the target among rabbits and hawks; TR-E-15 is the same target among grass and rabbits.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-024 sign fit unmeasured; ST-E-045 sign fit unmeasured; ST-E-025 sign fit unmeasured; ST-E-045 rests on a mechanism the model fakes (claims-evo.json flag model-mechanism-differs, plan 023 BG9): true or false in the model, by a rule a student cannot see.
-- **Other triads for this target:** TR-E-15 (TR-E-15 sets the same target among grass and rabbits (a8p1): the rival is about roots, and the companion is the chain from water to grass to rabbits.)
+- **Other triads for this target:** TR-E-15 (TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about roots, and the companion is the chain from water to grass to rabbits.)
 - **Basis:** claims-evo.json: ST-E-024 (true), ST-E-045 (false), ST-E-025 (about: representation). reveal-evo.json: ST-E-024, ST-E-045.
 
 Owner: keep | change: | drop
@@ -585,7 +585,7 @@ Serves claim records: ST-E-019, ST-E-018, ST-E-020.
 - **Fits a student who shows interest by:** varied plants, speed (in the record); a Wonder on ST-E-019, ST-E-018, ST-E-020 (in the record); words in an open answer, NEEDS A READER (human or model): spread, field, parent, wilt.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-019 not yet answered; has not yet run the field for several years.
-- **Where:** a3p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a3p5. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-019 sign fit unmeasured; ST-E-018 sign fit unmeasured; ST-E-020 sign fit unmeasured.
@@ -608,7 +608,7 @@ Serves claim records: ST-E-020, ST-E-015, ST-E-027.
 - **Fits a student who shows interest by:** varied plants, speed (in the record); a Wonder on ST-E-020, ST-E-015, ST-E-027 (in the record); words in an open answer, NEEDS A READER (human or model): roots, spread, years, all alike.
 - **Already holds:** has run the model on the page until it stopped or was paused; has looked at one plant or animal with the info tool.
 - **Not yet:** ST-E-020 not yet answered; has not yet run the water field for several years.
-- **Where:** a5p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a5p4. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-020 sign fit unmeasured; ST-E-015 sign fit unmeasured; ST-E-027 sign fit unmeasured.
@@ -631,7 +631,7 @@ Serves claim records: ST-E-023, ST-E-022, ST-E-024.
 - **Fits a student who shows interest by:** varied plants, mountain-height (in the record); a Wonder on ST-E-023, ST-E-022, ST-E-024 (in the record); words in an open answer, NEEDS A READER (human or model): need, because, new leaf size, before.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-023 not yet answered; has not yet counted leaf sizes before raising the mountains.
-- **Where:** a4p1, a4p2. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a4p3. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-023 sign fit unmeasured; ST-E-022 sign fit unmeasured; ST-E-024 sign fit unmeasured.
@@ -656,7 +656,7 @@ Serves claim records: ST-E-006, ST-E-007, ST-E-008.
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-006, ST-E-007, ST-E-008 (in the record); words in an open answer, NEEDS A READER (human or model): big leaves, small leaves, less light, better.
 - **Already holds:** has run the model on the page until it stopped or was paused.
 - **Not yet:** ST-E-006 not yet answered; has not yet compared leaf sizes across the boxes.
-- **Where:** a1p2, a1p3. From reveal-evo.json: the pages that offer all of every sign's entry.
+- **Where:** a1p4. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
 - **Flags:** ST-E-006 sign fit unmeasured; ST-E-007 sign fit unmeasured; ST-E-008 sign fit unmeasured.
@@ -673,7 +673,7 @@ None.
 
 | Id | Kind | State | Wording | In the model | Why | On triads | Owner |
 |---|---|---|---|---|---|---|---|
-| PROP-E-R1 | claim | PROPOSED, NOT APPROVED: drafted by the EC6 agent (Claude Fable 5.2) as the rival of ST-E-010; in no statement table, shown to no student, and refused by the triad poser (a proposal sign) until the owner enters it through the statement review | PROPOSED, NOT APPROVED: "The same plants live through the winter and make flowers again the next year." | false in the model: It denies ST-E-010, which the claim record holds true in the model: in winter a plant's health is halved at every step ("this.set('health', health * 0.5);", quoted in claims-evo.json), so the plants of one year are gone and next year's plants grow from the seeds they dropped. | The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p1 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. "The plant comes back each year" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say. | TR-E-07 | approve \| change: \| drop |
+| PROP-E-R1 | claim | PROPOSED, NOT APPROVED: drafted by the EC6 agent (Claude Fable 5.2) as the rival of ST-E-010; in no statement table, shown to no student, and refused by the triad poser (a proposal sign) until the owner enters it through the statement review | PROPOSED, NOT APPROVED: "The same plants live through the winter and make flowers again the next year." | false in the model: It denies ST-E-010, which the claim record holds true in the model: in winter a plant's health is halved at every step ("this.set('health', health * 0.5);", quoted in claims-evo.json), so the plants of one year are gone and next year's plants grow from the seeds they dropped. | The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p2 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. "The plant comes back each year" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say. | TR-E-07 | approve \| change: \| drop |
 
 ## Sign wordings (approved ones are in no statement table; each is shown only on the sign a sibling holds, by the poser, where a page has the family; the card keeps its approved wording)
 
