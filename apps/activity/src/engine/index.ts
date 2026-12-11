@@ -491,7 +491,8 @@ export function createEngine(opts: EngineOptions): Engine {
   const poseStatement = (r: ReturnType<typeof read>): boolean => {
     const table = opts.statements;
     if (!table || !ui.poseStatement) return false;
-    const signals = statementSignals(r.entries, page);
+    // Plan 020, unit WF7: with the cards reading, a starter-made card is a wish to test (engine/facts/statements.ts).
+    const signals = statementSignals(r.entries, page, opts.claimReading === "cards" ? { claimReading: "cards" } : {});
     const s = decideStatement(r.facts, r.state, { table, signals, fired });
     if (!s) return false;
     // Plan 018, FT2: the rule's own decision only (a proposal names a statement and is posed on the card, as before).
@@ -684,7 +685,7 @@ export function createEngine(opts: EngineOptions): Engine {
         // Plan 019, F4d: the refusal carries `until` (openUntil), read only by a caller that holds on it.
         if (openQuestion !== null) return { ok: false, reason: "episode-open", detail: "a question card is open", ...untilOf(openUntil(intent)) };
         const r = read();
-        const d = decideStatementFor(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired }, statementId);
+        const d = decideStatementFor(r.facts, r.state, { table, signals: statementSignals(r.entries, page, opts.claimReading === "cards" ? { claimReading: "cards" } : {}), fired }, statementId);
         if (!d.ok) return { ok: false, reason: "not-poseable", detail: d.why };
         if (d.decision.intent !== intent) {
           return { ok: false, reason: "not-poseable", detail: `${statementId} is posed with intent ${d.decision.intent}, not ${intent}` };

@@ -1,5 +1,17 @@
-import { CARD_REVISION, type CardMoveFact, type CardReadingState, type EvidenceEntry, type Facts, type ThinkingEntry } from "@hazbot/contracts";
+import {
+  CARD_REVISION,
+  type CardMoveFact,
+  type CardReadingState,
+  type EvidenceEntry,
+  type Facts,
+  type FrameVariable,
+  type ThinkingEntry,
+} from "@hazbot/contracts";
 import { cardMoves } from "../../evidence/card-moves";
+import { bearingOf } from "../facts/thinking";
+import { starterFrame } from "../facts/starter-frame";
+
+export { STARTER_FRAME, starterFrame } from "../facts/starter-frame";
 
 // Plan 020, unit WF5 (docs/completion/020-WF5.md): the engine's per-card reading of a page's claim cards, the engine
 // option `claimReading: "cards"` (engine/index.ts EngineOptions), switched by `cards=1` (features/engine.ts CARDS_PARAM).
@@ -25,6 +37,48 @@ import { cardMoves } from "../../evidence/card-moves";
 //    moment, a companion's item, or another run of this page is not a return for R.
 // The old thinking box's versions (no claim id) on such a page are read as one card (claim null), by the old box's
 // rules: a later version is a return; a kept one ("I still think this") is never a revision.
+
+// Plan 020, unit WF7 (docs/completion/020-WF7.md; the review sheet docs/pedagogy/review/wildfire-starter-words-2026-12-11.md,
+// D-1..D-8 best guesses, approved by the owner on 2026-12-11: "build it", plan 020's last section): with the cards
+// reading, a card whose version was made with the starter (its `starter` ids, kept by "Make this a Claim" and "Still
+// investigating", dropped by any hand edit: evidence/claims.ts) is read as a FRAME, as the old box's framed sentence
+// was. A card written freely, or edited by hand, is free text, exactly as WF5 left it.
+//
+// The variable mapping (STARTER_FRAME, `starterFrame`) is engine/facts/starter-frame.ts.
+//
+// Row 5's frame reading for run R (CardReadingState.byRun[].notAbout): the cards that stood before R ended (WE-1's
+// "stood"), each read at its latest version written on this page before R ended. When EVERY one is a starter-made card
+// (claim id, mapped starter) and R bears on none of them (bearingOf over the runs up to R: R changed the card's
+// variable between its zones, or from the run before it; the spark's position between a top and a bottom spark in one
+// run, or any move of the sparks from the run before), the list of those cards; otherwise null. The old box's versions
+// (claim null) are never read as framed here: WF5's reading of them is kept.
+function notAboutRun(cards: CardReadingState["cards"], versions: readonly ThinkingEntry[], facts: Facts, runIndex: number): NonNullable<CardReadingState["byRun"][number]["notAbout"]> | null {
+  const run = facts.runs[runIndex]!;
+  const stood = cards.filter((c) => c.firstSeq < run.endedSeq);
+  if (stood.length === 0) return null;
+  const out: { claim: string; seq: number; variable: FrameVariable }[] = [];
+  for (const c of stood) {
+    if (c.claim === null) return null;
+    const v = versions.filter((t) => t.claim === c.claim && t.seq < run.endedSeq).at(-1);
+    const frame = v ? starterFrame(v.starter) : null;
+    if (!v || frame === null) return null;
+    if (bearingOf(frame, facts.runs.slice(0, runIndex + 1), v.seq)?.bears === true) return null;
+    out.push({ claim: c.claim, seq: v.seq, variable: frame.variable });
+  }
+  return out;
+}
+
+// Plan 020, WF7: the thinking the reasoning notes read (engine/state/reasoning.ts, "touched … in a framed idea"), with
+// each version of one of the page's own cards (WE-6) that was made with the starter given its frame, as the old box's
+// framed save carried one. Every other entry is as it was; with no starter-made version the list is the same entries.
+export function framedCards(thinking: readonly ThinkingEntry[], reading: CardReadingState): readonly ThinkingEntry[] {
+  const mine = new Set(reading.cards.map((c) => c.claim));
+  if (!thinking.some((t) => t.claim !== undefined && mine.has(t.claim) && t.frame === null && starterFrame(t.starter) !== null)) return thinking;
+  return thinking.map((t) => {
+    const frame = t.claim !== undefined && mine.has(t.claim) && t.frame === null ? starterFrame(t.starter) : null;
+    return frame === null ? t : { ...t, frame };
+  });
+}
 
 // The `think` versions the page's rows read: the page's own cards' versions written here, and the old box's versions.
 export function pageThinking(thinking: readonly ThinkingEntry[], reading: CardReadingState): ThinkingEntry[] {
@@ -62,7 +116,16 @@ export function cardReading(entries: readonly EvidenceEntry[], facts: Facts, pag
   cards.sort((a, b) => a.firstSeq - b.firstSeq);
   moves.sort((a, b) => a.seq - b.seq);
   const reading = { cards, moves };
-  return { ...reading, byRun: facts.runs.map((r) => ({ run: r.run, lookedAgain: lookedAgainAfter(reading, r), returned: returnedAfter(reading, r) })) };
+  // Plan 020, WF7: the versions of the page's cards written on this page (the frame reading reads them).
+  const versions = entries.filter((e): e is ThinkingEntry => here(e) && e.kind === "thinking" && e.box === "think" && typeof e.claim === "string");
+  return {
+    ...reading,
+    byRun: facts.runs.map((r, i) => {
+      const notAbout = notAboutRun(cards, versions, facts, i);
+      // `notAbout` only when present, so a page without starter-made cards reads byte for byte as WF5 left it.
+      return { run: r.run, lookedAgain: lookedAgainAfter(reading, r), returned: returnedAfter(reading, r), ...(notAbout ? { notAbout } : {}) };
+    }),
+  };
 }
 
 interface RunRef {
