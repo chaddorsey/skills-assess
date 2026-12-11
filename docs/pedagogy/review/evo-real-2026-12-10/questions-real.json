@@ -1,0 +1,226 @@
+{
+  "_about": "Plan 028, unit QD: the ten real central (\"discovery\") questions of Evolution Readiness, one per real activity, copied verbatim from the Teacher Edition item named in `locator` (te:E:<n>, a window shade whose bold line is the discovery question the teacher writes on the board). Shape follows docs/pedagogy/store/authored/questions-flood.json. `text` is never shortened; where it exceeds the reading bar (25 words, 118 characters) `studentForm` is a contiguous verbatim span of it (no rewording). Nothing here is approved. Page ids are the REAL page ids (docs/pedagogy/evolution-readiness/PAGES.md).",
+  "status": "PROPOSED",
+  "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+  "questions": [
+    {
+      "id": "CQ-E-a1",
+      "activity": "a1",
+      "text": "How are plants in deserts and forests alike and how are they different? What do they need to live? How does that relate to why they look different?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6313",
+      "pages": [
+        "a1p3",
+        "a1p4"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 28,
+        "chars": 147,
+        "passes": false
+      },
+      "studentForm": "What do they need to live?",
+      "studentFormWhy": "The activity's model pages (a1p3, a1p4) are about what the plants need: each Mystery Plant grows best in a box with a different amount of sunlight. Of the three sentences this is the one that names that need. Doubt: \"they\" has no antecedent when the sentence stands alone; the first sentence (\"How are plants in deserts and forests alike and how are they different?\") stands alone but is about deserts and forests, which the models never show.",
+      "studentFormReading": {
+        "words": 6,
+        "chars": 26,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a2",
+      "activity": "a2",
+      "text": "Do all plant and animal “babies” look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6136",
+      "pages": [
+        "a2p2",
+        "a2p7"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 32,
+        "chars": 195,
+        "passes": false
+      },
+      "studentForm": "Do all plant and animal “babies” look exactly like their parents?",
+      "studentFormWhy": "Model page a2p2 shows young plants that look like their parents (breed true) and a2p7 shows young plants that differ; this sentence is the question both pages answer. The other two sentences are about survival, which a2p7 touches but a2p2 does not.",
+      "studentFormReading": {
+        "words": 11,
+        "chars": 65,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a3",
+      "activity": "a3",
+      "text": "How would you describe variation? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6315",
+      "pages": [
+        "a3p2",
+        "a3p5"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 26,
+        "chars": 163,
+        "passes": false
+      },
+      "studentForm": "How might differences in the offspring be related to its chances of survival in the same environment?",
+      "studentFormWhy": "Model pages a3p2 (young plants differ in leaf size, some wilt) and a3p5 (the young survive in other parts of the field) are about differences among offspring and their survival; \"How would you describe variation?\" is a vocabulary question that no model page answers. Cut at the first question mark, so \"In a different environment?\" is left out.",
+      "studentFormReading": {
+        "words": 17,
+        "chars": 101,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a4",
+      "activity": "a4",
+      "text": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6137",
+      "pages": [
+        "a4p2",
+        "a4p3"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 22,
+        "chars": 131,
+        "passes": false
+      },
+      "studentForm": "How might differences in offspring be related to the offspring's chances of survival",
+      "studentFormWhy": "FRAGMENT: the real question is ONE sentence of 22 words and 131 characters (13 characters over the bar), so no whole sentence passes. This is the longest contiguous span, up to but not including \"when there is a big change in the environment?\", that passes; it is not a complete question and drops the real question's subject (a big change in the environment), which is what the model pages a4p2 and a4p3 are about. An owner choice is needed.",
+      "studentFormReading": {
+        "words": 13,
+        "chars": 84,
+        "passes": true
+      },
+      "studentFormIsFragment": true
+    },
+    {
+      "id": "CQ-E-a5",
+      "activity": "a5",
+      "text": "Do all plant and animal \"babies\" look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment? Are there ways that plants or animals can be different that you cannot easily see?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6317",
+      "pages": [
+        "a5p2",
+        "a5p4"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 47,
+        "chars": 278,
+        "passes": false
+      },
+      "studentForm": "Are there ways that plants or animals can be different that you cannot easily see?",
+      "studentFormWhy": "The unit-5 model pages (a5p2 roots in different water, a5p4 the field) are about the root difference that cannot be seen from the leaves; the other three sentences repeat activity 2's question.",
+      "studentFormReading": {
+        "words": 15,
+        "chars": 82,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a6",
+      "activity": "a6",
+      "text": "What is an ecosystem? What does \"competition for resources\" mean?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:5884",
+      "pages": [
+        "a6p2",
+        "a6p4"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 10,
+        "chars": 65,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a7",
+      "activity": "a7",
+      "text": "How does a change in the environment affect the different plants and animals living in that environment?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6319",
+      "pages": [
+        "a7p3",
+        "a7p5"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 17,
+        "chars": 104,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a8",
+      "activity": "a8",
+      "text": "What does \"natural selection\" mean? How can a population shift when the environment changes?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:5918",
+      "pages": [
+        "a8p4",
+        "a8p6"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 14,
+        "chars": 92,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a9",
+      "activity": "a9",
+      "text": "What adaptation helps the rabbits avoid being eaten by predators?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:6321",
+      "pages": [
+        "a9p4",
+        "a9p5"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 10,
+        "chars": 65,
+        "passes": true
+      }
+    },
+    {
+      "id": "CQ-E-a10",
+      "activity": "a10",
+      "text": "How can changes in an ecosystem cause plants and animals to evolve?",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/evolution-readiness/TEACHER-EDITION.md",
+      "locator": "te:E:5931",
+      "pages": [
+        "a10p5",
+        "a10p8",
+        "a10p9"
+      ],
+      "status": "proposed",
+      "reading": {
+        "words": 12,
+        "chars": 67,
+        "passes": true
+      },
+      "freePlayPage": "a10p9",
+      "openExplorationNote": "Activity 10 is the open exploration. Page a10p9 \"Your own experiment\" (model super-model-foxes-open) is the free-play page: the real page says \"Do you have your own questions about the Virtual Ecosystem? Think about what you would like to test. Play with the model and see what you learn!\" and has no question for the student to answer. a10p5 and a10p8 are the two guided experiments."
+    }
+  ]
+}
