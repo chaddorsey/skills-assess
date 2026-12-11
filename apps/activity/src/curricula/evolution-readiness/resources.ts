@@ -38,7 +38,7 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     // Real page A1P2. R1P2 comes just before R1P3, which is our a1p1 (RECONCILE.md: a1p1 same, a1p3 moved to R1P4); a1p2 has no real page and sits between them.
     pictures: [suggested("An openly licensed photo of a hosta in shade beside one of artemisia in sun (for example from Wikimedia Commons, CC BY or CC BY-SA, credit kept). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a1p1", "a1p2", "a1p3"] } }, { answer: { statements: ["ST-E-006", "ST-E-007"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a1p1", "a1p3"] } }, { answer: { statements: ["ST-E-006", "ST-E-007"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -115,7 +115,7 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     // Real page A4P1. R4P1 opens "Changes in the Environment": its next pages are R4P2 (our a3p1, moved there by RECONCILE.md) and R4P3 (our a4p1, the mountains); a4p2 is the mountains again with a chart.
     pictures: [suggested("An openly licensed photo of a desert or a mountain range, and one of a river in flood. Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a3p1", "a4p1", "a4p2"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a3p1", "a4p1"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -126,7 +126,7 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     // Real page A4P9. R4P9 closes the activity whose model page R4P3 is our a4p1; it is the real case of a place changing too fast.
     pictures: [suggested("A public-domain painting of the meteor impact (NASA has published such artwork). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a4p1", "a4p2"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
+    triggers: [{ runCompleted: { pages: ["a4p1"] } }, { answer: { statements: ["ST-E-021"], responses: WONDER } }],
     contradicts: [],
   },
   {
@@ -137,7 +137,7 @@ export const ER_RESOURCES: readonly ResourceOffer[] = [
     // Real page A4P8. R4P7 and R4P8 follow R4P3 (our a4p1): after the mountains split the field, the real unit names the middle plant as the common ancestor of two new plants, then gives elephants and manatees.
     pictures: [suggested("Openly licensed photos of an elephant's foot and a manatee's flipper with its nails (the real page pairs them). Not fetched.")],
     textOnlyBecause: TEXT_ONLY,
-    triggers: [{ runCompleted: { pages: ["a4p1", "a4p2"] } }],
+    triggers: [{ runCompleted: { pages: ["a4p1"] } }],
     contradicts: [],
   },
   {

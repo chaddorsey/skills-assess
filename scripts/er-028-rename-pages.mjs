@@ -144,6 +144,24 @@ export const EVO_FILE_GLOBS = Object.freeze([
   "packages/contracts/src/sims/evolution-readiness.ts",
   "fixtures/evolution-readiness/**",
   "scripts/er-curriculum-reconcile.test.mjs",
+  // Plan 028 INT2: evo files that did not exist on the tree RN ran on (they came with er-graph, er-fixes, er-nudges,
+  // er-dashboard, er-question-key, er-specs, er-cards, er-media merged into er-028).
+  "packages/sim-host/src/sims/evolution-readiness/**",
+  "apps/activity/src/engine/external/er-*.ts",
+  "apps/activity/src/features/evo-*.ts",
+  "apps/activity/src/reporting/dashboard/evo*.ts",
+  "apps/activity/e2e/qk-*.spec.ts",
+  "apps/activity/e2e/db-evo-*.spec.ts",
+  "apps/activity/e2e/er-*.json",
+]);
+// Plan 028 INT2: files inside the globs that already name REAL page ids (written from the real curriculum by units TE
+// and RC); converting them would corrupt them. Never rewritten, never checked.
+export const EVO_FILE_EXCLUDES = Object.freeze([
+  "docs/pedagogy/store/authored/glosses-evo.proposed-2026-12-10.json",
+  "docs/pedagogy/store/authored/lesson-evolution-readiness.proposed-2026-12-10.json",
+  "docs/sims/evolution-readiness/RECONCILE.md",
+  "docs/sims/evolution-readiness/TEACHER-EDITION.md",
+  "docs/sims/evolution-readiness/CURRICULUM-PATTERN.md",
 ]);
 // Files that mix curricula (or are generated from the evo files): NOT rewritten by regex; --list-mixed prints their evo lines.
 export const MIXED_FILES = Object.freeze([
@@ -173,7 +191,8 @@ function globToRe(g) {
 export function evoFiles(root = ROOT) {
   const all = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).split("\n").filter(Boolean);
   const res = EVO_FILE_GLOBS.map(globToRe);
-  return [...new Set(all)].filter((f) => res.some((r) => r.test(f)) && existsSync(path.join(root, f))).sort();
+  const ex = new Set(EVO_FILE_EXCLUDES);
+  return [...new Set(all)].filter((f) => res.some((r) => r.test(f)) && !ex.has(f) && existsSync(path.join(root, f))).sort();
 }
 
 // ---- text rewriting ------------------------------------------------------------------------------------------------
