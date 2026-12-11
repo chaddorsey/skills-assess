@@ -6,6 +6,7 @@
 // data `{model, date, season, running, counts: {<speciesName>: {total, by: {<trait>: {<value>: n}}}}, settings}`, the
 // traits being those that pick an image (`color`, `size`, `roots`, `root size`, `has flowers`, health band).
 //
+// (Plan 028 FS: the record now carries it, in the data of three student events; see `stateOfEntry` below.)
 // How a state reaches the record is plan 022 ER3's, and was NOT committed when this file was written (plan 023
 // section 6.4). So this is the ONE file that maps a record entry onto the fold's input (D6): when ER3 commits its record
 // shape, `stateOfEntry` changes here and nothing else does. Until then it reads (best guess EC7-1, docs/completion/
@@ -139,10 +140,22 @@ export function readErState(x: unknown): ErStateRead | null {
 // apps/activity/src` finds only this folder). So the record still holds no state entry, and this reads, in an entry's
 // `state` field: the hook's value (`{format, state, ...}`, read by `readErState` above), the bare K10 state, or the
 // whole `Reach` as sim-host returns it (its `value` when `ok`; null when not). EC7's tests pass unchanged.
+//
+// Plan 028, unit FS (closes BG27; was `if (e.kind === "student-event") return null;`): plan 025 (BG3, unit RP8) gave
+// the record its state. The shell's logger (shell/log.js `withState`) puts the run hook's `modelState()` in the DATA of
+// three student events, `ModelStarted`, `ModelStopped` (by the student or the model) and `ModelReset` (read on entry to
+// the library's reset, so it is the field BEFORE the reset): `{name, data: {..., state: <K10 state>}}`. A student event
+// of one of those names reads as its `data.state`; any other student event, and a `state` beside `data` on a student
+// event, reads as none. A reading with `date: null` (run.js `stateOf` with no environment) reads as none, as before.
+export const ER_STATE_EVENTS = ["ModelStarted", "ModelStopped", "ModelReset"] as const;
+
 export function stateOfEntry(entry: EvidenceEntry): ErStateRead | null {
   if (!isObject(entry)) return null;
   const e = entry as unknown as Record<string, unknown>;
-  if (e.kind === "student-event") return null;
+  if (e.kind === "student-event") {
+    if (!(ER_STATE_EVENTS as readonly unknown[]).includes(e.name) || !isObject(e.data)) return null;
+    return readErState(e.data.state);
+  }
   if (!("state" in e)) return null;
   const s = e.state;
   if (isObject(s) && typeof s.ok === "boolean" && s.model === undefined) return s.ok === true ? readErState(s.value) : null;

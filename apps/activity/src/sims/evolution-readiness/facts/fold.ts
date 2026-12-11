@@ -12,7 +12,8 @@
 //    press and no run);
 //  - the verdicts: every `MessageShown.text` on the page read by the table of the model's own strings (./verdicts.ts),
 //    each tied to the run open or last closed on the page when it was shown.
-// Layer 2, from the model's state (./state-read.ts; live once plan 022 ER3 records state): each state on the page,
+// Layer 2, from the model's state (./state-read.ts; live since plan 028 FS: the readings plan 025 puts in the data of
+//    ModelStarted, ModelStopped and ModelReset): each state on the page,
 //    tied to the latest run started before it unless a load or reset came between; a closed run's `atEnd` is its last
 //    state.
 // Seen-enough moments (./seen-enough.ts): for each rule that applies to the page's model, the first point in the record
@@ -94,8 +95,10 @@ export function deriveErFacts(entries: readonly EvidenceEntry[], page: string): 
   // The seqs on the page at which the model's field starts afresh (a load or a reset).
   const fresh = events.filter((e) => e.name === "ModelLoaded" || e.name === "ModelReset").map((e) => e.seq);
 
-  // The run open or last closed on the page at `seq` (started before it), or null.
-  const runAt = (seq: number): ErRunSpan | null => spans.filter((r) => r.startedSeq < seq).at(-1) ?? null;
+  // The run open or last closed on the page at `seq` (started at or before it), or null.
+  // Plan 028 FS (was `r.startedSeq < seq`): the opening `ModelStarted` now carries a reading (plan 025 BG3), and it is
+  // the run's own, not the previous run's. No other entry shares a run's `startedSeq`, so verdicts are unchanged.
+  const runAt = (seq: number): ErRunSpan | null => spans.filter((r) => r.startedSeq <= seq).at(-1) ?? null;
 
   const verdicts: ErVerdictAt[] = events
     .filter((e) => e.name === "MessageShown")
@@ -126,7 +129,9 @@ export function deriveErFacts(entries: readonly EvidenceEntry[], page: string): 
       settings: readSettings(stretch),
       verdicts: verdicts.filter((v) => v.run === r.run),
       states: mine,
-      atEnd: closed ? (mine.at(-1)?.state ?? null) : null,
+      // Plan 028 FS (was `mine.at(-1)`): the reading of the act that closed the run (its stop or reset event's
+      // `data.state`) when it has one; otherwise, as before, the run's last state (the synthetic `er-state` entries).
+      atEnd: closed ? ((mine.find((s) => s.seq === r.endedSeq) ?? mine.at(-1))?.state ?? null) : null,
     };
   });
 
