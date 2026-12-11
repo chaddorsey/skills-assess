@@ -176,6 +176,18 @@ describe("the owner's wording, fixed", () => {
     }
   });
 
+  // Plan 028, unit MEDIA (docs/completion/028-MEDIA.md): the four clips the owner approved (DL-OPV-1, 3, 5, 7), in
+  // shot order, each licence as read on its Commons page on 2026-12-11 UTC (apps/activity/public/opening/SOURCES.md).
+  it("the evo credits name the four approved clips in shot order, with a deed for each Creative Commons licence", () => {
+    expect(EVO_OPENING.credits.map((c) => [c.title, c.licence, c.licenceUrl])).toEqual([
+      ["Grand Canyon National Park: B-roll Video - Cactus Flowers & Pollinators", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"],
+      ["Rock Ptarmigans Iceland Snaefellsnes 2012", "Public domain", null],
+      ["Mountain Moment: Call of the Pika", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
+      ["Bumblebee on flowers", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+    ]);
+    for (const c of EVO_OPENING.credits) expect(c.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  });
+
   it("no opening string holds a word design rule 4 forbids", () => {
     const strings = [...Object.values(OPENINGS).flatMap((c: OpeningContent) => [...c.clip.captions, ...c.questions.map((x) => x.text), ...c.credits.flatMap((x) => [x.title, x.author, x.licence])]), ...Object.values(OPENING_WORDS)];
     for (const s of strings) for (const w of FORBIDDEN) expect(s.toLowerCase(), s).not.toContain(w);
