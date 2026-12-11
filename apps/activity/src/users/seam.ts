@@ -54,6 +54,20 @@ export interface OpenUser {
   // Plan 029 DU2: how this user's changes are being sent to the shared place (users/shared.ts). Absent on the local
   // backing.
   readonly sync?: SharedSync;
+  // Plan 029 DU2b (DU-D12): present when this user is open in VIEW mode (users/overlay.ts): the page reads the user as
+  // loaded, and every write goes to memory only and is gone at reload. Nothing is sent, nothing is queued, and the
+  // browser's working copy is not touched. Absent: the user is live.
+  readonly view?: ViewState;
+}
+
+// Plan 029 DU2b: a user open in view mode.
+export interface ViewState {
+  // False when the user could not be loaded (no answer from the shared place): the view is empty.
+  readonly loaded: boolean;
+  // Whether the viewer did something beyond what a page load writes by itself (an entry of a kind other than
+  // what a page load writes, users/overlay.ts LOAD_KINDS, or a content piece put or removed). "Continue as this user"
+  // asks first then.
+  changed(): boolean;
 }
 
 // Plan 029 DU2 (docs/completion/029-DU2.md, "Sync and conflict"): the state of sending one user's changes.
@@ -94,7 +108,10 @@ export interface UserStore {
   // created, empty (DU-D4: "creating it locally if unknown").
   // Plan 029 DU2: `create` false (a link or a typed id this browser has never used) leaves an id the shared backing
   // does not know uncreated (its sync state "unknown"); the local backing always creates.
-  open(id: UserId, opts?: { readonly create?: boolean }): Promise<OpenUser>;
+  // Plan 029 DU2b (DU-D12): `view` true opens it in VIEW mode (OpenUser.view) when the backing has the user; the
+  // local backing ignores it (its users are this browser's own). A shared user the server does not know opens as
+  // DU2 made it (state "unknown"); there is nothing to view.
+  open(id: UserId, opts?: { readonly create?: boolean; readonly view?: boolean }): Promise<OpenUser>;
   // Empties the user and keeps its id (DU-D9); the old state is kept under a backup `<id>.<n>` (at most a few).
   reset(id: UserId): Promise<{ readonly backup: number }>;
   // Where the user was last (null when unknown); `remember` sets it.
