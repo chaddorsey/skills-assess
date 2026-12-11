@@ -235,20 +235,22 @@ describe("R2: the module pictures, internal testing only (pictures=1)", () => {
     expect(app.querySelector("img, video")).toBeNull();
   });
 
-  it("with pictures=1 a card has a thumbnail and its view the pictures after its words, each alt=\"\" and marked; the words are unchanged", async () => {
+  // Named edit (plan 019, the owner's answer on AM2, 2026-12-11: no thumbnail in the tray; a tray item is its words only). Was: "a card has a thumbnail".
+  it("with pictures=1 a card's tray item is its words only, and its view has the pictures after its words, each alt=\"\" and marked; the words are unchanged", async () => {
     const m = mountWildfire("a2p3", "?resources=1&pictures=1");
     m.run();
     await m.h.idle();
     const item = app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement;
     expect(item.textContent).toBe("The Fire Triangle");
-    const thumb = item.querySelector("img")!;
-    expect(thumb.getAttribute("src")).toBe(`${RESOURCE_MEDIA_BASE}wildfire/FireTriangle.png`);
-    expect(thumb.getAttribute("alt")).toBe("");
-    // Plan 019, unit AM1 (named edit): "cleared", and no internal-test-only mark. Was: "not-established" and "".
-    expect(thumb.dataset.licence).toBe("cleared");
-    expect(thumb.dataset.internalTestOnly).toBeUndefined();
+    expect(item.querySelector("img, video")).toBeNull();
     item.click();
     const view = app.querySelector('[data-testid="resource-view"]')!;
+    // Plan 019, unit AM1 (named edit): "cleared", and no internal-test-only mark. Was: "not-established" and "". Read on
+    // the view's picture now that the tray has none.
+    const pic = view.querySelector<HTMLElement>('[data-testid="resource-view-picture"]')!;
+    expect(pic.getAttribute("alt")).toBe("");
+    expect(pic.dataset.licence).toBe("cleared");
+    expect(pic.dataset.internalTestOnly).toBeUndefined();
     const body = view.querySelector(".resource-view-body")!;
     expect([...body.children].map((el) => el.tagName)).toEqual(["H2", "P", "DIV"]);
     expect([...view.querySelectorAll('[data-testid="resource-view-picture"]')].map((i) => i.getAttribute("src"))).toEqual([`${RESOURCE_MEDIA_BASE}wildfire/FireTriangle.png`]);
@@ -259,7 +261,7 @@ describe("R2: the module pictures, internal testing only (pictures=1)", () => {
     m.run();
     await m.h.idle();
     const item = app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement;
-    item.querySelector("img")!.dispatchEvent(new Event("error"));
+    // Named edit (plan 019, the owner's answer on AM2, 2026-12-11: no thumbnail in the tray; a tray item is its words only).
     expect(item.querySelector("img")).toBeNull();
     expect(item.textContent).toBe("The Fire Triangle");
     item.click();

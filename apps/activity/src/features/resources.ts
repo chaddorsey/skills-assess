@@ -672,10 +672,10 @@ export function mountResources(
     b.dataset.row = title.row;
     if (title.draft) b.dataset.wording = "draft";
     b.textContent = textOf(title);
-    // R2: a thumbnail, the card's first picture (pictures=1 only; never a video), after the title's text. AM1: a card's
-    // only; the note's tray item stays its words.
-    const thumb = o.kind === "card" ? mediaOf(o).find((m) => m.kind === "picture") : undefined;
-    if (thumb !== undefined) b.appendChild(mediaEl(thumb, true));
+    // No thumbnail in the tray (the owner, 2026-12-11, verbatim: "the About this model cards should only show the image
+    // when opened -- otherwise they should be the same text chip as before so they're not distracting"; plan 019, the
+    // owner's answer on AM2). A tray item is its words only, for a card and for the note; the pictures are in the opened
+    // view. Was (R2, AM1): a card's first picture as a thumbnail after its title.
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
     // The ONE place the larger view is opened: the student's click on the item.

@@ -1178,3 +1178,12 @@ The owner, verbatim: "Also, the About this model modals can be smaller but they 
   - The orchestrator's first candidates are the module pictures already held and unused: `Elkader10yr.png` and `Elkader500yr.png` in `~/hazbot-data/flood-media`, the 10-year and 500-year flood maps.
   - Unit AM2 chooses, and lists its choice and its alt text for the owner.
 - **Unit AM2.**
+
+## The owner's answer on AM2 (2026-12-11, verbatim)
+
+> Great. But the About this model cards should only show the image when opened -- otherwise they should be the same
+> text chip as before so they're not distracting.
+
+- **A tray item is its words only**, for every card and for the note. The pictures show only in the opened view.
+- **What was there.** The note's tray item already had no picture. The cards' tray items had a thumbnail (R2), which became visible by default when AM1 put `pictures=1` in the profiles. The orchestrator reads "the About this model cards" as the cards in that tray, since those are what changed from "the same text chip as before".
+- **Built by the orchestrator:** `features/resources.ts`, with named edits in three unit test files and one spec.
