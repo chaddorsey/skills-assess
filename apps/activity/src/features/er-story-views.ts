@@ -289,7 +289,7 @@ export function erStoryViews(input: StoryViewsInput): ReturnType<StoryViewsProvi
   // Plan 028, unit SB2 (the owner's round-3 SB-all-graphs-one = "only-with-two-or-more-charts"; docs/completion/
   // 028-SB2.md): "All graphs" only when the run has two or more charts (the dam pages), so a one-chart page has no
   // near-duplicate in the picker. Was `graphs.length > 0`.
-  if (graphs.length >= 2 && allLabel !== "") views.push(multiView("graph:all", allLabel, graphs));
+  if (graphs.length >= 2 && allLabel !== "") views.push(multiView("graph:all", allLabel, graphs, "stack"));
   const end = pictures.end;
   if (end) {
     const label = word("W-SB-view-model");

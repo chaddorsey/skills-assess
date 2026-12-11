@@ -53,7 +53,7 @@ export const isWeighed = (sim: DashboardSim): boolean => WEIGHED_SIMS.includes(s
 // Plan 028, unit SB: no longer given by `offerFor` (every Evolution Readiness page now has an offer). Kept, with its
 // words, for the first version's record (docs/completion/028-DB.md) and the tests that name it.
 export const ER_NOT_WEIGHED =
-  "Evolution Readiness is not weighed yet: six shared reporting descriptors are registered for it (packages/reporting descriptors.ts `sims`), but no activity offer is built for it, so the rules weigh none of its items";
+  "Evolution Readiness is not weighed yet: shared reporting descriptors are registered for it (six in round 2, 27 more in round 3) (packages/reporting descriptors.ts `sims`), but no activity offer is built for it, so the rules weigh none of its items";
 // Plan 028, unit SB (the owner's DB-1 = "Not yet: bring me a list"): an Evolution Readiness item is weighed only when its
 // descriptor names Evolution Readiness in `sims` (the six of DB-2), or is a recorded or draft descriptor (which bear on
 // no level). Any other item the shared helpers make for it (a run pair, an opening answer, ...) is shown and NOT
