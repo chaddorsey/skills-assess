@@ -44,6 +44,11 @@ A student on that card can go on: "I haven't seen this happen" (or a run) record
 CG2, a best guess entered under plan 020's standing instruction ("Work proceeds on the best guess. The owner's later
 answers win"). If the owner declines CG-11, ST-F-013 goes back to no record and the old spec flow would work again.
 
+> **Update, 2026-12-11 (plan 020 unit CG3, `docs/completion/020-CG3.md`).** The owner approved CG-11, verbatim
+> "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's
+> notebook (2026-12-11, verbatim)"). ST-F-013 stays a claim record, so the spec's current form (the agree given on
+> ST-F-007) is final; the old flow does not return. The sentence above is kept as written then.
+
 ## What changed
 
 Only `apps/activity/e2e/flood-resources.spec.ts`, test 1, named "Unit FRX" in the spec: after the risk signs on

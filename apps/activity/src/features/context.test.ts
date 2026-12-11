@@ -137,16 +137,20 @@ describe("the member and its generated words", () => {
   // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "find a picture for the risk word"; unit
   // AM2): one row added, W-CX-risk-word-alt, the DRAFT alt text of the risk-word resource card's picture (not a slide).
   // Was: "has 74 rows (..., 22 alt texts), approved but one withdrawn ...", lengths 74 and 22.
-  it("has 75 rows (titles, sentences, controls, 23 alt texts: AM2's for the risk-word card), approved but one withdrawn and AM2's one draft; the questions are CQ1's", () => {
+  // Named edit (CG3, plan 020, the owner's "1-4 are okay"): title was "... approved but one withdrawn and AM2's one
+  // draft; ...".
+  it("has 75 rows (titles, sentences, controls, 23 alt texts: AM2's for the risk-word card), approved but one withdrawn; the questions are CQ1's", () => {
     expect(FLOOD_CONTEXT_WORDS).toHaveLength(75);
     expect(FLOOD_CONTEXT_WORDS.filter((r) => r.id.endsWith("-alt"))).toHaveLength(23);
     expect(words("W-CX-a3p4-3-body").text).toBe("The colours show what covers the ground. Green is rural, like farms and fields. Yellow is suburban, and orange is urban, the city.");
     // Named edit (CX2): was every((r) => r.status === "draft").
     // Named edit (AP2): was also ["W-CX-a2p1-4-alt", "draft"].
     // Named edit (AM2): + ["W-CX-risk-word-alt", "draft"].
+    // Named edit (plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11,
+    // verbatim)": "1-4 are okay", item 1 the risk-word picture's alt text; unit CG3): W-CX-risk-word-alt is approved, so
+    // it leaves this list. Was: [["W-CX-open-3-title", "withdrawn"], ["W-CX-risk-word-alt", "draft"]].
     expect(FLOOD_CONTEXT_WORDS.filter((r) => r.status !== "approved").map((r) => [r.id, r.status])).toEqual([
       ["W-CX-open-3-title", "withdrawn"],
-      ["W-CX-risk-word-alt", "draft"],
     ]);
     // a2p1-2 shows a2p1-1's picture, so its alt text is a2p1-1's (the owner, 2026-12-09).
     expect(words("W-CX-a2p1-2-alt").text).toBe(words("W-CX-a2p1-1-alt").text);

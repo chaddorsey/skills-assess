@@ -11,6 +11,13 @@ entry, claim kind, named place, triad entry or page row was written. Each item e
 > `needs` text). **The Owner lines below are still blank: the owner has not answered.** CG-05 was not built (it needs
 > wording). Everything else on the sheet is unchanged.
 
+> **The owner's answers, 2026-12-11 (recorded by plan 020 unit CG3, `docs/completion/020-CG3.md`).** Verbatim:
+> "approve the five claim-gaps items; leave CG-05 unreachable" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). The owner answered **CG-01, CG-02, CG-04,
+> CG-11 and CG-12** (approved as CG2 built them) and **CG-05** (left unreachable: no suggested third run); their Owner
+> lines below are filled. The owner was not asked about CG-03, CG-06 to CG-10, CG-13 to CG-17 or finding 4.1: their
+> Owner lines stay blank, and those items stand as the sheet's own verdicts (most are "stays unreachable", needing no
+> decision). Finding 4.1, which CG2 entered on its best guess, stays a best guess.
+
 - **Written by:** the CG1 drafting agent (Claude Opus 5.5), 2026-12-09.
 - **Where:** worktree `/Users/chaddorsey/.hazbot-worktrees/cg1`, branch `cg1`, cut from `flood-engine` at `9826b09`.
 - **Governing doc:** `docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md`, section "Waves for
@@ -263,7 +270,7 @@ statements, this is the only one a single present run can show.
 
 **Best guess:** approve as drafted (kind `mechanism`, the holds above, the new place `route-8`).
 
-**Owner:** ____
+**Owner:** approved, 2026-12-11. The owner, verbatim: "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). Approved as unit CG2 built it (`docs/completion/020-CG2.md`); recorded by unit CG3.
 
 ---
 
@@ -311,7 +318,7 @@ statements, this is the only one a single present run can show.
 
 **Best guess:** approve together with CG-01. If CG-01 is declined, this item falls with it.
 
-**Owner:** ____
+**Owner:** approved, 2026-12-11. The owner, verbatim: "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). Approved as unit CG2 built it (`docs/completion/020-CG2.md`); recorded by unit CG3.
 
 ---
 
@@ -393,7 +400,7 @@ statements, this is the only one a single present run can show.
 
 **Best guess:** approve, with `effect` and `seeCounterpart` ST-F-014 on both pages.
 
-**Owner:** ____
+**Owner:** approved, 2026-12-11. The owner, verbatim: "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). Approved as unit CG2 built it (`docs/completion/020-CG2.md`); recorded by unit CG3.
 
 ---
 
@@ -422,7 +429,7 @@ can still reveal it".
 
 **Best guess:** c1, and draft its words in F1 or a wording sheet. The reveal entry is unchanged.
 
-**Owner:** ____
+**Owner:** leave unreachable. The owner, 2026-12-11, verbatim: "leave CG-05 unreachable" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). ST-F-026 stays unreachable on a5p2; option c1 (the suggested third run) is not built.
 
 ---
 
@@ -602,7 +609,7 @@ factors decide risk together) if the owner prefers."
 
 **Best guess:** approve, kind `interaction`.
 
-**Owner:** ____
+**Owner:** approved, 2026-12-11. The owner, verbatim: "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). Approved as unit CG2 built it (`docs/completion/020-CG2.md`); recorded by unit CG3.
 
 ---
 
@@ -629,7 +636,7 @@ factors decide risk together) if the owner prefers."
 
 **Best guess:** approve together with CG-11. If CG-11 is declined, this item falls with it.
 
-**Owner:** ____
+**Owner:** approved, 2026-12-11. The owner, verbatim: "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"). Approved as unit CG2 built it (`docs/completion/020-CG2.md`); recorded by unit CG3.
 
 ---
 
