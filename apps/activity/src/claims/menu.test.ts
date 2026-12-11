@@ -224,7 +224,14 @@ describe("the approved experience mapping, read by the menu", () => {
     ]);
   });
   it("flood a4p5, TR-F-05: the graph was never opened and no run has a time course, so both names are not observed", () => {
-    const t = withFacts("flood-facts-synthetic-a4p5-levee-mid-run", "flooding-model", "ST-F-009").triads.find((x) => x.triad === "TR-F-05")!;
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was `withFacts(...)`. The fixture's runs
+    // are all 3-day storms; with no hold each completed run is a produced piece of ST-F-009 (and of ST-F-032, TR-F-05's
+    // other served claim), so both are evidenced and out of reach, and the plain menu throws. Asked with `atMoment`
+    // (menu.ts: it skips only the within-reach assertion; this record has no time course, so no real moment: the option
+    // is used only to keep the experience fits under test), same entries, same facts, same expected rows.
+    const entries = fixture("flood-facts-synthetic-a4p5-levee-mid-run").entries();
+    const sim = "flooding-model" as const;
+    const t = deriveTransitionMenu(mapOf(sim), pathsOf(sim), reachOf(sim, entries), "ST-F-009", { experiences: deriveExperiences(entries, mapOf(sim))!, atMoment: true }).triads.find((x) => x.triad === "TR-F-05")!;
     expect([t.holdsExperiences, t.notYetExperiences, t.experiencesNotEvaluated]).toEqual([
       [{ name: "read-the-graph", targets: ["EXP-F-opened-graph"], status: "not-observed" }],
       [{ name: "saw-flood-continue-after-rain", targets: ["EXP-F-saw-flood-after-rain"], status: "not-observed" }],

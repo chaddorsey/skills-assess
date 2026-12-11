@@ -74,6 +74,25 @@
             "by": "plan 029 round 2 (the build), applying the owner's second direction",
             "reason": "Approved by the owner on the round-2 review page (IF-3 \"approved with its section\"), then put out of scope by the owner's own second direction (\"the intro triad concept is something we want to fade after a few pages -- it should return to our prior paradigm after the first couple pages\"): a3p4 is the fourth model page of flood's page order (FLOOD_PAGE_ORDER), past the intro scope of the first two (round 2 Part 3). Also not achievable on a3p4 (IT13): no one run settles all three (ST-F-033 and ST-F-017 through it hold a long storm at high water, ST-F-032 a short storm). Withdrawn under the second direction; the owner may restore it only with a wider scope and a recipe change."
           }
+        },
+        {
+          "id": "IF-4",
+          "activity": "a1",
+          "signs": [
+            "ST-F-002",
+            "ST-F-009",
+            "ST-F-032"
+          ],
+          "status": "PROPOSED",
+          "mechanism": {
+            "ST-F-009": {
+              "rule": "refutable",
+              "refutedBy": "ST-F-009",
+              "run": "the run a1p7 tells the student to make (heavy rain, a Long storm, medium water level, the past map): the Graph tab's flooded-acres line is still above zero after the time display stops showing rain (measured on a1p7: 1,359.8 acres at hour 96, when the rain stops, and above 1 acre until hour 141; docs/completion/011-F6-data/run1-series.json)"
+            }
+          },
+          "why": "Plan 029 round 3 (the owner's R2-Q1, 2026-12-11: \"lift\" the short-storm condition and \"propose this row\"; docs/completion/029-R3.md): flood's first page, the search's one achievable row once G3's short-storm hold on ST-F-009 and ST-F-032 was lifted. Two false signs and one true: ST-F-002 is discounted on the map at the peak (water covers many places along the river), ST-F-009 is discounted and ST-F-032 supported by the flooded-acres line after the rain stops, all on the ONE run a1p7 tells the student to make. Every sign is a one-run, within-run read with no setting change.",
+          "flag": "Two of three signs are false (F / F / T); the true sign, ST-F-032, is the one a saved page run supports, so the save nudge (true signs only) has a sign to count. ST-F-009 and ST-F-032 are rivals read from the same line, so one look at the graph settles both."
         }
       ],
       "surfaces": {

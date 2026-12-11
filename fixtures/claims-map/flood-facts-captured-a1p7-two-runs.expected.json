@@ -322,7 +322,34 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [],
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a1p7",
+                "run": 1,
+                "startedSeq": 7,
+                "endedSeq": 8,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a1p7",
+                "run": 2,
+                "startedSeq": 13,
+                "endedSeq": 15,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
           "limits": []
         },
         "consulted": {
@@ -1026,7 +1053,34 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [],
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a1p7",
+                "run": 1,
+                "startedSeq": 7,
+                "endedSeq": 8,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a1p7",
+                "run": 2,
+                "startedSeq": 13,
+                "endedSeq": 15,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
           "limits": []
         },
         "consulted": {

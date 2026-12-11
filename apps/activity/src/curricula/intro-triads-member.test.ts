@@ -19,12 +19,14 @@ describe("plan 029 U1: K18 introTriads, a curriculum member", () => {
   // Plan 029, unit U11 (named edit of this unit's own test; was: absent on every curriculum, INTRO_TRIADS empty): flood's
   // curriculum holds the member. Plan 029 round 2 (named edit; was: its rows IF-1, IF-2, IF-3, all PROPOSED): the three
   // are WITHDRAWN in the authored file (docs/completion/029-R2.md), so the generated table, and flood's member, are empty.
-  it("is absent on every curriculum but flood's, whose member is present and, after round 2's withdrawals, empty", () => {
+  // Plan 029 round 3 (named edit; was: empty): the owner's R2-Q1 ("lift ... propose this row") gives IF-4, PROPOSED
+  // (docs/completion/029-R3.md Q1).
+  it("is absent on every curriculum but flood's, whose member is present and holds round 3's IF-4 (PROPOSED)", () => {
     const present = CURRICULA.filter((c) => curriculumParts(c)!.introTriads !== null).map((c) => c.id);
     expect(present).toEqual(["geo-flood-678"]);
     const flood = CURRICULA.find((c) => c.id === "geo-flood-678")!;
-    expect(flood.introTriads!.map((r) => r.id)).toEqual([]);
-    expect(INTRO_TRIADS).toEqual([]);
+    expect(flood.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-4", "PROPOSED", ["a1p7"]]]);
+    expect(INTRO_TRIADS.map((r) => r.id)).toEqual(["IF-4"]);
   });
 
   it("every simulation's curriculum lists it as absent but flood's", () => {

@@ -321,6 +321,30 @@
         ]
       },
       {
+        "claim": "ST-F-009",
+        "condition": "C",
+        "startedSeq": 8,
+        "run": 1,
+        "seq": 12,
+        "courseSeq": 13,
+        "hour": 72,
+        "how": "natural end",
+        "staleHours": null,
+        "with": []
+      },
+      {
+        "claim": "ST-F-032",
+        "condition": "C",
+        "startedSeq": 8,
+        "run": 1,
+        "seq": 12,
+        "courseSeq": 13,
+        "hour": 72,
+        "how": "natural end",
+        "staleHours": null,
+        "with": []
+      },
+      {
         "claim": "ST-F-042",
         "condition": "C",
         "startedSeq": 8,

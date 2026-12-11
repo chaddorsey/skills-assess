@@ -51,10 +51,12 @@ describe("the runs' readings (the reveal record, through the seen-enough facts)"
   it("each cited run: its number, page, set-up as recorded, and the claims its moments name; a pair claim's moment counts for both runs", () => {
     const r = threeRuns();
     const got = cmmRunReadings(r.entries(), [{ kind: "run", run: 1 }, { kind: "run", run: 2 }, { kind: "run", run: 3 }, { kind: "run", run: 9 }]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): runs 1 and 3 (3-day storms) gain
+    // ST-F-009 and ST-F-032 (was without them): each floods after its rain stops, the same C moment as ST-F-042.
     expect(got.map((x) => [x.run, x.page, x.moments])).toEqual([
-      [1, "a2p1", ["ST-F-001", "ST-F-002", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-042"]],
+      [1, "a2p1", ["ST-F-001", "ST-F-002", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-009", "ST-F-032", "ST-F-042"]],
       [2, "a2p1", ["ST-F-005", "ST-F-008", "ST-F-009", "ST-F-032", "ST-F-042"]],
-      [3, "a2p1", ["ST-F-004", "ST-F-006", "ST-F-008", "ST-F-042"]],
+      [3, "a2p1", ["ST-F-004", "ST-F-006", "ST-F-008", "ST-F-009", "ST-F-032", "ST-F-042"]],
       [null, null, []],
     ]);
     expect(got[1]!.setup).toMatchObject({ rainIntensity: "heavy", stormDuration: 1 });
@@ -64,8 +66,9 @@ describe("the runs' readings (the reveal record, through the seen-enough facts)"
     const [one, two, three] = cmmRunReadings(threeRuns().entries(), [1, 2, 3].map((run) => ({ kind: "run" as const, run })));
     // ST-F-005 (storm length): the 3-day and the 1-day heavy runs, the pair that compares storm lengths.
     expect([one, two, three].map((x) => cmmRunShows("ST-F-005", x!))).toEqual([true, true, false]);
-    // ST-F-009 (floods stop with the rain): only the short storm.
-    expect([one, two, three].map((x) => cmmRunShows("ST-F-009", x!))).toEqual([false, true, false]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was [false, true, false] ("only the short
+    // storm"). ST-F-009 (floods stop with the rain): every run that floods after its rain stops, here all three.
+    expect([one, two, three].map((x) => cmmRunShows("ST-F-009", x!))).toEqual([true, true, true]);
     // ST-F-006 (rain amount): the heavy and the light 3-day runs.
     expect([one, two, three].map((x) => cmmRunShows("ST-F-006", x!))).toEqual([true, false, true]);
     // ST-F-002 has no reveal of its own (see-counterpart): its counterpart ST-F-001's moment counts.

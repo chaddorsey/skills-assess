@@ -24,12 +24,15 @@ const only = (errs, rule) => {
 
 // Plan 029 round 2 (named edit of this branch's own tests; was "U3: IF-1 passes (a1p7)" and "U3: IF-2, all three true,
 // passes (a3p4)"): under rule IT13 (achievable) neither passes any more, and both are WITHDRAWN in the authored file.
-test('round 2, IT13: IF-1 fails on a1p7, for its surface (no gauge on a1p7) and for having no one run (long vs short storm)', () => {
+// Plan 029 round 3 (named edit; docs/completion/029-R3.md Q1): with ST-F-032's short-storm hold lifted (the owner's
+// R2-Q1), IF-1 no longer fails for its run; it still fails IT13 for its surface (no gauge on a1p7). Was also asserted:
+// "no one run settles every sign: storm-length: ST-F-001 holds long, ST-F-002 holds long, ST-F-032 holds short".
+test('round 2, IT13: IF-1 fails on a1p7, for its surface (no gauge on a1p7); since round 3 not for its run', () => {
   const errs = checkIntroRows(F, [IF1], ctxF);
   assert.deepEqual(offeredPagesOf(IF1, ctxF), ['a1p7']);
   assert.deepEqual(pagesOf(IF1, ctxF), []);
   assert.ok(errs.some((e) => e.includes('IT13: not achievable on a1p7: ST-F-001\'s surface "gauge1" is not on a1p7')), errs.join('\n'));
-  assert.ok(errs.some((e) => e.includes('IT13: not achievable on a1p7: no one run settles every sign: storm-length: ST-F-001 holds long, ST-F-002 holds long, ST-F-032 holds short')), errs.join('\n'));
+  assert.ok(!errs.some((e) => e.includes('no one run settles every sign')), errs.join('\n'));
 });
 
 test('round 2, IT13: IF-2 (all true) fails on a3p4: no one run settles every sign', () => {
@@ -62,8 +65,10 @@ test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and
   assert.deepEqual(checkIntroRows(F, [{ ...w, withdrawn: { date: '2026-12-11', by: 'fixture', reason: 'fixture' } }], ctxF), []);
   assert.ok(checkIntroRows(F, [{ ...IF1, withdrawn: { date: '2026-12-11', by: 'x', reason: 'x' } }], ctxF).some((e) => e.includes('carries no withdrawn record')));
   const doc = JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
-  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN']]);
-  assert.deepEqual(introTableRows(doc), []);
+  // Plan 029 round 3 (named edit; was the three WITHDRAWN rows only, and an empty table): IF-4 (PROPOSED) is added; the
+  // withdrawn rows are still not generated, so the table holds IF-4 alone.
+  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'PROPOSED']]);
+  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-4']);
 });
 
 test('U3: IF-2 on a1, as B5 placed it, fails IT5 (ST-F-033 is offered only in part on a1p7)', () => {
@@ -114,20 +119,24 @@ test('U3: the authored file passes, and pedagogy-check exits 0 on HEAD data', ()
   execFileSync(process.execPath, ['scripts/pedagogy-check.mjs'], { cwd: ROOT, stdio: 'pipe' });
 });
 
-// Plan 029 round 2, Part 2 and Part 3: the nearest a1p7 row of the search (ST-F-002 / ST-F-009 / ST-F-032) passes the
-// WHOLE check if, and only if, G3's short-storm hold on ST-F-009 and ST-F-032 is lifted (a what-if context: the
-// authored reveal-flood.json is NOT changed; changing it is the owner's, owner question R2-Q1 in docs/completion/
-// 029-R2-rows.json). The same what-if pins IT14: with a scope of no page it is refused as past the scope.
-test('round 2, IT13 + IT14: the near row passes only under the what-if of no short-storm hold, and only in the intro scope', () => {
+// Plan 029 round 3 (named edit; was "round 2, IT13 + IT14: the near row passes only under the what-if of no short-storm
+// hold, and only in the intro scope"): the owner's R2-Q1 lifted the hold in reveal-flood.json, so the what-if is now the
+// data. The near row passes the WHOLE check on HEAD data; the authored IF-4 is that row; restoring the old hold (a what-if
+// the other way) makes it fail IT13 again; IT14 still refuses it past the scope.
+test('round 3, IT13 + IT14: ST-F-002 / ST-F-009 / ST-F-032 (IF-4) passes on HEAD data at a1p7, only in the intro scope; the old hold would fail it', () => {
   const near = row('IF-9', 'a1', ['ST-F-002', 'ST-F-009', 'ST-F-032'], { mechanism: { 'ST-F-009': { rule: 'refutable', refutedBy: 'ST-F-009', run: 'fixture run' } } });
-  only(checkIntroRows(F, [near], ctxF), 'IT13');
+  assert.deepEqual(scopePagesOf(ctxF), ['a1p7', 'a2p1']);
+  assert.deepEqual(checkIntroRows(F, [near], ctxF), []);
+  assert.deepEqual(scopedPagesOf(near, ctxF), ['a1p7']);
+  assert.equal(recipeText(achievableOn(near.signs, 'a1p7', ctxF).recipe), 'rain-amount heavy, storm-length long, starting-water-level medium, time-period past, levees none');
+  const authored = JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
+  const if4 = authored.curricula[F].rows.find((r) => r.id === 'IF-4');
+  assert.equal(if4.status, 'PROPOSED');
+  assert.deepEqual(if4.signs, near.signs);
+  assert.deepEqual(checkIntroRows(F, [if4], ctxF), []);
   const reveal = new Map(ctxF.reveal);
-  for (const id of ['ST-F-009', 'ST-F-032']) reveal.set(id, { ...reveal.get(id), hold: [] });
-  const whatIf = { ...ctxF, reveal };
-  assert.deepEqual(scopePagesOf(whatIf), ['a1p7', 'a2p1']);
-  assert.deepEqual(checkIntroRows(F, [near], whatIf), []);
-  assert.deepEqual(scopedPagesOf(near, whatIf), ['a1p7']);
-  assert.equal(recipeText(achievableOn(near.signs, 'a1p7', whatIf).recipe), 'rain-amount heavy, storm-length long, starting-water-level medium, time-period past, levees none');
-  const errs = checkIntroRows(F, [near], { ...whatIf, scope: 0 });
+  for (const id of ['ST-F-009', 'ST-F-032']) reveal.set(id, { ...reveal.get(id), hold: [{ setting: 'storm-length', values: ['short'] }] });
+  only(checkIntroRows(F, [near], { ...ctxF, reveal }), 'IT13');
+  const errs = checkIntroRows(F, [near], { ...ctxF, scope: 0 });
   assert.ok(errs.some((e) => e.includes('IT14: posable only on a1p7, past the intro scope (the first 0 model pages: )')), errs.join('\n'));
 });

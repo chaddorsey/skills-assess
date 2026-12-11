@@ -102,7 +102,9 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "thinking-saved": 0,
       // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-11/12; docs/completion/020-CG2.md; was 9): + ST-F-012 and
       // ST-F-013 at run 1's natural end (its set-up is ST-F-013's within-run hold).
-      "seen-enough": 11,
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was 11; + ST-F-009 and
+      // ST-F-032 at C beside ST-F-042 on runs 1 (Medium), 2 and 4 (Long), each flooded after its rain stopped.
+      "seen-enough": 17,
       "run-cut": 3,
       "paused-past-peak": 1,
       "stance-given": 0,
@@ -116,8 +118,12 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "4 run-ended",
       // The natural end fires run-ended, then seen-enough on its time-course entry.
       // Unit CG2 (plan 020, 2026-12-09; was ST-F-042's line alone): ST-F-012 and ST-F-013 at E, hour 75.
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009 and ST-F-032 fire at C
+      // beside ST-F-042 here and at seqs 10 and 19 (Medium and Long storms, flooded after the rain stopped).
+      "5 seen-enough ST-F-009 C natural end started 3 run 1 hour 72 stale null with []",
       "5 seen-enough ST-F-012 E natural end started 3 run 1 hour 75 stale null with []",
       "5 seen-enough ST-F-013 E natural end started 3 run 1 hour 75 stale null with []",
+      "5 seen-enough ST-F-032 C natural end started 3 run 1 hour 72 stale null with []",
       "5 seen-enough ST-F-042 C natural end started 3 run 1 hour 72 stale null with []",
       "7 run-started",
       // Nothing was read of run 7 before its cut; the kept series (seq 10) then meets B, A and C.
@@ -125,6 +131,8 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "10 seen-enough ST-F-001 B cut started 7 run null hour 97 stale 10 with []",
       "10 seen-enough ST-F-002 B cut started 7 run null hour 97 stale 10 with []",
       "10 seen-enough ST-F-005 A cut started 7 run null hour 97 stale 10 with [3]",
+      "10 seen-enough ST-F-009 C cut started 7 run null hour 96 stale 10 with []",
+      "10 seen-enough ST-F-032 C cut started 7 run null hour 96 stale 10 with []",
       "10 seen-enough ST-F-042 C cut started 7 run null hour 96 stale 10 with []",
       "12 run-started",
       // Cut before the peak: no seen-enough follows.
@@ -133,6 +141,8 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "19 seen-enough ST-F-001 B pause started 17 run null hour 97 stale null with []",
       "19 seen-enough ST-F-002 B pause started 17 run null hour 97 stale null with []",
       "19 seen-enough ST-F-005 A pause started 17 run null hour 97 stale null with [3]",
+      "19 seen-enough ST-F-009 C pause started 17 run null hour 96 stale null with []",
+      "19 seen-enough ST-F-032 C pause started 17 run null hour 96 stale null with []",
       "19 seen-enough ST-F-042 C pause started 17 run null hour 96 stale null with []",
       "19 paused-past-peak pause 18 started 17 hour 101 [A,B,C,E,water-table-at-surface]",
       "20 page-left a2p1 runs 4 open 17 paused",
@@ -156,7 +166,9 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "map-layer-shown": 0,
       "levee-added": 0,
       "thinking-saved": 0,
-      "seen-enough": 2,
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was 2; + ST-F-009 and
+      // ST-F-032 at C beside ST-F-042 on the high-water run (Medium storm) at its natural end, hour 72.
+      "seen-enough": 4,
       "run-cut": 1,
       "paused-past-peak": 0,
       "stance-given": 0,
@@ -172,6 +184,9 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       // The pause at hour 50 is before the peak (hour 74): seen-enough for the water table, no paused-past-peak.
       "10 seen-enough ST-F-034 water-table-at-surface pause started 8 run null hour 39 stale null with [3]",
       "12 run-ended",
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009 and ST-F-032 at C beside ST-F-042 (Medium storm).
+      "13 seen-enough ST-F-009 C natural end started 8 run 1 hour 72 stale null with []",
+      "13 seen-enough ST-F-032 C natural end started 8 run 1 hour 72 stale null with []",
       "13 seen-enough ST-F-042 C natural end started 8 run 1 hour 72 stale null with []",
     ]);
   });

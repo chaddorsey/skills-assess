@@ -34,4 +34,6 @@ export interface IntroTriadRow {
   readonly truths: readonly boolean[];
 }
 
-export const INTRO_TRIADS: readonly IntroTriadRow[] = [];
+export const INTRO_TRIADS: readonly IntroTriadRow[] = [
+  { id: "IF-4", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [false, false, true] },
+];

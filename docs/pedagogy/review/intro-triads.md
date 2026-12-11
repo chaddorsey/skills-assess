@@ -6,8 +6,6 @@ Every row is PROPOSED, NOT APPROVED unless it says otherwise, and is posed only 
 
 ## geo-flood-678
 
-No row may be posed (every row is withdrawn, or there is none).
-
 ### IF-1 (activity a1) WITHDRAWN
 
 Signs: ST-F-001, ST-F-002, ST-F-032. Withdrawn 2026-12-11 by plan 029 round 2 (the build), applying the owner's second direction: Not achievable on a1p7 (rule IT13): ST-F-001 needs a gauge's cross-section to show land lower than the river, and a1p7 offers only the Maps and Graph tabs (apps/activity/src/sims/flooding-model/pages.json a1p7 tabs [maps,graph]; affordances-flood.json gauge1 pages exclude a1p7); and no one run settles all three: G3 holds ST-F-001 (and ST-F-002 through it) at a long storm, ST-F-032 at a short one (reveal-flood.json), and a1p7 tells the student to set a long storm. Withdrawn under the owner's second direction, 2026-12-10 about 23:55 EST (plan 029 "Owner's second direction"): IF-2 rejected, "The first statement doesn't work on Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity."; asked whether IF-1 was meant too: "Both if they can't be shown -- we want intro triads to be achievable."
@@ -25,3 +23,23 @@ Why it was proposed: Plan 029 B5 IF-2: three true signs (allowed by the owner's 
 Signs: ST-F-033, ST-F-017, ST-F-032. Withdrawn 2026-12-11 by plan 029 round 2 (the build), applying the owner's second direction: Approved by the owner on the round-2 review page (IF-3 "approved with its section"), then put out of scope by the owner's own second direction ("the intro triad concept is something we want to fade after a few pages -- it should return to our prior paradigm after the first couple pages"): a3p4 is the fourth model page of flood's page order (FLOOD_PAGE_ORDER), past the intro scope of the first two (round 2 Part 3). Also not achievable on a3p4 (IT13): no one run settles all three (ST-F-033 and ST-F-017 through it hold a long storm at high water, ST-F-032 a short storm). Withdrawn under the second direction; the owner may restore it only with a wider scope and a recipe change.
 
 Why it was proposed: Plan 029 B5 IF-3: roads cut off while buildings stay dry. ST-F-017 is ST-F-033's counterpart, read through its entry. Each sign is one run, within-run, no setting change.
+
+### IF-4 (activity a1; posed on a1p7) PROPOSED, NOT APPROVED
+
+Offered in full on: a1p7. Achievable (IT13) on: a1p7.
+
+- a1p7: the one run: rain-amount heavy, storm-length long, starting-water-level medium, time-period past, levees none.
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |
+|---|---|---|---|---|---|---|
+| 1 | ST-F-002 | Only one spot on the map will flood; the rest of the map stays dry. (its approved sign wording) | FALSE in the model | computable; sign unmeasured | map | read through its counterpart ST-F-001's entry; within-run, minimumRuns 1 ("One run that floods, read at several places."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level medium |
+| 2 | ST-F-009 | When the rain stops, the flood is over. | FALSE in the model | computable; sign unmeasured | graph + time-slider | within-run, minimumRuns 1 ("One run, read before and after the rain ends."); seen-enough condition C; no setting change from the page's defaults |
+| 3 | ST-F-032 | A flood can keep going after the rain stops. | TRUE in the model | computable; sign unmeasured | graph + time-slider | within-run, minimumRuns 1 ("One run, read before and after the rain ends."); seen-enough condition C; no setting change from the page's defaults |
+
+Why: Plan 029 round 3 (the owner's R2-Q1, 2026-12-11: "lift" the short-storm condition and "propose this row"; docs/completion/029-R3.md): flood's first page, the search's one achievable row once G3's short-storm hold on ST-F-009 and ST-F-032 was lifted. Two false signs and one true: ST-F-002 is discounted on the map at the peak (water covers many places along the river), ST-F-009 is discounted and ST-F-032 supported by the flooded-acres line after the rain stops, all on the ONE run a1p7 tells the student to make. Every sign is a one-run, within-run read with no setting change.
+
+Flag: Two of three signs are false (F / F / T); the true sign, ST-F-032, is the one a saved page run supports, so the save nudge (true signs only) has a sign to count. ST-F-009 and ST-F-032 are rivals read from the same line, so one look at the graph settles both.
+
+- Mechanism ST-F-009: refutable by ST-F-009: the run a1p7 tells the student to make (heavy rain, a Long storm, medium water level, the past map): the Graph tab's flooded-acres line is still above zero after the time display stops showing rain (measured on a1p7: 1,359.8 acres at hour 96, when the rain stops, and above 1 acre until hour 141; docs/completion/011-F6-data/run1-series.json).
+
+Check: IT1 to IT14 pass.

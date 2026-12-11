@@ -592,8 +592,180 @@
     {
       "id": "ST-F-009",
       "exposedDerivable": true,
-      "exposed": [],
-      "attended": [],
+      "exposed": [
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 1,
+              "startedSeq": 3,
+              "endedSeq": 5,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "natural end",
+          "startedSeq": 3,
+          "run": 1,
+          "seq": 5,
+          "courseSeq": 6,
+          "hour": 72,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "pause",
+          "startedSeq": 12,
+          "run": 2,
+          "seq": 13,
+          "courseSeq": 14,
+          "hour": 96,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 2,
+              "startedSeq": 12,
+              "endedSeq": 18,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "cut",
+          "startedSeq": 30,
+          "run": null,
+          "seq": 31,
+          "courseSeq": 33,
+          "hour": 96,
+          "staleHours": 10,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [
+        {
+          "exposed": {
+            "source": "seen-enough",
+            "page": "a2p1",
+            "condition": "C",
+            "how": "pause",
+            "startedSeq": 12,
+            "run": 2,
+            "seq": 13,
+            "courseSeq": 14,
+            "hour": 96,
+            "staleHours": null,
+            "with": [],
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        },
+        {
+          "exposed": {
+            "source": "produced",
+            "piece": {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 12,
+                "endedSeq": 18,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
       "attested": [],
       "mismatches": [],
       "statedNothingBehind": [
@@ -837,10 +1009,181 @@
     {
       "id": "ST-F-032",
       "exposedDerivable": true,
-      "exposed": [],
-      "attended": [],
-      "attested": [],
-      "mismatches": [
+      "exposed": [
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 1,
+              "startedSeq": 3,
+              "endedSeq": 5,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "natural end",
+          "startedSeq": 3,
+          "run": 1,
+          "seq": 5,
+          "courseSeq": 6,
+          "hour": 72,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "pause",
+          "startedSeq": 12,
+          "run": 2,
+          "seq": 13,
+          "courseSeq": 14,
+          "hour": 96,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 2,
+              "startedSeq": 12,
+              "endedSeq": 18,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "cut",
+          "startedSeq": 30,
+          "run": null,
+          "seq": 31,
+          "courseSeq": 33,
+          "hour": 96,
+          "staleHours": 10,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [
+        {
+          "exposed": {
+            "source": "seen-enough",
+            "page": "a2p1",
+            "condition": "C",
+            "how": "pause",
+            "startedSeq": 12,
+            "run": 2,
+            "seq": 13,
+            "courseSeq": 14,
+            "hour": 96,
+            "staleHours": null,
+            "with": [],
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        },
+        {
+          "exposed": {
+            "source": "produced",
+            "piece": {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 12,
+                "endedSeq": 18,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
+      "attested": [
         {
           "page": "a2p1",
           "seq": 26,
@@ -848,11 +1191,44 @@
           "response": "agree",
           "assistance": "prompted-content",
           "supportSeq": null,
-          "mismatch": "cited does not match exposed",
           "citedRun": 1,
-          "citedStartedSeq": 3
+          "citedStartedSeq": 3,
+          "exposed": [
+            {
+              "source": "produced",
+              "piece": {
+                "kind": "within-run",
+                "via": null,
+                "run": {
+                  "page": "a2p1",
+                  "run": 1,
+                  "startedSeq": 3,
+                  "endedSeq": 5,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                "tools": []
+              }
+            },
+            {
+              "source": "seen-enough",
+              "page": "a2p1",
+              "condition": "C",
+              "how": "natural end",
+              "startedSeq": 3,
+              "run": 1,
+              "seq": 5,
+              "courseSeq": 6,
+              "hour": 72,
+              "staleHours": null,
+              "with": [],
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
         }
       ],
+      "mismatches": [],
       "statedNothingBehind": []
     },
     {

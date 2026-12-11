@@ -1,0 +1,139 @@
+=== fixtures/claims-map/claims-flood-synthetic.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [{"kind": "within-run", "via": null, "run": {"page": "a5p4", "run": 3, "startedSeq": 24, "endedSeq": 25, "assistance": "unaided", "supportSeq": null}, -> [{"kind": "within-run", "via": null, "run": {"page": "a3p4", "run": 1, "startedSeq": 5, "endedSeq": 6, "assistance": "unaided", "s
+/claims/claims[25]/produced/pieces | CHANGED | [{"kind": "within-run", "via": null, "run": {"page": "a5p4", "run": 3, "startedSeq": 24, "endedSeq": 25, "assistance": "unaided", "supportSeq": null}, -> [{"kind": "within-run", "via": null, "run": {"page": "a3p4", "run": 1, "startedSeq": 5, "endedSeq": 6, "assistance": "unaided", "
+=== fixtures/claims-map/flood-facts-captured-a1p7-two-runs-with-series.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a1p7", "run": 1, "startedSeq": 7, "endedSeq": 8, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a1p7", "run": 1, "startedSeq": 7, "endedSeq": 8, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/flood-facts-captured-a1p7-two-runs.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a1p7", "run": 1, "startedSeq": 7, "endedSeq": 8, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a1p7", "run": 1, "startedSeq": 7, "endedSeq": 8, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/flood-facts-synthetic-a2p1-exact-repeat.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/flood-facts-synthetic-a2p1-more-rain-then-two-changes.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/flood-facts-synthetic-a2p6-prescribed-water-levels.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a2p6", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a2p6", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/flood-facts-synthetic-a4p5-levee-mid-run.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a4p5", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a4p5", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/flood-facts-synthetic-a5p2-unknown-days-open-run.expected.json
+2 differences
+/claims/claims[6]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a5p2", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+/claims/claims[25]/produced/pieces | CHANGED | [] -> [{"kind": "within-run", "via": null, "run": {"page": "a5p2", "run": 1, "startedSeq": 3, "endedSeq": 4, "assistance": "unaided", "supportSeq": null}, "
+=== fixtures/claims-map/reach/flood-facts-captured-a1p7-two-runs-with-series.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a1p7", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a1p7", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/reach/flood-facts-captured-a1p7-two-runs.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a1p7", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a1p7", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/reach/flood-facts-synthetic-a2p1-exact-repeat.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a2p1", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a2p1", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/reach/flood-facts-synthetic-a2p1-more-rain-then-two-changes.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a2p1", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a2p1", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/reach/flood-facts-synthetic-a2p6-prescribed-water-levels.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a2p6", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a2p6", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/reach/flood-facts-synthetic-a4p5-levee-mid-run.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a4p5", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a4p5", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/reach/flood-facts-synthetic-a5p2-unknown-days-open-run.expected.json
+9 differences
+/reach/withinReach | LIST | -['ST-F-009', 'ST-F-032'] +[]
+/reach/claims[6]/inReach | CHANGED | true -> false
+/reach/claims[6]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[6]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/reach/claims[25]/inReach | CHANGED | true -> false
+/reach/claims[25]/evidence/produced | CHANGED | "empty" -> "pieces"
+/reach/claims[25]/outOfReachBecause | CHANGED | [] -> [{"kind": "evidenced", "headings": ["produced"]}]
+/menus/ST-F-009 | REMOVED | {"sim": "flooding-model", "page": "a5p2", "claim": "ST-F-009", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "attend:hazbot", "rung": null, "feeds": [{"heading"
+/menus/ST-F-032 | REMOVED | {"sim": "flooding-model", "page": "a5p2", "claim": "ST-F-032", "interestSupplied": false, "order": "least-help-then-moves-table", "items": [{"move": "pose:triad", "rung": 6, "feeds": [{"heading": "sta
+=== fixtures/claims-map/snapshots/claims-flood-synthetic.claims.json
+2 differences
+/states[6]/produced/pieces | CHANGED | [{"kind": "within-run", "via": null, "run": {"page": "a5p4", "run": 3, "startedSeq": 24, "endedSeq": 25, "assistance": "unaided", "supportSeq": null}, -> [{"kind": "within-run", "via": null, "run": {"page": "a3p4", "run": 1, "startedSeq": 5, "endedSeq": 6, "assistance": "unaided", "supportS
+/states[25]/produced/pieces | CHANGED | [{"kind": "within-run", "via": null, "run": {"page": "a5p4", "run": 3, "startedSeq": 24, "endedSeq": 25, "assistance": "unaided", "supportSeq": null}, -> [{"kind": "within-run", "via": null, "run": {"page": "a3p4", "run": 1, "startedSeq": 5, "endedSeq": 6, "assistance": "unaided", "support
+=== fixtures/claims-map/tiers-a2p1.claim-tiers.json
+10 differences
+/claims[6]/exposed | CHANGED | [] -> [{"source": "produced", "piece": {"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 5, "assistance": "
+/claims[6]/attended | CHANGED | [] -> [{"exposed": {"source": "seen-enough", "page": "a2p1", "condition": "C", "how": "pause", "startedSeq": 12, "run": 2, "seq": 13, "courseSeq": 14, "hour
+/claims[6]/position/path | CHANGED | "P2" -> "P5"
+/claims[6]/position/position | CHANGED | "stated-nothing-behind" -> "P5"
+/claims[25]/exposed | CHANGED | [] -> [{"source": "produced", "piece": {"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 5, "assistance": "
+/claims[25]/attended | CHANGED | [] -> [{"exposed": {"source": "seen-enough", "page": "a2p1", "condition": "C", "how": "pause", "startedSeq": 12, "run": 2, "seq": 13, "courseSeq": 14, "hour
+/claims[25]/attested | CHANGED | [] -> [{"page": "a2p1", "seq": 26, "posedSeq": 25, "response": "agree", "assistance": "prompted-content", "supportSeq": null, "citedRun": 1, "citedStartedSe
+/claims[25]/mismatches | CHANGED | [{"page": "a2p1", "seq": 26, "posedSeq": 25, "response": "agree", "assistance": "prompted-content", "supportSeq": null, "mismatch": "cited does not ma -> []
+/claims[25]/position/path | CHANGED | "P2" -> "P6"
+/claims[25]/position/position | CHANGED | "stated-nothing-behind" -> "P6"
+=== fixtures/claims-map/tiers-a2p1.expected.json
+6 differences
+/claims[6]/exposed | CHANGED | [] -> [{"source": "produced", "piece": {"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 5, "assistance": "
+/claims[6]/attended | CHANGED | [] -> [{"exposed": {"source": "seen-enough", "page": "a2p1", "condition": "C", "how": "pause", "startedSeq": 12, "run": 2, "seq": 13, "courseSeq": 14, "hour
+/claims[25]/exposed | CHANGED | [] -> [{"source": "produced", "piece": {"kind": "within-run", "via": null, "run": {"page": "a2p1", "run": 1, "startedSeq": 3, "endedSeq": 5, "assistance": "
+/claims[25]/attended | CHANGED | [] -> [{"exposed": {"source": "seen-enough", "page": "a2p1", "condition": "C", "how": "pause", "startedSeq": 12, "run": 2, "seq": 13, "courseSeq": 14, "hour
+/claims[25]/attested | CHANGED | [] -> [{"page": "a2p1", "seq": 26, "posedSeq": 25, "response": "agree", "assistance": "prompted-content", "supportSeq": null, "citedRun": 1, "citedStartedSe
+/claims[25]/mismatches | CHANGED | [{"page": "a2p1", "seq": 26, "posedSeq": 25, "response": "agree", "assistance": "prompted-content", "supportSeq": null, "mismatch": "cited does not ma -> []
+=== fixtures/flooding-model/facts-synthetic-a2p1-cut-past-peak.seen-enough.json
+1 differences
+/seenEnough/moments | CHANGED | [{"claim": "ST-F-012", "condition": "E", "startedSeq": 3, "run": 1, "seq": 4, "courseSeq": 5, "hour": 75, "how": "natural end", "staleHours": null, "w -> [{"claim": "ST-F-009", "condition": "C", "startedSeq": 3, "run": 1, "seq": 4, "courseSeq": 5, "hour": 72, "how": "natural end", "staleHours": nu
+=== fixtures/flooding-model/facts-synthetic-a2p6-water-table.seen-enough.json
+1 differences
+/seenEnough/moments | CHANGED | [{"claim": "ST-F-034", "condition": "water-table-at-surface", "startedSeq": 8, "run": 1, "seq": 9, "courseSeq": 10, "hour": 39, "how": "pause", "stale -> [{"claim": "ST-F-034", "condition": "water-table-at-surface", "startedSeq": 8, "run": 1, "seq": 9, "courseSeq": 10, "hour": 39, "how": "pause", 

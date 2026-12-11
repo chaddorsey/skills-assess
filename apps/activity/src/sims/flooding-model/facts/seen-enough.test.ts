@@ -197,19 +197,28 @@ describe("the F2 fixtures (synthetic)", () => {
       // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-11/12; docs/completion/020-CG2.md; was ST-F-042's row
       // alone): ST-F-013's within-run hold (heavy, medium storm, medium water, past) is this run's set-up, so it and
       // ST-F-012 (which reads ST-F-013's reveal) get a moment at E (a gauge above its baseline past the peak), hour 75.
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009 and ST-F-032 now
+      // get a C moment on every run that floods after its rain stops, the same rows as ST-F-042 (runs 1, 2 and 4: Medium
+      // and Long storms, C first held at hours 72, 96, 96).
+      ["ST-F-009", "C", 3, 1, 4, "natural end", 72, null, []],
       ["ST-F-012", "E", 3, 1, 4, "natural end", 75, null, []],
       ["ST-F-013", "E", 3, 1, 4, "natural end", 75, null, []],
+      ["ST-F-032", "C", 3, 1, 4, "natural end", 72, null, []],
       ["ST-F-042", "C", 3, 1, 4, "natural end", 72, null, []],
       // Run 2 (Heavy / Long), cut by Restart at hour 120, kept to 110 (10 stale).
       ["ST-F-001", "B", 7, null, 8, "cut", 97, 10, []],
       ["ST-F-002", "B", 7, null, 8, "cut", 97, 10, []],
       ["ST-F-005", "A", 7, null, 8, "cut", 97, 10, [3]],
+      ["ST-F-009", "C", 7, null, 8, "cut", 96, 10, []],
+      ["ST-F-032", "C", 7, null, 8, "cut", 96, 10, []],
       ["ST-F-042", "C", 7, null, 8, "cut", 96, 10, []],
       // Run 3, cut by Reload at hour 85 (kept to 79, before the peak): none.
       // Run 4, paused at hour 101: its moments are the pause's; its cut after the return adds none.
       ["ST-F-001", "B", 17, null, 18, "pause", 97, null, []],
       ["ST-F-002", "B", 17, null, 18, "pause", 97, null, []],
       ["ST-F-005", "A", 17, null, 18, "pause", 97, null, [3]],
+      ["ST-F-009", "C", 17, null, 18, "pause", 96, null, []],
+      ["ST-F-032", "C", 17, null, 18, "pause", 96, null, []],
       ["ST-F-042", "C", 17, null, 18, "pause", 96, null, []],
     ]);
     expect(f.reads.map((x) => [x.seq, x.startedSeq, x.how, x.hour, x.staleHours])).toEqual([
@@ -232,6 +241,10 @@ describe("the F2 fixtures (synthetic)", () => {
     const f = deriveSeenEnough(load("facts-synthetic-a2p6-water-table"), "a2p6");
     expect(f.moments.map(row)).toEqual([
       ["ST-F-034", "water-table-at-surface", 8, 1, 9, "pause", 39, null, [3]],
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the high-water run (Medium
+      // storm, rain stops at hour 72) floods after the stop, so ST-F-009 and ST-F-032 get ST-F-042's C row.
+      ["ST-F-009", "C", 8, 1, 12, "natural end", 72, null, []],
+      ["ST-F-032", "C", 8, 1, 12, "natural end", 72, null, []],
       ["ST-F-042", "C", 8, 1, 12, "natural end", 72, null, []],
     ]);
     expect(f.reads.map((x) => [x.seq, x.startedSeq, x.how, x.hour, x.staleHours, x.conditions])).toEqual([

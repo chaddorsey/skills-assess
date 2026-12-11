@@ -77,10 +77,16 @@ describe("the rows, one case each", () => {
 
   it("R-card: a seen-enough moment with no stance poses the card (pose:flood-card, at the moment)", () => {
     const r = run(pausedPastPeak((x) => idle(x, 30_000).resume()));
-    expect(r.candidates.map(cand)).toEqual(["R-first-run - @3", "R-card ST-F-001 @6", "R-card ST-F-042 @6"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's pause read (hour 101) is
+    // flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 are cards at the moment too; ST-F-001 still wins the card.
+    expect(r.candidates.map(cand)).toEqual(["R-first-run - @3", "R-card ST-F-001 @6", "R-card ST-F-009 @6", "R-card ST-F-032 @6", "R-card ST-F-042 @6"]);
     expect(dec(r)).toEqual([
       "R-first-run:3 - suppressed: did it unaided first (a run started)",
       "R-card:6 ST-F-001 delivered",
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009 and ST-F-032 (C at the Long run's
+      // pause, hour 101, past the stop at 96) are refused by the card budget, as ST-F-042.
+      "R-card:6 ST-F-009 suppressed: budget: one card already this run",
+      "R-card:6 ST-F-032 suppressed: budget: one card already this run",
       // Plan 020, unit PA1 (per run). Was "R-card:6 ST-F-042 suppressed: budget: one card already this visit".
       "R-card:6 ST-F-042 suppressed: budget: one card already this run",
     ]);
@@ -166,10 +172,17 @@ describe("each E2 misfire, one case each", () => {
       "R-revisit:9 ST-F-042 delivered",
       // Plan 020, unit PA1 (per run). Was "R-card:9 ST-F-001 suppressed: budget: one card already this visit".
       "R-card:9 ST-F-001 suppressed: budget: one card already this run",
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's kept series (to hour 110)
+      // is flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 are cards at the moment, suppressed by the card budget.
+      "R-card:9 ST-F-009 suppressed: budget: one card already this run",
+      "R-card:9 ST-F-032 suppressed: budget: one card already this run",
       "R-display:9 ST-F-001 delivered",
     ]);
     expect(dec(run(entries, { decisions: { d5: "first-come" } })).slice(1)).toEqual([
       "R-card:9 ST-F-001 delivered",
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009's and ST-F-032's cards, refused by the card budget.
+      "R-card:9 ST-F-009 suppressed: budget: one card already this run",
+      "R-card:9 ST-F-032 suppressed: budget: one card already this run",
       "R-display:9 ST-F-001 delivered",
       // Plan 020, unit PA1 (per run). Was "R-revisit:9 ST-F-042 suppressed: budget: two moves already this visit".
       "R-revisit:9 ST-F-042 suppressed: budget: two moves already this run",
@@ -194,16 +207,19 @@ describe("each E2 misfire, one case each", () => {
     const r = run(pausedPastPeak((x) => idle(x, 30_000).resume()));
     const reader = createFloodTriggerReader({ scaffold: true });
     const moments = pausedPastPeak((x) => idle(x, 30_000).resume()).flatMap((e) => reader.readAll(e)).flatMap((f) => (f.trigger === "seen-enough" ? [f.moment.claim] : []));
-    expect(moments).toEqual(["ST-F-001", "ST-F-002", "ST-F-042"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's pause read (hour 101) is
+    // flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 have moments and cards beside ST-F-042.
+    expect(moments).toEqual(["ST-F-001", "ST-F-002", "ST-F-009", "ST-F-032", "ST-F-042"]);
     expect(r.candidates.filter((c) => c.claim === "ST-F-002")).toEqual([]);
-    expect(r.candidates.filter((c) => c.row === "R-card").map((c) => c.claim)).toEqual(["ST-F-001", "ST-F-042"]);
+    expect(r.candidates.filter((c) => c.row === "R-card").map((c) => c.claim)).toEqual(["ST-F-001", "ST-F-009", "ST-F-032", "ST-F-042"]);
     const cut = run(cutPastPeak());
     expect(cut.candidates.filter((c) => c.row === "R-display").map((c) => c.claim)).toEqual(["ST-F-001"]);
     // D7's side: the knowledge side by default, the rival side as the alternative (neither is poseable on a2p1).
     expect(pairCardClaim("ST-F-002", "ST-F-001", "a2p1", "knowledge")).toBe("ST-F-001");
     expect(pairCardClaim("ST-F-002", "ST-F-001", "a2p1", "rival")).toBe("ST-F-002");
     const rival = run(pausedPastPeak((x) => idle(x, 30_000).resume()), { decisions: { d7: { side: "rival" } } });
-    expect(rival.candidates.filter((c) => c.row === "R-card").map((c) => c.claim)).toEqual(["ST-F-002", "ST-F-042"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009 and ST-F-032's cards, as above.
+    expect(rival.candidates.filter((c) => c.row === "R-card").map((c) => c.claim)).toEqual(["ST-F-002", "ST-F-009", "ST-F-032", "ST-F-042"]);
     // Both are poseable on a1p7 (FLOOD_STATEMENTS pages): the chosen side there, as D7 says.
     const pagesOf = (id: string) => (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)!.pages;
     expect([pagesOf("ST-F-001"), pagesOf("ST-F-002")]).toEqual([["a1p7"], ["a1p7"]]);
@@ -230,7 +246,9 @@ describe("each E2 misfire, one case each", () => {
     r.start({ storm: 3 }).cut("restart", 120, prefixOf(LONG, 111));
     idle(r, 30_000).tab("graph");
     const points = run(r.entries()).candidates.filter((c) => c.row === "R-display").map((c) => `${c.claim} ${c.points.join("/")}`);
-    expect(points).toEqual(["ST-F-001 map/time-slider", "ST-F-042 graph"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's kept series (to hour 110)
+    // is flooded after the rain stopped at 96: ST-F-009 and ST-F-032 have moments with no stance, so their displays are pointed at.
+    expect(points).toEqual(["ST-F-001 map/time-slider", "ST-F-009 graph/time-slider", "ST-F-032 graph/time-slider", "ST-F-042 graph"]);
   });
 
   it("M6: a card shows while the run is paused past the peak (D8); with the alternative it waits", () => {
@@ -241,7 +259,9 @@ describe("each E2 misfire, one case each", () => {
     expect([d.outcome, d.at - pause.at]).toEqual(["delivered", 20_000]);
     const strict = run(entries, { decisions: { d8: { pausedPastPeak: false } } });
     expect(strict.decisions.filter((x) => x.candidate.card)).toEqual([]);
-    expect(strict.pending.map(cand)).toEqual(["R-card ST-F-001 @6", "R-card ST-F-042 @6"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's pause read (hour 101) is
+    // flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 are cards waiting too.
+    expect(strict.pending.map(cand)).toEqual(["R-card ST-F-001 @6", "R-card ST-F-009 @6", "R-card ST-F-032 @6", "R-card ST-F-042 @6"]);
   });
 
   it("M6: a card held by a running run when the student leaves is offered at the next entry (D8); with the alternative it is lost", () => {
@@ -251,13 +271,25 @@ describe("each E2 misfire, one case each", () => {
     });
     const r = run(entries);
     expect(dec(r).slice(1)).toEqual([
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's pause read (hour 101) is
+      // flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 are held and then refused by the card budget, as ST-F-042.
       "R-card:6 ST-F-001 suppressed: held: offered at the next entry",
+      "R-card:6 ST-F-009 suppressed: held: offered at the next entry",
+      "R-card:6 ST-F-032 suppressed: held: offered at the next entry",
       "R-card:6 ST-F-042 suppressed: held: offered at the next entry",
       "R-card:6 ST-F-001 delivered",
+      "R-card:6 ST-F-009 suppressed: budget: one card already this visit",
+      "R-card:6 ST-F-032 suppressed: budget: one card already this visit",
       "R-card:6 ST-F-042 suppressed: budget: one card already this visit",
     ]);
     const lost = run(entries, { decisions: { d8: { heldToNextEntry: false } } });
-    expect(dec(lost).slice(1)).toEqual(["R-card:6 ST-F-001 suppressed: a run in progress until the student left", "R-card:6 ST-F-042 suppressed: a run in progress until the student left"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009's and ST-F-032's cards are lost too.
+    expect(dec(lost).slice(1)).toEqual([
+      "R-card:6 ST-F-001 suppressed: a run in progress until the student left",
+      "R-card:6 ST-F-009 suppressed: a run in progress until the student left",
+      "R-card:6 ST-F-032 suppressed: a run in progress until the student left",
+      "R-card:6 ST-F-042 suppressed: a run in progress until the student left",
+    ]);
   });
 
   it("M7: S9 folded into S9b: a contradicted earlier stance gives a revisit naming S9b, and S9 is kept as a recorded fact; S6 too is a fact only", () => {
@@ -327,10 +359,12 @@ describe("the scheduler: budget, quiet interval, held cards", () => {
     const out = run(r.entries());
     // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-11; docs/completion/020-CG2.md; was ["R-card ST-F-042 @6"]):
     // the first run (heavy, medium storm, medium water, past) meets ST-F-013's within-run hold, so it is a candidate too.
-    expect(out.candidates.filter((c) => c.card).map(cand)).toEqual(["R-card ST-F-013 @6", "R-card ST-F-042 @6"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the first run (Medium storm, rain stops at
+    // hour 72) floods after the stop, so ST-F-009 and ST-F-032 are cards at its natural end too; all wait while the second runs.
+    expect(out.candidates.filter((c) => c.card).map(cand)).toEqual(["R-card ST-F-009 @6", "R-card ST-F-013 @6", "R-card ST-F-032 @6", "R-card ST-F-042 @6"]);
     expect(out.decisions.filter((x) => x.candidate.card)).toEqual([]);
     // Unit CG2 (plan 020, 2026-12-09; was ["R-card ST-F-042 @6"]): both wait while the second run runs.
-    expect(out.pending.map(cand)).toEqual(["R-card ST-F-013 @6", "R-card ST-F-042 @6"]);
+    expect(out.pending.map(cand)).toEqual(["R-card ST-F-009 @6", "R-card ST-F-013 @6", "R-card ST-F-032 @6", "R-card ST-F-042 @6"]);
   });
 
   it("every decision key is '<row>:<triggerSeq>' and every delivered move is one of the table's", () => {
@@ -362,7 +396,9 @@ describe("the owner's decisions D3 to D10 are options", () => {
   it("D3 'reach': the moment rows' picks go to checkPick instead of the moment check", () => {
     const r = run(cutPastPeak(), { decisions: { d3: "reach" } });
     for (const c of r.candidates) expect(c.check, c.row).toBe("reach");
-    expect(run(cutPastPeak()).candidates.filter((c) => c.check === "moment").map((c) => c.row)).toEqual(["R-card", "R-display", "R-revisit"]);
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's kept series (to hour 110)
+    // is flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 add two R-card candidates (after ST-F-001's card and point).
+    expect(run(cutPastPeak()).candidates.filter((c) => c.check === "moment").map((c) => c.row)).toEqual(["R-card", "R-display", "R-card", "R-card", "R-revisit"]);
   });
 
   it("D10 'withheld': R-revisit, R-suggest and R-first-run raise nothing", () => {

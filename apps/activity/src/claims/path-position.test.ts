@@ -71,8 +71,10 @@ describe("the claim tiers part of the tiers fixture (synthetic)", () => {
       "ST-F-005": "P6",
       "ST-F-006": "P2",
       "ST-F-008": "P2",
-      // Disagreed with "I haven't seen it yet"; nothing of it exposed anywhere.
-      "ST-F-009": "stated-nothing-behind (path P2)",
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was "stated-nothing-behind (path P2)"
+      // (disagreed with "I haven't seen it yet"; nothing of it exposed anywhere). With no hold, runs 1-3 expose it as they
+      // do ST-F-042 and run 2's pieces are attended: P5, and a stance with exposure behind it is not stated-nothing-behind.
+      "ST-F-009": "P5",
       "ST-F-010": "null",
       "ST-F-011": "P2",
       // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses; docs/completion/020-CG2.md; was absent): ST-F-012 and
@@ -94,8 +96,10 @@ describe("the claim tiers part of the tiers fixture (synthetic)", () => {
       "ST-F-029": "null",
       "ST-F-030": "P2",
       "ST-F-031": "null",
-      // Agreed citing run 1, which holds nothing of it (a mismatch): nothing exposed anywhere.
-      "ST-F-032": "stated-nothing-behind (path P2)",
+      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was "stated-nothing-behind (path P2)"
+      // (agreed citing run 1, a mismatch). Run 1 (medium storm) now exposes it, so the answer is attested; an effect
+      // needs no attended piece: P6.
+      "ST-F-032": "P6",
       // Unit CG2 (plan 020, 2026-12-09, CG-01; was absent): ST-F-033, offered in part on a2p1 (missing time-period present).
       "ST-F-033": "P2",
       "ST-F-034": "null",
@@ -117,10 +121,17 @@ describe("the claim tiers part of the tiers fixture (synthetic)", () => {
     // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was without ST-F-044): + ST-F-044 (cannotShow).
     // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without ST-F-043): + ST-F-043 (cannotShow).
     const off = ["ST-F-028", "ST-F-029", "ST-F-031", "ST-F-035", "ST-F-036", "ST-F-043", "ST-F-044"];
-    const stated = ["ST-F-009", "ST-F-032"];
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was ["ST-F-009", "ST-F-032"]; both now
+    // have exposed pieces on a2p1, so their stances are no longer "stated-nothing-behind" anywhere: P0 on a2p6 as the rest.
+    const stated: string[] = [];
     for (const c of FLOOD_CLAIM_MAP.claims) {
       expect(p[c.id], c.id).toBe(off.includes(c.id) ? "null" : stated.includes(c.id) ? "stated-nothing-behind (path P0)" : "P0");
     }
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the "stated-nothing-behind (path P0)"
+    // case the fixture no longer reaches, kept: the fixture's posings and answers alone (every run entry dropped), so
+    // ST-F-009's "I haven't seen it yet" and ST-F-032's cited answer have nothing exposed behind them.
+    const stancesOnly = load().filter((e) => e.kind === "statement" || e.kind === "session" || e.kind === "rung");
+    for (const id of ["ST-F-009", "ST-F-032"]) expect(positions(buildClaimTiersPart(stancesOnly, "a2p6"))[id], id).toBe("stated-nothing-behind (path P0)");
   });
 });
 

@@ -15,6 +15,11 @@
 //    so the walk's two runs are both long storms. Replace ROW by the row the owner approves and remove .fixme.
 //  - The scope: a page past the first two model pages (a2p6 here, flood's third) shows nothing of the sequence even
 //    with intro=1 (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later ...").
+// Plan 029 round 3 (docs/completion/029-R3.md), updated by reasoning, not run:
+//  - The owner's R2-Q1 lifted G3's short-storm hold on ST-F-009 and ST-F-032 and asked for the near row: it is authored
+//    as IF-4 (PROPOSED, so shown with drafts=1), the real row of the generated table. intro=1 is no longer refused on
+//    flood; the round-2 refusal cases are replaced by "mounted, with IF-4" (a1p7) and "mounted, nothing fires past the
+//    scope" (a2p6). The walk is no longer fixme: two Long storms on a1p7 (the page's own run), ROW = IF-4.
 // Pictures to docs/completion/029-IT1-shots/.
 import { mkdirSync } from "node:fs";
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -25,7 +30,7 @@ const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 600_000;
 const RUN_MS = 1_800_000;
-// The near row (NOT authored; see the header): replace with the approved row.
+// Round 3: flood's authored row IF-4 (PROPOSED); if the owner approves it, drafts=1 may be dropped from the URL.
 const ROW = { id: "IF-4", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], pick: 2 };
 const SHOTS = new URL("../../../docs/completion/029-IT1-shots/", import.meta.url);
 
@@ -80,19 +85,28 @@ async function runToEnd(page: Page, sim: FrameLocator, storm: string): Promise<a
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-// Round 2: every flood intro row is withdrawn, so intro=1 is refused on flood, with its reason, on the first page and on
-// a page past the scope alike; nothing of the sequence is mounted.
-for (const p of ["a1p7", "a2p6"]) {
-  test(`it1 ${p}: intro=1 is refused on flood (no intro triad is authored after round 2)`, async ({ page }) => {
-    test.setTimeout(LOAD_MS + 60_000);
-    await page.goto(`/?sim=flooding-model&page=${p}&defaults=on&intro=1&drafts=1`);
-    await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
-    expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBe("intro=1 is refused: the curriculum has no intro triads (K18) or no page list (K12, K1)");
-    expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();
-  });
-}
+// Round 3: IF-4 is authored, so intro=1 (with drafts=1) mounts on flood; on a2p6, past the two-page scope, nothing of the
+// sequence is decided after a run (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later").
+test("it1 a1p7: intro=1 mounts with flood's row IF-4", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 60_000);
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1&drafts=1");
+  await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
+  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual([ROW.id]);
+});
 
-test.fixme("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (needs an approved achievable row: R2-Q1)", async ({ page }) => {
+test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", async ({ page }) => {
+  test.setTimeout(LOAD_MS + RUN_MS + 120_000);
+  await page.goto("/?sim=flooding-model&page=a2p6&defaults=on&intro=1&drafts=1");
+  const sim = page.frameLocator(SIM);
+  await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
+  await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  await runToEnd(page, sim, "Long");
+  await page.waitForTimeout(30_000);
+  expect((await decisions(page)).filter((d) => d.startsWith("R-intro"))).toEqual([]);
+});
+
+test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (IF-4, two Long storms)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 2 * RUN_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -114,7 +128,7 @@ test.fixme("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen 
   await runToEnd(page, sim, "Long");
   await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-runs:\d+ (delivered|suppressed)/.test(d)), { timeout: 120_000, intervals: [1000] }).toBe(true);
 
-  // 2. Run 2 (a1p7's run again, a long storm; under R2-Q1 it shows ST-F-032, the row's true sign): R-intro-save raised,
+  // 2. Run 2 (a1p7's run again, a long storm; since R2-Q1 it shows ST-F-032, the row's true sign): R-intro-save raised,
   // pointing at page:save-run.
   const run2 = await runToEnd(page, sim, "Long");
   // 3. The student saves run 2 at once.

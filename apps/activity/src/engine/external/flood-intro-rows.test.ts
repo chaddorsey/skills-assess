@@ -24,6 +24,9 @@ const save = (r: LiveRecord, startedSeq: number): EvidenceEntry =>
   r.record.append({ kind: "saved", item: `run:u7:${startedSeq}`, itemKind: "run", sessionId: "u7", startedSeq, pausedSeq: null, page: "a1p7", pieces: ["picture"], reproducible: false, reason: "fixture", assistance: "unaided", supportSeq: null } as never);
 
 // Run 1: a three-day storm (it shows ST-F-001 and ST-F-002, not ST-F-032: ST-F-032's G3 entry holds a short storm).
+// Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): no longer so. Run 1 now also shows
+// ST-F-032 (and ST-F-009) at C, hour 96 (flooded after its rain stopped); the cases below still hold, since the save point
+// is raised only from run N - 1 = 2.
 // Run 2: a one-day storm (it shows ST-F-032, condition C).
 const run1 = (r: LiveRecord) => r.start({ storm: 3 }).end(LONG);
 const run2 = (r: LiveRecord) => r.restart().start({ storm: 1 }).end(LONG);
@@ -90,11 +93,16 @@ describe("plan 029 U7: R-intro-save", () => {
   });
 
   it("N = 3: no supporting run by run 3 gives one more runs point at run 3, then the save point anyway after run 4", () => {
-    // Two-day storms: they show ST-F-012, ST-F-013 and ST-F-042, no sign of IF-1.
+    // Two-day storms that show no sign of IF-1 (before plan 029 R3: LONG, showing ST-F-012, ST-F-013 and ST-F-042).
+    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): a two-day storm with LONG
+    // (flooded at its rain-stop hour 72) now shows ST-F-032, a true sign of IF-1, at C, so runs 2 and 3 raised the save point
+    // and the N = 3 fallback was no longer exercised. The runs now flood and drain before the rain stops (dry from hour 70):
+    // no condition past the stop holds, so no seen-enough moment and no sign of IF-1. Was `.end(LONG)`.
+    const drainedBeforeStop = curveSeries({ from: 10, peakHour: 40, until: 70, peak: 900 }, 337);
     const r = new LiveRecord("a1p7", "u7");
     for (let i = 0; i < 4; i++) {
       if (i > 0) r.restart();
-      r.start({ storm: 2 }).end(LONG);
+      r.start({ storm: 2 }).end(drainedBeforeStop);
     }
     const closes = r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationEnded").map((e) => e.seq);
     expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([
