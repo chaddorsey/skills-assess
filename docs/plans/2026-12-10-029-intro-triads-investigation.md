@@ -1042,3 +1042,14 @@ IF-7 and IF-8 are approved** (flood's intro triads: three for the first model pa
 `R4-reader-G3` confirm (12 hours), `LP-M1-M2`, `LP-G1-G2`, `LP-G3` confirm (learning points LP-F-C2, LP-F-P3,
 LP-F-C4). The rows may be marked APPROVED on branch `intro-triads` with this section as the record. `intro=1` is
 still in no defaults profile, and the branch is not merged: both remain the owner's word.
+
+<!-- The section below was appended 2026-12-11 (plan 029 BR) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+
+## Owner's answers on Part C's seven choices (read 2026-12-11 about 01:55 EST from https://claude.ai/artifact/HBf2x3wJGeTEph1WoYWis1, slug `830f1865-bbdc-4ea6-845f-1ace72bf4b90`, 7 documents)
+
+`C-adapt-when` as-built (the point at "Test this" comes right after the student's second answer to a statement).
+`C-early-stage1` pages-3-4 (the early start of writing one's own applies only on pages 3 and 4). `C-unprompted`
+as-built. `C-author-held` as-built. `C-prefill` not-now. **`C-lab-pages` stage-2**: both Lab pages (a2p5, a3p2) are
+adapt pages, counted by their place; today they have no stage, so this is a change, as data on the curriculum.
+`C-wildfire-pieces` commission-later (wildfire's claim cards / "Test this" / pointable box, as a later unit after its
+claim readers, U10a).
