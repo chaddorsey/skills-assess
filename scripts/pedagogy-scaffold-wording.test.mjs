@@ -597,14 +597,23 @@ test('CX1: the context rows are 74 (52 slide and control rows, 22 alt texts; CX2
   // Named edit (plan 020 unit CX2, the owner's review of 2026-12-09): was assert.ok(d.context.every((r) => r.status === 'draft')).
   // Named edit (plan 020 unit AP2, the owner's round 2, 2026-12-09): was [['W-CX-open-3-title', 'withdrawn'], ['W-CX-a2p1-4-alt', 'draft']].
   // Named edit (AM2): + ['W-CX-risk-word-alt', 'draft'].
-  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn'], ['W-CX-risk-word-alt', 'draft']]);
+  // Named edit (unit CG3, plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)": "1-4 are okay", item 1 the risk-word picture's alt text): W-CX-risk-word-alt is
+  // approved, so it leaves this list. Was [['W-CX-open-3-title', 'withdrawn'], ['W-CX-risk-word-alt', 'draft']].
+  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn']]);
   // Named edit (AP2): W-CX-a2p1-4-alt is approved by plan 020's round 2, not by the context review sheet; the two loops skip it.
   // Named edit (plan 020 unit FR2, the owner's round 3, 2026-12-09): W-CX-open-2-body's words changed to the F1 sheet's
   // "To explore your question, ..." form, approved by round 3; the two loops skip it too, and it is checked after them.
   // Was: const byRound2 = (r) => r.id === 'W-CX-a2p1-4-alt';
   const byRound2 = (r) => r.id === 'W-CX-a2p1-4-alt' || r.id === 'W-CX-open-2-body';
-  for (const r of d.context.filter((x) => x.status === 'approved' && !byRound2(x))) assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/activity-context-flood-2026-12-08.md', r.id);
-  for (const r of d.context.filter((x) => x.status === 'approved' && !byRound2(x))) assert.match(r.approvedBy.answer, /Context slides review: changes \(everything not listed is approved as written\)/, r.id);
+  // Named edit (unit CG3, plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"): W-CX-risk-word-alt is approved by the owner's "1-4 are okay", not by the context
+  // review sheet; the two loops skip it (was: !byRound2(x) only), and it is checked after them.
+  const byCG3 = (r) => r.id === 'W-CX-risk-word-alt';
+  for (const r of d.context.filter((x) => x.status === 'approved' && !byRound2(x) && !byCG3(x))) assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/activity-context-flood-2026-12-08.md', r.id);
+  for (const r of d.context.filter((x) => x.status === 'approved' && !byRound2(x) && !byCG3(x))) assert.match(r.approvedBy.answer, /Context slides review: changes \(everything not listed is approved as written\)/, r.id);
+  const cg3 = d.context.find(byCG3);
+  assert.equal(cg3.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
+  assert.match(cg3.approvedBy.answer, /"1-4 are okay -- let's leave the graph units as they are for now\."/);
+  assert.match(cg3.approvedBy.answer, /item 1 was "the risk-word picture's alt text"/);
   // Named edit (FR2): every row byRound2 picks (was: the one, d.context.find(byRound2)).
   for (const r of d.context.filter(byRound2)) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
   for (const r of d.context.filter(byRound2)) assert.match(r.approvedBy.answer, /untouched items = best guess/, r.id);

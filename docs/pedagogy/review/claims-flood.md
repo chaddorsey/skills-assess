@@ -109,7 +109,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-F-033: Roads under water cut off people whose buildings stay dry.
 - **Dimensions:** space (which places a flood affects; reading: Where the water reaches and what it cuts off.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
-- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (mechanism) on CG1's best guess CG-02 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-02, and a later answer wins (docs/completion/020-CG2.md).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (mechanism) on CG1's best guess CG-02 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner approved CG-02 on 2026-12-11, verbatim "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"; recorded by plan 020 unit CG3, docs/completion/020-CG3.md), so it is no longer a best guess (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ### ST-F-033 · mechanism · knowledge statement
@@ -129,7 +129,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** space (a road under water and the dry places it links; reading: Where the water reaches and what it cuts off.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** True here for the road under water; the people affected are outside the model (as ST-F-026's warmer climate).
-- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (mechanism) on CG1's best guess CG-01 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-01, and a later answer wins (docs/completion/020-CG2.md).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (mechanism) on CG1's best guess CG-01 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner approved CG-01 on 2026-12-11, verbatim "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"; recorded by plan 020 unit CG3, docs/completion/020-CG3.md), so it is no longer a best guess (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ## LP-F-C4
@@ -538,7 +538,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-F-013: Risk is likelihood and what there is to lose together, not the size of the flood alone.
 - **Dimensions:** space (the three gauge sites; reading: Where each gauge sits and what is beside it.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
-- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (interaction) on CG1's best guess CG-12 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-12, and a later answer wins (docs/completion/020-CG2.md).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (interaction) on CG1's best guess CG-12 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner approved CG-12 on 2026-12-11, verbatim "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"; recorded by plan 020 unit CG3, docs/completion/020-CG3.md), so it is no longer a best guess (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ### ST-F-013 · interaction · knowledge statement
@@ -557,7 +557,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** materials (starting-water-level; data: FLOOD_SETTING_DIMENSION); space (the three gauge sites; reading: Where each gauge sits and what is beside it.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** What there is to lose is outside the model (W6-no-damage); true here for where water reaches, set beside the page's description of each site.
-- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (interaction) on CG1's best guess CG-11 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-11, and a later answer wins (docs/completion/020-CG2.md).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (interaction) on CG1's best guess CG-11 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner approved CG-11 on 2026-12-11, verbatim "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"; recorded by plan 020 unit CG3, docs/completion/020-CG3.md), so it is no longer a best guess (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ### ST-F-016 · effect · misconception statement
@@ -577,7 +577,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** materials (time-period; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** The people half is outside the model (W6-no-damage).
-- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (effect) on CG1's best guess CG-04 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-04, and a later answer wins (docs/completion/020-CG2.md).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (effect) on CG1's best guess CG-04 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner approved CG-04 on 2026-12-11, verbatim "approve the five claim-gaps items" (plan 020, section "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"; recorded by plan 020 unit CG3, docs/completion/020-CG3.md), so it is no longer a best guess (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ## LP-F-R4

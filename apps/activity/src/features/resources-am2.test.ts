@@ -6,7 +6,9 @@
 //     reuse of W-CX-a2p1-4-alt on the note has its place confirmed (the row's placesConfirmed in the authored store).
 //  2. A card's view is sized by its content (index.html), as the note's: RC2's 80% x 80% is gone.
 //  3. Flood's risk-word card has a picture, our own capture of the model, with a DRAFT alt text (W-CX-risk-word-alt),
-//     and when it falls due is unchanged by it.
+//     and when it falls due is unchanged by it. (Plan 020 unit CG3, 2026-12-11: the owner approved that alt text, "1-4
+//     are okay", item 1; plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11,
+//     verbatim)". It now shows without drafts=1, unmarked; the named edits below say what each test was.)
 //  4. SOURCES.md has the picture's row and records the owner's acceptance of the matchstick video.
 // SYNTHETIC records only.
 import { readFileSync } from "node:fs";
@@ -147,11 +149,16 @@ describe("AM2: a picture for flood's risk-word card (the owner: \"find a picture
     expect(c.media).toEqual([{ ref: "own-capture:flood-street-map-storm", src: "flood/model-risk-storm.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W-CX-risk-word-alt" } }]);
   });
 
-  it("W-CX-risk-word-alt is a DRAFT: its words are its A cell's", () => {
-    expect(FLOOD_CONTEXT_WORDS.find((r) => r.id === "W-CX-risk-word-alt")).toMatchObject({ status: "draft", text: RISK_ALT });
+  // Named edit (plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11,
+  // verbatim)": "1-4 are okay", item 1 the risk-word picture's alt text; unit CG3). Was: it("W-CX-risk-word-alt is a
+  // DRAFT: its words are its A cell's"), status "draft".
+  it("W-CX-risk-word-alt is approved (the owner, 2026-12-11): its words are its A cell's, unchanged", () => {
+    expect(FLOOD_CONTEXT_WORDS.find((r) => r.id === "W-CX-risk-word-alt")).toMatchObject({ status: "approved", text: RISK_ALT });
   });
 
-  it("pictures=1 without drafts=1: the card's view shows the picture after its words, alt=\"\" (a draft is not shown); no tray thumbnail", async () => {
+  // Named edit (plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11,
+  // verbatim)": "1-4 are okay"; unit CG3). Was: "..., alt=\"\" (a draft is not shown); ...", expecting alt "".
+  it("pictures=1 without drafts=1: the card's view shows the picture after its words, with its approved alt text, unmarked; no tray thumbnail", async () => {
     await floodRisk("?resources=1&pictures=1");
     const item = app.querySelector('[data-card="risk-word"]') as HTMLButtonElement;
     expect(item.textContent).toBe("Risk. Homes beside a river, with a storm coming.");
@@ -162,15 +169,18 @@ describe("AM2: a picture for flood's risk-word card (the owner: \"find a picture
     expect(view.dataset.kind).toBe("card");
     expect([...view.querySelector(".resource-view-body")!.children].map((el) => el.tagName)).toEqual(["H2", "DIV"]);
     expect(picture().getAttribute("src")).toBe(`${RESOURCE_MEDIA_BASE}flood/model-risk-storm.jpg`);
-    expect(picture().getAttribute("alt")).toBe("");
+    expect(picture().getAttribute("alt")).toBe(RISK_ALT); // Named edit (CG3): was "".
     expect(picture().dataset.wording).toBeUndefined();
   });
 
-  it("pictures=1&drafts=1: the draft alt text is shown, marked", async () => {
+  // Named edit (plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11,
+  // verbatim)": "1-4 are okay"; unit CG3). Was: it("pictures=1&drafts=1: the draft alt text is shown, marked"), expecting
+  // alt `${RISK_ALT} [draft]` and data-wording "draft".
+  it("pictures=1&drafts=1: the approved alt text is shown, unmarked", async () => {
     await floodRisk("?resources=1&pictures=1&drafts=1");
     (app.querySelector('[data-card="risk-word"]') as HTMLButtonElement).click();
-    expect(picture().getAttribute("alt")).toBe(`${RISK_ALT} [draft]`);
-    expect(picture().dataset.wording).toBe("draft");
+    expect(picture().getAttribute("alt")).toBe(RISK_ALT);
+    expect(picture().dataset.wording).toBeUndefined();
   });
 
   it("when the card falls due is unchanged by the picture: the same offers due with or without media, with and without pictures=1", async () => {

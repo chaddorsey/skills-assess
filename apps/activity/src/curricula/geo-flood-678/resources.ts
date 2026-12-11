@@ -139,7 +139,9 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     // weather box shows rain, the river still in its banks (e2e/am2-capture.skip.ts; public/resource-media/SOURCES.md).
     // It fits the card's approved words, "Risk. Homes beside a river, with a storm coming." Rejected: the held module
     // maps Elkader10yr.png and Elkader500yr.png (a flood's reach after the fact: no storm, no homes shown; 019-AM2.md).
-    // Its alt text is a new DRAFT row, W-CX-risk-word-alt (flood's context wording), shown only with drafts=1.
+    // Its alt text is row W-CX-risk-word-alt (flood's context wording), drafted by AM2 and approved by the owner on
+    // 2026-12-11 ("1-4 are okay", item 1; plan 020, "The owner's answers on the claim-gaps sheet and on wildfire's
+    // notebook (2026-12-11, verbatim)"; unit CG3): shown without drafts=1. Was: "a new DRAFT row ..., shown only with drafts=1".
     // Was: media: [] and textOnlyBecause "...; its picture is not held, so with pictures=1 it shows its words only".
     media: [{ ref: "own-capture:flood-street-map-storm", src: "flood/model-risk-storm.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W-CX-risk-word-alt" } }],
     onlyWithPictures: true,
