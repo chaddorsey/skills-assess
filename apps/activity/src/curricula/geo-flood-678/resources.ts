@@ -96,7 +96,8 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
   // pictures, so it is offered only with pictures=1 (`onlyWithPictures`), internal testing only; without the switch it
   // is never due and the page is as before. The W9 rows' "where": "First risk card on the page, beside it" (the risk
   // dispute's trigger); W5-impacts's: "Offered on the first risk card ..., or a stance on ST-F-017, ST-F-022 or
-  // ST-F-033". W9-risk's picture (a still of the simulation's own map) was not downloaded: its card shows its words only.
+  // ST-F-033". W9-risk's picture (a still of the simulation's own map) was not downloaded: its card showed its words only
+  // until plan 019 unit AM2 gave it our own capture of the model's street map (below).
   {
     kind: "card",
     id: "hazard-word",
@@ -127,10 +128,20 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     titleRow: "W9-risk",
     textRows: [],
     pictures: [{ ref: "a still of the simulation's own Silver City street map (not downloaded)", licence: "not established", established: false }],
-    textOnlyBecause: "without pictures=1 it is not offered (answer d1: the word with a picture); its picture is not held, so with pictures=1 it shows its words only",
+    textOnlyBecause: "without pictures=1 it is not offered (answer d1: the word with a picture)",
     triggers: [{ posed: RISK_STATEMENTS }],
     contradicts: [],
-    media: [],
+    // Plan 019, unit AM2 (the owner, 2026-12-11, verbatim, plan 019 "The owner's answers on AM1": "find a picture for
+    // the risk word"; docs/completion/019-AM2.md): the module's own picture for this card, "a still of the
+    // simulation's own Silver City street map", was never downloaded (no row in the held media's manifest.tsv). So, as
+    // the module meant, a still of the simulation: our capture of the Flood Explorer's present-day street map (Silver
+    // City, West Silver City and Brookside on both sides of the river) with Heavy rain chosen, 2 s after Start: the
+    // weather box shows rain, the river still in its banks (e2e/am2-capture.skip.ts; public/resource-media/SOURCES.md).
+    // It fits the card's approved words, "Risk. Homes beside a river, with a storm coming." Rejected: the held module
+    // maps Elkader10yr.png and Elkader500yr.png (a flood's reach after the fact: no storm, no homes shown; 019-AM2.md).
+    // Its alt text is a new DRAFT row, W-CX-risk-word-alt (flood's context wording), shown only with drafts=1.
+    // Was: media: [] and textOnlyBecause "...; its picture is not held, so with pictures=1 it shows its words only".
+    media: [{ ref: "own-capture:flood-street-map-storm", src: "flood/model-risk-storm.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W-CX-risk-word-alt" } }],
     onlyWithPictures: true,
   },
   {
@@ -166,7 +177,10 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     // so this is our own: a 640x320 band cut from plan 020 CX2's committed capture of the model's map near a flood's
     // peak (public/context/flood/model-past-flood-peak.jpg; public/resource-media/SOURCES.md gives the command). Its
     // alt text reuses the approved row written for that same picture's slide, W-CX-a2p1-4-alt (the context wording);
-    // the new place is not confirmed by the owner, so it shows only with drafts=1, marked (ResourceMedia `alt.reuse`).
-    media: [{ ref: "own-capture:flood-map-at-peak", src: "flood/model-flood-band.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W-CX-a2p1-4-alt", reuse: true } }],
+    // Plan 019, unit AM2 (the owner, 2026-12-11, verbatim: "The alt texts are fine"): the new place is confirmed,
+    // recorded on the row's placesConfirmed (docs/pedagogy/store/authored/scaffold-wording-flood.json), so `alt.reuse`
+    // is dropped and the approved words show without drafts=1. Was: alt: { row: "W-CX-a2p1-4-alt", reuse: true } (AM1:
+    // the place not confirmed, shown only with drafts=1, marked).
+    media: [{ ref: "own-capture:flood-map-at-peak", src: "flood/model-flood-band.jpg", kind: "picture", licence: "own-capture", internalTestOnly: false, alt: { row: "W-CX-a2p1-4-alt" } }],
   },
 ];

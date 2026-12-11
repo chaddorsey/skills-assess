@@ -85,4 +85,5 @@ export const FLOOD_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-a5p4-card-alt","status":"approved","text":"The model's map of Silver Metropolis, mostly orange city land with some green.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-1-alt","status":"approved","text":"Three street maps of the same place: Silverton, Silver City and Silver Metropolis, each with more city than the last.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-2-alt","status":"approved","text":"The model's control bar: the rain, the storm's length, the starting water level, and the Start button.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-risk-word-alt","status":"draft","text":"The model's street map of Silver City and the towns beside the river. The weather box in the corner shows rain falling.","parts":[],"statement":null,"placeConfirmed":false},
 ];
