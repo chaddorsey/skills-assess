@@ -30,6 +30,11 @@ export interface LiveStoryboardOptions {
   // Plan 025 round 5, SB-replay-other (unit SB-G): the activity's own page change to another page (main.ts:
   // features/page-change.ts `changeTo`); absent, no card offers the link to a run's page.
   readonly goToPage?: (page: string) => boolean;
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): whether the page change would be allowed now (features/page-change.ts
+  // `canChangeTo`, the check `changeTo` makes: no run open, the statement card not waiting, not loading, no replay
+  // open), and the moments that may have changed it (`onUpdate`, when the Next page control itself is updated).
+  // Absent: the link is never quiet.
+  readonly pageNav?: { canChangeTo(page: string): boolean; onUpdate(listener: () => void): () => void };
 }
 
 // The artifact card a replay's "Create a card from this moment" adds: the moment's picture, and the run's first graph
@@ -53,6 +58,7 @@ export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
     ...(o.views ? { views: o.views } : {}),
     frameViews: o.frameViews ?? { lab: labStoryViews },
     ...(o.goToPage ? { goToPage: o.goToPage } : {}),
+    ...(o.pageNav ? { pageNav: o.pageNav } : {}),
     onBeforeReplay: () => mount?.close(),
     onCreateFromMoment: ({ item, moment, view }) => {
       if (!mount) return;

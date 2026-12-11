@@ -470,6 +470,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
         // mark, the reload), only on a simulation with no engine (flood: a full page navigation, so the storyboard
         // mounts afresh on the new page) and only where that control exists (nextpage=1, in flood's profile).
         ...(!adapter.engine && pageChangeControl ? { goToPage: (p: string) => pageChangeControl?.changeTo(p) ?? false } : {}),
+        // Plan 025 round 6, SB-link-quiet (unit SB-H): the link is quiet while that change would be refused (the same
+        // control's `canChangeTo`), and is told when the control is updated.
+        ...(!adapter.engine && pageChangeControl ? { pageNav: { canChangeTo: (p: string) => pageChangeControl?.canChangeTo(p) ?? false, onUpdate: (fn: () => void) => pageChangeControl?.onUpdate(fn) ?? (() => undefined) } } : {}),
         debug,
       });
     });

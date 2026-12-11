@@ -233,6 +233,24 @@ describe("SB-D sources over a flood record and the shelf", () => {
     expect(noNav.goToPage("a2p6")).toBe(false);
   }, 15_000);
 
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): the page change's own check and its updates, handed on.
+  it("canGoToPage and onPageNavUpdate hand on the page change's check; without it, always allowed", () => {
+    const fns: (() => void)[] = [];
+    const pageNav = { canChangeTo: (p: string) => p === "a2p6", onUpdate: (fn: () => void) => (fns.push(fn), () => void fns.splice(fns.indexOf(fn), 1)) };
+    const s = createStorySources({ record, sim, page: "a2p1", search: "", goToPage: () => true, pageNav });
+    expect(s.canGoToPage("a2p6")).toBe(true);
+    expect(s.canGoToPage("a1p7")).toBe(false);
+    const told = vi.fn();
+    const off = s.onPageNavUpdate(told);
+    fns.forEach((f) => f());
+    expect(told).toHaveBeenCalledTimes(1);
+    off();
+    expect(fns).toHaveLength(0);
+    const bare = createStorySources({ record, sim, page: "a2p1", search: "" });
+    expect(bare.canGoToPage("a1p7")).toBe(true);
+    expect(typeof bare.onPageNavUpdate(() => undefined)).toBe("function");
+  });
+
   it("subscribe: one call per burst of record changes; unsubscribed, none", async () => {
     mountShelf();
     const s = createStorySources({ record, sim, page: "a2p6", search: "notebook=1" });

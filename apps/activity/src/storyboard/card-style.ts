@@ -357,6 +357,8 @@ export const CARD_CSS = `
 }
 .sbc-link:hover, .sbc-link:focus-visible { color: #2c5580; }
 .sbc-link[data-wording="draft"] { color: #8a5a00; }
+/* Round 6, SB-link-quiet (unit SB-H): quiet while the page change is not allowed. */
+.sbc-link[aria-disabled="true"], .sbc-link[aria-disabled="true"]:hover { color: var(--sbc-soft); opacity: 0.55; cursor: not-allowed; text-decoration: none; }
 /* Round 5, SB-tile (unit SB-G): the graph and the map side by side. */
 .sbc-tile-run[data-split="two"] { width: 232px; }
 .sbc-tile-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; }
