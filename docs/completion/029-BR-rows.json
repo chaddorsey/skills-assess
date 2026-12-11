@@ -1,0 +1,66 @@
+{
+ "sections": [
+  {
+   "id": "BR",
+   "title": "Plan 029: what the first browser run of the intro sequence showed",
+   "what": "Flood's first model page (a1p7) with intro=1, seen in a real browser for the first time (docs/completion/029-BR.md; pictures in docs/completion/029-BR-shots/). Only the decisions that came up are listed here. Nothing was approved by the build, and intro=1 is still in no defaults profile.",
+   "rows": [
+    {
+     "id": "BR-cmm-clash",
+     "text": "Right after the student saves a run, the intro triad (three signs) and a \"Change my mind\" table with its panel came up at the same moment. Four statements were on screen, including \"Only one spot on the map will flood; the rest of the map stays dry.\", which you called weak. The panel covers the right edge of the graph and the end of the time slider.",
+     "context": "Picture 03-intro-signs.png. The intro triad is exempt from the visit's move budget (your IF-budget answer), and the \"Change my mind\" row (plan 024) fired at the same quiet moment. It happens with flood's normal profile: all of its words are approved.",
+     "flag": "teacher-visible",
+     "recommend": "hold-cmm",
+     "choices": [
+      "hold-cmm: hold \"Change my mind\" back on the visit where the intro triad is shown",
+      "both: leave both as they are",
+      "later: decide after a fuller look"
+     ]
+    },
+    {
+     "id": "BR-save-point-aim",
+     "text": "When Hazbot points at \"Save this run\", and on page 5 at the \"What I think\" box, he stays at his home spot and points his arm to the right, well below the control. No ring shows on it. A teacher would see him pointing at nothing.",
+     "context": "Pictures 02-save-point.png and 12-author-point.png. Both points were delivered, and the controls were visible, but neither pose lands on its control. Both controls are in the notebook column, above Hazbot's home.",
+     "flag": "teacher-visible",
+     "recommend": "fix-aim",
+     "choices": [
+      "fix-aim: make the point land on the button (a ring or pose at the button)",
+      "as-is: leave it"
+     ]
+    },
+    {
+     "id": "BR-adapt-reach",
+     "text": "On flood's page 3 (a2p6), four big, long storms in a row brought no statement card. So there was nothing for the student to answer twice, and Hazbot never pointed at \"Test this\".",
+     "context": "Picture 10-adapt-page3-end.png. The adapt point needs a statement the student answered, then a later run that shows it again, then a second answer. Part C had flagged this as a doubt; now it has been measured. Why no card came was not traced.",
+     "recommend": "trace",
+     "choices": [
+      "trace: find why no card comes on a2p6, then re-run",
+      "earlier: let the adapt point come after the first answer",
+      "later: leave it for now"
+     ]
+    },
+    {
+     "id": "BR-lab-adapt",
+     "text": "The Lab now has the notebook, but Hazbot still does not point at \"Test this\" on the Lab's pages. The point is not refused; it is never raised, because the Lab's pages run a different chooser that has none of the arc's points.",
+     "context": "The arc's points (adapt and write-your-own) live only in flood's chooser. The Lab's guided pages use the shared rows chooser. Adding them there is building work, not data, so it was not forced.",
+     "recommend": "commission",
+     "choices": [
+      "commission: build the arc's points into the Lab's chooser",
+      "not-lab: the Lab keeps the notebook without the points"
+     ]
+    },
+    {
+     "id": "BR-evo-test-this",
+     "text": "On Evolution Readiness, with intro off, \"Test this\" can now save the student's own version of an evo statement. On main it refuses.",
+     "context": "Part C's change C-U2 is not behind intro=1. Evo's profile has the notebook, so evo students would see this difference once this branch is merged.",
+     "recommend": "gate-intro",
+     "choices": [
+      "gate-intro: allow it on evo only with intro=1",
+      "keep: allow it for evo now",
+      "later"
+     ]
+    }
+   ]
+  }
+ ]
+}
