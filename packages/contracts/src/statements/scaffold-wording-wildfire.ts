@@ -30,5 +30,5 @@ export const WILDFIRE_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W6-W-no-damage","status":"approved","text":"It shows where the fire burns, not the damage.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W6-W-from-above","status":"approved","text":"It shows the land from above. It does not show what happens on the forest floor.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W6-W-wind-steady","status":"approved","text":"The wind here stays the same for the whole run. Real winds can change.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W6-W-picture-alt","status":"draft","text":"The model's mountain land seen from above. A fire has burned a black patch, and its red edge is spreading up the slope.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W6-W-picture-alt","status":"approved","text":"The model's mountain land seen from above. A fire has burned a black patch, and its red edge is spreading up the slope.","parts":[],"statement":null,"placeConfirmed":false},
 ];

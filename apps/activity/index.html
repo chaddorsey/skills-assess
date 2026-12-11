@@ -232,22 +232,28 @@
         font-size: 12px;
         color: #6b5d48;
       }
-      /* Plan 018, unit RC2 (the owner's answer 5): the larger view is a large
-         modal, 80% of the viewport's width and height, centred over the page
-         (RC1's was a 560 px dialog over the simulation). Its text is at a
-         reading size from the top: the title 32 px, the lines 23 px, about
-         70 characters a line (30em: "ch" is the width of a "0", wider than
-         an average letter, so 70ch gave about 100 characters a line, and
-         34em 82) (the orchestrator's RC2 review; "scaled to fill"
-         is for a picture, and no card has one). */
+      /* Plan 018, unit RC2 (the owner's answer 5): the larger view is a
+         modal centred over the page (RC1's was a 560 px dialog over the
+         simulation). Its text is at a reading size from the top: the title
+         32 px, the lines 23 px, about 70 characters a line (30em: "ch" is
+         the width of a "0", wider than an average letter, so 70ch gave about
+         100 characters a line, and 34em 82) (the orchestrator's RC2 review).
+         Plan 019, unit AM2 (the owner, 2026-12-11, verbatim, plan 019 "The
+         owner's answers on AM1": "Cards can shrink to their content."): a
+         card's view takes the rule AM1 gave the note: a capped width, its
+         height by its content up to a maximum, scrolling inside when taller;
+         the text at the same size. A card of words only is at most 600 px
+         wide, as the note; a card with pictures or a video at most 880 px
+         (below). Was (RC2): width 80vw, height 80vh, max-width and
+         max-height none, for every card. */
       .resource-view {
         position: fixed;
         inset: 0;
         margin: auto;
-        width: 80vw;
-        height: 80vh;
+        width: min(600px, calc(100vw - 48px));
+        height: fit-content;
         max-width: none;
-        max-height: none;
+        max-height: min(760px, calc(100vh - 48px));
         box-sizing: border-box;
         padding: 0;
         border: 0;
@@ -263,7 +269,19 @@
       }
       .resource-view-body {
         box-sizing: border-box;
-        padding: 40px 48px 48px;
+        padding: 28px 32px 32px;
+      }
+      /* Plan 019, unit AM2: a card whose view holds its pictures or its video
+         (pictures=1, in flood's and wildfire's profiles) is wider than the
+         note, at most 880 px: room for the matchstick video at its own 640 px
+         width, for a wide picture (a 1600x544 photograph is 816x277 here) and
+         for three pictures side by side at about 260 px each (flex-basis
+         240px below); still well short of RC2's 80% (1152 px at 1440x900,
+         1024 at 1280x800), so the page shows on both sides. Keyed on the
+         pictures' box, which the page removes when every file fails to load,
+         so such a card falls back to 600 px. */
+      .resource-view[data-kind="card"]:has(.resource-view-media) {
+        width: min(880px, calc(100vw - 48px));
       }
       .resource-view-body > h2 {
         margin: 0 0 0.5em;
@@ -299,7 +317,9 @@
       .resource-view-picture,
       .resource-view-video {
         display: block;
-        flex: 1 1 320px;
+        /* AM2: 240px (was 320px), so three pictures sit side by side in the
+           880 px card. */
+        flex: 1 1 240px;
         min-width: 0;
         max-width: 100%;
         max-height: 52vh;
@@ -312,8 +332,10 @@
          at most 600 px wide, its height by its content up to a maximum (then
          it scrolls inside), its text at the same size as before; its picture
          (pictures=1, in flood's and wildfire's profiles) is under the title,
-         above the lines, at most 200 px tall. A card's view keeps RC2's large
-         modal above (the owner's answer 5 of plan 018). Evolution Readiness's
+         above the lines, at most 200 px tall. (AM2: a card's view now takes
+         the same rule, in .resource-view above; it no longer keeps RC2's
+         large modal. The rule is kept here too, so the note's size does not
+         hang on the card's.) Evolution Readiness's
          note takes the same size (features/resources.ts is shared). */
       .resource-view[data-kind="note"] {
         width: min(600px, calc(100vw - 48px));

@@ -1,0 +1,618 @@
+[
+ {
+  "name": "after-1440-flood-water-table",
+  "kind": "wide",
+  "presented": true,
+  "x": 280,
+  "y": 218,
+  "w": 880,
+  "h": 465,
+  "scrollH": 465,
+  "clientH": 465,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/watertablediagram.png",
+    "alt": "",
+    "w": 816,
+    "h": 260,
+    "nat": "1504x480"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 52
+ },
+ {
+  "name": "after-1440-flood-flood-diamond",
+  "kind": "tall-square",
+  "presented": true,
+  "x": 280,
+  "y": 70,
+  "w": 880,
+  "h": 760,
+  "scrollH": 926,
+  "clientH": 760,
+  "scrolls": true,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/flood-diamond.png",
+    "alt": "",
+    "w": 816,
+    "h": 468,
+    "nat": "2148x2149"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 84
+ },
+ {
+  "name": "after-1440-flood-levees",
+  "kind": "several",
+  "presented": true,
+  "x": 280,
+  "y": 215,
+  "w": 880,
+  "h": 470,
+  "scrollH": 470,
+  "clientH": 470,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/Twall-Iwall-2.jpg",
+    "alt": "",
+    "w": 400,
+    "h": 300,
+    "nat": "1024x768"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/190620-A-A1408-000.jpeg",
+    "alt": "",
+    "w": 400,
+    "h": 300,
+    "nat": "1280x959"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 52
+ },
+ {
+  "name": "after-1440-flood-impacts",
+  "kind": "several",
+  "presented": true,
+  "x": 280,
+  "y": 256,
+  "w": 880,
+  "h": 387,
+  "scrollH": 387,
+  "clientH": 387,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/TurkeyRiverCityFlood.jpg",
+    "alt": "",
+    "w": 261,
+    "h": 183,
+    "nat": "1280x720"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/TurkeyRiverRuralFlood.jpeg",
+    "alt": "",
+    "w": 261,
+    "h": 183,
+    "nat": "800x559"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/Inundation.png",
+    "alt": "",
+    "w": 261,
+    "h": 183,
+    "nat": "667x374"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 43
+ },
+ {
+  "name": "after-1440-flood-risk-word",
+  "kind": "risk-word",
+  "presented": true,
+  "x": 280,
+  "y": 154,
+  "w": 880,
+  "h": 592,
+  "scrollH": 592,
+  "clientH": 592,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": null,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/model-risk-storm.jpg",
+    "alt": "",
+    "w": 816,
+    "h": 468,
+    "nat": "640x698"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 66
+ },
+ {
+  "name": "after-1440-wildfire-containment",
+  "kind": "wide",
+  "presented": true,
+  "x": 280,
+  "y": 192,
+  "w": 880,
+  "h": 516,
+  "scrollH": 516,
+  "clientH": 516,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/firefighting3.jpg",
+    "alt": "",
+    "w": 816,
+    "h": 277,
+    "nat": "1600x544"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 57
+ },
+ {
+  "name": "after-1440-wildfire-fire-triangle",
+  "kind": "tall-square",
+  "presented": true,
+  "x": 280,
+  "y": 114,
+  "w": 880,
+  "h": 673,
+  "scrollH": 673,
+  "clientH": 673,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/FireTriangle.png",
+    "alt": "",
+    "w": 816,
+    "h": 468,
+    "nat": "1200x1046"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 75
+ },
+ {
+  "name": "after-1440-wildfire-uphill-why",
+  "kind": "video",
+  "presented": true,
+  "x": 280,
+  "y": 119,
+  "w": 880,
+  "h": 663,
+  "scrollH": 663,
+  "clientH": 663,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "VIDEO",
+    "src": "/resource-media/wildfire/Matchstick-slope.mp4",
+    "alt": null,
+    "w": 816,
+    "h": 458,
+    "nat": "641x360"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 74
+ },
+ {
+  "name": "after-1440-wildfire-warming",
+  "kind": "several",
+  "presented": true,
+  "x": 280,
+  "y": 234,
+  "w": 880,
+  "h": 432,
+  "scrollH": 432,
+  "clientH": 432,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/2021SummerPackage_Map_en_notitle_lg.png",
+    "alt": "",
+    "w": 261,
+    "h": 193,
+    "nat": "1350x900"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/usdroughtmonitor-weekly-ndmc--1000x704--2021-06-15.png",
+    "alt": "",
+    "w": 261,
+    "h": 193,
+    "nat": "1000x704"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/FutureVeryLargeFires_620.png",
+    "alt": "",
+    "w": 261,
+    "h": 193,
+    "nat": "620x458"
+   }
+  ],
+  "pctW": 61,
+  "pctH": 48
+ },
+ {
+  "name": "after-1440-wildfire-how-fires-start",
+  "kind": "words-only",
+  "presented": true,
+  "x": 420,
+  "y": 343,
+  "w": 600,
+  "h": 215,
+  "scrollH": 215,
+  "clientH": 215,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [],
+  "pctW": 42,
+  "pctH": 24
+ },
+ {
+  "name": "after-1440-wildfire-hazard-word",
+  "kind": "words-only",
+  "presented": true,
+  "x": 420,
+  "y": 354,
+  "w": 600,
+  "h": 192,
+  "scrollH": 192,
+  "clientH": 192,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": null,
+  "media": [],
+  "pctW": 42,
+  "pctH": 21
+ },
+ {
+  "name": "after-1280-flood-water-table",
+  "kind": "wide",
+  "presented": true,
+  "x": 200,
+  "y": 168,
+  "w": 880,
+  "h": 465,
+  "scrollH": 465,
+  "clientH": 465,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/watertablediagram.png",
+    "alt": "",
+    "w": 816,
+    "h": 260,
+    "nat": "1504x480"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 58
+ },
+ {
+  "name": "after-1280-flood-flood-diamond",
+  "kind": "tall-square",
+  "presented": true,
+  "x": 200,
+  "y": 24,
+  "w": 880,
+  "h": 752,
+  "scrollH": 874,
+  "clientH": 752,
+  "scrolls": true,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/flood-diamond.png",
+    "alt": "",
+    "w": 816,
+    "h": 416,
+    "nat": "2148x2149"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 94
+ },
+ {
+  "name": "after-1280-flood-levees",
+  "kind": "several",
+  "presented": true,
+  "x": 200,
+  "y": 165,
+  "w": 880,
+  "h": 470,
+  "scrollH": 470,
+  "clientH": 470,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/Twall-Iwall-2.jpg",
+    "alt": "",
+    "w": 400,
+    "h": 300,
+    "nat": "1024x768"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/190620-A-A1408-000.jpeg",
+    "alt": "",
+    "w": 400,
+    "h": 300,
+    "nat": "1280x959"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 59
+ },
+ {
+  "name": "after-1280-flood-impacts",
+  "kind": "several",
+  "presented": true,
+  "x": 200,
+  "y": 206,
+  "w": 880,
+  "h": 387,
+  "scrollH": 387,
+  "clientH": 387,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/TurkeyRiverCityFlood.jpg",
+    "alt": "",
+    "w": 261,
+    "h": 183,
+    "nat": "1280x720"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/TurkeyRiverRuralFlood.jpeg",
+    "alt": "",
+    "w": 261,
+    "h": 183,
+    "nat": "800x559"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/Inundation.png",
+    "alt": "",
+    "w": 261,
+    "h": 183,
+    "nat": "667x374"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 48
+ },
+ {
+  "name": "after-1280-flood-risk-word",
+  "kind": "risk-word",
+  "presented": true,
+  "x": 200,
+  "y": 130,
+  "w": 880,
+  "h": 540,
+  "scrollH": 540,
+  "clientH": 540,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": null,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/flood/model-risk-storm.jpg",
+    "alt": "",
+    "w": 816,
+    "h": 416,
+    "nat": "640x698"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 68
+ },
+ {
+  "name": "after-1280-wildfire-containment",
+  "kind": "wide",
+  "presented": true,
+  "x": 200,
+  "y": 142,
+  "w": 880,
+  "h": 516,
+  "scrollH": 516,
+  "clientH": 516,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/firefighting3.jpg",
+    "alt": "",
+    "w": 816,
+    "h": 277,
+    "nat": "1600x544"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 65
+ },
+ {
+  "name": "after-1280-wildfire-fire-triangle",
+  "kind": "tall-square",
+  "presented": true,
+  "x": 200,
+  "y": 90,
+  "w": 880,
+  "h": 621,
+  "scrollH": 621,
+  "clientH": 621,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/FireTriangle.png",
+    "alt": "",
+    "w": 816,
+    "h": 416,
+    "nat": "1200x1046"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 78
+ },
+ {
+  "name": "after-1280-wildfire-uphill-why",
+  "kind": "video",
+  "presented": true,
+  "x": 200,
+  "y": 90,
+  "w": 880,
+  "h": 621,
+  "scrollH": 621,
+  "clientH": 621,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "VIDEO",
+    "src": "/resource-media/wildfire/Matchstick-slope.mp4",
+    "alt": null,
+    "w": 816,
+    "h": 416,
+    "nat": "641x360"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 78
+ },
+ {
+  "name": "after-1280-wildfire-warming",
+  "kind": "several",
+  "presented": true,
+  "x": 200,
+  "y": 184,
+  "w": 880,
+  "h": 432,
+  "scrollH": 432,
+  "clientH": 432,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/2021SummerPackage_Map_en_notitle_lg.png",
+    "alt": "",
+    "w": 261,
+    "h": 193,
+    "nat": "1350x900"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/usdroughtmonitor-weekly-ndmc--1000x704--2021-06-15.png",
+    "alt": "",
+    "w": 261,
+    "h": 193,
+    "nat": "1000x704"
+   },
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/FutureVeryLargeFires_620.png",
+    "alt": "",
+    "w": 261,
+    "h": 193,
+    "nat": "620x458"
+   }
+  ],
+  "pctW": 69,
+  "pctH": 54
+ },
+ {
+  "name": "after-1280-wildfire-how-fires-start",
+  "kind": "words-only",
+  "presented": true,
+  "x": 340,
+  "y": 293,
+  "w": 600,
+  "h": 215,
+  "scrollH": 215,
+  "clientH": 215,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": 23,
+  "media": [],
+  "pctW": 47,
+  "pctH": 27
+ },
+ {
+  "name": "after-1280-wildfire-hazard-word",
+  "kind": "words-only",
+  "presented": true,
+  "x": 340,
+  "y": 304,
+  "w": 600,
+  "h": 192,
+  "scrollH": 192,
+  "clientH": 192,
+  "scrolls": false,
+  "titlePx": 32,
+  "linePx": null,
+  "media": [],
+  "pctW": 47,
+  "pctH": 24
+ }
+]

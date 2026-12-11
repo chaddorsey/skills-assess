@@ -23,6 +23,10 @@
 //  - "A click outside" now clicks the page's top-left corner (RC1's point, the simulation's lower left, is inside the
 //    large modal).
 //  - Pictures go to docs/completion/018-RC2-shots/ (RC1's pictures in 018-RC1-shots/ are left as committed).
+//
+// PLAN 019, UNIT AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "Cards can shrink to
+// their content."): the larger view is no longer the large modal: it is sized by its content (at most 600 px wide for
+// words only, 880 with pictures; height by content up to a maximum). Test 1 asserts that in place of "at least 70%".
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -189,8 +193,14 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
     return { titlePx: px(t), linePx: px(p), firstRowChars: firstRow, titleTop: t.getBoundingClientRect().top - d.getBoundingClientRect().top };
   });
   console.log(`RC2 large modal: ${JSON.stringify(v)} (viewport 1440x900: ${((100 * v.width) / 1440).toFixed(1)}% x ${((100 * v.height) / 900).toFixed(1)}%), text ${JSON.stringify(text)}`);
-  expect(v.width).toBeGreaterThanOrEqual(0.7 * 1440);
-  expect(v.height).toBeGreaterThanOrEqual(0.7 * 900);
+  // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "Cards can shrink to their content."; unit
+  // AM2): the card's view is sized by its content, as the note's: at most 600 px wide here (words only: the Playwright
+  // build has the profile, and so pictures=1, off), inside the window with 24 px clear. Was: v.width >= 0.7 * 1440 and
+  // v.height >= 0.7 * 900 (RC2's large modal).
+  expect(v.width).toBeLessThanOrEqual(600);
+  expect(v.x).toBeGreaterThanOrEqual(24);
+  expect(v.y).toBeGreaterThanOrEqual(24);
+  expect(v.y + v.height).toBeLessThanOrEqual(900 - 24);
   expect(Math.abs(text.titlePx - 32)).toBeLessThanOrEqual(2);
   expect(text.linePx).toBeGreaterThanOrEqual(22);
   expect(text.linePx).toBeLessThanOrEqual(24);

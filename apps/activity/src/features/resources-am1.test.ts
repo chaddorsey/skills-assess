@@ -94,16 +94,19 @@ describe("AM1: the pictures are committed, each named by a table and listed in S
 });
 
 describe("AM1: each \"About this model\" note has a picture of the model", () => {
-  it("flood's note: our crop of the model's own map at a flood's peak; its alt text reuses the approved W-CX-a2p1-4-alt, its place not yet confirmed", () => {
+  // // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"; unit AM2): the place is confirmed, so `reuse` is dropped.
+  // Was: "..., its place not yet confirmed" and alt { row: "W-CX-a2p1-4-alt", reuse: true }.
+  it("flood's note: our crop of the model's own map at a flood's peak; its alt text is the approved W-CX-a2p1-4-alt, its place confirmed (AM2)", () => {
     const n = noteOf(FLOOD_RESOURCES);
-    expect(n.media?.map((m) => [m.src, m.kind, m.licence, m.alt])).toEqual([["flood/model-flood-band.jpg", "picture", "own-capture", { row: "W-CX-a2p1-4-alt", reuse: true }]]);
+    expect(n.media?.map((m) => [m.src, m.kind, m.licence, m.alt])).toEqual([["flood/model-flood-band.jpg", "picture", "own-capture", { row: "W-CX-a2p1-4-alt" }]]);
     expect(floodCurriculum.context?.wording.find((r) => r.id === "W-CX-a2p1-4-alt")).toMatchObject({ status: "approved", text: FLOOD_ALT });
   });
 
-  it("wildfire's note: our capture of the model from above; its alt text is the new draft row W6-W-picture-alt", () => {
+  // // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"; unit AM2): W6-W-picture-alt is approved. Was: "... the new draft row ..." and status "draft".
+  it("wildfire's note: our capture of the model from above; its alt text is the row W6-W-picture-alt, approved (AM2)", () => {
     const n = noteOf(WILDFIRE_RESOURCES);
     expect(n.media?.map((m) => [m.src, m.kind, m.licence, m.alt])).toEqual([["wildfire/model-fire-spreading.jpg", "picture", "own-capture", { row: "W6-W-picture-alt" }]]);
-    expect(WILDFIRE_SCAFFOLD_WORDS.find((r) => r.id === "W6-W-picture-alt")?.status).toBe("draft");
+    expect(WILDFIRE_SCAFFOLD_WORDS.find((r) => r.id === "W6-W-picture-alt")?.status).toBe("approved");
   });
 
   it("wildfire, pictures=1: the note's view is marked a note and shows the title, the picture, then its lines unchanged; no thumbnail in the tray", () => {
@@ -117,8 +120,9 @@ describe("AM1: each \"About this model\" note has a picture of the model", () =>
     expect(img.getAttribute("src")).toBe(`${RESOURCE_MEDIA_BASE}wildfire/model-fire-spreading.jpg`);
     expect(img.dataset.licence).toBe("own-capture");
     expect(img.dataset.internalTestOnly).toBeUndefined();
-    // A draft alt text is not shown without drafts=1 (as the context slides do): alt="".
-    expect(img.getAttribute("alt")).toBe("");
+    // // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"; unit AM2): the approved alt text is shown without drafts=1, unmarked.
+    // Was: A draft alt text is not shown without drafts=1 (as the context slides do): expect(img.getAttribute("alt")).toBe("").
+    expect(img.getAttribute("alt")).toBe(WILDFIRE_ALT);
     expect(img.dataset.wording).toBeUndefined();
     expect([...body.querySelectorAll("p")].map((p) => p.textContent)).toEqual([
       "This model shows how a fire spreads across the land. Some things are left out:",
@@ -129,11 +133,13 @@ describe("AM1: each \"About this model\" note has a picture of the model", () =>
     ]);
   });
 
-  it("wildfire, pictures=1&drafts=1: the draft alt text is shown, marked", () => {
+  // // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"; unit AM2): approved, so unmarked with drafts=1 too.
+  // Was: "the draft alt text is shown, marked", alt `${WILDFIRE_ALT} [draft]` and data-wording "draft".
+  it("wildfire, pictures=1&drafts=1: the approved alt text is shown, unmarked (AM2)", () => {
     mountWildfire("a2p3", "?resources=1&pictures=1&drafts=1");
     const img = openNote().querySelector<HTMLImageElement>('[data-testid="resource-view-picture"]')!;
-    expect(img.getAttribute("alt")).toBe(`${WILDFIRE_ALT} [draft]`);
-    expect(img.dataset.wording).toBe("draft");
+    expect(img.getAttribute("alt")).toBe(WILDFIRE_ALT);
+    expect(img.dataset.wording).toBeUndefined();
   });
 
   it("wildfire without pictures=1: the note has no picture", () => {
@@ -141,20 +147,24 @@ describe("AM1: each \"About this model\" note has a picture of the model", () =>
     expect(openNote().querySelector("img, video")).toBeNull();
   });
 
-  it("flood, pictures=1: the note shows the model's map before its lines; the reused alt is shown only with drafts=1, marked", () => {
+  // // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"; unit AM2): the reused alt's place is confirmed: shown without drafts=1,
+  // unmarked, and unmarked with it. Was: "the reused alt is shown only with drafts=1, marked": alt "" without drafts=1,
+  // and `${FLOOD_ALT} [draft]` with data-wording "draft" with it.
+  it("flood, pictures=1: the note shows the model's map before its lines; the reused alt, its place confirmed, is shown without drafts=1, unmarked (AM2)", () => {
     mountFlood("a2p1", "?resources=1&pictures=1");
     let view = openNote();
     expect(view.dataset.kind).toBe("note");
     let img = view.querySelector<HTMLImageElement>('[data-testid="resource-view-picture"]')!;
     expect(img.getAttribute("src")).toBe(`${RESOURCE_MEDIA_BASE}flood/model-flood-band.jpg`);
-    expect(img.getAttribute("alt")).toBe("");
+    expect(img.getAttribute("alt")).toBe(FLOOD_ALT);
+    expect(img.dataset.wording).toBeUndefined();
     expect([...view.querySelector(".resource-view-body")!.children].map((el) => el.tagName).slice(0, 3)).toEqual(["H2", "DIV", "P"]);
     document.body.replaceChildren((app = document.createElement("div")));
     mountFlood("a2p1", "?resources=1&pictures=1&drafts=1");
     view = openNote();
     img = view.querySelector<HTMLImageElement>('[data-testid="resource-view-picture"]')!;
-    expect(img.getAttribute("alt")).toBe(`${FLOOD_ALT} [draft]`);
-    expect(img.dataset.wording).toBe("draft");
+    expect(img.getAttribute("alt")).toBe(FLOOD_ALT);
+    expect(img.dataset.wording).toBeUndefined();
   });
 
 });
