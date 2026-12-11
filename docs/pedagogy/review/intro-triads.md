@@ -6,4 +6,55 @@ Every row is PROPOSED, NOT APPROVED unless it says otherwise, and is posed only 
 
 ## geo-flood-678
 
-No rows.
+### IF-1 (activity a1; posed on a1p7) PROPOSED, NOT APPROVED
+
+Offered in full on: a1p7.
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Why one run settles it |
+|---|---|---|---|---|---|
+| 1 | ST-F-001 | The areas next to the river and lower than it are the ones that flood. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run that floods, read at several places."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level medium |
+| 2 | ST-F-002 | Only one spot on the map will flood; the rest of the map stays dry. (its approved sign wording) | FALSE in the model | computable; sign unmeasured | read through its counterpart ST-F-001's entry; within-run, minimumRuns 1 ("One run that floods, read at several places."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level medium |
+| 3 | ST-F-032 | A flood can keep going after the rain stops. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run, read before and after the rain ends."); seen-enough condition C; no setting change from the page's defaults; G3 holds storm-length short |
+
+Why: Plan 029 B5 IF-1: flood's first page. Two true signs and one false; ST-F-002 is ST-F-001's counterpart, so the run that shows ST-F-001 discounts it. Every sign is a one-run, within-run read with no setting change.
+
+Flag: B5 says one heavy, long storm settles all three. G3 holds ST-F-001 at a long storm and ST-F-032 at a short one, and the reader agrees (measured with flood's reader port on synthetic a1p7 runs, apps/activity/src/evidence/intro-sequence.test.ts and src/features/intro-sequence-walk.test.ts): a three-day heavy storm shows ST-F-001 and ST-F-002, not ST-F-032; a one-day storm shows ST-F-032, not ST-F-001 or ST-F-002. So one run settles one pair or the other, not all three; each sign is still one-run workable.
+
+Check: IT1 to IT12 pass.
+
+### IF-2 (activity a3; posed on a3p4) PROPOSED, NOT APPROVED
+
+Offered in full on: a3p4.
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Why one run settles it |
+|---|---|---|---|---|---|
+| 1 | ST-F-001 | The areas next to the river and lower than it are the ones that flood. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run that floods, read at several places."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level medium |
+| 2 | ST-F-032 | A flood can keep going after the rain stops. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run, read before and after the rain ends."); seen-enough condition C; no setting change from the page's defaults; G3 holds storm-length short |
+| 3 | ST-F-033 | A flood can affect people whose buildings stay dry, by cutting off the roads they need. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run that floods, read at a road and at the dry places it links."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level high, time-period present, levees none |
+
+Why: Plan 029 B5 IF-2: three true signs (allowed by the owner's answer to B9 Q1). Each is one run, within-run, no setting change.
+
+Flag: B5 placed IF-2 on activity a1 (a1p7), saying ST-F-033's reveal offers all there. reveal-flood.json gives a1p7 offers 'part' for ST-F-033 (missing 'time-period at present'), so on a1 the row fails IT5. It is placed on a3 (a3p4), where all three are offered in full. An all-true a1 alternative is not available among approved statements: ST-F-042 (the other one-run within-run C reader) has G1 truth unknown (fails IT3).
+
+- Mechanism ST-F-033: shown by ST-F-033's read "whether water covers Route 8 while places beside it stay dry".
+
+Check: IT1 to IT12 pass.
+
+### IF-3 (activity a3; posed on a3p4) PROPOSED, NOT APPROVED
+
+Offered in full on: a3p4.
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Why one run settles it |
+|---|---|---|---|---|---|
+| 1 | ST-F-033 | A flood can affect people whose buildings stay dry, by cutting off the roads they need. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run that floods, read at a road and at the dry places it links."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level high, time-period present, levees none |
+| 2 | ST-F-017 | A flood only affects people whose buildings are under water. | FALSE in the model | computable; sign unmeasured | read through its counterpart ST-F-033's entry; within-run, minimumRuns 1 ("One run that floods, read at a road and at the dry places it links."); seen-enough condition B; no setting change from the page's defaults; G3 holds rain-amount heavy, storm-length long, starting-water-level high, time-period present, levees none |
+| 3 | ST-F-032 | A flood can keep going after the rain stops. | TRUE in the model | computable; sign unmeasured | within-run, minimumRuns 1 ("One run, read before and after the rain ends."); seen-enough condition C; no setting change from the page's defaults; G3 holds storm-length short |
+
+Why: Plan 029 B5 IF-3: roads cut off while buildings stay dry. ST-F-017 is ST-F-033's counterpart, read through its entry. Each sign is one run, within-run, no setting change.
+
+Flag: G3 holds ST-F-033 at a long storm with high water in the present period, and ST-F-032 at a short storm; as for IF-1, one run may settle ST-F-033 and ST-F-017 or ST-F-032, not all three (not measured on a3p4).
+
+- Mechanism ST-F-033: shown by ST-F-033's read "whether water covers Route 8 while places beside it stay dry".
+- Mechanism ST-F-017: refutable by ST-F-033: one run that floods Route 8 while places beside it stay dry: ST-F-033's within-run read at the road and the dry places it links.
+
+Check: IT1 to IT12 pass.

@@ -30,6 +30,8 @@ import {
   FLOOD_TRIADS,
   type Curriculum,
   type StarterWording,
+  // Plan 029, unit U11.
+  INTRO_TRIADS,
 } from "@hazbot/contracts";
 import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE } from "../../engine/ladder/flood-targets";
 import { FLOOD_GLOSSES, type GlossSpec } from "./glosses";
@@ -125,4 +127,9 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   // K17 (plan 020, unit CX1): the context slides (./context.ts), shown only with context=1 (features/context.ts). Every
   // slide word is a draft row (W-CX-*), shown only with drafts=1; the questions are the approved central questions.
   context: FLOOD_CONTEXT,
+  // K18 (plan 029, unit U11; docs/plans/2026-12-10-029-intro-triads-investigation.md B5): the intro triads IF-1 (a1p7),
+  // IF-2 and IF-3 (a3p4), all PROPOSED, NOT APPROVED (generated from docs/pedagogy/store/authored/intro-triads.json; the
+  // owner's sheet is docs/pedagogy/review/intro-triads.md). Read only with intro=1 (in no defaults profile) and, while
+  // PROPOSED, drafts=1 (features/engine.ts mountIntroPresenter).
+  introTriads: INTRO_TRIADS.filter((r) => r.curriculum === "geo-flood-678"),
 };

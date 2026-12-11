@@ -16,19 +16,23 @@ describe("plan 029 U1: K18 introTriads, a curriculum member", () => {
     expect(CURRICULUM_MEMBERS.at(-1)).toBe("introTriads");
   });
 
-  it("is absent on every curriculum", () => {
+  // Plan 029, unit U11 (named edit of this unit's own test; was: absent on every curriculum, INTRO_TRIADS empty): flood's
+  // curriculum holds its rows IF-1, IF-2, IF-3, all PROPOSED; every other curriculum has none.
+  it("is absent on every curriculum but flood's, whose rows (U11) are all PROPOSED", () => {
     const present = CURRICULA.filter((c) => curriculumParts(c)!.introTriads !== null).map((c) => c.id);
-    expect(present).toEqual([]);
-    expect(INTRO_TRIADS).toEqual([]);
+    expect(present).toEqual(["geo-flood-678"]);
+    const flood = CURRICULA.find((c) => c.id === "geo-flood-678")!;
+    expect(flood.introTriads!.map((r) => r.id)).toEqual(["IF-1", "IF-2", "IF-3"]);
+    expect(INTRO_TRIADS.every((r) => r.status === "PROPOSED")).toBe(true);
   });
 
-  it("every simulation's curriculum lists it as absent", () => {
+  it("every simulation's curriculum lists it as absent but flood's", () => {
     const absent = Object.values(SIMS)
       .filter((a) => a.curriculum !== undefined)
       .map((a) => [a.key, curriculumParts(a.curriculum, a)!.introTriads === null ? "curriculum.introTriads" : "present"]);
     expect(Object.fromEntries(absent)).toEqual({
       "wildfire-model": "curriculum.introTriads",
-      "flooding-model": "curriculum.introTriads",
+      "flooding-model": "present",
       "connected-bio-spaces": "curriculum.introTriads",
       lab: "curriculum.introTriads",
       "evolution-readiness": "curriculum.introTriads",
