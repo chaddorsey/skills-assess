@@ -72,9 +72,9 @@ export const INTRO_TRIADS: readonly IntroTriadRow[] = [
   { id: "IF-6", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-005", "ST-F-009", "ST-FI-001"], status: "APPROVED", pages: ["a1p7"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
   { id: "IF-7", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-032"], status: "APPROVED", pages: ["a1p7"], truths: [true, true, true], introHolds: { "ST-F-032": [] } },
   { id: "IF-8", curriculum: "geo-flood-678", activity: "a2", signs: ["ST-FI-005", "ST-F-009", "ST-FI-002"], status: "APPROVED", pages: ["a2p1"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
-  { id: "IE-1", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-001", "ST-E-002", "ST-E-004"], status: "CANDIDATE", pages: ["a1p3"], truths: [true, true, false], introHolds: {} },
-  { id: "IE-2", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-005", "ST-E-006", "ST-E-007"], status: "CANDIDATE", pages: ["a1p4"], truths: [true, true, false], introHolds: {} },
-  { id: "IE-3", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-001", "ST-E-005", "ST-E-008"], status: "CANDIDATE", pages: ["a1p4"], truths: [true, true, false], introHolds: {} },
+  { id: "IE-1", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-001", "ST-E-002", "ST-E-004"], status: "APPROVED", pages: ["a1p3"], truths: [true, true, false], introHolds: {} },
+  { id: "IE-2", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-005", "ST-E-006", "ST-E-007"], status: "APPROVED", pages: ["a1p4"], truths: [true, true, false], introHolds: {} },
+  { id: "IE-3", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-001", "ST-E-005", "ST-E-008"], status: "APPROVED", pages: ["a1p4"], truths: [true, true, false], introHolds: {} },
 ];
 
 export const INTRO_STATEMENTS: readonly IntroStatementRow[] = [

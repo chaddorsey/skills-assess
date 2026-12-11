@@ -2,7 +2,7 @@
 // responses.json): the intro sequence on Evolution Readiness's rows path. The real ER reader and the common rows source
 // (createRowsSituationsSource with its `intro` option, ./intro-situations.ts), the real per-box reader port
 // (sims/evolution-readiness/facts/boxes.ts erBoxesIntroReader) and evo's generated intro rows (IE-1 on a1p3, IE-2 and
-// IE-3 on a1p4, CANDIDATE); a stand-in presenter that records what it is asked to carry. Records are built as the page
+// IE-3 on a1p4; APPROVED since plan 030 EA, CANDIDATE before); a stand-in presenter that records what it is asked to carry. Records are built as the page
 // builds them: stream events through the app's record, the model's state with per-box `places` in their data.
 import { ER_PAGE_TABLE, INTRO_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
@@ -88,8 +88,9 @@ function world(page: string, intro = true) {
 }
 
 describe("plan 030 EP: the intro sequence on Evolution Readiness's rows path (intro=1)", () => {
-  it("evo's rows are IE-1 (a1p3), IE-2 and IE-3 (a1p4), CANDIDATE, posable without drafts=1", () => {
-    expect(ROWS.map((r) => [r.id, r.status, r.pages])).toEqual([["IE-1", "CANDIDATE", ["a1p3"]], ["IE-2", "CANDIDATE", ["a1p4"]], ["IE-3", "CANDIDATE", ["a1p4"]]]);
+  it("evo's rows are IE-1 (a1p3), IE-2 and IE-3 (a1p4), APPROVED, posable without drafts=1", () => {
+    // Plan 030 EA (named edit; the owner's round-5 EP-E-candidates = approve): APPROVED; was CANDIDATE.
+    expect(ROWS.map((r) => [r.id, r.status, r.pages])).toEqual([["IE-1", "APPROVED", ["a1p3"]], ["IE-2", "APPROVED", ["a1p4"]], ["IE-3", "APPROVED", ["a1p4"]]]);
   });
 
   it("a1p3: run 1 (young plants) -> the runs point at Play; run 2 (flowers in box 1, barren box 2) -> the save point; a save -> the intro triad IE-1", () => {
@@ -120,6 +121,29 @@ describe("plan 030 EP: the intro sequence on Evolution Readiness's rows path (in
     w.save(w.starts()[1]!);
     w.quiet();
     expect(w.carried.at(-1)).toBe("R-intro-triad");
+  });
+
+  // Plan 030 EA (the owner's round-5 EP-scope-per-page = once, "one per activity (a1p4 would then pose nothing after
+  // a1p3)"): after a1p3 has put up IE-1, a1p4 raises none of the intro rows (the test above: a fresh a1p4 does).
+  it("once per activity: after a1p3's intro triad, a1p4 raises no intro row", () => {
+    const w = world("a1p3");
+    w.run([young(10), young(8)], [young(10), young(8)]);
+    w.quiet();
+    w.reset();
+    w.run([young(10), young(8), young(6)], [bloom(10), bare(8), gone(6)]);
+    w.quiet();
+    w.save(w.starts()[1]!);
+    w.quiet();
+    expect(w.carried.at(-1)).toBe("R-intro-triad");
+    const before = w.carried.length;
+    w.r.setRung("a1p4");
+    w.run([young(10, "1"), young(6, "5")], [young(10, "1"), young(6, "5")]);
+    w.quiet();
+    w.reset();
+    w.run([young(10, "1"), young(6, "5"), young(2, "9"), young(10, "9")], [bloom(10, "1"), bloom(6, "5"), bloom(2, "9"), gone(10, "9")]);
+    w.quiet();
+    expect(w.carried.slice(before)).toEqual([]);
+    expect(w.decisions().filter((d) => d.startsWith("R-intro")).length).toBe(3);
   });
 
   it("the reader port: a1p3's run 2 settles ST-E-001, 002 and 004 (so IE-1's true signs: the save point fires)", () => {

@@ -140,6 +140,24 @@ export function introRowsOn(rows: readonly IntroTriadRow[], page: string, pageOr
   return rows.filter((r) => r.activity === activity && r.pages.includes(page));
 }
 
+// Plan 030 EA (the owner's round-5 EP-scope-per-page = once, label "once: one per activity (a1p4 would then pose nothing
+// after a1p3)"; docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json): ONE intro triad per activity.
+// The rows posed on `page` given the record so far: introRowsOn's, or none once the record shows an intro row of the
+// same activity put up on ANOTHER page of the intro scope. So on Evolution Readiness (a1p3 and a1p4 both activity a1)
+// a1p4 poses nothing after a1p3 has posed IE-1, and a1p3 nothing after a1p4 has posed IE-2 or IE-3; a page whose
+// activity's triad was never put up elsewhere still poses its own. Was (EP, BR4-E-scope): each scope page posed its own
+// whatever the other had done. Flood is unchanged: its two scope pages are different activities.
+export function introRowsOnFor(entries: readonly EvidenceEntry[], rows: readonly IntroTriadRow[], page: string, pageOrder: readonly string[], questionPages?: Readonly<Record<string, string>>, scope: number = INTRO_SCOPE_MODEL_PAGES): IntroTriadRow[] {
+  const here = introRowsOn(rows, page, pageOrder, questionPages, scope);
+  if (here.length === 0) return here;
+  const activity = here[0]!.activity;
+  const elsewhere = introScopePages(pageOrder, scope)
+    .filter((p) => p !== page)
+    .flatMap((p) => introRowsOn(rows, p, pageOrder, questionPages, scope))
+    .filter((r) => r.activity === activity && !here.includes(r));
+  return elsewhere.length > 0 && introShown(entries, elsewhere).size > 0 ? [] : here;
+}
+
 // The intro rows the record shows were put up: an `action-dispatched` showSigns whose ideas are exactly a row's signs,
 // in order (features/statement-family.ts `triadsShown`, the same reading over intro rows).
 export function introShown(entries: readonly EvidenceEntry[], rows: readonly { readonly id: string; readonly signs: readonly string[] }[]): Set<string> {

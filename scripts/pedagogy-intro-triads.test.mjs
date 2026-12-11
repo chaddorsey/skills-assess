@@ -171,21 +171,24 @@ test('round 4: the four rows (APPROVED by the owner, round 4) pass IT1-IT16 on H
 // Plan 030 EP (the owner's round-4 BR4-E-IE-* = candidate, BR4-E-reader = fund, BR4-E-scope = confirm): Evolution
 // Readiness's three candidate rows pass IT1-IT15 now that their readers exist; IE-1 on a1p3, IE-2 and IE-3 on a1p4 (each
 // intro-scope page poses its own); without the readers (IT6) and without the candidate record they fail.
-test('EP: evo candidates IE-1 (a1p3), IE-2 and IE-3 (a1p4) pass on HEAD data; IT6 and the candidate record are checked', () => {
+// Plan 030 EA (named edit; the owner's round-5 EP-E-candidates = approve, docs/pedagogy/review/answers-2026-12-11-intro-
+// round-5/responses.json): the three rows are APPROVED now, each with its approval record. Was: CANDIDATE, with the
+// candidate record checked.
+test('EP: evo rows IE-1 (a1p3), IE-2 and IE-3 (a1p4) pass on HEAD data; IT6 and the approval record are checked', () => {
   const doc = authored4();
   const E = 'evolution-readiness-000';
   const ctxE = loadIntroContext(E);
   const rows = doc.curricula[E].rows;
   assert.deepEqual(checkIntroRows(E, rows, ctxE), []);
   assert.deepEqual(rows.map((r) => [r.id, r.status, r.signs, scopedPagesOf(r, ctxE)]), [
-    ['IE-1', 'CANDIDATE', ['ST-E-001', 'ST-E-002', 'ST-E-004'], ['a1p3']],
-    ['IE-2', 'CANDIDATE', ['ST-E-005', 'ST-E-006', 'ST-E-007'], ['a1p4']],
-    ['IE-3', 'CANDIDATE', ['ST-E-001', 'ST-E-005', 'ST-E-008'], ['a1p4']],
+    ['IE-1', 'APPROVED', ['ST-E-001', 'ST-E-002', 'ST-E-004'], ['a1p3']],
+    ['IE-2', 'APPROVED', ['ST-E-005', 'ST-E-006', 'ST-E-007'], ['a1p4']],
+    ['IE-3', 'APPROVED', ['ST-E-001', 'ST-E-005', 'ST-E-008'], ['a1p4']],
   ]);
   const noReaders = { ...ctxE, readers: { ...ctxE.readers, 'evolution-readiness': { computable: new Set(), approximate: new Set() } } };
   assert.ok(checkIntroRows(E, rows, noReaders).some((x) => x.includes('IT6')));
-  const { candidate: _c, ...bare } = rows[0];
-  assert.ok(checkIntroRows(E, [bare], ctxE).some((x) => x.includes('candidate: { date, by, how }')));
+  const { approval: _a, ...bare } = rows[0];
+  assert.ok(checkIntroRows(E, [bare], ctxE).some((x) => x.includes('approval: { date, by, how }')));
 });
 
 test('round 4, IT15: a row naming ST-F-009 passes IT13 on a1p7 only with its intro-only condition', () => {

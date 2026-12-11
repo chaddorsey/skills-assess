@@ -4,7 +4,9 @@
 //  - a1p3: run 1 -> the runs point at Play; run 2 planted in boxes 1-3 -> the save point at "Save this run"; the save ->
 //    the intro triad IE-1 (ST-E-001 / 002 / 004) on three siblings' signs; the pick opens the card; the student agrees
 //    citing the saved run; the next Start sends the siblings away (R4-card-over-signs).
-//  - a1p4: the same to the intro triad (IE-2 or IE-3: each scope page poses its own).
+//    Plan 030 EA (the owner's round-5 EP-scope-per-page = once, "one per activity (a1p4 would then pose nothing after
+//    a1p3)"): then, in the same browser, a1p4: a run closes and no intro row is decided there.
+//  - a1p4, fresh (no intro triad of activity a1 put up yet): the same to the intro triad (IE-2 or IE-3).
 //  - a1p3 without intro=1: nothing of the sequence.
 // Every test is held to 5 minutes; every wait is bounded. With HAZBOT_IE1_WRITE=1 (and only then) the records of
 // the two intro walks are written to fixtures/evolution-readiness/intro-ep-<page>.json (real recorded runs for the
@@ -178,6 +180,21 @@ test("EP a1p3 (intro=1): runs point, save point, intro triad IE-1, the pick and 
   await page.waitForTimeout(2000);
   await shot(page, "e05-a1p3-after-leave.png");
   await writeFixture(page, "a1p3");
+
+  // Once per activity (EA): a1p4 in the same browser poses nothing after a1p3's IE-1.
+  await ready(page, "a1p4");
+  const from = ((await record(page)).at(-1)?.seq as number | undefined) ?? 0;
+  await plant(page, "add-seeds-1", [0]);
+  await runTo(page, 20);
+  await page.waitForTimeout(25_000);
+  const after = await decisions(page);
+  note("a1p4 after a1p3 decisions", after.filter((d) => d.startsWith("R-")));
+  const pages = [...new Set((await record(page)).map((e) => e.rung))];
+  note("a1p4 after a1p3 record pages", pages);
+  expect(pages).toContain("a1p3");
+  // Only decisions raised on a1p4 (their key's seq after the load); a1p3's, if the record carries them, are older.
+  expect(after.filter((d) => /^R-intro-/.test(d) && Number(/:(\d+)/.exec(d)?.[1] ?? 0) > from)).toEqual([]);
+  await shot(page, "e08-a1p4-after-a1p3-nothing.png");
   expect(errors).toEqual([]);
 });
 

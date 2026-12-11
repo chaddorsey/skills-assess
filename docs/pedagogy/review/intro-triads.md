@@ -137,7 +137,7 @@ Check: IT1 to IT15 pass.
 
 ## evolution-readiness-000
 
-### IE-1 (activity a1; posed on a1p3) CANDIDATE (posable with intro=1), NOT APPROVED
+### IE-1 (activity a1; posed on a1p3) APPROVED
 
 Offered in full on: a1p3. Achievable (IT13) on: a1p3.
 
@@ -151,11 +151,9 @@ Offered in full on: a1p3. Achievable (IT13) on: a1p3.
 
 Why: Plan 030 BR4 (docs/completion/030-BR4-rows.json, BR4-E-IE-a1p3), for a1p3 ("Growing healthy plants": one seed packet, five boxes of different light): two true statements and one false, the same three as the approved dispute triad TR-E-01. One run that plants the packet in several boxes settles each: flowers in one box and not in another (ST-E-001), alive in one box and dying in another (ST-E-002), a grown plant alive without flowers (ST-E-004 discounted).
 
-Candidate: 2026-12-11, the owner: BR4-E-IE-a1p3 = candidate (label "candidate: keep as a candidate until its reader exists") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "The owner's round-4 answers". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved.
-
 Check: IT1 to IT15 pass.
 
-### IE-2 (activity a1; posed on a1p4) CANDIDATE (posable with intro=1), NOT APPROVED
+### IE-2 (activity a1; posed on a1p4) APPROVED
 
 Offered in full on: a1p4. Achievable (IT13) on: a1p4.
 
@@ -169,11 +167,9 @@ Offered in full on: a1p4. Achievable (IT13) on: a1p4.
 
 Why: Plan 030 BR4 (BR4-E-IE-a1p4-A), for a1p4 ("Flower box challenge": three packets of leaf size 1, 5 and 9): the same three as the approved dispute triad TR-E-03. One run with the packets planted across the boxes settles each: two kinds flowering in different boxes (ST-E-005), the bigger-leaf kind flowering in the darker box (ST-E-006), the big-leaf plants doing worse in the brightest box than in the darkest (ST-E-007 discounted).
 
-Candidate: 2026-12-11, the owner: BR4-E-IE-a1p4-A = candidate (label "candidate") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "The owner's round-4 answers". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved.
-
 Check: IT1 to IT15 pass.
 
-### IE-3 (activity a1; posed on a1p4) CANDIDATE (posable with intro=1), NOT APPROVED
+### IE-3 (activity a1; posed on a1p4) APPROVED
 
 Offered in full on: a1p4. Achievable (IT13) on: a1p4.
 
@@ -186,7 +182,5 @@ Offered in full on: a1p4. Achievable (IT13) on: a1p4.
 | 3 | ST-E-008 | The more light or water a plant gets, the better it grows. | FALSE in the model | computable; sign unmeasured | field | within-run, minimumRuns 1 ("One run on the page shows it: the comparison is between places, organisms or moments of that run."); seen-enough condition none; no setting change from the page's defaults |
 
 Why: Plan 030 BR4 (BR4-E-IE-a1p4-B), for a1p4: two true statements and one false; ST-E-001 is also on a1p3. One run with the packets planted across the boxes settles each: a kind flowering in one box and not in another (ST-E-001), two kinds flowering in different boxes (ST-E-005), a plant doing worse in a brighter box than in a darker one (ST-E-008 discounted).
-
-Candidate: 2026-12-11, the owner: BR4-E-IE-a1p4-B = candidate (label "candidate") on the owner's round-4 review page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug c68e8e5a-1942-4c82-b88e-4bfb8b822a07), answers committed as docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "The owner's round-4 answers". Its readers now exist (apps/activity/src/sims/evolution-readiness/facts/boxes.ts, plan 030 EP), so it is posable with intro=1; it is NOT approved.
 
 Check: IT1 to IT15 pass.

@@ -111,7 +111,7 @@ import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence
 // Plan 021, unit OX4.
 import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot";
 // Plan 030, unit U7: the intro sequence's shared pure predicates and flood's reader port.
-import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introShown, introTriadAnswered, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
+import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOnFor, introShown, introTriadAnswered, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
 import { floodIntroReaderFor } from "../../sims/flooding-model/facts/intro-reader";
 import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
@@ -862,7 +862,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   // Plan 030 round 4: by default, flood's port over the intro rows given (their intro-only holds and intro-only
   // statements; sims/flooding-model/facts/intro-reader.ts). Without intro rows nothing here runs.
   const introReader = intro?.reader ?? (intro !== null ? floodIntroReaderFor(intro.rows) : floodIntroReaderFor([]));
-  const introRows = (p: string): IntroTriadRow[] => (intro === null ? [] : introRowsOn(intro.rows, p, intro.pageOrder, intro.questionPages));
+  // Plan 030 EA (the owner's round-5 EP-scope-per-page = once): one intro triad per activity (introRowsOnFor; flood's
+  // two scope pages are different activities, so nothing changes here).
+  const introRows = (p: string): IntroTriadRow[] => (intro === null ? [] : introRowsOnFor(seen, intro.rows, p, intro.pageOrder, intro.questionPages));
   // The activity's sequence is over: a row of the page was put up, or it faded.
   // Plan 030 BR2: the intro sequence is live on page `p` (see `add`).
   const introLive = (p: string): boolean => {

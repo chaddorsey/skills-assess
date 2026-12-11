@@ -22,7 +22,7 @@ import {
   INTRO_SAVE_ANCHOR,
   INTRO_SAVE_COUNTS,
   introNudgeAtClose,
-  introRowsOn,
+  introRowsOnFor,
   introShown,
   introTriadAnswered,
   savedFrom,
@@ -62,7 +62,8 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
   const seen: EvidenceEntry[] = [];
   const closedRuns = new Map<string, Set<string>>();
   const once = new Set<string>();
-  const rowsOn = (p: string) => introRowsOn(o.rows, p, o.pageOrder, o.questionPages);
+  // Plan 030 EA (the owner's round-5 EP-scope-per-page = once): one intro triad per activity (introRowsOnFor).
+  const rowsOn = (p: string) => introRowsOnFor(seen, o.rows, p, o.pageOrder, o.questionPages);
   const faded = () => o.faded?.(seen) ?? false;
   const done = (rows: readonly IntroTriadRow[]) => introShown(seen, rows).size > 0 || faded();
   const make = (row: FloodSituationRow, e: EvidenceEntry, p: string, extra: Partial<FloodCandidate> = {}): FloodCandidate => ({
