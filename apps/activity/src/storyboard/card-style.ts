@@ -343,6 +343,11 @@ export const CARD_CSS = `
   box-shadow: 0 1px 2px rgba(52, 44, 34, 0.07), 0 3px 8px rgba(52, 44, 34, 0.07);
 }
 .sbc-tile .sbc-view { min-height: 0; }
+/* Round 5, SB-tile (unit SB-G): the graph and the map side by side. */
+.sbc-tile-run[data-split="two"] { width: 232px; }
+.sbc-tile-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; }
+.sbc-tile-run[data-split="two"] .sbc-tile-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sbc-tile-split > .sbc-view { position: relative; overflow: hidden; border-radius: 3px; }
 .sbc-tile-label {
   font: 400 13px/1.1 var(--sbc-hand);
   white-space: nowrap;

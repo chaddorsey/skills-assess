@@ -397,11 +397,24 @@ describe("SB-moment-pic: the slider and a captured moment picture", () => {
 });
 
 describe("drawer tiles", () => {
-  it("a run tile has a tiny main graph and the label", () => {
+  // Round 5, SB-tile (unit SB-G, named edit; was "a tiny main graph and the label"): the graph beside the map picture.
+  it("a run tile has a tiny main graph beside the picture at the peak, and the label", () => {
     const h = harness();
     const tile = renderDrawerItem({ kind: "run", ref: "item-2" }, h.sources, (id) => id);
     expect(tile.querySelector('[data-fake="graph:area"]')).not.toBeNull();
+    expect(tile.dataset.split).toBe("two");
+    expect([...tile.querySelectorAll(".sbc-tile-split > .sbc-view")].map((v) => (v as HTMLElement).dataset.view)).toEqual(["graph:area", "picture:peak"]);
     expect(tile.querySelector(".sbc-tile-label")!.textContent).toBe("Run 2, Activity 5, page 5");
+  });
+  it("SB-tile: the picture at the end when there is no peak picture; the graph alone with no picture", () => {
+    const h = harness();
+    const run = h.sources.run("item-1")!;
+    const only = (ids: string[]) => ({ ...h.sources, run: () => ({ ...run, views: run.views.filter((v) => ids.includes(v.id)) }) });
+    const end = renderDrawerItem({ kind: "run", ref: "item-1" }, only(["graph:area", "picture:end"]), (id) => id);
+    expect([...end.querySelectorAll(".sbc-tile-split > .sbc-view")].map((v) => (v as HTMLElement).dataset.view)).toEqual(["graph:area", "picture:end"]);
+    const none = renderDrawerItem({ kind: "run", ref: "item-1" }, only(["graph:area", "graph:gauge1"]), (id) => id);
+    expect(none.dataset.split).toBe("one");
+    expect([...none.querySelectorAll(".sbc-tile-split > .sbc-view")].map((v) => (v as HTMLElement).dataset.view)).toEqual(["graph:area"]);
   });
   it("a claim tile clamps the text and puts all of it in the title", () => {
     const h = harness();

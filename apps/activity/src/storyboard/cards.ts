@@ -7,7 +7,8 @@
 //    the chips, Replay and Create Card (a new artifact block after it).
 //  - artifact view card: one or two view slots of one run (a picker each, a pencil each), single/dual, Flip (the run's
 //    label, chips and stats in the hand), Replay.
-//  - drawer tiles: a tiny main graph and the label, or the claim's first two lines.
+//  - drawer tiles: a tiny main graph beside the map picture (round 5, SB-tile) and the label, or the claim's first two
+//    lines.
 // Each card redraws itself after its own `ctx.update`, so it reads right whether or not the editor redraws it too.
 // Every shown word goes through `ctx.word(id)`; ids `W-SB-*` (drafts, CARD_WORDS) and the claim cards' approved
 // "I think" / "I claim" (W-CL-think, W-CL-claim) reused in their own sense.
@@ -538,9 +539,16 @@ export const renderDrawerItem: RenderDrawerItem = (item: DrawerItem, sources: St
   if (item.kind === "run") {
     const run = sources.run(item.ref);
     if (!run) return el(doc, "div", { class: "sbc-tile sbc-tile-gone", "data-tile": "run", "data-gone": "true" }, wordOf(word, "W-SB-run-gone"));
-    const tile = el(doc, "div", { class: "sbc-tile sbc-tile-run", "data-tile": "run", "data-item": run.item, title: run.label, "data-testid": "sbc-tile" });
+    // Round 5, SB-tile (unit SB-G): the graph and the map side by side (the picture at the peak, else at the end), as
+    // the run card's face; the graph alone when the run has no picture. Was: the main graph only.
     const main = run.views[0];
-    tile.append(main ? viewBox(doc, main) : el(doc, "div", { class: "sbc-view" }));
+    const pic = pictureOf(run);
+    const two = Boolean(main && pic && pic !== main);
+    const tile = el(doc, "div", { class: "sbc-tile sbc-tile-run", "data-tile": "run", "data-item": run.item, "data-split": two ? "two" : "one", title: run.label, "data-testid": "sbc-tile" });
+    const split = el(doc, "div", { class: "sbc-tile-split", "data-testid": "sbc-tile-split" });
+    split.append(main ? viewBox(doc, main) : el(doc, "div", { class: "sbc-view" }));
+    if (two) split.append(viewBox(doc, pic!));
+    tile.append(split);
     tile.append(el(doc, "span", { class: "sbc-tile-label" }, run.label));
     return tile;
   }
