@@ -62,7 +62,7 @@ describe("the members' shape", () => {
     expect(() => curriculumParts(erCurriculum)).not.toThrow();
     const parts = curriculumParts(erCurriculum, erAttachedAdapter)!;
     expect(parts.questions!.rows).toHaveLength(10); // plan 028 SQ (was 4): the ten real questions
-    expect(parts.context!.decks).toHaveLength(5);
+    expect(parts.context!.decks).toHaveLength(10); // plan 028 SQ (was 5): one deck per real activity
     // Plan 025, unit RP6 (was `toHaveLength(2)`): the five W16-* draft rows of a saved run's card and titles (BG1, BG2)
     // follow the two W15-* rows.
     // Plan 025, unit RP7 (was `toHaveLength(7)`): + W16-stopped-no-time, the stop-point label with no time.
@@ -234,33 +234,34 @@ describe("K17 context: the decks as they may be shown", () => {
         expect(s.sentences.length).toBeGreaterThan(0);
         expect(s.sentences.every((x) => x.draft)).toBe(true);
       }
-      // The last card is the investigation's question only once it is approved: a proposed question is left out.
+      // The last card is the activity's question only once it is approved: a proposed question is left out.
       expect(slides.every((s) => s.kind === "slide")).toBe(true);
     }
   });
-  // Plan 028, unit QK (DEC-bg39 yes, docs/completion/028-QK.md): each activity deck's `question` key ("i1" … "i4")
-  // names a row of the questions member, so the deck can end on its question once that question is approved. Before
-  // QK the rows were keyed "a101" … "a104" (plan 023 BG39) and no deck found its row, approved or not.
+  // Plan 028, unit QK (DEC-bg39 yes, docs/completion/028-QK.md): each activity deck's `question` key names a row of the
+  // questions member, so the deck can end on its question once that question is approved. Before QK the rows were keyed
+  // "a101" … "a104" (plan 023 BG39) and no deck found its row. Plan 028, unit SQ (was keys "i1" … "i4", deck er-i1 and
+  // "Why does a plant grow well in one place and not in another?"): ten decks keyed by real activity a1 … a10.
   it("QK: every activity deck's question key names a row of the questions member (present with drafts=1)", () => {
     expect(ER_QUESTIONS_SHOWN).toBe(true);
     const member = erCurriculum.context!;
     const activityDecks = member.decks.filter((d) => d.kind === "activity");
-    expect(activityDecks.map((d) => d.question)).toEqual(["i1", "i2", "i3", "i4"]);
+    expect(activityDecks.map((d) => d.question)).toEqual(Array.from({ length: 10 }, (_, i) => `a${i + 1}`));
     for (const deck of activityDecks) {
       expect([deck.id, erCurriculum.questions!.rows.find((r) => r.activity === deck.question)?.id]).toEqual([deck.id, `CQ-E-${deck.question}`]);
     }
   });
-  it("QK: with its question approved, deck er-i1 on a1p3 ends on that question; while proposed it does not (the rule is kept)", () => {
+  it("QK: with its question approved, deck er-a1 on a1p3 ends on that question; while proposed it does not (the rule is kept)", () => {
     const member = erCurriculum.context!;
-    const deck = member.decks.find((d) => d.id === "er-i1")!;
+    const deck = member.decks.find((d) => d.id === "er-a1")!;
     expect(deck.page).toBe("a1p3");
     const proposed = resolveDeck(deck, member, erCurriculum, DRAFTS, false, "a1p3");
     expect(proposed.at(-1)!.kind).toBe("slide");
-    // The same curriculum with its question rows approved (as unit AP will make them): the row is found by "i1".
+    // The same curriculum with its question rows approved (as unit AP will make them): the row is found by "a1".
     const approved = { ...erCurriculum, questions: { ...erCurriculum.questions!, rows: erCurriculum.questions!.rows.map((r) => ({ ...r, status: "approved" as const })) } };
     const slides = resolveDeck(deck, member, approved, DRAFTS, false, "a1p3");
-    expect(slides.at(-1)).toMatchObject({ id: "er-i1-question", kind: "question" });
-    expect(slides.at(-1)!.sentences[0]).toEqual({ text: "Why does a plant grow well in one place and not in another?", draft: false });
+    expect(slides.at(-1)).toMatchObject({ id: "er-a1-question", kind: "question" });
+    expect(slides.at(-1)!.sentences[0]).toEqual({ text: "What do plants need to live?", draft: false });
     expect(slideCount(slides)).toBe(deck.slides.length);
   });
   it("the controls' words are drafts too", () => {

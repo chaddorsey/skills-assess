@@ -732,11 +732,15 @@ test('EC8: every student-facing string is within 25 words and 118 characters; th
   assert.equal(/approved by|APPROVED/.test(sheet + contextSheet), false);
 });
 
-test('EC8: one deck per investigation, on its first page, and one for the open pages', () => {
+// Plan 028, unit SQ (was: five decks er-i1 … er-i4 and er-open): one deck per real activity, on its first model page.
+test('EC8: one deck per real activity, on its first model page, re-openable on all of them', () => {
   const d = evoDoc();
   assert.deepEqual(d.contextDecks.map((x) => [x.id, x.kind, x.page, x.question]), [
-    ['er-i1', 'activity', 'a1p3', 'i1'], ['er-i2', 'activity', 'a2p2', 'i2'], ['er-i3', 'activity', 'a6p2', 'i3'], ['er-i4', 'activity', 'a4p3', 'i4'], ['er-open', 'open', 'a10p5', null],
+    ['er-a1', 'activity', 'a1p3', 'a1'], ['er-a2', 'activity', 'a2p2', 'a2'], ['er-a3', 'activity', 'a3p2', 'a3'], ['er-a4', 'activity', 'a4p2', 'a4'],
+    ['er-a5', 'activity', 'a5p2', 'a5'], ['er-a6', 'activity', 'a6p2', 'a6'], ['er-a7', 'activity', 'a7p3', 'a7'], ['er-a8', 'activity', 'a8p4', 'a8'],
+    ['er-a9', 'activity', 'a9p4', 'a9'], ['er-a10', 'activity', 'a10p5', 'a10'],
   ]);
+  assert.deepEqual(d.contextDecks.at(-1).reopenOn, ['a10p5', 'a10p8', 'a10p9']);
 });
 
 test('EC8: the check refuses an approved row, a row over the reading bar, a forbidden word, a missing chip, a missing or misplaced deck, and an unknown slide row', () => {
@@ -759,18 +763,27 @@ test('EC8: the check refuses an approved row, a row over the reading bar, a forb
   assert.match(bad((d) => { const t = `${'a'.repeat(119)}`; d.prove[1].text = t; d.prove[1].a = `"${t}"`; }), /119 characters/);
   assert.match(bad((d) => { d.prove[0].text = 'Prove me wrong:'; d.prove[0].a = '"Prove me wrong:"'; }), /forbidden word "wrong"/);
   assert.match(bad((d) => { d.questionWords = d.questionWords.filter((r) => r.id !== 'W-CQ-vars-foxes'); }), /chip rows/);
-  assert.match(bad((d) => { d.contextDecks.pop(); }), /0 open decks/);
-  assert.match(bad((d) => { d.contextDecks[2].page = 'a7p1'; }), /is not i3's first page/);
+  // Plan 028 SQ (was /0 open decks/ and "is not i3's first page"): a missing activity deck, a misplaced one, two open decks.
+  assert.match(bad((d) => { d.contextDecks.pop(); }), /0 decks for activity a10; want one/);
+  assert.match(bad((d) => { d.contextDecks[2].page = 'a7p1'; }), /is not a3's first page/);
+  assert.match(bad((d) => { d.contextDecks.push({ ...d.contextDecks[9], id: 'o1', kind: 'open', question: null, page: 'a10p8', reopenOn: [] }, { ...d.contextDecks[9], id: 'o2', kind: 'open', question: null, page: 'a10p9', reopenOn: [] }); }), /2 open decks; want at most one/);
   assert.match(bad((d) => { d.contextDecks[0].slides[0].sentences.push('W-CX-nope'); }), /W-CX-nope is not a context row/);
   assert.match(bad((d) => { d.contextDecks[0].slides.pop(); }), /is shown by no slide/);
   // Plan 028, unit PIC: a slide's picture is a model still on disk under /context/evolution-readiness/, with its own
   // alt row and no needsPicture; a slide without one names what it needs.
-  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.source = 'open'; }), /picture source "open" is not "model"/);
-  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.images = ['/context/evolution-readiness/no-such.jpg']; }), /no-such.jpg is not in apps\/activity\/public/);
-  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.images = ['/context/flood/model-gauges.jpg']; }), /is not \/context\/evolution-readiness\/<name>.jpg/);
-  assert.match(bad((d) => { d.contextDecks[0].slides[0].needsPicture = 'x'; }), /a picture is held, so no needsPicture/);
-  assert.match(bad((d) => { d.contextDecks[0].slides[0].alt = 'W-CX-i1-2-alt'; }), /alt "W-CX-i1-2-alt" is not W-CX-i1-1-alt/);
-  assert.match(bad((d) => { const s = d.contextDecks[0].slides[0]; s.picture = null; delete s.alt; }), /no picture and no needsPicture/);
+  // Plan 028 SQ: slide a1-2 (deck 0, slide 1) holds a model still; slide a1-1 (slide 0) one public-domain photo.
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.source = 'clip'; }), /picture source "clip" is neither "model"/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.source = 'open'; }), /i1-1.jpg is said to be open but is not a prepared photo/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.source = 'model'; }), /i1-1-photo.jpg is a photo, not a still of the model/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.images.push('/context/evolution-readiness/i1-1.jpg'); d.contextDecks[0].slides[0].picture.imageSources = ['open', 'model']; }), /an open photo stands alone on its slide/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.credit = 'Photo: USDA'; }), /a credit on a picture that needs none/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.imageSources = ['open']; }), /imageSources \["open"\] is not one source/);
+  assert.equal(bad((d) => { d.contextDecks[0].slides[1].picture.imageSources = ['model']; }), '');
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.images = ['/context/evolution-readiness/no-such.jpg']; }), /no-such.jpg is not in apps\/activity\/public/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.images = ['/context/flood/model-gauges.jpg']; }), /is not \/context\/evolution-readiness\/<name>.jpg/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].needsPicture = 'x'; }), /a picture is held, so no needsPicture/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].alt = 'W-CX-a1-3-alt'; }), /alt "W-CX-a1-3-alt" is not W-CX-a1-2-alt/);
+  assert.match(bad((d) => { const s = d.contextDecks[0].slides[1]; s.picture = null; delete s.alt; }), /no picture and no needsPicture/);
   assert.match(bad((d) => { d.rows[0].text = 'Something else'; }), /text and parts are not what the draft cell holds/);
 });
 

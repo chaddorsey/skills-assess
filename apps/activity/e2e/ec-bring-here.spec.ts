@@ -4,9 +4,9 @@
 // question band, no claim dock, no context re-open control.
 //
 // The student (one fresh record per page): on a1p3 writes a claim and presses Save; then opens the open page with every
-// switch of the EC9 review plus notebook=1, attach=1 and context=1. On a10p5 the open deck er-open comes up (a fresh
-// record has dismissed no activity deck); the student reads it through and presses Start Exploring (a10p8 has no deck of
-// its own, only the re-open control). Then the notebook, the question
+// switch of the EC9 review plus notebook=1, attach=1 and context=1. Plan 028, unit SQ (was a10p5 and a10p8, with the open
+// deck er-open coming up on a10p5): the open pages are a10p8 and a10p9; neither is a deck's page (activity 10's deck
+// er-a10 is a10p5's and only re-opens on them), so no deck comes up. Then the notebook, the question
 // band with the deck's re-open control and the claim dock are all on the page, and no page error. In "My claims", the
 // student opens "Past activities": the a1p3 card offers "Bring here [draft]" (row W-CQ-bring-here, a draft); pressing it
 // makes a new "I think" card on the open page with the past card's words, `from` naming it and no evidence.
@@ -38,7 +38,7 @@ async function shoot(page: Page, name: string) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-for (const open of ["a10p5", "a10p8"]) {
+for (const open of ["a10p8", "a10p9"]) {
   test(`${open} with notebook=1: everything mounts, and Bring here brings an a1p3 claim onto the open page`, async ({ page, networkGuard }) => {
     test.setTimeout(2 * LOAD_MS + 120_000);
     const errors: string[] = [];
@@ -55,12 +55,7 @@ for (const open of ["a10p5", "a10p8"]) {
 
     // 2. The open page: the open deck, read through; then everything is mounted.
     await boot(page, `/?sim=evolution-readiness&page=${open}${SWITCHES}&context=1`);
-    // er-open is the deck of a10p5 (its `page`); a10p8 only re-opens it (`reopenOn`), so no deck comes up there.
-    if (open === "a10p5") {
-      await expect(page.getByTestId("context")).toBeVisible({ timeout: 30_000 });
-      for (let i = 1; i < 3; i++) await page.getByTestId("context-next").click();
-      await page.getByTestId("context-start").click();
-    }
+    // Plan 028 SQ: er-a10 is a10p5's deck; the open pages only re-open it (`reopenOn`), so no deck comes up here.
     await expect(page.getByTestId("context")).toHaveCount(0);
     await expect(page.getByTestId("notebook")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("central-question")).toBeVisible();

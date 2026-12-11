@@ -1651,7 +1651,7 @@
    "status": "draft"
   }
  ],
- "_aboutContext": "The words of the context slides (EVO_CONTEXT_WORDS): the five controls, then each slide's title and sentences. `contextDecks` says which slide shows which rows; context.ts is generated from it. Plan 028, unit PIC: after each slide's sentences, the alt text of its picture (W-CX-<slide>-alt; read by screen readers, not shown).",
+ "_aboutContext": "The words of the context slides (EVO_CONTEXT_WORDS): the five controls, then each slide's title and sentences, then the alt text of its picture (W-CX-<slide>-alt; read by screen readers, not shown). Plan 028, unit SQ (docs/completion/028-SQ.md; was plan 023 EC8's words for five decks er-i1 … er-i4 and er-open, all dropped): the titles and sentences are the REAL Concord pages' (docs/pedagogy/review/evo-real-2026-12-10/decks-real.json, unit QD): `basis` verbatim (one paraphrase, W-CX-a8-1-s1, with `paraphraseOf`), `realSource` and `locator` (the real page, A<activity>P<page>). An alt row of a reused still is ours, carried unchanged from the old row named in `oldRowId` (the owner approved those under the old ids on 2026-12-10); an alt row of a photo is ours, drafted from unit MEDIA's description. Every row a draft.",
  "context": [
   {
    "id": "W-CX-back",
@@ -1714,782 +1714,1733 @@
    "status": "draft"
   },
   {
-   "id": "W-CX-i1-1-title",
+   "id": "W-CX-a1-1-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 1, its title.",
-   "a": "\"The greenhouse\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 1, its title.",
+   "a": "\"Studying the natural world\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A1P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "The greenhouse",
+   "text": "Studying the natural world",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P1"
   },
   {
-   "id": "W-CX-i1-1-body-1",
+   "id": "W-CX-a1-1-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 1, sentence 1.",
-   "a": "\"This greenhouse has five flower boxes.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 1, sentence 1.",
+   "a": "\"Have you ever wondered about the different plants and animals living all around you?\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A1P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "This greenhouse has five flower boxes.",
+   "text": "Have you ever wondered about the different plants and animals living all around you?",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P1"
   },
   {
-   "id": "W-CX-i1-1-body-2",
+   "id": "W-CX-a1-1-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 1, sentence 2.",
-   "a": "\"Each box gets a different amount of light.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 1, sentence 2.",
+   "a": "\"In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A1P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Each box gets a different amount of light.",
+   "text": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P1"
   },
   {
-   "id": "W-CX-i1-1-alt",
+   "id": "W-CX-a1-1-alt",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i1-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 1.",
+   "where": "The alt text of the picture on context slide a1-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 1.",
+   "a": "\"A photo of a large greenhouse full of yellow flowers.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit SQ from unit MEDIA's description of the photo (docs/completion/028-MEDIA-rows.json, the \"Right: a photo of ...\" half; PH-i1-1-1 (USDA, public domain); apps/activity/public/context/SOURCES.md). The photo stands alone on this introduction slide (plan 028 section 8e).",
+   "flag": "label",
+   "text": "A photo of a large greenhouse full of yellow flowers.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "PH-i1-1-1 (USDA, public domain)"
+  },
+  {
+   "id": "W-CX-a1-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 2, its title.",
+   "a": "\"Growing healthy plants\"",
+   "b": "",
+   "source": "The real Concord page A1P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Growing healthy plants",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P3"
+  },
+  {
+   "id": "W-CX-a1-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 2, sentence 1.",
+   "a": "\"The box at the top has the most light and the box at the bottom has the least light.\"",
+   "b": "",
+   "source": "The real Concord page A1P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "The box at the top has the most light and the box at the bottom has the least light.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P3"
+  },
+  {
+   "id": "W-CX-a1-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 2, sentence 2.",
+   "a": "\"A healthy plant grows a flower. Unhealthy plants are brown and wilted.\"",
+   "b": "",
+   "source": "The real Concord page A1P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "A healthy plant grows a flower. Unhealthy plants are brown and wilted.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P3"
+  },
+  {
+   "id": "W-CX-a1-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a1-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 2.",
    "a": "\"Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i1-1-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i1-1-alt",
+   "oldRowId": "W-CX-i1-1-alt"
   },
   {
-   "id": "W-CX-i1-2-title",
+   "id": "W-CX-a1-3-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 2, its title.",
-   "a": "\"Seed packs\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 3, its title.",
+   "a": "\"Flower box challenge\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A1P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Seed packs",
+   "text": "Flower box challenge",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P4"
   },
   {
-   "id": "W-CX-i1-2-body-1",
+   "id": "W-CX-a1-3-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 2, sentence 1.",
-   "a": "\"You have packs of seeds to plant in the boxes.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 3, sentence 1.",
+   "a": "\"Now you have two new types of Mystery Plants with different size leaves.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A1P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "You have packs of seeds to plant in the boxes.",
+   "text": "Now you have two new types of Mystery Plants with different size leaves.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P4"
   },
   {
-   "id": "W-CX-i1-2-body-2",
+   "id": "W-CX-a1-3-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 2, sentence 2.",
-   "a": "\"Seeds from different packs can grow into different plants.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 3, sentence 2.",
+   "a": "\"Can you figure out where all three plants grow best?\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A1P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Seeds from different packs can grow into different plants.",
+   "text": "Can you figure out where all three plants grow best?",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P4"
   },
   {
-   "id": "W-CX-i1-2-alt",
+   "id": "W-CX-a1-3-alt",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i1-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 2.",
+   "where": "The alt text of the picture on context slide a1-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a1 (page a1p3), slide 3.",
    "a": "\"Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i1-2-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i1-2-alt",
+   "oldRowId": "W-CX-i1-2-alt"
   },
   {
-   "id": "W-CX-i1-3-title",
+   "id": "W-CX-a2-1-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 3, its title.",
-   "a": "\"Watch them grow\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 1, its title.",
+   "a": "\"Studying plants in a field\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A2P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Watch them grow",
+   "text": "Studying plants in a field",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P1"
   },
   {
-   "id": "W-CX-i1-3-body-1",
+   "id": "W-CX-a2-1-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 3, sentence 1.",
-   "a": "\"Plant your seeds. Then start the model.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 1, sentence 1.",
+   "a": "\"In this activity, you will grow Mystery Plants in the Virtual Field.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A2P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Plant your seeds. Then start the model.",
+   "text": "In this activity, you will grow Mystery Plants in the Virtual Field.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P1"
   },
   {
-   "id": "W-CX-i1-3-body-2",
+   "id": "W-CX-a2-1-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 3, sentence 2.",
-   "a": "\"Watch what happens to the plants in each box.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 1, sentence 2.",
+   "a": "\"Mystery Plants can only live where the environment is right for them.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A2P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Watch what happens to the plants in each box.",
+   "text": "Mystery Plants can only live where the environment is right for them.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P1"
   },
   {
-   "id": "W-CX-i1-3-alt",
+   "id": "W-CX-a2-2-title",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i1-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 3.",
-   "a": "\"Five flower boxes with three small plants in each. Some plants are green and some are turning brown.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 2, its title.",
+   "a": "\"Growing seeds in a field\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "Five flower boxes with three small plants in each. Some plants are green and some are turning brown.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i1-4-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 4, its title.",
-   "a": "\"Later: water\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A2P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Later: water",
+   "text": "Growing seeds in a field",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P2"
   },
   {
-   "id": "W-CX-i1-4-body-1",
+   "id": "W-CX-a2-2-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 4, sentence 1.",
-   "a": "\"On a later page, the boxes get different amounts of water.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 2, sentence 1.",
+   "a": "\"The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A2P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "On a later page, the boxes get different amounts of water.",
+   "text": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P2"
   },
   {
-   "id": "W-CX-i1-4-alt",
+   "id": "W-CX-a2-2-s2",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i1-4 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p3), slide 4.",
-   "a": "\"Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 2, sentence 2.",
+   "a": "\"Plant the three types of seeds where you think they will grow best.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i2-1-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 1, its title.",
-   "a": "\"A big field\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
-   "flag": "title",
-   "text": "A big field",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i2-1-body-1",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 1, sentence 1.",
-   "a": "\"Now you plant seeds in a big field.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A2P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Now you plant seeds in a big field.",
+   "text": "Plant the three types of seeds where you think they will grow best.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P2"
   },
   {
-   "id": "W-CX-i2-1-body-2",
+   "id": "W-CX-a2-2-alt",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 1, sentence 2.",
-   "a": "\"In some fields, one side gets more light than the other.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "In some fields, one side gets more light than the other.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i2-1-alt",
-   "section": "W-CX",
-   "where": "The alt text of the picture on context slide i2-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 1.",
+   "where": "The alt text of the picture on context slide a2-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 2.",
    "a": "\"A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i2-1-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i2-1-alt",
+   "oldRowId": "W-CX-i2-1-alt"
   },
   {
-   "id": "W-CX-i2-2-title",
+   "id": "W-CX-a2-3-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 2, its title.",
-   "a": "\"A year goes by\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 3, its title.",
+   "a": "\"Variations: Mystery plants\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A2P7, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "A year goes by",
+   "text": "Variations: Mystery plants",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7"
   },
   {
-   "id": "W-CX-i2-2-body-1",
+   "id": "W-CX-a2-3-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 2, sentence 1.",
-   "a": "\"Time passes in this model. Spring turns into summer, then fall, then winter.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 3, sentence 1.",
+   "a": "\"Let's look at variation in our Mystery Plants.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A2P7, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Time passes in this model. Spring turns into summer, then fall, then winter.",
+   "text": "Let's look at variation in our Mystery Plants.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7"
   },
   {
-   "id": "W-CX-i2-2-body-2",
+   "id": "W-CX-a2-3-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 2, sentence 2.",
-   "a": "\"Watch what the plants do in each season.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 3, sentence 2.",
+   "a": "\"There are only three flower boxes this time and you have only one seed in your packet!\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A2P7, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Watch what the plants do in each season.",
+   "text": "There are only three flower boxes this time and you have only one seed in your packet!",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7"
   },
   {
-   "id": "W-CX-i2-2-alt",
+   "id": "W-CX-a3-1-title",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i2-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 2.",
-   "a": "\"Left: the field in summer, with three plants in flower. Right: the field in winter, with snow falling.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 1, its title.",
+   "a": "\"Plants have variations\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "The real Concord page A3P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Plants have variations",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P1"
+  },
+  {
+   "id": "W-CX-a3-1-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 1, sentence 1.",
+   "a": "\"Some baby plants look like the parent plant and some look a little bit different.\"",
+   "b": "",
+   "source": "The real Concord page A3P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Some baby plants look like the parent plant and some look a little bit different.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P1"
+  },
+  {
+   "id": "W-CX-a3-1-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 1, sentence 2.",
+   "a": "\"Variations in size of leaves mean that the offspring can live with different amounts of sunlight.\"",
+   "b": "",
+   "source": "The real Concord page A3P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P1"
+  },
+  {
+   "id": "W-CX-a3-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 2, its title.",
+   "a": "\"The Virtual Greenhouse\"",
+   "b": "",
+   "source": "The real Concord page A3P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "The Virtual Greenhouse",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2"
+  },
+  {
+   "id": "W-CX-a3-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 2, sentence 1.",
+   "a": "\"Let's start with a parent plant with thin leaves.\"",
+   "b": "",
+   "source": "The real Concord page A3P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Let's start with a parent plant with thin leaves.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2"
+  },
+  {
+   "id": "W-CX-a3-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 2, sentence 2.",
+   "a": "\"If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!\"",
+   "b": "",
+   "source": "The real Concord page A3P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2"
+  },
+  {
+   "id": "W-CX-a3-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 3, its title.",
+   "a": "\"Variation Experiment\"",
+   "b": "",
+   "source": "The real Concord page A3P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Variation Experiment",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P5"
+  },
+  {
+   "id": "W-CX-a3-3-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 3, sentence 1.",
+   "a": "\"In this experiment, the parent plant's seeds will scatter.\"",
+   "b": "",
+   "source": "The real Concord page A3P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "In this experiment, the parent plant's seeds will scatter.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P5"
+  },
+  {
+   "id": "W-CX-a3-3-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 3, sentence 2.",
+   "a": "\"Some may land in an area with a different level of sunlight.\"",
+   "b": "",
+   "source": "The real Concord page A3P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Some may land in an area with a different level of sunlight.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P5"
+  },
+  {
+   "id": "W-CX-a4-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 1, its title.",
+   "a": "\"Changing environments\"",
+   "b": "",
+   "source": "The real Concord page A4P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Changing environments",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P1"
+  },
+  {
+   "id": "W-CX-a4-1-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 1, sentence 1.",
+   "a": "\"Natural environmental changes can take a very long time.\"",
+   "b": "",
+   "source": "The real Concord page A4P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Natural environmental changes can take a very long time.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P1"
+  },
+  {
+   "id": "W-CX-a4-1-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 1, sentence 2.",
+   "a": "\"Other environmental changes can be quick, like when a river floods because of heavy rain.\"",
+   "b": "",
+   "source": "The real Concord page A4P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Other environmental changes can be quick, like when a river floods because of heavy rain.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P1"
+  },
+  {
+   "id": "W-CX-a4-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a4-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 1.",
+   "a": "\"A photo of white wildflowers in a meadow below a snowy mountain.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit SQ from unit MEDIA's description of the photo (docs/completion/028-MEDIA-rows.json, the \"Right: a photo of ...\" half; PH-i4-1-2 (NPS, Mount Rainier, public domain); apps/activity/public/context/SOURCES.md). The photo stands alone on this introduction slide (plan 028 section 8e).",
    "flag": "label",
-   "text": "Left: the field in summer, with three plants in flower. Right: the field in winter, with snow falling.",
+   "text": "A photo of white wildflowers in a meadow below a snowy mountain.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "PH-i4-1-2 (NPS, Mount Rainier, public domain)"
   },
   {
-   "id": "W-CX-i2-3-title",
+   "id": "W-CX-a4-2-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 3, its title.",
-   "a": "\"Parents and young\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 2, its title.",
+   "a": "\"Same level of sunlight\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A4P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Parents and young",
+   "text": "Same level of sunlight",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P2"
   },
   {
-   "id": "W-CX-i2-3-body-1",
+   "id": "W-CX-a4-2-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 3, sentence 1.",
-   "a": "\"Plants can drop seeds. New plants grow from the seeds.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 2, sentence 1.",
+   "a": "\"What happens to the Mystery Plants in a field that has the same sunlight all over?\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A4P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Plants can drop seeds. New plants grow from the seeds.",
+   "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P2"
   },
   {
-   "id": "W-CX-i2-3-body-2",
+   "id": "W-CX-a4-2-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 3, sentence 2.",
-   "a": "\"The plant that drops a seed is the parent. The new plants are its young.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 2, sentence 2.",
+   "a": "\"Your challenge: Find out why some of the offspring plants are wilted.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A4P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "The plant that drops a seed is the parent. The new plants are its young.",
+   "text": "Your challenge: Find out why some of the offspring plants are wilted.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P2"
   },
   {
-   "id": "W-CX-i2-3-alt",
+   "id": "W-CX-a4-3-title",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i2-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i2 (page a2p2), slide 3.",
-   "a": "\"Left: two plants with seeds dropped next to them. Right: next summer, new young plants grow where the seeds fell.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 3, its title.",
+   "a": "\"Mountain range\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "Left: two plants with seeds dropped next to them. Right: next summer, new young plants grow where the seeds fell.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-1-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 1, its title.",
-   "a": "\"A rabbit in a field\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A4P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "A rabbit in a field",
+   "text": "Mountain range",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P3"
   },
   {
-   "id": "W-CX-i3-1-body-1",
+   "id": "W-CX-a4-3-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 1, sentence 1.",
-   "a": "\"This field has grass and one rabbit.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 3, sentence 1.",
+   "a": "\"What will happen to the Mystery Plants as the mountains get higher and higher?\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A4P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "This field has grass and one rabbit.",
+   "text": "What will happen to the Mystery Plants as the mountains get higher and higher?",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P3"
   },
   {
-   "id": "W-CX-i3-1-body-2",
+   "id": "W-CX-a4-3-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 1, sentence 2.",
-   "a": "\"You move the rabbit with the arrow buttons.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 3, sentence 2.",
+   "a": "\"Click the button for “Mountain height” to watch the mountains grow\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A4P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "You move the rabbit with the arrow buttons.",
+   "text": "Click the button for “Mountain height” to watch the mountains grow",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P3",
+   "typography": "The real text has straight double quotes (\"Click the button for \"Mountain height\" to watch the mountains grow\"); written with curly quotes because a draft cell (wordsOfCell, scripts/pedagogy-scaffold-wording.mjs) cannot hold a straight double quote. No word changed."
   },
   {
-   "id": "W-CX-i3-1-alt",
+   "id": "W-CX-a4-3-alt",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i3-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 1.",
-   "a": "\"A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.\"",
-   "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-2-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 2, its title.",
-   "a": "\"The hunger bar\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
-   "flag": "title",
-   "text": "The hunger bar",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-2-body-1",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 2, sentence 1.",
-   "a": "\"A bar shows how hungry the rabbit is.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "A bar shows how hungry the rabbit is.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-2-body-2",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 2, sentence 2.",
-   "a": "\"Watch the bar as the rabbit moves around the field.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "Watch the bar as the rabbit moves around the field.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-2-alt",
-   "section": "W-CX",
-   "where": "The alt text of the picture on context slide i3-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 2.",
-   "a": "\"Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.\"",
-   "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-3-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 3, its title.",
-   "a": "\"More to come\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
-   "flag": "title",
-   "text": "More to come",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-3-body-1",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 3, sentence 1.",
-   "a": "\"Later pages add more rabbits, different kinds of grass, and rain.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "Later pages add more rabbits, different kinds of grass, and rain.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-3-body-2",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 3, sentence 2.",
-   "a": "\"On one page, you are a hawk that hunts rabbits.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "On one page, you are a hawk that hunts rabbits.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i3-3-alt",
-   "section": "W-CX",
-   "where": "The alt text of the picture on context slide i3-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i3 (page a6p2), slide 3.",
-   "a": "\"A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.\"",
-   "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i4-1-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 1, its title.",
-   "a": "\"Places change\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
-   "flag": "title",
-   "text": "Places change",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i4-1-body-1",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 1, sentence 1.",
-   "a": "\"The place where plants and animals live can change.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "The place where plants and animals live can change.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i4-1-body-2",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 1, sentence 2.",
-   "a": "\"Mountains can rise. A dam can hold back water. Snow can melt.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "Mountains can rise. A dam can hold back water. Snow can melt.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-i4-1-alt",
-   "section": "W-CX",
-   "where": "The alt text of the picture on context slide i4-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 1.",
+   "where": "The alt text of the picture on context slide a4-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 3.",
    "a": "\"A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i4-1-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i4-1-alt",
+   "oldRowId": "W-CX-i4-1-alt"
   },
   {
-   "id": "W-CX-i4-2-title",
+   "id": "W-CX-a5-1-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 2, its title.",
-   "a": "\"You make the change\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 1, its title.",
+   "a": "\"The Discovery\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A5P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "You make the change",
+   "text": "The Discovery",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P1"
   },
   {
-   "id": "W-CX-i4-2-body-1",
+   "id": "W-CX-a5-1-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 2, sentence 1.",
-   "a": "\"On these pages, you change the place.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 1, sentence 1.",
+   "a": "\"Scientists just made a new discovery!\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A5P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "On these pages, you change the place.",
+   "text": "Scientists just made a new discovery!",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P1"
   },
   {
-   "id": "W-CX-i4-2-body-2",
+   "id": "W-CX-a5-1-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 2, sentence 2.",
-   "a": "\"You can make mountains taller, build a dam, or watch the snow melt.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 1, sentence 2.",
+   "a": "\"New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A5P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "You can make mountains taller, build a dam, or watch the snow melt.",
+   "text": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P1"
   },
   {
-   "id": "W-CX-i4-2-alt",
+   "id": "W-CX-a5-2-title",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i4-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 2.",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 2, its title.",
+   "a": "\"The Virtual Greenhouse\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "The Virtual Greenhouse",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2"
+  },
+  {
+   "id": "W-CX-a5-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 2, sentence 1.",
+   "a": "\"The box on the left has the least amount of water in the soil and the box on the right has the most water.\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "The box on the left has the least amount of water in the soil and the box on the right has the most water.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2"
+  },
+  {
+   "id": "W-CX-a5-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 2, sentence 2.",
+   "a": "\"Your challenge: Find out where each plant grows best.\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Your challenge: Find out where each plant grows best.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2"
+  },
+  {
+   "id": "W-CX-a5-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a5-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 2.",
+   "a": "\"Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.\"",
+   "b": "",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i1-4-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
+   "flag": "label",
+   "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i1-4-alt",
+   "oldRowId": "W-CX-i1-4-alt"
+  },
+  {
+   "id": "W-CX-a5-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 3, its title.",
+   "a": "\"Research challenge\"",
+   "b": "",
+   "source": "The real Concord page A5P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Research challenge",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P4"
+  },
+  {
+   "id": "W-CX-a5-3-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 3, sentence 1.",
+   "a": "\"The new Mystery Plant seeds are rare and cost $1 each.\"",
+   "b": "",
+   "source": "The real Concord page A5P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "The new Mystery Plant seeds are rare and cost $1 each.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P4"
+  },
+  {
+   "id": "W-CX-a5-3-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 3, sentence 2.",
+   "a": "\"Plant seeds by clicking on the seed packet and then clicking inside the field.\"",
+   "b": "",
+   "source": "The real Concord page A5P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Plant seeds by clicking on the seed packet and then clicking inside the field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P4"
+  },
+  {
+   "id": "W-CX-a6-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 1, its title.",
+   "a": "\"What is an ecosystem?\"",
+   "b": "",
+   "source": "The real Concord page A6P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "What is an ecosystem?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P1"
+  },
+  {
+   "id": "W-CX-a6-1-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 1, sentence 1.",
+   "a": "\"An ecosystem is a place where plants and animals live together in the same environment.\"",
+   "b": "",
+   "source": "The real Concord page A6P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "An ecosystem is a place where plants and animals live together in the same environment.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P1"
+  },
+  {
+   "id": "W-CX-a6-1-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 1, sentence 2.",
+   "a": "\"You will help a rabbit survive in the field by finding plants to eat!\"",
+   "b": "",
+   "source": "The real Concord page A6P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "You will help a rabbit survive in the field by finding plants to eat!",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P1"
+  },
+  {
+   "id": "W-CX-a6-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a6-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 1.",
+   "a": "\"A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.\"",
+   "b": "",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i3-1-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
+   "flag": "label",
+   "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i3-1-alt",
+   "oldRowId": "W-CX-i3-1-alt"
+  },
+  {
+   "id": "W-CX-a6-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 2, its title.",
+   "a": "\"Feeding your rabbit\"",
+   "b": "",
+   "source": "The real Concord page A6P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Feeding your rabbit",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P2"
+  },
+  {
+   "id": "W-CX-a6-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 2, sentence 1.",
+   "a": "\"Just like you, rabbits get hungry. Animals must eat to survive.\"",
+   "b": "",
+   "source": "The real Concord page A6P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Just like you, rabbits get hungry. Animals must eat to survive.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P2"
+  },
+  {
+   "id": "W-CX-a6-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 2, sentence 2.",
+   "a": "\"Your challenge: Keep your rabbit alive for 30 seconds.\"",
+   "b": "",
+   "source": "The real Concord page A6P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Your challenge: Keep your rabbit alive for 30 seconds.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P2"
+  },
+  {
+   "id": "W-CX-a6-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a6-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 2.",
+   "a": "\"Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.\"",
+   "b": "",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i3-2-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
+   "flag": "label",
+   "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i3-2-alt",
+   "oldRowId": "W-CX-i3-2-alt"
+  },
+  {
+   "id": "W-CX-a6-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 3, its title.",
+   "a": "\"Competition for resources\"",
+   "b": "",
+   "source": "The real Concord page A6P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Competition for resources",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4"
+  },
+  {
+   "id": "W-CX-a6-3-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 3, sentence 1.",
+   "a": "\"An entire population of rabbits will now join your rabbit in the field.\"",
+   "b": "",
+   "source": "The real Concord page A6P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "An entire population of rabbits will now join your rabbit in the field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4"
+  },
+  {
+   "id": "W-CX-a6-3-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 3, sentence 2.",
+   "a": "\"All the rabbits in the population are competing for the same food.\"",
+   "b": "",
+   "source": "The real Concord page A6P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "All the rabbits in the population are competing for the same food.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4"
+  },
+  {
+   "id": "W-CX-a7-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 1, its title.",
+   "a": "\"Changes in the weather\"",
+   "b": "",
+   "source": "The real Concord page A7P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Changes in the weather",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P1"
+  },
+  {
+   "id": "W-CX-a7-1-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 1, sentence 1.",
+   "a": "\"Even though the sun and rain aren't alive, they affect both plants and animals.\"",
+   "b": "",
+   "source": "The real Concord page A7P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P1"
+  },
+  {
+   "id": "W-CX-a7-1-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 1, sentence 2.",
+   "a": "\"Changes in the weather can include changes in the amount of rainfall.\"",
+   "b": "",
+   "source": "The real Concord page A7P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Changes in the weather can include changes in the amount of rainfall.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P1"
+  },
+  {
+   "id": "W-CX-a7-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 2, its title.",
+   "a": "\"Variations in grass\"",
+   "b": "",
+   "source": "The real Concord page A7P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Variations in grass",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P2"
+  },
+  {
+   "id": "W-CX-a7-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 2, sentence 1.",
+   "a": "\"Grass A is short. Grass B is medium height. Grass C is a taller grass.\"",
+   "b": "",
+   "source": "The real Concord page A7P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Grass A is short. Grass B is medium height. Grass C is a taller grass.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P2"
+  },
+  {
+   "id": "W-CX-a7-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 2, sentence 2.",
+   "a": "\"They are different sizes and grow best with different amounts of water.\"",
+   "b": "",
+   "source": "The real Concord page A7P2, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "They are different sizes and grow best with different amounts of water.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P2"
+  },
+  {
+   "id": "W-CX-a7-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 3, its title.",
+   "a": "\"Rainfall and plant growth\"",
+   "b": "",
+   "source": "The real Concord page A7P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Rainfall and plant growth",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P3"
+  },
+  {
+   "id": "W-CX-a7-3-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 3, sentence 1.",
+   "a": "\"In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.\"",
+   "b": "",
+   "source": "The real Concord page A7P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P3"
+  },
+  {
+   "id": "W-CX-a7-3-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 3, sentence 2.",
+   "a": "\"Your challenge: Find the grass that grows more than 50 plants with every rainfall level.\"",
+   "b": "",
+   "source": "The real Concord page A7P3, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P3"
+  },
+  {
+   "id": "W-CX-a7-4-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 4, its title.",
+   "a": "\"Feeding rabbits\"",
+   "b": "",
+   "source": "The real Concord page A7P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Feeding rabbits",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P5"
+  },
+  {
+   "id": "W-CX-a7-4-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 4, sentence 1.",
+   "a": "\"The rabbits in the Virtual Ecosystem are hungry!\"",
+   "b": "",
+   "source": "The real Concord page A7P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "The rabbits in the Virtual Ecosystem are hungry!",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P5"
+  },
+  {
+   "id": "W-CX-a7-4-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 4, sentence 2.",
+   "a": "\"Your challenge: Find the grass each rabbit likes the best.\"",
+   "b": "",
+   "source": "The real Concord page A7P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Your challenge: Find the grass each rabbit likes the best.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P5"
+  },
+  {
+   "id": "W-CX-a8-1-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 1, its title.",
+   "a": "\"Natural Selection\"",
+   "b": "",
+   "source": "The real Concord page A8P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Natural Selection",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P1"
+  },
+  {
+   "id": "W-CX-a8-1-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 1, sentence 1.",
+   "a": "\"In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.\"",
+   "b": "",
+   "source": "The real Concord page A8P1, a paraphrase (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json): The real sentence is 21 words and 121 characters (3 over the 118-character bar). One word, \"living\", is dropped; every fact is kept and none added.",
+   "flag": "sentence",
+   "text": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.",
+   "parts": [],
+   "status": "draft",
+   "basis": "paraphrase",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P1",
+   "paraphraseOf": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals living there."
+  },
+  {
+   "id": "W-CX-a8-1-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 1, sentence 2.",
+   "a": "\"Will some members of the grass and rabbit populations be able to survive this change?\"",
+   "b": "",
+   "source": "The real Concord page A8P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Will some members of the grass and rabbit populations be able to survive this change?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P1"
+  },
+  {
+   "id": "W-CX-a8-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a8-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 1.",
+   "a": "\"A photo of a beaver dam of sticks holding back a pond.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit SQ from unit MEDIA's description of the photo (docs/completion/028-MEDIA-rows.json, the \"Right: a photo of ...\" half; PH-i4-2-1 (Courtney Celley, USFWS, public domain); apps/activity/public/context/SOURCES.md). The photo stands alone on this introduction slide (plan 028 section 8e).",
+   "flag": "label",
+   "text": "A photo of a beaver dam of sticks holding back a pond.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "PH-i4-2-1 (Courtney Celley, USFWS, public domain)"
+  },
+  {
+   "id": "W-CX-a8-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 2, its title.",
+   "a": "\"Building a dam\"",
+   "b": "",
+   "source": "The real Concord page A8P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Building a dam",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P4"
+  },
+  {
+   "id": "W-CX-a8-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 2, sentence 1.",
+   "a": "\"By changing the water flow, a dam can affect the amount of water in an environment.\"",
+   "b": "",
+   "source": "The real Concord page A8P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "By changing the water flow, a dam can affect the amount of water in an environment.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P4"
+  },
+  {
+   "id": "W-CX-a8-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 2, sentence 2.",
+   "a": "\"Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.\"",
+   "b": "",
+   "source": "The real Concord page A8P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P4"
+  },
+  {
+   "id": "W-CX-a8-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a8-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 2.",
    "a": "\"A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i4-2-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i4-2-alt",
+   "oldRowId": "W-CX-i4-2-alt"
   },
   {
-   "id": "W-CX-i4-3-title",
+   "id": "W-CX-a8-3-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 3, its title.",
-   "a": "\"Many years\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 3, its title.",
+   "a": "\"Removing the dam\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A8P6, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Many years",
+   "text": "Removing the dam",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P6"
   },
   {
-   "id": "W-CX-i4-3-body-1",
+   "id": "W-CX-a8-3-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 3, sentence 1.",
-   "a": "\"These models run for many years.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 3, sentence 1.",
+   "a": "\"Sometimes dams do more harm than good to an environment and they are removed.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A8P6, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "These models run for many years.",
+   "text": "Sometimes dams do more harm than good to an environment and they are removed.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P6"
   },
   {
-   "id": "W-CX-i4-3-body-2",
+   "id": "W-CX-a8-3-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 3, sentence 2.",
-   "a": "\"Watch what happens to the living things as the years go by.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 3, sentence 2.",
+   "a": "\"In the next experiment, you will remove the dam.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A8P6, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Watch what happens to the living things as the years go by.",
+   "text": "In the next experiment, you will remove the dam.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P6"
   },
   {
-   "id": "W-CX-i4-3-alt",
+   "id": "W-CX-a9-1-title",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide i4-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p3), slide 3.",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 1, its title.",
+   "a": "\"Predators and Prey\"",
+   "b": "",
+   "source": "The real Concord page A9P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Predators and Prey",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P1"
+  },
+  {
+   "id": "W-CX-a9-1-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 1, sentence 1.",
+   "a": "\"In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.\"",
+   "b": "",
+   "source": "The real Concord page A9P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P1"
+  },
+  {
+   "id": "W-CX-a9-1-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 1, sentence 2.",
+   "a": "\"Unfortunately for the rabbits, there are also hawks living in their field!\"",
+   "b": "",
+   "source": "The real Concord page A9P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Unfortunately for the rabbits, there are also hawks living in their field!",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P1"
+  },
+  {
+   "id": "W-CX-a9-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a9-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 1.",
+   "a": "\"A photo of a red-tailed hawk flying in a blue sky.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit SQ from unit MEDIA's description of the photo (docs/completion/028-MEDIA-rows.json, the \"Right: a photo of ...\" half; PH-i3-3-1 (Dana Shellhorn, USFWS, public domain); apps/activity/public/context/SOURCES.md). The photo stands alone on this introduction slide (plan 028 section 8e).",
+   "flag": "label",
+   "text": "A photo of a red-tailed hawk flying in a blue sky.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "PH-i3-3-1 (Dana Shellhorn, USFWS, public domain)"
+  },
+  {
+   "id": "W-CX-a9-2-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 2, its title.",
+   "a": "\"Hunting for prey\"",
+   "b": "",
+   "source": "The real Concord page A9P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Hunting for prey",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P4"
+  },
+  {
+   "id": "W-CX-a9-2-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 2, sentence 1.",
+   "a": "\"You are a hawk and you are hungry! Try to eat as many rabbits as possible.\"",
+   "b": "",
+   "source": "The real Concord page A9P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P4"
+  },
+  {
+   "id": "W-CX-a9-2-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 2, sentence 2.",
+   "a": "\"When you start, there will be 10 brown rabbits and 10 white rabbits in the field.\"",
+   "b": "",
+   "source": "The real Concord page A9P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P4"
+  },
+  {
+   "id": "W-CX-a9-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a9-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 2.",
+   "a": "\"A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.\"",
+   "b": "",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i3-3-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
+   "flag": "label",
+   "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i3-3-alt",
+   "oldRowId": "W-CX-i3-3-alt"
+  },
+  {
+   "id": "W-CX-a9-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 3, its title.",
+   "a": "\"Hunting in a changing environment\"",
+   "b": "",
+   "source": "The real Concord page A9P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Hunting in a changing environment",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P5"
+  },
+  {
+   "id": "W-CX-a9-3-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 3, sentence 1.",
+   "a": "\"The environment is warming up. Watch what happens as there is less snow over time.\"",
+   "b": "",
+   "source": "The real Concord page A9P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "The environment is warming up. Watch what happens as there is less snow over time.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P5"
+  },
+  {
+   "id": "W-CX-a9-3-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 3, sentence 2.",
+   "a": "\"In this model, you are not controlling the hawks. They are catching rabbits by themselves!\"",
+   "b": "",
+   "source": "The real Concord page A9P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P5"
+  },
+  {
+   "id": "W-CX-a9-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a9-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a9 (page a9p4), slide 3.",
    "a": "\"Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture; rewritten when the picture became a pair after the owner rejected the first still (2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md, \"Third reading\", PIC-i4-3: \"reject: re-capture (the graph gave away the result)\"). Sources: apps/activity/public/context/SOURCES.md, \"Evolution Readiness\".",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-i4-3-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture; rewritten when the picture became a pair after the owner rejected the first still (2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md, \"Third reading\", PIC-i4-3: \"reject: re-capture (the graph gave away the result)\"). Sources: apps/activity/public/context/SOURCES.md, \"Evolution Readiness\".). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"), EXCEPT this one: i4-3 was re-captured after the review and its alt text was never reviewed; plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-i4-3-alt",
+   "oldRowId": "W-CX-i4-3-alt"
   },
   {
-   "id": "W-CX-open-1-title",
+   "id": "W-CX-a10-1-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 1, its title.",
-   "a": "\"Your own test\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 1, its title.",
+   "a": "\"Experiment with Ecosystems\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A10P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Your own test",
+   "text": "Experiment with Ecosystems",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P1"
   },
   {
-   "id": "W-CX-open-1-body-1",
+   "id": "W-CX-a10-1-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 1, sentence 1.",
-   "a": "\"Here you choose what to test.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 1, sentence 1.",
+   "a": "\"Scientists start experiments by making a hypothesis, which is a guess about how the world works.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A10P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Here you choose what to test.",
+   "text": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P1"
   },
   {
-   "id": "W-CX-open-1-body-2",
+   "id": "W-CX-a10-1-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 1, sentence 2.",
-   "a": "\"You can add grass, rabbits and hawks. One page has foxes too.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 1, sentence 2.",
+   "a": "\"In this activity, you will set up your own experiments using the Virtual Ecosystem model.\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A10P1, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "You can add grass, rabbits and hawks. One page has foxes too.",
+   "text": "In this activity, you will set up your own experiments using the Virtual Ecosystem model.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P1"
   },
   {
-   "id": "W-CX-open-1-body-3",
+   "id": "W-CX-a10-1-alt",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 1, sentence 3.",
-   "a": "\"You can also take a kind away.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "You can also take a kind away.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-open-1-alt",
-   "section": "W-CX",
-   "where": "The alt text of the picture on context slide open-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-open (page a10p5), slide 1.",
+   "where": "The alt text of the picture on context slide a10-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 1.",
    "a": "\"A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-open-1-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-open-1-alt",
+   "oldRowId": "W-CX-open-1-alt"
   },
   {
-   "id": "W-CX-open-2-title",
+   "id": "W-CX-a10-2-title",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 2, its title.",
-   "a": "\"Start with a question\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 2, its title.",
+   "a": "\"The missing grass experiment\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
+   "source": "The real Concord page A10P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "title",
-   "text": "Start with a question",
+   "text": "The missing grass experiment",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P4"
   },
   {
-   "id": "W-CX-open-2-body-1",
+   "id": "W-CX-a10-2-s1",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 2, sentence 1.",
-   "a": "\"First, write a question you want to answer.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 2, sentence 1.",
+   "a": "\"What will happen to the hawk population if the grass is removed from the field?\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A10P4, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "First, write a question you want to answer.",
+   "text": "What will happen to the hawk population if the grass is removed from the field?",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P4"
   },
   {
-   "id": "W-CX-open-2-body-2",
+   "id": "W-CX-a10-2-s2",
    "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 2, sentence 2.",
-   "a": "\"Then choose what you will change to find out.\"",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 2, sentence 2.",
+   "a": "\"Your challenge: Run the model and test your hypothesis\"",
    "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
+   "source": "The real Concord page A10P5, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
    "flag": "sentence",
-   "text": "Then choose what you will change to find out.",
+   "text": "Your challenge: Run the model and test your hypothesis",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P5"
   },
   {
-   "id": "W-CX-open-2-alt",
+   "id": "W-CX-a10-2-alt",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide open-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-open (page a10p5), slide 2.",
-   "a": "\"A question at the top of the page. Under it, a box asks what you will change, with choices to pick.\"",
-   "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
-   "flag": "label",
-   "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-open-3-title",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 3, its title.",
-   "a": "\"The graph\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2); grade 4 words (plan 023 section 2.3).",
-   "flag": "title",
-   "text": "The graph",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-open-3-body-1",
-   "section": "W-CX",
-   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p5), slide 3, sentence 1.",
-   "a": "\"A graph shows how many there are of each kind as time goes by.\"",
-   "b": "",
-   "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
-   "flag": "sentence",
-   "text": "A graph shows how many there are of each kind as time goes by.",
-   "parts": [],
-   "status": "draft"
-  },
-  {
-   "id": "W-CX-open-3-alt",
-   "section": "W-CX",
-   "where": "The alt text of the picture on context slide open-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-open (page a10p5), slide 3.",
+   "where": "The alt text of the picture on context slide a10-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 2.",
    "a": "\"A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-open-3-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
    "flag": "label",
    "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
    "parts": [],
-   "status": "draft"
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-open-3-alt",
+   "oldRowId": "W-CX-open-3-alt"
+  },
+  {
+   "id": "W-CX-a10-3-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 3, its title.",
+   "a": "\"The fox experiment\"",
+   "b": "",
+   "source": "The real Concord page A10P7, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "The fox experiment",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P7"
+  },
+  {
+   "id": "W-CX-a10-3-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 3, sentence 1.",
+   "a": "\"Hawks and foxes both eat rabbits.\"",
+   "b": "",
+   "source": "The real Concord page A10P7, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Hawks and foxes both eat rabbits.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P7"
+  },
+  {
+   "id": "W-CX-a10-3-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 3, sentence 2.",
+   "a": "\"Your challenge: Determine if both hawks and foxes can survive in the field together.\"",
+   "b": "",
+   "source": "The real Concord page A10P8, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Your challenge: Determine if both hawks and foxes can survive in the field together.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P8"
+  },
+  {
+   "id": "W-CX-a10-4-title",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 4, its title.",
+   "a": "\"Your own experiment\"",
+   "b": "",
+   "source": "The real Concord page A10P9, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "title",
+   "text": "Your own experiment",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P9"
+  },
+  {
+   "id": "W-CX-a10-4-s1",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 4, sentence 1.",
+   "a": "\"Do you have your own questions about the Virtual Ecosystem?\"",
+   "b": "",
+   "source": "The real Concord page A10P9, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Do you have your own questions about the Virtual Ecosystem?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P9"
+  },
+  {
+   "id": "W-CX-a10-4-s2",
+   "section": "W-CX",
+   "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 4, sentence 2.",
+   "a": "\"Think about what you would like to test. Play with the model and see what you learn!\"",
+   "b": "",
+   "source": "The real Concord page A10P9, verbatim (docs/pedagogy/evolution-readiness/PAGES.md; plan 028 unit QD, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json; plan 028 unit SQ placed it).",
+   "flag": "sentence",
+   "text": "Think about what you would like to test. Play with the model and see what you learn!",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P9"
+  },
+  {
+   "id": "W-CX-a10-4-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a10-4 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 4.",
+   "a": "\"A question at the top of the page. Under it, a box asks what you will change, with choices to pick.\"",
+   "b": "",
+   "source": "Ours: the alt text of the same still, carried unchanged from row W-CX-open-2-alt (plan 028 unit PIC; Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).). The owner approved it under that id on 2026-12-10 (docs/completion/028-PIC.md, \"The owner's review\"); plan 028 unit SQ gave it the new id.",
+   "flag": "label",
+   "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "W-CX-open-2-alt",
+   "oldRowId": "W-CX-open-2-alt"
   }
  ],
- "_aboutContextDecks": "One deck per investigation (plan 023 section 2.1), on the investigation's first page in the page order, re-openable on all its pages, ending on its central question once that is approved; and one deck for the two open pages (on a10p5; re-openable on both). Plan 028, unit PIC (was: \"No picture is held (picture null; needsPicture says what a still would show, to the owner only).\"): every slide holds a still of the model (source \"model\", served from apps/activity/public/context/evolution-readiness/; how each was made: apps/activity/public/context/SOURCES.md) and names its alt text row W-CX-<slide>-alt, a draft like the rest. A slide with no picture would have picture null and a needsPicture.",
+ "_aboutContextDecks": "Plan 028, unit SQ (was: one deck per plan 023 investigation and one for the open pages): one deck per REAL activity (er-a1 … er-a10, docs/pedagogy/review/evo-real-2026-12-10/decks-real.json), on the activity's first model page in the page table, re-openable on all of the activity's model pages (open ones included), ending on the activity's central question (`question` a<n>) once that is approved. A slide holds a still of the model (source \"model\", served from apps/activity/public/context/evolution-readiness/, plan 028 unit PIC), or one open public-domain photo alone (source \"open\", `<name>-photo.jpg`, plan 028 unit MEDIA; only on an introduction slide that had no picture, plan 028 section 8e), with its alt row W-CX-<slide>-alt; or no picture (picture null) and a needsPicture saying what a still would show, OWED to the owner (plan 028 section 8 point 7: decks ship with pictures; a later capture pass, PIC2).",
  "contextDecks": [
   {
-   "id": "er-i1",
+   "id": "er-a1",
    "kind": "activity",
    "page": "a1p3",
-   "question": "i1",
+   "question": "a1",
    "reopenOn": [
     "a1p3",
-    "a1p4",
-    "a5p2"
+    "a1p4"
    ],
    "slides": [
     {
-     "id": "i1-1",
-     "title": "W-CX-i1-1-title",
-     "alt": "W-CX-i1-1-alt",
+     "id": "a1-1",
+     "title": "W-CX-a1-1-title",
+     "alt": "W-CX-a1-1-alt",
      "sentences": [
-      "W-CX-i1-1-body-1",
-      "W-CX-i1-1-body-2"
+      "W-CX-a1-1-s1",
+      "W-CX-a1-1-s2"
+     ],
+     "picture": {
+      "source": "open",
+      "images": [
+       "/context/evolution-readiness/i1-1-photo.jpg"
+      ]
+     }
+    },
+    {
+     "id": "a1-2",
+     "title": "W-CX-a1-2-title",
+     "alt": "W-CX-a1-2-alt",
+     "sentences": [
+      "W-CX-a1-2-s1",
+      "W-CX-a1-2-s2"
      ],
      "picture": {
       "source": "model",
@@ -2499,12 +3450,12 @@
      }
     },
     {
-     "id": "i1-2",
-     "title": "W-CX-i1-2-title",
-     "alt": "W-CX-i1-2-alt",
+     "id": "a1-3",
+     "title": "W-CX-a1-3-title",
+     "alt": "W-CX-a1-3-alt",
      "sentences": [
-      "W-CX-i1-2-body-1",
-      "W-CX-i1-2-body-2"
+      "W-CX-a1-3-s1",
+      "W-CX-a1-3-s2"
      ],
      "picture": {
       "source": "model",
@@ -2512,59 +3463,36 @@
        "/context/evolution-readiness/i1-2.jpg"
       ]
      }
-    },
-    {
-     "id": "i1-3",
-     "title": "W-CX-i1-3-title",
-     "alt": "W-CX-i1-3-alt",
-     "sentences": [
-      "W-CX-i1-3-body-1",
-      "W-CX-i1-3-body-2"
-     ],
-     "picture": {
-      "source": "model",
-      "images": [
-       "/context/evolution-readiness/i1-3.jpg"
-      ]
-     }
-    },
-    {
-     "id": "i1-4",
-     "title": "W-CX-i1-4-title",
-     "alt": "W-CX-i1-4-alt",
-     "sentences": [
-      "W-CX-i1-4-body-1"
-     ],
-     "picture": {
-      "source": "model",
-      "images": [
-       "/context/evolution-readiness/i1-4.jpg"
-      ]
-     }
     }
    ]
   },
   {
-   "id": "er-i2",
+   "id": "er-a2",
    "kind": "activity",
    "page": "a2p2",
-   "question": "i2",
+   "question": "a2",
    "reopenOn": [
     "a2p2",
-    "a2p7",
-    "a3p2",
-    "a3p5",
-    "a4p2",
-    "a5p4"
+    "a2p7"
    ],
    "slides": [
     {
-     "id": "i2-1",
-     "title": "W-CX-i2-1-title",
-     "alt": "W-CX-i2-1-alt",
+     "id": "a2-1",
+     "title": "W-CX-a2-1-title",
      "sentences": [
-      "W-CX-i2-1-body-1",
-      "W-CX-i2-1-body-2"
+      "W-CX-a2-1-s1",
+      "W-CX-a2-1-s2"
+     ],
+     "picture": null,
+     "needsPicture": "An empty Virtual Field (model field-three-plants-breed-true) before any seed is planted, or the real page's picture of a student watering a plant (pl_34_maria_watering_plant.png, not held)."
+    },
+    {
+     "id": "a2-2",
+     "title": "W-CX-a2-2-title",
+     "alt": "W-CX-a2-2-alt",
+     "sentences": [
+      "W-CX-a2-2-s1",
+      "W-CX-a2-2-s2"
      ],
      "picture": {
       "source": "model",
@@ -2574,59 +3502,175 @@
      }
     },
     {
-     "id": "i2-2",
-     "title": "W-CX-i2-2-title",
-     "alt": "W-CX-i2-2-alt",
+     "id": "a2-3",
+     "title": "W-CX-a2-3-title",
      "sentences": [
-      "W-CX-i2-2-body-1",
-      "W-CX-i2-2-body-2"
+      "W-CX-a2-3-s1",
+      "W-CX-a2-3-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The three-sunlight model at its start: three flower boxes, each with its own sun, and one seed packet. No existing still shows this model."
+    }
+   ]
+  },
+  {
+   "id": "er-a3",
+   "kind": "activity",
+   "page": "a3p2",
+   "question": "a3",
+   "reopenOn": [
+    "a3p2",
+    "a3p5"
+   ],
+   "slides": [
+    {
+     "id": "a3-1",
+     "title": "W-CX-a3-1-title",
+     "sentences": [
+      "W-CX-a3-1-s1",
+      "W-CX-a3-1-s2"
+     ],
+     "picture": null,
+     "needsPicture": "A parent plant and its young with different leaf sizes (the real page shows a student looking at a garden, pl_34_observe_garden.png, not held)."
+    },
+    {
+     "id": "a3-2",
+     "title": "W-CX-a3-2-title",
+     "sentences": [
+      "W-CX-a3-2-s1",
+      "W-CX-a3-2-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The three-sunlight model (new page a3p2; no old page held a still of it): three flower boxes and one seed packet."
+    },
+    {
+     "id": "a3-3",
+     "title": "W-CX-a3-3-title",
+     "sentences": [
+      "W-CX-a3-3-s1",
+      "W-CX-a3-3-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The field-one-plant-variation model at its start: the Virtual Field with its light column and the seed packet. No existing still shows this model."
+    }
+   ]
+  },
+  {
+   "id": "er-a4",
+   "kind": "activity",
+   "page": "a4p2",
+   "question": "a4",
+   "reopenOn": [
+    "a4p2",
+    "a4p3"
+   ],
+   "slides": [
+    {
+     "id": "a4-1",
+     "title": "W-CX-a4-1-title",
+     "alt": "W-CX-a4-1-alt",
+     "sentences": [
+      "W-CX-a4-1-s1",
+      "W-CX-a4-1-s2"
      ],
      "picture": {
-      "source": "model",
+      "source": "open",
       "images": [
-       "/context/evolution-readiness/i2-2-summer.jpg",
-       "/context/evolution-readiness/i2-2-winter.jpg"
+       "/context/evolution-readiness/i4-1-photo.jpg"
       ]
      }
     },
     {
-     "id": "i2-3",
-     "title": "W-CX-i2-3-title",
-     "alt": "W-CX-i2-3-alt",
+     "id": "a4-2",
+     "title": "W-CX-a4-2-title",
      "sentences": [
-      "W-CX-i2-3-body-1",
-      "W-CX-i2-3-body-2"
+      "W-CX-a4-2-s1",
+      "W-CX-a4-2-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The field-one-plant-one-sunlight model after a few seasons: a field of one light level with flowering and wilted plants. No existing still shows this model."
+    },
+    {
+     "id": "a4-3",
+     "title": "W-CX-a4-3-title",
+     "alt": "W-CX-a4-3-alt",
+     "sentences": [
+      "W-CX-a4-3-s1",
+      "W-CX-a4-3-s2"
      ],
      "picture": {
       "source": "model",
       "images": [
-       "/context/evolution-readiness/i2-3-parent.jpg",
-       "/context/evolution-readiness/i2-3-young.jpg"
+       "/context/evolution-readiness/i4-1.jpg"
       ]
      }
     }
    ]
   },
   {
-   "id": "er-i3",
+   "id": "er-a5",
    "kind": "activity",
-   "page": "a6p2",
-   "question": "i3",
+   "page": "a5p2",
+   "question": "a5",
    "reopenOn": [
-    "a6p2",
-    "a6p4",
-    "a7p3",
-    "a7p5",
-    "a9p4"
+    "a5p2",
+    "a5p4"
    ],
    "slides": [
     {
-     "id": "i3-1",
-     "title": "W-CX-i3-1-title",
-     "alt": "W-CX-i3-1-alt",
+     "id": "a5-1",
+     "title": "W-CX-a5-1-title",
      "sentences": [
-      "W-CX-i3-1-body-1",
-      "W-CX-i3-1-body-2"
+      "W-CX-a5-1-s1",
+      "W-CX-a5-1-s2"
+     ],
+     "picture": null,
+     "needsPicture": "Two or three plants with the same leaves but different roots (the real page shows pl_34_flashlight_plants.png, not held)."
+    },
+    {
+     "id": "a5-2",
+     "title": "W-CX-a5-2-title",
+     "alt": "W-CX-a5-2-alt",
+     "sentences": [
+      "W-CX-a5-2-s1",
+      "W-CX-a5-2-s2"
+     ],
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i1-4.jpg"
+      ]
+     }
+    },
+    {
+     "id": "a5-3",
+     "title": "W-CX-a5-3-title",
+     "sentences": [
+      "W-CX-a5-3-s1",
+      "W-CX-a5-3-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The field-water-one-plant-variation model at its start: the Virtual Field with its water levels and the seed packet. No existing still shows this model."
+    }
+   ]
+  },
+  {
+   "id": "er-a6",
+   "kind": "activity",
+   "page": "a6p2",
+   "question": "a6",
+   "reopenOn": [
+    "a6p2",
+    "a6p4"
+   ],
+   "slides": [
+    {
+     "id": "a6-1",
+     "title": "W-CX-a6-1-title",
+     "alt": "W-CX-a6-1-alt",
+     "sentences": [
+      "W-CX-a6-1-s1",
+      "W-CX-a6-1-s2"
      ],
      "picture": {
       "source": "model",
@@ -2636,12 +3680,12 @@
      }
     },
     {
-     "id": "i3-2",
-     "title": "W-CX-i3-2-title",
-     "alt": "W-CX-i3-2-alt",
+     "id": "a6-2",
+     "title": "W-CX-a6-2-title",
+     "alt": "W-CX-a6-2-alt",
      "sentences": [
-      "W-CX-i3-2-body-1",
-      "W-CX-i3-2-body-2"
+      "W-CX-a6-2-s1",
+      "W-CX-a6-2-s2"
      ],
      "picture": {
       "source": "model",
@@ -2651,56 +3695,101 @@
      }
     },
     {
-     "id": "i3-3",
-     "title": "W-CX-i3-3-title",
-     "alt": "W-CX-i3-3-alt",
+     "id": "a6-3",
+     "title": "W-CX-a6-3-title",
      "sentences": [
-      "W-CX-i3-3-body-1",
-      "W-CX-i3-3-body-2"
+      "W-CX-a6-3-s1",
+      "W-CX-a6-3-s2"
      ],
-     "picture": {
-      "source": "model",
-      "images": [
-       "/context/evolution-readiness/i3-3.jpg"
-      ]
-     }
+     "picture": null,
+     "needsPicture": "The rabbit-controllable-multi model: a field with a whole population of rabbits and the plant graph. No existing still shows more than one rabbit."
     }
    ]
   },
   {
-   "id": "er-i4",
+   "id": "er-a7",
    "kind": "activity",
-   "page": "a4p3",
-   "question": "i4",
+   "page": "a7p3",
+   "question": "a7",
    "reopenOn": [
-    "a4p3",
-    "a8p4",
-    "a8p6",
-    "a9p5"
+    "a7p3",
+    "a7p5"
    ],
    "slides": [
     {
-     "id": "i4-1",
-     "title": "W-CX-i4-1-title",
-     "alt": "W-CX-i4-1-alt",
+     "id": "a7-1",
+     "title": "W-CX-a7-1-title",
      "sentences": [
-      "W-CX-i4-1-body-1",
-      "W-CX-i4-1-body-2"
+      "W-CX-a7-1-s1",
+      "W-CX-a7-1-s2"
+     ],
+     "picture": null,
+     "needsPicture": "Grass in the rain (the real page shows rainandgrass.jpg, not held), or the grass-variation model at its start."
+    },
+    {
+     "id": "a7-2",
+     "title": "W-CX-a7-2-title",
+     "sentences": [
+      "W-CX-a7-2-s1",
+      "W-CX-a7-2-s2"
+     ],
+     "picture": null,
+     "needsPicture": "Three kinds of grass side by side: short, medium and tall (the real page shows smallgrassorg.png, medgrassorg.png, tallgrassorg.png, not held; our model draws them)."
+    },
+    {
+     "id": "a7-3",
+     "title": "W-CX-a7-3-title",
+     "sentences": [
+      "W-CX-a7-3-s1",
+      "W-CX-a7-3-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The grass-variation model after planting: grass in the field and the plant-count graph. No existing still shows this model."
+    },
+    {
+     "id": "a7-4",
+     "title": "W-CX-a7-4-title",
+     "sentences": [
+      "W-CX-a7-4-s1",
+      "W-CX-a7-4-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The grass-rabbits-variation model: small, medium and large rabbits and the three grasses. No existing still shows this model."
+    }
+   ]
+  },
+  {
+   "id": "er-a8",
+   "kind": "activity",
+   "page": "a8p4",
+   "question": "a8",
+   "reopenOn": [
+    "a8p4",
+    "a8p6"
+   ],
+   "slides": [
+    {
+     "id": "a8-1",
+     "title": "W-CX-a8-1-title",
+     "alt": "W-CX-a8-1-alt",
+     "sentences": [
+      "W-CX-a8-1-s1",
+      "W-CX-a8-1-s2"
      ],
      "picture": {
-      "source": "model",
+      "source": "open",
       "images": [
-       "/context/evolution-readiness/i4-1.jpg"
+       "/context/evolution-readiness/i4-2-photo.jpg"
       ]
      }
     },
     {
-     "id": "i4-2",
-     "title": "W-CX-i4-2-title",
-     "alt": "W-CX-i4-2-alt",
+     "id": "a8-2",
+     "title": "W-CX-a8-2-title",
+     "alt": "W-CX-a8-2-alt",
      "sentences": [
-      "W-CX-i4-2-body-1",
-      "W-CX-i4-2-body-2"
+      "W-CX-a8-2-s1",
+      "W-CX-a8-2-s2"
      ],
      "picture": {
       "source": "model",
@@ -2710,12 +3799,64 @@
      }
     },
     {
-     "id": "i4-3",
-     "title": "W-CX-i4-3-title",
-     "alt": "W-CX-i4-3-alt",
+     "id": "a8-3",
+     "title": "W-CX-a8-3-title",
      "sentences": [
-      "W-CX-i4-3-body-1",
-      "W-CX-i4-3-body-2"
+      "W-CX-a8-3-s1",
+      "W-CX-a8-3-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The dam-plants-rabbits-reverse model at its start: the dam across the middle of the field with the two graphs (rabbits above and below the dam). The existing i4-2 shows the sibling model dam-plants-rabbits after a run, so it was not reused."
+    }
+   ]
+  },
+  {
+   "id": "er-a9",
+   "kind": "activity",
+   "page": "a9p4",
+   "question": "a9",
+   "reopenOn": [
+    "a9p4",
+    "a9p5"
+   ],
+   "slides": [
+    {
+     "id": "a9-1",
+     "title": "W-CX-a9-1-title",
+     "alt": "W-CX-a9-1-alt",
+     "sentences": [
+      "W-CX-a9-1-s1",
+      "W-CX-a9-1-s2"
+     ],
+     "picture": {
+      "source": "open",
+      "images": [
+       "/context/evolution-readiness/i3-3-photo.jpg"
+      ]
+     }
+    },
+    {
+     "id": "a9-2",
+     "title": "W-CX-a9-2-title",
+     "alt": "W-CX-a9-2-alt",
+     "sentences": [
+      "W-CX-a9-2-s1",
+      "W-CX-a9-2-s2"
+     ],
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i3-3.jpg"
+      ]
+     }
+    },
+    {
+     "id": "a9-3",
+     "title": "W-CX-a9-3-title",
+     "alt": "W-CX-a9-3-alt",
+     "sentences": [
+      "W-CX-a9-3-s1",
+      "W-CX-a9-3-s2"
      ],
      "picture": {
       "source": "model",
@@ -2728,10 +3869,10 @@
    ]
   },
   {
-   "id": "er-open",
-   "kind": "open",
+   "id": "er-a10",
+   "kind": "activity",
    "page": "a10p5",
-   "question": null,
+   "question": "a10",
    "reopenOn": [
     "a10p5",
     "a10p8",
@@ -2739,13 +3880,12 @@
    ],
    "slides": [
     {
-     "id": "open-1",
-     "title": "W-CX-open-1-title",
-     "alt": "W-CX-open-1-alt",
+     "id": "a10-1",
+     "title": "W-CX-a10-1-title",
+     "alt": "W-CX-a10-1-alt",
      "sentences": [
-      "W-CX-open-1-body-1",
-      "W-CX-open-1-body-2",
-      "W-CX-open-1-body-3"
+      "W-CX-a10-1-s1",
+      "W-CX-a10-1-s2"
      ],
      "picture": {
       "source": "model",
@@ -2755,31 +3895,42 @@
      }
     },
     {
-     "id": "open-2",
-     "title": "W-CX-open-2-title",
-     "alt": "W-CX-open-2-alt",
+     "id": "a10-2",
+     "title": "W-CX-a10-2-title",
+     "alt": "W-CX-a10-2-alt",
      "sentences": [
-      "W-CX-open-2-body-1",
-      "W-CX-open-2-body-2"
-     ],
-     "picture": {
-      "source": "model",
-      "images": [
-       "/context/evolution-readiness/open-2.jpg"
-      ]
-     }
-    },
-    {
-     "id": "open-3",
-     "title": "W-CX-open-3-title",
-     "alt": "W-CX-open-3-alt",
-     "sentences": [
-      "W-CX-open-3-body-1"
+      "W-CX-a10-2-s1",
+      "W-CX-a10-2-s2"
      ],
      "picture": {
       "source": "model",
       "images": [
        "/context/evolution-readiness/open-3.jpg"
+      ]
+     }
+    },
+    {
+     "id": "a10-3",
+     "title": "W-CX-a10-3-title",
+     "sentences": [
+      "W-CX-a10-3-s1",
+      "W-CX-a10-3-s2"
+     ],
+     "picture": null,
+     "needsPicture": "The super-model-foxes-open model with grass, rabbits, hawks and foxes in the field. No existing still shows a fox."
+    },
+    {
+     "id": "a10-4",
+     "title": "W-CX-a10-4-title",
+     "alt": "W-CX-a10-4-alt",
+     "sentences": [
+      "W-CX-a10-4-s1",
+      "W-CX-a10-4-s2"
+     ],
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/open-2.jpg"
       ]
      }
     }

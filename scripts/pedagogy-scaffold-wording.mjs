@@ -1252,7 +1252,9 @@ export function checkCommitted(readFile = readRoot) {
 // status), or fails a W0 row rule (id form, section, draft cell = text, a forbidden word); a string is over the
 // reading bar of plan 023 D9 (25 words, 118 characters); the chip rows W-CQ-vars-<id> are not exactly the starter
 // variables, in order; a deck's page, question or reopen page is not the page table's; there is not exactly one
-// activity deck per investigation, on its first page in the page order, and one open deck on an open page; a slide
+// activity deck per real activity (plan 028 SQ; was per plan 023 investigation), on the activity's first page in the
+// page table, re-openable on all its pages, and at most one open deck on an open page (plan 028 SQ: was exactly one); a
+// slide's picture is not a model still or one public-domain open photo (or, with a credit, an open photo that needs one); a slide
 // names a row that is not a context row, or a context row is shown by no slide and is no control; a sheet is not
 // under docs/pedagogy/review/.
 export const EVO_AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-evo.json';
@@ -1273,12 +1275,27 @@ export const EVO_LISTS = [
   ['context', 'EVO_CONTEXT_WORDS', CONTEXT_ID, 'W-CX-<name>', CONTEXT_SECTION],
   ['glosses', 'EVO_GLOSS_WORDS', EVO_GLOSS_ID, 'W4-E-<name>', EVO_GLOSS_SECTION],
 ];
-const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_INVESTIGATION_IDS: EVO_INVESTIGATIONS, ER_PAGE_ORDER: EVO_PAGE_ORDER, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
+// Plan 028 SQ (was also ER_INVESTIGATION_IDS and ER_PAGE_ORDER): decks are keyed by real activity.
+const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
 const { checkList: evoReading } = await import('./pedagogy-reading.mjs');
 // Plan 028, unit PIC: a slide's still is served from apps/activity/public/context/evolution-readiness/ (sources in
 // apps/activity/public/context/SOURCES.md; captured by apps/activity/e2e/er-context-capture.skip.ts).
 export const EVO_PICTURE_PATH = /^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/;
 const evoPictureExists = (src) => existsSync(path.join(ROOT, 'apps/activity/public', src));
+// Plan 028, unit SQ (unit MEDIA's photos; plan 028 section 8e): an open photo is `<name>-photo.jpg` in the same folder,
+// and its row in apps/activity/public/context/SOURCES.md says whether it is public domain (then no credit is needed;
+// otherwise the slide's picture must carry the credit its licence requires). A still is never a -photo file.
+export const EVO_PHOTO_PATH = /^\/context\/evolution-readiness\/[a-z0-9-]+-photo\.jpg$/;
+export const EVO_PICTURE_SOURCES = ['model', 'open'];
+const EVO_SOURCES_MD = 'apps/activity/public/context/SOURCES.md';
+export function evoPhotoPublicDomain(src, readFile = readRoot) {
+  let md = '';
+  try { md = readFile(EVO_SOURCES_MD); } catch { return null; }
+  const file = src.replace(/^\/context\//, '');
+  const line = md.split('\n').find((l) => l.startsWith(`| \`${file}\``));
+  if (line === undefined) return null;
+  return /\|\s*Public domain\b/i.test(line);
+}
 
 // Every string a student could read, in the document's order (each row's text, then its parts).
 export function evoStrings(doc) {
@@ -1330,8 +1347,11 @@ export function checkEvoTable(doc, readFile = readRoot) {
   // The decks.
   const contextIds = new Set((Array.isArray(doc.context) ? doc.context : []).map((r) => r.id));
   for (const id of Object.values(EVO_CONTEXT_CONTROLS)) if (!contextIds.has(id)) e(`context has no control row ${id}`);
-  const pagesOf = (inv) => EVO_PAGE_TABLE.filter((r) => r.investigation === inv).map((r) => r.id);
-  const firstOf = (inv) => EVO_PAGE_ORDER.find((p) => pagesOf(inv).includes(p));
+  // Plan 028 SQ (was pagesOf(investigation) and firstOf by ER_PAGE_ORDER): an activity's model pages, open ones included,
+  // in the page table's order; its first is where its deck is mounted.
+  const activities = [...new Set(EVO_PAGE_TABLE.map((r) => `a${r.sourceActivity}`))];
+  const pagesOf = (a) => EVO_PAGE_TABLE.filter((r) => `a${r.sourceActivity}` === a).map((r) => r.id);
+  const firstOf = (a) => pagesOf(a)[0];
   const shown = new Set(Object.values(EVO_CONTEXT_CONTROLS));
   const deckIds = new Set();
   const pages = new Set();
@@ -1344,9 +1364,9 @@ export function checkEvoTable(doc, readFile = readRoot) {
     if (pages.has(d.page)) e(`${d.id}: page ${d.page} has two decks (features/context.ts shows the first only)`);
     pages.add(d.page);
     if (d.kind === 'activity') {
-      if (!EVO_INVESTIGATIONS.includes(d.question)) e(`${d.id}: question "${d.question}" is not an investigation`);
+      if (!activities.includes(d.question)) e(`${d.id}: question "${d.question}" is not a real activity of the page table (a<n>)`);
       else {
-        if (d.page !== firstOf(d.question)) e(`${d.id}: page ${d.page} is not ${d.question}'s first page in the page order (${firstOf(d.question)})`);
+        if (d.page !== firstOf(d.question)) e(`${d.id}: page ${d.page} is not ${d.question}'s first page in the page table (${firstOf(d.question)})`);
         if (JSON.stringify(d.reopenOn) !== JSON.stringify(pagesOf(d.question))) e(`${d.id}: reopenOn ${JSON.stringify(d.reopenOn)} is not ${d.question}'s pages ${JSON.stringify(pagesOf(d.question))}`);
       }
     } else if (d.kind === 'open') {
@@ -1373,15 +1393,32 @@ export function checkEvoTable(doc, readFile = readRoot) {
         if (typeof s.needsPicture !== 'string' || !s.needsPicture) e(`${d.id} ${s.id}: no picture and no needsPicture`);
         if (s.alt !== undefined) e(`${d.id} ${s.id}: an alt row but no picture`);
       } else {
+        // Plan 028, unit SQ (was: source "model" only, no other key): a model still (one or two images, never a -photo
+        // file), or one open photo alone (`<name>-photo.jpg`; a credit only if SOURCES.md does not say public domain,
+        // and then required); `imageSources`, when given, names each image's source and matches its file.
         const p = s.picture;
-        if (!p || typeof p !== 'object' || p.source !== 'model') e(`${d.id} ${s.id}: picture source "${p?.source}" is not "model" (Evolution Readiness art is our own redraw, plan 022 K12)`);
+        if (!p || typeof p !== 'object' || !EVO_PICTURE_SOURCES.includes(p.source)) e(`${d.id} ${s.id}: picture source "${p?.source}" is neither "model" (our own redraw, plan 022 K12) nor "open" (a prepared open photo, plan 028 MEDIA)`);
         const images = Array.isArray(p?.images) ? p.images : [];
         if (!images.length || images.length > 2) e(`${d.id} ${s.id}: a picture has one or two images, not ${images.length}`);
-        for (const src of images) {
-          if (typeof src !== 'string' || !EVO_PICTURE_PATH.test(src)) e(`${d.id} ${s.id}: image "${src}" is not /context/evolution-readiness/<name>.jpg`);
-          else if (!evoPictureExists(src)) e(`${d.id} ${s.id}: image ${src} is not in apps/activity/public`);
-        }
-        if (p && Object.keys(p).some((k) => k !== 'source' && k !== 'images')) e(`${d.id} ${s.id}: picture has keys other than source and images (a model still needs no credit)`);
+        const sources = p?.imageSources ?? images.map(() => p?.source);
+        if (p?.imageSources !== undefined && (!Array.isArray(p.imageSources) || p.imageSources.length !== images.length || p.imageSources.some((x) => !EVO_PICTURE_SOURCES.includes(x)) || !p.imageSources.includes(p.source))) e(`${d.id} ${s.id}: imageSources ${JSON.stringify(p.imageSources)} is not one source ("model" or "open") per image, including the picture's source`);
+        let needsCredit = false;
+        images.forEach((src, i) => {
+          if (typeof src !== 'string' || !EVO_PICTURE_PATH.test(src)) { e(`${d.id} ${s.id}: image "${src}" is not /context/evolution-readiness/<name>.jpg`); return; }
+          if (!evoPictureExists(src)) e(`${d.id} ${s.id}: image ${src} is not in apps/activity/public`);
+          const photo = EVO_PHOTO_PATH.test(src);
+          if (sources[i] === 'model' && photo) e(`${d.id} ${s.id}: image ${src} is a photo, not a still of the model`);
+          if (sources[i] === 'open') {
+            if (!photo) e(`${d.id} ${s.id}: image ${src} is said to be open but is not a prepared photo (<name>-photo.jpg)`);
+            const pd = evoPhotoPublicDomain(src, readFile);
+            if (pd === null) e(`${d.id} ${s.id}: image ${src} has no row in ${EVO_SOURCES_MD}`);
+            else if (!pd) needsCredit = true;
+          }
+        });
+        if (p?.source === 'open' && images.length !== 1) e(`${d.id} ${s.id}: an open photo stands alone on its slide (plan 028 section 8e), not with ${images.length - 1} other image(s)`);
+        if (needsCredit && (typeof p?.credit !== 'string' || !p.credit)) e(`${d.id} ${s.id}: an open photo that is not public domain needs its credit`);
+        if (!needsCredit && p?.credit !== undefined) e(`${d.id} ${s.id}: a credit on a picture that needs none (a model still, or a public-domain photo)`);
+        if (p && Object.keys(p).some((k) => !['source', 'images', 'imageSources', 'credit'].includes(k))) e(`${d.id} ${s.id}: picture has keys other than source, images, imageSources and credit`);
         if (s.needsPicture !== undefined) e(`${d.id} ${s.id}: a picture is held, so no needsPicture`);
         const alt = `W-CX-${s.id}-alt`;
         if (s.alt !== alt) e(`${d.id} ${s.id}: alt "${s.alt}" is not ${alt}`);
@@ -1393,12 +1430,13 @@ export function checkEvoTable(doc, readFile = readRoot) {
       }
     }
   }
-  for (const inv of EVO_INVESTIGATIONS) {
-    const n = decks.filter((d) => d.kind === 'activity' && d.question === inv).length;
-    if (n !== 1) e(`${n} decks for investigation ${inv}; want one`);
+  for (const a of activities) {
+    const n = decks.filter((d) => d.kind === 'activity' && d.question === a).length;
+    if (n !== 1) e(`${n} decks for activity ${a}; want one`);
   }
+  // Plan 028, unit SQ (was: exactly one open deck): activity 10's deck re-opens on the open pages; an open deck is allowed.
   const open = decks.filter((d) => d.kind === 'open').length;
-  if (open !== 1) e(`${open} open decks; want one for the open pages`);
+  if (open > 1) e(`${open} open decks; want at most one for the open pages`);
   for (const id of contextIds) if (!shown.has(id)) e(`context row ${id} is shown by no slide and is no control`);
   return errs;
 }
@@ -1427,14 +1465,16 @@ export function renderEvoContextTs(doc) {
     `// \`${EVO_AUTHORED}\` (its \`contextDecks\`). Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 023, unit EC8: the Evolution Readiness curriculum\'s context member (K17; contracts context.ts), read by',
-    '// features/context.ts only with context=1. One deck per investigation (on its first page in the page order,',
-    '// re-openable on all its pages) and one for the two open pages. Every title and sentence is a row of',
-    '// EVO_CONTEXT_WORDS (W-CX-*), every one a draft (plan 023 D3): no slide shows without drafts=1. A deck\'s last card is',
-    '// its investigation\'s central question, which features/context.ts shows only once the question is approved.',
+    '// features/context.ts only with context=1. Plan 028, unit SQ: one deck per REAL Concord activity (on the activity\'s',
+    '// first model page, re-openable on all its model pages), its words the real pages\' (docs/pedagogy/review/',
+    '// evo-real-2026-12-10/decks-real.json). Every title and sentence is a row of EVO_CONTEXT_WORDS (W-CX-*), every one a',
+    '// draft (plan 023 D3): no slide shows without drafts=1. A deck\'s last card is its activity\'s central question, which',
+    '// features/context.ts shows only once the question is approved.',
     '// Plan 028, unit PIC: a slide\'s picture is a still of the model (source "model"; our own redraw, plan 022 K12),',
     '// served from apps/activity/public/context/evolution-readiness/ (sources in public/context/SOURCES.md), with its alt',
-    '// text row W-CX-<slide>-alt, a draft like every other row. A slide with no picture would name, in `needsPicture`,',
-    '// what a still would show (to the owner only, with drafts=1).',
+    '// text row W-CX-<slide>-alt, a draft like every other row. Plan 028, unit SQ: or one public-domain open photo alone',
+    '// (source "open", unit MEDIA), on an introduction slide. A slide with no picture names, in `needsPicture`, what a',
+    '// still would show (to the owner only, with drafts=1); it is owed (docs/completion/028-SQ.md).',
     '// Data only: this file imports contracts and nothing else.',
     'import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";',
     '',
@@ -1445,7 +1485,7 @@ export function renderEvoContextTs(doc) {
     for (const s of d.slides) {
       const slide = s.picture === null
         ? { id: s.id, title: s.title, sentences: s.sentences, picture: null, needsPicture: s.needsPicture }
-        : { id: s.id, title: s.title, alt: s.alt, sentences: s.sentences, picture: { source: s.picture.source, images: s.picture.images } };
+        : { id: s.id, title: s.title, alt: s.alt, sentences: s.sentences, picture: { source: s.picture.source, images: s.picture.images, ...(s.picture.imageSources ? { imageSources: s.picture.imageSources } : {}), ...(s.picture.credit ? { credit: s.picture.credit } : {}) } };
       L.push(`      ${JSON.stringify(slide)},`);
     }
     L.push('    ],', `    question: ${JSON.stringify(d.question)},`, `    reopenOn: ${JSON.stringify(d.reopenOn)},`, '  },');
@@ -1518,14 +1558,14 @@ export function renderEvoContextSheet(doc) {
     '',
   ];
   for (const d of doc.contextDecks) {
-    L.push('---', '', `## ${d.id}: ${d.kind === 'open' ? 'the open pages' : `investigation ${d.question}`}`, '');
+    L.push('---', '', `## ${d.id}: ${d.kind === 'open' ? 'the open pages' : `activity ${d.question}`}`, '');
     L.push(`- **Shown on:** page \`${d.page}\`, once per student; re-opened from ${d.reopenOn.map((p) => `\`${p}\``).join(', ')}.`);
     L.push(d.question === null ? '- **Last card:** none (the student writes or chooses the question).' : `- **Last card:** the central question \`CQ-E-${d.question}\`, under "Our question" (shown only once the question is approved).`, '');
     for (const s of d.slides) {
       L.push(`### Slide ${s.id}: ${byId.get(s.title).text}`, '', `- \`${s.title}\`: ${byId.get(s.title).a}`);
       for (const id of s.sentences) L.push(`- \`${id}\`: ${byId.get(id).a}`);
       if (s.picture === null) L.push(`- **Picture:** none held. Needs: ${s.needsPicture}.`);
-      else L.push(`- **Picture:** ${s.picture.images.map((src) => `\`${src}\``).join(' and ')} (a still of the model).`, `- \`${s.alt}\` (alt text): ${byId.get(s.alt).a}`);
+      else L.push(`- **Picture:** ${s.picture.images.map((src) => `\`${src}\``).join(' and ')} (${s.picture.source === 'open' ? 'an open photo' : 'a still of the model'}).`, `- \`${s.alt}\` (alt text): ${byId.get(s.alt).a}`);
       L.push('- **Owner:**', '');
     }
   }

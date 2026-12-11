@@ -15,7 +15,7 @@ import { floodCurriculum, FLOOD_PAGE_ORDER } from "../curricula/geo-flood-678/in
 import { FLOOD_CONTEXT, FLOOD_CONTEXT_DECKS } from "../curricula/geo-flood-678/context";
 import { curriculumParts } from "../curricula/parts";
 import { mountOpening } from "./opening";
-import { companionTabOn, contextChoice, contextOn, createContextState, prepareContextReopen, resolveDeck } from "./context";
+import { buildStepper, companionTabOn, contextChoice, contextOn, createContextState, prepareContextReopen, resolveDeck, type ResolvedSlide } from "./context";
 import { contextProblem, contextLinkProblem } from "../evidence/context";
 
 guardNetwork();
@@ -504,5 +504,26 @@ describe("the framing lines (plan 020, unit FR2)", () => {
       // The page's own entries only (setRung's), as before: no context entry.
       expect(w.record.entries().map((e) => e.kind).filter((k) => k === "context"), page).toEqual([]);
     }
+  });
+});
+
+// Plan 028, unit SQ (unit MEDIA's proposal; contracts ContextPicture.imageSources): a picture whose images differ in
+// source says each image's source on its <img>; a picture without the field renders exactly as before (only the
+// figure's data-source, no data-source on any <img>), which is every flood slide.
+describe("imageSources (plan 028 SQ)", () => {
+  const slide = (picture: ResolvedSlide["picture"]): ResolvedSlide => ({ id: "s", kind: "slide", title: { text: "T", draft: false }, sentences: [{ text: "S.", draft: false }], picture, needsPicture: null, alt: { text: "A.", draft: false } });
+  const imgs = (picture: ResolvedSlide["picture"]) => {
+    document.body.replaceChildren();
+    const st = buildStepper([slide(picture)], { back: null, next: null, dot: null }, false);
+    document.body.appendChild(st.root);
+    return [...document.querySelectorAll<HTMLImageElement>("figure.context-picture img")].map((i) => [i.getAttribute("src"), i.dataset.source ?? null]);
+  };
+  it("absent: no image carries its own source (as before); present: each image carries its own", () => {
+    expect(imgs({ source: "model", images: ["/a.jpg", "/b.jpg"] })).toEqual([["/a.jpg", null], ["/b.jpg", null]]);
+    expect(imgs({ source: "model", images: ["/a.jpg", "/b-photo.jpg"], imageSources: ["model", "open"] })).toEqual([["/a.jpg", "model"], ["/b-photo.jpg", "open"]]);
+    expect(document.querySelector("figure.context-picture")!.getAttribute("data-source")).toBe("model");
+  });
+  it("every flood slide's picture has no imageSources (its output is unchanged)", () => {
+    for (const d of FLOOD_CONTEXT_DECKS) for (const s of d.slides) expect([s.id, s.picture?.imageSources]).toEqual([s.id, undefined]);
   });
 });

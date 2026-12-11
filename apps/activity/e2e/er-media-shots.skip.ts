@@ -48,7 +48,7 @@ test("evo a1p3, opening=modal: the clip plays with its captions, then the questi
   await page.screenshot({ path: join(OUT, "a1p3-modal-credits.png") });
 });
 
-test("evo a1p3, opening=modal with context=1&drafts=1: the clip, then deck er-i1 inside the opening", async ({ page }) => {
+test("evo a1p3, opening=modal with context=1&drafts=1: the clip, then deck er-a1 inside the opening (plan 028 SQ: was er-i1)", async ({ page }) => {
   await page.goto("/?sim=evolution-readiness&page=a1p3&opening=modal&context=1&drafts=1");
   await expect(page.getByTestId("opening")).toBeVisible({ timeout: LOAD_MS });
   const s = await playedPast(page, 2.4);

@@ -15,14 +15,15 @@ const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const html = read('docs/completion/023-review/index.html');
 const shown = html.replace(/&amp;/g, '&');
 
-test('EC11: the page holds every statement id of EVO_PROPOSED_STATEMENTS and the four question ids', () => {
+// Plan 028 SQ (was "the four question ids" CQ-E-i1 … i4): the ten questions, one per real activity.
+test('EC11: the page holds every statement id of EVO_PROPOSED_STATEMENTS and the ten question ids', () => {
   const table = read('packages/contracts/src/statements/evolution.ts');
   const ids = [...new Set(table.match(/ST-E-\d{3}/g))];
   const proposed = JSON.parse(read('docs/pedagogy/store/proposed-statements-evo.json')).rows.map((r) => r.id);
   assert.deepEqual([...ids].sort(), [...proposed].sort(), 'the generated table holds exactly the proposed rows');
   assert.ok(ids.length > 0);
   for (const id of ids) assert.ok(html.includes(`<code>${id}</code>`), `${id} is on the page`);
-  for (const id of ['CQ-E-i1', 'CQ-E-i2', 'CQ-E-i3', 'CQ-E-i4']) assert.ok(html.includes(id), `${id} is on the page`);
+  for (const id of Array.from({ length: 10 }, (_, i) => `CQ-E-a${i + 1}`)) assert.ok(html.includes(id), `${id} is on the page`);
 });
 
 test('EC11: 21 review URLs, one per curriculum page, each with drafts=1', () => {

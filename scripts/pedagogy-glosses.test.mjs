@@ -78,10 +78,11 @@ test('EC8: glosses-evo.json passes its checks, is PROPOSED and unreviewed, and i
   assert.deepEqual(evoG.checkEvoCommitted(), []);
 });
 
-test('EC8: as counted, none of the eight words occurs in the 49 statements, the 4 questions or a wording row, so there is no gloss', () => {
+// Plan 028 SQ (was "the 4 questions"): ten real questions; the real curriculum's words are not counted (evoRealText).
+test('EC8: as counted, none of the eight words occurs in the 49 statements, our questions or our wording rows, so there is no gloss', () => {
   const input = evoG.loadEvo();
   assert.equal(input.statements.statements.length, 49);
-  assert.equal(input.questions.questions.length, 4);
+  assert.equal(input.questions.questions.length, 10);
   for (const w of evoG.EVO_GLOSS_WORDS_LIST) assert.deepEqual(evoG.evoOccurrences(w, input), [], w);
   assert.deepEqual(input.doc.glosses, []);
   assert.match(evoG.renderEvoTs(input), /export const ER_GLOSSES: readonly GlossSpec\[\] = \[\n\];/);
@@ -93,8 +94,11 @@ test('EC8: a gloss if and only if its word occurs: a word used with no gloss fai
   const mut = (f) => { const x = structuredClone(evoG.loadEvo()); f(x); return evoG.checkEvoGlosses(x).join('\n'); };
   // Used, not glossed (in a statement, in a question, in a wording row; a plural counts).
   assert.match(mut((x) => { x.statements.statements[0].text = 'Each species needs light.'; }), /"species" occurs 1 time\(s\) \(first: ST-E-001\) and has no gloss/);
-  assert.match(mut((x) => { x.questions.questions[0].text = 'Which predators live here?'; }), /"predator" occurs 1 time/);
-  assert.match(mut((x) => { x.wording.context[6].text = 'Some kinds go extinct.'; }), /"extinct" occurs 1 time/);
+  // Plan 028 SQ: a question or row with real-curriculum provenance is not counted, so the mutation makes it ours.
+  assert.match(mut((x) => { Object.assign(x.questions.questions[0], { text: 'Which predators live here?', textBasis: 'ours' }); }), /"predator" occurs 1 time/);
+  assert.equal(mut((x) => { x.questions.questions[0].text = 'Which predators live here?'; }), '');
+  assert.match(mut((x) => { Object.assign(x.wording.context[6], { text: 'Some kinds go extinct.', basis: 'ours' }); }), /"extinct" occurs 1 time/);
+  assert.equal(mut((x) => { x.wording.context[6].text = 'Some kinds go extinct.'; }), '');
   // Glossed, not used.
   assert.match(mut((x) => { x.doc.glosses.push(gloss); x.wording.glosses.push(row); }), /"species" has a gloss and occurs in no statement, question or wording row/);
   // Used and glossed: passes; the gloss's own row is not what makes the word occur.

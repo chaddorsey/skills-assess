@@ -3,13 +3,14 @@
 // content, so the deck goes up alone (the deck modal, `withClip: false`). The decks are the curriculum's K17 member
 // (curricula/evolution-readiness/context.ts, generated; every word a draft, so drafts=1).
 //
-//  1. For each deck's page (a1p3 er-i1, a2p2 er-i2, a6p2 er-i3, a4p3 er-i4, a10p5 er-open), a fresh record: the deck is
+//  1. For each deck's page (plan 028 SQ, docs/completion/028-SQ.md: ten decks er-a1 … er-a10, one per real activity, on
+//     its first model page; was er-i1 … er-i4 and er-open), a fresh record: the deck is
 //     up on slide 1 with the deck's slide count in dots; the student presses Next to the last slide and Start Exploring;
 //     the deck is gone and the record holds one `context` shown and one dismissed entry (reached = of = slide count).
-//     The deck's question card is not among the slides: each investigation's question is PROPOSED (features/context.ts
+//     The deck's question card is not among the slides: each activity's question is PROPOSED (features/context.ts
 //     shows only an approved one; 023-EC9.md BG39).
-//  2. a1p4 (er-i1 re-opens there, no deck of its own): no deck at load; the student presses "Read the start again" and
-//     the er-i1 deck is up (trigger "reopen"), then Start Exploring closes it.
+//  2. a1p4 (er-a1 re-opens there, no deck of its own): no deck at load; the student presses "Read the start again" and
+//     the er-a1 deck is up (trigger "reopen"), then Start Exploring closes it.
 //  3. Without drafts=1 on a1p3: no deck, and `__hazbot.contextRefused` says why.
 // Pictures to docs/completion/028-BR-shots/ (ec-context-*.png).
 import type { Page } from "@playwright/test";
@@ -19,11 +20,16 @@ const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 180_000;
 const SHOTS = new URL("../../../docs/completion/028-BR-shots/", import.meta.url);
 const DECKS = [
-  { page: "a1p3", deck: "er-i1", kind: "activity", slides: 4 },
-  { page: "a2p2", deck: "er-i2", kind: "activity", slides: 3 },
-  { page: "a6p2", deck: "er-i3", kind: "activity", slides: 3 },
-  { page: "a4p3", deck: "er-i4", kind: "activity", slides: 3 },
-  { page: "a10p5", deck: "er-open", kind: "open", slides: 3 },
+  { page: "a1p3", deck: "er-a1", kind: "activity", slides: 3 },
+  { page: "a2p2", deck: "er-a2", kind: "activity", slides: 3 },
+  { page: "a3p2", deck: "er-a3", kind: "activity", slides: 3 },
+  { page: "a4p2", deck: "er-a4", kind: "activity", slides: 3 },
+  { page: "a5p2", deck: "er-a5", kind: "activity", slides: 3 },
+  { page: "a6p2", deck: "er-a6", kind: "activity", slides: 3 },
+  { page: "a7p3", deck: "er-a7", kind: "activity", slides: 4 },
+  { page: "a8p4", deck: "er-a8", kind: "activity", slides: 3 },
+  { page: "a9p4", deck: "er-a9", kind: "activity", slides: 3 },
+  { page: "a10p5", deck: "er-a10", kind: "activity", slides: 4 },
 ] as const;
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
@@ -65,7 +71,7 @@ for (const d of DECKS) {
   });
 }
 
-test("a1p4: no deck of its own; Read the start again puts er-i1 up, and Start Exploring closes it", async ({ page, networkGuard }) => {
+test("a1p4: no deck of its own; Read the start again puts er-a1 up, and Start Exploring closes it", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -75,14 +81,14 @@ test("a1p4: no deck of its own; Read the start again puts er-i1 up, and Start Ex
   expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a1p4" of "evolution-readiness"');
   await page.getByTestId("context-reopen").click();
   await expect(page.getByTestId("context")).toBeVisible();
-  await expect(page.getByTestId("context-dot")).toHaveCount(4);
+  await expect(page.getByTestId("context-dot")).toHaveCount(3);
   await page.mouse.move(2, 2);
   await page.screenshot({ path: new URL("ec-context-a1p4-reopen.png", SHOTS).pathname });
   await page.getByTestId("context-start").click();
   await expect(page.getByTestId("context")).toHaveCount(0);
   expect(await contextEntries(page)).toEqual([
-    expect.objectContaining({ deckId: "er-i1", phase: "shown", trigger: "reopen" }),
-    expect.objectContaining({ deckId: "er-i1", phase: "dismissed", reached: 1, of: 4 }),
+    expect.objectContaining({ deckId: "er-a1", phase: "shown", trigger: "reopen" }),
+    expect.objectContaining({ deckId: "er-a1", phase: "dismissed", reached: 1, of: 3 }),
   ]);
   expect(errors).toEqual([]);
   expect(networkGuard.violations).toEqual([]);
@@ -92,6 +98,19 @@ test("a1p3 without drafts=1: no deck, and the refusal says why", async ({ page }
   test.setTimeout(LOAD_MS + 30_000);
   await boot(page, "/?sim=evolution-readiness&page=a1p3&context=1");
   await page.waitForFunction(() => (window as any).__hazbot?.contextRefused !== undefined, undefined, { timeout: 30_000 });
-  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe("context=1: no slide of er-i1 may be shown here (its words are drafts: drafts=1 shows them)");
+  expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe("context=1: no slide of er-a1 may be shown here (its words are drafts: drafts=1 shows them)");
   expect(await page.getByTestId("context").count()).toBe(0);
+});
+
+// Plan 028, unit SQ: the photo on an introduction slide (a1-1, the greenhouse) is the figure's only image, source "open".
+test("a1p3: slide 1 shows the greenhouse photo alone (source open), slide 2 a still of the model", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 30_000);
+  await boot(page, "/?sim=evolution-readiness&page=a1p3&drafts=1&context=1");
+  await expect(page.getByTestId("context")).toBeVisible({ timeout: 30_000 });
+  const fig = (slide: string) => page.locator(`[data-slide="${slide}"] figure.context-picture`);
+  await expect(fig("a1-1")).toHaveAttribute("data-source", "open");
+  await expect(fig("a1-1").locator("img")).toHaveCount(1);
+  await expect(fig("a1-1").locator("img")).toHaveAttribute("src", "/context/evolution-readiness/i1-1-photo.jpg");
+  await expect(fig("a1-2")).toHaveAttribute("data-source", "model");
+  expect(await page.locator('[data-slide="a1-1"] [data-testid="context-credit"]').count()).toBe(0);
 });

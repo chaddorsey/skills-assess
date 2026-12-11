@@ -12,16 +12,14 @@
 //  - a starter row for every id of EC7's starter vocabulary and for no other id; one keyword-table entry per starter
 //    variable, every stem lower-case words;
 //  - a gloss if and only if its word occurs in a statement, a question or a wording row (the list is the plan's);
-//  - one context deck per investigation and one for the open pages;
+//  - one context deck per real activity (plan 028 SQ; was one per investigation and one for the open pages);
 //  - every student-facing string within 25 words and 118 characters (and scripts/pedagogy-reading.mjs agrees).
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   CLAIM_CARD_WORDS,
   COMMON_SCAFFOLD_WORDS,
-  ER_INVESTIGATION_IDS,
-  ER_OPEN_PAGE_IDS,
-  ER_PAGE_ORDER,
   ER_PAGE_TABLE,
   EVO_CLAIM_CARD_WORDS,
   EVO_CONTEXT_WORDS,
@@ -181,18 +179,34 @@ describe("the sentence starter and the keyword table follow EC7's starter vocabu
   });
 });
 
-describe("glosses: one per scientist's word that occurs, and no other", () => {
-  // The gloss rows themselves are left out of the count (a gloss's own words hold its word by design).
+// Plan 028, unit SQ: which rows and questions are the REAL Concord curriculum's words (the authored store's provenance,
+// the rule of scripts/pedagogy-glosses.mjs `evoRealText`): those are not ours and are not counted for the gloss rule.
+const ROOT = resolve(process.cwd(), "../..");
+const authored = <T,>(f: string): T => JSON.parse(readFileSync(resolve(ROOT, "docs/pedagogy/store/authored", f), "utf8")) as T;
+const REAL_SOURCE = /^docs\/(pedagogy|inputs\/teacher)\/evolution-readiness\//;
+const isReal = (basis: unknown, source: unknown): boolean => (basis === "verbatim" || basis === "paraphrase") && typeof source === "string" && REAL_SOURCE.test(source);
+const REAL_ROW_IDS = new Set(authored<{ context: { id: string; basis?: string; realSource?: string }[] }>("scaffold-wording-evo.json").context.filter((r) => isReal(r.basis, r.realSource)).map((r) => r.id));
+const REAL_QUESTION_IDS = new Set(authored<{ questions: { id: string; textBasis?: string; source?: string }[] }>("questions-evo.json").questions.filter((q) => isReal(q.textBasis, q.source)).map((q) => q.id));
+
+describe("glosses: one per scientist's word that occurs in OUR words, and no other", () => {
+  // The gloss rows themselves are left out of the count (a gloss's own words hold its word by design). Plan 028, unit
+  // SQ: so are the real curriculum's own words (the ten real questions, the real deck rows), which the owner ruled
+  // take precedence (plan 028 sections 8, 8a); they hold "offspring", "environment", "population", "predator" and "prey".
+  const ourRows = Object.entries(EVO_TABLES).filter(([k]) => k !== "glosses").flatMap(([, rows]) => rows).filter((r) => !REAL_ROW_IDS.has(r.id));
   const read = [
     ...EVO_PROPOSED_STATEMENTS.map((s) => s.words),
-    ...EVO_QUESTIONS.map((q) => q.text),
-    ...stringsOf(Object.entries(EVO_TABLES).filter(([k]) => k !== "glosses").flatMap(([, rows]) => rows)),
+    ...EVO_QUESTIONS.filter((q) => !REAL_QUESTION_IDS.has(q.id)).map((q) => q.text),
+    ...stringsOf(ourRows),
   ];
   const occurs = (word: string): boolean => read.some((s) => new RegExp(`\\b${word}`, "i").test(s));
-  it("reads the 49 statements, the 4 questions and every wording row", () => {
+  // Plan 028, unit SQ (was "the 49 statements, the 4 questions and every wording row"): every question but CQ-E-a1 is
+  // real verbatim text; CQ-E-a1's words are the owner's paraphrase of the real question, so they are counted.
+  it("reads the 49 statements, the questions that are not the real text, and every wording row that is ours", () => {
     expect(EVO_PROPOSED_STATEMENTS).toHaveLength(49);
-    expect(EVO_QUESTIONS).toHaveLength(4);
-    expect(read.length).toBe(49 + 4 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length);
+    expect(EVO_QUESTIONS).toHaveLength(10);
+    expect(REAL_QUESTION_IDS.size).toBe(10); // a1's paraphrase is of the real text too (textBasis paraphrase, source the TE)
+    expect(REAL_ROW_IDS.size).toBe(96); // 32 titles and 64 sentences of decks-real.json
+    expect(read.length).toBe(49 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - REAL_ROW_IDS.size);
   });
   it("a gloss is present if and only if its word occurs", () => {
     const glossed = (word: string): boolean => ER_GLOSSES.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));
@@ -201,50 +215,68 @@ describe("glosses: one per scientist's word that occurs, and no other", () => {
     expect(ER_GLOSSES.length).toBe(SCIENTISTS_WORDS.filter(occurs).length);
     expect(ids(EVO_GLOSS_WORDS).sort()).toEqual(ER_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)).sort());
   });
-  it("as counted today: none of the eight words occurs, so there is no gloss", () => {
+  it("as counted today: none of the eight words occurs in our words, so there is no gloss", () => {
     expect(SCIENTISTS_WORDS.filter(occurs)).toEqual([]);
     expect(ER_GLOSSES).toEqual([]);
+  });
+  // Plan 028, unit SQ: measured, so the owner sees it: the real words that hold a scientist's word (no gloss shows them).
+  it("the real words that hold one of the eight words are named (unglossed; listed in docs/completion/028-SQ.md)", () => {
+    const realStrings = [...EVO_QUESTIONS.filter((q) => REAL_QUESTION_IDS.has(q.id)).map((q) => q.text), ...stringsOf(ALL_ROWS.filter((r) => REAL_ROW_IDS.has(r.id)))];
+    const found = SCIENTISTS_WORDS.filter((w) => realStrings.some((s) => new RegExp(`\\b${w}`, "i").test(s)));
+    expect(found).toEqual(["offspring", "environment", "population", "predator", "prey"]);
   });
   it("our words never say that one plant or animal evolves or adapts (BG8): the words are not used at all", () => {
     for (const s of stringsOf(ALL_ROWS)) expect(s).not.toMatch(/\b(evolv|adapt)/i);
   });
 });
 
-describe("context: one deck per investigation and one for the open pages", () => {
-  const pagesOf = (inv: string): string[] => ER_PAGE_TABLE.filter((r) => r.investigation === inv).map((r) => r.id);
-  it("five decks: i1 to i4, each on its investigation's first page in the page order, and the open deck", () => {
-    expect(ER_CONTEXT_DECKS.map((d) => [d.id, d.kind, d.question])).toEqual([
-      ["er-i1", "activity", "i1"],
-      ["er-i2", "activity", "i2"],
-      ["er-i3", "activity", "i3"],
-      ["er-i4", "activity", "i4"],
-      ["er-open", "open", null],
-    ]);
-    expect(ER_CONTEXT_DECKS.filter((d) => d.kind === "activity").map((d) => d.question)).toEqual([...ER_INVESTIGATION_IDS]);
-    for (const d of ER_CONTEXT_DECKS.filter((x) => x.kind === "activity")) {
-      expect(d.page).toBe(ER_PAGE_ORDER.find((p) => pagesOf(d.question!).includes(p)));
+// Plan 028, unit SQ (docs/completion/028-SQ.md; was "context: one deck per investigation and one for the open pages",
+// five decks er-i1 … er-i4 and er-open, every slide a model still): ten decks, one per real activity.
+describe("context: one deck per real activity", () => {
+  const pagesOf = (a: string): string[] => ER_PAGE_TABLE.filter((r) => `a${r.sourceActivity}` === a).map((r) => r.id);
+  it("ten decks er-a1 … er-a10, each on its activity's first model page, re-openable on all of them, ending on its question", () => {
+    const acts = Array.from({ length: 10 }, (_, i) => `a${i + 1}`);
+    expect(ER_CONTEXT_DECKS.map((d) => [d.id, d.kind, d.question])).toEqual(acts.map((a) => [`er-${a}`, "activity", a]));
+    for (const d of ER_CONTEXT_DECKS) {
+      expect(d.page).toBe(pagesOf(d.question!)[0]);
       expect(d.reopenOn).toEqual(pagesOf(d.question!));
+      expect(EVO_QUESTIONS.some((q) => q.activity === d.question)).toBe(true);
     }
-    const open = ER_CONTEXT_DECKS.at(-1)!;
-    expect(ER_OPEN_PAGE_IDS).toContain(open.page);
-    expect(open.reopenOn).toEqual([...ER_OPEN_PAGE_IDS]);
-    expect(new Set(ER_CONTEXT_DECKS.map((d) => d.page)).size).toBe(5);
+    expect(ER_CONTEXT_DECKS.find((d) => d.id === "er-a10")!.reopenOn).toEqual(["a10p5", "a10p8", "a10p9"]);
+    expect(new Set(ER_CONTEXT_DECKS.map((d) => d.page)).size).toBe(10);
+    expect(ER_CONTEXT_DECKS.flatMap((d) => d.slides)).toHaveLength(32);
   });
-  it("every slide's title, sentences and alt text are context rows, each shown once; every slide has a model still; every context row is shown or is a control", () => {
+  it("every slide's title, sentences and alt text are context rows, each shown once; every context row is shown or is a control", () => {
     const rows = new Set(ids(EVO_CONTEXT_WORDS));
     // Plan 028, unit PIC: each slide's alt text row (W-CX-<slide>-alt) is shown too, as its picture's alt.
     const shown = ER_CONTEXT_DECKS.flatMap((d) => d.slides.flatMap((s) => [s.title, ...s.sentences, ...(s.alt ? [s.alt] : [])]));
     for (const id of shown) expect([id, rows.has(id)]).toEqual([id, true]);
     expect(new Set(shown).size).toBe(shown.length);
     expect([...shown, ...Object.values(ER_CONTEXT.controls)].sort()).toEqual([...rows].sort());
-    // Plan 028, unit PIC (was: every slide's picture null): every slide holds a still of the model, under
-    // /context/evolution-readiness/, with its own alt row and no needsPicture.
-    for (const d of ER_CONTEXT_DECKS) {
-      for (const s of d.slides) {
-        expect([s.id, s.picture?.source, s.alt, s.needsPicture, s.sentences.length > 0]).toEqual([s.id, "model", `W-CX-${s.id}-alt`, undefined, true]);
-        for (const src of s.picture!.images) expect(src).toMatch(/^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/);
-      }
+  });
+  // Plan 028, unit SQ (was: every slide a model still): 13 slides keep a still of the same model, 4 introduction slides
+  // hold one open public-domain photo alone, and 15 are text-only (picture null, needsPicture; owed to the owner).
+  it("pictures: 13 model stills, 4 photos alone on introduction slides, 15 text-only slides that say what they need", () => {
+    const slides = ER_CONTEXT_DECKS.flatMap((d) => d.slides);
+    const model = slides.filter((s) => s.picture?.source === "model");
+    const open = slides.filter((s) => s.picture?.source === "open");
+    const none = slides.filter((s) => s.picture === null);
+    expect([model.length, open.length, none.length]).toEqual([13, 4, 15]);
+    for (const s of [...model, ...open]) {
+      expect([s.id, s.alt, s.needsPicture, s.sentences.length > 0]).toEqual([s.id, `W-CX-${s.id}-alt`, undefined, true]);
+      for (const src of s.picture!.images) expect(src).toMatch(/^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/);
+      expect(s.picture!.imageSources).toBeUndefined();
     }
+    for (const s of model) for (const src of s.picture!.images) expect(src).not.toMatch(/-photo\.jpg$/);
+    expect(open.map((s) => [s.id, s.picture!.images])).toEqual([
+      ["a1-1", ["/context/evolution-readiness/i1-1-photo.jpg"]],
+      ["a4-1", ["/context/evolution-readiness/i4-1-photo.jpg"]],
+      ["a8-1", ["/context/evolution-readiness/i4-2-photo.jpg"]],
+      ["a9-1", ["/context/evolution-readiness/i3-3-photo.jpg"]],
+    ]);
+    for (const s of open) expect(s.picture!.credit).toBeUndefined(); // all four are public domain (SOURCES.md)
+    expect(none.map((s) => s.id)).toEqual(["a2-1", "a2-3", "a3-1", "a3-2", "a3-3", "a4-2", "a5-1", "a5-3", "a6-3", "a7-1", "a7-2", "a7-3", "a7-4", "a8-3", "a10-3"]);
+    for (const s of none) expect([s.id, typeof s.needsPicture, s.alt]).toEqual([s.id, "string", undefined]);
   });
 });
 
