@@ -17,6 +17,9 @@
 //  - EC5: `claims` (the PROPOSED claims map and paths, reading "er-fold").
 //  - EC6: `triads` (EVO_TRIADS) and `statements.signWordings` (EVO_SIGN_WORDINGS). No
 //    engine, opening, resources, ladder, `openPages` (D7) or companions (plan 023 section 4).
+//  - Plan 028, unit OP (docs/completion/028-OP.md; was "No ... opening" above): `opening` (contracts EVO_OPENING, page
+//    a1p1). Its captions and questions are the owner's, approved 2026-12-10, so `opening` is NOT in `drafts`; it shows,
+//    as wildfire's and flood's do, only with the page switch opening=modal|beside.
 //  - EC9: `situations` (./situations.ts: flood's parameters and the row R-er-card, read by
 //    engine/external/er-situations-reader.ts); the claims member's `affordances`, `claimAffordances` (contracts
 //    claim-affordances-evo.ts, generated from authored/affordances-evo.json) and `ruleMoves` (./situations.ts
@@ -43,6 +46,7 @@ import {
   EVO_CLAIM_AFFORDANCES,
   EVO_CLAIM_MAP,
   EVO_CLAIM_PATHS,
+  EVO_OPENING,
   EVO_PROPOSED_STATEMENT_IDS,
   EVO_PROPOSED_STATEMENTS,
   EVO_QUESTION_OPEN_PAGES,
@@ -165,6 +169,9 @@ export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: Er
   // K10 (EC9, decision D5): the situations table, PROPOSED (in `drafts`): flood's parameters and the row R-er-card,
   // read by engine/external/er-situations-reader.ts (registered in engine/external/situation-readers.ts).
   situations: { defaults: ER_SCAFFOLD_DEFAULTS, rows: ER_SITUATION_ROWS },
+  // K11 (plan 028, unit OP; was absent): contracts' EVO_OPENING (page a1p1; its captions and questions are the owner's,
+  // approved 2026-12-10). Not in `drafts`: features/opening.ts reads no curriculum's `drafts`, and nothing here is a draft.
+  opening: EVO_OPENING,
   drafts: ER_DRAFT_MEMBERS,
   // Plan 025, unit RP7 (K4, K13; was absent): the statement card accepts the open run's stop point (the run as far as
   // the student's latest Stop) where plan 007 amendment 11 asks for a completed run, and offers it in the picker cited

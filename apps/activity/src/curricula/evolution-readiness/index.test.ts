@@ -73,10 +73,16 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
     expect(erCurriculum.pageOrder).toHaveLength(19);
   });
 
-  it("every content member it has is in drafts, and drafts names every content member of D3", () => {
+  // Plan 028, unit OP (named edit; was `present.filter((m) => m !== "pages" && m !== "pageOrder")` and no `opening`
+  // line, title "every content member it has is in drafts, ..."): `opening` (contracts EVO_OPENING) is the one content
+  // member the owner approved (2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md rows D-opening-captions,
+  // D-opening-know, D-opening-wonder), so it is present and NOT in drafts.
+  it("every content member it has is in drafts except the approved opening, and drafts names every content member of D3", () => {
     const drafts = erCurriculum.drafts ?? [];
     const present = CURRICULUM_MEMBERS.filter((m) => (erCurriculum as unknown as Record<string, unknown>)[m] !== undefined);
-    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder")) expect([m, drafts.includes(m)]).toEqual([m, true]);
+    expect(present).toContain("opening");
+    expect(drafts.includes("opening")).toBe(false);
+    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder" && m !== "opening")) expect([m, drafts.includes(m)]).toEqual([m, true]);
     expect([...drafts].sort()).toEqual([...D3_CONTENT].sort());
     expect(ER_DRAFT_MEMBERS).toBe(drafts);
   });
