@@ -132,12 +132,13 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 ### A3P2 — Evolution: Plant Adaptations: three-sunlight (`lesson:E:a3p2`)
 
-**Inquiry type:** causal. One plant has six young; the student looks at why two of them wilt and where they grow well. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the scripted six young of leaf sizes 5, 5, 5, 5, 4, 6, the three boxes of light 7, 6, 5, the information and carry tools, and the model's question about leaf size (inputs/model-rules/three-sunlight.md))*
+**Inquiry type:** causal. The student plants one seed of a parent plant with thin leaves in the box where they think it will grow best, then looks at how its young differ and moves wilted young to a better box. *(paraphrase; docs/pedagogy/evolution-readiness/PAGES.md, A3P2 "The Virtual Greenhouse", the page text and instructions 1 to 4)*
 
 **Learning points:** LP-E-C3, LP-E-C7, LP-E-C9
 
 **Background supplied or assumed:**
 
+- You are in the Virtual Greenhouse. Let's start with a parent plant with thin leaves. Remember, plant offspring have variations. *(verbatim; docs/pedagogy/evolution-readiness/PAGES.md, A3P2, the page text)*
 - One seed (leaf size 5) and three flowerboxes of light 7, 6 and 5; the script gives the plant six young of leaf sizes 5, 5, 5, 5, 4 and 6; the information and carry tools; eight scripted messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a2p7)*
 
 **Student-generated evidence:**
@@ -420,12 +421,13 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 ### A10P9 — Evolution: Experiment with Ecosystems: super-model-foxes-open (`lesson:E:a10p9`)
 
-**Inquiry type:** causal. Open: as a10p5, with foxes as a second hunter. *(inferred; docs/sims/evolution-readiness/CURRICULUM.md, sections 1 and 1a; from the add and remove buttons for four kinds and the four-series graph (inputs/model-rules/super-model-foxes-open.md); filed under causal as a10p5)*
+**Inquiry type:** causal. Free play: the student asks their own question about the Virtual Ecosystem, adds and removes plants and animals to test it, and watches what happens. *(paraphrase; docs/pedagogy/evolution-readiness/PAGES.md, A10P9 "Your own experiment", the page text and instructions 1 to 3)*
 
 **Learning points:** LP-E-C13, LP-E-C15, LP-E-R1, LP-E-C22
 
 **Background supplied or assumed:**
 
+- Do you have your own questions about the Virtual Ecosystem? Think about what you would like to test. Play with the model and see what you learn! *(verbatim; docs/pedagogy/evolution-readiness/PAGES.md, A10P9, the page text)*
 - Add and remove buttons for grass, rabbits, hawks and foxes; the information tool; a graph of the four kinds; an end message every 350 steps and after a kind dies out; hidden rules that hold the numbers in check. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a10p8)*
 
 **Student-generated evidence:**

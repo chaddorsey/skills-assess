@@ -530,7 +530,7 @@
     "goHome"
    ],
    "plain": "Rings and points at add-seeds, carry, play in turn; then points at the model's field; then goes home.",
-   "basis": "Add seeds, the carry tool, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
+   "basis": "Plan 028 SQ, its own record (was a copy of a2p7's): the real page A3P2 asks the student to plant the one seed \"inside the flower box where you think it will grow best\", press Play, use the Information Tool and move wilted baby plants with the carry button (docs/pedagogy/evolution-readiness/PAGES.md, A3P2), the same controls as a2p7 (the same model, three-sunlight), so the tour is the same: add seeds, carry, Play, then the field.",
    "options": [
     {
      "id": "A",
@@ -547,7 +547,7 @@
    ],
    "bestGuess": "A",
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
-   "copied_from": "copied from a2p7 by plan 028 RN; needs its own content"
+   "sharedWith": "a2p7"
   },
   {
    "page": "a3p5",
@@ -1230,7 +1230,7 @@
     "goHome"
    ],
    "plain": "Rings and points at add-foxes, remove-foxes, play in turn; then points at the model's field; then goes home.",
-   "basis": "Add foxes, remove foxes, then Play. The controls are the page's incarnation's own (layout.ts ER_ANCHORS_BY_MODEL); what the page asks is not on this machine (PROVISIONAL, plan 023 section 1.2), so the tour shows how to set up and start a run.",
+   "basis": "Plan 028 SQ, its own record (was a copy of a10p8's): the real page A10P9 \"Your own experiment\" is free play (\"Add plants and animals to the model.\"; \"To remove a population from the field, use the ... buttons.\"; docs/pedagogy/evolution-readiness/PAGES.md, A10P9) with no challenge, on the same model as a10p8 (super-model-foxes-open); the tour rings the same add, remove and Play controls, then the field.",
    "options": [
     {
      "id": "A",
@@ -1247,7 +1247,7 @@
    ],
    "bestGuess": "A",
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
-   "copied_from": "copied from a10p8 by plan 028 RN; needs its own content"
+   "sharedWith": "a10p8"
   }
  ],
  "general": [
