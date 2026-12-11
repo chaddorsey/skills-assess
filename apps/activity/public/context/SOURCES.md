@@ -144,3 +144,37 @@ model under its title strip (field, toolbar, side panel); `x@x0,y0,x1,y1` a part
 | `evolution-readiness/open-1.jpg` | open-1 | a10p1 (super-model-no-foxes) | Grass, Rabbits, Hawks, Play, Pause at tick 30: all three kinds, the add buttons and the Remove buttons | stage | 996x618 |
 | `evolution-readiness/open-2.jpg` | open-2 | the activity itself, `/?sim=evolution-readiness&page=a10p1&question=1&drafts=1` | the question "What happens to the rabbits if there are no hawks?" typed (an example written for the picture) and Save pressed: the band and its "What will you change to find out?" chips (two start pressed, from the keyword table). Every label carries "[draft]", as drafts=1 shows it | the band and its chips panel, scale 2 | 1564x386 |
 | `evolution-readiness/open-3.jpg` | open-3 | a10p1 (super-model-no-foxes) | Grass, Rabbits, Hawks, Play, Pause at tick 350: the graph's three lines over about 20 s | #graph, scale 2 | 940x620 |
+
+## Evolution Readiness: openly licensed photos, re-encoded and NOT yet shown (plan 028, unit MEDIA)
+
+The owner allowed these downloads on 2026-12-10 (review page rows `DL-PH-*`, `docs/pedagogy/review/answers-2026-12-10-evo/responses.json`;
+`D-picture-source` = "photos: model stills, and openly licensed photos too"). Each was fetched anonymously from Wikimedia
+Commons on 2026-12-11 (UTC) with a generic User-Agent, into its own empty folder outside the repository (originals not
+committed), its licence read on the Commons file page at download time, looked at, and re-encoded as JPEG with ffmpeg
+(command given). All five used are public domain, so none needs a `credit` line.
+
+**Not wired.** A slide's picture is one `ContextPicture` with one `source` for all its `images`
+(`packages/contracts/src/context.ts`), and the Evolution Readiness generator requires `source: "model"` with no `credit`
+(`scripts/pedagogy-scaffold-wording.mjs`, the contextDecks check). A model still beside an open photo is a mixed-source
+picture the schema cannot state honestly, so the files sit here unreferenced until the smallest change proposed in
+`docs/completion/028-MEDIA.md` (section 4) is approved. Previews of how the five slides would look, from a local edit
+never committed: `docs/completion/028-MEDIA-shots/preview-unwired/`.
+
+| File | Slide | Source page | Author | Licence (as stated on the page) | sha1 of the download | How made |
+|---|---|---|---|---|---|---|
+| `evolution-readiness/i1-1-photo.jpg` | i1-1 | https://commons.wikimedia.org/wiki/File:20090915-USDA-OC-PSD-0002_-_54674579668_Agriculture_in_the_United_States.jpg | USDA (USDAgov), Metrolina Greenhouses, North Carolina | Public domain: "This image or file is a work of a United States Department of Agriculture employee, taken or made as part of that person's official duties." | `84d1243494ac1c73fea26453bc7f0a79e9800281` | `ffmpeg -i <original 2100x1500> -vf scale=960:-2 -q:v 4` (960x686) |
+| `evolution-readiness/i3-1-photo.jpg` | i3-1 | https://commons.wikimedia.org/wiki/File:On_alert_(27099837493).jpg | "Photo by Mara Koenig/USFWS" (U.S. Fish and Wildlife Service - Midwest Region), 8 June 2016 | Public domain: "This image or recording is the work of a U.S. Fish and Wildlife Service employee, taken or made as part of that person's official duties." | `64777f0af7181d6edb9c86b1ab44f089a00f0dcd` | `-vf scale=960:-2 -q:v 4` (960x636) |
+| `evolution-readiness/i3-3-photo.jpg` | i3-3 | https://commons.wikimedia.org/wiki/File:Red_Tailed_Hawk_(50131620557).jpg | "Photo: Dana Shellhorn/USFWS" (USFWS Mountain Prairie), Baca National Wildlife Refuge, 21 Feb 2020 | Public domain (USFWS employee, as above) | `b5d13964ff43c7d182abc0cf23f5e9b95df1cf69` | `-vf "crop=3000:2000:2040:400,scale=960:-2" -q:v 4` (960x640; cropped to the hawk, which fills a tenth of the original) |
+| `evolution-readiness/i4-1-photo.jpg` | i4-1 | https://commons.wikimedia.org/wiki/File:Avalanche_lilies_and_Mount_Rainier_(1cbe5967-d3ba-e01c-dd11-db4afc4458bc).jpg | NPS Photo (Mount Rainier National Park), 7 June 2015 | Public domain: "This image or media file contains material based on a work of a National Park Service employee, created as part of that person's official duties." | `6d34189fc611cb456fbc22e3261481e15d592b8b` | `-vf "crop=3648:2736:0:500,scale=960:-2" -q:v 4` (960x720; the portrait original cut to 4:3, mountain and lilies kept) |
+| `evolution-readiness/i4-2-photo.jpg` | i4-2 | https://commons.wikimedia.org/wiki/File:Beaver_dam_(53903657028).jpg | "Photo by Courtney Celley/USFWS", Superior National Forest, Minnesota, 5 Aug 2024 | Public domain (USFWS employee, as above) | `a928c4eafcf6afc7e673f426c6cfe66515d9d2a3` | `-vf scale=960:-2 -q:v 4` (960x686) |
+
+Downloaded, looked at and not used (not re-encoded): PH-i2-2-1 "Winter snowy field in Pennsylvania" (CC BY 4.0,
+Donald Olszewski; sha1 `e7fd60c2a80a3142289e5592e46879c95c887996`) and PH-i2-2-2 "Snowy fields Flagstaff" (CC BY 2.0,
+Bill Morrow; `50edeaaf6eda995a500a454b00d09cf43d825ec8`): slide i2-2 already shows a summer/winter pair, and a third
+image would make it three wide; PH-i3-1-2 "Cottontail Lunch" (public domain, USFWS; `0ee1b8afda55db0fee53f67175337902fcec2d0e`):
+a soft 130 KB video frame, PH-i3-1-1 is sharper; PH-i3-3-2 "Red-tailed Hawk (Buteo jamaicensis) Flying with Prey" (CC BY-SA
+4.0, Ryan Hodnett; `dc31dff9f02556b80ad65696ad000718128f69d6`): dim and motion-blurred, the hawk hard to make out, prey in
+its talons, and share-alike; PH-i4-1-1 "20050420MountHelenaSnowline" (CC BY-SA 4.0, RCraig09;
+`ef2965542039de02832a33e9770321b782a6e262`): reads as a dusted hill, the snow line is not something a grade-4 student
+would see, and share-alike; PH-i4-2-2 "Small dam - geograph.org.uk - 8292722" (CC BY-SA 2.0, TCExplorer;
+`0663318e9665a7f47de79d7b2acc9eaf155f7b1f`): the dam is a small block half hidden under trees.
