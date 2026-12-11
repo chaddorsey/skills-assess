@@ -28,7 +28,6 @@
 // Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -84,8 +83,15 @@ export async function derive(up = upstreamDir()) {
   const m = await loadUpstream(up);
   const W = GRID.gridWidth, H = GRID.gridHeight;
   const config = { gridWidth: W, gridHeight: H, riverBankSegmentLength: GRID.riverBankSegmentLength, cellSize: GRID.modelWidth / W };
+  // The PINNED commit (upstream.lock.json), not the clone's HEAD. The clone carries our patches as commits on top of
+  // the pin, and those commits' hashes depend on when and where they were applied, so HEAD differs between checkouts
+  // with identical source (found 2026-12-10: the main checkout's clone was at ceaccef3, the table said a7632af4, and
+  // the table's data was byte-identical). The `sources` sha1s below are what pin the content this table is read from.
   let commit = null;
-  try { commit = execFileSync('git', ['-C', up, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { commit = null; }
+  try {
+    const lock = JSON.parse(readFileSync(path.join(ROOT, 'upstream.lock.json'), 'utf8'));
+    commit = (lock.sims ?? lock)['flooding-model']?.commit ?? null;
+  } catch { commit = null; }
   const maps = [];
   for (const period of PERIODS) {
     const bytes = readFileSync(path.join(up, riverPicture(period)));
@@ -141,7 +147,7 @@ export function render(d) {
   L.push('// Each area will get different index." A segment never crosses the river, so each segment is on one bank.');
   L.push('// A run records a levee as { x: cellX / gridWidth, y: cellY / gridHeight } of its segment\'s second cell');
   L.push('// (simulation.ts LeveeAdded and SimulationStarted `levees`), with `segmentIndex` at Start only.');
-  L.push(`// Upstream flooding-model commit: ${d.commit ?? 'unknown'}.`);
+  L.push(`// Upstream flooding-model pinned commit (upstream.lock.json): ${d.commit ?? 'unknown'}.`);
   for (const s of d.sources) L.push(`// ${s.file} sha1 ${s.sha1}`);
   L.push('');
   L.push('export interface FloodLeveeSegmentBank {');
