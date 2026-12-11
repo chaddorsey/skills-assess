@@ -12,6 +12,9 @@
 // the two intro walks are written to fixtures/evolution-readiness/intro-ep-<page>.json (real recorded runs for the
 // per-box reader tests, sims/evolution-readiness/facts/boxes-recorded.test.ts); without it the committed recordings
 // are left as they are (plan 030 EA: before, every run rewrote them). Pictures to docs/completion/030-EP-shots/.
+// Plan 030 ER2 (the owner's round-5 R5-covered = fix; EA saw two signs still overlap): with the three intro signs up on
+// a1p3 and a1p4, the three boards overlap no other board and no control of the model's frame; pictures of them to
+// docs/completion/030-ER2-shots/.
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -22,6 +25,7 @@ const TEST_MS = 300_000;
 const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const SHOTS = new URL("../../../docs/completion/030-EP-shots/", import.meta.url);
+const ER2_SHOTS = new URL("../../../docs/completion/030-ER2-shots/", import.meta.url);
 const FIXTURES = new URL("../../../fixtures/evolution-readiness/", import.meta.url);
 const IE1 = ["ST-E-001", "ST-E-002", "ST-E-004"];
 const A1P4_ROWS = [["ST-E-005", "ST-E-006", "ST-E-007"], ["ST-E-001", "ST-E-005", "ST-E-008"]];
@@ -97,6 +101,36 @@ async function ready(page: Page, p: string, intro = true): Promise<void> {
     await expect(deck).toHaveCount(0, { timeout: STEP_MS });
   }
 }
+// Plan 030 ER2: the three boards (__hazbot.family.boards(), viewport px) overlap neither each other nor any control of the
+// model's frame (its visible buttons and inputs that carry a data-testid, by Playwright's page-coordinate boxes).
+type Box = { x: number; y: number; w: number; h: number };
+const meet = (p: Box, q: Box): boolean => Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x) > 0 && Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) > 0;
+async function signsClear(page: Page, name: string): Promise<void> {
+  await page.waitForFunction(() => ((window as any).__hazbot.family?.boards?.() ?? []).filter((b: unknown) => b !== null).length === 3, undefined, { timeout: 30_000 });
+  const boards = ((await page.evaluate(() => (window as any).__hazbot.family.boards())) as (Box | null)[]).filter((b): b is Box => b !== null);
+  const ids: string[] = await frame(page).evaluate(() =>
+    [...document.querySelectorAll("[data-testid]")]
+      .filter((e) => {
+        const r = (e as HTMLElement).getBoundingClientRect();
+        const control = e.tagName === "BUTTON" || e.tagName === "INPUT" || e.tagName === "SELECT" || e.classList.contains("button");
+        return control && r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden";
+      })
+      .map((e) => e.getAttribute("data-testid")!),
+  );
+  const controls: { id: string; box: Box }[] = [];
+  for (const id of [...new Set(ids)]) {
+    const b = await page.frameLocator(SIM).locator(`[data-testid="${id}"]`).first().boundingBox({ timeout: STEP_MS }).catch(() => null);
+    if (b) controls.push({ id, box: { x: b.x, y: b.y, w: b.width, h: b.height } });
+  }
+  const pairs = boards.flatMap((p, i) => boards.slice(i + 1).flatMap((q, k) => (meet(p, q) ? [[i, i + 1 + k]] : [])));
+  const covered = controls.filter((c) => boards.some((b) => meet(b, c.box))).map((c) => c.id);
+  note(`${name} boards`, boards.map((b) => [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)]));
+  note(`${name} controls`, controls.map((c) => [c.id, Math.round(c.box.x), Math.round(c.box.y), Math.round(c.box.w), Math.round(c.box.h)]));
+  mkdirSync(ER2_SHOTS, { recursive: true });
+  await page.screenshot({ path: new URL(`${name}.png`, ER2_SHOTS).pathname });
+  expect(pairs).toEqual([]);
+  expect(covered).toEqual([]);
+}
 const WRITE = process.env.HAZBOT_IE1_WRITE === "1";
 const writeFixture = async (page: Page, p: string) => {
   if (!WRITE) return;
@@ -147,6 +181,7 @@ test("EP a1p3 (intro=1): runs point, save point, intro triad IE-1, the pick and 
   expect((await decisions(page)).filter((d) => /^R-er-(card|revisit):/.test(d))).toEqual([]);
   await page.waitForTimeout(2500);
   await shot(page, "e03-a1p3-intro-signs.png");
+  await signsClear(page, "l01-a1p3-intro-signs-clear");
 
   // The pick of the target's sign opens its card; agree citing the saved run.
   const pick = IE1.indexOf(support.target);
@@ -224,6 +259,7 @@ test("EP a1p4 (intro=1): its own intro triad (IE-2 or IE-3) after two runs and a
   note("decisions", (await decisions(page)).filter((d) => d.startsWith("R-")));
   await page.waitForTimeout(2500);
   await shot(page, "e06-a1p4-intro-signs.png");
+  await signsClear(page, "l02-a1p4-intro-signs-clear");
   await writeFixture(page, "a1p4");
 });
 

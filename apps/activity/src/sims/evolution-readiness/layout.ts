@@ -95,7 +95,7 @@ export const ER_ANCHORS_BY_MODEL: { readonly [M in ErIncarnationId]: readonly st
   Object.entries(own).map(([m, ids]) => [m, [...TOOLBAR, ...ER_TOOLBAR_BY_MODEL[m as ErIncarnationId], ...ids]]),
 ) as unknown as { readonly [M in ErIncarnationId]: readonly string[] };
 
-export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string; readonly introFamilySlots: { readonly left: number; readonly right: number } } = {
+export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string; readonly introFamilySlots: { readonly left: number; readonly right: number; readonly hand: "R" | "L" } } = {
   barControls: [],
   panel: null,
   anchorsByModel: ER_ANCHORS_BY_MODEL,
@@ -109,7 +109,10 @@ export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_
   // on, on the intro pages (a1p3, a1p4), the family stands in the right part of the simulation's panel (fractions of its
   // width), clear of the toolbar at the model frame's lower left (Play, the seed buttons, Reset). Read by main.ts and
   // features/family.ts slotsBetween; every other page, and intro off, keep slotsOver as before.
-  introFamilySlots: { left: 0.5, right: 0.96 },
+  // Plan 030 ER2 (R5-covered = fix; EA saw the crocodile's sign, held on its right, and the rabbit's, turned inward at
+  // the screen's edge, overlap): every sibling holds its sign in its right hand (on screen left of its body), so the three
+  // boards stand on the same side, a slot gap apart (features/family.ts mountFamily `place.hand`).
+  introFamilySlots: { left: 0.5, right: 0.96, hand: "R" },
 };
 
 export interface ErSurface {
