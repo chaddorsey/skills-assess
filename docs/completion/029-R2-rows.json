@@ -1,0 +1,171 @@
+{
+  "sections": [
+    {
+      "id": "r2-intro-rows",
+      "title": "Plan 029 round 2: intro triads for flood's first pages",
+      "what": "No new intro row is proposed. A search of every approved flood statement found none that passes the new achievability check on flood's first two pages (a1p7, a2p1). IF-1, IF-2 and IF-3 are withdrawn, with reasons in the authored file. These rows are the decisions that would make an a1p7 row possible. Full detail: docs/completion/029-R2.md, Part 2.",
+      "rows": [
+        {
+          "id": "R2-Q1",
+          "text": "Flood's first page has no intro triad that a student can actually see through. The nearest is: F \"Only one spot on the map will flood; the rest of the map stays dry.\" / F \"When the rain stops, the flood is over.\" / T \"A flood can keep going after the rain stops.\"",
+          "context": "Page a1p7 (activity 1). How each statement is seen on the page: the first on the map, the other two on the graph after the rain stops. The one run is the one a1p7 tells the student to set: heavy rain, a long storm, medium water level (164 real runs flooded about 1,700 acres). Today the second and third statements fail anyway: the reader only counts them after a SHORT storm, and a short storm floods nothing on this page. Lifting that short-storm condition on those two statements would make the row pass every check (shown by a test, without changing the data). That condition also feeds the ordinary statement cards on every flood page.",
+          "flag": "Changes data you approved (the short-storm condition on two statements). The ordinary cards would then credit them after long storms too.",
+          "recommend": "lift",
+          "choices": [
+            {
+              "id": "lift",
+              "label": "Lift the short-storm condition on those two; propose this row"
+            },
+            {
+              "id": "new",
+              "label": "Keep the condition; commission new statements instead"
+            },
+            {
+              "id": "none",
+              "label": "No intro triad on flood for now"
+            }
+          ]
+        },
+        {
+          "id": "R2-Q2",
+          "text": "If new statements are wanted for flood's first page: one TRUE statement about where on the map the water goes first or furthest (seen on the map), and one TRUE statement about how the flooded area rises and falls over the storm (seen on the graph).",
+          "context": "Page a1p7 offers only the Maps and Graph tabs. Gauges first appear on the third model page. Only the kind of statement is named here; no wording is proposed.",
+          "recommend": "commission",
+          "choices": [
+            {
+              "id": "commission",
+              "label": "Commission these two kinds"
+            },
+            {
+              "id": "no",
+              "label": "No new statements"
+            }
+          ]
+        },
+        {
+          "id": "R2-Q3",
+          "text": "Many students run a1p7 at the settings it loads with (189 real runs), and that floods nothing. Should the intro nudge after a run that flooded nothing point (wordless) at the Amount of Rain or Storm Duration control the page tells them to set, instead of at Start?",
+          "context": "The intro triad depends on a run that floods. Today the runs nudge points only at Start.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "Point at the setting"
+            },
+            {
+              "id": "no",
+              "label": "Keep pointing at Start"
+            }
+          ]
+        },
+        {
+          "id": "R2-Q4",
+          "text": "The Lab's two pages: should they count as their own first two pages (so intro triads could appear there), or as later pages of the flood sequence (so they never get intro triads)?",
+          "context": "In the flood sequence the Lab pages come after a2p1. Today the scope counts the Lab's own two pages.",
+          "recommend": "later",
+          "choices": [
+            {
+              "id": "own",
+              "label": "Its own first pages"
+            },
+            {
+              "id": "later",
+              "label": "Later pages of flood"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2-arc",
+      "title": "Plan 029 Part C: after the intro pages (adapt, then write your own)",
+      "what": "A proposed three-stage arc after the intro pages. Nothing is built. Detail and citations: the plan's Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md).",
+      "rows": [
+        {
+          "id": "C-stages",
+          "text": "Three stages by page: intro triads on pages 1-2; adapting a given claim on pages 3-4; writing one's own claim from page 5.",
+          "context": "Counted on each curriculum's page order, as the intro scope is. Each stage adds one move; the ordinary statement cards and triads keep running.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "Yes, these boundaries"
+            },
+            {
+              "id": "other",
+              "label": "Different boundaries (note them)"
+            }
+          ]
+        },
+        {
+          "id": "C-adapt",
+          "text": "What does adapting a given claim mean?",
+          "context": "\"Test this\" already exists on flood: the student rewrites an answered statement in their own words, as an \"I think\". A pre-filled starter (the statement's variable, outcome and direction already chosen; the student changes one) would be new.",
+          "recommend": "test-this",
+          "choices": [
+            {
+              "id": "test-this",
+              "label": "Rewrite it in own words (Test this)"
+            },
+            {
+              "id": "prefill",
+              "label": "Change one part of a pre-filled starter"
+            },
+            {
+              "id": "both",
+              "label": "Both"
+            }
+          ]
+        },
+        {
+          "id": "C-point",
+          "text": "Should Hazbot point (no words) at the adapt and write-your-own controls at the right moment?",
+          "context": "For example, after a run that shows a statement the student already answered, Hazbot points at Test this.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "Yes, wordless points within the move budget"
+            },
+            {
+              "id": "no",
+              "label": "No, leave them to the student"
+            }
+          ]
+        },
+        {
+          "id": "C-author-trigger",
+          "text": "When does writing one's own claim start?",
+          "context": "By page alone, or also earlier for a student who has already adapted claims twice on their own.",
+          "recommend": "both",
+          "choices": [
+            {
+              "id": "page",
+              "label": "By page only"
+            },
+            {
+              "id": "both",
+              "label": "By page, or earlier after two unprompted adaptations"
+            }
+          ]
+        },
+        {
+          "id": "C-wildfire",
+          "text": "Wildfire has only three pages in order. Give each stage one page (intro a2p3, adapt a2p4, write a2p5), or extend wildfire's page order first?",
+          "context": "",
+          "recommend": "one-each",
+          "choices": [
+            {
+              "id": "one-each",
+              "label": "One page per stage"
+            },
+            {
+              "id": "extend",
+              "label": "Extend the page order first"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
