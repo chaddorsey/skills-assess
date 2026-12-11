@@ -151,7 +151,8 @@ export interface FloodQuestionPresenter {
 export interface FloodArcPresenter {
   readonly situations: FloodArcSituations;
   // Carries a delivered arc point out (a wordless look and point at `anchor`); false when its control is not shown now.
-  present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string): boolean;
+  // Plan 030 EA: `statement` (the rows path's R-adapt): the point only on that statement's card. Flood passes none.
+  present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string, statement?: string | null): boolean;
 }
 
 // Plan 030, unit U8: the intro sequence as the scaffold reads it (features/intro-sequence.ts createIntroPresenter).

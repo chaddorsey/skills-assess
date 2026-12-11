@@ -26,7 +26,10 @@ export interface ArcPresented {
 }
 
 export interface ArcPresenter {
-  present(row: ArcRowId, decisionKey: string, anchor: string): boolean;
+  // Plan 030 EA: `statement`, when given (R-adapt raised at a run's close on the rows path), is the statement whose card
+  // must hold the control: the point is made only on that card (its `data-statement`); else refused. Absent: any card,
+  // as before (flood raises R-adapt at the answer, on the card just answered).
+  present(row: ArcRowId, decisionKey: string, anchor: string, statement?: string | null): boolean;
   carried(): readonly ArcPresented[];
   idle(): Promise<void>;
 }
@@ -42,6 +45,14 @@ export function arcHiddenByWhy(anchor: string, doc: Document = document): boolea
   const el = doc.querySelector<HTMLElement>(loc.selector);
   if (el === null || !el.isConnected) return false;
   return el.closest<HTMLElement>("[data-mode]")?.dataset.mode === "why";
+}
+
+// Plan 030 EA: whether the control of `anchor` sits on the card of `statement` (the card root's `data-statement`).
+export function arcOnCard(anchor: string, statement: string, doc: Document = document): boolean {
+  const loc = ARC_PAGE_ANCHORS[anchor];
+  if (loc === undefined || loc.by !== "css") return false;
+  const el = doc.querySelector<HTMLElement>(loc.selector);
+  return el !== null && el.closest<HTMLElement>("[data-statement]")?.dataset.statement === statement;
 }
 
 // Whether the control of a page anchor is on the page and shown now.
@@ -112,7 +123,8 @@ export function createArcPresenter(o: {
     });
   }
   return {
-    present(row, decisionKey, anchor) {
+    present(row, decisionKey, anchor, statement) {
+      if (typeof statement === "string" && !arcOnCard(anchor, statement, doc)) return false;
       if (!arcControlShown(anchor, doc)) {
         // Plan 030 EP (the owner's R4-adapt-why = retry): R-adapt falling due while the card's "Why?" box hides "Test
         // this" is HELD (accepted now, so the scheduler counts it delivered) and the point is made when "Why?" closes and

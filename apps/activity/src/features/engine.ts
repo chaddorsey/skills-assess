@@ -779,8 +779,18 @@ function mountRowsSituations(
   const introP = reader.introCloses !== undefined ? mountIntroPresenter(ctx, actions, search, fs as Partial<Pick<FloodStatement, "intro">>, decisions, () => page, null) : null;
   const port = introPortOf(resolveSim(ctx.sim));
   const rowsIntro = introP !== null && port !== null ? { situations: { ...introP.situations, reader: introP.situations.reader!, startAnchor: port.startAnchor }, holds: ROWS_INTRO_HOLDS, present: introP.present } : null;
+  // Plan 030 EA (the owner's round-4 BR4-E-adapt and BR4-E-author = after-intro): the arc's two points on this path, only
+  // with intro on and a family arc reader (sims/intro-ports.ts `arcReader`): the same presenter and refusals as flood's
+  // (mountArcPresenter); the ordinary card rows held at an R-adapt's close are the intro's (ROWS_INTRO_HOLDS).
+  const arcReader = port?.arcReader;
+  const arcP = reader.introCloses !== undefined && arcReader !== undefined ? mountArcPresenter(ctx, actions, search, null) : null;
+  const rowsArc =
+    arcP !== null && arcReader !== undefined
+      ? { situations: { ...arcP.situations, reader: arcReader }, holds: ROWS_INTRO_HOLDS, present: (row: "R-adapt" | "R-author", key: string, anchor: string, statement: string | null) => arcP.present(row, key, anchor, statement) }
+      : null;
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),
+    ...(rowsArc !== null ? { arc: rowsArc } : {}),
     record: actions.record,
     reader,
     defaults: decisions,
@@ -1015,7 +1025,7 @@ function mountArcPresenter(
   const facts = engineFreeFacts(resolveSim(ctx.sim)).facts;
   const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never), runOpen: () => facts?.runOpen(actions.record.entries()) ?? false });
   ctx.debug.arc = { stages, carried: () => presenter.carried() };
-  return { situations: { pageOrder, stages, testFromIds: testFromIdsOf(curriculum.statements) }, present: (row, key, anchor) => presenter.present(row, key, anchor) };
+  return { situations: { pageOrder, stages, testFromIds: testFromIdsOf(curriculum.statements) }, present: (row, key, anchor, statement) => presenter.present(row, key, anchor, statement) };
 }
 
 export const mountFloodChooser = mountSituations;
