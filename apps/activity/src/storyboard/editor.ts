@@ -9,7 +9,7 @@
 // Rendering is keyed by block id and done in place: typing never rebuilds the DOM under the caret. A text block's
 // words are saved to the store 300 ms after the last keystroke and on blur; a store change re-renders only what
 // changed (a card whose block changed is redrawn; a text block not being typed in takes the stored words).
-import type { Block, CardBlock, CardContext, DrawShapes, DrawerItem, OpenAnnotator, RenderCard, StorySources, TextBlock } from "./types";
+import type { Block, CardBlock, CardContext, DrawShapes, DrawerItem, OpenAnnotator, RenderCard, Storyboard, StorySources, TextBlock } from "./types";
 import { activePage, copyFromDrawer, insertAfter, insertBlock, moveBlock, newId, removeBlock, updateBlock, type StoryStore } from "./store";
 
 export type EditorTool = "move" | "type";
@@ -102,6 +102,22 @@ interface Rendered {
   edit?: HTMLElement;
 }
 
+// Plan 025 SB-E (SB-B's note): a claim's checked run card has the id `${claimId}:run:${item}` (cards.ts
+// `claimRunBlockId`). Removing it in the editor also unchecks it in that claim's `runs`, so the claim's checkbox
+// agrees with the page. Any other block: a plain remove.
+export function removeWithClaim(doc: Storyboard, id: string): Storyboard {
+  const next = removeBlock(doc, id);
+  const at = id.indexOf(":run:");
+  if (at < 0) return next;
+  const claimId = id.slice(0, at);
+  const item = id.slice(at + ":run:".length);
+  for (const p of next.pages) {
+    const c = p.blocks.find((b) => b.id === claimId);
+    if (c && c.kind === "claim" && c.runs.includes(item)) return updateBlock(next, { ...c, runs: c.runs.filter((r) => r !== item) });
+  }
+  return next;
+}
+
 export function mountEditor(o: EditorOptions): Editor {
   const doc = o.doc ?? document;
   const { store } = o;
@@ -150,7 +166,7 @@ export function mountEditor(o: EditorOptions): Editor {
     word: o.word,
     update: (block) => store.set(updateBlock(store.get(), block)),
     insertAfter: (after, blocks) => store.set(insertAfter(store.get(), after, blocks)),
-    remove: (id) => store.set(removeBlock(store.get(), id)),
+    remove: (id) => store.set(removeWithClaim(store.get(), id)),
     annotate: o.annotate,
     drawShapes: o.drawShapes,
   };
@@ -173,7 +189,7 @@ export function mountEditor(o: EditorOptions): Editor {
     remove.tabIndex = -1;
     remove.addEventListener("click", (e) => {
       e.stopPropagation();
-      store.set(removeBlock(store.get(), block.id));
+      store.set(removeWithClaim(store.get(), block.id));
     });
     grip.addEventListener("pointerdown", (e) => startBlockDrag(block.id, e, grip));
     const card = drawCard(block);
@@ -269,7 +285,7 @@ export function mountEditor(o: EditorOptions): Editor {
   const onTextBlur = (id: string): void => {
     saveText(id);
     const r = rendered.get(id);
-    if (r?.edit && readText(r.edit).trim() === "") store.set(removeBlock(store.get(), id));
+    if (r?.edit && readText(r.edit).trim() === "") store.set(removeWithClaim(store.get(), id));
   };
 
   // A new, empty text block at `gap`, with the caret in it.
@@ -437,7 +453,7 @@ export function mountEditor(o: EditorOptions): Editor {
     } else if (e.key === "Delete" || e.key === "Backspace") {
       e.preventDefault();
       const next = blocks[i + 1] ?? blocks[i - 1];
-      store.set(removeBlock(store.get(), id));
+      store.set(removeWithClaim(store.get(), id));
       if (next && next.kind !== "text") rendered.get(next.id)?.el.focus();
     }
   };

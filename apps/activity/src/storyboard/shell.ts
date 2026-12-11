@@ -426,6 +426,8 @@ export function storyboardCss(fontUrl: string): string {
 .sb-toggle:focus-visible { outline: 3px solid rgba(63, 111, 159, 0.55); outline-offset: 2px; }
 .storyboard[data-open="true"] .sb-toggle { background: #fff3a6; border-color: #e3cf6a; }
 .sb-toggle.sb-pulse { animation: sb-pulse 1.1s var(--sb-ease); }
+/* SB-E: hidden while a page modal (the opening, the context deck, a replay) is up. */
+body:has(dialog:modal) .sb-toggle { visibility: hidden; }
 @keyframes sb-pulse {
   0% { box-shadow: 0 0 0 0 rgba(63, 111, 159, 0.55); transform: scale(1); }
   30% { transform: scale(1.12); }
