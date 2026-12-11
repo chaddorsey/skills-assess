@@ -1,6 +1,11 @@
 # How wildfire's Hazbot reads claim cards: six decisions (plan 020, unit WF4, 2026-12-11)
 
-**PROPOSED, NOT APPROVED.** Nothing on this sheet is built. No engine rule, word, switch, profile, fixture or test was
+**Answered 2026-12-11 (unit WF5):** the owner approved the recommended package, WE-1, WE-2, WE-3, WE-5 and WE-6 on
+their best guesses (B): "Please do, yes." (plan 020, last section). They are built behind `cards=1`, now in wildfire's
+defaults profile (`docs/completion/020-WF5.md`). WE-4 is not answered and not built. The text below is WF4's proposal as
+written; where it says "nothing is built", read it as of WF4.
+
+**(As written by WF4:) PROPOSED, NOT APPROVED.** Nothing on this sheet is built. No engine rule, word, switch, profile, fixture or test was
 changed. Each decision ends with a blank **Owner:** line. Until the owner answers, the engine reads claim cards exactly
 as `docs/completion/020-WF3.md` ("The engine") describes.
 
@@ -159,7 +164,7 @@ In the old box the grass idea would have gone in "maybe". Row 5 would still have
 - Making the student pick "which card is this run about": a new control and new words, for a question the
   attachments already answer (WE-5).
 
-**Owner:** ____
+**Owner:** B, approved 2026-12-11: "Please do, yes." (plan 020, "The owner approves building WF4's recommended package (2026-12-11, verbatim)"; built by unit WF5, `docs/completion/020-WF5.md`).
 
 ### WE-2. A change of form with no new words counts as returning to the claim
 
@@ -204,7 +209,7 @@ In the old box the grass idea would have gone in "maybe". Row 5 would still have
   act, and it carries evidence.
 - C now: B already notes the evidence on record. New spoken words can follow if the owner wants them.
 
-**Owner:** ____
+**Owner:** B, approved 2026-12-11: "Please do, yes." (plan 020, "The owner approves building WF4's recommended package (2026-12-11, verbatim)"; built by unit WF5, `docs/completion/020-WF5.md`).
 
 ### WE-3. A second, unrelated card after a run is noted as a revision of the first
 
@@ -229,7 +234,7 @@ descriptors.
 **Rejected:** C. The maybe box was the student marking a rival idea. A second card may be a rival, a refinement or
 something unrelated (wind, then vegetation), and the engine reads no words, so calling it a rival would be a guess.
 
-**Owner:** ____
+**Owner:** B, approved 2026-12-11: "Please do, yes." (plan 020, "The owner approves building WF4's recommended package (2026-12-11, verbatim)"; built by unit WF5, `docs/completion/020-WF5.md`).
 
 ### WE-4. Cards have no frame, so row 5 accepts any fair run
 
@@ -304,7 +309,7 @@ still true of what the student did.
 **Rejected:** C, because it withdraws an affirmation the matrix gives today. Asking a student to pick the run each
 time they reword is a new control and new words.
 
-**Owner:** ____
+**Owner:** B, approved 2026-12-11: "Please do, yes." (plan 020, "The owner approves building WF4's recommended package (2026-12-11, verbatim)"; built by unit WF5, `docs/completion/020-WF5.md`).
 
 ### WE-6. A card from another page of the activity, touched here, becomes this page's claim
 
@@ -327,7 +332,7 @@ time they reword is a new control and new words.
 
 **Best guess: B.** C can follow if students are seen carrying one card across the activity on purpose.
 
-**Owner:** ____
+**Owner:** B, approved 2026-12-11: "Please do, yes." (plan 020, "The owner approves building WF4's recommended package (2026-12-11, verbatim)"; built by unit WF5, `docs/completion/020-WF5.md`).
 
 ## Recommended package
 

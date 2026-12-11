@@ -19,6 +19,10 @@ export const ACROSS_RUN_WORD_ROWS = {
   row2Ask: "W-EN-W-row2-ask-a2p4",
   row3Ask: "W-EN-W-row3-ask-runs",
   row4Ask: "W-EN-W-row4-ask-runs",
+  // Plan 020 unit WF5 (docs/completion/020-WF5.md; plan 020, "The owner approves building WF4's recommended package"):
+  // row 5's ask in words about runs, a DRAFT for the owner: left out (rule above) until it is approved, so row 5 asks
+  // the approved zone sentence till then.
+  row5Ask: "W-EN-W-row5-ask-a2p4",
 } as const satisfies Readonly<Record<keyof AcrossRunWords, string>>;
 
 export function acrossRunWordsFor(search: string, rows: readonly ScaffoldWordRow[] = WILDFIRE_ENGINE_DRAFT_WORDS): AcrossRunWords {

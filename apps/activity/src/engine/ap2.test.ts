@@ -148,6 +148,9 @@ describe("AP2: features/engine-words.ts", () => {
       ["W-EN-W-row4-ask-runs", "approved"],
       // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was "draft"): approved, draft A as drafted.
       ["W-EN-W-row2-ask-a2p4", "approved"],
+      // Plan 020, "The owner approves building WF4's recommended package" (unit WF5, named edit; docs/completion/020-WF5.md;
+      // was the four rows above only): WF5's run-worded row-5 ask, a draft, so it is left out above.
+      ["W-EN-W-row5-ask-a2p4", "draft"],
     ]);
   });
 

@@ -1,0 +1,179 @@
+{
+ "fixtures/storyboard/flood-a2p1-storyboard.jsonl": {
+  "a2p1": []
+ },
+ "fixtures/evolution-readiness/evidence-dashboard.jsonl": {
+  "a1p4": [],
+  "a7p3": []
+ },
+ "wf5:m1": {
+  "a2p4": [
+   {
+    "descriptor": "revised-a-claim-after-new-evidence",
+    "seqs": [
+     3,
+     14,
+     8,
+     9,
+     10,
+     11
+    ],
+    "act": 14,
+    "facets": {
+     "after": [
+      "run-completed"
+     ],
+     "form": [
+      "claim"
+     ]
+    }
+   }
+  ]
+ },
+ "wf5:m2a": {
+  "a2p4": [
+   {
+    "descriptor": "marked-a-claim-still-investigating",
+    "seqs": [
+     3,
+     13
+    ],
+    "act": 13
+   }
+  ]
+ },
+ "wf5:m2b": {
+  "a2p4": [
+   {
+    "descriptor": "marked-a-claim-still-investigating",
+    "seqs": [
+     3,
+     4
+    ],
+    "act": 4
+   },
+   {
+    "descriptor": "made-a-claim-after-investigating",
+    "seqs": [
+     4,
+     16,
+     15
+    ],
+    "act": 16,
+    "facets": {
+     "evidence": [
+      "saved-item"
+     ]
+    }
+   }
+  ]
+ },
+ "wf5:m2b-variant": {
+  "a2p4": [
+   {
+    "descriptor": "marked-a-claim-still-investigating",
+    "seqs": [
+     3,
+     4
+    ],
+    "act": 4
+   },
+   {
+    "descriptor": "made-a-claim-after-investigating",
+    "seqs": [
+     4,
+     16,
+     15
+    ],
+    "act": 16,
+    "facets": {
+     "evidence": [
+      "saved-item"
+     ]
+    }
+   }
+  ]
+ },
+ "wf5:m5": {
+  "a2p4": []
+ },
+ "wf5:m4": {
+  "a2p4": []
+ },
+ "wf5:m6": {
+  "a2p3": [
+   {
+    "descriptor": "marked-a-claim-still-investigating",
+    "seqs": [
+     3,
+     4
+    ],
+    "act": 4
+   }
+  ],
+  "a2p4": [
+   {
+    "descriptor": "made-a-claim-after-investigating",
+    "seqs": [
+     4,
+     19,
+     8
+    ],
+    "act": 19,
+    "facets": {
+     "evidence": [
+      "saved-item"
+     ]
+    }
+   }
+  ]
+ },
+ "wf5:control": {
+  "a2p4": [
+   {
+    "descriptor": "revised-a-claim-after-new-evidence",
+    "seqs": [
+     3,
+     13,
+     8,
+     9,
+     10,
+     11
+    ],
+    "act": 13,
+    "facets": {
+     "after": [
+      "run-completed"
+     ],
+     "form": [
+      "claim"
+     ]
+    }
+   }
+  ]
+ },
+ "wf5:first-after": {
+  "a2p4": []
+ },
+ "wf5:edit-after-attach": {
+  "a2p4": [
+   {
+    "descriptor": "revised-a-claim-after-new-evidence",
+    "seqs": [
+     12,
+     15,
+     14
+    ],
+    "act": 15,
+    "facets": {
+     "after": [
+      "attached"
+     ],
+     "form": [
+      "claim"
+     ]
+    }
+   }
+  ]
+ }
+}

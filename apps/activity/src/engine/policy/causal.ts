@@ -34,6 +34,7 @@ import {
   type IdeaNodeRow,
   type IntentName,
   type LadderRung,
+  type ClaimState,
   type LearnerState,
   type RunFacts,
   type StatementRow,
@@ -153,11 +154,14 @@ export interface Decision {
 //  - row2Ask (W-EN-W-row2-ask-a2p4; plan 020 unit SM1, the owner's round 3, WF-a2p4; a DRAFT for the owner): row 2's
 //    rung-6 ask after "find-out", in place of WORDS.row2.nameGapAsk (which speaks of zones). Only where row 2 speaks
 //    (row2Tell given, the wind unchanged); without it row 2 asks the approved zone sentence, as AP2 left it.
+//  - row5Ask (W-EN-W-row5-ask-a2p4; plan 020 unit WF5; a DRAFT for the owner): row 5's ask in place of WORDS.row5.ask
+//    (which speaks of "each zone"). Without it row 5 asks the approved zone sentence, as before.
 export interface AcrossRunWords {
   readonly row2Tell?: string;
   readonly row2Ask?: string;
   readonly row3Ask?: string;
   readonly row4Ask?: string;
+  readonly row5Ask?: string;
 }
 
 export interface PolicyContext {
@@ -233,6 +237,21 @@ const row2AcrossRuns = (v: View, run: RunFacts): boolean => v.acrossRunWords.row
 const intendedFirstRun = (v: View, run: RunFacts): boolean =>
   v.facts.targetVariable === "spark-position" && run.run === 1 && run.setup.oneSparkPerZone;
 
+// Plan 020, unit WF5 (docs/completion/020-WF5.md; the review sheet docs/pedagogy/review/wildfire-engine-claim-cards-
+// 2026-12-11.md, WE-1, WE-2 B, WE-5 B, WE-6 B, approved 2026-12-11): when the state carries `cards` (deriveState with
+// `claimReading: "cards"` on a page with claim cards), rows 1, 5 and 7 read the page's cards card by card
+// (engine/state/cards.ts). Without `cards` every row reads exactly as before. The rows' words are unchanged.
+// Row 1: the page's own idea (the claim over the page's own cards; WE-6), else the think box as before.
+const ideaWritten = (v: View): { version: number; seq: number } | null =>
+  v.state.cards !== undefined ? (v.state.claim?.current ?? null) : v.facts.thinking.think;
+// Row 5: looked at again after the run (a return, or "Still investigating"); row 7: returned to (not "Still
+// investigating"). With `cards`, as the state read them for the run (CardReadingState.byRun).
+const cardsFor = (v: View, run: RunFacts) => v.state.cards?.byRun.find((r) => r.run === run.run) ?? null;
+const lookedAgain = (v: View, run: RunFacts, claim: ClaimState): boolean =>
+  v.state.cards !== undefined ? (cardsFor(v, run)?.lookedAgain ?? null) !== null : !claim.sinceCurrent.runsCompleted.includes(run.run);
+const returnedSeq = (v: View, run: RunFacts, claim: ClaimState): number | null =>
+  v.state.cards !== undefined ? (cardsFor(v, run)?.returned ?? null) : claim.current.seq > run.endedSeq ? claim.current.seq : null;
+
 // Plan amendment 53 (from the offline replay, docs/completion/E9.md).
 export const ROW_3_MAX_FIRINGS = 2;
 
@@ -247,7 +266,7 @@ export const ROWS: readonly PolicyRow[] = [
     source: "REQ §2 decision 6, §7.2; 1-upstream-hazbot-code.md §6.2 N6",
     when(v) {
       const spark = v.signals.sparkPlacedSeq;
-      if (spark === null || v.facts.inProgress !== null || v.facts.thinking.think !== null) return [];
+      if (spark === null || v.facts.inProgress !== null || ideaWritten(v) !== null) return [];
       // Plan amendment 49: only before the first completed run, and never repeated.
       if (v.facts.runs.length > 0 || v.facts.supports.some((s) => s.intent === "predict")) return [];
       return [
@@ -394,10 +413,12 @@ export const ROWS: readonly PolicyRow[] = [
       const run = v.latest;
       const claim = v.state.claim;
       if (!run || run.fairTest.fair !== true || claim === null) return [];
-      if (!claim.sinceCurrent.runsCompleted.includes(run.run)) return [];
+      if (lookedAgain(v, run, claim)) return [];
       // With a frame, a run since the save must bear on it; free text cannot be read, so any fair run counts.
       if (claim.current.frame !== null && claim.latestRelevantRun?.endedAfterSave !== true) return [];
-      return [decision(5, "notice", "thinking-box", 1, run.endedSeq, { ceiling: 6, words: { ask: WORDS.row5.ask } })];
+      // Plan 020, WF5: on a page compared across runs, its run-worded ask when the page gives it (only once approved).
+      const ask = (acrossRuns(v) ? v.acrossRunWords.row5Ask : undefined) ?? WORDS.row5.ask;
+      return [decision(5, "notice", "thinking-box", 1, run.endedSeq, { ceiling: 6, words: { ask } })];
     },
   },
   {
@@ -444,10 +465,11 @@ export const ROWS: readonly PolicyRow[] = [
       const run = v.latest;
       const claim = v.state.claim;
       if (!run || run.fairTest.fair !== true || !run.graphAfter.seen || claim === null) return [];
-      if (claim.current.seq <= run.endedSeq) return [];
+      const back = returnedSeq(v, run, claim);
+      if (back === null) return [];
       // Affirmed once per fair run: a version saved after the affirmation must not bring it back.
       const affirmed = supportAfter(v.facts, "affirm", "thinking-box", run.endedSeq);
-      const trigger = Math.max(run.endedSeq, run.graphAfter.firstSeq ?? 0, claim.current.seq);
+      const trigger = Math.max(run.endedSeq, run.graphAfter.firstSeq ?? 0, back);
       if (affirmed === null) {
         return [
           decision(7, "affirm", "thinking-box", 7, trigger, {
@@ -594,8 +616,8 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
   1(v) {
     if (v.signals.sparkPlacedSeq === null) return "no spark placed since the last run started, ended, restarted or reloaded";
     if (v.facts.inProgress !== null) return "a run is in progress";
-    const think = v.facts.thinking.think;
-    if (think !== null) return `the think box already has version ${think.version} (seq ${think.seq})`;
+    const think = ideaWritten(v);
+    if (think !== null) return `${v.state.cards !== undefined ? "the page's own cards already have a version" : "the think box already has version"} ${think.version} (seq ${think.seq})`;
     if (v.facts.runs.length > 0) return `${v.facts.runs.length} run(s) already completed; row 1 is only before the first run (amendment 49)`;
     const p = v.facts.supports.find((s) => s.intent === "predict");
     if (p) return `already invited to predict on this page (support seq ${p.supportSeq}); never repeated`;
@@ -644,8 +666,9 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     const unfair = NOT_FAIR(run);
     if (unfair) return unfair;
     const claim = v.state.claim;
-    if (claim === null) return "no claim yet (the think box has not been saved on this page)";
-    if (!claim.sinceCurrent.runsCompleted.includes(run.run)) return `the claim (version ${claim.current.version}, seq ${claim.current.seq}) was saved or kept after run ${run.run} ended`;
+    if (claim === null) return v.state.cards !== undefined ? "no claim yet (no card first written on this page)" : "no claim yet (the think box has not been saved on this page)";
+    if (v.state.cards !== undefined && lookedAgain(v, run, claim)) return `a card that stood before run ${run.run} ended was looked at again after it (seq ${cardsFor(v, run)?.lookedAgain})`;
+    if (lookedAgain(v, run, claim)) return `the claim (version ${claim.current.version}, seq ${claim.current.seq}) was saved or kept after run ${run.run} ended`;
     if (claim.current.frame !== null && claim.latestRelevantRun?.endedAfterSave !== true) return "no run since the claim was saved varied the claim's own variable";
     return null;
   },
@@ -662,8 +685,8 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     if (unfair) return unfair;
     if (!run.graphAfter.seen) return `the graph was not in view after run ${run.run}`;
     const claim = v.state.claim;
-    if (claim === null) return "no claim yet (the think box has not been saved on this page)";
-    if (claim.current.seq <= run.endedSeq) return `the claim was not written or kept after run ${run.run} ended`;
+    if (claim === null) return v.state.cards !== undefined ? "no claim yet (no card first written on this page)" : "no claim yet (the think box has not been saved on this page)";
+    if (returnedSeq(v, run, claim) === null) return v.state.cards !== undefined ? `no card that stood before run ${run.run} ended was edited, made a claim, or given run ${run.run} after it` : `the claim was not written or kept after run ${run.run} ended`;
     return null;
   },
   8(v) {

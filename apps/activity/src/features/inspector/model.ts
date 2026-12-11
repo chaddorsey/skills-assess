@@ -673,10 +673,12 @@ export function deriveFor(entries: readonly EvidenceEntry[], sim: InspectedSim):
   return hasEngine(sim) ? derive(entries) : null;
 }
 
-export function derive(entries: readonly EvidenceEntry[]): Derived {
+// Plan 020, unit WF5: `claimReading` "cards", the reading the live engine has with cards=1 (features/cards-switch.ts);
+// absent, exactly as before.
+export function derive(entries: readonly EvidenceEntry[], claimReading?: "cards"): Derived {
   const page = pageOf(entries);
   const facts = deriveFacts(entries, page);
-  const state = deriveState(entries, facts, page);
+  const state = claimReading ? deriveState(entries, facts, page, undefined, undefined, { claimReading }) : deriveState(entries, facts, page);
   return { page, causal: inquiryOf(page) === "causal", facts, state, signals: policySignals(entries, page) };
 }
 
@@ -692,18 +694,18 @@ export interface Explained {
 // known, else rebuilt from the record (firedFromRecord, as after a reload).
 // Plan 020, unit AP2: `acrossRunWords`, the words the live engine was given for a page compared across runs
 // (features/engine-words.ts); absent, the explanation is exactly as before.
-export function explainAt(entries: readonly EvidenceEntry[], now: number, liveFired: readonly string[] | null, acrossRunWords?: AcrossRunWords): Explained {
-  const d = derive(entries);
+export function explainAt(entries: readonly EvidenceEntry[], now: number, liveFired: readonly string[] | null, acrossRunWords?: AcrossRunWords, claimReading?: "cards"): Explained {
+  const d = derive(entries, claimReading);
   const base = { now, signals: d.signals, elicitTimeoutMs: ENGINE_TIMING.elicitTimeoutMs, ...(acrossRunWords ? { acrossRunWords } : {}) };
   const fired = liveFired ?? (d.causal ? firedFromRecord(entries, d.page, candidates(d.facts, d.state, base)) : []);
   return { explanation: explain(d.facts, d.state, { ...base, fired: new Set(fired) }), fired: [...fired], firedFrom: liveFired ? "live" : "record", at: now };
 }
 
 // The evaluation the engine made just before it wrote entry `seq`.
-export function explainBefore(entries: readonly EvidenceEntry[], seq: number, acrossRunWords?: AcrossRunWords): Explained | null {
+export function explainBefore(entries: readonly EvidenceEntry[], seq: number, acrossRunWords?: AcrossRunWords, claimReading?: "cards"): Explained | null {
   const i = entries.findIndex((e) => e.seq === seq);
   if (i <= 0) return null;
-  return explainAt(entries.slice(0, i), entries[i]!.at, null, acrossRunWords);
+  return explainAt(entries.slice(0, i), entries[i]!.at, null, acrossRunWords, claimReading);
 }
 
 // ---- The ladder, from the record (a loaded file has no live ladder) --------------------------
