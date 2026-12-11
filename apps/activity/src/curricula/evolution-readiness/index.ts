@@ -135,7 +135,9 @@ export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: Er
   // K2: the PROPOSED statements (in `drafts`), words and pages as the generated table has them.
   // Plan 023, unit EC6 (was `signWordings: {}`): the PROPOSED sign wordings (contracts EVO_SIGN_WORDINGS, generated from
   // triads-evo.json): what a sibling's sign reads for a statement whose card wording the fit check cannot place.
-  statements: { table: EVO_PROPOSED_STATEMENTS, ids: EVO_PROPOSED_STATEMENT_IDS, signWordings: EVO_SIGN_WORDINGS },
+  // Plan 028, unit FX (D-fix-triads): with triads=1 the card and the triads read this same table (was: flood's
+  // FLOOD_TRIAD_STATEMENTS, so no evo triad could be posed and the card refused ST-E-001).
+  statements: { table: EVO_PROPOSED_STATEMENTS, ids: EVO_PROPOSED_STATEMENT_IDS, signWordings: EVO_SIGN_WORDINGS, triadTable: EVO_PROPOSED_STATEMENTS },
   // K3 (plan 023, unit EC6): the PROPOSED triad bank (in `drafts`): a target claim, a rival and a companion per triad,
   // "approved" false on every one (contracts EVO_TRIADS, generated from triads-evo.json).
   triads: EVO_TRIADS,

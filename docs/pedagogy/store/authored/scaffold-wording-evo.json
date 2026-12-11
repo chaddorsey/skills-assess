@@ -1467,6 +1467,18 @@
    "text": "Save",
    "parts": [],
    "status": "draft"
+  },
+  {
+   "id": "W-CQ-bring-here",
+   "section": "W-CQ",
+   "where": "The notebook's \"My claims\" tab (features/claim-cards.ts), only with notebook=1 and drafts=1 and only on an open page, a10p1 or a10p2: a button on each card in the collapsed \"Past activities\" section. Pressed, it copies that past claim's words onto the open page as a new \"I think\" card with no evidence; the past card is unchanged. Plan 021, unit OX6, as on flood.",
+   "a": "\"Bring here\"",
+   "b": "",
+   "source": "Flood's W-CQ-bring-here, \"Bring here\" (copied from scaffold-wording-flood.json). Added by plan 028, unit FX (the owner's D-fix-open-page = both, 2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md): without it a10p1 and a10p2 with notebook=1 threw \"scaffoldWords: no wording row W-CQ-bring-here\" (docs/completion/028-BR.md).",
+   "flag": "label",
+   "text": "Bring here",
+   "parts": [],
+   "status": "draft"
   }
  ],
  "_aboutNotebook": "Empty by decision (best guess, docs/completion/023-EC8.md): the notebook reads the common table NOTEBOOK_WORDS for every simulation (features/notebook.ts, features/run-cards.ts take no curriculum rows), so every flood id W-NB-* is supplied by it. Its run-card rows (W-NB-rc-*) name flood's settings and graphs; Evolution Readiness has no saved runs (plan 022), so none is drafted.",
