@@ -343,18 +343,6 @@
     ],
     "moments": [
       {
-        "claim": "ST-F-009",
-        "condition": "C",
-        "startedSeq": 3,
-        "run": 1,
-        "seq": 4,
-        "courseSeq": 5,
-        "hour": 72,
-        "how": "natural end",
-        "staleHours": null,
-        "with": []
-      },
-      {
         "claim": "ST-F-012",
         "condition": "E",
         "startedSeq": 3,
@@ -379,18 +367,6 @@
         "with": []
       },
       {
-        "claim": "ST-F-032",
-        "condition": "C",
-        "startedSeq": 3,
-        "run": 1,
-        "seq": 4,
-        "courseSeq": 5,
-        "hour": 72,
-        "how": "natural end",
-        "staleHours": null,
-        "with": []
-      },
-      {
         "claim": "ST-F-042",
         "condition": "C",
         "startedSeq": 3,
@@ -441,30 +417,6 @@
         ]
       },
       {
-        "claim": "ST-F-009",
-        "condition": "C",
-        "startedSeq": 7,
-        "run": null,
-        "seq": 8,
-        "courseSeq": 10,
-        "hour": 96,
-        "how": "cut",
-        "staleHours": 10,
-        "with": []
-      },
-      {
-        "claim": "ST-F-032",
-        "condition": "C",
-        "startedSeq": 7,
-        "run": null,
-        "seq": 8,
-        "courseSeq": 10,
-        "hour": 96,
-        "how": "cut",
-        "staleHours": 10,
-        "with": []
-      },
-      {
         "claim": "ST-F-042",
         "condition": "C",
         "startedSeq": 7,
@@ -513,30 +465,6 @@
         "with": [
           3
         ]
-      },
-      {
-        "claim": "ST-F-009",
-        "condition": "C",
-        "startedSeq": 17,
-        "run": null,
-        "seq": 18,
-        "courseSeq": 19,
-        "hour": 96,
-        "how": "pause",
-        "staleHours": null,
-        "with": []
-      },
-      {
-        "claim": "ST-F-032",
-        "condition": "C",
-        "startedSeq": 17,
-        "run": null,
-        "seq": 18,
-        "courseSeq": 19,
-        "hour": 96,
-        "how": "pause",
-        "staleHours": null,
-        "with": []
       },
       {
         "claim": "ST-F-042",

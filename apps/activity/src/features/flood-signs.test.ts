@@ -389,24 +389,17 @@ describe("the situations on the page (mountFloodChooser with situations=1, signs
     expect(r.entries().filter((e) => e.kind === "statement")).toMatchObject([{ statementId: "ST-F-042", presenter: "sibling", supportSeq: support.seq }]);
   });
 
-  it("the same record without signs=1: the R-card for ST-F-001 is pose:flood-card and ST-F-009's card is the page's (as before)", async () => {
+  it("the same record without signs=1: the R-card for ST-F-001 is pose:flood-card and ST-F-042's card is the page's (as before)", async () => {
     const r = new LiveRecord(PAGE, "fs1-cut-off");
     const m = mount(r, ON, false);
     cut(r);
     m.c.to(r.entries().at(-1)!.at + 20_000);
     await flush();
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was ST-F-001 refused, ST-F-042 delivered.
-    // This Long (3-day) run, cut at hour 120 with hours 0-110 read, is flooded at its rain-stop hour 96 (1405 acres), so
-    // ST-F-009 and ST-F-032 now share ST-F-042's C moment (hour 96); ST-F-009 sorts first and takes the run's one card,
-    // and ST-F-032 and ST-F-042 meet the budget. Every R-card is still labelled pose:flood-card, which is this case's point.
     expect(m.source.decisions().filter((d) => d.row === "R-card").map((d) => [d.claim, d.move, d.outcome])).toEqual([
       ["ST-F-001", "pose:flood-card", "refused"],
-      ["ST-F-009", "pose:flood-card", "delivered"],
-      ["ST-F-032", "pose:flood-card", "suppressed"],
-      ["ST-F-042", "pose:flood-card", "suppressed"],
+      ["ST-F-042", "pose:flood-card", "delivered"],
     ]);
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was ST-F-042 (see above).
-    expect(r.entries().filter((e) => e.kind === "statement")).toMatchObject([{ statementId: "ST-F-009", presenter: "activity" }]);
+    expect(r.entries().filter((e) => e.kind === "statement")).toMatchObject([{ statementId: "ST-F-042", presenter: "activity" }]);
     // No family action (the gate also carries Hazbot's wordless point of R-display, as before).
     expect(m.fam.g.requests.filter((q) => ["familyEnter", "showSigns"].includes(q.action.type))).toEqual([]);
   });

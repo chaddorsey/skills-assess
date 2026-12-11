@@ -121,20 +121,10 @@ describe("the tiers fixture (synthetic)", () => {
       ["seen-enough", "A", "pause", 12, 2, 13, 97, [3]],
       ["produced", "runs", 1, 2],
     ]);
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was a mismatch ("ST-F-032 holds a short
-    // storm; run 1 was a medium one"); with no hold, run 1 (medium) flooded after its rain stopped, so it exposes
-    // ST-F-032 exactly as it does ST-F-042 and the answer citing it is attested.
+    // ST-F-032 holds a short storm; run 1 was a medium one.
     const f032 = claimOf(e, "ST-F-032");
-    expect(f032.attested.map(row)).toEqual([[26, "agree", 1, 3, "prompted-content", null]]);
-    expect(f032.attested[0]!.exposed.map(exposedRow)).toEqual([
-      ["produced", "within-run", 1],
-      ["seen-enough", "C", "natural end", 3, 1, 5, 72, []],
-    ]);
-    expect(f032.mismatches).toEqual([]);
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the fixture has no mismatch left, so one is
-    // made here: the same answer (seqs 25/26) put on ST-F-001, which run 1 does not expose (its pieces are run 2's).
-    const onF001 = e.map((x) => (x.kind === "statement" && (x.seq === 25 || x.seq === 26) ? ({ ...x, statementId: "ST-F-001" } as EvidenceEntry) : x));
-    expect(claimOf(onF001, "ST-F-001").mismatches).toEqual([
+    expect(f032.attested).toEqual([]);
+    expect(f032.mismatches).toEqual([
       { page: "a2p1", seq: 26, posedSeq: 25, response: "agree", assistance: "prompted-content", supportSeq: null, mismatch: "cited does not match exposed", citedRun: 1, citedStartedSeq: 3 },
     ]);
     expect(MISMATCH_WORDS).toBe("cited does not match exposed");

@@ -194,47 +194,7 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 2,
-                "startedSeq": 6,
-                "endedSeq": 7,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 3,
-                "startedSeq": 9,
-                "endedSeq": 10,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            }
-          ],
+          "pieces": [],
           "limits": []
         },
         "consulted": {
@@ -944,47 +904,7 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 2,
-                "startedSeq": 6,
-                "endedSeq": 7,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 3,
-                "startedSeq": 9,
-                "endedSeq": 10,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            }
-          ],
+          "pieces": [],
           "limits": []
         },
         "consulted": {

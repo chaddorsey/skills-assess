@@ -275,47 +275,7 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a2p1",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a2p1",
-                "run": 2,
-                "startedSeq": 7,
-                "endedSeq": 8,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a2p1",
-                "run": 3,
-                "startedSeq": 14,
-                "endedSeq": 15,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            }
-          ],
+          "pieces": [],
           "limits": []
         },
         "consulted": {
@@ -1129,47 +1089,7 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a2p1",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a2p1",
-                "run": 2,
-                "startedSeq": 7,
-                "endedSeq": 8,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a2p1",
-                "run": 3,
-                "startedSeq": 14,
-                "endedSeq": 15,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            }
-          ],
+          "pieces": [],
           "limits": []
         },
         "consulted": {

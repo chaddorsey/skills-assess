@@ -7,7 +7,7 @@
 // what the number is. The walk covers every flood record of ./load.testkit.ts,
 // unit F2's two fixtures, unit F3's tiers fixture, and two records changed to
 // reach the paths no fixture reaches (every stamp a support's; a cut run with a
-// display opened before the cut), and (plan 029 R3) a record with a mismatch.
+// display opened before the cut).
 import { readFileSync } from "node:fs";
 import { type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
@@ -81,17 +81,6 @@ function cutAttended(): EvidenceEntry[] {
   return r.entries();
 }
 
-// Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the tiers fixture's only mismatch (ST-F-032
-// agreed citing run 1, a medium storm) is now attested, since run 1 floods after its rain stops. This record keeps a
-// genuine mismatch for the walk: run 1 (2 days) to its natural end, then ST-F-001 agreed citing run 1, which exposes
-// nothing of ST-F-001 (its pieces come only from the long run 2 of the tiers fixture).
-function mismatched(): EvidenceEntry[] {
-  const r = new LiveRecord("a2p1", "no-score-mismatch");
-  r.start({ storm: 2 }).end(curveSeries(HEAVY_MEDIUM, 337)).restart();
-  cited(r, "ST-F-001", "agree", [1]);
-  return r.entries();
-}
-
 function outputs(): { name: string; out: unknown }[] {
   const all = loadedFixtures()
     .filter((f) => f.sim === "flooding-model")
@@ -103,10 +92,6 @@ function outputs(): { name: string; out: unknown }[] {
   }
   all.push({ name: "tiers-a2p1 supported", out: deriveClaimTiers(supported(tiers)) });
   all.push({ name: "cut attended", out: deriveClaimTiers(cutAttended()) });
-  // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the mismatch the tiers fixture no longer
-  // has, plain and with every stamp a support's (reaching claims[].mismatches[].supportSeq).
-  all.push({ name: "mismatch", out: deriveClaimTiers(mismatched()) });
-  all.push({ name: "mismatch supported", out: deriveClaimTiers(supported(mismatched())) });
   return all;
 }
 

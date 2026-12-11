@@ -194,47 +194,7 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 7,
-                "endedSeq": 11,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 16,
-                "endedSeq": 17,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            }
-          ],
+          "pieces": [],
           "limits": []
         },
         "consulted": {
@@ -1230,47 +1190,7 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 7,
-                "endedSeq": 11,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            },
-            {
-              "kind": "within-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 16,
-                "endedSeq": 17,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "tools": []
-            }
-          ],
+          "pieces": [],
           "limits": []
         },
         "consulted": {

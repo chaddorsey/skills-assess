@@ -97,7 +97,7 @@ describe("G1-6: the page's card (mountFloodStatement)", () => {
 describe("G1-6 on the page (mountFloodChooser with situations=1 and NO opening switch; timers faked)", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
-  it("a first run paused past the peak: 20 s later one support R-card:<pause read> for ST-F-009; ST-F-001's card refused only as not of the page", () => {
+  it("a first run paused past the peak: 20 s later one support R-card:<pause read> for ST-F-042; ST-F-001's card refused only as not of the page", () => {
     const r = new LiveRecord(PAGE, "g16-page");
     const to = (at: number) => (Date.now() < at ? vi.advanceTimersByTime(at - Date.now()) : undefined);
     const last = () => r.entries().at(-1)!.at;
@@ -112,10 +112,7 @@ describe("G1-6 on the page (mountFloodChooser with situations=1 and NO opening s
     const stop = r.entries().find((e) => e.kind === "student-event" && e.name === "SimulationStopped")!;
     const read = r.entries().find((e) => e.kind === "time-course")!;
     to(stop.at + 20_000);
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was [ST] (ST-F-042). This Long (3-day)
-    // run is flooded at its rain-stop hour 96, so ST-F-009 now has ST-F-042's C moment (hour 96), sorts first and takes
-    // the run's one card; amendment 11 is still lifted for it, which is what this case shows.
-    expect(of(r, "support").map((s) => [s.target, s.source, s.decisionKey])).toEqual([["ST-F-009", "rules", `R-card:${read.seq}`]]);
+    expect(of(r, "support").map((s) => [s.target, s.source, s.decisionKey])).toEqual([[ST, "rules", `R-card:${read.seq}`]]);
     expect(of(r, "action-rejected").map((e) => [e.action.proposal.pick.claim, e.reason.replace(/:.*/, "")])).toEqual([["ST-F-001", "pick-not-available"]]);
     chooser.dispose();
   });

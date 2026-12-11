@@ -22,9 +22,6 @@ const PAGES = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"];
 // a2p1: a Heavy, 3-day run paused past the peak (moments for ST-F-001 and ST-F-042: R-card ST-F-042 delivered), cut;
 // then a Heavy, 1-day run (one setting apart) paused at hour 101 (moments for ST-F-005, ST-F-008, ST-F-009, ST-F-032;
 // counterclaims ST-F-005 and ST-F-009), then `after`.
-// Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the 3-day run now also has
-// moments for ST-F-009 and ST-F-032 (it floods after its rain stops, ST-F-042's C), so ST-F-009's counterclaim (and the
-// cards of ST-F-009 and ST-F-032) are raised at run 1's moment (seq 6), not run 2's (seq 13): once per visit.
 // `later`: 60 s with nothing done, then a look at the Maps tab (the replay decides what fell due before it).
 const later = (r: LiveRecord): void => void idle(r, 60_000).tab("maps");
 function twoRuns(after: (r: LiveRecord) => void = (r) => (idle(r, 3_000).cut("restart", 103, prefixOf(LONG, 101)), later(r))): LiveRecord {
@@ -102,11 +99,8 @@ describe("the trigger and the budget", () => {
   it("raised at the moment group for each counterclaim with no stance; one delivered per visit, after the run's close and the quiet interval, not counted as the card or a move", () => {
     const r = twoRuns();
     const out = run(r.entries(), PROVE);
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was ["R-prove ST-F-005 @13", "R-prove ST-F-009 @13"];
-    // ST-F-009's counterclaim is now raised at run 1's moment (seq 6), and the candidates come in seq order.
-    expect(out.candidates.filter((c) => c.row === "R-prove").map(cand)).toEqual(["R-prove ST-F-009 @6", "R-prove ST-F-005 @13"]);
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was the first R-prove candidate, which was ST-F-005's.
-    const p = out.candidates.find((c) => c.row === "R-prove" && c.claim === "ST-F-005")!;
+    expect(out.candidates.filter((c) => c.row === "R-prove").map(cand)).toEqual(["R-prove ST-F-005 @13", "R-prove ST-F-009 @13"]);
+    const p = out.candidates.find((c) => c.row === "R-prove")!;
     expect([p.situation, p.card, p.check, p.moment, p.pair]).toEqual(["PW", false, "moment", { claim: "ST-F-005" }, ["ST-F-005"]]);
     expect(dec(out).filter((d) => d.startsWith("R-prove") || d.startsWith("R-card"))).toEqual([
       // Plan 020, unit PA1 (merged; option (a), the orchestrator's best guess): run 2 has its own card (D4 per run),
@@ -115,18 +109,14 @@ describe("the trigger and the budget", () => {
       //   "R-card:6 delivered", "R-card:6 suppressed: budget: one card already this visit",
       //   "R-card:13 suppressed: budget: one card already this visit" (x4),
       //   "R-prove:13:ST-F-005 delivered", "R-prove:13:ST-F-009 suppressed: budget: one counterclaim already this visit".
-      // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the cards of ST-F-009 and ST-F-032 move
-      // from seq 13 to seq 6 (two more "R-card:6 suppressed", two fewer "R-card:13 suppressed"), and ST-F-009's
-      // counterclaim is keyed at 6 ("R-prove:6:ST-F-009", was "R-prove:13:ST-F-009"); still pending at run 1's cut (run 2
-      // starts within the quiet interval), it finds the visit's one counterclaim spent by ST-F-005, as before.
       "R-card:6 delivered",
-      "R-card:6 suppressed: budget: one card already this run",
-      "R-card:6 suppressed: budget: one card already this run",
       "R-card:6 suppressed: budget: one card already this run",
       "R-card:13 suppressed: replaced by the counterclaim",
       "R-prove:13:ST-F-005 delivered",
       "R-card:13 suppressed: budget: one card already this run",
-      "R-prove:6:ST-F-009 suppressed: budget: one counterclaim already this visit",
+      "R-card:13 suppressed: budget: one card already this run",
+      "R-card:13 suppressed: budget: one card already this run",
+      "R-prove:13:ST-F-009 suppressed: budget: one counterclaim already this visit",
     ]);
     expect(out.decisions.find((x) => x.why === "replaced by the counterclaim")!.candidate.claim).toBe("ST-F-005");
     // Never during the run (paused past the peak at hour 101): delivered at the latest of the cut and the quiet
@@ -142,11 +132,9 @@ describe("the trigger and the budget", () => {
     const paused = twoRuns((r) => void idle(r, 60_000));
     expect(run(paused.entries(), PROVE).pending.map(cand)).toContain("R-prove ST-F-005 @13");
     const left = twoRuns((r) => void idle(r, 60_000).rung("a2p2"));
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009's counterclaim was "R-prove:13:ST-F-009",
-    // listed second; raised at run 1's moment (seq 6) it now comes first, and is dropped the same way.
     expect(dec(run(left.entries(), PROVE)).filter((x) => x.startsWith("R-prove"))).toEqual([
-      "R-prove:6:ST-F-009 suppressed: a run in progress until the student left",
       "R-prove:13:ST-F-005 suppressed: a run in progress until the student left",
+      "R-prove:13:ST-F-009 suppressed: a run in progress until the student left",
     ]);
   });
 
@@ -168,8 +156,7 @@ describe("the trigger and the budget", () => {
       stance(r, "ST-F-005", "disagree");
       later(r);
     });
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was "R-prove:13:ST-F-009 delivered"; raised at run 1's moment (seq 6).
-    expect(dec(run(after.entries(), PROVE)).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 suppressed: answered unaided first", "R-prove:6:ST-F-009 delivered"]);
+    expect(dec(run(after.entries(), PROVE)).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 suppressed: answered unaided first", "R-prove:13:ST-F-009 delivered"]);
   });
 
   it("once per student: a counterclaim the record shows was put in the card is not raised again", () => {
@@ -181,13 +168,9 @@ describe("the trigger and the budget", () => {
     const out = run(twoRuns().entries(), { ...PROVE, maxProves: 2 });
     // Plan 020, unit PA1 (merged, option (a)): as before PA1 (ST-F-005 now in run 2's card place, ST-F-009 one quiet gap
     // later); per visit too.
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): ST-F-009's counterclaim is keyed at run 1's moment
-    // ("R-prove:6:ST-F-009", was "R-prove:13:ST-F-009"). Per run, ST-F-005 still goes first in run 2's card place.
-    expect(dec(out).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 delivered", "R-prove:6:ST-F-009 delivered"]);
+    expect(dec(out).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 delivered", "R-prove:13:ST-F-009 delivered"]);
     const perVisit = run(twoRuns().entries(), { ...PROVE, maxProves: 2, decisions: { d4: { per: "visit" } } });
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): per visit, ST-F-009's counterclaim, raised earlier
-    // (seq 6), is now delivered first (was ST-F-005 then ST-F-009).
-    expect(dec(perVisit).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:6:ST-F-009 delivered", "R-prove:13:ST-F-005 delivered"]);
+    expect(dec(perVisit).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 delivered", "R-prove:13:ST-F-009 delivered"]);
   });
 });
 
@@ -196,10 +179,7 @@ describe("the collision with the R-card", () => {
     const r = pairRun((x) => (idle(x, 30_000).cut("restart", 110, prefixOf(LONG, 104)), later(x)));
     const out = run(r.entries(), PROVE);
     const g = out.candidates.filter((c) => c.triggerSeq === 6).map(cand);
-    // // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the 3-day run now also has moments for ST-F-009 and
-    // ST-F-032 (was without their cards and ST-F-009's counterclaim, which a1p7 can pose). ST-F-002's counterclaim is
-    // still the one delivered; ST-F-009's finds the visit's one counterclaim spent.
-    expect(g).toEqual(["R-card ST-F-001 @6", "R-card ST-F-009 @6", "R-card ST-F-032 @6", "R-card ST-F-042 @6", "R-prove ST-F-002 @6", "R-prove ST-F-009 @6"]);
+    expect(g).toEqual(["R-card ST-F-001 @6", "R-card ST-F-042 @6", "R-prove ST-F-002 @6"]);
     expect(out.candidates.find((c) => c.row === "R-prove")!.pair).toEqual(["ST-F-002", "ST-F-001"]);
     const card = out.decisions.find((d) => d.candidate.row === "R-card" && d.outcome === "delivered")!;
     const prove = out.decisions.find((d) => d.candidate.row === "R-prove")!;

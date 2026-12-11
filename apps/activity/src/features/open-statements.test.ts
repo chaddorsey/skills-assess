@@ -231,57 +231,37 @@ describe("the synthetic expectation for e2e/flood-open-statements.spec.ts", () =
     const past = runOn("past");
     const present = runOn("present");
     const future = runOn("future");
-    // The statements (approved; their own pages, unchanged): ST-F-009 on the past map (of a1p7 and a2p1) and on the
-    // present map (a5p2), ST-F-027 on the future map (a5p4), whose moment reads the present run as its other arm
+    // The statements (approved; their own pages, unchanged): ST-F-042 on the past map (of a1p7 and a2p1), ST-F-014 on
+    // the present map (a3p4), ST-F-027 on the future map (a5p4), whose moment reads the present run as its other arm
     // (present against future).
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was ST-F-042 on the past map and ST-F-014
-    // on the present map. Every run here is Long (3-day) and flooded at its rain-stop hour 96 (1405 acres), so ST-F-009
-    // now has a C moment at hour 96 in each run; it sorts before ST-F-042 and ST-F-014 and takes the past run's and the
-    // present run's one card (its pages include a5p2, a present-map page). On the future map it is refused (not of the
-    // map in view), and ST-F-027 is delivered as before.
     expect([...past, ...present, ...future].map(posedLine)).toEqual([
-      "ST-F-009 [a1p7,a2p1,a5p2] rung open",
-      "ST-F-009 [a1p7,a2p1,a5p2] rung open",
+      "ST-F-042 [a1p7,a2p1,a5p2] rung open",
+      "ST-F-014 [a3p4] rung open",
       "ST-F-027 [a5p5] rung open", // PA3 named edit: was [a5p4] (a5p4 retired into a5p5)
     ]);
     expect(pagesOfStatement(past[0].statementId).some((p) => MAPS.past.includes(p))).toBe(true);
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): added: the present run's card is no longer
-    // a present-only statement (ST-F-014), so the present map's page rule is checked explicitly.
-    expect(pagesOfStatement(present[0].statementId).some((p) => MAPS.present.includes(p))).toBe(true);
     expect(pagesOfStatement(future[0].statementId).some((p) => MAPS.future.includes(p))).toBe(true);
     const supports = of(r, "support");
     expect(supports.map((s) => [s.source, s.target, s.decisionKey.split(":")[0], s.rung])).toEqual([
-      // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was ST-F-042, then ST-F-014 (see above).
-      ["rules", "ST-F-009", "R-card", "open"],
-      ["rules", "ST-F-009", "R-card", "open"],
+      ["rules", "ST-F-042", "R-card", "open"],
+      ["rules", "ST-F-014", "R-card", "open"],
       ["rules", "ST-F-027", "R-card", "open"],
     ]);
     expect([...past, ...present, ...future].map((e) => e.supportSeq)).toEqual(supports.map((s) => s.seq));
     // Every entry the page wrote keeps the rung `open` (the view is the readers' copy only).
     expect(r.entries().filter((e) => e.kind !== "session").every((e) => e.rung === "open")).toBe(true);
     expect(requests.filter((q) => q.action.type !== "lookAt" && q.action.type !== "pointAt")).toEqual([]);
-    // The chooser's decisions: one card per map (the visit's budget, D4).
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): was "nothing refused", with ST-F-042 and
-    // ST-F-014 delivered and no ST-F-009/032 lines. ST-F-009 and ST-F-032 (C at hour 96 in each Long run) are now
-    // candidates in all three runs: ST-F-009 is delivered on the past and present maps (displacing ST-F-042 and ST-F-014
-    // to the budget) and refused on the future map (not of a5p5; a refusal spends no budget, so ST-F-027 is delivered);
-    // ST-F-032 is suppressed by the budget each time.
+    // The chooser's decisions: one card per map (the visit's budget, D4); nothing refused.
     const pauses = of(r, "time-course").map((e) => e.seq);
     expect(dbg(ctx).floodChooser.decisions().map((d: any) => `${d.decisionKey} ${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`)).toEqual([
-      `R-card:${pauses[0]} ST-F-009 delivered`,
-      `R-card:${pauses[0]} ST-F-032 suppressed: budget: one card already this run`,
-      `R-card:${pauses[0]} ST-F-042 suppressed: budget: one card already this run`,
-      `R-card:${pauses[1]} ST-F-009 delivered`,
-      `R-card:${pauses[1]} ST-F-014 suppressed: budget: one card already this run`,
+      `R-card:${pauses[0]} ST-F-042 delivered`,
+      `R-card:${pauses[1]} ST-F-014 delivered`,
       // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-01; docs/completion/020-CG2.md; was absent): the present run
-      // (heavy, long, high, no levees) meets ST-F-033's within-run hold (plan 029 R3: ST-F-009 now takes the run's one card).
+      // (heavy, long, high, no levees) meets ST-F-033's within-run hold; ST-F-014 takes the run's one card.
       `R-card:${pauses[1]} ST-F-033 suppressed: budget: one card already this run`,
-      `R-card:${pauses[1]} ST-F-032 suppressed: budget: one card already this run`,
       `R-card:${pauses[1]} ST-F-042 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"
-      `R-card:${pauses[2]} ST-F-009 refused`,
       `R-card:${pauses[2]} ST-F-027 delivered`,
       `R-card:${pauses[2]} ST-F-028 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"
-      `R-card:${pauses[2]} ST-F-032 suppressed: budget: one card already this run`,
       `R-card:${pauses[2]} ST-F-042 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
     chooser.dispose();

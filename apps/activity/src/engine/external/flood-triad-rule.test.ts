@@ -55,10 +55,7 @@ describe("T1 (a): a triad in place of the card", () => {
     r.tab("graph");
     r.start({ storm: 3 }).pause(101, LONG);
     const out = run(r.entries(), ALL);
-    // Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): the Long run's pause read (hour 101) is
-    // flooded after the rain stopped at 96, so ST-F-009 and ST-F-032 have moments here too; at P1 ST-F-032 keeps its card
-    // (no R-triad TR-F-05).
-    expect(out.candidates.map(cand)).toEqual(["R-first-run - @3", "R-card ST-F-001 @6", "R-card ST-F-009 @6", "R-card ST-F-032 @6", "R-card ST-F-042 @6"]);
+    expect(out.candidates.map(cand)).toEqual(["R-first-run - @3", "R-card ST-F-001 @6", "R-card ST-F-042 @6"]);
   });
 
   it("once per student: a record that already shows TR-F-05 put up (an action-dispatched showSigns with its three signs) gives the card", () => {

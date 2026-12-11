@@ -232,101 +232,10 @@
             "kind": "within-run",
             "via": null,
             "run": {
-              "page": "a3p4",
-              "run": 1,
-              "startedSeq": 5,
-              "endedSeq": 6,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 2,
-              "startedSeq": 10,
-              "endedSeq": 11,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 1,
-              "startedSeq": 16,
-              "endedSeq": 17,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 2,
-              "startedSeq": 21,
-              "endedSeq": 22,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
               "page": "a5p4",
               "run": 3,
               "startedSeq": 24,
               "endedSeq": 25,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 1,
-              "startedSeq": 32,
-              "endedSeq": 33,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
               "assistance": "unaided",
               "supportSeq": null
             },
@@ -1634,101 +1543,10 @@
             "kind": "within-run",
             "via": null,
             "run": {
-              "page": "a3p4",
-              "run": 1,
-              "startedSeq": 5,
-              "endedSeq": 6,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 2,
-              "startedSeq": 10,
-              "endedSeq": 11,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 1,
-              "startedSeq": 16,
-              "endedSeq": 17,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 2,
-              "startedSeq": 21,
-              "endedSeq": 22,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
               "page": "a5p4",
               "run": 3,
               "startedSeq": 24,
               "endedSeq": 25,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 1,
-              "startedSeq": 32,
-              "endedSeq": 33,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "tools": []
-          },
-          {
-            "kind": "within-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
               "assistance": "unaided",
               "supportSeq": null
             },

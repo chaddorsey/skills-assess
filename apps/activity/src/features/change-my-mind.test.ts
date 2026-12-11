@@ -40,16 +40,11 @@ const LONG = curveSeries(HEAVY_LONG, 337);
 
 // a2p1: run 1 Heavy / 3-day, run 2 Heavy / 1-day, each to its natural end and saved (engine/external/cmm-responder.test.ts
 // reads them: for ST-F-009 run 2 shows evidence against the claim, run 1 does not).
-// Plan 029 R3 (the owner's R2-Q1: ST-F-009/032's short-storm hold lifted): with the hold gone, run 1's LONG series
-// (flooded after its rain stopped) would show ST-F-009 too, and the session's "a run that does not show" path would not
-// be exercised. Run 1 now ends with a series that never floods (DRY: no flooded area at any hour), so it still has no
-// moment for ST-F-009 or ST-F-032; its set-up is unchanged. Run 2 keeps LONG.
-const DRY = curveSeries({ ...HEAVY_LONG, peak: 0 }, 337);
 function twoSavedRuns(): { r: LiveRecord; items: string[] } {
   const r = new LiveRecord(PAGE, "cm1");
   const items: string[] = [];
   for (const storm of [3, 1]) {
-    r.start({ rain: "heavy", storm }).end(storm === 3 ? DRY : LONG).restart();
+    r.start({ rain: "heavy", storm }).end(LONG).restart();
     const start = r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").at(-1)!;
     const id = itemOf(r.entries(), start.seq, null)!;
     const s = r.record.append({ kind: "saved", ...id, pieces: ["picture"], reproducible: false, reason: NOT_REPRODUCIBLE_BEFORE_REPLAY }) as SavedEntry;
