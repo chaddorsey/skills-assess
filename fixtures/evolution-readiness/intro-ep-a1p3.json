@@ -4,23 +4,23 @@
  "entries": [
   {
    "seq": 1,
-   "at": 1797014084634,
+   "at": 1797014978312,
    "rung": null,
    "kind": "session",
-   "sessionId": "60a98907-c4b5-4656-8026-8746e8f49bcb",
+   "sessionId": "c00a8536-5e8f-426f-8b41-319598d35a5a",
    "persisted": true,
    "sim": "evolution-readiness"
   },
   {
    "seq": 2,
-   "at": 1797014084634,
+   "at": 1797014978313,
    "rung": "a1p3",
    "kind": "rung",
    "enteredRung": "a1p3"
   },
   {
    "seq": 3,
-   "at": 1797014084668,
+   "at": 1797014978347,
    "rung": "a1p3",
    "kind": "context",
    "deckId": "er-a1",
@@ -30,7 +30,7 @@
   },
   {
    "seq": 4,
-   "at": 1797014084764,
+   "at": 1797014978436,
    "rung": "a1p3",
    "kind": "question-set",
    "source": "activity",
@@ -39,24 +39,13 @@
   },
   {
    "seq": 5,
-   "at": 1797014085110,
-   "rung": "a1p3",
-   "kind": "context",
-   "deckId": "er-a1",
-   "phase": "dismissed",
-   "shownSeq": 3,
-   "reached": 1,
-   "of": 4
-  },
-  {
-   "seq": 6,
-   "at": 1797014085170,
+   "at": 1797014978658,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelLoaded",
    "data": {
     "model": "five-sunlight-one-plant",
-    "seed": 777593523,
+    "seed": 3437227712,
     "build": "er/867018e+5+022-ER2",
     "tick": 0,
     "phase": "setup"
@@ -67,8 +56,19 @@
    "supportSeq": null
   },
   {
+   "seq": 6,
+   "at": 1797014978713,
+   "rung": "a1p3",
+   "kind": "context",
+   "deckId": "er-a1",
+   "phase": "dismissed",
+   "shownSeq": 3,
+   "reached": 1,
+   "of": 4
+  },
+  {
    "seq": 7,
-   "at": 1797014085224,
+   "at": 1797014978810,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -86,7 +86,7 @@
   },
   {
    "seq": 8,
-   "at": 1797014085274,
+   "at": 1797014978844,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelStarted",
@@ -104,7 +104,7 @@
          "1": 1
         },
         "root size": {
-         "7": 1
+         "2": 1
         },
         "has flowers": {
          "false": 1
@@ -141,12 +141,106 @@
   },
   {
    "seq": 9,
-   "at": 1797014086440,
+   "at": 1797014979994,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelStopped",
    "data": {
     "by": "student",
+    "state": {
+     "model": "five-sunlight-one-plant",
+     "date": 20,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "2": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 20,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 10,
+   "at": 1797014999996,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "play"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1797014999997,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "play"
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797014999998,
+   "rung": "a1p3",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "play"
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1797015000176,
+   "rung": "a1p3",
+   "kind": "student-event",
+   "name": "ModelReset",
+   "data": {
     "state": {
      "model": "five-sunlight-one-plant",
      "date": 21,
@@ -160,7 +254,7 @@
          "1": 1
         },
         "root size": {
-         "7": 1
+         "2": 1
         },
         "has flowers": {
          "false": 1
@@ -188,100 +282,6 @@
      }
     },
     "tick": 21,
-    "phase": "running"
-   },
-   "actor": "student",
-   "causeSeq": null,
-   "assistance": "unaided",
-   "supportSeq": null
-  },
-  {
-   "seq": 10,
-   "at": 1797014106441,
-   "rung": "a1p3",
-   "kind": "action-dispatched",
-   "source": "rules",
-   "action": {
-    "type": "lookAt",
-    "target": {
-     "kind": "anchor",
-     "id": "play"
-    }
-   }
-  },
-  {
-   "seq": 11,
-   "at": 1797014106442,
-   "rung": "a1p3",
-   "kind": "action-dispatched",
-   "source": "rules",
-   "action": {
-    "type": "pointAt",
-    "target": {
-     "kind": "anchor",
-     "id": "play"
-    }
-   }
-  },
-  {
-   "seq": 12,
-   "at": 1797014106443,
-   "rung": "a1p3",
-   "kind": "action-dispatched",
-   "source": "rules",
-   "action": {
-    "type": "pulse",
-    "anchor": "play"
-   }
-  },
-  {
-   "seq": 13,
-   "at": 1797014106622,
-   "rung": "a1p3",
-   "kind": "student-event",
-   "name": "ModelReset",
-   "data": {
-    "state": {
-     "model": "five-sunlight-one-plant",
-     "date": 22,
-     "season": "spring",
-     "running": false,
-     "counts": {
-      "varied plants": {
-       "total": 1,
-       "by": {
-        "size": {
-         "1": 1
-        },
-        "root size": {
-         "7": 1
-        },
-        "has flowers": {
-         "false": 1
-        },
-        "health band": {
-         "high": 1
-        }
-       }
-      }
-     },
-     "settings": {},
-     "places": {
-      "by": "sunlight",
-      "kind": "size",
-      "cells": [
-       {
-        "place": 10,
-        "kind": "1",
-        "total": 1,
-        "flowers": 0,
-        "mature": 0,
-        "healthy": 1
-       }
-      ]
-     }
-    },
-    "tick": 22,
     "phase": "paused"
    },
    "actor": "student",
@@ -291,7 +291,7 @@
   },
   {
    "seq": 14,
-   "at": 1797014106623,
+   "at": 1797015000177,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -305,7 +305,7 @@
   },
   {
    "seq": 15,
-   "at": 1797014106629,
+   "at": 1797015000183,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -319,7 +319,7 @@
   },
   {
    "seq": 16,
-   "at": 1797014106656,
+   "at": 1797015000208,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -337,7 +337,7 @@
   },
   {
    "seq": 17,
-   "at": 1797014106656,
+   "at": 1797015000208,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -355,7 +355,7 @@
   },
   {
    "seq": 18,
-   "at": 1797014106656,
+   "at": 1797015000209,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -373,7 +373,7 @@
   },
   {
    "seq": 19,
-   "at": 1797014106705,
+   "at": 1797015000258,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -391,7 +391,7 @@
   },
   {
    "seq": 20,
-   "at": 1797014106705,
+   "at": 1797015000258,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -409,7 +409,7 @@
   },
   {
    "seq": 21,
-   "at": 1797014106722,
+   "at": 1797015000259,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -427,7 +427,7 @@
   },
   {
    "seq": 22,
-   "at": 1797014106756,
+   "at": 1797015000309,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelStarted",
@@ -445,11 +445,11 @@
          "1": 6
         },
         "root size": {
-         "1": 1,
-         "2": 1,
-         "3": 1,
-         "7": 2,
-         "9": 1
+         "4": 2,
+         "5": 1,
+         "6": 1,
+         "8": 1,
+         "10": 1
         },
         "has flowers": {
          "false": 6
@@ -502,7 +502,7 @@
   },
   {
    "seq": 23,
-   "at": 1797014109244,
+   "at": 1797015002799,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "MessageShown",
@@ -518,7 +518,7 @@
   },
   {
    "seq": 24,
-   "at": 1797014112604,
+   "at": 1797015006143,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -532,7 +532,7 @@
   },
   {
    "seq": 25,
-   "at": 1797014112604,
+   "at": 1797015006144,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -542,12 +542,12 @@
   },
   {
    "seq": 26,
-   "at": 1797014114755,
+   "at": 1797015008325,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "MessageClosed",
    "data": {
-    "tick": 143,
+    "tick": 144,
     "phase": "running"
    },
    "actor": "student",
@@ -557,7 +557,7 @@
   },
   {
    "seq": 27,
-   "at": 1797014114787,
+   "at": 1797015008358,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelStopped",
@@ -576,10 +576,10 @@
          "1": 4
         },
         "root size": {
-         "1": 1,
-         "2": 1,
-         "3": 1,
-         "7": 1
+         "4": 1,
+         "6": 1,
+         "8": 1,
+         "10": 1
         },
         "has flowers": {
          "true": 2,
@@ -626,7 +626,7 @@
   },
   {
    "seq": 28,
-   "at": 1797014118046,
+   "at": 1797015011601,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -636,7 +636,7 @@
   },
   {
    "seq": 29,
-   "at": 1797014118571,
+   "at": 1797015012108,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -646,7 +646,7 @@
   },
   {
    "seq": 30,
-   "at": 1797014134788,
+   "at": 1797015028360,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -660,7 +660,7 @@
   },
   {
    "seq": 31,
-   "at": 1797014134789,
+   "at": 1797015028360,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -674,7 +674,7 @@
   },
   {
    "seq": 32,
-   "at": 1797014134789,
+   "at": 1797015028361,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -685,12 +685,12 @@
   },
   {
    "seq": 33,
-   "at": 1797014136461,
+   "at": 1797015030048,
    "rung": "a1p3",
    "kind": "saved",
-   "item": "run:60a98907-c4b5-4656-8026-8746e8f49bcb:22",
+   "item": "run:c00a8536-5e8f-426f-8b41-319598d35a5a:22",
    "itemKind": "run",
-   "sessionId": "60a98907-c4b5-4656-8026-8746e8f49bcb",
+   "sessionId": "c00a8536-5e8f-426f-8b41-319598d35a5a",
    "startedSeq": 22,
    "pausedSeq": null,
    "page": "a1p3",
@@ -705,7 +705,7 @@
   },
   {
    "seq": 34,
-   "at": 1797014136466,
+   "at": 1797015030052,
    "rung": "a1p3",
    "kind": "support",
    "intent": "compare",
@@ -713,11 +713,11 @@
    "ladderRung": 6,
    "source": "rules",
    "presenter": "sibling",
-   "decisionKey": "intro:IE-1:run:60a98907-c4b5-4656-8026-8746e8f49bcb:22"
+   "decisionKey": "intro:IE-1:run:c00a8536-5e8f-426f-8b41-319598d35a5a:22"
   },
   {
    "seq": 35,
-   "at": 1797014136466,
+   "at": 1797015030053,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -732,7 +732,7 @@
   },
   {
    "seq": 36,
-   "at": 1797014141748,
+   "at": 1797015035342,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -761,7 +761,7 @@
   },
   {
    "seq": 37,
-   "at": 1797014145194,
+   "at": 1797015038787,
    "rung": "a1p3",
    "kind": "sign-pick",
    "actor": "student",
@@ -775,7 +775,7 @@
   },
   {
    "seq": 38,
-   "at": 1797014145195,
+   "at": 1797015038787,
    "rung": "a1p3",
    "kind": "statement",
    "statementId": "ST-E-001",
@@ -788,7 +788,7 @@
   },
   {
    "seq": 39,
-   "at": 1797014145196,
+   "at": 1797015038788,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -802,7 +802,7 @@
   },
   {
    "seq": 40,
-   "at": 1797014145256,
+   "at": 1797015038876,
    "rung": "a1p3",
    "kind": "statement",
    "statementId": "ST-E-001",
@@ -821,7 +821,7 @@
   },
   {
    "seq": 41,
-   "at": 1797014145256,
+   "at": 1797015038876,
    "rung": "a1p3",
    "kind": "uptake",
    "supportSeq": 34,
@@ -829,7 +829,7 @@
   },
   {
    "seq": 42,
-   "at": 1797014146391,
+   "at": 1797015039962,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -839,7 +839,7 @@
   },
   {
    "seq": 43,
-   "at": 1797014146412,
+   "at": 1797015039985,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -849,7 +849,7 @@
   },
   {
    "seq": 44,
-   "at": 1797014146904,
+   "at": 1797015040524,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelReset",
@@ -867,10 +867,10 @@
          "1": 4
         },
         "root size": {
-         "1": 1,
-         "2": 1,
-         "3": 1,
-         "7": 1
+         "4": 1,
+         "6": 1,
+         "8": 1,
+         "10": 1
         },
         "has flowers": {
          "true": 2,
@@ -917,7 +917,7 @@
   },
   {
    "seq": 45,
-   "at": 1797014146937,
+   "at": 1797015040557,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "OrganismsAdded",
@@ -935,7 +935,7 @@
   },
   {
    "seq": 46,
-   "at": 1797014146987,
+   "at": 1797015040607,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelStarted",
@@ -953,7 +953,7 @@
          "1": 1
         },
         "root size": {
-         "2": 1
+         "10": 1
         },
         "has flowers": {
          "false": 1
@@ -990,7 +990,7 @@
   },
   {
    "seq": 47,
-   "at": 1797014146988,
+   "at": 1797015040608,
    "rung": "a1p3",
    "kind": "action-dispatched",
    "source": "rules",
@@ -1005,7 +1005,7 @@
   },
   {
    "seq": 48,
-   "at": 1797014147654,
+   "at": 1797015041274,
    "rung": "a1p3",
    "kind": "student-event",
    "name": "ModelStopped",
@@ -1013,7 +1013,7 @@
     "by": "student",
     "state": {
      "model": "five-sunlight-one-plant",
-     "date": 11,
+     "date": 12,
      "season": "spring",
      "running": false,
      "counts": {
@@ -1024,7 +1024,7 @@
          "1": 1
         },
         "root size": {
-         "2": 1
+         "10": 1
         },
         "has flowers": {
          "false": 1
@@ -1051,7 +1051,7 @@
       ]
      }
     },
-    "tick": 11,
+    "tick": 12,
     "phase": "running"
    },
    "actor": "student",
