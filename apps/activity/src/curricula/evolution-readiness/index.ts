@@ -16,10 +16,12 @@
 //    wording rows).
 //  - EC5: `claims` (the PROPOSED claims map and paths, reading "er-fold").
 //  - EC6: `triads` (EVO_TRIADS) and `statements.signWordings` (EVO_SIGN_WORDINGS). No
-//    engine, opening, resources, ladder, `openPages` (D7) or companions (plan 023 section 4).
+//    engine, opening, resources (until plan 028 unit RC, below), ladder, `openPages` (D7) or companions (plan 023 section 4).
 //  - Plan 028, unit OP (docs/completion/028-OP.md; was "No ... opening" above): `opening` (contracts EVO_OPENING, page
 //    a1p1). Its captions and questions are the owner's, approved 2026-12-10, so `opening` is NOT in `drafts`; it shows,
 //    as wildfire's and flood's do, only with the page switch opening=modal|beside.
+//  - Plan 028, unit RC: `resources` (./resources.ts, K8): the PROPOSED resource cards and "About this model" note, cut
+//    from the real Concord reading pages (docs/completion/028-RC.md); in `drafts`, every row a draft.
 //  - EC9: `situations` (./situations.ts: flood's parameters and the row R-er-card, read by
 //    engine/external/er-situations-reader.ts); the claims member's `affordances`, `claimAffordances` (contracts
 //    claim-affordances-evo.ts, generated from authored/affordances-evo.json) and `ruleMoves` (./situations.ts
@@ -66,12 +68,14 @@ import {
 } from "@hazbot/contracts";
 import { ER_CONTEXT } from "./context";
 import { ER_GLOSSES } from "./glosses";
+import { ER_RESOURCES } from "./resources";
 import { ER_RULE_MOVES, ER_SCAFFOLD_DEFAULTS, ER_SITUATION_ROWS } from "./situations";
 
 export const ER_CURRICULUM_ID = "evolution-readiness-000";
 
 // Plan 023 D3: the content members, every one PROPOSED.
-export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context"];
+// Plan 028, unit RC (was: the list ending at "context"): "resources", the resource cards this unit drafts.
+export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
 
 // Plan 023, unit EC9, best guess BG39, REMOVED by plan 028 unit QK (the owner's DEC-bg39 yes, 2026-12-10;
 // docs/completion/028-QK.md). EC9 keyed the questions member `a101` … `a104` because evidence/question.ts then accepted
@@ -154,6 +158,9 @@ export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: Er
   ...(ER_QUESTIONS_SHOWN ? { questions: ER_QUESTIONS_MEMBER } : {}),
   // K17 (EC8): the context slides (./context.ts, generated): one deck per investigation and one for the open pages.
   context: ER_CONTEXT,
+  // K8 (plan 028, unit RC; was absent): the resource cards and the "About this model" note (./resources.ts), PROPOSED
+  // (in `drafts`), read by features/resources.ts behind resources=1; every row a draft, so nothing shows without drafts=1.
+  resources: ER_RESOURCES,
   // K10 (EC9, decision D5): the situations table, PROPOSED (in `drafts`): flood's parameters and the row R-er-card,
   // read by engine/external/er-situations-reader.ts (registered in engine/external/situation-readers.ts).
   situations: { defaults: ER_SCAFFOLD_DEFAULTS, rows: ER_SITUATION_ROWS },

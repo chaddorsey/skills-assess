@@ -443,6 +443,15 @@ export const afterOPEvolutionReadiness: Capabilities = {
   opening: ON,
 };
 
+// Plan 028, unit RC (named chain link; docs/completion/028-RC.md): the curriculum gains its resources member (K8,
+// curricula/evolution-readiness/resources.ts, PROPOSED: in `drafts`, every row a draft), whose triggers read no facts
+// (run ends and Wonders only), so `resources`, which was no("curriculum.resources"), is ON. Everything else is OP's.
+// Plan 028, unit INT2 (merge order OP then RC; RC's branch spread `afterRP6EvolutionReadiness`, which had no OP link).
+export const afterRCEvolutionReadiness: Capabilities = {
+  ...afterOPEvolutionReadiness,
+  resources: ON,
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -485,20 +494,24 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
   // Plan 023, unit EC9 (named row; was `afterER2EvolutionReadiness` in both lines): `afterEC9EvolutionReadiness`.
   // Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness` in both lines): `afterRP6EvolutionReadiness`.
   // Plan 028, unit OP (named edit; was `afterRP6EvolutionReadiness` in both lines): `afterOPEvolutionReadiness`.
+  // Plan 028, unit RC (named edit; was `afterOPEvolutionReadiness` in both lines after INT2's merge): `afterRCEvolutionReadiness`.
   it("pins today's statuses for evolution-readiness", () => {
-    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterOPEvolutionReadiness]);
-    expect(Object.keys(afterOPEvolutionReadiness)).toEqual([...FEATURES]);
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterRCEvolutionReadiness]);
+    expect(Object.keys(afterRCEvolutionReadiness)).toEqual([...FEATURES]);
   });
   // Plan 023, unit EC9: the row pinned feature by feature (the "Done when" line: each feature on, or off with its
   // missing list). Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness[f]` and the title "evolution-readiness
   // after EC9, row by row"): `afterRP6EvolutionReadiness[f]`; and saved-runs is available (RP6's "Done when").
   // Plan 028, unit OP (named edit; was `afterRP6EvolutionReadiness[f]` and the title "evolution-readiness after RP6, row
   // by row"): `afterOPEvolutionReadiness[f]`; and the opening is available (OP's wiring).
-  it("evolution-readiness after OP, row by row", () => {
+  // Plan 028, unit RC (named edit; was `afterOPEvolutionReadiness[f]` after INT2's merge): `afterRCEvolutionReadiness[f]`;
+  // and resources is available (the resources member, PROPOSED).
+  it("evolution-readiness after OP and RC, row by row", () => {
     const now = capabilitiesOf(SIMS["evolution-readiness"]!);
-    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterOPEvolutionReadiness[f]]);
+    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterRCEvolutionReadiness[f]]);
     expect(now["saved-runs"]).toEqual(ON);
     expect(now.opening).toEqual(ON);
+    expect(now.resources).toEqual(ON);
   });
 
   it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {

@@ -1,0 +1,242 @@
+{
+ "_about": "Plan 028, unit RC (docs/completion/028-RC.md): twelve vocabulary glosses for Evolution Readiness, PROPOSED (nothing approved), each a close paraphrase of the real page that first teaches the word, at the grade-4 reading bar (25 words, 118 characters). Not read by scripts/pedagogy-glosses.mjs: that generator's evo word list is fixed to the eight words kept out of our text, and a gloss there must be anchored to a page row that uses the word (docs/completion/028-RC.md says what wiring needs). DEC-bg8: no gloss says one plant or animal evolves or adapts; \"adaptation\" is a trait of a kind. Pages are named by the NEW ids (the real page numbers, a<activity>p<page>, plan 028); old ids a1p2 and a4p2 are dropped, and the new a3p2 (three-sunlight) and a10p9 (super-model-foxes-open) are added. Code and stores on branch er-cards still use the old ids; a rename script converts them later.",
+ "status": "PROPOSED",
+ "page_ids": "new",
+ "glosses": [
+  {
+   "id": "GL-E-inherited-trait",
+   "word": "inherited trait",
+   "text": "Inherited trait: a feature, like leaf size, that is passed down from a parent to its young.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P4 \"Mystery plant leaves\", text",
+   "real": "Leaf size is a trait that is passed from a parent to its offspring. Traits that are passed down from parent to offspring are called inherited traits.",
+   "taught_on_real_pages": [
+    "A2P4",
+    "A8P2 (\"Inherited traits are the features of animals that are passed down from parents to children.\")"
+   ],
+   "first_on_our_pages": [
+    "a2p2"
+   ]
+  },
+  {
+   "id": "GL-E-variation",
+   "word": "variation",
+   "text": "Variation: the differences between living things of one kind, like young that do not look just like their parents.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P6 \"Variations: Lettuce plants\", text",
+   "real": "In the real world, plant offspring are not much different from puppies -- the offspring don't always look the same as their parents. These differences are called variations.",
+   "taught_on_real_pages": [
+    "A2P5",
+    "A2P6",
+    "A2P7",
+    "A3P1",
+    "A7P2",
+    "A7P4"
+   ],
+   "first_on_our_pages": [
+    "a2p7"
+   ]
+  },
+  {
+   "id": "GL-E-adaptation",
+   "word": "adaptation",
+   "text": "Adaptation: a trait that a kind of plant or animal has that helps it live in its place, like the spines of a cactus.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P3 \"Adaptations: Other plants\" and A9P3 \"Predators and prey\", text",
+   "real": "Most prey animals have adaptations that help protect them from predators.",
+   "also": {
+    "source": "docs/inputs/teacher/evolution-readiness/gdoc-1YXx0Xdun7aQP4YMc5xRMRj2h-lO7PgleFdpUo5Mlu5U.txt",
+    "locator": "Lesson plan \"Changes in the Environment\", 2. Introduce the activity (Engage)",
+    "real": "Be sure to note that individual plants do not change (or adapt) to better “fit” the environment and they do not pass on any acquired traits."
+   },
+   "taught_on_real_pages": [
+    "A1P1",
+    "A3P3",
+    "A3P4",
+    "A3P6",
+    "A5P3",
+    "A9P3",
+    "A9P5"
+   ],
+   "first_on_our_pages": [
+    "a3p5",
+    "a5p2",
+    "a9p4"
+   ]
+  },
+  {
+   "id": "GL-E-ecosystem",
+   "word": "ecosystem",
+   "text": "Ecosystem: a place where plants and animals live together, with nonliving parts like sun, rain and water.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P1 \"Introduction: What is an ecosystem?\" and A7P1 \"Introduction\", text",
+   "real": "An ecosystem is a place where plants and animals live together in the same environment.",
+   "taught_on_real_pages": [
+    "A6P1",
+    "A6P7",
+    "A7P1",
+    "A9P2"
+   ],
+   "first_on_our_pages": [
+    "a6p2"
+   ]
+  },
+  {
+   "id": "GL-E-competition",
+   "word": "competition",
+   "text": "Competition: when living things need the same food and there is not enough for all of them.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4 \"Competition for resources\" and A6P5 \"Limited resources\", text",
+   "real": "Although you didn't see any rabbits fighting, they did have to compete for the same plants. When there is a limited number of plants for the rabbits to eat, not all rabbits will survive.",
+   "also": {
+    "source": "docs/inputs/teacher/evolution-readiness/gdoc-1bgHNZxtd2t1MxDkWEY6tt2a8Lx_6l3k_XwKf2c22PFM.txt",
+    "locator": "Lesson plan \"A Virtual Ecosystem\", 4. Discuss the activity, \"Competition for resources\"",
+    "real": "Competition for resources between the same species (like the rabbit population in the model on page 4 of the activity) is called intra-species competition."
+   },
+   "taught_on_real_pages": [
+    "A6P3",
+    "A6P4",
+    "A6P5",
+    "A6P6",
+    "A6P7"
+   ],
+   "first_on_our_pages": [
+    "a6p4"
+   ]
+  },
+  {
+   "id": "GL-E-producer",
+   "word": "producer",
+   "text": "Producer: a living thing, like grass, that makes its own food using energy from the sun.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P2 \"Grassland Ecosystem\", text",
+   "real": "In the Virtual Ecosystem, grass is the producer, which means it makes its own food by using energy from the sun.",
+   "taught_on_real_pages": [
+    "A9P2",
+    "A10P3"
+   ],
+   "first_on_our_pages": [
+    "a9p4"
+   ]
+  },
+  {
+   "id": "GL-E-consumer",
+   "word": "consumer",
+   "text": "Consumer: an animal, like a rabbit or a hawk, that eats other living things for energy.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P2 \"Grassland Ecosystem\", text",
+   "real": "Animals are called consumers because they consume or eat other things for energy.",
+   "taught_on_real_pages": [
+    "A9P2"
+   ],
+   "first_on_our_pages": [
+    "a9p4"
+   ]
+  },
+  {
+   "id": "GL-E-camouflage",
+   "word": "camouflage",
+   "text": "Camouflage: fur or skin that helps an animal blend in with its place, like a white rabbit on snow.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P3 \"Predators and prey\", text",
+   "real": "When animals have fur or skin that helps them blend in with their environment, that is called camouflage or protective coloration.",
+   "taught_on_real_pages": [
+    "A9P3",
+    "A9P5"
+   ],
+   "first_on_our_pages": [
+    "a9p4"
+   ]
+  },
+  {
+   "id": "GL-E-natural-selection",
+   "word": "natural selection",
+   "text": "Natural selection: living things with a helpful trait live through a change and have more young, so the trait spreads.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P5 \"Who Survived?\", text (also A8P3)",
+   "real": "When one type of rabbit has a trait that makes it able to survive an environmental change better than others in a population, that is an advantage. The rabbits with an advantage will live and be able to have more babies. That is natural selection.",
+   "taught_on_real_pages": [
+    "A8P3",
+    "A8P5",
+    "A8P8"
+   ],
+   "first_on_our_pages": [
+    "a8p4"
+   ]
+  },
+  {
+   "id": "GL-E-common-ancestor",
+   "word": "common ancestor",
+   "text": "Common ancestor: an older kind of living thing that two newer kinds both came from.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P7 \"Common ancestors: Mystery Plants\" and A4P8, text",
+   "real": "The medium leaf plant went extinct, but it is the common ancestor of the two new plants.",
+   "taught_on_real_pages": [
+    "A4P7",
+    "A4P8"
+   ],
+   "first_on_our_pages": [
+    "a4p3"
+   ]
+  },
+  {
+   "id": "GL-E-extinction",
+   "word": "extinction",
+   "text": "Extinction: when a kind of plant or animal dies out, so that none of that kind is left.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P1 \"Introduction: Changing environments\", text",
+   "real": "Sometimes a species will die out, or go extinct, when the environment changes too rapidly.",
+   "taught_on_real_pages": [
+    "A4P1",
+    "A4P4",
+    "A4P5",
+    "A4P7",
+    "A4P9"
+   ],
+   "first_on_our_pages": [
+    "a4p3"
+   ]
+  },
+  {
+   "id": "GL-E-hypothesis",
+   "word": "hypothesis",
+   "text": "Hypothesis: a guess about how the world works, which you can test.",
+   "status": "draft",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P1 \"Introduction\", text (also A10P3, A10P4, A10P7)",
+   "real": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
+   "taught_on_real_pages": [
+    "A10P1",
+    "A10P3",
+    "A10P4",
+    "A10P7"
+   ],
+   "first_on_our_pages": [
+    "a10p5"
+   ]
+  }
+ ]
+}

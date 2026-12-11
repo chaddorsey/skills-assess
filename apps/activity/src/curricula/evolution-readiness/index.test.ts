@@ -37,7 +37,8 @@ const SECTION_2_1: Readonly<Record<string, readonly [string, string]>> = {
 };
 const PAGE_ORDER = ["a1p1", "a1p2", "a1p3", "a2p1", "a2p2", "a3p1", "a3p2", "a4p1", "a4p2", "a5p1", "a5p2", "a6p1", "a6p2", "a7p1", "a7p2", "a8p1", "a8p2", "a9p1", "a9p2"];
 // Plan 023 D3: the content members, every one PROPOSED.
-const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context"];
+// Plan 028, unit RC (named edit; was the list ending at "context"): and "resources", the PROPOSED resource cards.
+const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context", "resources"];
 
 describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROVISIONAL", () => {
   it("has 21 rows with section 2.1's ids, incarnations and investigations, each provisional", () => {
