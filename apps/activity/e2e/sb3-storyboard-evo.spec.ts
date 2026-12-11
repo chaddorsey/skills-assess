@@ -175,7 +175,9 @@ test("SB-B: a8p4 without drafts=1: both bar charts by their titles, no draft wor
   expect(options.some((o) => /W-SB|\[draft\]|^All graphs$|^\s*$/.test(o))).toBe(false);
   await pick.selectOption({ label: titles[1]! });
   await expect.poll(async () => (await blocks())[1].views[0], { timeout: STEP_MS }).toBe("graph:chart2");
-  await expect(art.locator('[data-testid="story-er-graph-bar"]').first()).toBeVisible();
+  // The chart is drawn with one bar per row (a bar of value 0 has no height, so the rows are counted, not "visible").
+  await expect(art.locator('[data-testid="story-er-graph"]').first()).toBeVisible();
+  await expect.poll(() => art.locator('[data-testid="story-er-graph-bar"]').count(), { timeout: STEP_MS }).toBeGreaterThan(0);
   // No unit word without drafts=1: the slider's label is the bare second.
   const range = art.locator('[data-action="moment"]');
   await range.fill("3");
