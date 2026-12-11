@@ -422,3 +422,8 @@ The owner, in chat ("The first two are fine as recommended. Connected Bio can ho
 | `OG-seen` | keep: remembered by the dismissal at Start Exploring |
 | `OG-gloss-unseen` | leave until a card or deck uses the word |
 | `OG-cbio-content` | on hold; no Connected Bio opening for now |
+
+### 11b. The owner approves the three AP2 rows, and the after-Reset promotion (2026-12-11 about 09:25 to 09:35 EST, in chat)
+
+- "I approve the alt text and page tours.": rows `W-CX-a3-1-alt`, `TOUR-a3p2`, `TOUR-a10p9` of `docs/completion/028-AP2-rows.json` are approved as written there. To apply: `W-CX-a3-1-alt` becomes approved in the store (the photo's alt then shows without `drafts=1`), and the `drafts=1` guard on the a3p2 and a10p9 page tours in `apps/activity/src/sims/evolution-readiness/scripts.ts` is removed (21 tours play with `tour=1`).
+- "Mark it as replaying exactly, yes.": `field-three-plants-breed-true` after Reset, on the evidence in `docs/completion/028-M27.md` (branch `er-reset-box`): 20 of 20 for all 24 models; one miss for `five-water-three-plants` in 82 samples (run `m27-rerun-b`, tick 30, digests 3040236894 vs 3426274197, machine load 8.6), which stays marked exact and is recorded as a one-off to watch.
