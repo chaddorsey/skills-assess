@@ -477,3 +477,27 @@ The owner answered all 15 round-4 rows, each with the recommended choice
   `83d1741f-2b1d-4ed8-aa25-2b866f53bffb`, collection `answers`), sources in
   `docs/pedagogy/review/intro-round-5-2026-12-11/`. Six `EP-*` rows and `R5-covered`, `R5-merge`. Merging
   `intro-triads` and turning `intro=1` on remain the owner's word.
+
+## 15. Round-5 answers applied; intro triads merged and on by default (2026-12-11); round 6 open
+
+The owner answered all 8 round-5 rows (`docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json`, commit
+`793a9b1c`). Two differ from the recommendation: `EP-scope-per-page` = once (one intro triad per activity), and
+`R5-merge` = the owner's note, exactly: "Merge and leave intro=1 on for testing".
+
+- That note was read by the orchestrator as: merge `intro-triads` into main, and intro ON by default in flood's and
+  evo's defaults profiles, `intro=0` turning it off. This lifts the earlier rule that `intro=1` is in no defaults
+  profile. The default-on change is commit `45437a48`, revertible alone. The reading awaits the owner's confirmation
+  (round-6 row `EA-intro-default`).
+- **Plan 030 unit EA** (`docs/completion/030-EA.md`): IE-1..3 approved; one intro triad per activity; evo intro signs
+  placed clear of the model's controls; evo's adapt point (a2p2, a2p7) and author point (from a3p2).
+- **Merged**: `intro-triads` into main at `60906935` (main then also held flood-engine's WF5). Before the merge the
+  untracked main copy of the plan-030 file was removed; the branch's tracked copy replaced it. Checked on the merged
+  tree, evo bundle rebuilt: tsc clean ×5; vitest activity 429 files, 5804 passed; reporting 183; sim-host 241;
+  contracts 55; `test:scripts` 494 pass; pedagogy-check 33. Pins (replay `63b903c0…`, flood H2 `cdd032f3…`) were the
+  unit's run on the branch, by default only. Browser on the merged tree: queue label `mainintro` (see
+  `/tmp/hazbot-e2e/e2e-mainintro-summary.txt`; result recorded in the next section when it finishes).
+- **Round 6** is open: page https://claude.ai/artifact/Cfx1HisqVcKeUnRCjZtSAY (slug
+  `5e84afc0-ed7a-4b3a-ac40-7d38a48a8ea5`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-6-2026-12-11/`; seven `EA-*` rows from `docs/completion/030-EA-rows.json`.
+- Known, not fixed: two of evo's intro signs (the crocodile's and the rabbit's) overlap at the edge on a1p3 and a1p4;
+  arc-walk's first test takes about 4.6 of its 5 minutes and failed once under load.
