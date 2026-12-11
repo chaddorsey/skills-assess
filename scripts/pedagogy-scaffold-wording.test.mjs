@@ -235,10 +235,13 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   // approved 15.
   // Plan 019, unit AM1 (named edit; the plan's amendment "(the owner, 2026-12-11): the About this model modals"): one draft
   // row added, W6-W-picture-alt, the alt text of the note's new picture (docs/completion/019-AM1.md). Was: [].
-  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), ['W6-W-picture-alt']);
+  // Plan 019, unit AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"): W6-W-picture-alt
+  // is approved. Was: ['W6-W-picture-alt'].
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), []);
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
   // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was 18): the three tray-label rows W5-W-<word>-label are added, approved.
-  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 21);
+  // Unit AM2 (named edit, as above; was 21): + W6-W-picture-alt.
+  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 22);
   assert.deepEqual(d.rows.filter((r) => /^W5-W-(hazard|impact|risk)-label$/.test(r.id)).map((r) => [r.id, r.text, r.status]), [
     ['W5-W-hazard-label', 'Hazard', 'approved'],
     ['W5-W-impact-label', 'Impact', 'approved'],
@@ -251,7 +254,11 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   ]);
   // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was: every approved row's answer names docs/completion/019-R1.md). The
   // three tray-label rows are the owner's G2 answer, so their answer names docs/completion/019-G2-review.md, item 10a.
-  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, /-label$/.test(r.id) ? /docs\/completion\/019-G2-review\.md, .*item 10a: A/ : /docs\/completion\/019-R1\.md/);
+  // Unit AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)"): W6-W-picture-alt's answer quotes
+  // the owner's "The alt texts are fine" and names plan 019. Was: the two cases (-label and 019-R1.md) only.
+  const aboutAM2 = /The owner's answers on AM1 \(2026-12-11, verbatim\).*"The alt texts are fine/;
+  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, r.id === 'W6-W-picture-alt' ? aboutAM2 : /-label$/.test(r.id) ? /docs\/completion\/019-G2-review\.md, .*item 10a: A/ : /docs\/completion\/019-R1\.md/);
+  assert.equal(d.rows.find((r) => r.id === 'W6-W-picture-alt').approvedBy.sheet, 'docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md');
 });
 
 test('R2: the check refuses a changed approved word, an id not W<n>-W-<name>, and a draft whose words differ from its A cell', () => {
@@ -583,11 +590,14 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
 import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('CX1: the context rows are 74 (52 slide and control rows, 22 alt texts; CX2: all approved but one draft and one withdrawn) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
   const d = doc();
-  assert.equal(d.context.length, 74);
-  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
+  // Plan 019, unit AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "find a picture for the risk word"): one
+  // DRAFT row added, W-CX-risk-word-alt, the alt text of the risk-word resource card's picture (not a slide). Was 74 and 22.
+  assert.equal(d.context.length, 75);
+  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 23);
   // Named edit (plan 020 unit CX2, the owner's review of 2026-12-09): was assert.ok(d.context.every((r) => r.status === 'draft')).
   // Named edit (plan 020 unit AP2, the owner's round 2, 2026-12-09): was [['W-CX-open-3-title', 'withdrawn'], ['W-CX-a2p1-4-alt', 'draft']].
-  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn']]);
+  // Named edit (AM2): + ['W-CX-risk-word-alt', 'draft'].
+  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn'], ['W-CX-risk-word-alt', 'draft']]);
   // Named edit (AP2): W-CX-a2p1-4-alt is approved by plan 020's round 2, not by the context review sheet; the two loops skip it.
   // Named edit (plan 020 unit FR2, the owner's round 3, 2026-12-09): W-CX-open-2-body's words changed to the F1 sheet's
   // "To explore your question, ..." form, approved by round 3; the two loops skip it too, and it is checked after them.
@@ -927,14 +937,21 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   // Unit SB-G after the merge with SB-R and SB-W (named edit; was 57 rows and only W-SB-replay-goto a draft): five
   // more drafts, SB-R's W-SB-too-large and SB-W's four wildfire words.
   // Plan 025, round 6, unit SB-H (named edit; was 62): one more row, the draft W-SB-wf-stopped.
-  assert.equal(d.storyboard.length, 63);
+  // Plan 028, unit SB (named edit; was 63): two DRAFT rows for Evolution Readiness's storyboard views
+  // (docs/completion/028-SB.md), W-SB-view-graphs and W-SB-er-moment-unit.
+  assert.equal(d.storyboard.length, 65);
   const drafts = d.storyboard.filter((r) => r.status === 'draft').map((r) => r.id);
   // Plan 025, round 6, unit SB-H (named edit; was the six drafts W-SB-replay-goto, W-SB-too-large, W-SB-wf-fastest,
   // -hours, -length, -sparks): those six are approved as drafted (round 6, "Words: approved as drafted"); none is a
   // draft now. The one draft is SB-H's new W-SB-wf-stopped "stopped growing" (round 6, WF-peak).
   // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)", unit SB-I (named edit; was ['W-SB-wf-stopped']):
   // "go with B for wildfire and approve 1&2.", item 1 approves W-SB-wf-stopped as drafted. No storyboard draft is left.
+  // Plan 028, unit SB (named edit; was []): the two Evolution Readiness drafts, for the owner (028-SB-rows.json).
+  // Plan 028, unit SB2 (named edit; was ['W-SB-view-graphs', 'W-SB-er-moment-unit']): the owner's round-3 answers
+  // (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json) approve both as drafted. No draft is left.
   assert.deepEqual(drafts, []);
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-view-graphs').text, 'All graphs');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-er-moment-unit').text, 'Second');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').text, 'stopped growing');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').status, 'approved');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-fastest').status, 'approved');
@@ -948,6 +965,15 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   for (const [id, text] of listed) assert.equal(d.storyboard.find((r) => r.id === id)?.text, text, id);
   for (const r of d.storyboard) {
     if (r.status !== 'approved') continue;
+    // Plan 028, unit SB2 (named edit; was the plan-025 sheet for every approved row): Evolution Readiness's two rows
+    // were approved on plan 028's round-3 page; their sheet is the rows as the owner saw them, their answer quotes the
+    // recorded choice (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json).
+    if (r.id === 'W-SB-view-graphs' || r.id === 'W-SB-er-moment-unit') {
+      assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json', r.id);
+      assert.ok(r.approvedBy.answer.includes(`${r.id} = {"choice": "approve"}`), r.id);
+      assert.equal(`"${r.text}"`, r.a, r.id);
+      continue;
+    }
     assert.equal(r.approvedBy.sheet, PLAN_025, r.id);
     // Plan 025, "Owner's answers after round 6", unit SB-I (named edit; was the round-5/6 answer for every row):
     // W-SB-wf-stopped quotes the owner's answer after round 6 and names item 1.
@@ -990,8 +1016,10 @@ test('LO: the evo framing rows pass; every rule refuses its breach', () => {
   const d = evoDoc();
   assert.deepEqual(evoW.checkEvoFraming(d), []);
   assert.equal(d.framing.length, 50);
-  assert.ok(d.framing.every((r) => r.status === 'draft' && r.approvedBy === undefined));
-  assert.deepEqual(d.framing.filter((r) => r.basis === 'paraphrase').map((r) => r.id), ['W-FR-E-a3p2-card', 'W-FR-E-a8p4-card', 'W-FR-E-a2p7-cap-carry', 'W-FR-E-a3p2-cap-carry']);
+  // Plan 028, unit LO2 (named edit; was every row a draft with no approvedBy, and four paraphrases): the owner approved
+  // all 50 on the round-3 review page; W-FR-E-a5p4-card is a paraphrase by the owner's fix of the real page's slip.
+  assert.ok(d.framing.every((r) => r.status === 'approved' && r.approvedBy !== undefined));
+  assert.deepEqual(d.framing.filter((r) => r.basis === 'paraphrase').map((r) => r.id), ['W-FR-E-a3p2-card', 'W-FR-E-a5p4-card', 'W-FR-E-a8p4-card', 'W-FR-E-a2p7-cap-carry', 'W-FR-E-a3p2-cap-carry']);
   const ts = read(evoW.EVO_TS_OUT);
   assert.ok(ts.includes('export const EVO_FRAMING_WORDS: readonly ScaffoldWordRow[] = ['));
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":"W-FR-E-')), d.framing.map(rowLine));
@@ -1002,7 +1030,9 @@ test('LO: the evo framing rows pass; every rule refuses its breach', () => {
   bad((x) => { x.framingPlaces.tourCaptions.a8p6[0].anchor = 'play-not'; }, /anchor play-not is rung by no step of the a8p6 tour/);
   bad((x) => { x.framingPlaces.cards.a6p2 = ['W-FR-E-a6p4-card']; }, /W-FR-E-a6p4-card is placed 2 times/);
   bad((x) => { const r = at(x, 'W-FR-E-a1p3-card'); r.text = 'Your challenge: Keep your rabbit alive for 30 seconds.'; r.a = JSON.stringify(r.text); r.locator = 'A6P2'; x.framingPlaces.cards.a6p2 = ['W-FR-E-a1p3-card']; delete x.framingPlaces.cards.a1p3; }, /card a6p2: W-FR-E-a1p3-card repeats a sentence of deck er-a6/);
-  bad((x) => { at(x, 'W-FR-E-a6p4-card').status = 'approved'; }, /W-FR-E-a6p4-card: status "approved" without the owner's mark/);
+  // Plan 028, unit LO2 (named edit; was: a draft row set to approved): an approved row whose mark is taken away.
+  bad((x) => { delete at(x, 'W-FR-E-a6p4-card').approvedBy; }, /W-FR-E-a6p4-card: status "approved" without the owner's mark/);
+  bad((x) => { at(x, 'W-FR-E-a6p4-card').status = 'proposed'; }, /W-FR-E-a6p4-card: status "proposed" is not draft/);
   bad((x) => { x.framingPlaces.cards.a0p1 = []; }, /card page a0p1 is not a page of the page table/);
   bad((x) => { at(x, 'W-FR-E-a1p3-card').id = 'W-FR-a1p3-card'; }, /row id "W-FR-a1p3-card" is not W-FR-E-<page>-<name>/);
 });

@@ -283,7 +283,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- One grass button (root size 1, 2 or 3 at random) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p3)*
+- One grass button (small, medium or big grass at random; the model's `roots` 1, 2 or 3) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by type (Small, Medium, Big). *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p3)*
 
 **Student-generated evidence:**
 
@@ -301,7 +301,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Three grass buttons A, B and C (root size 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p5)*
+- Three grass buttons A, B and C (small, medium and big grass; the model's `roots` 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a7p5)*
 
 **Student-generated evidence:**
 
@@ -319,7 +319,7 @@ Every item says whether it is `verbatim`, `paraphrase` or `inferred`, and where 
 
 **Background supplied or assumed:**
 
-- Grass and rabbit buttons; a "Build Dam" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits by size and grass by root size. *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a8p4)*
+- Grass and rabbit buttons; a "Build Dam" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits and grass by size (Small, Medium, Big). *(paraphrase; docs/sims/evolution-readiness/CURRICULUM.md, section 1a, a8p4)*
 
 **Student-generated evidence:**
 

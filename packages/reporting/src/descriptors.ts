@@ -36,6 +36,11 @@ const BOTH = [W, F] as const;
 // descriptors that fired on Evolution Readiness's test record name it too; no other descriptor does. Registering them
 // weighs nothing yet: the dashboard's offerFor still refuses an Evolution Readiness offer (ER_NOT_WEIGHED), so no level
 // is shown until an offer for it is built (owed). Wildfire's and flood's lists are unchanged.
+// Plan 028, unit SB2 (docs/completion/028-SB2.md; the owner's round-3 answers, docs/pedagogy/review/
+// answers-2026-12-11-evo-round-3/responses.json, every DB1-* row = "apply-as-it-is"; the rows as the owner saw them:
+// docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json section db1-list): the 27 listed descriptors name
+// Evolution Readiness too, words and indicators unchanged (each was `BOTH` or `[F]`). The 20 that need wildfire's or
+// flood's own controls or readers were not asked and still do not name it.
 const E = "evolution-readiness";
 
 export const DESCRIPTORS = [
@@ -52,63 +57,63 @@ export const DESCRIPTORS = [
     description: "Ran two set-ups that differ in one setting (named on the item).",
     kind: "E1",
     bearsOn: [ct("1.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "ran-pair-differing-in-two-variables",
     description: "Ran two set-ups that differ in two settings together (named on the item).",
     kind: "E1",
     bearsOn: [ct("1.2"), sr("S3")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "ran-pair-differing-in-several-variables",
     description: "Ran two set-ups that differ in three or more settings (named on the item).",
     kind: "E1",
     bearsOn: [ct("1.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "repeated-a-set-up",
     description: "Ran the same set-up again.",
     kind: "E13",
     bearsOn: [ct("1.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "tried-same-change-under-two-circumstances",
     description: "Made the same change in one setting under two different circumstances (both named on the item).",
     kind: "E1",
     bearsOn: [ct("1.2"), sr("S2"), sr("S3")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "returned-to-an-earlier-set-up",
     description: "Went back to a set-up run earlier, after trying something else.",
     kind: "E13",
     bearsOn: [ct("1.2"), sr("S4")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "touched-materials-by-varying-a-setting",
     description: "Varied a setting about what the land is made of or holds (materials).",
     kind: "E1",
     bearsOn: [sr("S1")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "touched-space-by-varying-a-setting",
     description: "Varied a setting about where things are (space).",
     kind: "E1",
     bearsOn: [sr("S1")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "touched-time-by-varying-a-setting",
     description: "Varied a setting about how long something lasts (time).",
     kind: "E1",
     bearsOn: [sr("S1")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "varied-rain-ground-water-and-land-across-runs",
@@ -248,21 +253,21 @@ export const DESCRIPTORS = [
     description: "Answered a posed statement with Wonder and a prediction.",
     kind: "E3",
     bearsOn: [ct("1.1")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "ran-after-wondering",
     description: "Ran the simulation after wondering about a statement (the first run after it).",
     kind: "E9",
     bearsOn: [ct("1.1"), ct("1.3")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "ran-after-framing-an-idea",
     description: "Ran the simulation after writing an idea with the fill-in frame (the first run after it).",
     kind: "E9",
     bearsOn: [ct("1.1"), ct("1.3")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "cited-runs-for-a-statement",
@@ -276,42 +281,42 @@ export const DESCRIPTORS = [
     description: "Cited a run whose set-up bears on the kind of claim the statement makes.",
     kind: "E4",
     bearsOn: [ct("2.2"), ct("4.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "tested-statement-before-answering",
     description: "Wondered about a statement, ran the simulation, then agreed or disagreed with it.",
     kind: "E9",
     bearsOn: [ct("1.1"), ct("1.3"), ct("4.1")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "answered-competing-statements",
     description: "Answered two statements about ideas that compete with each other.",
     kind: "E3",
     bearsOn: [ct("3.1")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "disagreed-with-a-misconception-citing-a-run",
     description: "Disagreed with a statement of a common misconception, citing a run.",
     kind: "E4",
     bearsOn: [ct("4.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "answered-a-statement-about-model-limits",
     description: "Answered a statement about what the model leaves out or cannot show.",
     kind: "E3",
     bearsOn: [sr("S6")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "cited-an-earlier-run",
     description: "Cited a run that was not their latest when they answered.",
     kind: "E4",
     bearsOn: [sr("S4")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "cited-a-run-in-the-thinking-box",
@@ -398,28 +403,28 @@ export const DESCRIPTORS = [
     description: "Wrote their own question to explore on a page with no fixed question (the words are not read).",
     kind: "E5",
     bearsOn: [ct("1.1")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "wrote-a-sub-question",
     description: "Wrote a sub-question under the activity's question (the words are not read).",
     kind: "E5",
     bearsOn: [ct("1.1")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "attached-a-claim-with-evidence",
     description: "Attached one of their own claims, with its evidence, to the question or to a sub-question (target, evidence and stance named on the item).",
     kind: "E4",
     bearsOn: [ct("3.2"), ct("2.2")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "attached-a-claim-resting-on-two-or-more-pieces",
     description: "Attached one of their own claims to the question or a sub-question while it rested on two or more pieces of evidence.",
     kind: "E4",
     bearsOn: [ct("2.1")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     // RP-6, first half: the detach with a completed run of the page, or a saved
@@ -428,35 +433,35 @@ export const DESCRIPTORS = [
     description: "Took one of their own claims off the question or a sub-question after a run completed or evidence was attached against it since they attached it (facet since names which; evidenceThen none when its last evidence had been removed).",
     kind: "E6",
     bearsOn: [ct("1.3")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "made-a-claim-after-investigating",
     description: "Turned an \"I think\" of their own into an \"I claim\" (Make this a Claim) once it had evidence.",
     kind: "E6",
     bearsOn: [ct("3.2"), ct("1.3")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "marked-a-claim-still-investigating",
     description: "Turned an \"I claim\" of their own with no evidence yet into an \"I think\" (Still investigating).",
     kind: "E6",
     bearsOn: [ct("1.1")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "revised-a-claim-after-new-evidence",
     description: "Edited a claim of their own after new evidence came in since its previous version (facet after: a completed run, a piece attached).",
     kind: "E6",
     bearsOn: [ct("1.3")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "disagreed-with-a-counterclaim-citing-a-run",
     description: "Answered a counterclaim put to them in the counterclaim card by disagreeing and citing a run (facet reason: given when they wrote one).",
     kind: "E4",
     bearsOn: [ct("3.1")],
-    sims: [F],
+    sims: [F, E],
   },
 ] as const satisfies readonly Descriptor[];
 

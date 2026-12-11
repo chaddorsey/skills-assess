@@ -227,8 +227,13 @@ export const CARD_CSS = `
   gap: 8px;
 }
 .sbc-art[data-dual="true"] .sbc-slots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.sbc-slot { display: grid; gap: 3px; min-width: 0; }
-.sbc-slot-head { display: flex; align-items: center; gap: 2px; min-height: 28px; }
+/* Plan 028, unit SB2 (docs/completion/028-SB2.md, the a8p4 overflow): a slot's one column is the slot's own width
+   (was an implicit auto column, which grew to the picker's widest option, so a long view label such as an Evolution
+   Readiness chart title pushed the second slot past the card's edge); the picker (min-width 0) then shrinks inside it
+   and its label is cut with an ellipsis. Layout only: no label changes. */
+.sbc-slot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; min-width: 0; }
+.sbc-slot-head { display: flex; align-items: center; gap: 2px; min-height: 28px; min-width: 0; }
+.sbc-slot-head > .sbc-btn { flex: none; }
 .sbc-select {
   min-width: 0;
   flex: 1 1 auto;

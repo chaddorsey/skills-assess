@@ -548,3 +548,115 @@ describe("plan 025 BG3: a state reading at every start, stop and reset", () => {
     expect(posts).toEqual([{ action: "ModelReset", data: { tick: 0, phase: "setup" } }]);
   });
 });
+
+// Plan 028, unit SB (docs/completion/028-SB.md): the graph history. `graphHistory(read)` samples the charts once per
+// whole second of model time; ModelStopped and ModelReset carry it as `graph` when the logger has `getGraph`. Without
+// `getGraph` (every case above) no event carries `graph`.
+describe("plan 028 SB: a graph history on every stop and reset", () => {
+  interface History {
+    reset(): void;
+    sample(tick: number): void;
+    read(): { format: string; charts: { id: string; kind: string; series: { name: string }[] }[]; samples: [number, unknown[][]][] } | null;
+  }
+  type Api = { graphHistory(read: () => unknown): History; secondOfTick(t: number): number; wrapReset: (win: unknown, logger: { beforeReset(): void }) => boolean };
+  const api = ErLog as unknown as Api;
+  let rabbits: number[];
+  let bars: number[];
+  const charts = () => ({
+    format: "er-charts/1",
+    charts: [
+      { id: "graph", kind: "line", region: null, title: "Number of rabbits", xTitle: "Time (s)", yTitle: "Number of rabbits", categories: [], series: [{ name: "rabbits", label: "Rabbits", token: "--er-series-rabbits", values: [...rabbits], bars: null }] },
+      { id: "chart", kind: "bars", region: null, title: "Number of Flowers", xTitle: "", yTitle: "", categories: ["1", "2"], series: [{ name: "flowers-by-leaf-size", label: "Flowers", token: null, values: [...bars], bars: null }] },
+    ],
+  });
+
+  beforeEach(() => {
+    rabbits = [];
+    bars = [0, 0];
+  });
+
+  it("second of a tick: floor(t * 54.5 / 1000)", () => {
+    expect([0, 1, 18, 19, 36, 37, 1835].map(api.secondOfTick)).toEqual([0, 0, 0, 1, 1, 2, 100]);
+  });
+
+  it("one sample per whole second: a line's latest value, a bar chart's rows", () => {
+    const h = api.graphHistory(charts);
+    expect(h.read()).toBeNull();
+    for (let t = 1; t <= 40; t++) {
+      rabbits.push(t);
+      bars = [t, 2 * t];
+      h.sample(t);
+    }
+    const r = h.read()!;
+    expect(r.format).toBe("er-graph-history/1");
+    expect(r.charts.map((c) => [c.id, c.kind, c.series.map((s) => s.name)])).toEqual([
+      ["graph", "line", ["rabbits"]],
+      ["chart", "bars", ["flowers-by-leaf-size"]],
+    ]);
+    // Second 0 at tick 1, second 1 at tick 19, second 2 at tick 37.
+    expect(r.samples).toEqual([
+      [0, [[1], [[1, 2]]]],
+      [1, [[19], [[19, 38]]]],
+      [2, [[37], [[37, 74]]]],
+    ]);
+    h.reset();
+    expect(h.read()).toBeNull();
+  });
+
+  it("past 400 samples every other one is dropped, so the history stays small", () => {
+    const h = api.graphHistory(charts);
+    rabbits = [5];
+    for (let t = 1; api.secondOfTick(t) <= 450; t++) h.sample(t);
+    const r = h.read()!;
+    expect(r.samples.length).toBeLessThanOrEqual(400);
+    expect(r.samples[0]![0]).toBe(0);
+    expect(r.samples.every(([s]) => s % 2 === 0)).toBe(true);
+    expect(r.samples.at(-1)![0]).toBe(450);
+  });
+
+  it("a page with no chart, or a hook that throws, gives no history", () => {
+    const none = api.graphHistory(() => ({ format: "er-charts/1", charts: [] }));
+    none.sample(1);
+    expect(none.read()).toBeNull();
+    const throws = api.graphHistory(() => {
+      throw new Error("no hook");
+    });
+    throws.sample(1);
+    expect(throws.read()).toBeNull();
+  });
+
+  it("ModelStopped and ModelReset carry `graph`; ModelStarted does not", () => {
+    logger.detach();
+    const h = api.graphHistory(charts);
+    const withGraph = ErLog.create({
+      window,
+      model: "hawk-rabbit-evolution",
+      seed: "7",
+      acceptSynthetic: true,
+      getTick: () => tick,
+      getEnv: () => env,
+      getGraph: h.read,
+      post: (action: string, data: Record<string, unknown>) => posts.push({ action, data }),
+    }) as Logger & { beforeReset(): void };
+    withGraph.attach();
+    logger = withGraph;
+    click($('[data-testid="play"]'));
+    rabbits = [3];
+    h.sample(1);
+    tick = 1;
+    click($('[data-testid="pause"]'));
+    class Environment {
+      reset(): void {
+        fire("environment-stop");
+        fire("environment-reset");
+      }
+    }
+    api.wrapReset({ require: (n: string) => (n === "models/environment" ? { prototype: Environment.prototype } : null) }, withGraph);
+    new Environment().reset();
+    expect(posts.map((p) => [p.action, (p.data.graph as any)?.samples ?? null])).toEqual([
+      ["ModelStarted", null],
+      ["ModelStopped", [[0, [[3], [[0, 0]]]]]],
+      ["ModelReset", [[0, [[3], [[0, 0]]]]]],
+    ]);
+  });
+});

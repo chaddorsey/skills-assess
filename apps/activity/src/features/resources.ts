@@ -98,6 +98,19 @@
 //    at most 600 px wide, its height by its content up to a maximum, scrolling inside, text at the same size. A card's
 //    view keeps RC2's large modal (the owner's answer 5 of plan 018 chose it for the cards).
 //
+// PLAN 019, UNIT AM2 (the plan's section "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine
+// and the re-encoded matchstick video is okay to use. Cards can shrink to their content. And find a picture for the
+// risk word."; docs/completion/019-AM2.md):
+//  - CARDS SHRINK TO THEIR CONTENT: a card's view takes the note's sizing rule (index.html `.resource-view`): a capped
+//    width, its height by its content up to min(760px, 100vh - 48px), scrolling inside when taller, the text at the same
+//    size. Words only: at most 600 px wide, as the note; with its pictures or video in the view: at most 880 px
+//    (`.resource-view[data-kind="card"]:has(.resource-view-media)`). This replaces RC2's large modal, 80% of the
+//    viewport's width and height (answer 5 of plan 018); where RC2 above says "large modal" or "80%", read this.
+//  - THE ALT TEXTS: W6-W-picture-alt is approved; flood's reuse of W-CX-a2p1-4-alt on the note has its place confirmed
+//    (the row's placesConfirmed), so the flood note's `alt.reuse` is dropped and both show without drafts=1.
+//  - Flood's risk-word card has a picture (our capture of the model's street map in the rain), with a DRAFT alt text,
+//    W-CX-risk-word-alt. When the card is due does not change: `onlyWithPictures` reads the pictures switch, not `media`.
+//
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
 import { isSeriesTimeCourse } from "../evidence/time-course";
@@ -659,10 +672,10 @@ export function mountResources(
     b.dataset.row = title.row;
     if (title.draft) b.dataset.wording = "draft";
     b.textContent = textOf(title);
-    // R2: a thumbnail, the card's first picture (pictures=1 only; never a video), after the title's text. AM1: a card's
-    // only; the note's tray item stays its words.
-    const thumb = o.kind === "card" ? mediaOf(o).find((m) => m.kind === "picture") : undefined;
-    if (thumb !== undefined) b.appendChild(mediaEl(thumb, true));
+    // No thumbnail in the tray (the owner, 2026-12-11, verbatim: "the About this model cards should only show the image
+    // when opened -- otherwise they should be the same text chip as before so they're not distracting"; plan 019, the
+    // owner's answer on AM2). A tray item is its words only, for a card and for the note; the pictures are in the opened
+    // view. Was (R2, AM1): a card's first picture as a thumbnail after its title.
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
     // The ONE place the larger view is opened: the student's click on the item.
@@ -737,8 +750,9 @@ export function mountResources(
     d.addEventListener("close", () => {
       if (view !== null && view.el === d) closeView();
     });
-    // RC2: a large modal over the page (index.html `.resource-view`: 80% of the viewport's width and height, centred;
-    // RC1's was a 560 px dialog over the simulation), its text at a reading size (index.html).
+    // RC2: a modal over the page, centred (RC1's was a 560 px dialog over the simulation), its text at a reading size
+    // (index.html). AM2 (the owner: "Cards can shrink to their content."): sized by its content, at most 600 px wide (880
+    // with pictures); was RC2's 80% of the viewport's width and height.
     ctx.surface.root.appendChild(d);
     view = { el: d, offer: o.id, opener };
     opener.setAttribute("aria-expanded", "true");

@@ -47,7 +47,7 @@ import { wildfireRunLifecycle } from "../../sims/wildfire-model/run-lifecycle";
 import { erRunLifecycle } from "../../sims/evolution-readiness/run-lifecycle";
 import { ER_SIM, erRunInterventions } from "../../sims/evolution-readiness/reporting/extractor";
 import { ER_INTERVENTION_CLASSES, type ErInterventionClass } from "../../sims/evolution-readiness/facts/interventions";
-import { DASHBOARD_LEARNER, ER_NOT_WEIGHED, isWeighed, runLive, type DashboardSim, type LiveResult } from "./pipeline";
+import { DASHBOARD_LEARNER, ER_NOT_WEIGHED, ER_UNWEIGHED_ITEM, erWeighable, isWeighed, runLive, type DashboardSim, type LiveResult } from "./pipeline";
 import { curriculumOf } from "../../curricula/index";
 import { inquiryView, type InquiryView } from "./inquiry";
 import { storyboardView, type StoryboardView } from "./storyboard";
@@ -230,6 +230,14 @@ export interface DashboardView {
 // situations are PROPOSED and reach a student only with drafts=1."): the owner approved its content in two rounds.
 export const EVO_DRAFT_NOTE =
   "First version (plan 028, unit DB). Evolution Readiness's content is approved by the owner and reaches a student without drafts=1 (plan 028 unit AP2). This page shows what its reporting extractor makes of the record. Nothing is weighed: no level, no rating and no profile is given, and none is guessed.";
+// Plan 028, unit SB (docs/completion/028-SB.md): the note of the weighed page (the first version's, EVO_DRAFT_NOTE, is
+// kept for the unweighed body, which no simulation takes now). Researcher-facing, as every label of this page.
+// Plan 028, unit SB2 (was "..., with the six shared descriptors the owner applied to it as they are (round 2, DB-2).
+// Items of any other descriptor are shown below and not weighed: the owner asked for a per-descriptor list first
+// (DB-1)."): the owner applied the 27 listed descriptors in round 3 (DB1-* rows, all "apply as it is").
+export const EVO_WEIGHED_NOTE =
+  "Evolution Readiness is weighed by the rules through its activity offer (sims/evolution-readiness/reporting/offers.ts, with the question and notebook switches guessed from the record as for flood), with the shared descriptors the owner applied to it as they are: six in round 2 (DB-2) and the 27 of the per-descriptor list in round 3 (DB1-*). Items of any other descriptor are shown below and not weighed.";
+export { ER_UNWEIGHED_ITEM };
 export const EVO_MOVES_NOTE =
   "Evolution Readiness has no causal policy (only wildfire's pages have one), so there is no evaluation to show. Below: every move Hazbot made or had refused, as the record holds it, with its decision key and what came of it.";
 export const EVO_UNWEIGHED_WORDS = "not weighed";
@@ -289,6 +297,11 @@ export interface EvoRunInputs {
 }
 
 export interface EvoView {
+  // Plan 028, unit SB: true when the rules weigh Evolution Readiness (pipeline.ts WEIGHED_SIMS); the page then takes
+  // wildfire's and flood's body, with this view's run inputs, unweighed items and two unmeasured sections added.
+  readonly weighed: boolean;
+  // Plan 028, unit SB: the extractor's items the rules do not weigh (pipeline.ts `erWeighable`), by item id.
+  readonly unweighed: readonly string[];
   readonly note: string;
   readonly notWeighed: string;
   readonly indicators: readonly EvoIndicatorCount[];
@@ -311,8 +324,11 @@ function evoView(entries: readonly EvidenceEntry[], live: LiveResult, problems: 
       }
     }
   }
+  const weighed = isWeighed(ER_SIM);
   return {
-    note: EVO_DRAFT_NOTE,
+    weighed,
+    unweighed: live.items.filter((i) => !erWeighable(i)).map((i) => i.id),
+    note: weighed ? EVO_WEIGHED_NOTE : EVO_DRAFT_NOTE,
     notWeighed: ER_NOT_WEIGHED,
     indicators: FRAMEWORKS.flatMap((f) =>
       f.indicators.map((ind) => {
@@ -520,7 +536,9 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
   if (live.problem !== null) problems.push(live.problem);
   for (const p of live.pages) if (p.extractProblem !== null) problems.push(`the extractor failed on page ${p.page}: ${p.extractProblem}`);
   const sessions = entries.flatMap((e) => (e.kind === "session" ? [e.sessionId] : []));
-  const frameworks = frameworkViews(live, rs, items);
+  // Plan 028, unit SB: an Evolution Readiness item the rules do not weigh (pipeline.ts `erWeighable`) is not listed under
+  // an indicator (it bears on none for this simulation yet); the page lists it in its own section (view.ts).
+  const frameworks = frameworkViews(sim === ER_SIM ? { ...live, items: live.items.filter(erWeighable) } : live, rs, items);
   const ct = FRAMEWORKS.find((f) => f.hasLevels)!;
   const runCores = runs.runs.map((r) => r.core);
   const inquiry = inquiryOfRecord(entries, sim, runCores.map((c) => ({ run: c.run, page: c.rung, endedSeq: c.endedSeq })));
@@ -566,7 +584,8 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
     }),
     claims: sim === "flooding-model" ? claimsOf(entries, live.pages.map((p) => p.page), problems) : null,
     inquiry,
-    evo: isWeighed(sim) ? null : evoView(entries, live, problems),
+    // Plan 028, unit SB (was `isWeighed(sim) ? null : evoView(...)`): Evolution Readiness keeps its own view, now weighed.
+    evo: sim === ER_SIM ? evoView(entries, live, problems) : null,
     storyboard: storyboardView(entries, {
       runs: runCores,
       items: items.map((i) => ({ id: i.id, seqs: i.seqs.map((s) => s.seq), statement: i.statement })),

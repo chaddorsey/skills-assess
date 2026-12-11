@@ -1162,3 +1162,28 @@ The owner, verbatim: "Also, the About this model modals can be smaller but they 
 - **Pictures are cleared for product use.** The owner, 2026-12-08: the module's pictures may be committed and shown; extra pictures must be openly licensed. Until then they showed only with `pictures=1` and were kept out of the repo and the build.
 - **Unit AM1** (flood and wildfire): the modal is smaller, and it shows images.
 - Evolution Readiness's resources are PROPOSED by another session (plan 028). The same change there is that session's.
+
+## The owner's answers on AM1 (2026-12-11, verbatim)
+
+> The alt texts are fine and the re-encoded matchstick video is okay to use. Cards can shrink to their content. And
+> find a picture for the risk word.
+
+- **Alt texts approved** (`docs/completion/019-AM1.md`):
+  - Wildfire's new row `W6-W-picture-alt`: "The model's mountain land seen from above. A fire has burned a black patch, and its red edge is spreading up the slope."
+  - Flood's reuse of `W-CX-a2p1-4-alt` on the About this model note: the place is confirmed.
+- **The re-encoded matchstick video stays** in the repo and is shown.
+- **Resource cards shrink to their content,** as the About this model note does. This replaces the large fixed card size of RC2's answer 5.
+- **Flood's `risk-word` card gets a picture.**
+  - The module's own picture for it was never downloaded.
+  - The orchestrator's first candidates are the module pictures already held and unused: `Elkader10yr.png` and `Elkader500yr.png` in `~/hazbot-data/flood-media`, the 10-year and 500-year flood maps.
+  - Unit AM2 chooses, and lists its choice and its alt text for the owner.
+- **Unit AM2.**
+
+## The owner's answer on AM2 (2026-12-11, verbatim)
+
+> Great. But the About this model cards should only show the image when opened -- otherwise they should be the same
+> text chip as before so they're not distracting.
+
+- **A tray item is its words only**, for every card and for the note. The pictures show only in the opened view.
+- **What was there.** The note's tray item already had no picture. The cards' tray items had a thumbnail (R2), which became visible by default when AM1 put `pictures=1` in the profiles. The orchestrator reads "the About this model cards" as the cards in that tray, since those are what changed from "the same text chip as before".
+- **Built by the orchestrator:** `features/resources.ts`, with named edits in three unit test files and one spec.

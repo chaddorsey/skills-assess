@@ -503,8 +503,11 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const storyCurriculum = adapter.curriculum?.id ?? null;
   const storyFace = Boolean((adapter.runRecord as SimRunRecord | undefined)?.card.face);
   const storyWildfire = key === "wildfire-model";
-  if (storyCurriculum !== null && (storyFace || storyWildfire)) {
-    void loadStoryboard(search, () => Promise.all([import("./storyboard/live"), import("./storyboard/views")]))?.then(([live, views]) => {
+  // Plan 028, unit SB (docs/completion/028-SB.md; docs/handoff/025-storyboard-for-evolution-readiness.md): Evolution
+  // Readiness's views provider (features/er-story-views.ts `erStoryViews`), loaded with the storyboard.
+  const storyEvo = key === "evolution-readiness";
+  if (storyCurriculum !== null && (storyFace || storyWildfire || storyEvo)) {
+    void loadStoryboard(search, () => Promise.all([import("./storyboard/live"), import("./storyboard/views"), storyEvo ? import("./features/er-story-views") : Promise.resolve(null)]))?.then(([live, views, evo]) => {
       storyboardMount = live.mountLiveStoryboard({
         search,
         curriculum: storyCurriculum,
@@ -512,7 +515,8 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
         sim: ctx.sim,
         page: page.id,
         shelf: storyShelf?.story ?? null,
-        ...(storyFace ? {} : { views: views.wildfireStoryViews }),
+        // Plan 028, unit SB: Evolution Readiness's provider (was: wildfire's for every simulation with no face).
+        ...(storyFace ? {} : { views: evo ? evo.erStoryViews : views.wildfireStoryViews }),
         frameViews: { lab: views.labStoryViews },
         // Plan 025 round 5, SB-replay-other (unit SB-G): a card whose run was made on another page links to that page
         // through the activity's own page change (features/page-change.ts `changeTo`: one `rung` entry, the arrival

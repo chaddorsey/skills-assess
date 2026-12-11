@@ -60,7 +60,7 @@ const db = {
 };
 const it = {
   id: 'intro-triads', title: 'Intro triads: the questions you were not asked', member: null,
-  what: 'You answered five (truth mix, number of runs, how often, no supporting run, reacting to a save). The build now running for flood takes the recommendation on each of these as a default it can change. Plan: docs/plans/2026-12-10-029-intro-triads-investigation.md, section B9.',
+  what: 'You answered five (truth mix, number of runs, how often, no supporting run, reacting to a save). The build now running for flood takes the recommendation on each of these as a default it can change. Plan: docs/plans/2026-12-10-030-intro-triads-investigation.md, section B9.',
   rows: [
     { id: 'IT-verdict', text: 'After the run, should anything tell the student what the run showed?', context: 'Today nothing judges the reply: the student says agree or disagree and why, and a later card puts the run beside the earlier answer.', recommend: 'no', choices: yn('Yes, say what it showed', 'No verdict, as today') },
     { id: 'IT-discount', text: 'Does "a saved run supports a statement" include a run that shows a false statement to be false?', context: 'Default: the save nudge looks only for true statements the run shows; choosing the triad may use either.', recommend: 'yes', choices: yn('That default', 'True statements only, everywhere') },

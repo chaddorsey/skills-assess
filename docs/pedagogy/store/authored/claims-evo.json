@@ -1569,7 +1569,7 @@
      "variable": null,
      "text": "over many years"
     },
-    "plain": "No one organism changes its leaf size, roots or fur color; the group's mix changes.",
+    "plain": "No one organism changes its leaf size, grass size, roots or fur color; the group's mix changes.",
     "notes": [
      "Traits are set only at birth; the count graphs show the mix of the group."
     ]
@@ -2134,7 +2134,7 @@
     "condition": null,
     "plain": "The amount of rain decides which grasses do well.",
     "notes": [
-     "Most, Medium and Least rain are water 10, 8.5 and 6.7; small roots lose survival first as it dries."
+     "Most, Medium and Least rain are water 10, 8.5 and 6.7; small grass loses survival first as it dries."
     ]
    },
    "trueInModel": true,
@@ -2194,7 +2194,7 @@
     "condition": null,
     "plain": "Rain does the same to every grass plant (the misconception).",
     "notes": [
-     "At Medium and Least rain the three root sizes get different chances of survival; only at Most are they the same."
+     "At Medium and Least rain the three grass sizes (Small, Medium, Big) get different chances of survival; only at Most are they the same."
     ]
    },
    "trueInModel": false,
@@ -2526,7 +2526,7 @@
      {
       "id": "ST-E-024",
       "onCompetingNode": true,
-      "why": "One organism does not change its roots; the group changes."
+      "why": "One grass plant does not change its size; the group changes."
      }
     ]
    },
@@ -2564,7 +2564,7 @@
     "condition": null,
     "plain": "Less water changes the mix of grass below the dam first, and then the mix of rabbits.",
     "notes": [
-     "The water below the dam falls each year; small then medium roots lose; each rabbit eats grass of its own size."
+     "The water below the dam falls each year; small then medium grass lose; each rabbit eats grass of its own size."
     ]
    },
    "trueInModel": true,

@@ -92,6 +92,9 @@ export interface ErPage extends SimPage {
 // Plan 025, unit RP8 (BG3): ModelStarted, ModelStopped and ModelReset data may also carry `state`, the shell's
 // `hazbotRun.modelState()` at that point ({format, model, date, season, counts, settings, running}; a reset's is read
 // before the library clears the field). Additive and optional, as `tick` and `phase` are.
+// Plan 028, unit SB (docs/completion/028-SB.md): ModelStopped and ModelReset data may also carry `graph`, the page's
+// charts sampled once per second of model time since the episode began (`er-graph-history/1`, shell/log.js
+// `graphHistory`; read by apps/activity/src/features/er-story-views.ts). Additive and optional.
 export const ER_EVENTS = [
   "ModelLoaded",
   "ModelStarted",
