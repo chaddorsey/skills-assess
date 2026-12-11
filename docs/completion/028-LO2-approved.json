@@ -1,0 +1,1012 @@
+{
+ "base": "main at 6b586401 (plan 028 section 12, the round-3 review page)",
+ "generatedBy": "scripts/er-028-approved-set.mjs (round 4)",
+ "rows": [
+  {
+   "id": "W-FR-E-a1p3-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a1p3-card",
+   "store": "wording",
+   "seen": "In which flower box does this Mystery Plant grow best?",
+   "text": "In which flower box does this Mystery Plant grow best?",
+   "current": {
+    "state": "identical",
+    "text": "In which flower box does this Mystery Plant grow best?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a1p4-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a1p4-card",
+   "store": "wording",
+   "seen": "Where does each type of plant grow best?",
+   "text": "Where does each type of plant grow best?",
+   "current": {
+    "state": "identical",
+    "text": "Where does each type of plant grow best?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p2-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a2p2-card",
+   "store": "wording",
+   "seen": "Experiment until you have figured out which seeds grow best in which location.",
+   "text": "Experiment until you have figured out which seeds grow best in which location.",
+   "current": {
+    "state": "identical",
+    "text": "Experiment until you have figured out which seeds grow best in which location."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p7-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a2p7-card",
+   "store": "wording",
+   "seen": "Are all the babies the same?",
+   "text": "Are all the babies the same?",
+   "current": {
+    "state": "identical",
+    "text": "Are all the babies the same?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p2-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: approve",
+   "storeRow": "W-FR-E-a3p2-card",
+   "store": "wording",
+   "seen": "Plant the seed in the flower box where you think it will grow best.",
+   "text": "Plant the seed in the flower box where you think it will grow best.",
+   "flag": "our wording (a paraphrase of the real text)",
+   "current": {
+    "state": "identical",
+    "text": "Plant the seed in the flower box where you think it will grow best."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p5-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a3p5-card",
+   "store": "wording",
+   "seen": "How many different kinds of plants will be growing in the field after many seasons?",
+   "text": "How many different kinds of plants will be growing in the field after many seasons?",
+   "current": {
+    "state": "identical",
+    "text": "How many different kinds of plants will be growing in the field after many seasons?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a5p4-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged, with LO-typo-a5p4 = fix, \"Spend as little money as possible to get a field full of plants.\" (the lead \"Your challenge:\" the owner saw is kept)",
+   "storeRow": "W-FR-E-a5p4-card",
+   "store": "wording",
+   "seen": "Your challenge: Spend as little as money as possible to get a field full of plants.",
+   "text": "Your challenge: Spend as little money as possible to get a field full of plants.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Spend as little as money as possible to get a field full of plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a6p4-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a6p4-card",
+   "store": "wording",
+   "seen": "Your challenge: Keep your rabbit alive for 100 seconds.",
+   "text": "Your challenge: Keep your rabbit alive for 100 seconds.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Keep your rabbit alive for 100 seconds."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a8p4-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: approve",
+   "storeRow": "W-FR-E-a8p4-card",
+   "store": "wording",
+   "seen": "What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there?",
+   "text": "What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there?",
+   "flag": "our wording (a paraphrase of the real text)",
+   "current": {
+    "state": "identical",
+    "text": "What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a8p6-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a8p6-card",
+   "store": "wording",
+   "seen": "Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?",
+   "text": "Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?",
+   "current": {
+    "state": "identical",
+    "text": "Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a9p4-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a9p4-card",
+   "store": "wording",
+   "seen": "Were there more white rabbits or brown rabbits at the end?",
+   "text": "Were there more white rabbits or brown rabbits at the end?",
+   "current": {
+    "state": "identical",
+    "text": "Were there more white rabbits or brown rabbits at the end?"
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a9p5-card",
+   "section": "lo-prompts-cards",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-cards = approve-unflagged",
+   "storeRow": "W-FR-E-a9p5-card",
+   "store": "wording",
+   "seen": "Your challenge: Watch the rabbit population change as the environment changes.",
+   "text": "Your challenge: Watch the rabbit population change as the environment changes.",
+   "current": {
+    "state": "identical",
+    "text": "Your challenge: Watch the rabbit population change as the environment changes."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a1p3-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a1p3-cap-seeds",
+   "store": "wording",
+   "seen": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.",
+   "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.",
+   "current": {
+    "state": "identical",
+    "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a1p3-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a1p3-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants.",
+   "text": "Click the Play button to start growing the plants.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a1p4-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a1p4-cap-seeds",
+   "store": "wording",
+   "seen": "Hint: Try planting each type of seed in different flower boxes.",
+   "text": "Hint: Try planting each type of seed in different flower boxes.",
+   "current": {
+    "state": "identical",
+    "text": "Hint: Try planting each type of seed in different flower boxes."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a1p4-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a1p4-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.",
+   "text": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p2-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a2p2-cap-seeds",
+   "store": "wording",
+   "seen": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+   "text": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+   "current": {
+    "state": "identical",
+    "text": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p2-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a2p2-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants.",
+   "text": "Click the Play button to start growing the plants.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p7-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a2p7-cap-seeds",
+   "store": "wording",
+   "seen": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+   "text": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+   "current": {
+    "state": "identical",
+    "text": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p7-cap-carry",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: approve",
+   "storeRow": "W-FR-E-a2p7-cap-carry",
+   "store": "wording",
+   "seen": "Move wilted baby plants to a better flower box with the carry button.",
+   "text": "Move wilted baby plants to a better flower box with the carry button.",
+   "flag": "our wording (a paraphrase of the real text)",
+   "current": {
+    "state": "identical",
+    "text": "Move wilted baby plants to a better flower box with the carry button."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a2p7-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a2p7-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plant.",
+   "text": "Click the Play button to start growing the plant.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plant."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p2-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a3p2-cap-seeds",
+   "store": "wording",
+   "seen": "You have only one seed.",
+   "text": "You have only one seed.",
+   "current": {
+    "state": "identical",
+    "text": "You have only one seed."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p2-cap-carry",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: approve",
+   "storeRow": "W-FR-E-a3p2-cap-carry",
+   "store": "wording",
+   "seen": "Move wilted baby plants to a better flower box with the carry button.",
+   "text": "Move wilted baby plants to a better flower box with the carry button.",
+   "flag": "our wording (a paraphrase of the real text)",
+   "current": {
+    "state": "identical",
+    "text": "Move wilted baby plants to a better flower box with the carry button."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p2-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a3p2-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start.",
+   "text": "Click the Play button to start.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p5-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a3p5-cap-seeds",
+   "store": "wording",
+   "seen": "Plant seeds by clicking the seed packet button and then clicking inside the field.",
+   "text": "Plant seeds by clicking the seed packet button and then clicking inside the field.",
+   "current": {
+    "state": "identical",
+    "text": "Plant seeds by clicking the seed packet button and then clicking inside the field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a3p5-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a3p5-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start.",
+   "text": "Click the Play button to start.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a4p2-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a4p2-cap-seeds",
+   "store": "wording",
+   "seen": "Click the plant button. Notice that one click plants several seeds in the field.",
+   "text": "Click the plant button. Notice that one click plants several seeds in the field.",
+   "current": {
+    "state": "identical",
+    "text": "Click the plant button. Notice that one click plants several seeds in the field."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a4p2-cap-info",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a4p2-cap-info",
+   "store": "wording",
+   "seen": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.",
+   "text": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.",
+   "current": {
+    "state": "identical",
+    "text": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a4p2-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a4p2-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants.",
+   "text": "Click the Play button to start growing the plants.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a4p3-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a4p3-cap-seeds",
+   "store": "wording",
+   "seen": "Click the plant button to plant lots of seeds.",
+   "text": "Click the plant button to plant lots of seeds.",
+   "current": {
+    "state": "identical",
+    "text": "Click the plant button to plant lots of seeds."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a4p3-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a4p3-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants.",
+   "text": "Click the Play button to start growing the plants.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-seeds",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a5p2-cap-seeds",
+   "store": "wording",
+   "seen": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.",
+   "text": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.",
+   "current": {
+    "state": "identical",
+    "text": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-info",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a5p2-cap-info",
+   "store": "wording",
+   "seen": "Use the Information Tool to get more information about a plant.",
+   "text": "Use the Information Tool to get more information about a plant.",
+   "current": {
+    "state": "identical",
+    "text": "Use the Information Tool to get more information about a plant."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-carry",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a5p2-cap-carry",
+   "store": "wording",
+   "seen": "Use the Carry button to move the plants to different flower boxes.",
+   "text": "Use the Carry button to move the plants to different flower boxes.",
+   "current": {
+    "state": "identical",
+    "text": "Use the Carry button to move the plants to different flower boxes."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a5p2-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants.",
+   "text": "Click the Play button to start growing the plants.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a5p4-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a5p4-cap-play",
+   "store": "wording",
+   "seen": "Click the Play button to start growing the plants.",
+   "text": "Click the Play button to start growing the plants.",
+   "current": {
+    "state": "identical",
+    "text": "Click the Play button to start growing the plants."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a6p2-cap-arrows",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a6p2-cap-arrows",
+   "store": "wording",
+   "seen": "Use the up, down, left and right arrows to move your rabbit.",
+   "text": "Use the up, down, left and right arrows to move your rabbit.",
+   "current": {
+    "state": "identical",
+    "text": "Use the up, down, left and right arrows to move your rabbit."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a6p2-cap-slider",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a6p2-cap-slider",
+   "store": "wording",
+   "seen": "Watch the slider to see how hungry your rabbit is.",
+   "text": "Watch the slider to see how hungry your rabbit is.",
+   "current": {
+    "state": "identical",
+    "text": "Watch the slider to see how hungry your rabbit is."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a6p4-cap-arrows",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a6p4-cap-arrows",
+   "store": "wording",
+   "seen": "Use the up, down, left and right arrows to move your rabbit.",
+   "text": "Use the up, down, left and right arrows to move your rabbit.",
+   "current": {
+    "state": "identical",
+    "text": "Use the up, down, left and right arrows to move your rabbit."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a6p4-cap-slider",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a6p4-cap-slider",
+   "store": "wording",
+   "seen": "Watch the slider to see how hungry your rabbit is.",
+   "text": "Watch the slider to see how hungry your rabbit is.",
+   "current": {
+    "state": "identical",
+    "text": "Watch the slider to see how hungry your rabbit is."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a7p3-cap-rain",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a7p3-cap-rain",
+   "store": "wording",
+   "seen": "Run the experiment with the next level of rainfall.",
+   "text": "Run the experiment with the next level of rainfall.",
+   "current": {
+    "state": "identical",
+    "text": "Run the experiment with the next level of rainfall."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a7p3-cap-grass",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a7p3-cap-grass",
+   "store": "wording",
+   "seen": "Click the plant button to add grass to the environment.",
+   "text": "Click the plant button to add grass to the environment.",
+   "current": {
+    "state": "identical",
+    "text": "Click the plant button to add grass to the environment."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a7p3-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a7p3-cap-play",
+   "store": "wording",
+   "seen": "Press play. Watch the graph to see how the grass population grows.",
+   "text": "Press play. Watch the graph to see how the grass population grows.",
+   "current": {
+    "state": "identical",
+    "text": "Press play. Watch the graph to see how the grass population grows."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a7p5-cap-grass",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a7p5-cap-grass",
+   "store": "wording",
+   "seen": "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+   "text": "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+   "current": {
+    "state": "identical",
+    "text": "Plant Grass A by clicking the Grass A button, then clicking in the environment."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a7p5-cap-play",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a7p5-cap-play",
+   "store": "wording",
+   "seen": "Press play. Watch the rabbits.",
+   "text": "Press play. Watch the rabbits.",
+   "current": {
+    "state": "identical",
+    "text": "Press play. Watch the rabbits."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a8p4-cap-dam",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a8p4-cap-dam",
+   "store": "wording",
+   "seen": "After a few seconds, press the button to Build Dam.",
+   "text": "After a few seconds, press the button to Build Dam.",
+   "current": {
+    "state": "identical",
+    "text": "After a few seconds, press the button to Build Dam."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a8p4-cap-rabbits",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a8p4-cap-rabbits",
+   "store": "wording",
+   "seen": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.",
+   "text": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.",
+   "current": {
+    "state": "identical",
+    "text": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a8p6-cap-dam",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a8p6-cap-dam",
+   "store": "wording",
+   "seen": "After a few seconds, press the button to Remove the Dam.",
+   "text": "After a few seconds, press the button to Remove the Dam.",
+   "current": {
+    "state": "identical",
+    "text": "After a few seconds, press the button to Remove the Dam."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a9p5-cap-animals",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a9p5-cap-animals",
+   "store": "wording",
+   "seen": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+   "text": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+   "current": {
+    "state": "identical",
+    "text": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks."
+   },
+   "apply": true
+  },
+  {
+   "id": "W-FR-E-a10p9-cap-animals",
+   "section": "lo-prompts-captions",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-prompts-captions = approve-unflagged",
+   "storeRow": "W-FR-E-a10p9-cap-animals",
+   "store": "wording",
+   "seen": "Add plants and animals to the model.",
+   "text": "Add plants and animals to the model.",
+   "current": {
+    "state": "identical",
+    "text": "Add plants and animals to the model."
+   },
+   "apply": true
+  }
+ ],
+ "reworded": [
+  {
+   "id": "LO-GW-01",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/14/positions/1/role",
+   "before": "a rival: a grass plant changes its roots when the water changes",
+   "text": "a rival: a small grass plant changes into big grass when the water changes",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-02",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/14/positions/1/leadsTo",
+   "before": "Refuting it means reading one grass plant's roots with the info tool before and after the water drops. The reading is the same.",
+   "text": "Refuting it means reading one grass plant with the info tool before and after the water drops. Its roots value (1, 2 or 3: small, medium or big grass) stays the same.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-03",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/14/fits/interest/needsReader/words/0",
+   "before": "changes its roots",
+   "text": "changes into big",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-04",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/14/positions/0/leadsTo",
+   "before": "Bolstering it means building the dam and reading the grass counts by root size below it over the years, and one grass plant with the info tool. The counts shift while the one plant reads the same.",
+   "text": "Bolstering it means building the dam and reading the grass counts by size (Small, Medium, Big) below it over the years, and one grass plant with the info tool. The counts shift while the one plant reads the same.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-05",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/15/alternativeTo/0/differs",
+   "before": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about roots, and the companion is the chain from water to grass to rabbits.",
+   "text": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about a grass plant changing size, and the companion is the chain from water to grass to rabbits.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-06",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/16/positions/1/role",
+   "before": "a rival: a grass plant changes its roots when the water changes",
+   "text": "a rival: a small grass plant changes into big grass when the water changes",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-07",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/16/positions/1/leadsTo",
+   "before": "Refuting it means reading one grass plant's roots with the info tool before and after the dam. The roots read the same, so the change is in which plants are there.",
+   "text": "Refuting it means reading one grass plant with the info tool before and after the dam. Its roots value (its size: small, medium or big) reads the same, so the change is in which plants are there.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-08",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/17/positions/0/role",
+   "before": "the target claim: when the water comes back, small-root grass grows below the dam again",
+   "text": "the target claim: when the water comes back, small and medium grass grow below the dam again",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-09",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/17/positions/0/leadsTo",
+   "before": "Bolstering it means removing the dam and reading the grass counts by root size below it in the years after. The small-root count rises again.",
+   "text": "Bolstering it means removing the dam and reading the grass counts by size (Small, Medium, Big) below it in the years after. The small and medium counts rise again.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-10",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/17/positions/1/role",
+   "before": "a rival: a grass plant changes its roots when the water changes",
+   "text": "a rival: a small grass plant changes into big grass when the water changes",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-11",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/17/positions/1/leadsTo",
+   "before": "Refuting it means reading one big-root grass plant with the info tool before and after the dam is removed. Its roots read the same.",
+   "text": "Refuting it means reading one big grass plant with the info tool before and after the dam is removed. Its roots value (3: big) reads the same.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-12",
+   "file": "docs/pedagogy/store/authored/triads-evo.json",
+   "pointer": "triads/17/fits/interest/needsReader/words/1",
+   "before": "small roots",
+   "text": "small and medium grass",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-13",
+   "file": "docs/pedagogy/store/authored/reveal-evo.json",
+   "pointer": "entries/34/read/0/what",
+   "before": "one grass plant's roots, inspected before and after the water drops",
+   "text": "one grass plant's roots value (its size: small, medium or big), inspected before and after the water drops",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-14",
+   "file": "docs/pedagogy/store/authored/reveal-evo.json",
+   "pointer": "entries/36/read/0/what",
+   "before": "the small-root grass below the dam in the years after it is removed",
+   "text": "the small and medium grass below the dam in the years after it is removed",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-15",
+   "file": "docs/pedagogy/store/authored/reveal-evo.json",
+   "pointer": "entries/21/read/0/what",
+   "before": "the counts by leaf size, roots or fur color over the years",
+   "text": "the counts by leaf size, grass size or fur color over the years",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-16",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/34/counterpart/statements/0/why",
+   "before": "One organism does not change its roots; the group changes.",
+   "text": "One grass plant does not change its size; the group changes.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-18",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/35/relation/notes/0",
+   "before": "The water below the dam falls each year; small then medium roots lose; each rabbit eats grass of its own size.",
+   "text": "The water below the dam falls each year; small then medium grass lose; each rabbit eats grass of its own size.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-19",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/29/relation/notes/0",
+   "before": "Most, Medium and Least rain are water 10, 8.5 and 6.7; small roots lose survival first as it dries.",
+   "text": "Most, Medium and Least rain are water 10, 8.5 and 6.7; small grass loses survival first as it dries.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-20",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/30/relation/notes/0",
+   "before": "At Medium and Least rain the three root sizes get different chances of survival; only at Most are they the same.",
+   "text": "At Medium and Least rain the three grass sizes (Small, Medium, Big) get different chances of survival; only at Most are they the same.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-24",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/21/relation/plain",
+   "before": "No one organism changes its leaf size, roots or fur color; the group's mix changes.",
+   "text": "No one organism changes its leaf size, grass size, roots or fur color; the group's mix changes.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-25",
+   "file": "docs/pedagogy/store/authored/misconceptions-evo.json",
+   "pointer": "nodes/2/tested_by/2/experiment",
+   "before": "On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value stays the same while the bottom chart of plants per root size shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents",
+   "text": "On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value (its size: small, medium or big) stays the same while the bottom chart of grass by size (Small, Medium, Big) shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-26",
+   "file": "docs/pedagogy/store/authored/misconceptions-evo.json",
+   "pointer": "nodes/8/tested_by/0/experiment",
+   "before": "On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the tall grass and no other",
+   "text": "On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the big grass and no other",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-27",
+   "file": "docs/pedagogy/store/authored/lesson-evolution-readiness.json",
+   "pointer": "pages/a7p3/background/0/text",
+   "before": "One grass button (root size 1, 2 or 3 at random) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by root size.",
+   "text": "One grass button (small, medium or big grass at random; the model's `roots` 1, 2 or 3) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by type (Small, Medium, Big).",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-28",
+   "file": "docs/pedagogy/store/authored/lesson-evolution-readiness.json",
+   "pointer": "pages/a7p5/background/0/text",
+   "before": "Three grass buttons A, B and C (root size 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages.",
+   "text": "Three grass buttons A, B and C (small, medium and big grass; the model's `roots` 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-29",
+   "file": "docs/pedagogy/store/authored/lesson-evolution-readiness.json",
+   "pointer": "pages/a8p4/background/0/text",
+   "before": "Grass and rabbit buttons; a \"Build Dam\" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits by size and grass by root size.",
+   "text": "Grass and rabbit buttons; a \"Build Dam\" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits and grass by size (Small, Medium, Big).",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  },
+  {
+   "id": "LO-GW-30",
+   "file": "docs/pedagogy/store/authored/statements-evo.json",
+   "pointer": "statements/34/inferred_from",
+   "before": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or tall grass (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.",
+   "text": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or big grass (the chart legend's Small, Medium, Big) (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.",
+   "how": "the owner on the round-3 review page, 2026-12-11: section--lo-grass-words = approve-unflagged"
+  }
+ ],
+ "kept": [
+  {
+   "id": "LO-GW-17",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/34/relation/notes/0",
+   "before": "The dam's water sets survival and growth only; roots are set at birth.",
+   "text": "The dam's water sets survival and growth only; a grass plant's size (the model's `roots` trait, 1 to 3) is set at birth.",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: keep-as-it-is"
+  },
+  {
+   "id": "LO-GW-21",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/31/relation/notes/0",
+   "before": "The grass button plants roots 1, 2 or 3 at random.",
+   "text": "The grass button plants small, medium or big grass (the model's `roots` 1, 2 or 3) at random.",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: keep-as-it-is"
+  },
+  {
+   "id": "LO-GW-22",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/32/relation/notes/0",
+   "before": "A rabbit's prey is grass whose roots equal its size; the three rabbits are sizes 1, 2 and 3.",
+   "text": "A rabbit's prey is grass whose size (the model's `roots`) equals its own size; the three rabbits are sizes 1, 2 and 3.",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: keep-as-it-is"
+  },
+  {
+   "id": "LO-GW-23",
+   "file": "docs/pedagogy/store/authored/claims-evo.json",
+   "pointer": "claims/33/relation/notes/0",
+   "before": "The size-3 rabbit's prey is only grass with roots 3.",
+   "text": "The size-3 rabbit's prey is only big grass (the model's `roots` 3).",
+   "how": "the owner on the round-3 review page, 2026-12-11: own answer: keep-as-it-is"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "LO-cards-skip",
+   "section": "lo-prompts-calls",
+   "answer": "keep",
+   "meaning": "keep: no repeat",
+   "seen": "A page gets no card line when its prompt is already a sentence of the deck shown there (the challenge of a4p2, a5p2, a6p2, a7p3, a7p5, a10p5 and a10p8, a4p3's question, and a10p9's lines are already deck slides). The other 12 model pages get one line each."
+  },
+  {
+   "id": "LO-typo-a5p4",
+   "section": "lo-prompts-calls",
+   "answer": "fix",
+   "meaning": "fix: \"Spend as little money as possible to get a field full of plants.\"",
+   "seen": "a5p4's card line is the real challenge exactly as written: \"Your challenge: Spend as little as money as possible to get a field full of plants.\""
+  },
+  {
+   "id": "LO-captions-play",
+   "section": "lo-prompts-calls",
+   "answer": "keep-the-play-captions",
+   "meaning": "keep the Play captions",
+   "seen": "Most page tours get a caption at Play as well (\"Click the Play button to start growing the plants.\", \"Press play. Watch the rabbits.\"): 12 of the 38 captions."
+  },
+  {
+   "id": "LO-caption-a9p5",
+   "section": "lo-prompts-calls",
+   "answer": "keep",
+   "meaning": "keep",
+   "seen": "a9p5's caption sits at the rabbit button but its first sentence names the grass button: \"Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.\""
+  },
+  {
+   "id": "LO-021-runs",
+   "section": "lo-mountain",
+   "answer": "yes",
+   "meaning": "yes: two runs",
+   "seen": "Enter your round-1 edit of ST-E-021's reveal now that a reader exists: comparison \"runs\", minimumRuns 2 (one run with the mountains raised slowly, one fast)."
+  },
+  {
+   "id": "LO-021-one-side",
+   "section": "lo-mountain",
+   "answer": "keep",
+   "meaning": "keep: one side counts",
+   "seen": "A run counts as \"the plants died out\" on any of the model's four extinction messages, including the two that say the plants died on ONE side of the mountains."
+  },
+  {
+   "id": "LO-021-use",
+   "section": "lo-mountain",
+   "answer": "later",
+   "meaning": "later",
+   "seen": "Where the reader is used: not yet. A later unit can put it behind the claim card's evidence for ST-E-021 or a Hazbot nudge on a4p3."
+  },
+  {
+   "id": "LO-GW-note-student",
+   "section": "lo-grass-words",
+   "answer": "leave",
+   "meaning": "leave",
+   "seen": "Two STUDENT-facing texts also name grass by roots or height; both are approved and neither is changed or proposed here: ST-E-024 \"In the model, no plant or animal changes its leaf size, roots or fur color. ...\" (pages a4p3, a8p4, a9p5), and the real deck sentence W-CX-a7-2-s1 \"Grass A is short. Grass B is medium height. Grass C is a taller grass.\" (A7P2, verbatim)."
+  }
+ ]
+}

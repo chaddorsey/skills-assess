@@ -89,7 +89,7 @@
     {
      "sim": "evolution-readiness",
      "needs": "the information tool on one grass plant and the two bar charts on a8p4 and a8p6; the information tool on one rabbit and the two rabbit series on a9p5; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value stays the same while the bottom chart of plants per root size shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents"
+     "experiment": "On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value (its size: small, medium or big) stays the same while the bottom chart of grass by size (Small, Medium, Big) shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents"
     }
    ],
    "author": "i1"
@@ -248,7 +248,7 @@
     {
      "sim": "evolution-readiness",
      "needs": "the three grass buttons A, B, C and the three rabbits of a7p5 (no chart and no message on that page); no surface.json entry for evolution-readiness yet",
-     "experiment": "On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the tall grass and no other"
+     "experiment": "On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the big grass and no other"
     }
    ],
    "author": "i3"
