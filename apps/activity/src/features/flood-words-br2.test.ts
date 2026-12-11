@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Plan 029 BR2 (docs/completion/029-BR2.md; the owner on the first browser run, BR-evo-test-this: "behind the switch for
 // now"): evo's "Test this" saves the student's own version of an evo statement only with intro=1. With intro off the page
 // passes TEST_FROM_IDS itself, as main does, so planTestClaim refuses an ST-E id there. Flood and wildfire are the same
