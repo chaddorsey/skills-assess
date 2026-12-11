@@ -254,11 +254,12 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   expect(errors).toEqual([]);
 });
 
-// BR: with intro off (flood's profile, no intro=1) none of the sequence happens on a1p7: after two Long runs no R-intro
-// decision, no point at the save button, no intro signs.
+// BR: with intro off none of the sequence happens on a1p7: after two Long runs no R-intro decision, no point at the save
+// button, no intro signs. Plan 030 EA (named edit; was the URL with no intro switch): intro is in flood's profile now, so
+// off names intro=0.
 test("it1 a1p7 with intro off: two runs, nothing of the intro sequence", async ({ page }) => {
   test.setTimeout(TEST_MS);
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0");
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0&intro=0");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-stop-button"]')).toBeVisible({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });

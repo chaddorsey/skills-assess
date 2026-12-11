@@ -234,7 +234,7 @@ export const FLOOD_PROVE_ROW: FloodSituationRow = { id: "R-prove", situation: "P
 export const FLOOD_QUESTION_ROW: FloodSituationRow = { id: "R-question", situation: "OQ", folds: [], when: ["run-started"], move: "point:question", card: false, priority: 6, check: "reach", dropWhen: "question-set", newMove: false };
 
 // Plan 030, unit U7 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3; docs/completion/030-U1-U8.md): THE INTRO
-// SEQUENCE, raised ONLY when the page gives the situations its intro option (`intro`: intro=1, in no defaults profile,
+// SEQUENCE, raised ONLY when the page gives the situations its intro option (`intro`: intro=1, in flood's defaults profile since plan 030 EA,
 // with the curriculum's intro rows; default absent, so without it nothing here changes and the E2/H2 harness, which
 // passes no such option, is unchanged). Not rows of FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as
 // R-resource, R-triad, R-prove and R-question). Family-neutral rules (evidence/intro-sequence.ts); flood raises them. On

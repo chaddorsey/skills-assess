@@ -26,7 +26,9 @@ const LONG = curveSeries(HEAVY_LONG, 337);
 async function walk(waters: readonly string[], intro: boolean, citeInSession = true) {
   document.body.innerHTML = "<div id=app></div>";
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
-  const search = mergeDefaults(`?sim=flooding-model&page=a2p6${intro ? "&intro=1" : ""}`, "flooding-model", { on: true, source: "build" }).search;
+  // Plan 030 EA (named edit; was `""` for intro off): intro is in flood's profile now (the owner's round-5 R5-merge), so
+  // the off walk names intro=0.
+  const search = mergeDefaults(`?sim=flooding-model&page=a2p6${intro ? "&intro=1" : "&intro=0"}`, "flooding-model", { on: true, source: "build" }).search;
   const r = new LiveRecord("a2p6", "br4-a2p6");
   const clock = r as unknown as { t: number };
   vi.setSystemTime(clock.t);

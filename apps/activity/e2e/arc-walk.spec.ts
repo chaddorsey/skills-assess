@@ -39,7 +39,8 @@ const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const RUN_POLL_MS = 75_000;
 const SHOTS = new URL("../../../docs/completion/030-EP-shots/", import.meta.url);
-const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : ""}`;
+// Plan 030 EA (named edit; was `""` for arc off): intro is in flood's defaults profile now, so off names intro=0.
+const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : "&intro=0"}`;
 const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
@@ -224,7 +225,7 @@ test("arc page 5 (a4p5, stage 3): a dry run with nothing written -> the point at
 });
 
 // With intro off, a dry run on a4p5 (a stage-3 page) brings no point at the words box and no arc decision.
-test("arc off: a4p5 without intro=1, a dry run: no R-author, no point at the words box", async ({ page }) => {
+test("arc off: a4p5 with intro=0, a dry run: no R-author, no point at the words box", async ({ page }) => {
   test.setTimeout(TEST_MS);
   mkdirSync(SHOTS, { recursive: true });
   const sim = await ready(page, "a4p5", false);

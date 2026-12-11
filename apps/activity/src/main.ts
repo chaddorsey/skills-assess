@@ -51,7 +51,7 @@ import { counterclaimFrame, mountChangeMyMind } from "./features/change-my-mind"
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { withPageTargets } from "./features/page-anchors";
-// Plan 030, unit U7: the intro switch (in no defaults profile).
+// Plan 030, unit U7: the intro switch (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off).
 import { introOn, introScopePages } from "./evidence/intro-sequence";
 import { introScopeListOf } from "./curricula/index";
 import { mountOpenView, openStatementsOn } from "./features/open-statements";

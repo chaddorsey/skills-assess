@@ -48,6 +48,9 @@ const FLOOD_ADDED = [
   "storyboard=1",
   // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): the resource pictures. Was: the list ending at "storyboard=1".
   "pictures=1",
+  // Plan 030 EA (named edit; the owner's round-5 R5-merge, "Merge and leave intro=1 on for testing"): intro=1 appended
+  // last. Was: the list ending at "pictures=1".
+  "intro=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts=1".
@@ -240,7 +243,8 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   // Plan 024, round 4, CM-Q2 and FR-tour (unit AP4, named edit; was slice(-10) with "prove=1" and ending "fade=1").
   // Plan 025, round 5, SB-profile (unit SB-G, named edit; was slice(-11) ending "tour=1"): storyboard=1 appended.
   // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was slice(-12) ending "storyboard=1".
-  expect(defaults.added.slice(-13)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1", "pictures=1"]);
+  // Plan 030 EA (named edit; was slice(-13) ending "pictures=1"): intro=1 appended last.
+  expect(defaults.added.slice(-14)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1", "pictures=1", "intro=1"]);
   // Plan 020, unit CX2 (named addition): Activity 2's context slides open on entry; dismissed before Save is measured.
   await dismissContext(page, "flood-a2");
   const starter = page.getByTestId("flood-words-starter");
@@ -286,6 +290,12 @@ test("DF3: the Lab A2P5 with the profile on (OL10): its entry is added; the fami
   await page.screenshot({ path: new URL("04-lab-a2p5-defaults-on.png", DF3_SHOTS).pathname });
 });
 
+// Plan 030 EA (named edit; was {}): with intro in flood's profile, the open page states why intro does nothing there (it
+// is in no curriculum's page order); these two keys and no other.
+const OPEN_INTRO_REFUSALS = {
+  arcRefused: "the arc (intro=1) is refused: the open page is in no curriculum's page order",
+  introRefused: "intro=1 is refused: the open page is in no curriculum's page order, so never in the intro scope",
+};
 test("DF3: the open flood page with the profile on: open-statements mounts; no error, no refusal, nothing rejected", async ({ page }) => {
   test.setTimeout(LOAD_MS + 120_000);
   const seen = watch(page);
@@ -295,7 +305,7 @@ test("DF3: the open flood page with the profile on: open-statements mounts; no e
   expect(await page.evaluate(() => (window as any).__hazbot.openStatements.page())).toMatch(/^open:/);
   // Plan 020, unit CX2 (named addition): the open page's orientation slides open for a fresh record; dismissed.
   await dismissContext(page, "flood-open");
-  expect(await refusals(page)).toEqual({});
+  expect(await refusals(page)).toEqual(OPEN_INTRO_REFUSALS);
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
   expect(seen.errors).toEqual([]);
@@ -339,7 +349,7 @@ test("OX5: the open flood page with the profile on: notebook, question field, La
   const sl = boxes["sim-slot"]!;
   expect(n.x + n.width <= sl.x || sl.x + sl.width <= n.x, "the notebook beside the simulation").toBe(true);
   test.info().annotations.push({ type: "boxes", description: JSON.stringify(boxes) });
-  expect(await refusals(page)).toEqual({});
+  expect(await refusals(page)).toEqual(OPEN_INTRO_REFUSALS);
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
   expect(seen.errors).toEqual([]);

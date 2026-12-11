@@ -1,6 +1,6 @@
 // Plan 030 EP (docs/completion/030-EP.md; the owner's round-4 answers BR4-E-mechanism = port, BR4-E-reader = fund,
 // BR4-E-scope = confirm, BR4-E-IE-* = candidate; docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json):
-// the intro sequence on Evolution Readiness, in a browser, with intro=1 (in no defaults profile).
+// the intro sequence on Evolution Readiness, in a browser, with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off).
 //  - a1p3: run 1 -> the runs point at Play; run 2 planted in boxes 1-3 -> the save point at "Save this run"; the save ->
 //    the intro triad IE-1 (ST-E-001 / 002 / 004) on three siblings' signs; the pick opens the card; the student agrees
 //    citing the saved run; the next Start sends the siblings away (R4-card-over-signs).
@@ -87,7 +87,8 @@ async function runTo(page: Page, to: number): Promise<number> {
   return start;
 }
 async function ready(page: Page, p: string, intro = true): Promise<void> {
-  await page.goto(`/?sim=evolution-readiness&page=${p}&defaults=on&opening=0${intro ? "&intro=1" : ""}`, { timeout: LOAD_MS });
+  // Plan 030 EA (named edit; was `""` for intro off): intro is in evo's defaults profile now, so off names intro=0.
+  await page.goto(`/?sim=evolution-readiness&page=${p}&defaults=on&opening=0${intro ? "&intro=1" : "&intro=0"}`, { timeout: LOAD_MS });
   await expect(page.frameLocator(SIM).locator('[data-testid="play"]')).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
   const deck = page.getByTestId("context");
@@ -226,7 +227,7 @@ test("EP a1p4 (intro=1): its own intro triad (IE-2 or IE-3) after two runs and a
   await writeFixture(page, "a1p4");
 });
 
-test("EP a1p3 without intro=1: nothing of the intro sequence", async ({ page }) => {
+test("EP a1p3 with intro=0: nothing of the intro sequence", async ({ page }) => {
   test.setTimeout(TEST_MS);
   await ready(page, "a1p3", false);
   expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();

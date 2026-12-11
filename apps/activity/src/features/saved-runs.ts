@@ -12,7 +12,7 @@
 //    both entries stay, content is kept).
 // Neither Hazbot nor the page saves or removes anything (R6), and this module
 // dispatches no action. Nothing reacts to a save (R21) EXCEPT, only with the
-// switch intro=1 (in no defaults profile), the two uses plan 030 lifts it for
+// switch intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off), the two uses plan 030 lifts it for
 // (docs/plans/2026-12-10-030-intro-triads-investigation.md, "Owner's answers",
 // B9 Q11, 2026-12-10): the intro save point (R-intro-save) is dropped by a
 // save and not raised once the page has one, and the intro triad is raised,

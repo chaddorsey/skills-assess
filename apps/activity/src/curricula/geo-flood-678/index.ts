@@ -133,6 +133,6 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   // IF-3 also past the intro scope), and no achievable row exists among the approved statements on flood's first two
   // model pages, so this list is EMPTY and intro=1 is refused on flood ("no intro triads (K18)"). Kept as the member
   // so that a row the owner approves later needs only the authored file and the generator. Read only with intro=1 (in
-  // no defaults profile) and, while PROPOSED, drafts=1 (features/engine.ts mountIntroPresenter).
+  // flood's defaults profile since plan 030 EA; intro=0 turns it off) and, while PROPOSED, drafts=1 (features/engine.ts mountIntroPresenter).
   introTriads: INTRO_TRIADS.filter((r) => r.curriculum === "geo-flood-678"),
 };

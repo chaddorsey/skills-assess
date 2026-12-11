@@ -1,7 +1,7 @@
 // Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
 // in "Owner's answers on the arc": C-point yes, "Hazbot points, wordlessly, at the adapt and write-your-own controls ...
 // within the move budget"): the PRESENTER that carries the arc's two rows (engine/external/flood-situations.ts
-// FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW) once the scheduler delivers them, only with intro=1 (in no defaults profile).
+// FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW) once the scheduler delivers them, only with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off).
 //
 // Nothing here writes a word: through the page's gate, source `rules`, lookAt then pointAt at the row's page anchor
 // (features/page-anchors.ts ARC_PAGE_ANCHORS: "Test this" for R-adapt, the words box for R-author); after

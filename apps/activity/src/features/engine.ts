@@ -872,7 +872,7 @@ function mountFloodSituations(
         }
       : {}),
   };
-  // Plan 030, unit U8: the intro sequence, only with intro=1 (in no defaults profile) and its requirements met; a
+  // Plan 030, unit U8: the intro sequence, only with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off) and its requirements met; a
   // refusal is stated on `__hazbot.introRefused` and the chooser mounts without it, exactly as before.
   const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView);
   // Plan 030 Part C: the arc (R-adapt, R-author), only with intro=1; independent of the intro presenter's refusals (the
@@ -1001,7 +1001,7 @@ function mountIntroPresenter(
 }
 
 // Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3; docs/completion/030-C.md): the arc's
-// presenter for the flood situations (features/arc.ts), or null. Only with intro=1 (in no defaults profile). It needs a
+// presenter for the flood situations (features/arc.ts), or null. Only with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off). It needs a
 // page list the stages are counted on (curricula/index.ts introScopeListOf) and not the open page (in no page order).
 // The stage boundaries are the curriculum's (`arcStages`, else the default); "Test this" takes the curriculum's own
 // statements (evidence/claims.ts testFromIdsOf). Otherwise the reason is on `__hazbot.arcRefused`. Debug: __hazbot.arc.

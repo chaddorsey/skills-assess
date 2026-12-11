@@ -23,7 +23,10 @@
 // a save, by the saved run. Nothing else reads a `saved` entry.
 import type { EvidenceEntry, IntroTriadRow, SavedEntry, SimRunLifecycle } from "@hazbot/contracts";
 
-// ---- The switch (in no defaults profile: plan 030 "Owner's answers"; a profile carrying it is a bail-out).
+// ---- The switch. Plan 030 EA (the owner's round-5 R5-merge, "Merge and leave intro=1 on for testing"): ON by default in
+// flood's and Evolution Readiness's defaults profiles (defaults.ts); `intro=0` in the URL turns it off. Was: in no defaults
+// profile (plan 030 "Owner's answers"; a profile carrying it was a bail-out). Comments elsewhere that still say "in no
+// defaults profile" describe the state before EA.
 export const INTRO_PARAM = "intro";
 export const introOn = (search: string): boolean => new URLSearchParams(search).get(INTRO_PARAM) === "1";
 

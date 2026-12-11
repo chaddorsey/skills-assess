@@ -1,5 +1,5 @@
 // Plan 030 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3.4, B6): the intro sequence on the page, only with
-// intro=1 (in no defaults profile). Unit U6: the shared pure predicates live in evidence/intro-sequence.ts (the flood
+// intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off). Unit U6: the shared pure predicates live in evidence/intro-sequence.ts (the flood
 // situations, which may import nothing from features/, read them) and flood's reader in
 // sims/flooding-model/facts/intro-reader.ts; both are re-exported here, the module B6 names.
 //
