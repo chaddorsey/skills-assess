@@ -16,7 +16,7 @@
 // readiness/run-lifecycle.ts) on one of the card's pages, or a Wonder on a statement the card speaks to. A card falls
 // due only between runs (features/resources.ts holds an offer while a run is open), once per student.
 //
-// Pictures: none. Every real picture is on er.concord.org with no licence stated, and some are stock photos; plan 022
+// Pictures: none. Every real picture is on the Concord Evolution Readiness site with no licence stated, and some are stock photos; plan 022
 // K12 forbids copying them. Each card's `pictures` entry names an openly licensed picture that would suit, for the
 // owner; nothing was fetched and no `media` is listed, so pictures=1 changes nothing here.
 //
