@@ -27,7 +27,7 @@ const TEST_MS = 300_000;
 const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const RUN_POLL_MS = 75_000;
-const SHOTS = new URL("../../../docs/completion/030-BR2-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-BR3-shots/", import.meta.url);
 const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : ""}`;
 const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 

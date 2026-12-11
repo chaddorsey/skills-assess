@@ -50,7 +50,7 @@ const RUN_MS = 120_000;
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
 // BR2 (named edit; was 030-BR-shots/, kept as BR's record): this unit's pictures.
-const SHOTS = new URL("../../../docs/completion/030-BR2-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-BR3-shots/", import.meta.url);
 const shot = async (page: Page, name: string) => {
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: new URL(name, SHOTS).pathname });
