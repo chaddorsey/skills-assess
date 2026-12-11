@@ -14,6 +14,8 @@ export default defineConfig({
   optimizeDeps: { include: ["iframe-phone"] },
   // Plan 019, unit G6: the researcher dashboard is a second, separate entry (dashboard.html). The activity page
   // (index.html) neither imports nor links to it; only the dashboard reaches the reporting layer.
+  // (Since 2026-12-10, on the owner's instruction: the activity page's turned-up corner links to summary.html, and the
+  // page starts the reporting layer's worker for a count of new evidence; docs/completion/evidence-signal.md.)
   build: {
     rollupOptions: {
       input: {

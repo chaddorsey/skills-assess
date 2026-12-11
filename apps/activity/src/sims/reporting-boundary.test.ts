@@ -1,7 +1,8 @@
 // Plan 010, unit C4: the extractors and @hazbot/reporting are for reports
 // only. No source file under apps/activity/src outside a `reporting/` folder
 // may import @hazbot/reporting or anything in a `reporting/` folder; test files
-// (*.test.ts) are exempt. So nothing in the page, the engine, the record or the
+// (*.test.ts) are exempt. (One named exception since 2026-12-10, not an import: features/evidence-signal.ts starts
+// reporting/live/worker.ts as a separate script and gets counts back; see the test of it below.) So nothing in the page, the engine, the record or the
 // learner state can reach an extractor, an item or a rating.
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
@@ -65,6 +66,23 @@ describe("only reports reach the extractors", () => {
         .map((s) => `${relative(SRC, f)}: ${s}`),
     );
     expect(hits).toEqual([]);
+  });
+
+  // The owner, 2026-12-10 (the evidence signal, features/evidence-signal.ts): the page shows that the record gained a
+  // piece of evidence. ONE page module starts the reporting layer's worker (reporting/live/worker.ts) as a separate
+  // script, by URL, and gets back counts only. That is the one named exception; a `new URL(...)` is not an import, so
+  // the test above does not see it, and this test keeps it to that one file and that one worker.
+  it("only features/evidence-signal.ts starts a reporting worker, and only reporting/live/worker.ts", () => {
+    const files = sourceFiles(SRC).filter((f) => !inReportingFolder(f) && !isTest(f));
+    const urls = files.flatMap((f) =>
+      [...readFileSync(f, "utf8").matchAll(/new\s+URL\(\s*(['"`])([^'"`]+)\1\s*,\s*import\.meta\.url\s*\)/g)]
+        .filter((m) => reachesReporting(f, m[2]!))
+        .map((m) => `${relative(SRC, f)}: ${m[2]}`),
+    );
+    expect(urls).toEqual([`${join("features", "evidence-signal.ts")}: ../reporting/live/worker.ts`]);
+    // What crosses back is two counts (reporting/live/worker.ts SignalReply).
+    const reply = /export interface SignalReply \{([^}]*)\}/.exec(readFileSync(join(SRC, "reporting", "live", "worker.ts"), "utf8"))![1]!;
+    expect([...reply.matchAll(/readonly (\w+): (\w+);/g)].map((m) => `${m[1]}:${m[2]}`)).toEqual(["fresh:number", "total:number"]);
   });
 
   it("the extractors exist where this test looks for them", () => {
