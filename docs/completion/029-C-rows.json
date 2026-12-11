@@ -1,0 +1,83 @@
+{
+  "sections": [
+    {
+      "id": "arc-c",
+      "title": "After the intro pages: adapt, then write your own (plan 029 Part C)",
+      "what": "Part C is built for flood, behind the intro switch (intro=1), which is still in no defaults profile. On flood's 3rd and 4th model pages, Hazbot points without words at the statement card's \"Test this\" button. On the 5th page and later, he points without words at the words box. These are the questions the build could not settle from your answers. Each row has a recommendation. Details: docs/completion/029-C.md.",
+      "rows": [
+        {
+          "id": "C-adapt-when",
+          "text": "When should Hazbot point at \"Test this\"? The button only appears on a card the student has already answered. As built, the point comes right after the student answers a statement a second time, citing a run. That happens when a later run shows the statement again and the card comes back beside that run.",
+          "context": "Part C says to point when a statement the student answered shows up again on a later run. At that moment the card on screen is the one brought back beside the new run, which is not yet answered, so \"Test this\" is not showing. The build therefore waits for the answer. Before then there is nothing to point at.",
+          "recommend": "as-built",
+          "choices": [
+            { "id": "as-built", "label": "Right after the second answer (as built)" },
+            { "id": "first-answer", "label": "Right after the first answer citing a run, without waiting for a later run" },
+            { "id": "other", "label": "Something else (say what)" }
+          ]
+        },
+        {
+          "id": "C-early-stage1",
+          "text": "Writing your own claim can start early, after two adaptations the student made without being prompted. Should that early start also apply on the first two pages (the intro-triad pages), or only on pages 3 and 4?",
+          "context": "As built, it applies on pages 3 and 4 only. Pages 1 and 2 stay intro pages, because you scoped intro triads to the first two pages.",
+          "recommend": "pages-3-4",
+          "choices": [
+            { "id": "pages-3-4", "label": "Only on pages 3 and 4 (as built)" },
+            { "id": "also-1-2", "label": "Also on pages 1 and 2" }
+          ]
+        },
+        {
+          "id": "C-unprompted",
+          "text": "What counts as an \"unprompted\" adaptation? As built, an adaptation counts as prompted only if Hazbot pointed at \"Test this\" after that statement's card came up and before the student saved the adaptation. Every other adaptation counts as unprompted.",
+          "context": "The intro fade already counts an answer as unprompted when no rule or Hazbot posed it. A wordless point leaves no such mark in the record, so the build adds the point itself as the test. A point on one card does not make the adaptation of a different card prompted.",
+          "recommend": "as-built",
+          "choices": [
+            { "id": "as-built", "label": "As built" },
+            { "id": "any-point-this-page", "label": "Prompted if Hazbot pointed at \"Test this\" anywhere on that page earlier" }
+          ]
+        },
+        {
+          "id": "C-author-held",
+          "text": "Hazbot points at the words box after a run that showed none of the student's statements. As built, the student's statements are every statement they answered Agree or Disagree, with or without a run, plus every statement they adapted. Is that the right set?",
+          "context": "Part C says \"no statement the student holds\". A statement and its opposite count as one. For a student who holds nothing yet, every run qualifies.",
+          "recommend": "as-built",
+          "choices": [
+            { "id": "as-built", "label": "As built" },
+            { "id": "cited-only", "label": "Only statements they answered citing a run, plus their adaptations" }
+          ]
+        },
+        {
+          "id": "C-prefill",
+          "text": "Part C offered a second way to adapt: open the sentence starter already filled in from the statement, so the student changes one part. You chose \"Test this\", so this was not built (unit C-U4). Build it later as well?",
+          "context": "It would work on flood and Evolution Readiness, which have sentence starters. Wildfire's box has its own frame.",
+          "recommend": "not-now",
+          "choices": [
+            { "id": "not-now", "label": "Not now; \"Test this\" only" },
+            { "id": "build", "label": "Build it as a second adapt option" }
+          ]
+        },
+        {
+          "id": "C-lab-pages",
+          "text": "Where do the Lab's two pages (a2p5, a3p2) sit in the arc? You said they count as later pages of the flood sequence. Flood's page list does not include them, so as built they have no stage, and nothing of the arc happens there.",
+          "context": "Counted by their place among flood's pages, a2p5 comes after flood's 2nd page and a3p2 after its 3rd, so both would be adapt pages (stage 2). The Lab has no notebook in its profile yet, so it has no \"Test this\". Either way nothing changes there until it does.",
+          "flag": "Nothing was built for the Lab.",
+          "recommend": "stage-2",
+          "choices": [
+            { "id": "stage-2", "label": "Both are adapt pages, counted by their place" },
+            { "id": "none", "label": "Neither: leave the Lab out of the arc" }
+          ]
+        },
+        {
+          "id": "C-wildfire-pieces",
+          "text": "Wildfire's stages are set as you asked: intro a2p3, adapt a2p4, write your own a2p5. Wildfire still cannot do the adapt or write steps. It has no claim cards or \"Test this\", its thinking box is not a target Hazbot can point at, and it has no claim readers. Commission those pieces?",
+          "context": "The build was told not to build missing pieces for another family. Wildfire's claim readers are already listed as plan 029 unit U10a.",
+          "recommend": "commission-later",
+          "choices": [
+            { "id": "commission-later", "label": "Yes, as a later unit, after the claim readers (U10a)" },
+            { "id": "no", "label": "No" }
+          ]
+        }
+      ]
+    }
+  ]
+}
