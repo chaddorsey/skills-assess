@@ -6,9 +6,10 @@
 //    citing the saved run; the next Start sends the siblings away (R4-card-over-signs).
 //  - a1p4: the same to the intro triad (IE-2 or IE-3: each scope page poses its own).
 //  - a1p3 without intro=1: nothing of the sequence.
-// Every test is held to 5 minutes; every wait is bounded. The records of the two intro walks are written to
-// fixtures/evolution-readiness/intro-ep-<page>.json (real recorded runs for the per-box reader tests,
-// sims/evolution-readiness/facts/boxes-recorded.test.ts). Pictures to docs/completion/030-EP-shots/.
+// Every test is held to 5 minutes; every wait is bounded. With HAZBOT_IE1_WRITE=1 (and only then) the records of
+// the two intro walks are written to fixtures/evolution-readiness/intro-ep-<page>.json (real recorded runs for the
+// per-box reader tests, sims/evolution-readiness/facts/boxes-recorded.test.ts); without it the committed recordings
+// are left as they are (plan 030 EA: before, every run rewrote them). Pictures to docs/completion/030-EP-shots/.
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -93,7 +94,9 @@ async function ready(page: Page, p: string, intro = true): Promise<void> {
     await expect(deck).toHaveCount(0, { timeout: STEP_MS });
   }
 }
+const WRITE = process.env.HAZBOT_IE1_WRITE === "1";
 const writeFixture = async (page: Page, p: string) => {
+  if (!WRITE) return;
   mkdirSync(FIXTURES, { recursive: true });
   writeFileSync(new URL(`intro-ep-${p}.json`, FIXTURES), JSON.stringify({ about: `Plan 030 EP: the record of e2e/ie1-evo-intro.spec.ts on ${p} (intro=1), real recorded runs with per-box places; read by sims/evolution-readiness/facts/boxes-recorded.test.ts.`, page: p, entries: await record(page) }, null, 1) + "\n");
 };
