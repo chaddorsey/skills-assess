@@ -227,16 +227,17 @@
 //    introUsesVisitCap, default evidence/intro-sequence.ts INTRO_MOVES_USE_VISIT_CAP, false): the three intro rows are
 //    outside the visit's cap of moves (D4 maxVisitMoves): not counted in it, not held back by it. The run's moves and
 //    the run's one card are unchanged. So an ordinary card may follow the intro triad on the same visit.
-import { FLOOD_TRIADS, type EvidenceEntry, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
+import { FLOOD_TRIADS, type EvidenceEntry, type IntroTriadRow, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
 import { heldKey } from "./flood-fade";
 // Plan 030, unit U7: B9 Q5b's defaults for the intro rows. BR4: BR3-budget's.
-import { INTRO_MOVES_USE_VISIT_CAP, INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD } from "../../evidence/intro-sequence";
+import { INTRO_MOVES_USE_VISIT_CAP, INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD, introRowsOn, introSignsUp } from "../../evidence/intro-sequence";
 // Plan 021, unit OX4.
 import { parseViewPage } from "../../curricula/open-pages";
 import { sameQuestion } from "../../evidence/question";
 import { floodOpenClaimOrder, openRelevanceOn } from "./open-hazbot";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
+  INTRO_LIVE_HOLDS,
   createFloodSituations,
   floodClaimOrder,
   floodScaffoldDecisions,
@@ -383,6 +384,11 @@ export interface FloodSchedulerOptions {
   // (R-intro-runs, R-intro-save, R-intro-triad) count against, and are held back by, the visit's cap of moves. True is
   // the rule before BR4.
   readonly introUsesVisitCap?: boolean;
+  // Plan 030 EP (the owner's round-4 R4-card-over-signs = wait, "Yes: the ordinary card waits until the signs are
+  // cleared"): whether a pending candidate WAITS now (it is not due while this says so, and is due again, at its own
+  // time, once it stops). Set by createFloodScaffold and the rows source only with intro=1: an ordinary statement card
+  // while an intro triad's signs are on the screen (evidence/intro-sequence.ts introSignsUp). Absent: nothing waits.
+  readonly waitsFor?: (c: FloodCandidate) => boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -506,6 +512,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
 
   const dueOf = (x: Pending): number | null => {
     if (waitsForRun(x.c) && blockedFor(x.c)) return null;
+    // Plan 030 EP (R4-card-over-signs): a card waiting for the intro triad's signs to be cleared.
+    if (options.waitsFor?.(x.c) === true) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
     if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) || isArcPoint(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
     // Plan 021, unit OX4 (companionSpans): no earlier than the last companion span's close.
@@ -842,6 +850,19 @@ export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, Floo
   readonly ownClaimsFirst?: boolean;
 }
 
+// Plan 030 EP (the owner's round-4 R4-card-over-signs = wait; docs/pedagogy/review/answers-2026-12-11-evo-round-4/
+// responses.json, rows as seen in docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json): the scheduler's
+// `waitsFor` for the intro sequence, family-neutral. An ordinary statement card (`holds`: flood's INTRO_LIVE_HOLDS, evo's
+// R-er-card and R-er-revisit) waits while an intro triad of its page has its signs on the screen (introSignsUp over the
+// page's intro rows, the record so far).
+export function introCardWaits(
+  intro: { readonly rows: readonly IntroTriadRow[]; readonly pageOrder: readonly string[]; readonly questionPages?: Readonly<Record<string, string>> },
+  seen: () => readonly EvidenceEntry[],
+  holds: ReadonlySet<string> = INTRO_LIVE_HOLDS as ReadonlySet<string>,
+): (c: FloodCandidate) => boolean {
+  return (c) => holds.has(c.row) && introSignsUp(seen(), introRowsOn(intro.rows, c.page, intro.pageOrder, intro.questionPages));
+}
+
 export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
   const reader = createFloodTriggerReader({ scaffold: true, ...(opts.seenEnough ? { seenEnough: opts.seenEnough } : {}) });
   // Plan 021, unit OX4: the record so far, for the open page's relevance (read only on a view page, cached per length).
@@ -877,6 +898,9 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     ...(opts.introTriadOverBudget === undefined ? {} : { introTriadOverBudget: opts.introTriadOverBudget }),
     // Plan 030 BR4 (BR3-budget; set only by a caller that names it).
     ...(opts.introUsesVisitCap === undefined ? {} : { introUsesVisitCap: opts.introUsesVisitCap }),
+    // Plan 030 EP (R4-card-over-signs = wait): only with the intro option (intro=1), an ordinary statement card waits
+    // while an intro triad of its page has its signs on the screen (the record so far, `seen`).
+    ...(opts.intro !== undefined ? { waitsFor: introCardWaits(opts.intro, () => seen) } : {}),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

@@ -19,12 +19,29 @@ export interface ArcPresented {
   readonly row: ArcRowId;
   readonly decisionKey: string;
   readonly at: string;
+  // Plan 030 EP (the owner's R4-adapt-why = retry): "held" while the card's "Why?" box hides "Test this"; "fired" once
+  // the point was made after it closed; "dropped" when it could not be made then (see `present`). Absent: pointed at
+  // once, as before.
+  readonly held?: "held" | "fired" | "dropped";
 }
 
 export interface ArcPresenter {
   present(row: ArcRowId, decisionKey: string, anchor: string): boolean;
   carried(): readonly ArcPresented[];
   idle(): Promise<void>;
+}
+
+// Plan 030 EP (the owner's round-4 answer R4-adapt-why = retry, "Yes: hold it and fire when \"Why?\" closes";
+// docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in
+// docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json): whether the control of `anchor` is on the page but
+// hidden only because its statement card's "Why?" box is open (features/statement.ts: the card's root carries
+// `data-mode`, "why" while the box is open, and `syncTest` hides "Test this" while the mode is not "ask").
+export function arcHiddenByWhy(anchor: string, doc: Document = document): boolean {
+  const loc = ARC_PAGE_ANCHORS[anchor];
+  if (loc === undefined || loc.by !== "css") return false;
+  const el = doc.querySelector<HTMLElement>(loc.selector);
+  if (el === null || !el.isConnected) return false;
+  return el.closest<HTMLElement>("[data-mode]")?.dataset.mode === "why";
 }
 
 // Whether the control of a page anchor is on the page and shown now.
@@ -36,7 +53,14 @@ export function arcControlShown(anchor: string, doc: Document = document): boole
   return !(el as HTMLButtonElement).disabled;
 }
 
-export function createArcPresenter(o: { readonly dispatch: Dispatch; readonly doc?: Document; readonly timers?: { set(fn: () => void, ms: number): unknown } }): ArcPresenter {
+export function createArcPresenter(o: {
+  readonly dispatch: Dispatch;
+  readonly doc?: Document;
+  readonly timers?: { set(fn: () => void, ms: number): unknown };
+  // Plan 030 EP (R4-adapt-why): whether a run is open now (the simulation's facts member). A point held behind "Why?" is
+  // dropped, not made, if a run is open when "Why?" closes (the arc's points never come during a run). Absent: never.
+  readonly runOpen?: () => boolean;
+}): ArcPresenter {
   const doc = o.doc ?? document;
   const timers = o.timers ?? { set: (fn: () => void, ms: number) => setTimeout(fn, ms) };
   const log: ArcPresented[] = [];
@@ -44,26 +68,65 @@ export function createArcPresenter(o: { readonly dispatch: Dispatch; readonly do
   const enqueue = (f: () => Promise<void>): void => {
     queue = queue.then(f).catch((e: unknown) => console.warn("arc: an act failed:", e));
   };
+  // Plan 030 EP (R4-adapt-why = retry): the one R-adapt point held while "Why?" is open, and what watches for it to close.
+  let holding: { readonly entry: { -readonly [K in keyof ArcPresented]: ArcPresented[K] }; readonly stop: () => void } | null = null;
+  const settle = (outcome: "fired" | "dropped"): void => {
+    if (holding === null) return;
+    const h = holding;
+    holding = null;
+    h.stop();
+    h.entry.held = outcome;
+    if (outcome === "fired") point(h.entry.at);
+  };
+  const check = (): void => {
+    if (holding === null) return;
+    const anchor = holding.entry.at;
+    if (arcControlShown(anchor, doc)) return settle(o.runOpen?.() === true ? "dropped" : "fired");
+    if (!arcHiddenByWhy(anchor, doc)) settle("dropped");
+  };
+  const hold = (entry: ArcPresented & { held: "held" }): void => {
+    // A newer hold replaces an older one (one card, one "Test this").
+    if (holding !== null) settle("dropped");
+    const View = doc.defaultView;
+    const observer = View?.MutationObserver ? new View.MutationObserver(() => check()) : null;
+    observer?.observe(doc.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-mode", "hidden", "disabled"] });
+    holding = { entry, stop: () => observer?.disconnect() };
+  };
+  function point(anchor: string): void {
+    const target = { kind: "anchor", id: anchor } as const;
+    enqueue(async () => {
+      const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
+      if (!look.ok) return;
+      await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;
+      // Plan 030 BR2 (BR-save-point-aim): the control is ringed (`pulse`), as the intro points and the flood tour's page
+      // points are; the ring is cleared before he goes home. Was: lookAt and pointAt only (features/intro-sequence.ts).
+      await o.dispatch({ source: "rules", action: { type: "pulse", anchor: anchor as never } }).completed;
+      timers.set(
+        () =>
+          enqueue(async () => {
+            await o.dispatch({ source: "rules", action: { type: "clearPulse" } }).completed;
+            await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
+          }),
+        ARC_POINT_HOLD_MS,
+      );
+    });
+  }
   return {
     present(row, decisionKey, anchor) {
-      if (!arcControlShown(anchor, doc)) return false;
-      const target = { kind: "anchor", id: anchor } as const;
-      enqueue(async () => {
-        const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
-        if (!look.ok) return;
-        await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;
-        // Plan 030 BR2 (BR-save-point-aim): the control is ringed (`pulse`), as the intro points and the flood tour's page
-        // points are; the ring is cleared before he goes home. Was: lookAt and pointAt only (features/intro-sequence.ts).
-        await o.dispatch({ source: "rules", action: { type: "pulse", anchor: anchor as never } }).completed;
-        timers.set(
-          () =>
-            enqueue(async () => {
-              await o.dispatch({ source: "rules", action: { type: "clearPulse" } }).completed;
-              await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
-            }),
-          ARC_POINT_HOLD_MS,
-        );
-      });
+      if (!arcControlShown(anchor, doc)) {
+        // Plan 030 EP (the owner's R4-adapt-why = retry): R-adapt falling due while the card's "Why?" box hides "Test
+        // this" is HELD (accepted now, so the scheduler counts it delivered) and the point is made when "Why?" closes and
+        // "Test this" shows. Dropped instead if the control is gone or hidden for another reason first, or a run is open
+        // then, or a newer hold replaces it. Was: refused (false) and lost for that run.
+        if (row === "R-adapt" && arcHiddenByWhy(anchor, doc)) {
+          const entry = { row, decisionKey, at: anchor, held: "held" as const };
+          log.push(entry);
+          hold(entry);
+          return true;
+        }
+        return false;
+      }
+      point(anchor);
       log.push({ row, decisionKey, at: anchor });
       return true;
     },

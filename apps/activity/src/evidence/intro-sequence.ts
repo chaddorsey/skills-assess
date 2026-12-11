@@ -158,6 +158,37 @@ export function introTriadAnswered(entries: readonly EvidenceEntry[], rows: read
   });
 }
 
+// Plan 030 EP (the owner's round-4 answer R4-card-over-signs = wait, "Yes: the ordinary card waits until the signs are
+// cleared"; docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json, rows as seen in
+// docs/pedagogy/review/evo-round-4-2026-12-11/extra-sections.json): whether an intro triad's signs are on the screen
+// now, read from the record: the latest `showSigns` whose ideas are exactly a row of `rows` (the page's intro
+// rows; introShown's reading), made on the current visit (after the latest `rung` entry and the latest `session`: a page
+// change or a load rebuilds the stage, so no sign survives it), and NOT followed by a `familyLeave` naming every one
+// of its siblings (the family's own leave, features/intro-sequence.ts: the intro presenter sends the intro triad's
+// siblings away at the first Start after the triad is answered or passed by). A lowered sign (`lowerSigns`) is still on
+// the screen: it rests, it does not leave (features/family.ts `lowerSigns`).
+export function introSignsUp(entries: readonly EvidenceEntry[], rows: readonly { readonly id: string; readonly signs: readonly string[] }[]): boolean {
+  if (rows.length === 0) return false;
+  let shown: Set<string> | null = null;
+  for (const e of entries) {
+    if (e.kind === "rung" || e.kind === "session") {
+      shown = null;
+      continue;
+    }
+    if (e.kind !== "action-dispatched") continue;
+    if (e.action.type === "showSigns") {
+      const ideas = e.action.signs.map((x) => x.idea);
+      const isIntro = rows.some((r) => r.signs.length === ideas.length && r.signs.every((x, i) => x === ideas[i]));
+      // Any other showing on the page replaces the signs (features/family.ts showSigns stows a sign it does not name).
+      shown = isIntro ? new Set(e.action.signs.map((x) => x.sibling as string)) : null;
+    } else if (e.action.type === "familyLeave" && shown !== null) {
+      for (const sb of e.action.siblings) shown.delete(sb as string);
+      if (shown.size === 0) shown = null;
+    }
+  }
+  return shown !== null;
+}
+
 // ---- Runs and saves.
 
 export interface IntroClosedRun {

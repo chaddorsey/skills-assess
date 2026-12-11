@@ -982,7 +982,7 @@ function mountIntroPresenter(
 // statements (evidence/claims.ts testFromIdsOf). Otherwise the reason is on `__hazbot.arcRefused`. Debug: __hazbot.arc.
 function mountArcPresenter(
   ctx: Pick<FeatureContext, "sim" | "debug">,
-  actions: Pick<Actions, "dispatcher">,
+  actions: Pick<Actions, "dispatcher" | "record">,
   search: string,
   openView: OpenView | null,
 ): FloodArcPresenter | null {
@@ -996,7 +996,9 @@ function mountArcPresenter(
   const pageOrder = curriculum === null ? undefined : introScopeListOf(curriculum);
   if (curriculum === null || pageOrder === undefined) return refuse("the curriculum has no page list (K12, K1)");
   const stages = arcStagesOf(curriculum);
-  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never) });
+  // Plan 030 EP (R4-adapt-why = retry): a point held behind "Why?" is dropped if a run is open when "Why?" closes.
+  const facts = engineFreeFacts(resolveSim(ctx.sim)).facts;
+  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never), runOpen: () => facts?.runOpen(actions.record.entries()) ?? false });
   ctx.debug.arc = { stages, carried: () => presenter.carried() };
   return { situations: { pageOrder, stages, testFromIds: testFromIdsOf(curriculum.statements) }, present: (row, key, anchor) => presenter.present(row, key, anchor) };
 }

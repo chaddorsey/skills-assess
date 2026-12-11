@@ -19,6 +19,9 @@
 //    the row is put up naming it (one familyEnter, ONE showSigns; the student's pick posts the posing with that support,
 //    and the card opens: existing). Its `uptake`: "taken" at the answer to the picked posing; "superseded" at another
 //    posing first, at a page change, or when a run is started with nothing picked (the signs come down then).
+//  - Plan 030 EP (the owner's R4-card-over-signs = wait): once that uptake is written, the first Start sends the intro
+//    triad's siblings away (ONE `familyLeave` of the showing's siblings), so the signs are cleared from the screen; the
+//    ordinary cards wait until then (evidence/intro-sequence.ts introSignsUp, read by the situations).
 // No verdict is shown (B9 Q4's default, INTRO_VERDICT); the card's evidence picker is neither pre-selected nor pointed at
 // (B9 Q6/Q9's default, INTRO_PICKER_POINT).
 import type { EvidenceDraft, EvidenceEntry, IntroTriadRow } from "@hazbot/contracts";
@@ -114,8 +117,17 @@ export function createIntroPresenter(o: {
     open = null;
     o.record.append({ kind: "uptake", supportSeq: s, outcome });
   };
+  // Plan 030 EP (the owner's round-4 R4-card-over-signs = wait, "Yes: the ordinary card waits until the signs are
+  // cleared"): the siblings standing with the intro triad's signs (its showing), until they are sent away. Nothing
+  // cleared them before: a pick lowers the other signs (they rest on screen, features/family.ts `lowerSigns`) and an
+  // unpicked showing's signs are lowered at the next Start (statement-family.ts, T3). Now, at the first Start after the
+  // intro triad is answered or passed by (its uptake written), the family leaves (`familyLeave` of the showing's
+  // siblings, the leave "Change my mind" uses). The ordinary cards the situations hold meanwhile read the record's
+  // showSigns and familyLeave (evidence/intro-sequence.ts introSignsUp). A page change or a load rebuilds the stage.
+  let standing: readonly string[] | null = null;
   const unsubscribe = o.record.subscribe((e) => {
-    if (open === null) return;
+    if (e.kind === "rung" || e.kind === "session") standing = null;
+    if (open === null) return leaveAtStart(e);
     if (e.kind === "rung") return uptake("superseded");
     if (e.kind === "statement") {
       if (e.response === null) {
@@ -125,7 +137,16 @@ export function createIntroPresenter(o: {
       return;
     }
     if (e.kind === "student-event" && open.posed === null && o.poser.showing() !== null && o.runOpen(o.record.entries())) uptake("superseded");
+    if (open === null) leaveAtStart(e);
   });
+  function leaveAtStart(e: EvidenceEntry): void {
+    if (standing === null || e.kind !== "student-event" || !o.runOpen(o.record.entries())) return;
+    const siblings = standing;
+    standing = null;
+    enqueue(async () => {
+      await o.dispatch({ source: "rules", action: { type: "familyLeave", siblings } }).completed;
+    });
+  }
 
   const presentTriad = (decisionKey: string): boolean => {
     const entries = o.record.entries();
@@ -149,6 +170,8 @@ export function createIntroPresenter(o: {
     enqueue(async () => {
       const r: TriadPoseResult = await o.poser.pose(choice.row, choice.target, { supportSeq: support.seq, ...(extra ?? {}) });
       if (!r.ok && open !== null && open.support === support.seq) uptake("superseded");
+      // Plan 030 EP (R4-card-over-signs): the showing's siblings stand until sent away (see `standing`).
+      if (r.ok) standing = r.showing.signs.map((x) => x.sibling);
     });
     return true;
   };

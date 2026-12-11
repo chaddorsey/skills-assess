@@ -55,7 +55,8 @@ const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
 // BR2 (named edit; was 030-BR-shots/, kept as BR's record): this unit's pictures.
 // BR4 (named edit; was 030-BR3-shots/, kept as BR3's record): this unit's pictures.
-const SHOTS = new URL("../../../docs/completion/030-BR4-shots/", import.meta.url);
+// EP: pictures to docs/completion/030-EP-shots/.
+const SHOTS = new URL("../../../docs/completion/030-EP-shots/", import.meta.url);
 const shot = async (page: Page, name: string) => {
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: new URL(name, SHOTS).pathname });
@@ -243,6 +244,11 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   const run3 = await runToEnd(page, sim, "Long");
   await expect.poll(async () => (await decisions(page)).filter((d) => /^R-card:(\d+) /.test(d) && Number(/^R-card:(\d+)/.exec(d)![1]) > run3.seq), { timeout: 90_000, intervals: [1000] }).not.toEqual([]);
   note("after run 3 decisions", (await decisions(page)).filter((d) => d.startsWith("R-")));
+  // EP (the owner's round-4 R4-card-over-signs = wait): the intro triad's siblings were sent away at run 3's Start
+  // (ONE familyLeave after it), so run 3's ordinary card comes with no intro sign on screen.
+  const leaves = (await record(page)).filter((e) => e.kind === "action-dispatched" && e.action.type === "familyLeave" && e.seq > run3.seq);
+  note("familyLeave after run 3's Start", leaves.map((e) => ({ seq: e.seq, siblings: e.action.siblings })));
+  expect(leaves.length).toBe(1);
   await page.waitForTimeout(1500);
   await shot(page, "07-after-answer-run3.png");
   expect(errors).toEqual([]);

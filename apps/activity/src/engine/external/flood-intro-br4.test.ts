@@ -12,6 +12,7 @@ import { FLOOD_SCAFFOLD_DEFAULTS } from "./flood-situations";
 import { HEAVY_LONG, LiveRecord, curveSeries, idle } from "./flood-situations.testkit";
 
 const LONG = curveSeries(HEAVY_LONG, 337);
+const SIBS = ["chick", "crocodile", "rabbit"];
 const ORDER = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"];
 const ROW_A1: IntroTriadRow = { id: "IF-X1", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [false, false, true] };
 // Flood's own D4 (per run, maxVisitMoves 4), as the page passes it.
@@ -34,12 +35,16 @@ function visit(): { r: LiveRecord; run3: number } {
   r.record.append({ kind: "saved", item: `run:br4:${run2}`, itemKind: "run", sessionId: "br4", startedSeq: run2, pausedSeq: null, page: "a1p7", pieces: ["picture"], reproducible: false, reason: "fixture", assistance: "unaided", supportSeq: null } as never);
   idle(r, 30_000).tab("graph");
   // The presenter's put-up (features/intro-sequence.ts): the row's three signs, in order.
-  r.record.append({ kind: "action-dispatched", source: "rules", action: { type: "showSigns", signs: ROW_A1.signs.map((idea) => ({ idea })) } } as never);
+  r.record.append({ kind: "action-dispatched", source: "rules", action: { type: "showSigns", signs: ROW_A1.signs.map((idea, i) => ({ idea, sibling: SIBS[i] })) } } as never);
   const s = r.record.append({ kind: "support", decisionKey: `intro:IF-X1:run:br4:${run2}`, target: "ST-F-032", intent: "compare", ladderRung: 6, source: "rules", presenter: "sibling" } as never);
   const p = r.record.append({ kind: "statement", statementId: "ST-F-032", presenter: "activity", words: "w", response: null, supportSeq: s.seq } as never);
   r.record.append({ kind: "statement", statementId: "ST-F-032", posedSeq: p.seq, response: "agree", evidence: [{ kind: "run", run: 2 }], prediction: null, assistance: "prompted-content", supportSeq: s.seq } as never);
   idle(r, 5_000);
-  r.restart().start({ storm: 3 }).end(LONG);
+  // Plan 030 EP (R4-card-over-signs = wait): at run 3's Start the presenter sends the intro triad's siblings away
+  // (features/intro-sequence.ts), so its signs are cleared before run 3's ordinary card is due.
+  r.restart().start({ storm: 3 });
+  r.record.append({ kind: "action-dispatched", source: "rules", action: { type: "familyLeave", siblings: SIBS } } as never);
+  r.end(LONG);
   const run3 = startSeqs(r)[2]!;
   idle(r, 30_000).tab("maps");
   return { r, run3 };

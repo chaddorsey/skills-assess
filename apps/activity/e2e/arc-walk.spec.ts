@@ -23,6 +23,11 @@
 // that run, which is the adapt rule's first answer. Run 4's moment brings ST-F-010's card back (R-revisit, after the
 // revisit spacing), the walk agrees citing run 4, and the point at "Test this" follows. The wait for a card or a session
 // after each run is 30 s (the quiet interval is 20 s after the run's end). Pictures to docs/completion/030-BR4-shots/.
+// EP (named edit; the owner's round-4 R4-adapt-why = retry: the point at "Test this" that falls due while the card's
+// "Why?" box is open is HELD and made when "Why?" closes, features/arc.ts): page 3 no longer skips "Why?" at once after
+// run 4's answer. It leaves "Why?" open, waits for R-adapt to be decided "delivered" (held), checks that no point at "Test
+// this" was made while "Why?" is open, takes a picture, then skips "Why?" and expects the point. Runs 1-3 skip "Why?" as
+// before. Pictures to docs/completion/030-EP-shots/.
 import { mkdirSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -33,7 +38,7 @@ const TEST_MS = 300_000;
 const LOAD_MS = 90_000;
 const STEP_MS = 10_000;
 const RUN_POLL_MS = 75_000;
-const SHOTS = new URL("../../../docs/completion/030-BR4-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-EP-shots/", import.meta.url);
 const url = (p: string, intro = true) => `/?sim=flooding-model&page=${p}&defaults=on${intro ? "&intro=1" : ""}`;
 const note = (label: string, v: unknown) => console.log(`ARC-BR ${label} ${JSON.stringify(v)}`);
 
@@ -94,7 +99,7 @@ async function ready(page: Page, to: string, intro = true): Promise<FrameLocator
   return sim;
 }
 // Answer the card on screen Agree; cite the latest run when the card offers its run picker (bounded throughout).
-async function agreeOnCard(page: Page): Promise<string> {
+async function agreeOnCard(page: Page, keepWhy = false): Promise<string> {
   const card = page.getByTestId("statement-card");
   const agree = card.getByTestId("statement-agree");
   if (!(await agree.isVisible().catch(() => false)) || !(await agree.isEnabled().catch(() => false))) return "no card to answer";
@@ -108,8 +113,10 @@ async function agreeOnCard(page: Page): Promise<string> {
     // BR4 (named edit; br4a: R-adapt was raised after run 4's answer but REFUSED, because the card's "Test this" is
     // hidden while its "Why?" box is open, features/statement.ts syncTest): the student skips "Why?", as a student moving
     // on would, so the card is back to its answered state with "Test this" shown when the point falls due.
+    // EP: with `keepWhy`, "Why?" is left open (the caller closes it).
     const skip = card.getByTestId("statement-why-skip");
     if (await skip.isVisible().catch(() => false)) {
+      if (keepWhy) return `agreed ${id}, cited run ${values.at(-1)}, Why? left open`;
       await skip.click({ timeout: STEP_MS });
       return `agreed ${id}, cited run ${values.at(-1)}, skipped Why?`;
     }
@@ -163,7 +170,18 @@ test("arc page 3 (a2p6, stage 2): an answered statement shown again and re-answe
     if ((await pointsSince(page, enter)).includes("page:test-this")) break;
     await runToEnd(page, sim, "Heavy", "Long", waters[k]);
     await expect.poll(async () => (await agreeShown()) || (await sessionShown()), { timeout: 30_000, intervals: [1000] }).toBe(true).catch(() => undefined);
-    note(`run ${k + 1}: answer`, (await sessionShown()) ? await answerSession() : await agreeOnCard(page));
+    note(`run ${k + 1}: answer`, (await sessionShown()) ? await answerSession() : await agreeOnCard(page, k >= 3));
+    // EP (R4-adapt-why = retry): with "Why?" open, R-adapt is decided "delivered" (held) and no point is made; once
+    // "Why?" is skipped, the point at "Test this" follows.
+    const skipWhy = page.getByTestId("statement-card").getByTestId("statement-why-skip");
+    if (k >= 3 && (await skipWhy.isVisible().catch(() => false))) {
+      await expect.poll(async () => (await decisions(page)).some((d) => /^R-adapt:\d+ delivered/.test(d)), { timeout: 30_000, intervals: [1000] }).toBe(true).catch(() => undefined);
+      const heldPoints = await pointsSince(page, enter);
+      note(`run ${k + 1}: while Why? is open`, { adapt: (await decisions(page)).filter((d) => d.startsWith("R-adapt")), points: heldPoints, carried: await page.evaluate(() => (window as any).__hazbot.arc?.carried?.() ?? null) });
+      expect(heldPoints).not.toContain("page:test-this");
+      await page.screenshot({ path: new URL("10a-adapt-held-why-open.png", SHOTS).pathname });
+      await skipWhy.click({ timeout: STEP_MS });
+    }
     if (k >= 3) await expect.poll(async () => pointsSince(page, enter), { timeout: 30_000, intervals: [1000] }).toContain("page:test-this").catch(() => undefined);
     note(`run ${k + 1}: decisions`, (await decisions(page)).filter((d) => /^R-(card|revisit|adapt|triad|intro|prove)/.test(d)));
     note(`run ${k + 1}: points`, await pointsSince(page, enter));
