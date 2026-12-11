@@ -35,11 +35,16 @@ the record of what was built, what was decided, and what was not checked.
 
 ### The animation (`features/evidence-signal.ts`)
 
-- Total `FLIGHT_MS = 1150`; lift `LIFT_MS = 200` (the card rises 16 px in place).
-- Then a throw: across the screen with slight acceleration, up to the top of an arc (36 to 96 px, 7% of the distance),
-  and a fall that quickens (gravity-like easing), ending with the card's centre just inside the lower-right corner.
-- 74% to 86% of the way: a purple glow and slight brightening. From 84%: shrink to 0.2 and fade to 0 on an accelerating
-  ease.
+- **Corrected 2026-12-10 by the owner**, after seeing the first version (the card appeared in the lower-left and was
+  thrown across the page): "Cards should appear in the lower right, just above the corner, then lift-drop into the
+  lower-right corner, not fly across the page." The first version read the request's "lower-left corner" literally;
+  do not go back to it.
+- The card appears at right 14 px, bottom 58 px (40 x 52), just above the corner.
+- Total `FLIGHT_MS = 1150`; lift `LIFT_MS = 200` (the card rises about 26 px), a short moment at the top, then a
+  fall that quickens (gravity-like easing) with a drift of 22 px to the right, ending with the card's centre just
+  inside the corner.
+- From 74% to 86% of the way: a purple glow and slight brightening. From 80%: shrink to 0.2 and fade to 0 on an
+  accelerating ease.
 - At 72% the corner grows from 20 px to 40 px (class `swallow`) and settles after the card is gone.
 - One card at a time; at most one more waits. Several pieces of evidence found in one reading of the record play one
   card, not one each.
@@ -111,8 +116,9 @@ Checked (2026-12-10, worktree `/Users/chaddorsey/.hazbot-worktrees/evidence-sign
   - the corner's cursor is `pointer`; pressing it opened `summary.html?sim=flooding-model` in a new tab;
   - that tab showed "Just now" below the two opening cards; pressing its row scrolled to the highlighted block in
     skill 3.1; 2.5 s later that block and its row had the class `viewed`.
-  - the flight, paused at set times at 1440 px wide (card's left edge, top): 200 ms (122, 814); 450 ms (390, 724);
-    700 ms (789, 739); 900 ms (1112, 778); 1040 ms (1305, 823), opacity 0.80; 1100 ms (1371, 850), opacity 0.54.
+  - the drop (the corrected version), paused at set times at 1440 x 900 (card's left edge, top): 200 ms (1384, 770);
+    450 ms (1384, 770); 700 ms (1388, 789); 900 ms (1394, 816); 1040 ms (1402, 845), opacity 0.80; 1100 ms
+    (1409, 862), opacity 0.54. The Just now checks above were made with the first version of the animation.
 
 Not checked, or checked and found wanting:
 

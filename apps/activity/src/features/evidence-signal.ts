@@ -3,8 +3,8 @@
 //  - the page's lower-right corner looks slightly turned up, showing the reporting pages' background colour under it.
 //    Hovering turns it a little more and shows the link pointer; pressing it opens the summary page
 //    (summary.html?sim=<key>) in a new tab;
-//  - when the record gains a piece of evidence, a small blue-purple page-shaped card appears in the lower-left corner,
-//    lifts (about 0.2 s), is thrown along a falling arc into the lower-right corner, glows briefly as it enters,
+//  - when the record gains a piece of evidence, a small blue-purple page-shaped card appears in the lower-right, just
+//    above the corner, lifts (about 0.2 s), drops into the corner, glows briefly as it enters,
 //    and fades with an accelerating ease while the corner lifts to take it. About 1.15 s in all.
 //
 // What counts as evidence is decided in the reporting layer, which no page module imports
@@ -31,9 +31,12 @@ export const FLIGHT_MS = 1150;
 export const LIFT_MS = 200;
 const SWALLOW_AT = 0.72;
 const POLL_MS = 600;
-// Where the card appears (the CSS below says the same): the lower-left, clear of the "Next page" button.
-const CARD_LEFT = 124;
-const CARD_BOTTOM = 16;
+// Where the card appears (the CSS below says the same): the lower-right, just above the corner. The owner,
+// 2026-12-10, after seeing the first version throw the card across the page from the lower-left: "Cards should
+// appear in the lower right, just above the corner, then lift-drop into the lower-right corner, not fly across the
+// page."
+const CARD_RIGHT = 14;
+const CARD_BOTTOM = 58;
 const SETTLE_MS = 350;
 
 const CSS = String.raw`
@@ -47,7 +50,7 @@ const CSS = String.raw`
 .evidence-corner .flap { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%);
   background: linear-gradient(135deg, var(--ec-flap) 0%, var(--ec-flap) 30%, #dcd6cb 50%); }
 .evidence-corner:focus-visible .lift { filter: drop-shadow(0 0 3px #1b4791); }
-.evidence-card-x, .evidence-card-y { position: fixed; left: 124px; bottom: 16px; width: 40px; height: 52px; pointer-events: none; z-index: 2147483001; }
+.evidence-card-x, .evidence-card-y { position: fixed; right: 14px; bottom: 58px; width: 40px; height: 52px; pointer-events: none; z-index: 2147483001; }
 .evidence-card-y { position: absolute; left: 0; bottom: 0; filter: drop-shadow(0 2px 3px rgba(40, 30, 90, .35)); }
 .evidence-card { position: absolute; inset: 0; opacity: 0; border-radius: 5px; background: linear-gradient(150deg, #5672f2 0%, #7a5ff3 55%, #9357ee 100%);
   clip-path: polygon(0 0, 70% 0, 100% 23%, 100% 100%, 0 100%); }
@@ -150,28 +153,28 @@ export function mountEvidenceSignal(sim: string, doc: Document = document): Evid
     x.append(y);
     doc.body.append(x);
 
-    // From the card's place (CARD_LEFT, CARD_BOTTOM, 40 x 52; beside the page's "Next page" button, not on it) to the corner: its centre ends just inside the corner.
-    const dx = Math.max(120, win.innerWidth - CARD_LEFT - 20 - 14);
-    const dy = CARD_BOTTOM + 26 - 12;
-    const arc = Math.min(96, Math.max(36, dx * 0.07));
+    // From the card's place (CARD_RIGHT, CARD_BOTTOM, 40 x 52) straight down and a little right, so that its centre
+    // ends just inside the corner.
+    const dx = CARD_RIGHT + 20 - 12;
+    const dy = CARD_BOTTOM + 26 - 10;
     const lifted = LIFT_MS / FLIGHT_MS;
-    const apex = lifted + (1 - lifted) * 0.3;
+    const hang = lifted + 0.12;
     const timing = { duration: FLIGHT_MS, fill: "forwards" as const };
-    // Across: still while it lifts, then a throw that gathers a little speed.
+    // Sideways: only the small drift into the corner, during the fall.
     x.animate(
       [
         { transform: "translateX(0)", offset: 0 },
-        { transform: "translateX(0)", offset: lifted, easing: "cubic-bezier(.3, .12, .72, .88)" },
+        { transform: "translateX(0)", offset: hang, easing: "cubic-bezier(.45, 0, .85, .7)" },
         { transform: `translateX(${dx}px)`, offset: 1 },
       ],
       timing,
     );
-    // Up and down: the lift, on to the top of the arc (slowing, as a thrown thing does), then the fall (quickening).
+    // Up and down: the lift, a moment at the top, then the fall, quickening as a dropped thing does.
     y.animate(
       [
-        { transform: "translateY(6px)", offset: 0, easing: "cubic-bezier(.2, .8, .3, 1)" },
-        { transform: "translateY(-16px)", offset: lifted, easing: "cubic-bezier(.3, .6, .6, 1)" },
-        { transform: `translateY(${-16 - arc}px)`, offset: apex, easing: "cubic-bezier(.4, 0, .8, .6)" },
+        { transform: "translateY(8px)", offset: 0, easing: "cubic-bezier(.2, .8, .3, 1)" },
+        { transform: "translateY(-18px)", offset: lifted, easing: "ease-in-out" },
+        { transform: "translateY(-20px)", offset: hang, easing: "cubic-bezier(.4, 0, .75, .55)" },
         { transform: `translateY(${dy}px)`, offset: 1 },
       ],
       timing,
@@ -193,8 +196,8 @@ export function mountEvidenceSignal(sim: string, doc: Document = document): Evid
         { opacity: 0, transform: "scale(.6) rotate(-4deg)", offset: 0, easing: "ease-out" },
         { opacity: 1, transform: "scale(1) rotate(-3deg)", offset: 0.09 },
         { opacity: 1, transform: "scale(1.04) rotate(2deg)", offset: lifted },
-        { opacity: 1, transform: "scale(.92) rotate(24deg)", offset: 0.8, easing: "cubic-bezier(.5, 0, 1, .6)" },
-        { opacity: 0, transform: "scale(.2) rotate(40deg)", offset: 1 },
+        { opacity: 1, transform: "scale(.9) rotate(14deg)", offset: 0.8, easing: "cubic-bezier(.5, 0, 1, .6)" },
+        { opacity: 0, transform: "scale(.2) rotate(30deg)", offset: 1 },
       ],
       timing,
     );
