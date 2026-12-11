@@ -191,3 +191,97 @@ never on `main` directly; the merge of `er-028` into `main` is the owner's word.
 - **RC** (`er-cards`): resource cards, glosses and learning points drafted from the real materials; review rows.
 - **SQ** (on `er-028`, after INT's first pass): rebuild the sequence from the export per point 1 and 2.
 - **AP** (on `er-028`, after SQ): apply the answers per `APPLY.md`; then **DF** (defaults profile, `D-defaults`).
+
+## 8a. The owner's second ruling (2026-12-10, in chat) — supersedes points 2, 3, 5 and 6 of section 8
+
+The owner: *"Go with the overall curriculum's resources over my suggestions."* So where the real curriculum has its
+own content, it replaces what the owner approved on the page; the page's answers stand only where the real
+curriculum is silent. Section 8's points change as follows (points 1, 4 and 7 are unchanged):
+
+- **2 → Central questions are the real ones.** Each of the ten real activities has a discovery question
+  (`docs/pedagogy/evolution-readiness/PAGES.md` and the `concord-activity-*.json` files on branch `er-teacher`).
+  Those are the central questions, keyed by real activity `a1`…`a10` (which `evidence/question.ts` always
+  accepted). `CQ-E-i1`…`i4` are withdrawn; `CQ-E-open` stays only if activity 10 has no discovery question of its
+  own. The four "investigations" disappear altogether; branch `er-question-key` (keys `i1`…`i4`) becomes
+  unnecessary and unit SQ removes what it added. The intro decks are rebuilt per real activity: slide words come
+  from the real activity's opening page where it has one (ours only where the real page is silent, and then marked
+  as ours); the approved stills carry over to the slide of the same model.
+- **3 → Grass is short, medium and tall.** ST-E-038 and ST-E-040 are reworded to the real terms and applied; the
+  owner is shown the result, not asked to choose.
+- **5 → Opening questions are the real ones.** The real unit's three wonder questions replace the approved know and
+  wonder questions: "Where did all life come from?" / "Why have some plants and animals died while others
+  survived?" / "Why are there so many different forms of life?" (`OPENING_QUESTION_IDS` has three slots: know,
+  wonder, connect; SQ decides from the code how three questions fit and says so.) The clip stays: it is the
+  parity feature the owner asked for and approved files for, and the real unit has nothing to replace it with (its
+  opening is a read-aloud book, which cannot be reproduced). The burned-in captions are ours and stay, the real
+  unit having none.
+- **6 → Learning points, glosses and resource cards from the real materials replace ours**, they are not proposals
+  beside ours: unit RC's `lesson-evolution-readiness.proposed-2026-12-10.json` becomes the lesson file in unit SQ.
+- **New: statements are checked against the real text, and the real text wins.** ST-E-010 follows the real page
+  ("The Mystery Plants are annual plants. … the parent plant dies, before the winter."), not "almost all". Every
+  other statement the real materials support is applied as answered. Statements the real unit never states
+  (ST-E-044, ST-E-045, ST-E-050) are ours and stay as answered, since the real unit is silent.
+- **New: what a page asks.** Real model pages carry their own prompts and challenges (keep the rabbit alive 30 s,
+  then 100 s; "more than 50 plants with every rainfall level"; a snapshot on every model page). SQ finds out how
+  wildfire and flood carry their real pages' prompts and does the same for evo; if they carry none, it reports
+  that and adds none.
+
+## 8b. The owner on the real questions and the pictures (2026-12-10, in chat)
+
+Asked about `docs/pedagogy/review/evo-real-2026-12-10/questions-real.json` (unit QD), the owner answered: *"The five
+sentences as posed by your suggestions are good."* and *"Go with a second capture pass for me to review."* So the
+student forms of the five long questions are: a1 **"What do plants need to live?"** (a two-word change from the real
+"What do they need to live?", basis paraphrase); a2 "Do all plant and animal “babies” look exactly like their
+parents?"; a3 "How might differences in the offspring be related to its chances of survival in the same
+environment?"; a4 **the full real question** ("How might differences in offspring be related to the offspring's
+chances of survival when there is a big change in the environment?", 22 words, 131 characters: over the
+118-character bar by the owner's decision, to be recorded as an owner exception where the reading check runs);
+a5 "Are there ways that plants or animals can be different that you cannot easily see?". a6–a10 are the real
+questions unchanged. The 19 slides of `decks-real.json` with `picture: null` get stills in a second capture pass
+(unit PIC2, after the real page ids are wired), which the owner reviews as the first set was.
+
+## 8c. Storyboard views for evo (unit SB; found 2026-12-10 about 20:15 EST)
+
+`docs/handoff/025-storyboard-for-evolution-readiness.md` (written by plan 025's session, in the main checkout and on
+branch `flood-engine`, commit `81844090`) asks the evolution readiness session to supply a `StoryViewsProvider`
+(one view per graph, all graphs as a multi-view, the model view from pictures, a timeline) so an evo page with
+`storyboard=1` shows the storyboard. Plan 028 did not know of it before; no unit briefed so far covers it. It is
+**unit SB**, governed by that brief, to start after unit INT has settled `er-028`, and only once the storyboard code
+(`apps/activity/src/storyboard/`) is on the base it branches from: if it is only on `flood-engine`, SB waits or
+branches from there, and merging `flood-engine` with evo branches is the owner's word. Its view labels are
+student-facing `W-SB-*` words and go to the owner. Not started; the owner has not yet said whether it runs before or
+after evo is out of draft.
+
+## 8d. State at 2026-12-10 20:15 EST
+
+`main` is at `e38d5469` (plan 027 and the Reset message-box fix, fast-forwarded by unit M27 after gates and four
+browser specs passed). Finished, on their branches, unmerged: GR (`er-graph` `9aa483bf`), RC (`er-cards`
+`771e37d9`), MEDIA (`er-media` `434231ff`), QD (data in `docs/pedagogy/review/evo-real-2026-12-10/`, untracked in the
+main checkout). Still running: INT (`er-028`), RN (`er-rename`), CR+SI (`er-nudges`), FX (`er-fixes`), M27's
+measurement (`er-reset-box`). Open with the owner: glossed terms in our text; the graph-reading learning point; two
+big-idea points with no page; the "balanced ecosystems" card; the DoD line in the evo credits; a per-image source on
+`ContextPicture`; photos on introduction slides instead of beside stills.
+
+## 8e. The owner delegates the open calls (2026-12-10, about 21:05 EST)
+
+The owner, in chat: *"Do what's best -- your judgment on whatever works so we get finished most efficiently."* The
+orchestrator's calls under that, each reversible and each the orchestrator's, not the owner's own words:
+
+**Process.** (1) No more per-branch browser runs: the machine runs one browser spec at a time and the queue is not
+first-come-first-served, so branch-by-branch verification starved other sessions for up to an hour. Units verify with
+tsc, vitest, script checks and the fixtures gate; browser specs run once, batched, on `er-028`. (2) Evo browser work
+is one queue invocation at a time. (3) The 24-model after-Reset measurement (branch `er-reset-box`,
+`docs/completion/028-M27.md` there) is re-run last, when the queue is empty. (4) `er-028` takes `main` (now holding
+plans 025 storyboard, 027 and the dashboard summary) before anything else is merged into it.
+
+**Content defaults (applied as drafts; anything a student reads still goes to the owner's review page).**
+- Glossed terms: our text may use a real-curriculum term (trait, adaptation, variation, …) once its gloss is approved.
+- The graph-reading learning point (LP-E-P2) is kept as ours beside the real big ideas.
+- The two real big-idea points no page serves (sorting into groups; fertile offspring within a species) are kept in
+  the lesson file marked as taught off-screen, serving no page.
+- The "balanced ecosystems" card keeps the real term; ST-E-047 stays false; the card's flag goes to the owner.
+- Opening credits: the DoD endorsement line shows only for an opening whose credits include DoD footage.
+- `ContextPicture` gains optional per-image sources (unit MEDIA's proposal); the five public-domain photos go on
+  introduction slides that have no picture, not beside model stills.
+- ST-E-038 and ST-E-040 take unit RC's short/medium/tall wordings.
+- Unit SB (storyboard views) runs after evo is out of draft.
