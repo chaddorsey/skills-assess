@@ -171,8 +171,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
   // a later unit); drafts=1 (in no profile); intro=1 (plan 030, intro triads; never in a profile); opening= (no simulation's profile
   // names it; since plan 028 unit OG the opening shows by default anyway, from the curriculum's `opening` member: see
-  // OPENING_DEFAULT_FORM; was "in no profile, as for flood and wildfire", i.e. no clip without the switch). tour=1 plays the 19 approved page tours; the two the owner has not seen (a3p2, a10p9) still
-  // need drafts=1 (sims/evolution-readiness/scripts.ts). situations=1 implies facts (refused on evo, silently).
+  // OPENING_DEFAULT_FORM; was "in no profile, as for flood and wildfire", i.e. no clip without the switch). tour=1 plays the page tours; all of them are approved now (a3p2 and a10p9 too; they no longer
+  // need drafts=1; sims/evolution-readiness/scripts.ts; corrected in plan 028 unit R4). situations=1 implies facts (refused on evo, silently).
   "evolution-readiness": [
     ["claims", "1"],
     ["statements", "1"],

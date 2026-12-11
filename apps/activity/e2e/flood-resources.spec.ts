@@ -144,7 +144,9 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   await expect(page.locator('[data-testid="resource-dispute"][data-dispute="risk-claims"]')).toHaveCount(0);
 
   // Unit FRX (docs/completion/FRX-flood-resources.md), following plan 020 unit CG2 (fe1435e8; CG1's best guess CG-11,
-  // under plan 020's standing instruction to proceed on best guesses; docs/completion/020-CG2.md): ST-F-013 is now a
+  // under plan 020's standing instruction to proceed on best guesses; docs/completion/020-CG2.md; the owner approved CG-11
+  // on 2026-12-11, "approve the five claim-gaps items", plan 020, "The owner's answers on the claim-gaps sheet and on
+  // wildfire's notebook (2026-12-11, verbatim)"; recorded by unit CG3, so this flow is final): ST-F-013 is now a
   // claim record a run can bear on (claim-map.ts: reveal "conditions", within-run at the three gauges), so Agree opens
   // the evidence picker, not "Why?", and its agree no longer brings the note. As resources.test.ts did in CG2, the
   // agree is given on ST-F-007 (a2p6's, a statement no run can bear on: no picker; "Why?" skipped). Was: Agree and

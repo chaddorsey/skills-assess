@@ -108,8 +108,10 @@
 //    viewport's width and height (answer 5 of plan 018); where RC2 above says "large modal" or "80%", read this.
 //  - THE ALT TEXTS: W6-W-picture-alt is approved; flood's reuse of W-CX-a2p1-4-alt on the note has its place confirmed
 //    (the row's placesConfirmed), so the flood note's `alt.reuse` is dropped and both show without drafts=1.
-//  - Flood's risk-word card has a picture (our capture of the model's street map in the rain), with a DRAFT alt text,
-//    W-CX-risk-word-alt. When the card is due does not change: `onlyWithPictures` reads the pictures switch, not `media`.
+//  - Flood's risk-word card has a picture (our capture of the model's street map in the rain), with an alt text drafted
+//    by AM2, W-CX-risk-word-alt, approved by the owner on 2026-12-11 ("1-4 are okay", item 1; plan 020, "The owner's
+//    answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)"; unit CG3), so it shows without
+//    drafts=1. When the card is due does not change: `onlyWithPictures` reads the pictures switch, not `media`.
 //
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").

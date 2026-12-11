@@ -652,3 +652,39 @@ Every other item takes its best guess. The round-3 items are on the decisions pa
   Each of the 412 differences from the pin appears at exactly one single-entry step.
 - RS4's Part A (the RS3 limits) moved neither pin.
 - The previous pin was `3fd1b93b…`.
+
+## The owner's answers on the claim-gaps sheet and on wildfire's notebook (2026-12-11, verbatim)
+
+The orchestrator presented the six open items of `docs/pedagogy/review/flood-claim-gaps-2026-12-09.md` (CG-01, CG-02, CG-04, CG-11, CG-12, built by CG2 on best guesses; CG-05, not built) and five points on wildfire's notebook after 020-WF3, numbered:
+1. wildfire's old thinking box (frame, "because", "maybe", "I still think this") is gone;
+2. the words changed to flood's, and the claim-card words are in a new place;
+3. the engine reads a page's cards as one standing claim;
+4. older ideas do not become cards;
+5. claims are grouped by activity.
+
+The owner:
+
+> approve the five claim-gaps items; leave CG-05 unreachable; Notebook: 1) keep; 2) confirm for now; 3) sounds like
+> this should be revisited/revised; 4) keep; 5) keep.
+
+**Earlier the same day**, on a list of four small items, the owner had said:
+
+> 1-4 are okay -- let's leave the graph units as they are for now.
+
+Those four were:
+1. the risk-word picture's alt text;
+2. the wildfire graph without numbers;
+3. a stopped-early wildfire run showing only acres;
+4. the disabled page link without a tooltip.
+
+How the orchestrator reads this:
+- **CG-01, CG-02, CG-04, CG-11, CG-12: approved as built** (`docs/completion/020-CG2.md`). The records for ST-F-033, 017, 016, 013 and 012 are no longer best guesses. Their "the owner has not answered" flags are replaced by this approval (unit CG3).
+- **CG-05: ST-F-026 stays unreachable on a5p2.** No suggested third run. Closed.
+- **Wildfire's notebook:**
+  - 1: the old thinking box stays replaced by the claim cards.
+  - 2: the words and their places on wildfire are confirmed "for now". The orchestrator reads "for now" as: in effect, and open to change later.
+  - 4: older ideas do not become cards.
+  - 5: claims are grouped by activity.
+  - **3: to be revisited and revised.** How the wildfire engine reads claim cards (one standing claim per page; a form change counts as returning to the claim; a second statement counts as a revision) is NOT accepted as final. Unit WF4 studies it and proposes a revision for the owner. Nothing in the engine changes until the owner chooses.
+- **The risk-word picture's alt text is approved:** `W-CX-risk-word-alt`, "The model's street map of Silver City and the towns beside the river. The weather box in the corner shows rain falling."
+- **The wildfire graph stays without axis numbers** for now. A stopped-early run shows only acres. The disabled page link has no tooltip.
