@@ -39,7 +39,7 @@ const PLAINS = { vegetation: "Shrub", terrainType: "Plains", droughtLevel: "Mild
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
 // The engine's per-card reading of run 2 (the fair test): CardReadingState.byRun (engine/state/cards.ts).
-const run2 = async (page: Page): Promise<{ lookedAgain: number | null; returned: number | null } | null> =>
+const run2 = async (page: Page): Promise<{ run: number; lookedAgain: number | null; returned: number | null } | null> =>
   page.evaluate(() => (window as any).__hazbot.engine.state()?.cards?.byRun.find((r: any) => r.run === 2) ?? null);
 // Row 5's episode for run 2 (its support, keyed 5:<run 2's end>).
 const row5Started = async (page: Page): Promise<boolean> => {
@@ -95,7 +95,7 @@ async function windTest(page: Page): Promise<void> {
   expect((await page.evaluate(() => (window as any).__hazbot.engine.facts())).runs[1].fairTest).toMatchObject({ target: "wind-speed", fair: true });
   // Row 5 acts on the fair test (its notice episode on the thinking box starts).
   await expect.poll(() => row5Started(page), { timeout: 120_000, intervals: [1_000] }).toBe(true);
-  expect(await run2(page)).toEqual({ lookedAgain: null, returned: null });
+  expect(await run2(page)).toEqual({ run: 2, lookedAgain: null, returned: null });
 }
 const card = (page: Page, id: string) => page.locator(`[data-testid="claim-card"][data-claim="${id}"]`);
 
@@ -113,7 +113,7 @@ test("WE-1: a second card after the fair test is not a return; editing the first
   await expect(card(page, "claim-2")).toBeVisible();
   // Past the debounce, the quiet interval and any open episode: no affirmation; the new card is no return for run 2.
   await page.waitForTimeout(30_000);
-  expect(await run2(page)).toEqual({ lookedAgain: null, returned: null });
+  expect(await run2(page)).toEqual({ run: 2, lookedAgain: null, returned: null });
   expect(await affirmations(page)).toEqual([]);
   await shot(page, "01-we1-second-card-no-affirmation");
   await card(page, "claim-1").getByTestId("claim-edit").click();
