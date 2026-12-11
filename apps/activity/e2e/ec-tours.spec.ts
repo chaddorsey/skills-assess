@@ -73,6 +73,14 @@ test("page tour a1p3 (tour=1): the seed pack, Play, then the field; finished, wo
   expect(networkGuard.violations).toEqual([]);
 });
 
+// Plan 028, unit AP2-approve: the tour of a3p2 was approved on 2026-12-11 ("I approve the alt text and page tours."), so it
+// plays with tour=1 alone; before, it needed drafts=1 (the other new tour, a10p9, is the same case).
+test("page tour a3p2 (tour=1, no drafts=1): add-seeds, carry, play, then the field; finished, wordless, exactly the script", async ({ page, networkGuard }) => {
+  test.setTimeout(LOAD_MS + PLAY_MS + 60_000);
+  await playAndCheck(page, "/?sim=evolution-readiness&page=a3p2&tour=1", "tour", EVO_PAGE_TOURS["tour-a3p2"]!);
+  expect(networkGuard.violations).toEqual([]);
+});
+
 test("affordance tour rain on a7p3 (affordance=rain): the rain menu and OK; finished, wordless, exactly the script", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + PLAY_MS + 60_000);
   await playAndCheck(page, "/?sim=evolution-readiness&page=a7p3&affordance=rain&drafts=1", "affordanceTour", EVO_AFFORDANCES.find((a) => a.id === "rain")!.tour!);

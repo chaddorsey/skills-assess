@@ -392,3 +392,38 @@ and its clip, captions and questions are content the owner has not supplied or a
 glosses are to be shown, with whatever shared anchor mechanism that needs, wildfire's and flood's glosses unchanged.
 (c) The orchestrator may commit, and merge finished, verified work, when that does not disrupt other sessions;
 pushing is still the owner's. Unit OG, branch `opening-glosses` from `main`.
+
+## 11. Unit OG merged, and the owner's answers on its rows (2026-12-11 about 08:40 EST)
+
+Branch `opening-glosses` was merged into `main` at `500903c8` (not pushed) after the orchestrating session re-ran: tsc for apps/activity (exit 0), vitest for apps/activity (384 files, 5501 passed, 23 skipped), `npm run -s test:scripts` (462 pass, 0 fail), `node scripts/pedagogy-check.mjs` (32 passed), and browser queue run `og028c` at commit `7955bc48` (`nb1-notebook` 4 passed, `flood-saved-runs` 2 passed, `og-defaults-opening` 6 passed). The completion note is `docs/completion/028-OG.md`; screenshots are in `docs/completion/028-OG-shots/`.
+
+Correction recorded with its evidence: `nb1-notebook` and `flood-saved-runs` failed in runs `og028a` and `og028b` only because the git-ignored flood bundle `apps/activity/public/sim/flooding-model` in the main checkout (and in worktrees copied from it) was stale: `grep -rl hazbotRun` found 0 files there and 1 file in the `er-028` worktree's bundle, so flood run ticks stayed at 0. The bundle in the main checkout, `opening-glosses` and `intro-triads` was replaced with the `er-028` worktree's copy at about 08:12 EST; both specs then passed.
+
+The owner, in chat, to five rows of `docs/completion/028-OG-rows.json` as put to them ("Yes to all five OG recommendations"):
+
+| Row | Answer |
+|---|---|
+| `OG-amendment-11` | keep: the default opening does not lift amendment 11; statements still wait for a first run |
+| `OG-form` | modal, with the context slides in the same modal after the clip |
+| `OG-old-records` | accept: a record that dismissed the first deck before unit OG sees the clip once, alone |
+| `OG-gloss-press` | press to open |
+| `OG-gloss-once` | first appearance in each piece of text |
+
+Not put to the owner as questions, so not answered: `OG-seen` (built as: remembered by the dismissal), `OG-gloss-unseen` (producer, consumer, extinction appear in no on-screen text), `OG-cbio-content` (Connected Bio has no opening until the owner supplies clip footage, three captions, two questions and the page).
+
+### 11a. Correction, and three more answers (2026-12-11 about 08:55 EST)
+
+Correction with its evidence: the merge `500903c8` did not pass tsc. `main` had moved between `7731b888` (the base of `opening-glosses`) and the merge, by `4a5ae797` (merge of `flood-engine`, plan 029 DU-D13), and the merged `apps/activity/src/main.ts` imported `currentUser` from `./users/seam` twice (lines 46 and 66; `npx tsc --noEmit -p .` printed TS2300 twice). The checks in section 11 were run on the branch at `7955bc48`, not on the merged tree. The duplicate at line 66 was removed on `main`; then tsc for apps/activity printed nothing and vitest for apps/activity gave 387 files, 5517 passed, 23 skipped. Lesson recorded: gates are re-run on the merged tree, not only on the branch.
+
+The owner, in chat ("The first two are fine as recommended. Connected Bio can hold for the moment."):
+
+| Row | Answer |
+|---|---|
+| `OG-seen` | keep: remembered by the dismissal at Start Exploring |
+| `OG-gloss-unseen` | leave until a card or deck uses the word |
+| `OG-cbio-content` | on hold; no Connected Bio opening for now |
+
+### 11b. The owner approves the three AP2 rows, and the after-Reset promotion (2026-12-11 about 09:25 to 09:35 EST, in chat)
+
+- "I approve the alt text and page tours.": rows `W-CX-a3-1-alt`, `TOUR-a3p2`, `TOUR-a10p9` of `docs/completion/028-AP2-rows.json` are approved as written there. To apply: `W-CX-a3-1-alt` becomes approved in the store (the photo's alt then shows without `drafts=1`), and the `drafts=1` guard on the a3p2 and a10p9 page tours in `apps/activity/src/sims/evolution-readiness/scripts.ts` is removed (21 tours play with `tour=1`).
+- "Mark it as replaying exactly, yes.": `field-three-plants-breed-true` after Reset, on the evidence in `docs/completion/028-M27.md` (branch `er-reset-box`): 20 of 20 for all 24 models; one miss for `five-water-three-plants` in 82 samples (run `m27-rerun-b`, tick 30, digests 3040236894 vs 3426274197, machine load 8.6), which stays marked exact and is recorded as a one-off to watch.

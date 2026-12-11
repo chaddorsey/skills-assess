@@ -188,7 +188,7 @@ export const EVO_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-a3-1-title","status":"approved","text":"Plants have variations","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3-1-s1","status":"approved","text":"Some baby plants look like the parent plant and some look a little bit different.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3-1-s2","status":"approved","text":"Variations in size of leaves mean that the offspring can live with different amounts of sunlight.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-a3-1-alt","status":"draft","text":"A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-a3-1-alt","status":"approved","text":"A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3-2-title","status":"approved","text":"The Virtual Greenhouse","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3-2-s1","status":"approved","text":"Let's start with a parent plant with thin leaves.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3-2-s2","status":"approved","text":"If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!","parts":[],"statement":null,"placeConfirmed":false},

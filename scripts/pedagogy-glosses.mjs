@@ -198,7 +198,9 @@ export function run(readFile = readRoot, root = ROOT) {
   const { input, ts, sheet } = build(readFile);
   // Plan 023, unit EC8: and Evolution Readiness's two outputs (was: `[[TS_OUT, ts], [input.doc.sheet, sheet]]`).
   const evo = buildEvo(readFile);
-  const out = [[TS_OUT, ts], [input.doc.sheet, sheet], [EVO_TS_OUT, evo.ts], [evo.input.doc.sheet, evo.sheet]];
+  // Plan 028, unit OG: and evo's vocabulary glosses (was: the four outputs above only).
+  const vocab = buildEvoVocabulary(readFile);
+  const out = [[TS_OUT, ts], [input.doc.sheet, sheet], [EVO_TS_OUT, evo.ts], [evo.input.doc.sheet, evo.sheet], [EVO_VOCAB_TS_OUT, vocab.ts]];
   for (const [f, t] of out) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
@@ -220,7 +222,8 @@ export function checkCommitted(readFile = readRoot) {
     if (have !== t) errs.push(`F3: ${f} differs from what the generator writes (rerun node scripts/pedagogy-glosses.mjs)`);
   }
   // Plan 023, unit EC8: Evolution Readiness's outputs (was: `return errs;` here).
-  return [...errs, ...checkEvoCommitted(readFile)];
+  // Plan 028, unit OG: and evo's vocabulary output (was: `[...errs, ...checkEvoCommitted(readFile)]`).
+  return [...errs, ...checkEvoCommitted(readFile), ...checkEvoVocabularyCommitted(readFile)];
 }
 
 // ---- Plan 023, unit EC8: the Evolution Readiness glosses ----------------------------------------------------------
@@ -406,6 +409,108 @@ export function checkEvoCommitted(readFile = readRoot) {
     if (have !== t) errs.push(`EC8: ${f} differs from what the generator writes (rerun node scripts/pedagogy-glosses.mjs)`);
   }
   return errs;
+}
+
+// ---- Plan 028, unit OG: Evolution Readiness's vocabulary glosses (anchored by term in rendered text) ---------------
+//
+// Plan 028 section 10 (the owner, 2026-12-11: "Fix what's needed to show glosses."), with C-terms = yes (plan 028
+// section 8e: "our text may use a real-curriculum term ... once its gloss is approved"). Input (read, never written):
+// the twelve glosses of plan 028 unit RC, docs/pedagogy/store/authored/glosses-evo.proposed-2026-12-10.json (each with
+// its own `status`; the owner approved all twelve in round 2, docs/completion/028-AP2.md), and the three files the EC8
+// input names (to count OUR words). Output: apps/activity/src/curricula/evolution-readiness/vocabulary.ts
+// (ER_VOCABULARY, the curriculum's `vocabulary`, contracts VocabularyGloss), read by features/vocabulary.ts. Wildfire's
+// and the eight-word EC8 outputs above are not touched.
+// Forms: the store lists none, so the term and its simple plural (the term + "s"), and only the term for a term ending
+// in "s" ("hypothesis": "hypotheses" is not derived; docs/completion/028-OG.md lists the misses). No other form is
+// invented.
+// Fails if: a gloss's id is not GL-E-<words> or repeats; its word is empty or repeats; its text is empty; its status is
+// neither approved (then with an `approvedBy` naming the owner's answer) nor draft; or a term occurs in OUR words (as
+// EC8 counts them: statements, the questions and wording rows that are not the real curriculum's text) while its gloss
+// is not approved (C-terms: our text may use a term only once its gloss is approved).
+export const EVO_VOCAB_AUTHORED = 'docs/pedagogy/store/authored/glosses-evo.proposed-2026-12-10.json';
+export const EVO_VOCAB_TS_OUT = 'apps/activity/src/curricula/evolution-readiness/vocabulary.ts';
+export const evoVocabForms = (term) => (/s$/i.test(term) ? [term] : [term, `${term}s`]);
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The whole-word, any-case pattern of a term's forms (a space in a term matches one or more spaces).
+export const evoVocabPattern = (forms) => new RegExp(`\\b(?:${forms.map((f) => reEscape(f).replace(/ /g, '\\s+')).join('|')})\\b`, 'i');
+const vocabGlosses = (vocab) => (Array.isArray(vocab.glosses) ? vocab.glosses : []);
+
+export function loadEvoVocabulary(readFile = readRoot) {
+  return { vocab: JSON.parse(readFile(EVO_VOCAB_AUTHORED)), ...loadEvo(readFile) };
+}
+
+// Where a term's forms occur in OUR words (EC8's counting, `evoOccurrences`'s sources, real text left out): [{in, id, text}].
+export function evoVocabOurOccurrences(forms, { wording, statements, questions }) {
+  const re = evoVocabPattern(forms);
+  const out = [];
+  for (const s of statements.statements ?? []) if (re.test(String(s.text ?? ''))) out.push({ in: 'statement', id: s.id, text: s.text });
+  for (const q of questions.questions ?? []) if (!evoRealText(q.textBasis, q.source) && re.test(String(q.text ?? ''))) out.push({ in: 'question', id: q.id, text: q.text });
+  for (const k of EVO_COUNTED_LISTS) for (const r of wording[k] ?? []) if (!evoRealText(r.basis, r.realSource)) for (const t of [r.text, ...(r.parts ?? [])]) if (typeof t === 'string' && re.test(t)) out.push({ in: 'wording row', id: r.id, text: t });
+  return out;
+}
+
+export function checkEvoVocabulary(input) {
+  const errs = [];
+  const e = (m) => errs.push(`OG: ${m}`);
+  const glosses = vocabGlosses(input.vocab);
+  if (glosses.length === 0) e(`${EVO_VOCAB_AUTHORED}: no glosses`);
+  const ids = new Set();
+  const words = new Set();
+  for (const g of glosses) {
+    if (typeof g.id !== 'string' || !/^GL-E-[a-z0-9-]+$/.test(g.id)) e(`gloss id "${g.id}" is not GL-E-<words>`);
+    if (ids.has(g.id)) e(`gloss ${g.id} appears twice`);
+    ids.add(g.id);
+    if (typeof g.word !== 'string' || !g.word.trim()) e(`${g.id}: no word`);
+    else if (words.has(g.word.toLowerCase())) e(`${g.id}: a second gloss for "${g.word}"`);
+    words.add(String(g.word).toLowerCase());
+    if (typeof g.text !== 'string' || !g.text.trim()) e(`${g.id}: no text`);
+    if (g.status !== 'approved' && g.status !== 'draft') e(`${g.id}: status "${g.status}" is neither approved nor draft`);
+    if (g.status === 'approved' && (typeof g.approvedBy?.answer !== 'string' || !g.approvedBy.answer)) e(`${g.id}: approved with no approvedBy.answer (the owner's answer)`);
+    if (typeof g.word === 'string' && g.word.trim() && g.status !== 'approved') {
+      const found = evoVocabOurOccurrences(evoVocabForms(g.word), input);
+      if (found.length > 0) e(`"${g.word}" occurs in our words (first: ${found[0].id}) and its gloss ${g.id} is not approved`);
+    }
+  }
+  return errs;
+}
+
+export function renderEvoVocabularyTs({ vocab }) {
+  const line = (g) => `  ${JSON.stringify({ id: g.id, term: g.word, forms: evoVocabForms(g.word), text: g.text, status: g.status })},`;
+  return [
+    '// GENERATED by `node scripts/pedagogy-glosses.mjs` from',
+    `// \`${EVO_VOCAB_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 028, unit OG: the Evolution Readiness curriculum\'s `vocabulary` (contracts VocabularyGloss): glosses anchored by',
+    '// term in the text the page renders, read by apps/activity/src/features/vocabulary.ts behind glosses=1. Only an',
+    '// approved gloss is shown. Forms: the term and its simple plural (none for a term ending in "s").',
+    '// Data only: this file imports a type and nothing else.',
+    '',
+    'import type { VocabularyGloss } from "@hazbot/contracts";',
+    '',
+    'export const ER_VOCABULARY: readonly VocabularyGloss[] = [',
+    ...vocabGlosses(vocab).map(line),
+    '];',
+    '',
+  ].join('\n');
+}
+
+export function buildEvoVocabulary(readFile = readRoot) {
+  const input = loadEvoVocabulary(readFile);
+  const errs = checkEvoVocabulary(input);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return { input, ts: renderEvoVocabularyTs(input) };
+}
+
+export function checkEvoVocabularyCommitted(readFile = readRoot) {
+  let out;
+  try {
+    out = buildEvoVocabulary(readFile);
+  } catch (err) {
+    return String(err.message).split('\n');
+  }
+  let have = null;
+  try { have = readFile(EVO_VOCAB_TS_OUT); } catch { /* missing */ }
+  return have === out.ts ? [] : [`OG: ${EVO_VOCAB_TS_OUT} differs from what the generator writes (rerun node scripts/pedagogy-glosses.mjs)`];
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

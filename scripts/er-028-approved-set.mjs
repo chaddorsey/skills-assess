@@ -251,7 +251,7 @@ function applyOf(r) {
 // marks approved, which is what scripts/pedagogy-scaffold-wording.mjs `evoOwnerApproval` reads. Rows not applied are
 // listed WITHOUT the "row <id>:" form, so no mark can cite them.
 export const SHEET = 'docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md';
-export function sheet(b, b2 = null) {
+export function sheet(b, b2 = null, b3 = null) {
   const { answers } = ownerRows();
   const L = [];
   // Plan 028, unit AP2: a store row answered in both rounds has one line, in the round-2 part (was: round 1 only).
@@ -286,6 +286,8 @@ export function sheet(b, b2 = null) {
   L.push('', '## Approved on the page, then replaced by a ruling of the owner', '');
   for (const r of b.superseded) L.push(`- ${r.id} (${r.section}): ${r.why}`);
   if (b2) L.push(...sheet2Lines(b2));
+  // Plan 028, unit AP2-approve (named edit; was both rounds): round 3, the owner's chat approval of 2026-12-11.
+  if (b3) L.push(...sheet3Lines(b3));
   return `${L.join('\n')}\n`;
 }
 
@@ -550,6 +552,45 @@ export function refillStatements2(b2, text) {
   return { text: out.join('\n'), n };
 }
 
+// ---- Round 3: the owner's chat approval of 2026-12-11 (plan 028 section 11b) ----
+// "I approve the alt text and page tours." (2026-12-11): the three rows of docs/completion/028-AP2-rows.json that unit AP2
+// left as drafts: W-CX-a3-1-alt (the alt text of slide a3-1's photo) and the page tours TOUR-a3p2 and TOUR-a10p9. Each is
+// approved exactly as written there. Output: docs/completion/028-AP3-approved.json (the same shape as the other two).
+export const OUT3 = 'docs/completion/028-AP3-approved.json';
+export const OWNER3_WORDS = 'I approve the alt text and page tours.';
+export const OWNER3_DATE = '2026-12-11';
+const ROWS3 = 'docs/completion/028-AP2-rows.json';
+export function build3() {
+  const seen = disk(ROWS3).sections.flatMap((s) => s.rows.map((r) => ({ ...r, section: s.id })));
+  const w = disk(`${A}/scaffold-wording-evo.json`);
+  const wording = new Map([...w.rows, ...w.prove, ...w.starters, ...w.questionWords, ...w.context].map((r) => [r.id, r]));
+  const tours = new Map(disk(`${A}/affordances-evo.json`).pageTours.map((t) => [`TOUR-${t.page}`, t]));
+  const out = [];
+  for (const id of ['W-CX-a3-1-alt', 'TOUR-a3p2', 'TOUR-a10p9']) {
+    const r = seen.find((x) => x.id === id);
+    if (!r) throw new Error(`${ROWS3} has no row ${id}`);
+    const how = `the owner in chat on ${OWNER3_DATE} (${PLAN} section 11b): "${OWNER3_WORDS}"`;
+    if (id.startsWith('TOUR-')) {
+      if (!tours.has(id)) throw new Error(`affordances-evo.json has no page tour for ${id}`);
+      out.push({ id, section: r.section, how, storeRow: id, store: 'afford', seen: r.text, text: r.text, current: { state: 'not-comparable', note: `the tour itself (affordances-evo.json pageTours, page ${tours.get(id).page}, script ${tours.get(id).script}) is not changed; the row text above is the description the owner read` }, apply: true });
+    } else {
+      const now = wording.get(id)?.text;
+      if (now !== r.text) throw new Error(`${id}: the store text differs from the row the owner approved`);
+      out.push({ id, section: r.section, how, storeRow: id, store: 'wording', seen: r.text, text: r.text, current: { state: 'identical', text: now }, apply: true });
+    }
+  }
+  return { base: 'main at ed55a5e9 (plan 028 section 11b)', generatedBy: 'scripts/er-028-approved-set.mjs (round 3)', rows: out };
+}
+
+// The round-3 part of the record sheet (one `- row <id>:` line per store row marked).
+export function sheet3Lines(b3) {
+  const L = [];
+  L.push('', `## Round 3 (the owner in chat, ${OWNER3_DATE}; applied by the AP2-approve unit of plan 028, section 11b)`, '');
+  L.push(`**The owner in chat (${PLAN} section 11b), verbatim:** "${OWNER3_WORDS}" The three rows are the ones of \`docs/completion/028-AP2-rows.json\` that unit AP2 left as drafts; each is approved as written there.`, '');
+  for (const r of b3.rows) L.push(`- row ${r.storeRow}: approve — "${OWNER3_WORDS}" (${OWNER3_DATE}); the words${r.store === 'wording' ? ` are exactly: "${r.text}"` : ' of the tour row are as in 028-AP2-rows.json; the tour itself is unchanged'} (${OWNER3_DATE})`);
+  return L;
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const built = build();
@@ -557,9 +598,13 @@ if (isMain) {
   // Plan 028, unit AP2: round 2 (028-AP2-approved.json) and the sheet of both rounds (was: round 1 only).
   const built2 = build2();
   const text2 = `${JSON.stringify(built2, null, 1)}\n`;
-  const sheetText = sheet(built, built2);
+  // Plan 028, unit AP2-approve (named edit; was `sheet(built, built2)`): round 3 is the owner's chat approval of 2026-12-11.
+  const built3 = build3();
+  const text3 = `${JSON.stringify(built3, null, 1)}\n`;
+  const sheetText = sheet(built, built2, built3);
   const file = path.join(ROOT, OUT);
   const file2 = path.join(ROOT, OUT2);
+  const file3 = path.join(ROOT, OUT3);
   const sheetFile = path.join(ROOT, SHEET);
   if (process.argv.includes('--fill-statements')) {
     const f = path.join(ROOT, EVO_SHEET);
@@ -579,18 +624,20 @@ if (isMain) {
     let bad = 0;
     if (!existsSync(file) || readFileSync(file, 'utf8') !== text) { console.error(`${OUT} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (!existsSync(file2) || readFileSync(file2, 'utf8') !== text2) { console.error(`${OUT2} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
+    if (!existsSync(file3) || readFileSync(file3, 'utf8') !== text3) { console.error(`${OUT3} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (!existsSync(sheetFile) || readFileSync(sheetFile, 'utf8') !== sheetText) { console.error(`${SHEET} is not what scripts/er-028-approved-set.mjs writes`); bad++; }
     if (bad) process.exit(1);
-    console.log(`${OUT}, ${OUT2} and ${SHEET} are current`);
+    console.log(`${OUT}, ${OUT2}, ${OUT3} and ${SHEET} are current`);
   } else {
     writeFileSync(file, text);
     writeFileSync(file2, text2);
+    writeFileSync(file3, text3);
     writeFileSync(sheetFile, sheetText);
     for (const b of [JSON.parse(text), JSON.parse(text2)]) {
       const by = {};
       for (const r of b.rows) by[r.current.state] = (by[r.current.state] ?? 0) + 1;
       console.log(`${b.base}: ${b.rows.length} approved rows (applied ${b.rows.filter((r) => r.apply === true).length}, as a record ${b.rows.filter((r) => r.apply === 'record').length}, not applied ${b.rows.filter((r) => r.apply === false).length}) (${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}); not approved ${b.notApproved.length}`);
     }
-    console.log(`wrote ${OUT}, ${OUT2} and ${SHEET}`);
+    console.log(`wrote ${OUT}, ${OUT2}, ${OUT3} and ${SHEET}`);
   }
 }

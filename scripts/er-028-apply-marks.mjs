@@ -24,6 +24,9 @@ const APPROVED = 'docs/completion/028-AP-approved.json';
 // Plan 028, unit AP2: round 2's approved set (scripts/er-028-approved-set.mjs build2), applied after round 1, so a row
 // answered in both rounds carries its round-2 line (the sheet holds one line per store row).
 const APPROVED2 = 'docs/completion/028-AP2-approved.json';
+// Plan 028, unit AP2-approve: round 3's approved set (the owner's chat approval of 2026-12-11: W-CX-a3-1-alt, TOUR-a3p2,
+// TOUR-a10p9), applied last.
+const APPROVED3 = 'docs/completion/028-AP3-approved.json';
 const DATE = '2026-12-10';
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -101,11 +104,12 @@ const ownOf = (x) => x.id ?? x.page ?? x.name ?? x.variable ?? x.row;
 export function apply({ write = true } = {}) {
   const ap = JSON.parse(read(APPROVED));
   const ap2 = JSON.parse(read(APPROVED2));
+  const ap3 = JSON.parse(read(APPROVED3));
   const lines = sheetLines();
   const docs = Object.fromEntries(Object.entries(STORES).map(([k, f]) => [k, JSON.parse(read(f))]));
   const problems = [];
   const marked = new Set();
-  for (const r of [...ap.rows, ...ap2.rows]) {
+  for (const r of [...ap.rows, ...ap2.rows, ...ap3.rows]) {
     if (r.apply !== true || /^ST-E-/.test(r.storeRow ?? r.id)) continue; // statements: the sheet and the reader (pedagogy-review-read.mjs)
     const loc = locate(docs, r);
     if (!loc || !loc[1]) { problems.push(`${r.id} (${r.storeRow}): no store item found`); continue; }
