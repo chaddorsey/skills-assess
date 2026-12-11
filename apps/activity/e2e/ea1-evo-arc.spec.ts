@@ -14,7 +14,8 @@
 // restarts the model: run 2) Pause; the information tool on the size-4 young (or, when its neighbours' pictures cover
 // it, the size-6 young); the carry tool takes it to the box where it grows well (size 4: the bright top box, light 7;
 // size 6: the dark bottom box, light 5) and one size-5 young to the same box; the information tool on that size-5
-// young; Play a little, Pause; the information tool on the same two plants again; Play a little, Pause (run 2's close:
+// young; Play a little, Pause; the information tool on the same two plants again; Play a little, Pause; the size-5
+// young once more; Play a little, Pause (run 2's close:
 // the moved young flowers where size 5 wilts; one plant inspected before and after its carry to another box; one
 // wilted plant inspected early and late).
 //  - ER2-a: then the card for ST-E-019 answered Agree citing a run; Play on to the model's next message ("Try moving your
@@ -379,6 +380,11 @@ async function walk(page: Page): Promise<{ size: number; y: number }> {
   await closeBubbles(page);
   await playFor(page, 12);
   await inspectPlant(page, off.size, { atY: off.y });
+  await inspectPlant(page, 5, { atY: off.y });
+  await closeBubbles(page);
+  await playFor(page, 4);
+  // The size-5 young once more: wilted now at both of its last two looks (measured, it030er2d: right after the carry its
+  // health was still 1, the light rule not yet run).
   await inspectPlant(page, 5, { atY: off.y });
   await closeBubbles(page);
   await playFor(page, 4);
