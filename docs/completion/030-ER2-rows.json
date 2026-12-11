@@ -1,0 +1,41 @@
+{
+ "sections": [
+  {
+   "id": "ER2",
+   "title": "Plan 030 ER2: decisions from the four new Evolution Readiness readers",
+   "what": "Prepared in plan 030 ER2 (docs/completion/030-ER2.md, branch intro-triads) for the owner's next decision. NOTHING here is approved. The four readers you funded in round 6 (EA-E-places-three, EA-E-inspect) are built; each row below is a reading the build had to choose. No wording was written.",
+   "rows": [
+    {
+     "id": "ER2-E-019-would",
+     "text": "Evolution Readiness, ST-E-019 (\"A young plant that differs from its parent can grow well where the parent would wilt.\"): as built, a run shows it when a young plant of another leaf size flowers in a box where a plant of the parent's leaf size was SEEN wilting on that page (in this run or an earlier one). The other reading: it is enough that the model's light rule says the parent's size wilts there, seen or not.",
+     "context": "On a2p7 the parent is size 5 and grows well only in the middle box. A student who moves the size-4 young to the bright box sees it flower there, but sees a size-5 plant wilt in the bright box only if they also move a size-5 young there or planted their seed there first. As built, the first student gets no \"Test this\" point for ST-E-019 and, holding it, the words-box point is not stopped (it is read: not shown). The reveal says \"where its parent wilted\".",
+     "recommend": "seen",
+     "choices": [
+      "seen: only when the parent's size was seen wilting in that box (as built)",
+      "rule: whenever the model's rule says the parent's size wilts in that box"
+     ]
+    },
+    {
+     "id": "ER2-E-013-box",
+     "text": "Evolution Readiness, ST-E-013 (\"A plant keeps the same root size when it is moved to a new box.\"): as built, a run shows it when one plant is looked at with the information tool, carried into a box of other light, and looked at again with the same root size. A carry within the same box does not count. OK?",
+     "context": "The reveal reads \"the root size the info tool shows before and after the plant is carried\"; the statement says \"to a new box\". The build follows the statement's words (the stricter of the two). No wording.",
+     "recommend": "new-box",
+     "choices": [
+      "new-box: only a carry into another box counts (as built)",
+      "any-carry: any carry counts, as the reveal words it"
+     ]
+    },
+    {
+     "id": "ER2-E-inspect-pages",
+     "text": "Evolution Readiness: the information-tool readers (ST-E-013, 016, 017) work only on the three-flower-box pages (a2p7, a3p2), because the plant's place is recorded only there. On their other pages (a3p5 for 016 and 017, a5p2 for 013) they cannot be read, so a student holding one gets no words-box point there. Record the place there too?",
+     "context": "Recording it adds one field to each information-tool look on those models' pages, for every student (as on a2p7 and a3p2 now). Nothing on screen changes. Without it nothing changes on a3p5 and a5p2 from today.",
+     "recommend": "three-only",
+     "choices": [
+      "three-only: keep it to a2p7 and a3p2 (as built)",
+      "all: record it on those pages too and read them there"
+     ]
+    }
+   ]
+  }
+ ]
+}

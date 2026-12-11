@@ -1201,3 +1201,41 @@ a statement the student answered before it (citing a run), as a ring on "Test th
 statement cannot be read on the page. Which statements have a reader, and the rows the build's readings raised
 (`EA-adapt-moment`, `EA-adapt-card-hold`, `EA-author-cantell`, `EA-E-places-three`, `EA-E-inspect`, `EA-once-reading`,
 `EA-intro-default`): `docs/completion/030-EA.md` and `docs/completion/030-EA-rows.json`.
+
+## The owner's round-6 answers, and unit ER2 (2026-12-11)
+
+Source: the owner's round-6 review page https://claude.ai/artifact/Cfx1HisqVcKeUnRCjZtSAY (slug
+`5e84afc0-ed7a-4b3a-ac40-7d38a48a8ea5`, collection `answers`, written 2026-12-11T21:33Z to 21:35Z), committed on main
+(`b872a738`) as `docs/pedagogy/review/answers-2026-12-11-intro-round-6/responses.json`; the rows as the owner saw them,
+with each choice's label, in `docs/pedagogy/review/intro-round-6-2026-12-11/extra-sections.json`. No notes. Merged into
+this branch by fast-forward (the branch was at `be21edb0`; main had merged it at `60906935`). Unit ER2's note,
+`docs/completion/030-ER2.md`, records what was built and measured; where it and this section differ, this section wins.
+
+| Row | Answer | Its label, verbatim | Built in ER2 |
+|---|---|---|---|
+| `EA-E-places-three` | `fund` | "fund: record places on three-sunlight and build ST-E-019's reader" | three-sunlight's per-box places recorded for every student (`shell/run.js` PLACE_MODELS; digests unchanged); ST-E-019's reader `facts/young-places.ts` |
+| `EA-E-inspect` | `fund` | "fund: readers over the information tool's records for 013, 016, 017" | on three-sunlight only, `AgentInspected` also carries `at` (the organism's location); readers `facts/inspect.ts` |
+| `EA-adapt-moment` | `run-end` | "run-end: when the run that shows it again ends (as built)" | as built in EA; recorded only |
+| `EA-adapt-card-hold` | `wait` | "wait: the point first, the card after its hold (as built)" | as built in EA; recorded only |
+| `EA-author-cantell` | `keep` | "keep: both readings as built" | as built in EA; recorded only |
+| `EA-once-reading` | `first-shown` | "first-shown: whichever page shows it first (as built)" | as built in EA; recorded only |
+| `EA-intro-default` | `confirm` | "confirm: as built" | confirms intro ON by default in flood's and Evolution Readiness's defaults profiles (commit `45437a48`), `intro=0` off; recorded only |
+
+**Still without a reader:** ST-E-011 (not funded; the state is read only at Starts and pauses). ST-E-006 and ST-E-007 on
+a2p2: a2p2's model is a field (`field-three-plants-breed-true`), not three-sunlight, so the places recorded in ER2 do
+not reach it; computing them there would need new recording on that model (not built, not funded).
+
+**Rejected in ER2, and why** (so they are not re-proposed): (1) giving each organism a shell-made id (a counter kept
+beside the library's objects) to join inspections: it is not the model's own state, and the location already is; (2)
+recording `at` on every model: only three-sunlight's pages are read, so recording more would change other pages'
+records for nothing (row `ER2-E-inspect-pages` asks); (3) reading ST-E-019's "would wilt" from the model's light rule
+alone: the reveal says "where its parent wilted", so the build needs the wilt seen (row `ER2-E-019-would` asks).
+
+**R5-covered = fix, finished:** EA left the crocodile's and the rabbit's intro signs overlapping at the edge on a1p3 and
+a1p4 (the crocodile held its sign on its outer side, the rabbit's was turned inward at the screen's edge). ER2: every
+sibling of the intro family on those pages holds its sign on the same side (`layout.ts introFamilySlots.hand = "R"`,
+`family.ts mountFamily place.hand`), checked in the browser (no two boards overlap; no board covers a control of the
+model's frame). Layout only.
+
+New rows from ER2's readings (none approved): `docs/completion/030-ER2-rows.json` (`ER2-E-019-would`,
+`ER2-E-013-box`, `ER2-E-inspect-pages`).
