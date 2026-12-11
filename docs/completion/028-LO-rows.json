@@ -1,0 +1,1007 @@
+{
+ "sections": [
+  {
+   "id": "lo-prompts-calls",
+   "title": "The real pages' prompts: how they were placed (plan 028 unit LO, part A)",
+   "what": "You said yes to O-prompts in round 2 (\"Carry each real page's own prompt into the app, as flood does?\"). Flood shows its pages' prompts as one line under the central question on the deck's question card, and as captions beside a control on the page tour. Evo now has 50 such rows from the real Concord pages (docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), all drafts. These are the choices made while placing them. docs/completion/028-LO.md, part A.",
+   "rows": [
+    {
+     "id": "LO-cards-skip",
+     "text": "A page gets no card line when its prompt is already a sentence of the deck shown there (the challenge of a4p2, a5p2, a6p2, a7p3, a7p5, a10p5 and a10p8, a4p3's question, and a10p9's lines are already deck slides). The other 12 model pages get one line each.",
+     "context": "The question card comes right after the deck's slides, so the same sentence would be read twice in a row. The check refuses a card line that repeats a deck sentence (scripts/pedagogy-scaffold-wording.mjs checkEvoFraming).",
+     "recommend": "keep",
+     "choices": [
+      "keep: no repeat",
+      "also repeat the prompt on the card"
+     ]
+    },
+    {
+     "id": "LO-typo-a5p4",
+     "text": "a5p4's card line is the real challenge exactly as written: \"Your challenge: Spend as little as money as possible to get a field full of plants.\"",
+     "context": "The real page has the slip \"as little as money as possible\" (docs/pedagogy/review/evo-real-2026-12-10/NOTES.md doubt 9). The real text wins unless you say otherwise; the fix would be our wording.",
+     "flag": "a slip in the real text",
+     "recommend": "fix",
+     "choices": [
+      "keep it verbatim",
+      "fix: \"Spend as little money as possible to get a field full of plants.\""
+     ]
+    },
+    {
+     "id": "LO-captions-play",
+     "text": "Most page tours get a caption at Play as well (\"Click the Play button to start growing the plants.\", \"Press play. Watch the rabbits.\"): 12 of the 38 captions.",
+     "context": "They are the real pages' own instructions, but Play is on every page and ringed by every tour. Captions show only once you approve them (a draft caption is never shown, even with drafts=1).",
+     "recommend": "keep",
+     "choices": [
+      "keep the Play captions",
+      "drop the Play captions"
+     ]
+    },
+    {
+     "id": "LO-caption-a9p5",
+     "text": "a9p5's caption sits at the rabbit button but its first sentence names the grass button: \"Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.\"",
+     "context": "The a9p5 tour rings add-rabbits, info and play; it does not ring the grass button, and the real instruction is these two sentences together.",
+     "recommend": "keep",
+     "choices": [
+      "keep",
+      "drop this caption"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lo-prompts-cards",
+   "title": "The real pages' prompts: lines on the question card (12)",
+   "what": "Shown under the central question on the question card of the deck shown on the page (at entry on an activity's first page, or when re-opened with \"Read the start again\"). Drafts now: shown only with drafts=1, marked [draft]. Approving a row shows it to every student.",
+   "rows": [
+    {
+     "id": "W-FR-E-a1p3-card",
+     "text": "In which flower box does this Mystery Plant grow best?",
+     "context": "card on a1p3. The real page A1P3's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a1p4-card",
+     "text": "Where does each type of plant grow best?",
+     "context": "card on a1p4. The real page A1P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p2-card",
+     "text": "Experiment until you have figured out which seeds grow best in which location.",
+     "context": "card on a2p2. The real page A2P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p7-card",
+     "text": "Are all the babies the same?",
+     "context": "card on a2p7. The real page A2P7's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p2-card",
+     "text": "Plant the seed in the flower box where you think it will grow best.",
+     "context": "card on a3p2. OURS: a paraphrase of the real page A3P2: \"Plant the seed by clicking the seed packet button and then clicking inside the flower box where you think it will grow best.\". the real sentence is 23 words and 124 characters (6 over the 118-character bar); the words \"by clicking the seed packet button and then clicking inside\" are cut and \"the\" is kept, so the sentence is OURS in its shortening. New student-facing wording for the owner.",
+     "flag": "our wording (a paraphrase of the real text)",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p5-card",
+     "text": "How many different kinds of plants will be growing in the field after many seasons?",
+     "context": "card on a3p5. The real page A3P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a5p4-card",
+     "text": "Your challenge: Spend as little as money as possible to get a field full of plants.",
+     "context": "card on a5p4. The real page A5P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a6p4-card",
+     "text": "Your challenge: Keep your rabbit alive for 100 seconds.",
+     "context": "card on a6p4. The real page A6P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a8p4-card",
+     "text": "What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there?",
+     "context": "card on a8p4. OURS: a paraphrase of the real page A8P4: \"What do you think will happen to the population of rabbits living below the dam if water is blocked from flowing there?\". the real sentence is 119 characters (1 over the bar); the one word \"living\" is cut, as in the owner's approved edit of W-CX-a8-1-s1. New student-facing wording for the owner.",
+     "flag": "our wording (a paraphrase of the real text)",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a8p6-card",
+     "text": "Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?",
+     "context": "card on a8p6. The real page A8P6's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a9p4-card",
+     "text": "Were there more white rabbits or brown rabbits at the end?",
+     "context": "card on a9p4. The real page A9P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a9p5-card",
+     "text": "Your challenge: Watch the rabbit population change as the environment changes.",
+     "context": "card on a9p5. The real page A9P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lo-prompts-captions",
+   "title": "The real pages' prompts: captions on the page tours (38)",
+   "what": "Shown beside the control the page tour rings, with tour=1 (in evo's defaults profile), only once approved. Two captions on one page each sit at their own control.",
+   "rows": [
+    {
+     "id": "W-FR-E-a1p3-cap-seeds",
+     "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.",
+     "context": "tour caption on a1p3 at `add-seeds`. The real page A1P3's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a1p3-cap-play",
+     "text": "Click the Play button to start growing the plants.",
+     "context": "tour caption on a1p3 at `play`. The real page A1P3's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a1p4-cap-seeds",
+     "text": "Hint: Try planting each type of seed in different flower boxes.",
+     "context": "tour caption on a1p4 at `add-seeds-1`. The real page A1P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a1p4-cap-play",
+     "text": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.",
+     "context": "tour caption on a1p4 at `play`. The real page A1P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p2-cap-seeds",
+     "text": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+     "context": "tour caption on a2p2 at `add-seeds-1`. The real page A2P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p2-cap-play",
+     "text": "Click the Play button to start growing the plants.",
+     "context": "tour caption on a2p2 at `play`. The real page A2P2's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p7-cap-seeds",
+     "text": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+     "context": "tour caption on a2p7 at `add-seeds`. The real page A2P7's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p7-cap-carry",
+     "text": "Move wilted baby plants to a better flower box with the carry button.",
+     "context": "tour caption on a2p7 at `carry`. OURS: a paraphrase of the real page A2P7: \"Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button.\". the real sentence names the button by its picture only (\"with the [image] button\"); the word \"carry\" is OURS, put where the picture was. New student-facing wording for the owner.",
+     "flag": "our wording (a paraphrase of the real text)",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a2p7-cap-play",
+     "text": "Click the Play button to start growing the plant.",
+     "context": "tour caption on a2p7 at `play`. The real page A2P7's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p2-cap-seeds",
+     "text": "You have only one seed.",
+     "context": "tour caption on a3p2 at `add-seeds`. The real page A3P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p2-cap-carry",
+     "text": "Move wilted baby plants to a better flower box with the carry button.",
+     "context": "tour caption on a3p2 at `carry`. OURS: a paraphrase of the real page A3P2: \"Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button.\". the real sentence names the button by its picture only (\"with the [image] button\"); the word \"carry\" is OURS, put where the picture was. New student-facing wording for the owner.",
+     "flag": "our wording (a paraphrase of the real text)",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p2-cap-play",
+     "text": "Click the Play button to start.",
+     "context": "tour caption on a3p2 at `play`. The real page A3P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p5-cap-seeds",
+     "text": "Plant seeds by clicking the seed packet button and then clicking inside the field.",
+     "context": "tour caption on a3p5 at `add-seeds`. The real page A3P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a3p5-cap-play",
+     "text": "Click the Play button to start.",
+     "context": "tour caption on a3p5 at `play`. The real page A3P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a4p2-cap-seeds",
+     "text": "Click the plant button. Notice that one click plants several seeds in the field.",
+     "context": "tour caption on a4p2 at `add-seeds`. The real page A4P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a4p2-cap-info",
+     "text": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.",
+     "context": "tour caption on a4p2 at `info`. The real page A4P2's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a4p2-cap-play",
+     "text": "Click the Play button to start growing the plants.",
+     "context": "tour caption on a4p2 at `play`. The real page A4P2's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a4p3-cap-seeds",
+     "text": "Click the plant button to plant lots of seeds.",
+     "context": "tour caption on a4p3 at `add-seeds`. The real page A4P3's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a4p3-cap-play",
+     "text": "Click the Play button to start growing the plants.",
+     "context": "tour caption on a4p3 at `play`. The real page A4P3's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a5p2-cap-seeds",
+     "text": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.",
+     "context": "tour caption on a5p2 at `add-seeds-x`. The real page A5P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a5p2-cap-info",
+     "text": "Use the Information Tool to get more information about a plant.",
+     "context": "tour caption on a5p2 at `info`. The real page A5P2's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a5p2-cap-carry",
+     "text": "Use the Carry button to move the plants to different flower boxes.",
+     "context": "tour caption on a5p2 at `carry`. The real page A5P2's own words, verbatim (the page's picture of the button left out).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a5p2-cap-play",
+     "text": "Click the Play button to start growing the plants.",
+     "context": "tour caption on a5p2 at `play`. The real page A5P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a5p4-cap-play",
+     "text": "Click the Play button to start growing the plants.",
+     "context": "tour caption on a5p4 at `play`. The real page A5P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a6p2-cap-arrows",
+     "text": "Use the up, down, left and right arrows to move your rabbit.",
+     "context": "tour caption on a6p2 at `up`. The real page A6P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a6p2-cap-slider",
+     "text": "Watch the slider to see how hungry your rabbit is.",
+     "context": "tour caption on a6p2 at `hunger-slider`. The real page A6P2's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a6p4-cap-arrows",
+     "text": "Use the up, down, left and right arrows to move your rabbit.",
+     "context": "tour caption on a6p4 at `up`. The real page A6P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a6p4-cap-slider",
+     "text": "Watch the slider to see how hungry your rabbit is.",
+     "context": "tour caption on a6p4 at `hunger-slider`. The real page A6P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a7p3-cap-rain",
+     "text": "Run the experiment with the next level of rainfall.",
+     "context": "tour caption on a7p3 at `water-level-select`. The real page A7P3's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a7p3-cap-grass",
+     "text": "Click the plant button to add grass to the environment.",
+     "context": "tour caption on a7p3 at `add-grass`. The real page A7P3's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a7p3-cap-play",
+     "text": "Press play. Watch the graph to see how the grass population grows.",
+     "context": "tour caption on a7p3 at `play`. The real page A7P3's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a7p5-cap-grass",
+     "text": "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+     "context": "tour caption on a7p5 at `add-grass-a`. The real page A7P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a7p5-cap-play",
+     "text": "Press play. Watch the rabbits.",
+     "context": "tour caption on a7p5 at `play`. The real page A7P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a8p4-cap-dam",
+     "text": "After a few seconds, press the button to Build Dam.",
+     "context": "tour caption on a8p4 at `build-button`. The real page A8P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a8p4-cap-rabbits",
+     "text": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.",
+     "context": "tour caption on a8p4 at `add-rabbits`. The real page A8P4's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a8p6-cap-dam",
+     "text": "After a few seconds, press the button to Remove the Dam.",
+     "context": "tour caption on a8p6 at `remove-button`. The real page A8P6's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a9p5-cap-animals",
+     "text": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+     "context": "tour caption on a9p5 at `add-rabbits`. The real page A9P5's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    },
+    {
+     "id": "W-FR-E-a10p9-cap-animals",
+     "text": "Add plants and animals to the model.",
+     "context": "tour caption on a10p9 at `add-foxes`. The real page A10P9's own words, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "edit",
+      "drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lo-mountain",
+   "title": "The slow-against-fast mountain reader (claim ST-E-021; plan 028 unit LO, part B)",
+   "what": "A reader now tells, from a student's own runs on a4p3, whether a slower mountain rise went with plants that lasted and a faster one with plants that died out (apps/activity/src/sims/evolution-readiness/facts/rise.ts). The pace is the model steps per mountain level, from the tick every logged event carries; the outcome is the model's own verdict. Nothing reads it at run time yet. docs/completion/028-LO.md, part B.",
+   "rows": [
+    {
+     "id": "LO-021-runs",
+     "text": "Enter your round-1 edit of ST-E-021's reveal now that a reader exists: comparison \"runs\", minimumRuns 2 (one run with the mountains raised slowly, one fast).",
+     "context": "In round 2 you approved the claim as it stands (comparison within-run, minimumRuns 1), with the flag \"needs new work: a how-fast reader\". A single run cannot tell slow from fast without a fixed number of steps per level, which nobody has set; two runs compared need none. Entering it also needs the reveal check to accept a rise pace as the setting that varies (scripts/pedagogy-reveal.mjs checkEvoReveal; facts/settings.ts ER_SETTING_IDS), which is code this unit did not change.",
+     "recommend": "yes",
+     "choices": [
+      "yes: two runs",
+      "no: keep it as approved"
+     ]
+    },
+    {
+     "id": "LO-021-one-side",
+     "text": "A run counts as \"the plants died out\" on any of the model's four extinction messages, including the two that say the plants died on ONE side of the mountains.",
+     "context": "upstream mountain-sunlight-variation.coffee lines 135-158; facts/verdicts.ts. Counting only both sides would leave fewer runs to compare.",
+     "recommend": "keep",
+     "choices": [
+      "keep: one side counts",
+      "both sides only"
+     ]
+    },
+    {
+     "id": "LO-021-use",
+     "text": "Where the reader is used: not yet. A later unit can put it behind the claim card's evidence for ST-E-021 or a Hazbot nudge on a4p3.",
+     "context": "Wiring it into the claims machinery (claims/reveal.ts produced) or the situations reader changes what students see on a4p3; that is new behaviour no one has asked for.",
+     "recommend": "later",
+     "choices": [
+      "later",
+      "now: in the claim's evidence",
+      "now: in a nudge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lo-grass-words",
+   "title": "\"roots\", \"short\" and \"tall\" in teacher-side texts about the grass (plan 028 unit LO, part C)",
+   "what": "You ruled that ST-E-038 and ST-E-040 match the model's own grass words, Small, Medium and Big (plan 028 section 8i point 3); unit AP2 applied that to the two statements and their claim records' plain lines. These teacher-side texts still say roots, short or tall for the grass. Nothing below was changed: each is a proposed rewording for you. Where a text records the model's own rule, `roots` is the model's trait name (also shown by the info tool), so the proposal keeps it beside the legend's word.",
+   "rows": [
+    {
+     "id": "LO-GW-01",
+     "text": "a rival: a small grass plant changes into big grass when the water changes",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/14/positions/1/role (TR-E-15, ST-E-038 position: role). It says now: \"a rival: a grass plant changes its roots when the water changes\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-02",
+     "text": "Refuting it means reading one grass plant with the info tool before and after the water drops. Its roots value (1, 2 or 3: small, medium or big grass) stays the same.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/14/positions/1/leadsTo (TR-E-15, ST-E-038 position: leadsTo). It says now: \"Refuting it means reading one grass plant's roots with the info tool before and after the water drops. The reading is the same.\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-03",
+     "text": "changes into big",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/14/fits/interest/needsReader/words/0 (TR-E-15 fits: a word a future reader would look for in the student's text). It says now: \"changes its roots\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-04",
+     "text": "Bolstering it means building the dam and reading the grass counts by size (Small, Medium, Big) below it over the years, and one grass plant with the info tool. The counts shift while the one plant reads the same.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/14/positions/0/leadsTo (TR-E-15, ST-E-024 position: leadsTo). It says now: \"Bolstering it means building the dam and reading the grass counts by root size below it over the years, and one grass plant with the info tool. The counts shift while the one plant reads the same.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-05",
+     "text": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about a grass plant changing size, and the companion is the chain from water to grass to rabbits.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/15/alternativeTo/0/differs (TR-E-16: how it differs from TR-E-15). It says now: \"TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about roots, and the companion is the chain from water to grass to rabbits.\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-06",
+     "text": "a rival: a small grass plant changes into big grass when the water changes",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/16/positions/1/role (TR-E-17, ST-E-038 position: role). It says now: \"a rival: a grass plant changes its roots when the water changes\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-07",
+     "text": "Refuting it means reading one grass plant with the info tool before and after the dam. Its roots value (its size: small, medium or big) reads the same, so the change is in which plants are there.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/16/positions/1/leadsTo (TR-E-17, ST-E-038 position: leadsTo). It says now: \"Refuting it means reading one grass plant's roots with the info tool before and after the dam. The roots read the same, so the change is in which plants are there.\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-08",
+     "text": "the target claim: when the water comes back, small and medium grass grow below the dam again",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/17/positions/0/role (TR-E-18, ST-E-040 position: role). It says now: \"the target claim: when the water comes back, small-root grass grows below the dam again\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-09",
+     "text": "Bolstering it means removing the dam and reading the grass counts by size (Small, Medium, Big) below it in the years after. The small and medium counts rise again.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/17/positions/0/leadsTo (TR-E-18, ST-E-040 position: leadsTo). It says now: \"Bolstering it means removing the dam and reading the grass counts by root size below it in the years after. The small-root count rises again.\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-10",
+     "text": "a rival: a small grass plant changes into big grass when the water changes",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/17/positions/1/role (TR-E-18, ST-E-038 position: role). It says now: \"a rival: a grass plant changes its roots when the water changes\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-11",
+     "text": "Refuting it means reading one big grass plant with the info tool before and after the dam is removed. Its roots value (3: big) reads the same.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/17/positions/1/leadsTo (TR-E-18, ST-E-038 position: leadsTo). It says now: \"Refuting it means reading one big-root grass plant with the info tool before and after the dam is removed. Its roots read the same.\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-12",
+     "text": "small and medium grass",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/triads-evo.json, at triads/17/fits/interest/needsReader/words/1 (TR-E-18 fits: a word a future reader would look for in the student's text). It says now: \"small roots\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-13",
+     "text": "one grass plant's roots value (its size: small, medium or big), inspected before and after the water drops",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/reveal-evo.json, at entries/34/read/0/what (reveal entry ST-E-038, read 1: what the teacher view says is read). It says now: \"one grass plant's roots, inspected before and after the water drops\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-14",
+     "text": "the small and medium grass below the dam in the years after it is removed",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/reveal-evo.json, at entries/36/read/0/what (reveal entry ST-E-040, read 1). It says now: \"the small-root grass below the dam in the years after it is removed\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-15",
+     "text": "the counts by leaf size, grass size or fur color over the years",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/reveal-evo.json, at entries/21/read/0/what (reveal entry ST-E-024, read 1 (pages a4p3, a8p4, a9p5)). It says now: \"the counts by leaf size, roots or fur color over the years\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-16",
+     "text": "One grass plant does not change its size; the group changes.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/34/counterpart/statements/0/why (claim record ST-E-038: why ST-E-024 is its counterpart). It says now: \"One organism does not change its roots; the group changes.\" It restates ST-E-038 or ST-E-040, whose student words you ruled must match the model's legend (plan 028 section 8i point 3); unit AP2 reworded those two claim records' plain lines the same way and left this one.",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-17",
+     "text": "The dam's water sets survival and growth only; a grass plant's size (the model's `roots` trait, 1 to 3) is set at birth.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/34/relation/notes/0 (claim record ST-E-038: note (model rule)). It says now: \"The dam's water sets survival and growth only; roots are set at birth.\" It records the model's own rule; `roots` is the model's trait name (species/fast-plants-roots.coffee), which the info tool also shows. The proposal keeps it and adds the legend's word.",
+     "recommend": "keep",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-18",
+     "text": "The water below the dam falls each year; small then medium grass lose; each rabbit eats grass of its own size.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/35/relation/notes/0 (claim record ST-E-039: note (model rule)). It says now: \"The water below the dam falls each year; small then medium roots lose; each rabbit eats grass of its own size.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-19",
+     "text": "Most, Medium and Least rain are water 10, 8.5 and 6.7; small grass loses survival first as it dries.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/29/relation/notes/0 (claim record ST-E-033: note (model rule)). It says now: \"Most, Medium and Least rain are water 10, 8.5 and 6.7; small roots lose survival first as it dries.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-20",
+     "text": "At Medium and Least rain the three grass sizes (Small, Medium, Big) get different chances of survival; only at Most are they the same.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/30/relation/notes/0 (claim record ST-E-034: note (model rule)). It says now: \"At Medium and Least rain the three root sizes get different chances of survival; only at Most are they the same.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-21",
+     "text": "The grass button plants small, medium or big grass (the model's `roots` 1, 2 or 3) at random.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/31/relation/notes/0 (claim record ST-E-035: note (model rule)). It says now: \"The grass button plants roots 1, 2 or 3 at random.\" It records the model's own rule; `roots` is the model's trait name (species/fast-plants-roots.coffee), which the info tool also shows. The proposal keeps it and adds the legend's word.",
+     "recommend": "keep",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-22",
+     "text": "A rabbit's prey is grass whose size (the model's `roots`) equals its own size; the three rabbits are sizes 1, 2 and 3.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/32/relation/notes/0 (claim record ST-E-036: note (model rule)). It says now: \"A rabbit's prey is grass whose roots equal its size; the three rabbits are sizes 1, 2 and 3.\" It records the model's own rule; `roots` is the model's trait name (species/fast-plants-roots.coffee), which the info tool also shows. The proposal keeps it and adds the legend's word.",
+     "recommend": "keep",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-23",
+     "text": "The size-3 rabbit's prey is only big grass (the model's `roots` 3).",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/33/relation/notes/0 (claim record ST-E-037: note (model rule)). It says now: \"The size-3 rabbit's prey is only grass with roots 3.\" It records the model's own rule; `roots` is the model's trait name (species/fast-plants-roots.coffee), which the info tool also shows. The proposal keeps it and adds the legend's word.",
+     "recommend": "keep",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-24",
+     "text": "No one organism changes its leaf size, grass size, roots or fur color; the group's mix changes.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/claims-evo.json, at claims/21/relation/plain (claim record ST-E-024: plain (pages a4p3, a8p4, a9p5)). It says now: \"No one organism changes its leaf size, roots or fur color; the group's mix changes.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-25",
+     "text": "On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value (its size: small, medium or big) stays the same while the bottom chart of grass by size (Small, Medium, Big) shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/misconceptions-evo.json, at nodes/2/tested_by/2/experiment (misconception MC-E-individual-changes-to-fit: the a8p4 test). It says now: \"On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value stays the same while the bottom chart of plants per root size shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-26",
+     "text": "On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the big grass and no other",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/misconceptions-evo.json, at nodes/8/tested_by/0/experiment (misconception MC-E-biggest-eats-all: the a7p5 test). It says now: \"On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the tall grass and no other\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-27",
+     "text": "One grass button (small, medium or big grass at random; the model's `roots` 1, 2 or 3) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by type (Small, Medium, Big).",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/lesson-evolution-readiness.json, at pages/a7p3/background/0/text (lesson file, page a7p3 background). It says now: \"One grass button (root size 1, 2 or 3 at random) and a choice of rain (Most, Medium, Least) over the whole map; a bar chart of grass by root size.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-28",
+     "text": "Three grass buttons A, B and C (small, medium and big grass; the model's `roots` 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/lesson-evolution-readiness.json, at pages/a7p5/background/0/text (lesson file, page a7p5 background). It says now: \"Three grass buttons A, B and C (root size 1, 2, 3) and three rabbits of sizes 1, 2 and 3 that do not breed and do not die; no graph, no messages.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-29",
+     "text": "Grass and rabbit buttons; a \"Build Dam\" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits and grass by size (Small, Medium, Big).",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/lesson-evolution-readiness.json, at pages/a8p4/background/0/text (lesson file, page a8p4 background). It says now: \"Grass and rabbit buttons; a \"Build Dam\" button that starts ten years in which the water below the dam falls; the information tool; two bar charts (above and below the dam) of rabbits by size and grass by root size.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-30",
+     "text": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or big grass (the chart legend's Small, Medium, Big) (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.",
+     "context": "Teacher-side, not shown to a student. docs/pedagogy/store/authored/statements-evo.json, at statements/34/inferred_from (statement ST-E-035: inferred_from (provenance)). It says now: \"Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or tall grass (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.\" The grass's legend and labels in the model say Small, Medium, Big (grass-variation, dam-plants-rabbits: upstream models lines 135 and 143-145; docs/completion/028-AP2.md).",
+     "recommend": "approve",
+     "choices": [
+      "approve",
+      "keep as it is",
+      "edit"
+     ]
+    },
+    {
+     "id": "LO-GW-note-student",
+     "text": "Two STUDENT-facing texts also name grass by roots or height; both are approved and neither is changed or proposed here: ST-E-024 \"In the model, no plant or animal changes its leaf size, roots or fur color. ...\" (pages a4p3, a8p4, a9p5), and the real deck sentence W-CX-a7-2-s1 \"Grass A is short. Grass B is medium height. Grass C is a taller grass.\" (A7P2, verbatim).",
+     "context": "ST-E-024's \"roots\" covers the a5 plants (root size) as well as the grass; the a7 sentence is the real curriculum's own words, which take precedence (plan 028 section 8a).",
+     "flag": "student-facing, approved: for your information",
+     "recommend": "leave",
+     "choices": [
+      "leave",
+      "reword ST-E-024",
+      "reword the a7 slide"
+     ]
+    }
+   ]
+  }
+ ]
+}
