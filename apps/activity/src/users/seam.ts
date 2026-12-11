@@ -51,6 +51,40 @@ export interface OpenUser {
   // backing returns the namespaced localStorage; a shared backing may return null (then the inspector's Start over is
   // refused there; "Start this user over" is the reset).
   recordStorage(): Storage | null;
+  // Plan 029 DU2: how this user's changes are being sent to the shared place (users/shared.ts). Absent on the local
+  // backing.
+  readonly sync?: SharedSync;
+}
+
+// Plan 029 DU2 (docs/completion/029-DU2.md, "Sync and conflict"): the state of sending one user's changes.
+//  saved:    everything this browser wrote is on the server.
+//  saving:   changes are being sent.
+//  offline:  the server did not answer; the page goes on from its copy here and tries again.
+//  conflict: the server's record of this user changed elsewhere (409); nothing more is sent until the user is
+//            reloaded; what was not sent is kept in this browser and listed.
+//  unknown:  the server has no user with this id; nothing is sent unless it is started as a new user.
+//  refused:  the server refused a change (400); nothing more is sent; this browser keeps it.
+export type SyncState = "saved" | "saving" | "offline" | "conflict" | "unknown" | "refused";
+
+// Entries this browser wrote that never reached the server, kept here when the user was reloaded after a conflict.
+export interface KeptEntries {
+  readonly at: number;
+  readonly sim: string;
+  readonly entries: readonly unknown[];
+}
+
+export interface SharedSync {
+  state(): SyncState;
+  // Changes not yet on the server.
+  pending(): number;
+  // The server's refusal (state "refused"), or null.
+  detail(): string | null;
+  subscribe(fn: (state: SyncState) => void): () => void;
+  kept(): readonly KeptEntries[];
+  // Resolves true once nothing is waiting (false after `ms`, or when sending is stopped).
+  flush(ms: number): Promise<boolean>;
+  // State "unknown": creates the user on the server and starts sending. True when it now exists.
+  startAsNew(): Promise<boolean>;
 }
 
 // A backing (DU-D5). The local one (users/local.ts) and DU2's shared one implement it.
@@ -58,7 +92,9 @@ export interface UserStore {
   readonly backing: "local" | "shared";
   // Loads the whole user (records, content index, marks) and returns it open. An id the backing has never seen is
   // created, empty (DU-D4: "creating it locally if unknown").
-  open(id: UserId): Promise<OpenUser>;
+  // Plan 029 DU2: `create` false (a link or a typed id this browser has never used) leaves an id the shared backing
+  // does not know uncreated (its sync state "unknown"); the local backing always creates.
+  open(id: UserId, opts?: { readonly create?: boolean }): Promise<OpenUser>;
   // Empties the user and keeps its id (DU-D9); the old state is kept under a backup `<id>.<n>` (at most a few).
   reset(id: UserId): Promise<{ readonly backup: number }>;
   // Where the user was last (null when unknown); `remember` sets it.
@@ -68,6 +104,13 @@ export interface UserStore {
   // the same browser list with each place read from the server (a list of every user on the server is NOT offered:
   // ids are not secret, but there is no reason to show strangers' ids).
   known(): Promise<readonly KnownUser[]>;
+  // Plan 029 DU2, "Make my own copy" (DU-Q3's best guess): copies the user's record, content and marks to the NEW id
+  // `to` (on the server, for the shared backing). Rejects when `to` exists or the copy cannot be made.
+  copy(from: UserId, to: UserId): Promise<void>;
+  // Plan 029 DU2: whether the backing holds `id` (null: cannot tell). The local backing: always true.
+  exists(id: UserId): Promise<boolean | null>;
+  // Plan 029 DU2: creates `id`, empty, if it is not there (the shared backing: on the server). True when it exists.
+  create(id: UserId): Promise<boolean>;
 }
 
 let current: OpenUser | null = null;
