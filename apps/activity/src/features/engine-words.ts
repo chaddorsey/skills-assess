@@ -21,7 +21,8 @@ export const ACROSS_RUN_WORD_ROWS = {
   row4Ask: "W-EN-W-row4-ask-runs",
   // Plan 020 unit WF5 (docs/completion/020-WF5.md; plan 020, "The owner approves building WF4's recommended package"):
   // row 5's ask in words about runs, a DRAFT for the owner: left out (rule above) until it is approved, so row 5 asks
-  // the approved zone sentence till then.
+  // the approved zone sentence till then. Plan 020 unit WF6 (plan 020, "The owner approves row 5's runs wording on a2p4
+  // (2026-12-11, verbatim)": "A is good, yes."): approved, so the page now gives it and row 5 asks it on a2p4.
   row5Ask: "W-EN-W-row5-ask-a2p4",
 } as const satisfies Readonly<Record<keyof AcrossRunWords, string>>;
 
