@@ -1,0 +1,27 @@
+{
+ "read": "2026-12-11 after 21:35Z, by the orchestrator with the artifact database tool; all 7 documents, one per row",
+ "source": "round-6 review page https://claude.ai/artifact/Cfx1HisqVcKeUnRCjZtSAY (slug 5e84afc0-ed7a-4b3a-ac40-7d38a48a8ea5), collection answers, written 2026-12-11T21:33Z to 21:35Z. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/intro-round-6-2026-12-11/extra-sections.json. No notes. One answer differs from the recommendation: EA-E-inspect = fund (recommended: later). EA-intro-default = confirm confirms intro on by default for flood and evo.",
+ "answers": {
+  "EA-E-inspect": {
+   "choice": "fund"
+  },
+  "EA-E-places-three": {
+   "choice": "fund"
+  },
+  "EA-adapt-card-hold": {
+   "choice": "wait"
+  },
+  "EA-adapt-moment": {
+   "choice": "run-end"
+  },
+  "EA-author-cantell": {
+   "choice": "keep"
+  },
+  "EA-intro-default": {
+   "choice": "confirm"
+  },
+  "EA-once-reading": {
+   "choice": "first-shown"
+  }
+ }
+}
