@@ -1,0 +1,32 @@
+{
+ "read": "2026-12-11 after 19:08Z, by the orchestrator with the artifact database tool; all 8 documents, one per row",
+ "source": "round-5 review page https://claude.ai/artifact/HH6Qr1KBGwo1J3YBJfCwp6 (slug 83d1741f-2b1d-4ed8-aa25-2b866f53bffb), collection answers, written 2026-12-11T19:05Z to 19:08Z. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/intro-round-5-2026-12-11/extra-sections.json. Two answers differ from the recommendation: EP-scope-per-page = once (one intro triad per activity; a1p4 poses nothing after a1p3), and R5-merge = other with the owner's note, quoted exactly.",
+ "orchestratorReading": "R5-merge's note is read as: merge branch intro-triads into main, and put intro on by default in the defaults profile of each family that has intro rows (flood, evo), so the owner can test it; intro=0 turns it off. This lifts the earlier rule that intro=1 is in no defaults profile. The reading is the orchestrator's; nothing is pushed or deployed.",
+ "answers": {
+  "EP-E-candidates": {
+   "choice": "approve"
+  },
+  "EP-E-fallback": {
+   "choice": "keep-fallback"
+  },
+  "EP-E-places": {
+   "choice": "keep"
+  },
+  "EP-scope-per-page": {
+   "choice": "once"
+  },
+  "EP-signs-clear": {
+   "choice": "next-start"
+  },
+  "EP-why-run": {
+   "choice": "drop"
+  },
+  "R5-covered": {
+   "choice": "fix"
+  },
+  "R5-merge": {
+   "choice": "other",
+   "note": "Merge and leave intro=1 on for testing"
+  }
+ }
+}
