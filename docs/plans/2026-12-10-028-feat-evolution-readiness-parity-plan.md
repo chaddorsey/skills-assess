@@ -524,3 +524,12 @@ The owner answered all 8 round-5 rows (`docs/pedagogy/review/answers-2026-12-11-
 - Still without a reader on evo: ST-E-011 (not funded); ST-E-006 and 007 on a2p2 (a field model, no per-box data).
 - Plan 030 work not started: Lab statements; wildfire claim readers, then wildfire claim cards. Connected Bio's
   opening is on hold by the owner.
+
+## 17. Round-7 answers (2026-12-11): the ER2 readers stand as built
+
+The owner answered the three round-7 rows with the recommended choices
+(`docs/pedagogy/review/answers-2026-12-11-intro-round-7/responses.json`): `ER2-E-019-would` = seen, `ER2-E-013-box` =
+new-box, `ER2-E-inspect-pages` = three-only. All three are what unit ER2 built; no code change. Section 16's
+merged-tree browser run (queue label `mainer2`): ea1-evo-arc, ie1-evo-intro, er-boots, defaults-on, it1-intro-triad
+all exit 0. No review page is open. Not started and awaiting the owner's word to begin: Lab statements; wildfire
+claim readers, then wildfire claim cards; Connected Bio's opening (on hold). Nothing on main is pushed.

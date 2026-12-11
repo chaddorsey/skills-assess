@@ -1,0 +1,15 @@
+{
+ "read": "2026-12-11 after 23:37Z, by the orchestrator with the artifact database tool; all 3 documents, one per row",
+ "source": "round-7 review page https://claude.ai/artifact/WhFc1n7MB1gCKNCgNNzU3T (slug f077c593-2c2f-4390-80cf-709975e002f2), collection answers. Rows as the owner saw them: docs/pedagogy/review/intro-round-7-2026-12-11/extra-sections.json. No notes. Every answer is the recommended choice, which is what unit ER2 built; nothing to change.",
+ "answers": {
+  "ER2-E-013-box": {
+   "choice": "new-box"
+  },
+  "ER2-E-019-would": {
+   "choice": "seen"
+  },
+  "ER2-E-inspect-pages": {
+   "choice": "three-only"
+  }
+ }
+}
