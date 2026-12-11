@@ -134,13 +134,13 @@ expected.** If one is needed, that is a bail-out.
 Every unit: gates N and F exit 0; write `docs/completion/027-<unit>.md` with commands and output; tick the box here;
 commit by path on the branch. Re-run a subagent's tests before ticking.
 
-### [ ] AR0 — base and pins
+### [x] AR0 — base and pins
 
 - **Done when:** `027-AR0.md` records `main`'s commit, the replay sha1 and flood H2 as measured (expected from plan
   025: `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, `cdd032f38a140ade9ff38dda8ef67aef774323b3`), and the queue summary
   line of one unchanged `er-replay` run.
 
-### [ ] AR1 — measure how often (browser; awaited)
+### [x] AR1 — measure how often (browser; awaited)
 
 - **Do:** a new spec `apps/activity/e2e/er-replay-after-reset.spec.ts`: per model, 20 times: load with seed 7, play
   the script's `first` episode, press Reset, play `second`, read the record, replay it in a fresh page, write the
@@ -155,7 +155,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   error, never on a verdict); the file lists 24 ids, each with a count from 0 to 20; `027-AR1.md` holds the table and
   says, per failing id, whether the failures gather at particular Reset points (running or paused; tick ranges).
 
-### [ ] AR2 — find what differs
+### [x] AR2 — find what differs
 
 - **Do:** a snapshot diff: `diffGraphs(a, b)` beside the checkpoint code, returning the paths (from a root, by
   property name) at which two object-graph snapshots differ, with both values; a unit test of it on hand-made graphs.
@@ -166,7 +166,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   words that the graphs are equal up to the differing hash (then the state is outside the snapshot's roots: say
   which candidates remain — closures, DOM, timers — and what was tried). No fix is written in this unit.
 
-### [ ] AR3 — fix, one cause at a time
+### [x] AR3 — fix, one cause at a time
 
 - **Do:** for each cause AR2 names, choose from section 3's options and write the choice and the reason in the note
   before the code. The info popup: option B (D7). Unit tests in `shell/record.test.ts` / `shell/replay.test.ts`
@@ -174,7 +174,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
 - **Done when:** those tests pass; `shell/record.test.ts`, `shell/replay.test.ts`, `shell/replay-matrix.test.ts`
   pass; a record saved before this unit (the fixture records plan 025's tests hold) still loads.
 
-### [ ] AR4 — measure again (browser; awaited)
+### [x] AR4 — measure again (browser; awaited)
 
 - **Do:** `er-replay-after-reset` again (20 per model), then `er-replay` and `er-replay-checkpoints`. Rewrite
   `replayAfterReset` and its evidence line in `incarnations.json` from this run alone: `exact` at 20 of 20, else
@@ -183,7 +183,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   (unchanged from plan 025); `027-AR4.md` holds the before and after counts per id. An id below 20 of 20 is a
   result: its cause and what was tried are in the note.
 
-### [ ] AR5 — through the product (browser; awaited)
+### [x] AR5 — through the product (browser; awaited)
 
 - **Do:** in `ec-evidence.spec.ts`, a case on one model AR4 moved from `none` to `exact` (if any): record, Reset,
   record again, pause, save; the save is `reproducible: true`; the film opens and its check says `exact`. The
@@ -192,7 +192,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
 - **Done when:** the queue summary line for `ec-evidence` says `exit=0`. If AR4 moved no id, this unit's note says so
   and the box is ticked with the spec unchanged.
 
-### [ ] AR6 — close
+### [x] AR6 — close
 
 - **Done when:** gates N and F exit 0; the replay sha1 and flood H2 equal AR0's; `docs/completion/027-FINAL.md` lists
   each tick, the two matrices, each remaining `none` with its cause, each guess, and what was not verified;

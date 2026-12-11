@@ -19,6 +19,8 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         dashboard: fileURLToPath(new URL("./dashboard.html", import.meta.url)),
+        // The summary view of the dashboard, for teachers and families (src/reporting/summary/).
+        summary: fileURLToPath(new URL("./summary.html", import.meta.url)),
       },
     },
   },

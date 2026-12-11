@@ -87,6 +87,15 @@ describe("the episode record, read and packed", () => {
     expect(toErRunRecord(afterReset)).toEqual(afterReset);
     expect(unpackErRun(JSON.parse(JSON.stringify(packErRun(afterReset))))).toEqual(afterReset);
     expect(toErRunRecord({ ...record, start: { via: "reset", rng: null, settings: {}, leftover: 3 } })).toBeNull();
+    // Plan 027, AR3: `start.gaussian` (the library's cached Gaussian draw at the Reset press) is kept too, with and
+    // without `leftover`; anything but a finite number is refused; a record without it is as it was.
+    const withGaussian: ErRunRecord = { ...afterReset, start: { ...afterReset.start!, gaussian: -0.47288394280486884 } };
+    expect(toErRunRecord(withGaussian)).toEqual(withGaussian);
+    expect(unpackErRun(JSON.parse(JSON.stringify(packErRun(withGaussian))))).toEqual(withGaussian);
+    const bare: ErRunRecord = { ...record, episode: 1, start: { via: "reset", rng: { model: 1, input: 2 }, settings: {}, gaussian: 0.5 } };
+    expect(toErRunRecord(bare)).toEqual(bare);
+    expect(toErRunRecord({ ...record, start: { via: "reset", rng: null, settings: {}, gaussian: "0.5" } })).toBeNull();
+    expect("gaussian" in toErRunRecord(afterReset)!.start!).toBe(false);
   });
 });
 

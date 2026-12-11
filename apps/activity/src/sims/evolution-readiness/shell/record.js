@@ -29,13 +29,23 @@
 //                   the season, the date, the cells' primitive properties and the model object's primitive flags that
 //                   differ ({season?, date?, cells?: [[x, y, {key: value|null}]], model?: {key: value|null}}). The
 //                   replayer puts its fresh state back after its synthesized Reset and lays `leftover` over it.
+//                   Plan 027, unit AR3: `start.gaussian` (a number; only when there is one): the library's cached
+//                   second Gaussian draw (`ExtMath._nextNextGaussian` while `ExtMath._haveNextNextGaussian` is true;
+//                   `ExtMath.randomGaussianJava` makes two numbers from one pair of uniform draws and keeps the
+//                   second), read with `rng` at the opening of the Reset press. A Reset does not clear it, the
+//                   generators' states do not include it and a fresh page has none, so without it an episode whose
+//                   predecessor made an odd number of Gaussian calls replays one draw out of step (measured:
+//                   docs/completion/027-AR2.md, cause 1). The replayer puts it back before its synthesized Reset.
+//                   Optional and additive: a record made before plan 027 has none and replays as it did.
 //  - `inputs`: every TRUSTED event (or, with `acceptSynthetic`, any event not dispatched inside another recorded
 //    event's dispatch) of RECORDED_TYPES, in the order they arrived, captured on `window` before the page's handlers:
 //      tick     `hazbotRun.current().tick` at that moment (a press while paused carries the paused tick; inputs before
 //               the first Start carry 0);
 //      running  `env._isRunning` before the event's handlers ran;
 //      target   "field" for any event on the field's canvas (the library's view element, `env.getView().view`, or a
-//               canvas inside `#environment`); otherwise a document-level CSS selector that finds the same element on a
+//               canvas inside `#environment` that is not inside the info tool's popup, `.bubble`: plan 027, AR3 — the
+//               popup's picture is a canvas too, and a press on it was recorded as a field press at a wrong point,
+//               docs/completion/027-AR2.md, cause 2); otherwise a document-level CSS selector that finds the same element on a
 //               fresh load of the same page (selectorOf below):
 //                 `[data-testid="<id>"]` when the element has a data-testid unique in the document;
 //                 else `<anchor> > <tag>:nth-child(<n>) > ...`, the anchor being the nearest ancestor with a unique
@@ -336,6 +346,7 @@
     var getTick = options.getTick;
     var rngState = options.rngState || function () { return null; };
     var settingsNow = options.settings || function () { return {}; };
+    var gaussianNow = options.gaussian || function () { return null; };
     var acceptSynthetic = Boolean(options.acceptSynthetic);
 
     var episode = 0;
@@ -360,6 +371,12 @@
     function rngCopy() {
       var st = rngState();
       return st ? { model: st.model, input: st.input } : null;
+    }
+
+    // The library's cached second Gaussian draw, or null when it holds none (plan 027, AR3; see the header).
+    function gaussianCopy() {
+      var g = gaussianNow();
+      return g && g.have === true && typeof g.next === "number" && isFinite(g.next) ? g.next : null;
     }
 
     function hashNow() {
@@ -392,7 +409,7 @@
     function inField(el, env) {
       var view = env && typeof env.getView === "function" && env.getView() ? env.getView().view : null;
       if (view && (el === view || (typeof view.contains === "function" && view.contains(el)))) return true;
-      return el.tagName === "CANVAS" && Boolean(closest(el, "#environment"));
+      return el.tagName === "CANVAS" && Boolean(closest(el, "#environment")) && !closest(el, ".bubble");
     }
 
     function pointOf(e) {
@@ -485,7 +502,7 @@
         return;
       }
       inputs.push(entry);
-      press = { event: e, rng: rngCopy(), settings: settingsNow() };
+      press = { event: e, rng: rngCopy(), settings: settingsNow(), gaussian: gaussianCopy() };
       var opened = press;
       win.setTimeout(function () {
         if (press === opened) closePress();
@@ -511,6 +528,8 @@
         rng: during ? during.rng : rngCopy(),
         settings: during ? during.settings : settingsNow()
       };
+      var gaussian = during ? during.gaussian : gaussianCopy();
+      if (gaussian !== null) start.gaussian = gaussian;
       inputs = [];
       hashes = [];
       startHash = null;
@@ -593,6 +612,69 @@
     return { attach: attach, detach: detach, whenLoaded: whenLoaded, beforeStep: beforeStep, afterStep: afterStep, record: record, hash: hash };
   }
 
+  // ---- what a Reset leaves that the shell removes or the record carries (plan 027, AR3) -------------------------
+  //
+  // The info tool's popup (the library's ui/info-view: `env.infoPopup`, its `view` a `div.bubble` appended to
+  // `#environment`) stays open after a Reset, showing an organism the Reset has just removed, and takes the next press
+  // on that part of the field; a fresh page has no such element, so the episode after the Reset could not be replayed
+  // (docs/completion/027-AR2.md, cause 2). Decided by the owner (plan 027, D7): the shell closes it when Reset is
+  // pressed. `closeInfoPopup(env, InfoView)` hides it, takes its element out of the page, forgets it on the
+  // environment (the info tool makes a new one at its next use, as on a fresh page) and drops it from the library's
+  // list of popups to repaint. -> true when there was one. `watchReset(win)` does that at every `environment-reset`,
+  // on the live page and on a replay page alike (the replayer's synthesized Reset goes the same way).
+  function closeInfoPopup(env, InfoView) {
+    var popup = env && env.infoPopup;
+    if (!popup || typeof popup !== "object") return false;
+    try {
+      if (popup.view && typeof popup.hide === "function") popup.hide();
+    } catch (e) {
+      // The library's hide failed: the element is removed below all the same.
+    }
+    popup._showing = false;
+    if (popup.view && popup.view.parentNode) popup.view.parentNode.removeChild(popup.view);
+    delete env.infoPopup;
+    var list = InfoView && Array.isArray(InfoView._instances) ? InfoView._instances : null;
+    var at = list ? list.indexOf(popup) : -1;
+    if (at >= 0) list.splice(at, 1);
+    return true;
+  }
+
+  // A message box of the model's (the library's helpers.showMessage: a `div.message-box` appended beside the field)
+  // is taken away by the library only at its own Ok or when the next box is shown; a Reset leaves it, so the episode
+  // after the Reset began with an element a fresh page does not have and its first press could be that box's Ok
+  // (docs/completion/027-AR2.md, cause 3: field-three-plants-breed-true, 19 of 20). Decided by the owner on
+  // 2026-12-10 (docs/completion/027-FINAL.md, "Owner's answer"): the shell removes an open message box at a Reset, as
+  // it does the info popup. The box's Ok callback is NOT called (in some models it restarts the run, which a Reset
+  // must not do). -> how many were removed.
+  function closeMessageBoxes(doc) {
+    if (!doc || typeof doc.querySelectorAll !== "function") return 0;
+    var boxes = Array.prototype.slice.call(doc.querySelectorAll(".message-box"));
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].parentNode) boxes[i].parentNode.removeChild(boxes[i]);
+    return boxes.length;
+  }
+
+  function watchReset(win) {
+    if (!win.document || win.__erResetWatched) return false;
+    win.__erResetWatched = true;
+    win.document.addEventListener("environment-reset", function () {
+      var InfoView = null;
+      try {
+        InfoView = typeof win.require === "function" ? win.require("ui/info-view") : null;
+      } catch (e) {
+        InfoView = null;
+      }
+      closeInfoPopup(win.model && win.model.env ? win.model.env : null, InfoView);
+      closeMessageBoxes(win.document);
+    }, false);
+    return true;
+  }
+
+  // The library's Gaussian cache as {have, next}, or null where the page has no `ExtMath`.
+  function gaussianOf(win) {
+    var E = win.ExtMath;
+    return E ? { have: E._haveNextNextGaussian === true, next: E._nextNextGaussian } : null;
+  }
+
   // The page's recorder: only where run.js installed the hook (a page whose model is known).
   function install(win, options) {
     var shell = win.ErShell;
@@ -608,6 +690,7 @@
       getModel: function () { return win.model || null; },
       getTick: function () { return run.hook.current().tick; },
       rngState: function () { return win.hazbotRandom ? win.hazbotRandom.state() : null; },
+      gaussian: function () { return gaussianOf(win); },
       settings: function () { return run.hook.modelState().settings; },
       seed: function () { return win.hazbotRandom ? win.hazbotRandom.seed : null; },
       build: function () { return win.ErLog ? win.ErLog.BUILD : null; }
@@ -620,6 +703,10 @@
     return rec;
   }
 
-  root.ErRecord = { FORMAT: FORMAT, HASH_EVERY: HASH_EVERY, RECORDED_TYPES: RECORDED_TYPES, create: create, install: install, hashState: hashState, selectorOf: selectorOf, snapshotState: snapshotState, diffState: diffState, restoreState: restoreState };
-  if (root.document && root.ErShell) root.ErRecord.recorder = install(root);
+  root.ErRecord = { FORMAT: FORMAT, HASH_EVERY: HASH_EVERY, RECORDED_TYPES: RECORDED_TYPES, create: create, install: install, hashState: hashState, selectorOf: selectorOf, snapshotState: snapshotState, diffState: diffState, restoreState: restoreState, closeInfoPopup: closeInfoPopup, closeMessageBoxes: closeMessageBoxes, watchReset: watchReset, gaussianOf: gaussianOf };
+  if (root.document && root.ErShell) {
+    // Plan 027 (D7): on every page of a known model, a replay page too (where `install` records nothing).
+    if (root.ErShell.ok) watchReset(root);
+    root.ErRecord.recorder = install(root);
+  }
 })(window);

@@ -16,9 +16,12 @@
 //     `exact`; a seek backward lands on the asked tick; Play advances; a seek forward lands on the asked tick.
 //     super-model-no-foxes has checkpoints (incarnations.json `replayCheckpoints`), so the viewer goes back from a
 //     checkpoint (its seek trace `via`, logged); the reload of BG9 is test 2's.
-//  6. BG8/K11, the honest failure: Reset (BG3: ModelReset carries the reading from BEFORE the reset), set up, Start,
-//     Stop, Save: the moment is `reproducible: false` with ER_NOT_REPRODUCIBLE.afterResetNone (a10p1's model has
-//     `replayAfterReset: "none"`), it holds no replay piece and its card offers no Replay.
+//  6. BG8/K11 after plan 027 (unit AR5): Reset (BG3: ModelReset carries the reading from BEFORE the reset), set up,
+//     Start, Stop, Save: a10p1's model has `replayAfterReset: "exact"` since plan 027's AR4 (it was "none" under plan
+//     025), so the moment is `reproducible: true` with a replay piece, its card offers Replay, the film opens and its
+//     check says `exact`. The honest failure (`reproducible: false`, ER_NOT_REPRODUCIBLE.afterResetNone, no replay
+//     piece, no Replay) is asserted in test 3 on a2p1, whose model is the one still "none" after a Reset
+//     (incarnations.json, field-three-plants-breed-true: 19 of 20).
 //
 // Test 2, BG9 on a5p1 (five-water-three-plants, one of the two models with no checkpoints, incarnations.json
 // `replayCheckpoints: false`), facts=1 (the shelf's column) and drafts=1: plant, Start, Stop, Save the moment, open it;
@@ -161,7 +164,7 @@ async function openViewer(page: Page, saved: any): Promise<{ last: number; check
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; the card cites the stop point; attach; the film plays and seeks; after a Reset the save is not reproducible", async ({ page, networkGuard }) => {
+test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; the card cites the stop point; attach; the film plays and seeks; after a Reset the save is reproducible and its film checks exact", async ({ page, networkGuard }) => {
   test.setTimeout(900_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -285,7 +288,7 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
   step("film");
 
-  // ---- 6. after a Reset (BG8): saved, but not reproducible, and no Replay
+  // ---- 6. after a Reset (BG8; plan 027 AR5): saved, reproducible, and the film's check says exact
   const reset = await press(page, sim, "reset", "ModelReset");
   // BG3: the reading from before the reset (the field it cleared).
   expect(reset.data.state.counts[species["add-rabbits"]!].total).toBeGreaterThan(0);
@@ -297,11 +300,8 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   const stopped2 = await press(page, sim, "pause", "ModelStopped");
   const saved2 = await saveMoment(page, stopped2.seq);
   console.log("RP8-SAVED-AFTER-RESET", JSON.stringify(saved2));
-  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: false, reason: AFTER_RESET_NONE });
-  expect(saved2.pieces).not.toContain("replay");
-  await openCard(page, saved2.item);
-  await expect(card(page, saved2.item)).toHaveAttribute("data-replay", "none");
-  await expect(card(page, saved2.item).getByTestId("saved-card-replay")).toHaveCount(0);
+  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: true, reason: null });
+  expect([...saved2.pieces].sort()).toEqual(["picture", "replay", "state"]);
   // Plan 026, unit S3: the situations reader poses a card at this second pause; it offers the open run as far as the
   // stop. A Reset then completes that run, and the open card must drop the `point:` choice (it stayed drawn before).
   await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response === null && e.seq > stopped2.seq).length, { timeout: 90_000, intervals: [500] }).toBeGreaterThanOrEqual(1);
@@ -313,15 +313,15 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   await press(page, sim, "reset", "ModelReset");
   await expect.poll(async () => (await runOptions()).filter((v) => v.startsWith("point:")), { timeout: 30_000 }).toEqual([]);
   console.log("S4-OPTIONS-AFTER-RESET", JSON.stringify(await runOptions()));
-  const shown2 = await cardText(page, saved2.item);
-  console.log("RP8-CARD-AFTER-RESET", JSON.stringify(shown2));
-  expect(shown2.why).not.toBeNull();
   const offers = await page.evaluate(() => (window as any).__hazbot.savedRuns.replayOffers());
-  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(false);
+  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(true);
   expect(offers.find((o: any) => o.item === saved.item).offer.shown).toBe(true);
-
-  expect((await record(page)).filter((e) => e.kind === "student-event" && e.actor === "hazbot")).toEqual([]);
-  expect(errors).toEqual([]);
+  const after = await openViewer(page, saved2);
+  console.log("AR5-CHECK-AFTER-RESET", JSON.stringify(after.check));
+  expect(after.check).toMatchObject({ op: "checked", item: saved2.item, tick: after.last, result: "exact" });
+  expect((await viewer(page)).failures).toEqual([]);
+  await page.getByTestId("replay-close").click({ timeout: 30_000 });
+  await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
   expect(networkGuard.violations).toEqual([]);
 });
 
@@ -373,7 +373,7 @@ test("a5p1 (no checkpoints): a seek backward in the film reloads the replay page
 
 // The a2p1 finding (docs/completion/025-RP8.md): a run recorded through the activity page (its frame scaled otherwise
 // than a standalone replay page) with presses on the field did not replay before shell/replay.js `withFieldRect`.
-test("a2p1 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact", async ({ page, networkGuard }) => {
+test("a2p1 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact; after a Reset the save is not reproducible", async ({ page, networkGuard }) => {
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -407,6 +407,35 @@ test("a2p1 (field presses, recorded in the activity page's scaled frame): the sa
   expect((await viewer(page)).failures).toEqual([]);
   await page.getByTestId("replay-close").click({ timeout: 30_000 });
   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
+
+  // ---- after a Reset (BG8; plan 027 AR5): this model is `replayAfterReset: "none"` (19 of 20 in
+  // fixtures/evolution-readiness/after-reset-matrix.json), so the save is honest: not reproducible, no Replay.
+  await press(page, sim, "reset", "ModelReset");
+  await sim.locator('[data-testid="add-seeds-1"]').click();
+  {
+    const before = (await events(page, "OrganismsAdded")).length;
+    await canvas.click({ position: { x: 0.25 * size.w * s, y: 0.55 * size.h * s } });
+    await expect.poll(async () => (await events(page, "OrganismsAdded")).length, { timeout: 30_000 }).toBe(before + 1);
+  }
+  const started2 = await press(page, sim, "play", "ModelStarted");
+  await waitTick(frame, 20);
+  const stopped2 = await press(page, sim, "pause", "ModelStopped");
+  const saved2 = await saveMoment(page, stopped2.seq);
+  console.log("AR5-A2P1-SAVED-AFTER-RESET", JSON.stringify(saved2));
+  expect(saved2).toMatchObject({ itemKind: "moment", startedSeq: started2.seq, pausedSeq: stopped2.seq, reproducible: false, reason: AFTER_RESET_NONE });
+  expect(saved2.pieces).not.toContain("replay");
+  await openCard(page, saved2.item);
+  await expect(card(page, saved2.item)).toHaveAttribute("data-replay", "none");
+  await expect(card(page, saved2.item).getByTestId("saved-card-replay")).toHaveCount(0);
+  const shown2 = await cardText(page, saved2.item);
+  console.log("AR5-A2P1-CARD-AFTER-RESET", JSON.stringify(shown2));
+  expect(shown2.why).not.toBeNull();
+  const offers = await page.evaluate(() => (window as any).__hazbot.savedRuns.replayOffers());
+  expect(offers.find((o: any) => o.item === saved2.item).offer.shown).toBe(false);
+  expect(offers.find((o: any) => o.item === saved.item).offer.shown).toBe(true);
+
+  expect((await record(page)).filter((e) => e.kind === "student-event" && e.actor === "hazbot")).toEqual([]);
+  expect(errors).toEqual([]);
   expect(errors).toEqual([]);
   expect(networkGuard.violations).toEqual([]);
 });

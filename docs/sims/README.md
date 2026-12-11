@@ -272,3 +272,24 @@ only Evolution Readiness supplies. Wildfire, flood and the Lab take the paths th
 | The film's clock | `SimRunRecord.positionWords?` in `evidence/run-record.ts`; asked first by `apps/activity/src/features/replay.ts`; supplied by `erRunRecord.positionWords` (`erPositionWords`) | "{time} of {total}", minutes and seconds (row `W16-film-time`, **approved by the owner 2026-12-10**, the only approved row of this curriculum; shown with and without `drafts=1`). It read "Hour 0 of 0" before. Other simulations: "Hour h of H" as before |
 | An open statement card follows the record | `apps/activity/src/features/statement.ts`, the record's subscriber | A card mounted with an `unfinishedRun` option is redrawn after any student event of the page's frame that changed its choices (it was a list of flood's and wildfire's event names, `CUTS`, now removed). After a Reset here, the "stopped at" choice is gone |
 | How a row of this curriculum is approved | `evoOwnerApproval` in `scripts/pedagogy-scaffold-wording.mjs`; used by `checkEvoTable` and by `scripts/pedagogy-check.mjs` line E1 | Status `approved` only with `approvedBy.sheet` naming a file under `docs/completion/` that exists and contains "row <id>:" (and `approvedBy.answer` containing it). The one sheet so far: `docs/completion/026-OWNER-ANSWERS-2026-12-10.md`. Everything else of plan 023 D3 stands |
+
+## State after plan 027 (added 2026-12-10)
+
+Plan 027 (`docs/plans/2026-12-10-027-fix-evolution-readiness-replay-after-reset-plan.md`, branch
+`evolution-readiness-after-reset`, made from `main` at `22c8193e`; merged into `main` on the owner's word by plan 028
+unit M27, `docs/completion/028-M27.md`) measured, diagnosed and fixed the replay of Evolution Readiness runs that begin at a Reset. The close
+is `docs/completion/027-FINAL.md`; each unit's note is `docs/completion/027-AR0.md` ... `027-AR5.md`. **This section
+supersedes the "Replay results" row of "State after plan 025" where it says `replayAfterReset` is `none` on 7.**
+
+| What | Path | State on 2026-12-10 |
+|---|---|---|
+| Measurement of runs begun at a Reset | `apps/activity/e2e/er-replay-after-reset.spec.ts` (run only through `tools/e2e/run-queue.sh`; `HAZBOT_ER_AR_WRITE=1` writes the fixture); `fixtures/evolution-readiness/after-reset-matrix.json` (`er-after-reset-matrix/1`) | 20 runs per model at seed 7, Reset at tick 60+7k, while running on even k and after Stop on odd k. 23 of 24 models are exact on 20 of 20; `field-three-plants-breed-true` is 19 of 20 |
+| Manifest rule | `apps/activity/src/sims/evolution-readiness/incarnations.json` `replayAfterReset`; `shell/after-reset-matrix.test.ts` | `exact` only at 20 of 20 in the fixture; otherwise `none` with the count and the cause in `replayEvidence`. `none` on one id: `field-three-plants-breed-true` (a model message box left open across the Reset; removing it is an owner's decision, `027-FINAL.md`) |
+| Cached Gaussian draw | `shell/record.js` (`gaussianOf`, `start.gaussian`), `shell/replay.js` (`toStart`, `setGaussian`), `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`ErRunStart.gaussian`) | An episode begun at a Reset records the library's cached second Gaussian draw when there is one; the replayer restores it before its Reset. The record format is still `er-record/1`; the state hash is unchanged; records saved under plan 025 load as before |
+| Info popup at a Reset | `shell/record.js` (`closeInfoPopup`, `watchReset`, `inField`) | The shell closes and removes the info popup at every Reset, on recording and replay pages (the owner's decision D7: the one change a student sees). A press on the popup's canvas is not a field press |
+| Graph comparison (diagnostic) | `shell/replay.js` (`describeGraph`, `diffGraphs`, `describePage`); `shell/graph-diff.test.ts`; `apps/activity/e2e/er-replay-after-reset-diff.mjs` | Used by AR2 to name the differing state; not used at run time |
+| Product test | `apps/activity/e2e/ec-evidence.spec.ts` | a10p1: a save after a Reset is `reproducible: true` and its film checks `exact`. a2p1: a save after a Reset is `reproducible: false` with its reason and no Replay |
+
+Unchanged: five patches in `patches/evolution-readiness/`, `vendor.js` unpatched, build string `er/867018e+5+022-ER2`,
+`replay` and `replayRewind` exact on all 24, `replayCheckpoints` false on the same two ids, the replay sha1
+`63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`.

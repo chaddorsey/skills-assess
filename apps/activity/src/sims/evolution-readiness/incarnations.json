@@ -1,5 +1,5 @@
 {
-  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth. Plan 022, unit ER3 adds `reproducible` (with `reproducibleEvidence`) where it was measured: true for the incarnations er-seeded measured equal in the browser, false where two seed=7 loads were measured to differ; absent = not measured. (After ER3 seven were false: K9 seeded steps and a student's handlers, not a model's start-up. Since the follow-up of 2026-12-10 the start-up is seeded too and er-seeded-start measured those seven equal: none is false now.) Plan 025, unit RP4 adds `replay` (the determinism gate's first-episode verdict, fixtures/evolution-readiness/replay-matrix.json), `replayRewind` and `replayAfterReset` (BG8: an episode begun at a Reset, in a fresh page), each \"exact\" or \"none\", and `replayEvidence` (the first difference or reason for a \"none\"). Rewritten by unit RP5 (2026-12-10) from runs of the present code only: `replayRewind` is BG9's measure (the replay frame reloaded through hazbotReplay.reloadPage() and the record loaded into the new instance; RP3's in-page rewind, which RP4 measured, is removed), \"none\" if any RP5 run of er-replay.spec.ts was; `replayAfterReset` is \"none\" if any of er-replay-full3, the orchestrator's re-run of RP4 and RP5's runs of er-replay.spec.ts was (er-replay-full1 and full2 measured superseded code and are not counted). Unit RP5 adds `replayCheckpoints` (true or false: the matrix's `checkpoints`, er-replay-checkpoints.spec.ts; shell/replay-checkpoints.js lists the true ones, which alone get hazbotReplay.checkpoint and restore) with `replayCheckpointsEvidence` for a false.",
+  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth. Plan 022, unit ER3 adds `reproducible` (with `reproducibleEvidence`) where it was measured: true for the incarnations er-seeded measured equal in the browser, false where two seed=7 loads were measured to differ; absent = not measured. (After ER3 seven were false: K9 seeded steps and a student's handlers, not a model's start-up. Since the follow-up of 2026-12-10 the start-up is seeded too and er-seeded-start measured those seven equal: none is false now.) Plan 025, unit RP4 adds `replay` (the determinism gate's first-episode verdict, fixtures/evolution-readiness/replay-matrix.json), `replayRewind` and `replayAfterReset` (BG8: an episode begun at a Reset, in a fresh page), each \"exact\" or \"none\", and `replayEvidence` (the first difference or reason for a \"none\"). Rewritten by unit RP5 (2026-12-10) from runs of the present code only: `replayRewind` is BG9's measure (the replay frame reloaded through hazbotReplay.reloadPage() and the record loaded into the new instance; RP3's in-page rewind, which RP4 measured, is removed), \"none\" if any RP5 run of er-replay.spec.ts was; `replayAfterReset` is \"none\" if any of er-replay-full3, the orchestrator's re-run of RP4 and RP5's runs of er-replay.spec.ts was (er-replay-full1 and full2 measured superseded code and are not counted). Unit RP5 adds `replayCheckpoints` (true or false: the matrix's `checkpoints`, er-replay-checkpoints.spec.ts; shell/replay-checkpoints.js lists the true ones, which alone get hazbotReplay.checkpoint and restore) with `replayCheckpointsEvidence` for a false. Plan 027, unit AR4 (2026-12-10) rewrote `replayAfterReset` and its `replayEvidence` from one measurement of the code after plan 027's fixes: fixtures/evolution-readiness/after-reset-matrix.json (apps/activity/e2e/er-replay-after-reset.spec.ts, 20 runs per model at seed 7, each begun at a Reset at tick 60+7k, while running on even k and after Stop on odd k). `replayAfterReset` is \"exact\" only where that file has exact 20 of 20 and replay-matrix.json's `afterReset` is not \"none\"; otherwise \"none\", with the count and the cause in `replayEvidence`. shell/after-reset-matrix.test.ts holds this. Plan 025's runs named above no longer decide `replayAfterReset`.",
   "pin": "867018e52db0fbb886c4e8dc91b96006390d94c6",
   "incarnations": [
     {
@@ -79,8 +79,7 @@
       "graph": "bars",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: first differing hash at tick 10 (full3; none in er-replay-final, full3, rerun, rp5-write).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": false,
       "replayCheckpointsEvidence": "Plan 025 RP5, seed 7, er-replay-checkpoints.spec.ts: restore at tick 60, advance to 120: input at tick 93 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(3) > div:nth-child(1) is not on the page."
     },
@@ -101,7 +100,8 @@
       "graph": "bars",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 027 AR4, seed 7, queue run ar4-after-reset of er-replay-after-reset.spec.ts at commit 7cc0af74 (fixtures/evolution-readiness/after-reset-matrix.json): exact on 19 of 20 runs that begin at a Reset; run 2 (Reset while running at tick 74) was not: input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page. Cause (docs/completion/027-AR2.md): a message box the model opened before the Reset stays on the page after it, and the recorded press lands on it; the shell does not remove it because that would change what a student sees beyond the info popup closing (plan 027, D7).",
       "replayCheckpoints": false,
       "replayCheckpointsEvidence": "Plan 025 RP5, seed 7, er-replay-checkpoints.spec.ts: restore at tick 60, advance to 120: input at tick 75 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page."
     },
@@ -141,8 +141,7 @@
       "graph": "none",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: input at tick 0 (mousedown): its target [id='environment'] > div:nth-child(2) > div:nth-child(1) is not on the page (full3; none in er-replay-final, full3, rerun, rp5-write).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": true
     },
     {
@@ -165,8 +164,7 @@
       "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json.",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: input at tick 0 (mousedown): its target [id='environment'] > div:nth-child(2) > div:nth-child(2) is not on the page (full3; none in er-replay-final, full3, rerun, rp5-write).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": true
     },
     {
@@ -189,8 +187,7 @@
       "graph": "bars",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: input at tick 0 (mousedown): its target [id='environment'] > div:nth-child(2) > div:nth-child(2) is not on the page (full3; none in er-replay-final, full3, rerun, rp5-write).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": true
     },
     {
@@ -408,8 +405,7 @@
       "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: first differing hash at tick 10 (rp5-write; none in er-replay-final, rp5-write).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": true
     },
     {
@@ -446,8 +442,7 @@
       "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json.",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: first differing hash at tick 10 (full3; none in er-replay-final, full3, rp5-write).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": true
     },
     {
@@ -532,8 +527,7 @@
       "graph": "line",
       "replay": "exact",
       "replayRewind": "exact",
-      "replayAfterReset": "none",
-      "replayEvidence": "Plan 025, seed 7, queue runs of the present code (er-replay-full3, the orchestrator's re-run of RP4, and RP5's own: rp5-write, er-replay-final): afterReset: first differing hash at tick 10 (full3; none in er-replay-final, full3, rerun).",
+      "replayAfterReset": "exact",
       "replayCheckpoints": true
     },
     {

@@ -50,6 +50,10 @@ import { mountOpenView, openStatementsOn } from "./features/open-statements";
 // Plan 021, unit OX4.
 import { openPagesEntry } from "./curricula/open-pages";
 import { mountNotebook, notebookColumn } from "./features/notebook";
+// Plan 025, unit SB-A.
+import { loadStoryboard, storyboardOn } from "./storyboard/switch";
+import type { DrawerItem } from "./storyboard/types";
+import type { SimRunRecord } from "./features/run-record";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -129,6 +133,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   window.__hazbot = debug;
   debug.defaults = { on: defaults.on, source: defaults.source, added: [...defaults.added], search: defaults.search };
   const ctx: FeatureContext = { sim: adapter, surface, frame, host, debug };
+  // Plan 025, unit SB-E: the "Add to storyboard" buttons call the storyboard's drawer, mounted later (on demand, below);
+  // late-bound, and only with storyboard=1 (without it no option is passed and nothing of the storyboard exists).
+  let storyboardMount: { addToDrawer(item: DrawerItem): void } | null = null;
+  const storyAdd = storyboardOn(search) ? { addToStoryboard: (item: DrawerItem) => storyboardMount?.addToDrawer(item) } : {};
+  let storyShelf: ReturnType<typeof mountSavedRuns> = null;
 
   function registerFeature(feature: Feature): void {
     feature(ctx);
@@ -260,7 +269,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // shelf is mounted exactly as before. Debug: __hazbot.notebook.
     const nbColumn = notebookColumn({ root: surface.root, claims: surface.thinking, search });
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
-    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}) });
+    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}), ...storyAdd });
+    storyShelf = savedRuns;
     const wildfireNotebook = nbColumn ? mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug }) : null;
     // Plan 020, unit CC1: the same dock as flood's (below) for the engine's statement card, when the notebook is mounted.
     const wildfireCard = (statementPoser as StatementPoser | null)?.card ?? null;
@@ -342,7 +352,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
-  const floodWords = mountFloodWords(ctx, actions.record, page.id, search);
+  const floodWords = mountFloodWords(ctx, actions.record, page.id, search, storyAdd);
   // Plan 018, unit P3: glosses and keys at first use, only when the URL carries
   // glosses=1 on a flood page (features/glosses.ts): a caption beside the
   // anchor first used, once a visit, never over an anchor; words only through
@@ -372,11 +382,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     left.dataset.testid = "left-column";
     surface.root.append(left);
     left.append(surface.thinking);
-    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left });
+    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left, ...storyAdd });
     // Plan 016, unit L6c: the shelf takes one source per frame: a companion frame's (its run phase, run hook, capture
     // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
     if (shelf) companion?.attachShelf(shelf);
     floodShelf = shelf;
+    storyShelf = shelf;
     // Plan 020, unit NB1: the notebook shell, only when the URL carries notebook=1 (in flood's defaults profile since plan 021 OX5; was: in no profile; its words were
     // drafts, so it also needs drafts=1): the column's thinking region and shelf, moved (not re-created) into a lined
     // notebook with Claims and Runs tabs and an expand drawer (features/notebook.ts). Without the switch it returns at
@@ -431,6 +442,33 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     if (view && floodWords?.cards) floodWords.cards.bindQuestion(view.el);
     return view;
   });
+  // Plan 025, unit SB-A (docs/plans/2026-12-10-025-feat-storyboard-plan.md, SB-D1..D7): the storyboard, a full-page
+  // graph-paper notebook shared by every page of the curriculum (stored in localStorage under `storyboard:<curriculum
+  // id>`, never in the record), toggled by an icon at the upper right; only when the URL carries storyboard=1 on a page
+  // whose curriculum has a run-card face. Loaded on demand, so without the switch none of it exists. Until SB-B, SB-C
+  // and SB-D merge, cards, tiles, the annotator and the sources are the stand-ins in storyboard/placeholders.ts.
+  // Debug: __hazbot.storyboard.
+  // Unit SB-E: the real pieces (storyboard/live.ts: SB-B's cards, SB-C's annotator, SB-D's sources with SB-F's moment
+  // from the replay and views providers). A curriculum whose simulation has a run-card face (flood; its Lab companion
+  // through `frameViews`) or a views provider (wildfire: storyboard/views.ts `wildfireStoryViews`).
+  const storyCurriculum = adapter.curriculum?.id ?? null;
+  const storyFace = Boolean((adapter.runRecord as SimRunRecord | undefined)?.card.face);
+  const storyWildfire = key === "wildfire-model";
+  if (storyCurriculum !== null && (storyFace || storyWildfire)) {
+    void loadStoryboard(search, () => Promise.all([import("./storyboard/live"), import("./storyboard/views")]))?.then(([live, views]) => {
+      storyboardMount = live.mountLiveStoryboard({
+        search,
+        curriculum: storyCurriculum,
+        record: actions.record,
+        sim: ctx.sim,
+        page: page.id,
+        shelf: storyShelf?.story ?? null,
+        ...(storyFace ? {} : { views: views.wildfireStoryViews }),
+        frameViews: { lab: views.labStoryViews },
+        debug,
+      });
+    });
+  }
   opening?.attach();
   contextReopen?.attach();
   // Plan 020, unit CX1, with CQ1: with question=1 and a band on this page, the re-open control moves beside the central

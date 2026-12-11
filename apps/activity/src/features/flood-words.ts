@@ -41,6 +41,7 @@ import { engineFreeFacts } from "../curricula/parts";
 import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
 import { attachOn, type TitleContext } from "./attach-control";
 import { claimCardsState, mountClaimCards, type ClaimCards } from "./claim-cards";
+import type { DrawerItem } from "../storyboard/types";
 import { questionOn, questionPlace } from "./question-switch";
 import { scaffoldWording } from "./scaffold-words";
 
@@ -71,6 +72,8 @@ export function mountFloodWords(
   record: EvidenceRecord,
   page: string,
   search: string,
+  // Plan 025, unit SB-D: passed to the claim cards (their "Add to storyboard" button); absent: no button.
+  story: { readonly addToStoryboard?: (item: DrawerItem) => void } = {},
 ): FloodWords | null {
   if (!floodFactsOn(search)) return null;
   // Plan 019, unit A7: decided by the facts member, not by the key (`factsRefused` is already set by mountFloodFacts).
@@ -123,6 +126,7 @@ export function mountFloodWords(
         // draft: null without drafts=1, and then past cards are as before).
         bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
         debug: ctx.debug,
+        ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
       });
     }
   }

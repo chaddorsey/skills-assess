@@ -77,6 +77,10 @@ const w = window as unknown as {
     install(win: unknown, o?: unknown): Recorder | null;
     hashState(env: unknown, rng: Rng | null): number;
     selectorOf(doc: Document, el: Element): string;
+    closeInfoPopup(env: unknown, InfoView: unknown): boolean;
+    closeMessageBoxes(doc: unknown): number;
+    watchReset(win: unknown): boolean;
+    gaussianOf(win: unknown): { have: boolean; next: unknown } | null;
   };
 };
 for (const f of ["random.js", "run.js", "record.js"]) new Function("window", readFileSync(join(HERE, f), "utf8"))(window);
@@ -314,6 +318,127 @@ describe("shell/record.js (plan 025, RP1)", () => {
       { tick: 0, type: "click", target: '[data-testid="play"]', running: false },
       { tick: 2, type: "click", target: "field", x: 0, y: 0, running: true },
     ]);
+  });
+
+  // ---- plan 027, unit AR3 -----------------------------------------------------------------------------------------
+
+  // The info tool's popup as the library builds it (ui/info-view): a div.bubble appended to #environment whose
+  // picture is a canvas of its own.
+  function openPopup(): { popup: { view: HTMLElement; _showing: boolean; hide(): void; hidden: number }; picture: HTMLElement } {
+    const view = document.createElement("div");
+    view.className = "bubble right top";
+    view.innerHTML = '<div class="title-bar"><span class="title">Plant</span><span class="close">x</span></div><div class="content"><div class="agent"><canvas></canvas></div><div class="details"></div></div>';
+    $("#environment").appendChild(view);
+    const popup = { view, _showing: true, hidden: 0, hide() { this.hidden += 1; this._showing = false; view.classList.add("hidden"); } };
+    (env as unknown as { infoPopup: unknown }).infoPopup = popup;
+    return { popup, picture: view.querySelector("canvas") as HTMLElement };
+  }
+
+  it("plan 027: a press on the info popup's picture (a canvas inside #environment) is not a field press", () => {
+    const { picture } = openPopup();
+    picture.getBoundingClientRect = () => ({ x: 200, y: 100, left: 200, top: 100, width: 125, height: 160, right: 325, bottom: 260, toJSON() {} }) as DOMRect;
+    click(picture, { clientX: 225, clientY: 180 });
+    click(canvas(), { clientX: 10, clientY: 20 });
+    const inputs = rec.record().inputs;
+    // The popup's picture: a selector that finds it again and the offset inside it, not "field" at a field point.
+    expect(inputs[0]!.target).not.toBe("field");
+    expect(document.querySelector(inputs[0]!.target)).toBe(picture);
+    expect(inputs[0]).toMatchObject({ type: "click", x: 0.2, y: 0.5 });
+    // The field's own canvas is still the field.
+    expect(inputs[1]).toMatchObject({ type: "click", target: "field", x: 0, y: 0 });
+  });
+
+  it("plan 027 (D7): closeInfoPopup hides the popup, takes it out of the page, forgets it on the environment and in the library's list", () => {
+    const { popup } = openPopup();
+    const other = { view: document.createElement("div") };
+    const InfoView = { _instances: [other, popup] as unknown[] };
+    expect(document.querySelectorAll("#environment > .bubble").length).toBe(1);
+    expect(ErRecord.closeInfoPopup(env, InfoView)).toBe(true);
+    expect(popup.hidden).toBe(1);
+    expect(popup._showing).toBe(false);
+    expect(document.querySelectorAll("#environment .bubble").length).toBe(0);
+    expect("infoPopup" in env).toBe(false);
+    expect(InfoView._instances).toEqual([other]);
+    // Nothing open: nothing to do, and no error without the library's class.
+    expect(ErRecord.closeInfoPopup(env, null)).toBe(false);
+    expect(ErRecord.closeInfoPopup(null, null)).toBe(false);
+  });
+
+  it("plan 027 (D7): watchReset closes the popup at every environment-reset, so the next press on the field reaches the field", () => {
+    const win = window as unknown as { model?: unknown; __erResetWatched?: boolean };
+    win.model = { env };
+    delete win.__erResetWatched;
+    expect(ErRecord.watchReset(window)).toBe(true);
+    expect(ErRecord.watchReset(window)).toBe(false); // once per page
+    openPopup();
+    click($('[data-testid="reset"]'));
+    expect(document.querySelectorAll("#environment .bubble").length).toBe(0);
+    expect("infoPopup" in env).toBe(false);
+    // The #environment of the episode after the Reset has the children a fresh page has.
+    expect(Array.from($("#environment").children).map((c) => c.tagName + "." + c.className)).toEqual(["CANVAS.", "DIV.toolbar"]);
+    delete win.model;
+  });
+
+  it("plan 027 (owner, 2026-12-10): closeMessageBoxes removes every open message box and does not press its Ok", () => {
+    let oks = 0;
+    const box = document.createElement("div");
+    box.className = "message-box";
+    const ok = document.createElement("div");
+    ok.className = "button";
+    ok.addEventListener("click", () => oks++);
+    box.appendChild(ok);
+    $("#environment").appendChild(box);
+    const open = document.querySelectorAll(".message-box").length;
+    expect(open).toBeGreaterThanOrEqual(1);
+    expect(ErRecord.closeMessageBoxes(document)).toBe(open);
+    expect(document.querySelectorAll(".message-box").length).toBe(0);
+    expect(oks).toBe(0);
+    expect(ErRecord.closeMessageBoxes(document)).toBe(0);
+    expect(ErRecord.closeMessageBoxes(null)).toBe(0);
+  });
+
+  it("plan 027 (owner, 2026-12-10): watchReset removes an open message box at every environment-reset", () => {
+    const win = window as unknown as { model?: unknown; __erResetWatched?: boolean };
+    win.model = { env };
+    delete win.__erResetWatched;
+    ErRecord.watchReset(window);
+    const box = document.createElement("div");
+    box.className = "message-box";
+    $("#environment").appendChild(box);
+    click($('[data-testid="reset"]'));
+    expect(document.querySelectorAll(".message-box").length).toBe(0);
+    delete win.model;
+  });
+
+  it("plan 027: the library's cached Gaussian draw at the Reset press's opening is `start.gaussian`; none cached, no key", () => {
+    const cache = { have: true, next: 0.25 };
+    rec.detach();
+    rec = ErRecord.create({
+      window,
+      model: "hawk-controllable",
+      acceptSynthetic: true,
+      getEnv: () => env,
+      getTick: () => run.hook.current().tick,
+      rngState: () => gen.state(),
+      settings: () => run.hook.modelState().settings,
+      seed: () => 7,
+      build: () => "er/test",
+      gaussian: () => cache,
+    });
+    rec.attach();
+    run.setRecorder(rec);
+    steps(2);
+    // The Reset's own handler uses the cached number up: the record keeps what the press FOUND.
+    $('[data-testid="reset"]').addEventListener("click", () => { cache.have = false; }, { once: true });
+    click($('[data-testid="reset"]'));
+    expect(rec.record().start).toMatchObject({ via: "reset", gaussian: 0.25 });
+    // The next Reset finds none cached.
+    click($('[data-testid="reset"]'));
+    expect("gaussian" in rec.record().start!).toBe(false);
+    // The page's reader: the library's two properties.
+    expect(ErRecord.gaussianOf({ ExtMath: { _haveNextNextGaussian: true, _nextNextGaussian: -1.5 } })).toEqual({ have: true, next: -1.5 });
+    expect(ErRecord.gaussianOf({ ExtMath: {} })).toEqual({ have: false, next: undefined });
+    expect(ErRecord.gaussianOf({})).toBeNull();
   });
 
   it("a reset from no press takes the rng and settings at the reset event; its startHash on the next step at the latest", () => {

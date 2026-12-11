@@ -46,6 +46,8 @@
 //        draws). With `start.leftover` (record.js: what the live Reset left behind that a fresh page lacks), the fresh
 //        page's state (record.js snapshotState, taken by this load before its Reset) is put back after the
 //        synthesized Reset and `leftover` laid over it.
+//        Plan 027, unit AR3: with `start.gaussian` (record.js: the library's cached second Gaussian draw at the Reset
+//        press), `ExtMath`'s cache is set to it before the synthesized Reset (`options.setGaussian`).
 //    In every case the state hash (record.js's FNV-1a over every organism and both generator states) must then equal
 //    the record's `startHash`, else `load` answers why ("... is not the record's ...") and the replay is not used.
 //  - `advance(to, budgetMs)` -> `{ticks, firstDifference: {tick, recorded, replayed} | null, reason: string | null}`.
@@ -246,6 +248,146 @@
         if (o[rec.k[n]] !== rec.v[n]) o[rec.k[n]] = rec.v[n];
       }
     }
+  }
+
+  // ---- the snapshot as data, and its diff (plan 027, unit AR2) -------------------------------------------------------
+  //
+  // A diagnostic, not part of a replay: it answers "what differs between two pages' states", which the state hash and
+  // `start.leftover` (fixed lists) cannot. `describeGraph(roots, isOpaque, win)` walks what `snapshotGraph` walks (the
+  // same opaque rule, own enumerable writable data properties) from NAMED roots (`{env: ..., model: ...}`), breadth
+  // first, and returns plain JSON-safe data: `{nodes: {<path>: {<key>: <value text>}}, objects}` or `{reason}`. An
+  // object's path is the first one the walk reached it by (root name, then `.key` per step; an array's index is its
+  // key, and its `length` is listed), so the shortest; a value's text is `s:<string>`, `n:<String(number)>` (so NaN,
+  // -0 as "0", and Infinity are told apart from absent), `b:true|false`, `null`, `undefined`, `fn` (a function),
+  // `opaque:<tag>` (an object kept by reference only: a DOM node, a view) or `ref:<path>` (another walked object).
+  // `diffGraphs(a, b, max)` compares two such descriptions (of two pages): `{equal, count, differences: [{path, key,
+  // a, b}]}`, in a's walk order then b's own nodes, `a`/`b` the two value texts (`absent` where the key or the whole
+  // node is missing on that side), at most `max` (default 200) listed of `count`. A node missing on one side is one
+  // difference (key `*`), not one per property. `describePage(win)` is the description of a page: the checkpoint's
+  // roots (the environment, `window.model`, `ExtMath`, the charts' store) plus what the snapshot cannot keep and a
+  // Reset may leave: the element children of `#environment` (`dom`: tag, id, class, display, child count, two deep),
+  // the open message boxes (`messages`) and both generator states (`rng`).
+
+  function valueText(v, pathOf) {
+    if (v === null) return "null";
+    if (v === undefined) return "undefined";
+    var t = typeof v;
+    if (t === "string") return "s:" + v;
+    if (t === "number") return "n:" + String(v);
+    if (t === "boolean") return "b:" + v;
+    if (t === "function") return "fn";
+    if (t === "object") {
+      var p = pathOf.get(v);
+      if (p !== undefined) return "ref:" + p;
+      return "opaque:" + Object.prototype.toString.call(v).slice(8, -1);
+    }
+    return t;
+  }
+
+  function describeGraph(roots, isOpaque, win, limit) {
+    var max = limit || GRAPH_LIMIT;
+    var pathOf = new Map();
+    var queue = [];
+    var walked = function (o) {
+      if (!o || typeof o !== "object") return false;
+      if (baseOpaque(o, win) || (isOpaque && isOpaque(o))) return false;
+      var tag = Object.prototype.toString.call(o);
+      return tag !== "[object Map]" && tag !== "[object Set]";
+    };
+    Object.keys(roots).forEach(function (name) {
+      var r = roots[name];
+      if (walked(r) && !pathOf.has(r)) {
+        pathOf.set(r, name);
+        queue.push(r);
+      }
+    });
+    var pending = []; // [path, keys, values]: texts are made once every path is known
+    for (var q = 0; q < queue.length; q++) {
+      var o = queue[q];
+      var path = pathOf.get(o);
+      var keys = [];
+      var values = [];
+      if (ArrayBuffer.isView(o)) {
+        keys.push("typed");
+        values.push(Array.prototype.join.call(o, ","));
+      } else {
+        var names = Object.keys(o);
+        for (var i = 0; i < names.length; i++) {
+          var d = Object.getOwnPropertyDescriptor(o, names[i]);
+          if (!d || !("value" in d)) continue;
+          keys.push(names[i]);
+          values.push(d.value);
+          if (walked(d.value) && !pathOf.has(d.value)) {
+            pathOf.set(d.value, path + "." + names[i]);
+            queue.push(d.value);
+          }
+        }
+        if (Array.isArray(o)) {
+          keys.push("length");
+          values.push(o.length);
+        }
+      }
+      pending.push([path, keys, values]);
+      if (pending.length > max) return { reason: "the model's state is more than " + max + " objects" };
+    }
+    var nodes = {};
+    for (var n = 0; n < pending.length; n++) {
+      var node = {};
+      for (var k = 0; k < pending[n][1].length; k++) node[pending[n][1][k]] = valueText(pending[n][2][k], pathOf);
+      nodes[pending[n][0]] = node;
+    }
+    return { nodes: nodes, objects: pending.length };
+  }
+
+  function diffGraphs(a, b, max) {
+    var cap = max == null ? 200 : max;
+    var out = [];
+    var count = 0;
+    var add = function (path, key, x, y) {
+      count += 1;
+      if (out.length < cap) out.push({ path: path, key: key, a: x, b: y });
+    };
+    var an = (a && a.nodes) || {};
+    var bn = (b && b.nodes) || {};
+    var has = Object.prototype.hasOwnProperty;
+    Object.keys(an).forEach(function (path) {
+      if (!has.call(bn, path)) return add(path, "*", "present", "absent");
+      var x = an[path];
+      var y = bn[path];
+      Object.keys(x).forEach(function (key) {
+        if (!has.call(y, key)) add(path, key, x[key], "absent");
+        else if (x[key] !== y[key]) add(path, key, x[key], y[key]);
+      });
+      Object.keys(y).forEach(function (key) {
+        if (!has.call(x, key)) add(path, key, "absent", y[key]);
+      });
+    });
+    Object.keys(bn).forEach(function (path) {
+      if (!has.call(an, path)) add(path, "*", "absent", "present");
+    });
+    return { equal: count === 0, count: count, differences: out };
+  }
+
+  function describeDom(el, depth) {
+    var out = [];
+    if (!el) return out;
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+      var item = { tag: c.tagName.toLowerCase(), id: c.id || "", cls: typeof c.className === "string" ? c.className : "", display: c.style ? c.style.display || "" : "", children: c.childElementCount };
+      if (depth > 1 && c.childElementCount) item.inside = describeDom(c, depth - 1);
+      out.push(item);
+    }
+    return out;
+  }
+
+  function describePage(win) {
+    var env = win.model && win.model.env ? win.model.env : null;
+    var d = describeGraph({ env: env, model: win.model || null, ExtMath: win.ExtMath || null, charts: win.ErCharts ? win.ErCharts.store : null }, libraryViews(win), win);
+    var doc = win.document;
+    d.dom = describeDom(doc.getElementById("environment"), 2);
+    d.messages = Array.prototype.map.call(doc.querySelectorAll(".message-box, .modal-dialog"), function (m) { return String(m.textContent || "").slice(0, 120); });
+    d.rng = win.hazbotRandom ? win.hazbotRandom.state() : null;
+    d.hash = win.ErRecord && env ? win.ErRecord.hashState(env, d.rng) : null;
+    return d;
   }
 
   function newId(win) {
@@ -533,6 +675,12 @@
         if (env._isRunning) env._isRunning = false;
         applySettings(r.start.settings);
         rng.restore(r.start.rng);
+        // Plan 027, unit AR3: the library's cached second Gaussian draw as the Reset press found it (record.js header,
+        // `start.gaussian`), put back before the Reset so that the Reset's own draws and the episode's go as recorded.
+        // A record without one (none was cached, or a record from before plan 027): the fresh page's, which is none.
+        if (typeof r.start.gaussian === "number") {
+          if (typeof options.setGaussian !== "function" || options.setGaussian(r.start.gaussian) !== true) return "the record carries the library's cached Gaussian draw and this replay page cannot put it back";
+        }
         if (!pressReset()) return "the replay page has no Reset button";
         // The Reset press's draws are the record's own, so the generators stay where they went. An older record
         // without `leftover`: left as the synthesized Reset made it.
@@ -828,6 +976,13 @@
       getModel: function () { return win.model || null; },
       snapshotState: win.ErRecord.snapshotState,
       restoreState: win.ErRecord.restoreState,
+      setGaussian: function (next) {
+        var E = win.ExtMath;
+        if (!E) return false;
+        E._nextNextGaussian = next;
+        E._haveNextNextGaussian = true;
+        return true;
+      },
       reload: function () { win.location.reload(); },
       roots: function () {
         return [getEnv(), win.model || null, win.ExtMath || null, win.ErCharts ? win.ErCharts.store : null];
@@ -842,6 +997,6 @@
     return replay;
   }
 
-  root.ErReplay = { FORMAT: FORMAT, GUARDED: GUARDED, VIEWING: VIEWING, create: create, install: install, wrapStart: wrapStart, snapshotGraph: snapshotGraph, restoreGraph: restoreGraph };
+  root.ErReplay = { FORMAT: FORMAT, GUARDED: GUARDED, VIEWING: VIEWING, create: create, install: install, wrapStart: wrapStart, snapshotGraph: snapshotGraph, restoreGraph: restoreGraph, describeGraph: describeGraph, diffGraphs: diffGraphs, describePage: describePage };
   if (root.document && root.ErShell) root.ErReplay.replay = install(root);
 })(window);
