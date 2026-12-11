@@ -249,11 +249,11 @@ Young with a new leaf size appear even when the light does not change.
 
 ## ST-E-024
 
-No one organism changes its leaf size, roots or fur color; the group's mix changes.
+No one organism changes its leaf size, grass size, roots or fur color; the group's mix changes.
 
 - Layer: **state**. It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
-- Reads the graph: the counts by leaf size, roots or fur color over the years (series flowers-by-leaf-size, by-size-top, by-size-bottom, white-rabbits, brown-rabbits); outcome `trait-mix`.
+- Reads the graph: the counts by leaf size, grass size or fur color over the years (series flowers-by-leaf-size, by-size-top, by-size-bottom, white-rabbits, brown-rabbits); outcome `trait-mix`.
 - Events: ModelStarted, ModelStopped.
 - Pages: a4p3, a8p4, a9p5.
 - Owner: approve | change:
@@ -401,11 +401,11 @@ The biggest rabbit eats every kind of grass (the misconception).
 
 ## ST-E-038
 
-A grass plant changes its roots when the ground water changes (the misconception).
+A small grass plant changes into big grass when the ground water changes (the misconception).
 
 - Layer: **events**. The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
-- Reads the field: one grass plant's roots, inspected before and after the water drops.
+- Reads the field: one grass plant's roots value (its size: small, medium or big), inspected before and after the water drops.
 - Events: ToolSelected, AgentInspected.
 - Pages: a8p4, a8p6.
 - Owner: approve | change:
@@ -425,12 +425,12 @@ Less water changes the mix of grass below the dam first, and then the mix of rab
 
 ## ST-E-040
 
-With the water back, small-root grass grows below the dam again.
+With the water back, small and medium grass grow below the dam again.
 
 - Layer: **state**. It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).
 - Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
 - Holds `dam`: removed.
-- Reads the graph: the small-root grass below the dam in the years after it is removed (series by-size-bottom) at dam-below; outcome `trait-mix`.
+- Reads the graph: the small and medium grass below the dam in the years after it is removed (series by-size-bottom) at dam-below; outcome `trait-mix`.
 - Events: ControlChanged, ModelStarted.
 - Controls: remove-button.
 - Pages: a8p6.

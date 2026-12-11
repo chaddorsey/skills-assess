@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, build2, build3, sheet, OUT, OUT2, OUT3, SHEET, renamePages, LEGEND_038 } from './er-028-approved-set.mjs';
+import { build, build2, build3, build4, sheet, OUT, OUT2, OUT3, OUT4, SHEET, renamePages, LEGEND_038 } from './er-028-approved-set.mjs';
 import { apply, approvedItems } from './er-028-apply-marks.mjs';
 import { evoOwnerApproval } from './pedagogy-scaffold-wording.mjs';
 
@@ -16,7 +16,9 @@ const ap = JSON.parse(read(OUT));
 const ap2 = JSON.parse(read(OUT2));
 // Plan 028, unit AP2-approve (named edit; was rounds 1 and 2): and round 3's, the owner's chat approval of 2026-12-11.
 const ap3 = JSON.parse(read(OUT3));
-const applied = new Set([...ap.rows, ...ap2.rows, ...ap3.rows].filter((r) => r.apply === true).map((r) => r.storeRow));
+// Plan 028, unit LO2 (named edit; was rounds 1 to 3): and round 4's, the owner's answers on unit LO's rows (2026-12-11).
+const ap4 = JSON.parse(read(OUT4));
+const applied = new Set([...ap.rows, ...ap2.rows, ...ap3.rows, ...ap4.rows].filter((r) => r.apply === true).map((r) => r.storeRow));
 // Approved before plan 028 (plan 026 S2, docs/completion/026-OWNER-ANSWERS-2026-12-10.md): the one row not in this set.
 const BEFORE = new Set(['W16-film-time']);
 
@@ -29,7 +31,10 @@ test('AP: 028-AP-approved.json and the record sheet are what the script builds f
   // Plan 028, unit AP2-approve (named edit; was `sheet(b, b2)`): the sheet holds round 3 too.
   const b3 = build3();
   assert.equal(`${JSON.stringify(b3, null, 1)}\n`, read(OUT3));
-  assert.equal(sheet(b, b2, b3), read(SHEET));
+  // Plan 028, unit LO2 (named edit; was `sheet(b, b2, b3)`): the sheet holds round 4 too.
+  const b4 = build4();
+  assert.equal(`${JSON.stringify(b4, null, 1)}\n`, read(OUT4));
+  assert.equal(sheet(b, b2, b3, b4), read(SHEET));
   // Every row the owner answered approve or edit on a content section is in the set, the set's rows, rejected rows
   // and superseded rows are disjoint, and every `row <id>:` line of the sheet names an applied (or record-only) row.
   const ids = (xs) => xs.map((r) => r.id);
@@ -38,7 +43,7 @@ test('AP: 028-AP-approved.json and the record sheet are what the script builds f
   assert.ok(b.notApproved.some((r) => r.id === 'ST-E-041' && /rejected/.test(r.why)));
   assert.ok(b.notApproved.some((r) => r.id === 'DE-E-15' && /instruction/.test(r.why)));
   const lines = [...read(SHEET).matchAll(/^- row ([^:]+): /gm)].map((m) => m[1]);
-  const marked = new Set([...b.rows, ...b2.rows, ...b3.rows].filter((r) => r.apply === true || r.apply === 'record').map((r) => r.storeRow));
+  const marked = new Set([...b.rows, ...b2.rows, ...b3.rows, ...b4.rows].filter((r) => r.apply === true || r.apply === 'record').map((r) => r.storeRow));
   assert.deepEqual(lines.filter((id) => !marked.has(id)), []);
   assert.equal(new Set(lines).size, lines.length);
 });
@@ -119,4 +124,30 @@ test('AP3: round 3 approves exactly W-CX-a3-1-alt, TOUR-a3p2 and TOUR-a10p9, wit
   assert.equal(w.context.find((r) => r.id === 'W-CX-a3-1-alt').status, 'approved');
   const t = JSON.parse(read('docs/pedagogy/store/authored/affordances-evo.json')).pageTours;
   assert.deepEqual(t.filter((x) => x.status !== 'approved').map((x) => x.page), []);
+});
+
+// Plan 028, unit LO2 (docs/completion/028-LO2.md): round 4 is the owner's answers on unit LO's rows of the round-3 review
+// page (docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json): the 50 framing rows approved (a5p4's card
+// with the slip fixed), 26 teacher-side grass texts reworded exactly as the owner saw them, 4 kept, and the decisions.
+test('LO2: round 4 approves the 50 framing rows, rewords 26 grass texts as shown, keeps 4, and records the decisions', () => {
+  const seen = JSON.parse(read('docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json')).sections;
+  const rowsOf = (id) => seen.find((s) => s.id === id).rows;
+  assert.deepEqual(ap4.rows.map((r) => r.id), [...rowsOf('lo-prompts-cards'), ...rowsOf('lo-prompts-captions')].map((r) => r.id));
+  assert.ok(ap4.rows.every((r) => r.apply === true && r.current.state === 'identical'));
+  for (const r of ap4.rows) if (r.id !== 'W-FR-E-a5p4-card') assert.equal(r.text, r.seen, r.id);
+  assert.equal(ap4.rows.find((r) => r.id === 'W-FR-E-a5p4-card').text, 'Your challenge: Spend as little money as possible to get a field full of plants.');
+  const w = JSON.parse(read('docs/pedagogy/store/authored/scaffold-wording-evo.json'));
+  for (const r of ap4.rows) {
+    const x = w.framing.find((y) => y.id === r.id);
+    assert.deepEqual([r.id, x.status, x.text, evoOwnerApproval(x)], [r.id, 'approved', r.text, null]);
+  }
+  assert.deepEqual(ap4.kept.map((r) => r.id), ['LO-GW-17', 'LO-GW-21', 'LO-GW-22', 'LO-GW-23']);
+  assert.equal(ap4.reworded.length, 26);
+  const at = (doc, pointer) => pointer.split('/').reduce((v, p) => v[Array.isArray(v) ? Number(p) : p], doc);
+  for (const g of ap4.reworded) assert.equal(at(JSON.parse(read(g.file)), g.pointer), rowsOf('lo-grass-words').find((r) => r.id === g.id).text, g.id);
+  for (const g of ap4.kept) assert.equal(at(JSON.parse(read(g.file)), g.pointer), g.before, g.id);
+  assert.deepEqual(Object.fromEntries(ap4.decisions.map((d) => [d.id, d.answer])), {
+    'LO-cards-skip': 'keep', 'LO-typo-a5p4': 'fix', 'LO-captions-play': 'keep-the-play-captions', 'LO-caption-a9p5': 'keep',
+    'LO-021-runs': 'yes', 'LO-021-one-side': 'keep', 'LO-021-use': 'later', 'LO-GW-note-student': 'leave',
+  });
 });

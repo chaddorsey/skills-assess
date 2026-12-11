@@ -27,6 +27,9 @@ const APPROVED2 = 'docs/completion/028-AP2-approved.json';
 // Plan 028, unit AP2-approve: round 3's approved set (the owner's chat approval of 2026-12-11: W-CX-a3-1-alt, TOUR-a3p2,
 // TOUR-a10p9), applied last.
 const APPROVED3 = 'docs/completion/028-AP3-approved.json';
+// Plan 028, unit LO2: round 4, the owner's answers on unit LO's rows of the round-3 review page (2026-12-11): the 50
+// framing rows (W-FR-E-*) are marked, and the approved teacher-side grass texts (`reworded`) are written at their place.
+const APPROVED4 = 'docs/completion/028-LO2-approved.json';
 const DATE = '2026-12-10';
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -91,6 +94,18 @@ function locate(docs, r) {
   if (/^TOUR-/.test(id)) return ['afford', by(docs.afford.pageTours, (t) => `TOUR-${t.page}` === id), (x) => { x.status = 'approved'; }];
   if (/^gen-evo-/.test(id)) return ['afford', by(docs.afford.general, (g) => g.row === id), (x) => { x.status = 'approved'; }];
   if (/^GL-E-/.test(id)) return ['glosses', by(docs.glosses.glosses, (g) => g.id === id), (x) => { x.status = 'approved'; }];
+  // Plan 028, unit LO2: a framing row (the real pages' prompts). Where the approved words differ from the words the owner
+  // saw (W-FR-E-a5p4-card: the owner's LO-typo-a5p4 = fix), the row becomes a paraphrase of the real sentence it was.
+  if (/^W-FR-E-/.test(id)) return ['wording', by(w.framing, (x) => x.id === id), (x) => {
+    x.status = 'approved';
+    if (r.text && r.text !== r.seen && x.text === r.seen) {
+      x.paraphraseOf = x.text;
+      x.text = r.text;
+      x.a = `"${r.text}"`;
+      x.basis = 'paraphrase';
+      x.source = `The real Concord page ${x.locator} (docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md), a PARAPHRASE by the owner's answer on the round-3 review page (${r.how.replace(/^the owner on the round-3 review page, [\d-]+: /, '')}): the real page's slip is corrected; every other word is the real page's.`;
+    }
+  }];
   if (/^W/.test(id)) {
     const row = [...w.rows, ...w.prove, ...w.starters, ...w.questionWords, ...w.context].find((x) => x.id === id) ?? null;
     return ['wording', row, (x) => { x.status = 'approved'; if (r.text !== r.seen && r.text) { x.text = r.text; } }];
@@ -105,11 +120,13 @@ export function apply({ write = true } = {}) {
   const ap = JSON.parse(read(APPROVED));
   const ap2 = JSON.parse(read(APPROVED2));
   const ap3 = JSON.parse(read(APPROVED3));
+  const ap4 = JSON.parse(read(APPROVED4));
   const lines = sheetLines();
   const docs = Object.fromEntries(Object.entries(STORES).map(([k, f]) => [k, JSON.parse(read(f))]));
   const problems = [];
   const marked = new Set();
-  for (const r of [...ap.rows, ...ap2.rows, ...ap3.rows]) {
+  const extra = {};
+  for (const r of [...ap.rows, ...ap2.rows, ...ap3.rows, ...ap4.rows]) {
     if (r.apply !== true || /^ST-E-/.test(r.storeRow ?? r.id)) continue; // statements: the sheet and the reader (pedagogy-review-read.mjs)
     const loc = locate(docs, r);
     if (!loc || !loc[1]) { problems.push(`${r.id} (${r.storeRow}): no store item found`); continue; }
@@ -126,11 +143,26 @@ export function apply({ write = true } = {}) {
       if (e) { e.reviewed_by_owner = true; e.approvedBy = { sheet: SHEET, answer, row: r.storeRow }; marked.add(e); }
     }
   }
+  // Plan 028, unit LO2: the teacher-side grass texts the owner approved, each at its JSON pointer in its authored file.
+  // The text there must be the one the owner saw as "It says now" (then it is replaced) or the approved text already.
+  for (const g of ap4.reworded) {
+    // The six files: claims, reveal and triads are stores of this script; misconceptions, lesson and statements are not.
+    const key = Object.keys(STORES).find((k) => STORES[k] === g.file);
+    if (!key && !extra[g.file]) extra[g.file] = JSON.parse(read(g.file));
+    const parts = g.pointer.split('/');
+    let node = key ? docs[key] : extra[g.file];
+    for (const p of parts.slice(0, -1)) node = node?.[Array.isArray(node) ? Number(p) : p];
+    const last = Array.isArray(node) ? Number(parts.at(-1)) : parts.at(-1);
+    if (!node || (node[last] !== g.before && node[last] !== g.text)) { problems.push(`${g.id}: ${g.file} ${g.pointer} is neither the text the owner saw nor the approved text`); continue; }
+    node[last] = g.text;
+  }
   // The experience mapping is approved as a whole only when every entry is.
   const m = docs.triads.experienceMapping;
   if (m.entries.every((e) => e.approvedBy)) { m.status = 'approved'; m.approval = { date: DATE, by: 'the owner', how: `${SHEET}, rows ${m.entries.map((e) => `TXM-${e.name}`).join(', ')}` }; }
-  if (write) for (const [k, f] of Object.entries(STORES)) writeFileSync(path.join(ROOT, f), `${JSON.stringify(docs[k], null, 1)}\n`);
-  return { problems, marked: marked.size, docs };
+  // Every file written, with its document (the stores, then the other files the grass texts are in).
+  const out = [...Object.entries(STORES).map(([k, f]) => [f, docs[k]]), ...Object.entries(extra)];
+  if (write) for (const [f, d] of out) writeFileSync(path.join(ROOT, f), `${JSON.stringify(d, null, 1)}\n`);
+  return { problems, marked: marked.size, docs, out };
 }
 
 // Every item in the stores that says it is approved, as [store file, own name].
@@ -151,9 +183,8 @@ export function approvedItems(docs) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const check = process.argv.includes('--check');
-  const before = check ? Object.fromEntries(Object.entries(STORES).map(([k, f]) => [k, read(f)])) : null;
-  const { problems, marked, docs } = apply({ write: !check });
-  if (check) for (const [k, f] of Object.entries(STORES)) if (`${JSON.stringify(docs[k], null, 1)}\n` !== before[k]) problems.push(`${f} lacks a mark this script would put`);
+  const { problems, marked, out } = apply({ write: !check });
+  if (check) for (const [f, d] of out) if (`${JSON.stringify(d, null, 1)}\n` !== read(f)) problems.push(`${f} lacks a mark or a text this script would put`);
   if (problems.length) { for (const p of problems) console.error(p); process.exit(1); }
   console.log(`${check ? 'checked' : 'marked'} ${marked} store items`);
 }

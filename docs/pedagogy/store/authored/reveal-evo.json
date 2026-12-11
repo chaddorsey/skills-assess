@@ -1399,7 +1399,7 @@
    "read": [
     {
      "display": "graph",
-     "what": "the counts by leaf size, roots or fur color over the years",
+     "what": "the counts by leaf size, grass size or fur color over the years",
      "series": [
       "flowers-by-leaf-size",
       "by-size-top",
@@ -2212,7 +2212,7 @@
    "read": [
     {
      "display": "field",
-     "what": "one grass plant's roots, inspected before and after the water drops"
+     "what": "one grass plant's roots value (its size: small, medium or big), inspected before and after the water drops"
     }
    ],
    "events": [
@@ -2353,7 +2353,7 @@
    "read": [
     {
      "display": "graph",
-     "what": "the small-root grass below the dam in the years after it is removed",
+     "what": "the small and medium grass below the dam in the years after it is removed",
      "series": [
       "by-size-bottom"
      ],

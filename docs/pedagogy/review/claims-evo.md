@@ -301,7 +301,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 > In the model, no plant or animal changes its leaf size, roots or fur color. The group changes over many years.
 
 - Node: K-LP-E-C8. Pages: a4p3, a8p4, a9p5.
-- Relation: No one organism changes its leaf size, roots or fur color; the group's mix changes. Causes: none named; outcome: `trait-mix`; direction: none; condition: over many years.
+- Relation: No one organism changes its leaf size, grass size, roots or fur color; the group's mix changes. Causes: none named; outcome: `trait-mix`; direction: none; condition: over many years.
   - Traits are set only at birth; the count graphs show the mix of the group.
 - True in the model: **true**. Evidence:
   - `clone.set(prop, this._props[prop]);` (docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md; vendor.js lines 35239-35245) A young one starts as a copy of its parent's properties.
@@ -332,7 +332,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 - True in the model: **false**. Evidence:
   - `agent.set 'chance of survival', (1 - (dryness * 0.2))` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md; interactives/environments/dam.coffee lines 29-38)
   - `if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md; vendor.js lines 35248-35254) A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place.
-- Counterpart: ST-E-024. One organism does not change its roots; the group changes.
+- Counterpart: ST-E-024. One grass plant does not change its size; the group changes.
 - Owner: approve | change:
 
 ### ST-E-045 (misconception, effect)
@@ -482,7 +482,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 - Node: K-LP-E-C12. Pages: a7p3.
 - Relation: The amount of rain decides which grasses do well. Causes: `rain`; outcome: `plants-survive`; direction: depends.
-  - Most, Medium and Least rain are water 10, 8.5 and 6.7; small roots lose survival first as it dries.
+  - Most, Medium and Least rain are water 10, 8.5 and 6.7; small grass loses survival first as it dries.
 - True in the model: **true**. Evidence:
   - `Least: 6.7` (docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md; interactives/models/grass-variation.coffee lines 81-84)
   - `agent.set 'chance of survival', (1 - (dryness * 0.1))` (docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md; interactives/environments/desert.coffee lines 27-34)
@@ -494,7 +494,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 - Node: MC-E-one-kind-all-same. Pages: a7p3.
 - Relation: Rain does the same to every grass plant (the misconception). Causes: `rain`; outcome: `plants-survive`; direction: no effect.
-  - At Medium and Least rain the three root sizes get different chances of survival; only at Most are they the same.
+  - At Medium and Least rain the three grass sizes (Small, Medium, Big) get different chances of survival; only at Most are they the same.
 - True in the model: **false**. Evidence:
   - `agent.set 'chance of survival', (1 - (dryness * 0.1))` (docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md; interactives/environments/desert.coffee lines 27-34)
   - `agent.set 'chance of survival', (1 - (dryness * 0.1))` (docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md; interactives/environments/desert.coffee lines 41-49)
@@ -510,7 +510,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 
 - Node: K-LP-E-C13. Pages: a8p4.
 - Relation: Less water changes the mix of grass below the dam first, and then the mix of rabbits. Causes: `dam`; outcome: `trait-mix`; direction: none.
-  - The water below the dam falls each year; small then medium roots lose; each rabbit eats grass of its own size.
+  - The water below the dam falls each year; small then medium grass lose; each rabbit eats grass of its own size.
 - True in the model: **true**. Evidence:
   - `waterLevel = 11-Math.min(11, year)` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md; interactives/models/dam-plants-rabbits.coffee lines 216-216)
   - `trait = new Trait({name: 'roots', possibleValues: [agent.get('size')]})` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md; interactives/environments/dam.coffee lines 23-23)
