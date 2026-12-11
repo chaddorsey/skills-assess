@@ -21,6 +21,7 @@ import { mountActions, surfaceTables, type PageFamily } from "./features/actions
 import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
+import { mountWildfireClaims } from "./features/wildfire-claims";
 import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
@@ -240,7 +241,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const busy = contextReopen ? busyOf(tour, opening, affordanceTour, modelTabTour, contextReopen) : busyOf(tour, opening, affordanceTour, modelTabTour);
   const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
-      mountThinking(ctx, actions.record);
+      // Plan 020, unit WF3 (plan 025 round 6, WF-claims): with notebook=1, the claim cards (the same component as
+      // flood's) take the place of wildfire's own thinking box (features/wildfire-claims.ts); otherwise its box, as before.
+      if (!mountWildfireClaims(ctx, actions.record, page.id, search, storyAdd)) mountThinking(ctx, actions.record);
       statementPoser = mountStatement(
         ctx,
         actions.record,
