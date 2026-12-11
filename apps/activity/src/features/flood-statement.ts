@@ -419,6 +419,8 @@ export const floodSituationsOn = (search: string): boolean => new URLSearchParam
 
 export interface FloodPoseRules {
   // Amendment 19: with the opening switch on, amendment 11 does not apply.
+  // Plan 028, unit OG: the switch is the URL's `opening=modal|beside` only; the opening shown by default (no switch,
+  // features/opening.ts `byDefault`) does not lift amendment 11, so posing is exactly as before that unit.
   readonly beforeFirstRun: boolean;
   // Plan 018, D8 (strict reading): an open run paused past the peak does not hold the card. Absent or false, any open
   // run holds it, as before. Only a revisit (unit I4) sets it today.

@@ -5,6 +5,9 @@ import type { Graph } from "../../features/run-record";
 import { graphSvg as fixedGraph } from "../../features/run-cards";
 import { LEVELS } from "../dashboard/glance";
 import { DASHBOARD_SIMS, type DashboardSim } from "../dashboard/pipeline";
+// Plan 029, unit DU4: links to another simulation and to the researcher dashboard keep the demo user (nothing is
+// added without one).
+import { userLinkSuffix } from "../dashboard/read";
 import { dayOf, justNowOf, type JustNow, type JustNowItem, type ComponentSummary, type EvidenceCard, type Example, type RunCard, type SkillSummary, type SummaryView, type TimelinePoint } from "./model";
 import { AUDIENCE, DRAFT_BANNER, LEVEL_PLAIN, SAMPLE_BANNER, WORDS, pageLabel } from "./words";
 
@@ -206,7 +209,7 @@ function exampleBlock(e: Example, v: SummaryView, o: RenderOptions, lead: boolea
       "p",
       { class: "sum-example-foot muted" },
       `${e.pageLabel} · ${dayOf(e.at)} · ${e.unaided ? WORDS.unaided : WORDS.aided}${e.inBasis ? " · the level rests on this" : ""} · `,
-      h("a", { href: `./dashboard.html?sim=${v.sim}`, title: `Record entries ${e.seqs.map((s) => `#${s}`).join(", ")}` }, `${WORDS.openInDashboard} (entries ${e.seqs.map((s) => `#${s}`).join(", ")})`),
+      h("a", { href: `./dashboard.html?sim=${v.sim}${userLinkSuffix()}`, title: `Record entries ${e.seqs.map((s) => `#${s}`).join(", ")}` }, `${WORDS.openInDashboard} (entries ${e.seqs.map((s) => `#${s}`).join(", ")})`),
     ),
   );
 }
@@ -296,8 +299,8 @@ function topBar(sim: DashboardSim | null, o: RenderOptions): HTMLElement {
     { class: "top" },
     h("h1", {}, WORDS.title),
     h("span", { class: "only" }, AUDIENCE),
-    h("nav", { class: "sims" }, "Simulation:", ...DASHBOARD_SIMS.map((s) => h("a", { href: `?sim=${s}${o.keep}`, "aria-current": s === sim ? "page" : undefined }, SIM_LABEL[s]))),
-    sim ? h("a", { class: "researcher", href: `./dashboard.html?sim=${sim}` }, WORDS.researcherLink) : "",
+    h("nav", { class: "sims" }, "Simulation:", ...DASHBOARD_SIMS.map((s) => h("a", { href: `?sim=${s}${o.keep}${userLinkSuffix()}`, "aria-current": s === sim ? "page" : undefined }, SIM_LABEL[s]))),
+    sim ? h("a", { class: "researcher", href: `./dashboard.html?sim=${sim}${userLinkSuffix()}` }, WORDS.researcherLink) : "",
   );
 }
 

@@ -202,6 +202,23 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
     // sequence (its place). The Lab face: a2p5 with a2p6, a3p2 with a3p4. Absent: a page off the list has no stage.
     readonly places?: Readonly<Record<string, string>>;
   };
+  // Plan 028, unit OG (plan 028 section 10: "Fix what's needed to show glosses."): glosses anchored BY TERM in the text
+  // the page renders, beside K7's glosses anchored by a simulation control at a student event. Read by
+  // apps/activity/src/features/vocabulary.ts under the same `glosses=1` switch. Not a member (not in
+  // CURRICULUM_MEMBERS): it refines K7 `glosses`, so the capability table is unchanged by it. Absent (wildfire, flood,
+  // Connected Bio, the Lab): no term is glossed in text.
+  readonly vocabulary?: readonly VocabularyGloss[];
+}
+
+// Plan 028, unit OG: one vocabulary gloss. `forms`: the whole words matched, any case (the term and the forms the
+// generator derives: scripts/pedagogy-glosses.mjs `evoVocabForms`). `text` and `status` are the authored store's, as a
+// central question row carries its own (CentralQuestionRow): only an "approved" gloss is ever shown.
+export interface VocabularyGloss {
+  readonly id: string;
+  readonly term: string;
+  readonly forms: readonly string[];
+  readonly text: string;
+  readonly status: "approved" | "draft";
 }
 
 // Plan 016, unit L5m: the fields of the claims member that may be proposed while the member itself is approved.

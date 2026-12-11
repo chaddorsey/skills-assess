@@ -12,8 +12,17 @@
 // warm e2e server), so the existing specs run against the page without the profile; anything else (the dev server,
 // a build) means on. With the profile off the merged parameters are the URL's own, byte for byte.
 //
-// Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
+// Not in the profile (unchanged behaviour): `model=`, `script=`, `tour=`, `affordance=`, `inspect=`,
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
+// Plan 028, unit OG (plan 028 section 10; the owner, 2026-12-11, verbatim: "opening clip should show on all simulation
+// families (wildfire, flood, evolution readiness, connectedbio) on first activity load by default."): the opening is
+// ON by default, but NOT as a profile entry. With the profile on, a simulation whose curriculum has an `opening`
+// member shows it in OPENING_DEFAULT_FORM (below) on its page, once per record (features/opening.ts `mountOpening`,
+// `byDefault`; main.ts). `opening=` is still never added to the merged parameters, because flood's and evo's statement
+// rules read that switch on every page (features/flood-statement.ts: a named `opening=modal|beside` lifts plan 007
+// amendment 11), which the owner has not asked to change. The URL's own `opening=` wins in both directions:
+// `opening=modal|beside` as before, `opening=0` turns the default off. Was: "`opening=`" in this list, i.e. no opening
+// without the switch, for every simulation (docs/completion/028-AP2.md "Left out").
 // (Plan 020, unit CX2: `context=` is now in flood's profile; the owner, 2026-12-09, "CX-on".)
 // Plan 020, unit AP2 (the owner's decisions review, round 2, 2026-12-09, plan 020's last section: "Fading. Keep it as
 // built, and put `fade=1` in flood's profile."): `fade=1` (plan 020 FD1, engine/external/flood-fade.ts) is in flood's
@@ -149,8 +158,9 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   // ask=1, revisit=1, open-statements=1 (no evo spec has run them); flood-ladder=1, fade=1, companion= (flood's tables
   // only; evo has no ladder, fade or companion); open=1 (flood's open page behind a switch; evo's open page a10p9 is a
   // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
-  // a later unit); drafts=1 (in no profile); intro=1 (plan 029, never in a profile); opening= (in no profile, as for
-  // flood and wildfire). tour=1 plays the 19 approved page tours; the two the owner has not seen (a3p2, a10p9) still
+  // a later unit); drafts=1 (in no profile); intro=1 (plan 029, never in a profile); opening= (no simulation's profile
+  // names it; since plan 028 unit OG the opening shows by default anyway, from the curriculum's `opening` member: see
+  // OPENING_DEFAULT_FORM; was "in no profile, as for flood and wildfire", i.e. no clip without the switch). tour=1 plays the 19 approved page tours; the two the owner has not seen (a3p2, a10p9) still
   // need drafts=1 (sims/evolution-readiness/scripts.ts). situations=1 implies facts (refused on evo, silently).
   "evolution-readiness": [
     ["claims", "1"],
@@ -235,6 +245,23 @@ export function mergeDefaults(search: string, simKey: string | null, choice: Def
   const tail = new URLSearchParams(missing.map(([k, v]) => [k, v])).toString();
   const base = search === "" || search === "?" ? "?" : `${search}&`;
   return { search: `${base}${tail}`, on: true, source: choice.source, added: missing.map(([k, v]) => `${k}=${v}`) };
+}
+
+// Plan 028, unit OG (plan 028 section 10): the form the opening takes when it shows by default. The modal (form A):
+// the owner's later words place the context slides "in the same modal as the initial video and captions" (plan 020,
+// "Owner's request: context before each activity", 2026-12-08), every context deck is shown in the modal unless
+// `opening=beside` asks otherwise (features/context.ts `deckForm`), and the modal sits over the page whatever its left
+// column holds (the notebook, wildfire's thinking box), which form B's place (the thinking region's top) does not
+// guarantee. The owner's first answer (docs/completion/C11.md, Q1: "B with A also and a switch to turn on or off") kept
+// both forms behind the switch; `opening=beside` still asks for B.
+export const OPENING_DEFAULT_FORM = "modal" as const;
+
+// The opening's default form for this page load, or null for none: only with the profile on (`on`: the URL's
+// `defaults=on|off`, else the build value; the Playwright build has it off, so a spec meets the opening only when it
+// asks for it), and never in a users VIEW (plan 029 DU2b: someone else's record, where a page load must write nothing
+// of its own; `viewing`). Which page and whether this record has already dismissed it is features/opening.ts's.
+export function openingByDefault(on: boolean, viewing: boolean): typeof OPENING_DEFAULT_FORM | null {
+  return on && !viewing ? OPENING_DEFAULT_FORM : null;
 }
 
 // The page's merged parameters, set once by main.ts at boot. Until set (unit tests, which pass their own search

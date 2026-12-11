@@ -53,7 +53,9 @@ test.use({ viewport: { width: 1440, height: 900 } });
 test("pa4: a card posed at a pause past the peak lets the student cite that run", async ({ page }) => {
   test.setTimeout(2 * 3_600_000);
   page.setDefaultTimeout(180_000);
-  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on");
+  // Plan 028, unit OG (named edit; was "...&page=a1p7&defaults=on"): `opening=0`, the explicit off value (since OG the
+  // opening shows by default on a1p7, plan 028 section 10; this spec is about the picker).
+  await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0");
   const sim = page.frameLocator(SIM);
   const start = sim.locator('[data-testid="start-stop-button"]');
   await expect(start).toBeVisible({ timeout: LOAD_MS });

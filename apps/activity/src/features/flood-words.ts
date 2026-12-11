@@ -75,7 +75,9 @@ export function mountFloodWords(
   page: string,
   search: string,
   // Plan 025, unit SB-D: passed to the claim cards (their "Add to storyboard" button); absent: no button.
-  story: { readonly addToStoryboard?: (item: DrawerItem) => void } = {},
+  // Plan 029, round 7, VIEW-saved (unit DU4): `savedWord`, given by main.ts only while a demo user is only viewed,
+  // replaces "Saved." under a claim; absent (always, without demo users): the approved words as before.
+  story: { readonly addToStoryboard?: (item: DrawerItem) => void; readonly savedWord?: string } = {},
 ): FloodWords | null {
   if (!floodFactsOn(search)) return null;
   // Plan 019, unit A7: decided by the facts member, not by the key (`factsRefused` is already set by mountFloodFacts).
@@ -95,7 +97,7 @@ export function mountFloodWords(
   const member = curriculum?.questions;
   const { box, cards: cardsRef } = mountClaimWords(ctx, record, page, search, {
     name: "flood-words",
-    words: FLOOD_WORDS,
+    words: story.savedWord ? { ...FLOOD_WORDS, saved: story.savedWord } : FLOOD_WORDS,
     runChoices: floodRunChoices,
     starter: starterOffer(vocabulary, starters ?? null, search),
     vocabulary,

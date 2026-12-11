@@ -1,0 +1,83 @@
+{
+  "sections": [
+    {
+      "id": "og-opening",
+      "title": "The opening by default (plan 028 unit OG, part A)",
+      "what": "Since unit OG the opening clip shows by default, in the modal, on the first load of each family's first activity page (wildfire a2p3, flood a1p7, evolution readiness a1p3), once per student record; opening=0 turns it off. These are the choices made while building it that are yours to confirm or change. docs/completion/028-OG.md, part A.",
+      "rows": [
+        {
+          "id": "OG-amendment-11",
+          "text": "Plan 007 ruling 19 says that when the opening switch is on, statements may be posed before the student's first completed run (amendment 11 does not apply). The opening shown BY DEFAULT does not lift that rule: statements still wait for a first run, exactly as before. Only opening=modal or opening=beside in the address lifts it, as before.",
+          "context": "Lifting it by default would change when statement cards appear on every flood and evolution readiness page, which this unit was told not to change. features/flood-statement.ts FloodPoseRules.beforeFirstRun.",
+          "flag": "a behaviour you tied to the opening in 2026-12-01 ruling 19",
+          "recommend": "keep",
+          "choices": ["keep: the default opening does not lift amendment 11", "lift: the default opening lifts amendment 11 on its page only", "lift: on every page of the family once the opening has been shown"]
+        },
+        {
+          "id": "OG-form",
+          "text": "The default form is the modal over the page (form A), with the context slides in the same modal after the clip on flood and evolution readiness.",
+          "context": "Your later words (plan 020, 2026-12-08) put the context slides 'in the same modal as the initial video and captions'; every deck already opens in the modal; the beside form (B, your first choice in C11 Q1, 'B with A also') sits in the left column, which the notebook now holds. opening=beside still asks for B.",
+          "recommend": "modal",
+          "choices": ["modal", "beside"]
+        },
+        {
+          "id": "OG-seen",
+          "text": "'Already seen' is remembered by the opening's dismissal in the student's record: after Start Exploring (or Escape, or leaving the page) it never shows again for that student and simulation. A reload BEFORE Start Exploring shows it again with the answers typed so far (the rule since C11).",
+          "context": "The record is per simulation, per browser (per demo user with users=1). The opening does not show in a users view of someone else's record.",
+          "recommend": "keep",
+          "choices": ["keep: remembered by the dismissal", "remembered as soon as it is shown (a reload mid-opening skips it)"]
+        },
+        {
+          "id": "OG-old-records",
+          "text": "A student who already used the first page before this change (their record holds the first deck's dismissal but no opening) will see the clip once, alone, at their next load of that page; the deck does not come back.",
+          "context": "Only records made before unit OG; new students see clip, slides and questions together.",
+          "recommend": "accept",
+          "choices": ["accept", "skip the opening for a record that already dismissed the first deck"]
+        }
+      ]
+    },
+    {
+      "id": "og-glosses",
+      "title": "The twelve evolution readiness glosses on screen (plan 028 unit OG, part B)",
+      "what": "Your twelve approved glosses now show where their word appears in text the page draws: the first time the word appears in a deck slide, a deck's question card, an opened resource card, the question band or a statement card it is underlined with dots; pressing it opens the gloss's words in the same small box the control glosses use. docs/completion/028-OG.md, part B.",
+      "rows": [
+        {
+          "id": "OG-gloss-press",
+          "text": "A gloss on a word opens only when the student presses the underlined word (and closes on a second press, Escape or a press elsewhere). It is never put up by itself.",
+          "context": "The control glosses of wildfire and flood appear by themselves the first time a control is used; a word in a text has no such moment, and a box that opened by itself over a slide or card would cover the text being read.",
+          "recommend": "press to open",
+          "choices": ["press to open", "open by itself the first time the word is shown"]
+        },
+        {
+          "id": "OG-gloss-once",
+          "text": "A word is underlined at its first appearance in EACH slide, card, band or statement card (so a card opened later still has its word underlined), not only once per page.",
+          "context": "The control glosses show once per page visit; an underline does not interrupt, so it is repeated per piece of text.",
+          "recommend": "first in each piece of text",
+          "choices": ["first in each piece of text", "first on the page only"]
+        },
+        {
+          "id": "OG-gloss-unseen",
+          "text": "Three approved glosses appear nowhere a student can see them: producer, consumer and extinction. No deck, card, question or statement uses these words (measured on every evolution readiness text).",
+          "context": "Glosses are shown only on words that appear; this unit writes no words. 'Hypotheses' (the plural of hypothesis) would not be underlined either; it does not appear.",
+          "flag": "approved words nobody sees",
+          "recommend": "leave until a card or deck uses the word",
+          "choices": ["leave until a card or deck uses the word", "name where each should appear (new words for your review)"]
+        }
+      ]
+    },
+    {
+      "id": "og-cbio",
+      "title": "Connected Bio's opening (owed content)",
+      "what": "The opening-by-default rule covers Connected Bio, but it has no opening content, so nothing shows there. Adding it is data only once you supply the content.",
+      "rows": [
+        {
+          "id": "OG-cbio-content",
+          "text": "Owed for a Connected Bio opening: (1) the clip's footage choices (sources and licences, as for the other three: 5-7 s, shots you approve for download), (2) three captions, (3) the two opening questions (the 'what do you know' and 'what do you wonder' slots), and (4) the page it opens on (the first Connected Bio page with the model is a2p1, 'Fields and beaches', activity 2).",
+          "context": "Where it goes: a CBIO opening table in packages/contracts/src/opening.ts (id added to OPENING_IDS, entry in OPENINGS), `opening:` in apps/activity/src/curricula/connected-bio-573/index.ts, the clip built under apps/activity/public/opening/ with its SOURCES.md rows.",
+          "recommend": "supply when ready",
+          "choices": ["supply when ready", "no opening for Connected Bio"]
+        }
+      ]
+    }
+  ]
+}
