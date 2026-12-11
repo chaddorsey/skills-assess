@@ -21,6 +21,7 @@ import {
 } from "@hazbot/contracts";
 import { freshStoryboard, parseStoryboard, saveStoryboard, storyboardKey, type StorageLike, type StoryStore } from "./store";
 import type { ArtifactBlock, Block, DrawerItem, Shape, StoryPage, Storyboard } from "./types";
+import { userMarks } from "../users/seam";
 
 // The app's document and the record's mirror of it agree, both ways (a compile-time check).
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
@@ -321,13 +322,8 @@ export interface JournaledStore extends StoryStore {
   status(): JournalStatus;
 }
 
-const defaultStorage = (): StorageLike | null => {
-  try {
-    return globalThis.localStorage ?? null;
-  } catch {
-    return null;
-  }
-};
+// Plan 029, unit DU1: the current user's marks (users/seam.ts userMarks); without users=1, localStorage as before.
+const defaultStorage = (): StorageLike | null => userMarks();
 
 export function createJournaledStore(o: JournaledStoreOptions): JournaledStore {
   const storage = o.storage === undefined ? defaultStorage() : o.storage;

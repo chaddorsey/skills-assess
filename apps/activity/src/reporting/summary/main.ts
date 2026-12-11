@@ -23,6 +23,11 @@ import { simByKey } from "../../sims/index";
 import { liveEvidence } from "../live/items";
 import { buildSummary, justNowOf, JUST_NOW_MS } from "./model";
 import { SUMMARY_CSS } from "./style";
+// Plan 029, unit DU1 (DU-D10): `summary.html?user=<id>` (or users=1) reads that user's record and pictures. Without the
+// switch, exactly as before (users/seam.ts: openUserContent is openContentStore, userRecordStorage is localStorage).
+import { DASHBOARD_SIMS } from "../dashboard/pipeline";
+import { currentUser, openUserContent, userRecordStorage } from "../../users/seam";
+import { usersOn } from "../../users/switch";
 import { renderChooser, renderLiveOnly, renderSummary, SIM_LABEL, type RenderOptions } from "./view";
 
 const POLL_MS = 2000;
@@ -38,7 +43,7 @@ function watchRecord(sim: string, onChange: (entries: EvidenceEntry[]) => void, 
   const refresh = (): void => {
     let storage: Storage;
     try {
-      storage = window.localStorage;
+      storage = userRecordStorage() ?? window.localStorage;
     } catch {
       onNoStorage();
       return;
@@ -49,7 +54,7 @@ function watchRecord(sim: string, onChange: (entries: EvidenceEntry[]) => void, 
     onChange(readRecordFrom(storage, sim));
   };
   window.addEventListener("storage", (e) => {
-    if (e.key === null || e.key.startsWith(prefix)) refresh();
+    if (e.key === null || e.key.startsWith(prefix) || currentUser() !== null) refresh();
   });
   window.setInterval(refresh, POLL_MS);
   refresh();
@@ -104,7 +109,7 @@ function boot(): void {
   let content: ContentStore | null = null;
   if (!sample) {
     try {
-      content = openContentStore(sim);
+      content = openUserContent(sim);
     } catch {
       content = null;
     }
@@ -194,4 +199,6 @@ function demoNow(entries: readonly EvidenceEntry[]): number {
   return Math.max(0, ...entries.map((e) => e.at)) + 60_000;
 }
 
-boot();
+// Plan 029, unit DU1: with users on, the user is chosen and installed first, then the control (users/page.ts).
+if (usersOn(location.search)) void import("../../users/page").then((u) => u.startUsers("summary", new URLSearchParams(location.search).get("sim") ?? DASHBOARD_SIMS[0], DASHBOARD_SIMS, boot));
+else boot();

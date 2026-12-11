@@ -250,3 +250,43 @@ Every other item takes its best guess. The items are on the decisions page (`rev
 - **SB-G:** the words into the store, the profile, the slider and picture, the axis, the tile, the page reorder, the link to the run's page.
 - **SB-R:** the record and the logs.
 - **SB-W:** wildfire.
+
+## Owner's decisions review, round 6 (2026-12-10, verbatim)
+
+> Decisions review: answers (untouched items = best guess)
+> WF-peak: CHANGED to "Show the hour the fire stopped growing instead"
+> WF-claims: CHANGED to "Do it next"
+> SBR-logs: best guess "The record is enough for now" — NOTE: We don't want to log to the Activity Player proper yet, but we do want to be able to perch these on a web page for demonstration use by multiple users -- we need to record logs per user/session (with the ability to reset the user/session and go back to a given user) in a way that can use generic IDs and also allow revisiting/reconnecting as an arbitrary user if someone has the user ID (our goal is for people to be able to test and evaluate these, and share their generic trials among each other for demonstration and testing purposes, so I can say "check out this user record" and supply a user ID, and the other person can load up that ID and see where I left the user, examine the dashboard, etc.
+> SBR-dash: CHANGED to "Now"
+
+Every other item takes its best guess. The items are on the decisions page (`review5/index.html`, round 6). The orchestrator reads them as follows.
+
+**Words: approved as drafted.**
+- `W-SB-replay-goto`: "Go to that page to replay it".
+- `W-SB-too-large`: "That is too big to keep in the storyboard. Make it smaller, then save again."
+- `W-SB-wf-sparks` "Sparks", `W-SB-wf-fastest` "fastest", `W-SB-wf-length` "Length", `W-SB-wf-hours` "{h} hours".
+- The WF-peak change replaces the "fastest at hour N" stat, so `W-SB-wf-fastest` is approved but no longer shown. The new stat needs a word, and that word is a draft (unit SB-H).
+
+**Wildfire**
+- **WF-profile: yes.** `storyboard=1` joins wildfire's profile. `engine=causal` is already in it; `notebook=1` is added because the storyboard's shelf needs it. Unit SB-H checks what `notebook=1` changes on wildfire's pages, and reports before doing it if it changes anything beyond the notebook.
+- **WF-peak, the owner's change.** Each zone's stat shows the hour the fire stopped growing, not the hour it burned fastest.
+- **WF-graph: leave** the graph without numbers.
+- **WF-claims, the owner's change: do it next.** Wildfire gets claim cards in its notebook (plan 020, WF2's follow-up F2), so wildfire claims reach the storyboard. Unit WF3.
+
+**The record and the logs**
+- **SBR-logs.** The record is enough; there is no Activity Player log yet. The owner's note is a new feature, and it is plan 029: `docs/plans/2026-12-10-029-feat-demo-users-and-shared-records-plan.md`.
+- **SBR-settle: accept. SBR-cap: keep.**
+- **SBR-dash, the owner's change: now.** The researcher dashboard lists storyboard activity. Unit RD1.
+
+**Behaviour**
+- **SB-slider-named: keep.** Named views stay put.
+- **SB-link-quiet: disable** the link while a page change is not allowed.
+
+**For the other session**
+- **EVO-resvg: done** by that session on 2026-12-10.
+
+**Units**
+- **SB-H:** the approvals, the peak stat, wildfire's profile, the link.
+- **WF3:** wildfire claim cards.
+- **RD1:** the dashboard.
+- **Plan 029's units.**

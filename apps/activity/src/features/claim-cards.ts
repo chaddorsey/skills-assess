@@ -196,6 +196,10 @@ export interface ClaimCardsOptions {
   // button that calls it with the statement's id (`claim-<n>`); without it (no storyboard=1) there is no button and the
   // cards are byte-identical.
   readonly addToStoryboard?: (item: DrawerItem) => void;
+  // Plan 020, unit WF3 (docs/completion/020-WF3.md): false leaves the run slot out of a card's edit (wildfire's words box
+  // has none, plan 005 amendment 72), and an edit keeps the run its latest version cites (none there). Absent or true:
+  // exactly as before.
+  readonly runSlot?: boolean;
 }
 
 // Plan 021, unit OX9 ("Test this"; docs/completion/021-OX9.md): the words of the new "I think" card "Test this" opens
@@ -393,10 +397,16 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const editCancel = button("claim-edit-cancel", W["W-CL-edit-cancel"], "claim-quiet");
     const editRow = el("div", { class: "claim-actions" });
     editRow.append(editSave, editCancel);
-    editForm.append(editText, runLabelEl, editRun, editRow);
+    const runSlot = o.runSlot !== false;
+    if (runSlot) editForm.append(editText, runLabelEl, editRun, editRow);
+    else editForm.append(editText, editRow);
     editForm.hidden = true;
 
     const editRunValue = (): number | null => {
+      if (!runSlot) {
+        const ref = latestOf(record.entries())?.latest.evidence.find((x) => x.kind === "run");
+        return ref && ref.kind === "run" ? ref.run : null;
+      }
       const n = Number(editRun.value);
       return editRun.value !== "" && Number.isInteger(n) ? n : null;
     };

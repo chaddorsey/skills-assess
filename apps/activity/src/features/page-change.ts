@@ -209,6 +209,13 @@ export interface PageChange {
   // open, the statement card waiting), and when `page` is not a page of the simulation or is the page open now. The
   // one `rung` entry, the address, and on flood the arrival mark and the reload, exactly as `change`.
   changeTo(page: string): boolean;
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): whether `changeTo(page)` would change the page now. The SAME check
+  // `changeTo` makes (`changeRefusedTo`), so the storyboard's link is quiet exactly when the change would be refused.
+  canChangeTo(page: string): boolean;
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): `listener` is called after each time the control looks again at
+  // whether it may change the page (a record entry, a click or input in the thinking region, the new page loaded, a
+  // change made): the moments the Next page control itself is updated. Returns the unsubscribe.
+  onUpdate(listener: () => void): () => void;
   dispose(): void;
 }
 
@@ -268,6 +275,8 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   let root: HTMLElement | null = null;
   let button: HTMLButtonElement | null = null;
   let why: HTMLElement | null = null;
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): told after every render (`onUpdate`).
+  const updated = new Set<() => void>();
 
   const statementOpen = (): boolean => {
     const shown = card?.shown() ?? null;
@@ -279,6 +288,10 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   };
 
   const render = (): void => {
+    renderControl();
+    for (const fn of [...updated]) fn();
+  };
+  const renderControl = (): void => {
     const s = input();
     const blocked = pageChangeBlock(s);
     if (blocked === "no-next-page" || !showButton) {
@@ -323,10 +336,15 @@ export function createPageChange(o: PageChangeOptions): PageChange {
 
   // The change: the ONE copy, for the button and for `nextPage` (to the next page), and for the storyboard's link to a
   // run's page (plan 025 unit SB-G: `changeTo`, any other page).
-  function changeTo(page: string | null): boolean {
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): the refusal check, taken out of `changeTo` unchanged, so `canChangeTo`
+  // makes the very same one. Null when refused; else the page to go to.
+  function changeTarget(page: string | null): (typeof sim.pages.list)[number] | null {
     const s = input();
-    if (page === null || page === recordPage(record.entries()) || pageChangeBlock({ ...s, next: page }) !== null) return false;
-    const target = sim.pages.list.find((p) => p.id === page);
+    if (page === null || page === recordPage(record.entries()) || pageChangeBlock({ ...s, next: page }) !== null) return null;
+    return sim.pages.list.find((p) => p.id === page) ?? null;
+  }
+  function changeTo(page: string | null): boolean {
+    const target = changeTarget(page);
     if (!target) return false;
     loading = true;
     changes++;
@@ -365,7 +383,13 @@ export function createPageChange(o: PageChangeOptions): PageChange {
     blocked,
     change,
     changeTo: (page: string) => changeTo(page),
+    canChangeTo: (page: string) => changeTarget(page) !== null,
+    onUpdate(listener: () => void) {
+      updated.add(listener);
+      return () => void updated.delete(listener);
+    },
     dispose() {
+      updated.clear();
       unsubscribe();
       frame.removeEventListener("load", onLoad);
       region.removeEventListener("click", later);

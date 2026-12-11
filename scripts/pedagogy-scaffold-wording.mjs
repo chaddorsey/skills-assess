@@ -74,7 +74,8 @@
 //    authored document's `storyboard` (rows W-SB-*, the words of the storyboard, apps/activity/src/storyboard/; they name
 //    no simulation), each row written by rowLine. Draft or approved; an approved row's text is its A or B cell's words,
 //    or words its approvedBy answer quotes exactly (the Change my mind rows' rule). Plan 025 round 5 approved every
-//    W-SB word of docs/completion/025-SBE.md and the axis word "Hours"; W-SB-replay-goto is a draft.
+//    W-SB word of docs/completion/025-SBE.md and the axis word "Hours"; round 6 (unit SB-H) approved the six drafts
+//    W-SB-replay-goto, W-SB-too-large and W-SB-wf-sparks, -fastest, -length, -hours.
 //  - packages/contracts/src/statements/scaffold-wording-flood-prove.ts (plan 020, unit PW1): FLOOD_PROVE_WORDS, the
 //    authored document's `prove` (rows W-PW-*, the words of the "Prove me wrong" card, features/prove.ts), each row
 //    written by rowLine. Neither the flood table, the other tables nor the sheet changes. Its heading is the owner's own
@@ -869,9 +870,8 @@ export function renderStoryboardTs(doc) {
     `// \`${AUTHORED}\` (its \`storyboard\`). Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 025, unit SB-G: the words of the storyboard (apps/activity/src/storyboard/), rows W-SB-*, common to every',
-    '// curriculum that mounts it (they name no simulation). Approved in plan 025\'s round 5, except W-SB-replay-goto, a',
-    '// draft (shown only with drafts=1, marked). apps/activity/src/storyboard/words.ts reads them through',
-    '// features/scaffold-words.ts.',
+    '// curriculum that mounts it (they name no simulation). Approved in plan 025\'s rounds 5 and 6; a draft row is shown',
+    '// only with drafts=1, marked. apps/activity/src/storyboard/words.ts reads them through features/scaffold-words.ts.',
     '',
     'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
     '',

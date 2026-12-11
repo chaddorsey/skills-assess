@@ -93,9 +93,11 @@ describe("SB-G through SB-R's journal", () => {
     expect(foldStoryboard(record.entries(), CUR)!.pages.map((p) => p.title)).toEqual(["B", "C", "A"]);
   });
 
-  // W-SB-too-large is a DRAFT row: without drafts=1 the store's word function gives "", and the refused drawing must
+  // W-SB-too-large was a DRAFT row: without drafts=1 the store's word function gave "", and the refused drawing must
   // still say why. cards.ts's wordOf falls back to SB-R's default words (live.ts's notice does the same, by `||`).
-  for (const [search, text] of [["", JOURNAL_WORDS["W-SB-too-large"]], ["?drafts=1", `${JOURNAL_WORDS["W-SB-too-large"]} [draft]`]] as const) {
+  // Plan 025, round 6, unit SB-H (named edit; was `${...} [draft]` with drafts=1): the row is approved as drafted, so
+  // the words show unmarked either way.
+  for (const [search, text] of [["", JOURNAL_WORDS["W-SB-too-large"]], ["?drafts=1", JOURNAL_WORDS["W-SB-too-large"]]] as const) {
     it(`a drawing too large to keep is refused visibly with the store's words (search "${search}")`, () => {
       const sessions: { on: { save(s: readonly Shape[]): void } }[] = [];
       const ctx: CardContext = {

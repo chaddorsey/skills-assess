@@ -46,6 +46,7 @@ import { wildfireRunLifecycle } from "../../sims/wildfire-model/run-lifecycle";
 import { DASHBOARD_LEARNER, runLive, type DashboardSim, type LiveResult } from "./pipeline";
 import { curriculumOf } from "../../curricula/index";
 import { inquiryView, type InquiryView } from "./inquiry";
+import { storyboardView, type StoryboardView } from "./storyboard";
 
 // ---- Words the page shows (researcher-facing labels, not student wording) ------------------------------------
 
@@ -211,6 +212,8 @@ export interface DashboardView {
   readonly claims: readonly ClaimView[] | null;
   // Plan 021, unit OX7 (OX-D15 (a)): the Inquiry section, display only (./inquiry.ts). No level, no rating.
   readonly inquiry: InquiryView;
+  // Plan 025, unit RD1 (round 6, SBR-dash): the Storyboard section, display only (./storyboard.ts). Recorded, not rated.
+  readonly storyboard: StoryboardView;
   readonly problems: readonly string[];
 }
 
@@ -389,6 +392,14 @@ function inquiryOfRecord(entries: readonly EvidenceEntry[], sim: DashboardSim, r
   });
 }
 
+// Plan 025, unit RD1: the claims the Inquiry section lists (under a question, a sub-question, or attached to nothing).
+function inquiryClaimIds(iq: InquiryView): Set<string> {
+  return new Set([
+    ...iq.questions.flatMap((q) => [...q.claims, ...q.subQuestions.flatMap((s) => s.claims)]),
+    ...iq.unattached,
+  ].map((c) => c.claim));
+}
+
 export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: DashboardSim, rs: CtRuleSet, now: number): DashboardView {
   const entries = rawEntries.map(upgradeEntry);
   const live = runLive(entries, sim, rs);
@@ -401,6 +412,8 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
   const sessions = entries.flatMap((e) => (e.kind === "session" ? [e.sessionId] : []));
   const frameworks = frameworkViews(live, rs, items);
   const ct = FRAMEWORKS.find((f) => f.hasLevels)!;
+  const runCores = runs.runs.map((r) => r.core);
+  const inquiry = inquiryOfRecord(entries, sim, runCores.map((c) => ({ run: c.run, page: c.rung, endedSeq: c.endedSeq })));
   const needsModel = rs.notRuled
     .filter((n) => /\bwords\b/i.test(n.reason))
     .map((n) => ({ indicator: n.indicator, name: (ct.indicators as readonly { id: string; name: string }[]).find((i) => i.id === n.indicator)?.name ?? "", levels: n.levels, reason: n.reason }));
@@ -440,7 +453,12 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
       return d === undefined ? [] : [{ item: i, proposed: d.proposed.map((b) => b.indicator) }];
     }),
     claims: sim === "flooding-model" ? claimsOf(entries, live.pages.map((p) => p.page), problems) : null,
-    inquiry: inquiryOfRecord(entries, sim, runs.runs.map((r) => ({ run: r.core.run, page: r.core.rung, endedSeq: r.core.endedSeq }))),
+    inquiry,
+    storyboard: storyboardView(entries, {
+      runs: runCores,
+      items: items.map((i) => ({ id: i.id, seqs: i.seqs.map((s) => s.seq), statement: i.statement })),
+      inquiryClaims: inquiryClaimIds(inquiry),
+    }),
     problems,
   };
 }

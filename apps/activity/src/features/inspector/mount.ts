@@ -20,7 +20,9 @@
 // lines and holds them in memory only; "Start over" removes this simulation's
 // content, waits for that, then erases its record and reloads.
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { openContentStore, startOver, type ContentLine, type ContentStore } from "../../evidence/content";
+import { startOver, type ContentLine, type ContentStore } from "../../evidence/content";
+// Plan 029, unit DU1: the current user's content and record storage (users/seam.ts); without users=1, as before.
+import { openUserContent, userRecordStorage } from "../../users/seam";
 import { exportWithContent } from "../../evidence/export";
 import { DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
 import { h } from "./dom";
@@ -103,7 +105,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   let tab: Tab = "record";
   let loaded: { name: string; entries: EvidenceEntry[]; content: ContentLine[] } | null = null;
   let contentStore: ContentStore | null = deps.content ?? null;
-  const content = (): ContentStore => (contentStore ??= openContentStore(deps.sim ?? DEFAULT_STORE_SIM));
+  const content = (): ContentStore => (contentStore ??= openUserContent(deps.sim ?? DEFAULT_STORE_SIM));
   const hiddenKinds = new Set<string>();
   const hiddenActors = new Set<RowActor>();
   // Owner, 2026-11-23: mouse enter/leave events are hidden until asked for.
@@ -278,7 +280,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     resetArmed = null;
     resetBtn.disabled = true;
     // The content first, and only once it is gone the record, then reload.
-    startOver(localStorage, content(), deps.sim ?? DEFAULT_STORE_SIM).then(
+    startOver(userRecordStorage() ?? localStorage, content(), deps.sim ?? DEFAULT_STORE_SIM).then(
       () => location.reload(),
       (error: unknown) => {
         resetBtn.disabled = false;

@@ -1,0 +1,110 @@
+// Plan 029, unit DU1 (docs/plans/2026-12-10-029-feat-demo-users-and-shared-records-plan.md, DU-D2, DU-D5): the ONE
+// seam through which the activity page obtains a student's state: the record store, the content store and the small
+// marks. docs/completion/029-DU1.md has the inventory of every place that state is kept and the API DU2 needs.
+//
+// Two layers:
+//  - `UserStore`: a backing (DU-D5). DU1 builds the local one (users/local.ts: this browser, every key namespaced by
+//    the user id). DU2 builds the shared one (an HTTP API on the dev server) against the SAME interface. Every
+//    method that may need the network is async.
+//  - `OpenUser`: one user, loaded whole by `UserStore.open` (async), then used synchronously by the page, as the
+//    record store is today (EvidenceStore.load is synchronous). A shared backing serves it from what `open` fetched
+//    and writes appends through.
+//
+// The page installs the open user here (`useUser`) BEFORE any store is created (main.ts, plan 029 DU1 boot); the
+// openers below then route to it. With no user installed (no `users=1`) every opener returns exactly what the page
+// used before this unit: the same functions, the same storage, the same keys (users/seam.test.ts pins them).
+//
+// Not imported here: the registry (sims/index.ts), for the same reason evidence/store.ts does not import it.
+import { openContentStore, type ContentStore } from "../evidence/content";
+import { openStore, type EvidenceStore } from "../evidence/store";
+import type { UserId } from "./id";
+
+// Where a user was last: the simulation, its page (the enteredRung of the record's latest `rung` entry; null when the
+// record has none) and when (ms since the epoch). Shown by "Switch user"; a link without a page opens it (DU-D7).
+export interface UserPlace {
+  readonly sim: string;
+  readonly page: string | null;
+  readonly at: number;
+}
+
+export interface KnownUser {
+  readonly id: UserId;
+  readonly place: UserPlace | null;
+}
+
+// The minimal Storage the marks need (the storyboard copy, the page-arrival mark). The local backing gives a full
+// Storage over a namespace; a shared backing may give an in-memory one filled by `open`.
+export type MarksStorage = Storage;
+
+// One user, open for this page.
+export interface OpenUser {
+  readonly id: UserId;
+  // The user's record of one simulation (one store per simulation, as today: evidence/store.ts evidencePrefix).
+  record(sim: string): EvidenceStore;
+  // The user's content (pictures, replay pieces) of one simulation (evidence/content.ts).
+  content(sim: string): ContentStore;
+  // Small marks kept across loads: the storyboard's working copy `storyboard:<curriculum>`.
+  marks(): MarksStorage | null;
+  // Small marks kept for this tab only (sessionStorage today): the page-arrival mark.
+  tabMarks(): MarksStorage | null;
+  // The record's own storage, for the inspector's "Start over" of one simulation (content.ts startOver). The local
+  // backing returns the namespaced localStorage; a shared backing may return null (then the inspector's Start over is
+  // refused there; "Start this user over" is the reset).
+  recordStorage(): Storage | null;
+}
+
+// A backing (DU-D5). The local one (users/local.ts) and DU2's shared one implement it.
+export interface UserStore {
+  readonly backing: "local" | "shared";
+  // Loads the whole user (records, content index, marks) and returns it open. An id the backing has never seen is
+  // created, empty (DU-D4: "creating it locally if unknown").
+  open(id: UserId): Promise<OpenUser>;
+  // Empties the user and keeps its id (DU-D9); the old state is kept under a backup `<id>.<n>` (at most a few).
+  reset(id: UserId): Promise<{ readonly backup: number }>;
+  // Where the user was last (null when unknown); `remember` sets it.
+  place(id: UserId): Promise<UserPlace | null>;
+  remember(id: UserId, place: UserPlace): Promise<void>;
+  // The users this backing knows, most recent first. Local: the ids this browser has used. Shared (DU2): best guess,
+  // the same browser list with each place read from the server (a list of every user on the server is NOT offered:
+  // ids are not secret, but there is no reason to show strangers' ids).
+  known(): Promise<readonly KnownUser[]>;
+}
+
+let current: OpenUser | null = null;
+
+// Installs the page's user (once, at boot, before any store is created). Null uninstalls (tests).
+export function useUser(user: OpenUser | null): void {
+  current = user;
+}
+export const currentUser = (): OpenUser | null => current;
+
+// ---- The openers the app uses ----------------------------------------------------------------------------------------
+
+// The record store of `sim` for the current user; without one, evidence/store.ts openStore as before.
+export const openRecordStore = (sim: string): EvidenceStore => (current ? current.record(sim) : openStore(undefined, sim));
+
+// The content store of `sim` for the current user; without one, evidence/content.ts openContentStore as before.
+export const openUserContent = (sim: string): ContentStore => (current ? current.content(sim) : openContentStore(sim));
+
+// The storage of the small marks kept across loads; without a user, the browser's localStorage as before.
+export function userMarks(): MarksStorage | null {
+  if (current) return current.marks();
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// The storage of this tab's marks; without a user, the browser's sessionStorage as before.
+export function userTabMarks(): MarksStorage | null {
+  if (current) return current.tabMarks();
+  try {
+    return globalThis.sessionStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// The record's storage for the inspector's Start over; without a user, the browser's localStorage as before.
+export const userRecordStorage = (): Storage | null => (current ? current.recordStorage() : globalThis.localStorage);
