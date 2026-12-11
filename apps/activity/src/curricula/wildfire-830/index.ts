@@ -68,6 +68,10 @@ export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   opening: WILDFIRE_OPENING,
   // K12 (unit A2).
   pageOrder: WILDFIRE_PAGE_ORDER,
+  // Plan 030, Part C, unit C-U1 (the owner's C-wildfire "one-each", plan 030 "Owner's answers on the arc"): with three
+  // ordered pages, one page per stage of the arc: intro a2p3, adapt a2p4, write one's own a2p5 (evidence/arc-stages.ts
+  // stageOf; read only with intro=1). Data on the curriculum, not a case in shared code.
+  arcStages: { introPages: 1, adaptUntilPage: 2 },
   // K5 (unit R2): the wildfire resource wording, rows W5-W-* and W6-W-* (contracts' generated WILDFIRE_SCAFFOLD_WORDS,
   // from docs/pedagogy/store/authored/scaffold-wording-wildfire.json; the owner's R1 marks, docs/completion/019-R1.md).
   wording: WILDFIRE_SCAFFOLD_WORDS,

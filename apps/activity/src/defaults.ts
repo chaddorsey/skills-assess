@@ -133,6 +133,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // so the earlier order is kept. `pictures=` or `pictures=0` in the URL still turns it off. Was: in no profile (R2,
     // "internal testing only"; OD13 left it to the owner).
     ["pictures", "1"],
+    // Plan 030 EA (the owner's round-5 R5-merge = other, note verbatim: "Merge and leave intro=1 on for testing";
+    // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
+    // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
+    // turning it off): the intro sequence and the arc (evidence/intro-sequence.ts introOn). Appended last, so the earlier
+    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's or the Lab's profile
+    // (no intro rows: features/engine.ts refuses intro there).
+    ["intro", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
@@ -176,7 +183,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   // ask=1, revisit=1, open-statements=1 (no evo spec has run them); flood-ladder=1, fade=1, companion= (flood's tables
   // only; evo has no ladder, fade or companion); open=1 (flood's open page behind a switch; evo's open page a10p9 is a
   // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
-  // a later unit); drafts=1 (in no profile); intro=1 (plan 029, never in a profile); opening= (no simulation's profile
+  // a later unit); drafts=1 (in no profile); (intro=1 was listed here as "never in a profile" until plan 030 EA put it last
+  // in this profile, below); opening= (no simulation's profile
   // names it; since plan 028 unit OG the opening shows by default anyway, from the curriculum's `opening` member: see
   // OPENING_DEFAULT_FORM; was "in no profile, as for flood and wildfire", i.e. no clip without the switch). tour=1 plays the page tours; all of them are approved now (a3p2 and a10p9 too; they no longer
   // need drafts=1; sims/evolution-readiness/scripts.ts; corrected in plan 028 unit R4). situations=1 implies facts (refused on evo, silently).
@@ -195,6 +203,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["context", "1"],
     ["notebook", "1"],
     ["tour", "1"],
+    // Plan 030 EA (the owner's round-5 R5-merge = other, note verbatim: "Merge and leave intro=1 on for testing";
+    // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
+    // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
+    // turning it off): the intro sequence and the arc (evidence/intro-sequence.ts introOn). Appended last, so the earlier
+    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's or the Lab's profile
+    // (no intro rows: features/engine.ts refuses intro there).
+    ["intro", "1"],
   ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
   // of after L9, internal testing"; "yes after L9; the owner may say no"). Each switch is in flood's profile and its
@@ -219,6 +234,12 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["revisit", "1"],
     ["starters", "1"],
     ["situations", "1"],
+    // Plan 030 BR (the owner, 2026-12-11, verbatim: "Yes, add the notebook to the Lab's profile"; plan 030 section "The
+    // Lab's profile gains the notebook"): appended after the existing entries, as wildfire's was (plan 025 SB-I). With it
+    // the Lab's column becomes the notebook (Claims and Runs tabs: features/notebook.ts), its statement card goes into the
+    // claim dock (plan 020 CC1), and an answered card shows "Test this" (plan 021 OX9), the control the arc's adapt point
+    // (plan 030 Part C, R-adapt) points at. Was: notebook in no Lab profile.
+    ["notebook", "1"],
   ],
 };
 

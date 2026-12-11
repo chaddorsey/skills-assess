@@ -126,6 +126,8 @@ describe("mergeDefaults: precedence", () => {
       storyboard: "1",
       // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was: the list ending at storyboard.
       pictures: "1",
+      // Plan 030 EA (named edit; the owner's round-5 R5-merge, "Merge and leave intro=1 on for testing"): intro=1 appended last. Was ending at "pictures".
+      intro: "1",
     });
     // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
     expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
@@ -233,8 +235,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 025, round 5, SB-profile (unit SB-G, named edit; was ending at "tour" / slice(-11) ending "tour=1"):
     // storyboard=1 appended after tour.
     // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures appended after storyboard. Was ending at "storyboard" / slice(-12) ending "storyboard=1".
-    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context", "notebook", "cmm", "companion", "fade", "tour", "storyboard", "pictures"]);
-    expect(all("flooding-model").slice(-13)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1", "pictures=1"]);
+    // Plan 030 EA (named edit; the owner's round-5 R5-merge, "Merge and leave intro=1 on for testing"): intro=1 appended last. Was ending at "pictures".
+    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context", "notebook", "cmm", "companion", "fade", "tour", "storyboard", "pictures", "intro"]);
+    expect(all("flooding-model").slice(-14)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1", "storyboard=1", "pictures=1", "intro=1"]);
   });
   it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts" / slice(-6) ending "drafts=1".
@@ -250,7 +253,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
     // Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"]);
+    // Plan 030 BR (named edit; was ending at "situations=1"): the owner's "Yes, add the notebook to the Lab's profile".
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1"]);
     for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
     for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
@@ -279,7 +283,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       // Plan 028, unit AP2 (named edit; was the flood-only list for every other profile): evo's profile holds tour,
       // question and context (and notebook), as flood's does; it holds no companion, cmm or fade.
       const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : ["tour", "question", "context", "companion", "cmm", "fade"];
-      for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike, ...(sim === "lab" ? ["notebook"] : [])]) {
+      // Plan 030 BR (named edit; was `...(sim === "lab" ? ["notebook"] : [])` at the end): the owner put notebook=1 in the
+      // Lab's profile, so "notebook" is checked for no profile here.
+      for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }
@@ -316,7 +322,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 020, unit PA2 (named edit; was with "&facts=1&tiers=1" after "&statements=1"): implied by situations=1, so
     // floodFactsOn and floodTiersOn below still read true.
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "&drafts=1" after "&flood-ladder=1".
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1");
+    // Plan 030 BR (named edit; was ending at "&situations=1"): + "&notebook=1" (the owner, 2026-12-11).
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1");
     expect(claimsOn(s)).toBe(true);
     expect(floodStatementsOn(s)).toBe(true);
     expect(floodFactsOn(s)).toBe(true);
@@ -380,7 +387,8 @@ describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile
     // in prove's place, and tour=1 appended after fade=1; prove=1 is no longer added.
     // Plan 025, round 5, SB-profile (unit SB-G, named edit; was slice(-5, -2)): storyboard=1 appended after tour=1.
     // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended after storyboard=1. Was slice(-6, -3).
-    expect(m.added.slice(-7, -4)).toEqual(["notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2"]);
+    // Plan 030 EA (named edit; was slice(-7, -4)): intro=1 appended last.
+    expect(m.added.slice(-8, -5)).toEqual(["notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2"]);
     expect(notebookOn(m.search)).toBe(true);
     expect(proveOn(m.search)).toBe(false);
     expect(cmmOn(m.search)).toBe(true);
@@ -402,12 +410,14 @@ describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile
       expect(companionChoice(mergeDefaults(`?sim=flooding-model&page=${p}`, "flooding-model", ON).search, flood.adapter, p, (k) => simByKey(k)), p).toBeNull();
     }
   });
-  it("not in wildfire's or the Lab's profile (notebook: not in the Lab's)", () => {
+  // Plan 030 BR (named edit; was titled "... (notebook: not in the Lab's)" and expected the Lab's profile NOT to contain
+  // "notebook"): the owner, 2026-12-11, "Yes, add the notebook to the Lab's profile".
+  it("not in wildfire's or the Lab's profile (notebook: in both since plan 030 BR)", () => {
     // Plan 024, round 4 (unit AP4, named edit; was ["notebook", "prove", "companion"]): and cmm, tour.
     // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was "notebook" for wildfire too): option B puts notebook=1
     // in wildfire's profile; the Lab's is unchanged.
     for (const sim of ["wildfire-model", "lab"]) for (const k of ["prove", "companion", "cmm", "tour"]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
-    expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).not.toContain("notebook");
+    expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).toContain("notebook");
     expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([x]) => x)).toContain("notebook");
   });
 });

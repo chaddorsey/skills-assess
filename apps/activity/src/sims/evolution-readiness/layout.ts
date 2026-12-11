@@ -95,7 +95,7 @@ export const ER_ANCHORS_BY_MODEL: { readonly [M in ErIncarnationId]: readonly st
   Object.entries(own).map(([m, ids]) => [m, [...TOOLBAR, ...ER_TOOLBAR_BY_MODEL[m as ErIncarnationId], ...ids]]),
 ) as unknown as { readonly [M in ErIncarnationId]: readonly string[] };
 
-export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string } = {
+export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string; readonly introFamilySlots: { readonly left: number; readonly right: number } } = {
   barControls: [],
   panel: null,
   anchorsByModel: ER_ANCHORS_BY_MODEL,
@@ -105,6 +105,11 @@ export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_
   // centred in the slot by shell.js fitFrame). The claim dock keeps off it (features/claim-dock.ts `dockPlacement`):
   // it covered the page-title strip and the top box's sun marker (docs/completion/028-BR.md).
   dockContent: ".er-frame",
+  // Plan 030 EA (the owner's round-5 R5-covered = fix, "Yes: place the signs clear of the model's controls"): with intro
+  // on, on the intro pages (a1p3, a1p4), the family stands in the right part of the simulation's panel (fractions of its
+  // width), clear of the toolbar at the model frame's lower left (Play, the seed buttons, Reset). Read by main.ts and
+  // features/family.ts slotsBetween; every other page, and intro off, keep slotsOver as before.
+  introFamilySlots: { left: 0.5, right: 0.96 },
 };
 
 export interface ErSurface {

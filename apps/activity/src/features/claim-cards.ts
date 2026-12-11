@@ -196,6 +196,9 @@ export interface ClaimCardsOptions {
   // button that calls it with the statement's id (`claim-<n>`); without it (no storyboard=1) there is no button and the
   // cards are byte-identical.
   readonly addToStoryboard?: (item: DrawerItem) => void;
+  // Plan 030, Part C, unit C-U2: the statements "Test this" may take up on this page (evidence/claims.ts testFromIdsOf over
+  // the curriculum's K2 statements). Absent: TEST_FROM_IDS, as before.
+  readonly testFromIds?: ReadonlySet<string>;
   // Plan 020, unit WF3 (docs/completion/020-WF3.md): false leaves the run slot out of a card's edit (wildfire's words box
   // has none, plan 005 amendment 72), and an edit keeps the run its latest version cites (none there). Absent or true:
   // exactly as before.
@@ -602,7 +605,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       save.disabled = input.value.trim() === "";
     });
     save.addEventListener("click", () => {
-      const d = planTestClaim(record.entries(), { text: input.value, from: from.statementId });
+      const d = planTestClaim(record.entries(), { text: input.value, from: from.statementId }, o.testFromIds);
       if (!d) return;
       pendingTest = null;
       record.append(d);

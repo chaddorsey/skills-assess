@@ -96,7 +96,12 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
     const present = CURRICULUM_MEMBERS.filter((m) => (erCurriculum as unknown as Record<string, unknown>)[m] !== undefined);
     expect(present).toContain("opening");
     expect(drafts.includes("opening")).toBe(false);
-    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder" && m !== "opening")) expect([m, drafts.includes(m)]).toEqual([m, !APPROVED_MEMBERS.includes(m)]);
+    // Plan 030 EP (named edit; was the same loop with no introTriads): K18 `introTriads` is present and NOT in drafts:
+    // its rows are each CANDIDATE (the owner's round-4 BR4-E-IE-* = candidate), posed only with intro=1, not approved.
+    expect(drafts.includes("introTriads")).toBe(false);
+    // Plan 030 EA (named edit; the owner's round-5 EP-E-candidates = approve): APPROVED; was CANDIDATE.
+    expect(erCurriculum.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IE-1", "APPROVED", ["a1p3"]], ["IE-2", "APPROVED", ["a1p4"]], ["IE-3", "APPROVED", ["a1p4"]]]);
+    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder" && m !== "opening" && m !== "introTriads")) expect([m, drafts.includes(m)]).toEqual([m, !APPROVED_MEMBERS.includes(m)]);
     expect([...drafts].sort()).toEqual(D3_CONTENT.filter((m) => !APPROVED_MEMBERS.includes(m)).sort());
     expect(ER_DRAFT_MEMBERS).toBe(drafts);
   });

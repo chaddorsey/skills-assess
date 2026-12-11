@@ -153,6 +153,48 @@
     return counts;
   }
 
+  // The models whose organisms sit in boxes of different light, and the trait that names the kind of plant in a box.
+  var PLACE_MODELS = {
+    "five-sunlight-one-plant": { by: "sunlight", kind: "size" },
+    "five-sunlight-three-plants": { by: "sunlight", kind: "size" },
+    "five-sunlight-three-plants-graph": { by: "sunlight", kind: "size" }
+  };
+
+  function compareKinds(a, b) {
+    var na = Number(a), nb = Number(b);
+    if (isFinite(na) && isFinite(nb) && a !== "" && b !== "") return na - nb;
+    return a < b ? -1 : a > b ? 1 : 0;
+  }
+
+  // Per (place, kind): how many organisms, how many with flowers, mature, healthy. Null for a model with no places
+  // or no environment. Kept OUT of modelState() (its digests are pinned).
+  function placesOf(model, env) {
+    var spec = Object.prototype.hasOwnProperty.call(PLACE_MODELS, model) ? PLACE_MODELS[model] : null;
+    if (!spec || !env || !env.agents) return null;
+    var cells = {};
+    for (var i = 0; i < env.agents.length; i++) {
+      var agent = env.agents[i];
+      if (!agent) continue;
+      var place;
+      try { place = agent.get(spec.by); } catch (e) { continue; }
+      if (typeof place !== "number" || !isFinite(place)) continue;
+      var props = typeof agent.getAllProperties === "function" ? agent.getAllProperties() : agent._props || {};
+      var kv = props[spec.kind];
+      if (kv === undefined || kv === null) continue;
+      var kind = valueKey(kv);
+      var key = place + "|" + kind;
+      var cell = cells[key] || (cells[key] = { place: place, kind: kind, total: 0, flowers: 0, mature: 0, healthy: 0 });
+      cell.total += 1;
+      if (props["has flowers"] === true) cell.flowers += 1;
+      var maturity = agent.species && agent.species.defs ? agent.species.defs.MATURITY_AGE : undefined;
+      if (typeof props.age === "number" && typeof maturity === "number" && props.age > maturity) cell.mature += 1;
+      if (typeof props.health === "number" && props.health > 0.99) cell.healthy += 1;
+    }
+    var list = Object.keys(cells).map(function (k) { return cells[k]; });
+    list.sort(function (a, b) { return b.place - a.place || compareKinds(a.kind, b.kind); });
+    return { by: spec.by, kind: spec.kind, cells: list };
+  }
+
   function readSettings(doc) {
     var settings = {};
     var controls = doc.querySelectorAll("input[data-testid], select[data-testid]");
@@ -204,6 +246,7 @@
         return { model: options.model, seed: options.seed(), tick: tick, running: Boolean(env && env._isRunning) };
       },
       modelState: modelState,
+      places: function () { return placesOf(options.model, options.getEnv()); },
       digests: function () {
         var out = {};
         DIGEST_TICKS.forEach(function (t) { out[String(t)] = Object.prototype.hasOwnProperty.call(digests, t) ? digests[t] : null; });
@@ -267,6 +310,6 @@
     return run;
   }
 
-  root.ErRun = { FORMAT: FORMAT, DIGEST_TICKS: DIGEST_TICKS, TRAITS: TRAITS, create: create, install: install, wrapStep: wrapStep, sha256: sha256, canonical: canonical, stateOf: stateOf };
+  root.ErRun = { FORMAT: FORMAT, DIGEST_TICKS: DIGEST_TICKS, TRAITS: TRAITS, create: create, install: install, wrapStep: wrapStep, sha256: sha256, canonical: canonical, stateOf: stateOf, placesOf: placesOf, PLACE_MODELS: PLACE_MODELS };
   if (root.document && root.ErShell) root.ErRun.run = install(root);
 })(window);

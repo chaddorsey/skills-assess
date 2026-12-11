@@ -5,7 +5,7 @@
 //
 // - `simParts(sim)`: the simulation members this plan adds (S8 `facts`, S9 `starterVocabulary`, S11 `curriculum`).
 // - `curriculumParts(curriculum, sim)`: every curriculum member (K1 to K14, K15 since plan 016 unit L2, and K16 since plan 020
-//   unit CQ1; contracts `CURRICULUM_MEMBERS`).
+//   unit CQ1, and K18 since plan 030 unit U1; contracts `CURRICULUM_MEMBERS`).
 //
 // Data only, as the curricula are: it imports nothing from features/ (sims/ may reach it).
 import type { Curriculum, CurriculumMember, SimFacts, StarterVocabulary } from "@hazbot/contracts";
@@ -136,6 +136,23 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
       typeof x.wording.prefix === "string" &&
       isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
     shape: "a questions member ({rows: [{id, activity, text, pages}], pages: {<page>: <activity>}, open, wording: {prefix, rows}})",
+  },
+  // K18 (plan 030, unit U1): the intro triads, [{id, curriculum, activity, signs (three ids), status, pages, truths}].
+  introTriads: {
+    is: (x) =>
+      isArrayOf(
+        x,
+        (r) =>
+          hasId(r) &&
+          typeof (r as { curriculum?: unknown }).curriculum === "string" &&
+          typeof (r as { activity?: unknown }).activity === "string" &&
+          isStrings((r as { signs?: unknown }).signs) &&
+          ((r as { signs: readonly string[] }).signs.length === 3) &&
+          ((r as { status?: unknown }).status === "PROPOSED" || (r as { status?: unknown }).status === "CANDIDATE" || (r as { status?: unknown }).status === "APPROVED") &&
+          isStrings((r as { pages?: unknown }).pages) &&
+          isArrayOf((r as { truths?: unknown }).truths, (b) => typeof b === "boolean"),
+      ),
+    shape: "a list of intro triads ([{id, curriculum, activity, signs (three), status, pages, truths}])",
   },
 };
 

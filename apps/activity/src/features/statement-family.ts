@@ -426,3 +426,54 @@ export function createTriadPoser(o: {
     dispose: unsubscribe,
   };
 }
+
+// ---- Plan 030, unit U5 (docs/plans/2026-12-10-030-intro-triads-investigation.md B3.4): the intro triads through the
+// triad poser above, by an ADAPTER only (nothing above changes). An intro row (contracts IntroTriadRow: three statement
+// ids, no target, no stances, never a row of a dispute triad table) is posed as a TriadLike whose `target` is the sign
+// the caller names (the sign the saved run supports, B3.3, so the target's page rule is the card's, `whyNot`), every
+// other sign through the rival rule (`rivalWhyNot`: the page's rules without the page). Family-neutral: any curriculum's
+// rows, with that page's table, sign wordings and rules, exactly as `createTriadPoser` takes them.
+export interface IntroRowLike {
+  readonly id: string;
+  readonly signs: readonly string[];
+}
+export const introTriadLike = (row: IntroRowLike, target: string): TriadLike => ({ id: row.id, retired: false, target, signs: row.signs.map((ref) => ({ ref, proposed: false })) });
+
+export interface IntroTriadPoser {
+  // Why `row` may not be put up now with `target` as its target (TRIAD_REFUSALS), or null.
+  whyNot(row: IntroRowLike, target: string, extra?: TriadRuleExtra): { readonly code: TriadRefusal; readonly reason: string } | null;
+  // The poser's lasting checks for `row` with `target` (the family's size, the signs in the table, the target on the page).
+  fits(row: IntroRowLike, target: string): { readonly code: TriadRefusal; readonly reason: string } | null;
+  // Puts `row` up exactly as `createTriadPoser` puts up a triad: one familyEnter, ONE showSigns, the pick's posing.
+  pose(row: IntroRowLike, target: string, options?: TriadPoseOptions): Promise<TriadPoseResult>;
+  showing(): TriadShowing | null;
+  dispose(): void;
+}
+
+// One `createTriadPoser` per posing, over the one intro row (its target is chosen at pose time); a later posing replaces
+// the earlier showing, as a second pose of the triad poser does.
+export function createIntroTriadPoser(base: Omit<Parameters<typeof createTriadPoser>[0], "triads">): IntroTriadPoser {
+  let current: TriadPoser | null = null;
+  const once = <T>(row: IntroRowLike, target: string, f: (p: TriadPoser) => T): T => {
+    const p = createTriadPoser({ ...base, triads: [introTriadLike(row, target)] });
+    try {
+      return f(p);
+    } finally {
+      p.dispose();
+    }
+  };
+  return {
+    whyNot: (row, target, extra) => once(row, target, (p) => p.whyNot(row.id, extra)),
+    fits: (row, target) => once(row, target, (p) => p.fits(row.id)),
+    pose(row, target, options) {
+      current?.dispose();
+      current = createTriadPoser({ ...base, triads: [introTriadLike(row, target)] });
+      return current.pose(row.id, options);
+    },
+    showing: () => current?.showing() ?? null,
+    dispose() {
+      current?.dispose();
+      current = null;
+    },
+  };
+}

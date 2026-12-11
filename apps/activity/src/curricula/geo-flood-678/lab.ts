@@ -129,6 +129,12 @@ export const labFace: Curriculum<LabFaceParts> = {
   // they run without drafts=1. `triads` stays (the owner's hand-over item 9A: the Lab triads stay drafts on the Lab
   // pages). The draft WORDS the rows can reach stay drafts (W-LK-* of ask:link, W-CO-* of the tab row: OL4, OL9).
   drafts: ["triads"],
+  // Plan 030 BR (the owner's C-lab-pages = stage-2, plan 030 "Owner's answers on Part C's seven choices"): both Lab pages
+  // are ADAPT pages, counted by their place in flood's sequence: a2p5 with a2p6 (after a2p1, model page 2), a3p2 with
+  // a3p4 (after a2p6). Flood's default boundaries. The intro scope never includes them (round 3's R2-Q4 stands: the
+  // scope counts flood's page order, which does not list them; the Lab face has no intro rows). The Lab's profile has
+  // no notebook, so "Test this" does not exist there; unchanged.
+  arcStages: { introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } },
 };
 
 // Plan 016, unit L5 (section 2.2): what claims/linked.ts `linkedPieces` reads for the open flood page with the Lab as

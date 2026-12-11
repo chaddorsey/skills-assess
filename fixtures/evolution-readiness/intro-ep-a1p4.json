@@ -1,0 +1,1178 @@
+{
+ "about": "Plan 030 EP: the record of e2e/ie1-evo-intro.spec.ts on a1p4 (intro=1), real recorded runs with per-box places; read by sims/evolution-readiness/facts/boxes-recorded.test.ts.",
+ "page": "a1p4",
+ "entries": [
+  {
+   "seq": 1,
+   "at": 1797015043799,
+   "rung": null,
+   "kind": "session",
+   "sessionId": "7ee3f927-4eae-46af-954c-925cdc836f5c",
+   "persisted": true,
+   "sim": "evolution-readiness"
+  },
+  {
+   "seq": 2,
+   "at": 1797015043799,
+   "rung": "a1p4",
+   "kind": "rung",
+   "enteredRung": "a1p4"
+  },
+  {
+   "seq": 3,
+   "at": 1797015043876,
+   "rung": "a1p4",
+   "kind": "question-set",
+   "source": "activity",
+   "activity": "a1",
+   "text": null
+  },
+  {
+   "seq": 4,
+   "at": 1797015044107,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "ModelLoaded",
+   "data": {
+    "model": "five-sunlight-three-plants-graph",
+    "seed": 2337401554,
+    "build": "er/867018e+5+022-ER2",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 5,
+   "at": 1797015044590,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "add-seeds-1"
+    }
+   }
+  },
+  {
+   "seq": 6,
+   "at": 1797015044591,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "add-seeds-1"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "at": 1797015044591,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pulse",
+    "anchor": "add-seeds-1"
+   }
+  },
+  {
+   "seq": 8,
+   "at": 1797015048196,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 9,
+   "at": 1797015048196,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "make-graph"
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "at": 1797015048196,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "make-graph"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1797015048196,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "pulse",
+    "anchor": "make-graph"
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797015049176,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 13,
+   "at": 1797015049177,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797015049177,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "script",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1797015049226,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "five-sunlight-three-plants-graph",
+     "date": 0,
+     "season": "spring",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "5": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 16,
+   "at": 1797015050559,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "five-sunlight-three-plants-graph",
+     "date": 23,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "5": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "graph": {
+     "format": "er-graph-history/1",
+     "charts": [
+      {
+       "id": "chart",
+       "kind": "bars",
+       "region": null,
+       "title": "Number of Flowers",
+       "xTitle": "Plant Type (Leaf Size)",
+       "yTitle": "Flowers",
+       "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "series": [
+        {
+         "name": "flowers-by-leaf-size",
+         "label": "Flowers",
+         "token": "--er-series-flowers-by-leaf-size",
+         "bars": null
+        }
+       ]
+      }
+     ],
+     "samples": [
+      [
+       0,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       1,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ]
+     ]
+    },
+    "tick": 23,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 17,
+   "at": 1797015070560,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "play"
+    }
+   }
+  },
+  {
+   "seq": 18,
+   "at": 1797015070561,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "play"
+    }
+   }
+  },
+  {
+   "seq": 19,
+   "at": 1797015070561,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "play"
+   }
+  },
+  {
+   "seq": 20,
+   "at": 1797015070675,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "ModelReset",
+   "data": {
+    "state": {
+     "model": "five-sunlight-three-plants-graph",
+     "date": 24,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 1,
+       "by": {
+        "size": {
+         "1": 1
+        },
+        "root size": {
+         "5": 1
+        },
+        "has flowers": {
+         "false": 1
+        },
+        "health band": {
+         "high": 1
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "graph": {
+     "format": "er-graph-history/1",
+     "charts": [
+      {
+       "id": "chart",
+       "kind": "bars",
+       "region": null,
+       "title": "Number of Flowers",
+       "xTitle": "Plant Type (Leaf Size)",
+       "yTitle": "Flowers",
+       "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "series": [
+        {
+         "name": "flowers-by-leaf-size",
+         "label": "Flowers",
+         "token": "--er-series-flowers-by-leaf-size",
+         "bars": null
+        }
+       ]
+      }
+     ],
+     "samples": [
+      [
+       0,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       1,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ]
+     ]
+    },
+    "tick": 24,
+    "phase": "paused"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 21,
+   "at": 1797015070676,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 22,
+   "at": 1797015070682,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "moveTo",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 23,
+   "at": 1797015070724,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-1",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 24,
+   "at": 1797015070758,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-2",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 25,
+   "at": 1797015070791,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-3",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 26,
+   "at": 1797015070791,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "OrganismsAdded",
+   "data": {
+    "species": "varied plants",
+    "count": 1,
+    "button": "add-3",
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 27,
+   "at": 1797015070824,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "ModelStarted",
+   "data": {
+    "state": {
+     "model": "five-sunlight-three-plants-graph",
+     "date": 0,
+     "season": "spring",
+     "running": true,
+     "counts": {
+      "varied plants": {
+       "total": 4,
+       "by": {
+        "size": {
+         "1": 1,
+         "5": 1,
+         "9": 2
+        },
+        "root size": {
+         "5": 4
+        },
+        "has flowers": {
+         "false": 4
+        },
+        "health band": {
+         "high": 4
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       },
+       {
+        "place": 10,
+        "kind": "9",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       },
+       {
+        "place": 2,
+        "kind": "9",
+        "total": 1,
+        "flowers": 0,
+        "mature": 0,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "tick": 0,
+    "phase": "setup"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 28,
+   "at": 1797015076640,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "surface",
+     "id": "tray-card"
+    }
+   }
+  },
+  {
+   "seq": 29,
+   "at": 1797015076641,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 30,
+   "at": 1797015078840,
+   "rung": "a1p4",
+   "kind": "student-event",
+   "name": "ModelStopped",
+   "data": {
+    "by": "student",
+    "state": {
+     "model": "five-sunlight-three-plants-graph",
+     "date": 144,
+     "season": "spring",
+     "running": false,
+     "counts": {
+      "varied plants": {
+       "total": 3,
+       "by": {
+        "size": {
+         "1": 1,
+         "5": 1,
+         "9": 1
+        },
+        "root size": {
+         "5": 3
+        },
+        "has flowers": {
+         "true": 3
+        },
+        "health band": {
+         "high": 3
+        }
+       }
+      }
+     },
+     "settings": {},
+     "places": {
+      "by": "sunlight",
+      "kind": "size",
+      "cells": [
+       {
+        "place": 10,
+        "kind": "1",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 6,
+        "kind": "5",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       },
+       {
+        "place": 2,
+        "kind": "9",
+        "total": 1,
+        "flowers": 1,
+        "mature": 1,
+        "healthy": 1
+       }
+      ]
+     }
+    },
+    "graph": {
+     "format": "er-graph-history/1",
+     "charts": [
+      {
+       "id": "chart",
+       "kind": "bars",
+       "region": null,
+       "title": "Number of Flowers",
+       "xTitle": "Plant Type (Leaf Size)",
+       "yTitle": "Flowers",
+       "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "series": [
+        {
+         "name": "flowers-by-leaf-size",
+         "label": "Flowers",
+         "token": "--er-series-flowers-by-leaf-size",
+         "bars": null
+        }
+       ]
+      }
+     ],
+     "samples": [
+      [
+       0,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       1,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       2,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       3,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       4,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       5,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       6,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       7,
+       [
+        [
+         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
+      ]
+     ]
+    },
+    "tick": 144,
+    "phase": "running"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 31,
+   "at": 1797015082163,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "clearPulse"
+   }
+  },
+  {
+   "seq": 32,
+   "at": 1797015082623,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "goHome"
+   }
+  },
+  {
+   "seq": 33,
+   "at": 1797015098841,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "make-graph"
+    }
+   }
+  },
+  {
+   "seq": 34,
+   "at": 1797015098841,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "make-graph"
+    }
+   }
+  },
+  {
+   "seq": 35,
+   "at": 1797015098841,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "make-graph"
+   }
+  },
+  {
+   "seq": 36,
+   "at": 1797015098842,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "say",
+    "presenter": "hazbot",
+    "text": "Press the graph button to see how the numbers changed in your run."
+   }
+  },
+  {
+   "seq": 37,
+   "at": 1797015098842,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "page:save-run"
+    }
+   }
+  },
+  {
+   "seq": 38,
+   "at": 1797015098842,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "page:save-run"
+    }
+   }
+  },
+  {
+   "seq": 39,
+   "at": 1797015098843,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "page:save-run"
+   }
+  },
+  {
+   "seq": 40,
+   "at": 1797015098963,
+   "rung": "a1p4",
+   "kind": "saved",
+   "item": "run:7ee3f927-4eae-46af-954c-925cdc836f5c:27",
+   "itemKind": "run",
+   "sessionId": "7ee3f927-4eae-46af-954c-925cdc836f5c",
+   "startedSeq": 27,
+   "pausedSeq": null,
+   "page": "a1p4",
+   "pieces": [
+    "picture",
+    "replay"
+   ],
+   "reproducible": true,
+   "reason": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 41,
+   "at": 1797015098968,
+   "rung": "a1p4",
+   "kind": "support",
+   "intent": "compare",
+   "target": "ST-E-005",
+   "ladderRung": 6,
+   "source": "rules",
+   "presenter": "sibling",
+   "decisionKey": "intro:IE-2:run:7ee3f927-4eae-46af-954c-925cdc836f5c:27"
+  },
+  {
+   "seq": 42,
+   "at": 1797015100444,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "familyEnter",
+    "siblings": [
+     "chick",
+     "crocodile",
+     "rabbit"
+    ]
+   }
+  },
+  {
+   "seq": 43,
+   "at": 1797015105739,
+   "rung": "a1p4",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "showSigns",
+    "presenter": "sibling",
+    "signs": [
+     {
+      "sibling": "chick",
+      "idea": "ST-E-005",
+      "text": "Different kinds of seed grow best in different boxes."
+     },
+     {
+      "sibling": "crocodile",
+      "idea": "ST-E-006",
+      "text": "The bigger a plant's leaves, the less light it needs to make flowers."
+     },
+     {
+      "sibling": "rabbit",
+      "idea": "ST-E-007",
+      "text": "The plant with the biggest leaves grows best in every place."
+     }
+    ],
+    "layout": "stagger"
+   }
+  }
+ ]
+}
