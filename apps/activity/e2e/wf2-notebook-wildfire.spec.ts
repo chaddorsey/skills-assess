@@ -77,7 +77,10 @@ test("wildfire: without notebook=1 the page is as before; with it, the notebook 
   await expect(page.getByTestId("notebook-tab-claims")).toHaveText("My claims");
   await expect(page.getByTestId("notebook-tab-runs")).toHaveText("My runs");
   expect(await page.getByTestId("notebook-claims").locator('[data-testid="thinking-region"]').count()).toBe(1);
-  expect(await page.getByTestId("notebook-claims").getByTestId("thinking-save-think").count()).toBe(1);
+  // Plan 025, round 6, WF-claims (unit WF3, named edit; docs/completion/020-WF3.md): with notebook=1 the claim cards'
+  // words box takes the place of wildfire's own thinking box in My claims. Was: `thinking-save-think` count 1.
+  expect(await page.getByTestId("notebook-claims").getByTestId("thinking-save-think").count()).toBe(0);
+  expect(await page.getByTestId("notebook-claims").getByTestId("wildfire-words-save").count()).toBe(1);
   expect(await page.getByTestId("notebook-runs").getByTestId("saved-runs").count()).toBe(1);
   expect(await page.getByTestId("notebook-footer").getByTestId("saved-runs-save").count()).toBe(1);
   const side = (await page.getByTestId("notebook").boundingBox())!;
