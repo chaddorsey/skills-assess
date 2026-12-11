@@ -52,7 +52,8 @@ import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { withPageTargets } from "./features/page-anchors";
 // Plan 030, unit U7: the intro switch (in no defaults profile).
-import { introOn } from "./evidence/intro-sequence";
+import { introOn, introScopePages } from "./evidence/intro-sequence";
+import { introScopeListOf } from "./curricula/index";
 import { mountOpenView, openStatementsOn } from "./features/open-statements";
 // Plan 021, unit OX4.
 import { openPagesEntry } from "./curricula/open-pages";
@@ -467,7 +468,12 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   }
   if (familyParam) {
     // Plan 021, unit T2: the gate, for the debug handle's changeMyMind (dispatched as source script).
-    familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam, (request) => actions.dispatcher.dispatch(request))));
+    // Plan 030 EA (R5-covered = fix): with intro on, on a page of the intro scope, where the layout says the family stands
+    // (`introFamilySlots`, Evolution Readiness's); otherwise null (slotsOver, as before).
+    const introPlace = (adapter.layout as { readonly introFamilySlots?: { readonly left: number; readonly right: number } }).introFamilySlots;
+    const scopeList = adapter.curriculum ? introScopeListOf(adapter.curriculum) : undefined;
+    const familyPlace = introOn(search) && introPlace !== undefined && scopeList !== undefined && introScopePages(scopeList).includes(page.id) ? introPlace : null;
+    familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam, (request) => actions.dispatcher.dispatch(request), familyPlace)));
   }
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
