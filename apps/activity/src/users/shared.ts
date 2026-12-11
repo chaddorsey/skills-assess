@@ -27,6 +27,7 @@ import { evidencePrefix, openStore, type EvidenceStore } from "../evidence/store
 import { API_BASE } from "./api-shape";
 import { isUserId, type UserId } from "./id";
 import { dropNamespace, namespacedIdb, namespacedStorage, noteUser, readDirectory } from "./local";
+import { openViewUser } from "./overlay";
 import type { KeptEntries, KnownUser, OpenUser, SharedSync, SyncState, UserPlace, UserStore } from "./seam";
 
 export const SHARED_NS_ROOT = "hazbot.shared.";
@@ -144,8 +145,38 @@ export function createSharedUserStore(o: SharedUserStoreOptions): UserStore {
     return isRecordObj(p) && typeof p.sim === "string" && (p.page === null || typeof p.page === "string") && typeof p.at === "number" ? (p as unknown as UserPlace) : null;
   };
 
-  const open = async (id: UserId, opts: { readonly create?: boolean } = {}): Promise<OpenUser> => {
+  // Plan 029 DU2b (DU-D12): VIEW mode. Only GETs: the user, then content pieces on demand. Nothing touches the working
+  // copy (`hazbot.shared.<id>/`), the sync record or the server; the page's writes go to the overlay's memory
+  // (users/overlay.ts). Null when the server does not know the user (then it opens as DU2 made it: "unknown").
+  const openView = async (id: UserId): Promise<OpenUser | null> => {
+    const first = await call("GET", userUrl(id));
+    if (first.status === 404) return null;
+    const ok = first.status === 200 && isRecordObj(first.body);
+    const body = (ok ? first.body : {}) as Partial<UserBody>;
+    const records: Record<string, EvidenceEntry[]> = {};
+    if (isRecordObj(body.records)) for (const [sim, entries] of Object.entries(body.records)) if (Array.isArray(entries)) records[sim] = entries;
+    const marks: Record<string, string> = {};
+    if (isRecordObj(body.marks)) for (const [k, v] of Object.entries(body.marks)) if (typeof v === "string") marks[k] = v;
+    return openViewUser(id, {
+      loaded: ok,
+      records,
+      marks,
+      content: Array.isArray(body.content) ? body.content : [],
+      fetchPiece: async (sim, item, piece) => {
+        const r = await call("GET", userUrl(id, "content", sim, item, piece));
+        return r.status === 200 ? r.body : null;
+      },
+    });
+  };
+
+  const open = async (id: UserId, opts: { readonly create?: boolean; readonly view?: boolean } = {}): Promise<OpenUser> => {
     if (!isUserId(id)) throw new Error(`not a user id: ${JSON.stringify(id)}`);
+    if (opts.view) {
+      const viewed = await openView(id);
+      if (viewed) return viewed;
+      // Unknown to the server: nothing to view; DU2's "unknown" (nothing sent unless started as a new user).
+      opts = { ...opts, create: false };
+    }
     const ns = sharedNamespace(id);
     const view = namespacedStorage(o.local, ns);
     const sync = readSync(o.local, id);

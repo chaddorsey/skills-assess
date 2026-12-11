@@ -101,6 +101,13 @@ test("shared users: A's user opened by B where A left it; a write behind B's is 
   await expect(pic).toBeVisible({ timeout: 30_000 });
   await expect.poll(() => pic.evaluate((x: HTMLImageElement) => x.complete && x.naturalWidth > 0), { timeout: 30_000 }).toBe(true);
 
+  // Plan 029, DU-D12 (unit DU2b): B opened A's link in VIEW mode, which writes nothing; to work in A's user B must
+  // first press "Continue as this user" (it reloads live). Named edit forced by DU-D12; the rest is unchanged.
+  expect(await b.evaluate(() => (window as any).__hazbot.users.status().mode)).toBe("view");
+  await Promise.all([b.waitForEvent("load", { timeout: 120_000 }), b.locator('[data-users="continue"]').click()]);
+  await ready(b);
+  expect(await b.evaluate(() => (window as any).__hazbot.users.status().mode)).toBe("live");
+
   // 3. B adds a claim; A adds one without reloading: changed elsewhere.
   await claim(b, "Water flows to the lowest ground.");
   await expect.poll(async () => (await thinkingTexts(b)).length, { timeout: 30_000 }).toBe(2);

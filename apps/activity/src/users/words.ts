@@ -46,6 +46,18 @@ export const USER_WORDS = {
   "W-DU2-pill-conflict": "changed elsewhere",
   "W-DU2-pill-unknown": "not found",
   "W-DU2-pill-refused": "not saved",
+  // Plan 029, unit DU2b (DU-D12; docs/completion/029-DU2b.md, "The words"): view mode. All DRAFT.
+  "W-DU3-view": "You are viewing {id}. Changes here are not saved.",
+  "W-DU3-view-short": "Viewing {id}. Not saved.",
+  "W-DU3-view-failed": "Could not load {id} from the shared place. Nothing here is saved.",
+  "W-DU3-continue": "Continue as this user",
+  "W-DU3-continue-ask": "What you did while viewing is not kept. Continue from the saved work?",
+  "W-DU3-continue-yes": "Yes, continue",
+  "W-DU3-copy-own": "Make my own copy",
+  "W-DU3-reload": "Reload",
+  "W-DU3-label": "View bar",
+  // In the pill, after the id.
+  "W-DU3-pill-viewing": "viewing",
 } as const;
 
 export type UserWordId = keyof typeof USER_WORDS;

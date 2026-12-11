@@ -19,6 +19,16 @@
 //  - the entries this browser kept after a conflict, listed, with "Copy them";
 //  - "Make my own copy" (both backings);
 //  - "Copy link" gives a link another person can open (session.shareLink).
+//
+// Plan 029, unit DU2b (DU-D12; docs/completion/029-DU2b.md): a user open in VIEW mode shows the VIEW BAR beside the
+// pill, on the same bottom row (the question band is at the top centre, the storyboard toggle at the upper right, the
+// evidence signal's corner at the lower right): "You are viewing <id>. Changes here are not saved." with
+// "Continue as this user" (asks first when the viewer did something), "Make my own copy" and "Reload". The pill says
+// "viewing" (its id is hidden: the bar shows it); the panel does not offer "Start this user over". The dashboard and
+// the summary show a compact form. While the storyboard is open (it covers the page and its bottom row is the drawer)
+// the pill and the bar move to the top, between the storyboard's page tabs and its toggle, above the storyboard.
+// A page modal (the opening, the context deck, a replay) is in the browser's top layer and covers the bar while it
+// is up.
 import { parseUserId } from "./id";
 import type { UsersSession } from "./boot";
 import type { KnownUser, SyncState } from "./seam";
@@ -56,6 +66,19 @@ const CSS = `
 .hz-users-sync[data-state="offline"],.hz-users-sync[data-state="conflict"],.hz-users-sync[data-state="unknown"],.hz-users-sync[data-state="refused"]{
   padding:6px 8px;border-radius:8px;background:#fff5e6;border:1px solid #e0b872;color:#5b3a12}
 .hz-users-kept{margin:6px 0;font-size:12px}
+.hz-users[data-mode="view"]{display:flex;align-items:flex-end;gap:8px;right:34px;pointer-events:none}
+.hz-users[data-mode="view"]>*{pointer-events:auto}
+.hz-users[data-mode="view"]>.hz-users-pill{flex:none}
+.hz-users[data-mode="view"]>.hz-users-pill b{display:none}
+body:has(.storyboard[data-open="true"]) .hz-users[data-mode="view"]{top:12px;bottom:auto;align-items:flex-start;z-index:2147483001}
+body:has(.storyboard[data-open="true"]) .hz-users[data-mode="view"] .hz-users-panel{top:calc(100% + 6px);bottom:auto}
+.hz-users-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;padding:3px 5px 3px 10px;border-radius:14px;font-size:12px;
+  border:1px solid #c98a3a;background:#fff5e6;color:#5b3a12;box-shadow:0 1px 3px rgba(52,44,34,.12)}
+.hz-users-bar b{font-weight:600;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.hz-users-bar .hz-users-row{gap:4px}
+.hz-users-bar .hz-u-btn{padding:1px 8px}
+.hz-users-bar [data-users="continue-confirm"]{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.hz-users-bar [hidden]{display:none}
 `;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] {
@@ -130,7 +153,10 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
       say((e as Error)?.message === "not-saved" ? w("W-DU2-copy-wait") : w("W-DU2-copy-failed"), true);
     });
   });
-  actRow.append(fresh, own, reset);
+  // Plan 029 DU2b: a viewer is not offered to empty someone's user.
+  const viewing = session.user.view !== undefined;
+  if (viewing) actRow.append(fresh, own);
+  else actRow.append(fresh, own, reset);
   fresh.addEventListener("click", () => {
     fresh.disabled = true;
     session.debug.create();
@@ -199,7 +225,8 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
           const start = el("button", { type: "button", class: "hz-u-btn", "data-users": "start-typed" }, w("W-DU2-start-new"));
           start.addEventListener("click", () => {
             start.disabled = true;
-            void session.store.create(t).then((ok) => (ok ? session.debug.switchTo(t) : ((start.disabled = false), false)));
+            // Plan 029 DU2b: made here, so it opens live.
+            void session.store.create(t).then((ok) => (ok ? (session.adopt(t), session.debug.switchTo(t)) : ((start.disabled = false), false)));
           });
           note.append(" ", start);
           return;
@@ -264,7 +291,11 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
         start.disabled = true;
         void sync?.startAsNew().then((ok) => {
           if (!ok) start.disabled = false;
-          else void session.debug.switchTo(id);
+          else {
+            // Plan 029 DU2b: made here, so it opens live.
+            session.adopt(id);
+            void session.debug.switchTo(id);
+          }
         });
       });
       syncLine.append(el("div", { class: "hz-users-row" }, undefined));
@@ -295,6 +326,11 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
     }
   });
   root.append(panel, pill);
+  if (viewing) {
+    root.dataset.mode = "view";
+    pillState.textContent = `· ${w("W-DU3-pill-viewing")}`;
+    root.append(viewBar(session, place));
+  }
   host.append(root);
   if (session.debug.status().refused !== null) open();
   if (sync) {
@@ -307,4 +343,57 @@ export function mountUserControl(session: UsersSession, host: HTMLElement = docu
     });
   }
   return { root, open, close };
+}
+
+// Plan 029 DU2b (DU-D12): the view bar. `place` "report" (the dashboard, the summary) shows the compact words.
+function viewBar(session: UsersSession, place: "activity" | "report"): HTMLElement {
+  const id = session.user.id;
+  const view = session.user.view!;
+  const bar = el("div", { class: "hz-users-bar", role: "region", "aria-label": w("W-DU3-label"), "data-users": "view-bar" });
+  const words = !view.loaded ? w("W-DU3-view-failed") : place === "report" ? w("W-DU3-view-short") : w("W-DU3-view");
+  const [before, after] = words.split("{id}");
+  const text = el("span", { "data-users": "view-text" });
+  text.append(before ?? "", el("b", {}, id), after ?? "");
+  const main = el("span", { class: "hz-users-row", style: "margin:0" });
+  const cont = el("button", { type: "button", class: "hz-u-btn", "data-users": "continue" }, w("W-DU3-continue"));
+  const own = el("button", { type: "button", class: "hz-u-btn", "data-users": "view-copy" }, w("W-DU3-copy-own"));
+  const reload = el("button", { type: "button", class: "hz-u-btn", "data-users": "view-reload" }, w("W-DU3-reload"));
+  const note = el("span", { class: "hz-users-note", "data-users": "view-note", "aria-live": "polite", style: "margin:0" });
+  main.append(cont, own, reload);
+  const ask = el("span", { "data-users": "continue-confirm" });
+  ask.hidden = true;
+  const yes = el("button", { type: "button", class: "hz-u-btn hz-u-warn", "data-users": "continue-yes" }, w("W-DU3-continue-yes"));
+  const no = el("button", { type: "button", class: "hz-u-btn", "data-users": "continue-no" }, w("W-DU-cancel"));
+  ask.append(el("span", {}, w("W-DU3-continue-ask")), yes, no);
+  cont.addEventListener("click", () => {
+    // What the viewer did lives in memory only and is dropped by the reload: asked first when there is any.
+    if (view.changed()) {
+      main.hidden = true;
+      ask.hidden = false;
+      yes.focus();
+      return;
+    }
+    cont.disabled = true;
+    session.debug.continueLive();
+  });
+  yes.addEventListener("click", () => {
+    yes.disabled = true;
+    no.disabled = true;
+    session.debug.continueLive();
+  });
+  no.addEventListener("click", () => {
+    ask.hidden = true;
+    main.hidden = false;
+    cont.focus();
+  });
+  own.addEventListener("click", () => {
+    own.disabled = true;
+    session.debug.copy().catch(() => {
+      own.disabled = false;
+      note.textContent = w("W-DU2-copy-failed");
+    });
+  });
+  reload.addEventListener("click", () => window.location.reload());
+  bar.append(text, main, ask, note);
+  return bar;
 }
