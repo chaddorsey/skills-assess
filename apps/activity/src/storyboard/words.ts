@@ -11,9 +11,11 @@ import { CARD_WORDS } from "./cards";
 import { MOMENT_WORDS } from "./moments";
 import { SHELL_WORDS } from "./shell";
 import { SOURCE_WORDS } from "./sources";
+import { JOURNAL_WORDS } from "./journal";
 import type { StoryWords } from "./types";
 
-export const STORY_WORDS: StoryWords = { ...SHELL_WORDS, ...CARD_WORDS, ...ANNOTATE_WORDS, ...SOURCE_WORDS, ...MOMENT_WORDS, ...ADD_WORDS };
+// Plan 025, round 5, SB-record (unit SB-R): + JOURNAL_WORDS (W-SB-too-large, a DRAFT default).
+export const STORY_WORDS: StoryWords = { ...SHELL_WORDS, ...CARD_WORDS, ...ANNOTATE_WORDS, ...SOURCE_WORDS, ...MOMENT_WORDS, ...ADD_WORDS, ...JOURNAL_WORDS };
 // Approved rows reused in their own sense, with their approved text as the fallback.
 export const REUSED_WORDS: StoryWords = { "W-CL-think": "I think", "W-CL-claim": "I claim" };
 

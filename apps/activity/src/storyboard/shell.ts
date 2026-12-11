@@ -58,6 +58,9 @@ export interface StoryboardOptions {
   readonly debug?: { [feature: string]: unknown };
   readonly doc?: Document;
   readonly storage?: StorageLike | null;
+  // Plan 025, round 5, SB-record (unit SB-R): the store to use, given by the mount (live.ts gives the journaled store,
+  // storyboard/journal.ts, the one writer that also writes the record). Absent: a plain store over `storage`.
+  readonly store?: StoryStore;
 }
 
 export interface StoryboardStatus {
@@ -95,7 +98,7 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
     return t && t !== id ? t : (SHELL_WORDS[id] ?? id);
   };
   injectStyle(doc);
-  const store = o.storage === undefined ? createStoryStore(o.curriculum) : createStoryStore(o.curriculum, o.storage);
+  const store = o.store ?? (o.storage === undefined ? createStoryStore(o.curriculum) : createStoryStore(o.curriculum, o.storage));
 
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
     const n = doc.createElement(tag);
