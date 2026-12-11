@@ -35,6 +35,11 @@ export interface ArtifactBlock {
   readonly views: readonly [ViewId] | readonly [ViewId, ViewId];
   readonly flipped: boolean;
   readonly annotations: readonly (readonly Shape[])[];
+  // Plan 025 amendment 2 (the owner): a drawing belongs to the VIEW it was drawn on, not to the slot. `drawings`
+  // holds each view's shapes by view id; a slot shows `drawings[views[i]]` and nothing else. Switching a slot to
+  // another view hides the drawing; switching back shows it again. When present it is the only source;
+  // `annotations` (per slot) is read only for a card saved before amendment 2 (slot i's shapes belong to views[i]).
+  readonly drawings?: Readonly<Record<ViewId, readonly Shape[]>>;
   // Plan 025 amendment 1: the moment of the run the card captures, in the run's own time steps (flood: hours from
   // the start), or absent/null for the whole run (graphs whole; pictures at the peak / the end).
   readonly moment?: number | null;
