@@ -63,7 +63,6 @@ import type { SimRunRecord } from "./features/run-record";
 import { usersOn } from "./users/switch";
 // Plan 029, round 7, VIEW-saved (unit DU4): whether the page's demo user is only viewed (seam: already loaded through
 // features/actions.ts; null without users), and the word said under a claim then.
-import { currentUser } from "./users/seam";
 import { userWord } from "./users/words";
 
 export interface FeatureContext {

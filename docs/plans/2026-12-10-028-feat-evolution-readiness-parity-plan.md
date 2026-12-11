@@ -410,3 +410,15 @@ The owner, in chat, to five rows of `docs/completion/028-OG-rows.json` as put to
 | `OG-gloss-once` | first appearance in each piece of text |
 
 Not put to the owner as questions, so not answered: `OG-seen` (built as: remembered by the dismissal), `OG-gloss-unseen` (producer, consumer, extinction appear in no on-screen text), `OG-cbio-content` (Connected Bio has no opening until the owner supplies clip footage, three captions, two questions and the page).
+
+### 11a. Correction, and three more answers (2026-12-11 about 08:55 EST)
+
+Correction with its evidence: the merge `500903c8` did not pass tsc. `main` had moved between `7731b888` (the base of `opening-glosses`) and the merge, by `4a5ae797` (merge of `flood-engine`, plan 029 DU-D13), and the merged `apps/activity/src/main.ts` imported `currentUser` from `./users/seam` twice (lines 46 and 66; `npx tsc --noEmit -p .` printed TS2300 twice). The checks in section 11 were run on the branch at `7955bc48`, not on the merged tree. The duplicate at line 66 was removed on `main`; then tsc for apps/activity printed nothing and vitest for apps/activity gave 387 files, 5517 passed, 23 skipped. Lesson recorded: gates are re-run on the merged tree, not only on the branch.
+
+The owner, in chat ("The first two are fine as recommended. Connected Bio can hold for the moment."):
+
+| Row | Answer |
+|---|---|
+| `OG-seen` | keep: remembered by the dismissal at Start Exploring |
+| `OG-gloss-unseen` | leave until a card or deck uses the word |
+| `OG-cbio-content` | on hold; no Connected Bio opening for now |
