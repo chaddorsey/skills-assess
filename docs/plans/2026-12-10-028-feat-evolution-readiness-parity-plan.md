@@ -380,3 +380,15 @@ dashboard offer and the per-descriptor list (`DB-1`); storyboard views (`C-story
 the opening clip is not shown with no switches because no simulation's profile includes `opening`; the 24-model
 after-Reset measurement (`O-measure` yes: overnight; branch `er-reset-box`); "roots" in teacher-side triad and
 reveal wording. This section is uncommitted in the main checkout.
+
+## 10. The opening by default, glosses, and commits (the owner, 2026-12-11 about 02:05 EST, in chat)
+
+Verbatim: *"opening clip should show on all simulation families (wildfire, flood, evolution readiness, connectedbio)
+on first activity load by default. Fix what's needed to show glosses. Commit when you think it's appropriate and not
+disruptive."* So: (a) the shared rule that keeps `opening=` out of every profile is changed by the owner: each
+family's opening shows by default on the first load of its first activity. Connected Bio has no opening content
+today (`OPENINGS` in `packages/contracts/src/opening.ts` holds wildfire, flood and evo): the mechanism must cover it,
+and its clip, captions and questions are content the owner has not supplied or approved. (b) The twelve approved evo
+glosses are to be shown, with whatever shared anchor mechanism that needs, wildfire's and flood's glosses unchanged.
+(c) The orchestrator may commit, and merge finished, verified work, when that does not disrupt other sessions;
+pushing is still the owner's. Unit OG, branch `opening-glosses` from `main`.
