@@ -77,6 +77,8 @@ function writesTo(page: Page, id: string): string[] {
   return out;
 }
 
+const pause = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
 test.use({ viewport: { width: 1440, height: 900 } });
 
 test("view mode: someone's link opens as a viewer; nothing is written; Continue makes it live", async ({ page, browser }) => {
@@ -99,6 +101,8 @@ test("view mode: someone's link opens as a viewer; nothing is written; Continue 
   await claim(a, "More rain makes a bigger flood.");
   await saved(a);
   await a.goto("about:blank");
+  // A's leaving puts its place (pagehide, keepalive): let it land before the server's files are read.
+  await pause(1500);
   const ctxA = a.context();
 
   // 2. B opens A's link: a view. Nothing B does is written.
