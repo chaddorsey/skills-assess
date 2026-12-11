@@ -239,7 +239,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
     // Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"]);
+    // Plan 029 BR (named edit; was ending at "situations=1"): the owner's "Yes, add the notebook to the Lab's profile".
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1"]);
     for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
     for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
@@ -268,7 +269,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       // Plan 028, unit AP2 (named edit; was the flood-only list for every other profile): evo's profile holds tour,
       // question and context (and notebook), as flood's does; it holds no companion, cmm or fade.
       const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : ["tour", "question", "context", "companion", "cmm", "fade"];
-      for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike, ...(sim === "lab" ? ["notebook"] : [])]) {
+      // Plan 029 BR (named edit; was `...(sim === "lab" ? ["notebook"] : [])` at the end): the owner put notebook=1 in the
+      // Lab's profile, so "notebook" is checked for no profile here.
+      for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }
@@ -305,7 +308,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 020, unit PA2 (named edit; was with "&facts=1&tiers=1" after "&statements=1"): implied by situations=1, so
     // floodFactsOn and floodTiersOn below still read true.
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "&drafts=1" after "&flood-ladder=1".
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1");
+    // Plan 029 BR (named edit; was ending at "&situations=1"): + "&notebook=1" (the owner, 2026-12-11).
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1");
     expect(claimsOn(s)).toBe(true);
     expect(floodStatementsOn(s)).toBe(true);
     expect(floodFactsOn(s)).toBe(true);
@@ -390,12 +394,14 @@ describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile
       expect(companionChoice(mergeDefaults(`?sim=flooding-model&page=${p}`, "flooding-model", ON).search, flood.adapter, p, (k) => simByKey(k)), p).toBeNull();
     }
   });
-  it("not in wildfire's or the Lab's profile (notebook: not in the Lab's)", () => {
+  // Plan 029 BR (named edit; was titled "... (notebook: not in the Lab's)" and expected the Lab's profile NOT to contain
+  // "notebook"): the owner, 2026-12-11, "Yes, add the notebook to the Lab's profile".
+  it("not in wildfire's or the Lab's profile (notebook: in both since plan 029 BR)", () => {
     // Plan 024, round 4 (unit AP4, named edit; was ["notebook", "prove", "companion"]): and cmm, tour.
     // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was "notebook" for wildfire too): option B puts notebook=1
     // in wildfire's profile; the Lab's is unchanged.
     for (const sim of ["wildfire-model", "lab"]) for (const k of ["prove", "companion", "cmm", "tour"]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
-    expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).not.toContain("notebook");
+    expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).toContain("notebook");
     expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([x]) => x)).toContain("notebook");
   });
 });

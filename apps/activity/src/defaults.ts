@@ -191,6 +191,12 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["revisit", "1"],
     ["starters", "1"],
     ["situations", "1"],
+    // Plan 029 BR (the owner, 2026-12-11, verbatim: "Yes, add the notebook to the Lab's profile"; plan 029 section "The
+    // Lab's profile gains the notebook"): appended after the existing entries, as wildfire's was (plan 025 SB-I). With it
+    // the Lab's column becomes the notebook (Claims and Runs tabs: features/notebook.ts), its statement card goes into the
+    // claim dock (plan 020 CC1), and an answered card shows "Test this" (plan 021 OX9), the control the arc's adapt point
+    // (plan 029 Part C, R-adapt) points at. Was: notebook in no Lab profile.
+    ["notebook", "1"],
   ],
 };
 
