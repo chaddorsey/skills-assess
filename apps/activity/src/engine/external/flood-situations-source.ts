@@ -81,7 +81,7 @@ import { floodLadderTargetId } from "../ladder/flood-targets";
 import { floodFadeCovers } from "./flood-fade";
 import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
 import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodResourceOffers, type FloodScaffoldDriverOptions } from "./flood-scheduler";
-import { isFloodStudentAct, isIntroRow, type FloodCandidate, type FloodIntroSituations, type FloodScaffoldDecisionsInput } from "./flood-situations";
+import { isArcRow, isFloodStudentAct, isIntroRow, type FloodArcSituations, type FloodCandidate, type FloodIntroSituations, type FloodScaffoldDecisionsInput } from "./flood-situations";
 
 export interface FloodSituationsSourceOptions {
   readonly record: {
@@ -119,6 +119,8 @@ export interface FloodSituationsSourceOptions {
   readonly companionSpans?: boolean;
   // Plan 029, unit U8: the intro sequence (intro=1): the situations' intro option and the page's presenter. Absent: none.
   readonly intro?: FloodIntroPresenter;
+  // Plan 029 Part C: the arc (intro=1): the situations' arc option and the page's presenter (features/arc.ts). Absent: none.
+  readonly arc?: FloodArcPresenter;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -143,6 +145,13 @@ export interface FloodProvePresenter {
 export interface FloodQuestionPresenter {
   // Hazbot looks and points at the question field, wordless; false when the field is not on the page now.
   present(decisionKey: string): boolean;
+}
+
+// Plan 029 Part C: the arc as the scaffold reads it (features/arc.ts createArcPresenter).
+export interface FloodArcPresenter {
+  readonly situations: FloodArcSituations;
+  // Carries a delivered arc point out (a wordless look and point at `anchor`); false when its control is not shown now.
+  present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string): boolean;
 }
 
 // Plan 029, unit U8: the intro sequence as the scaffold reads it (features/intro-sequence.ts createIntroPresenter).
@@ -218,6 +227,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.companionSpans === true ? { companionSpans: true } : {}),
     // Plan 029, U8: only with intro=1.
     ...(opts.intro !== undefined ? { intro: opts.intro.situations } : {}),
+    // Plan 029 Part C: only with intro=1.
+    ...(opts.arc !== undefined ? { arc: opts.arc.situations } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
@@ -260,6 +271,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     if (c.row === "R-question") return opts.questionPoint !== undefined && opts.questionPoint.present(decisionKey);
     // Plan 029, U8: the intro rows are the page's intro presenter's to carry.
     if (isIntroRow(c.row)) return opts.intro !== undefined && opts.intro.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey, c.points[0]);
+    // Plan 029 Part C: the arc's points are the page's arc presenter's to carry.
+    if (isArcRow(c.row)) return opts.arc !== undefined && c.points[0] !== undefined && opts.arc.present(c.row as "R-adapt" | "R-author", decisionKey, c.points[0]);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;

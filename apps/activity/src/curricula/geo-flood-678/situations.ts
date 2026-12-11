@@ -70,7 +70,11 @@ export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-disp
 // "R-intro-runs" (a wordless point at Start, toward N runs), "R-intro-save" (a wordless point at the save control) and
 // "R-intro-triad" (the intro triad, chosen by the saved run), raised only with the page's intro option (intro=1);
 // not rows of FLOOD_SITUATION_ROWS (engine/external/flood-situations.ts FLOOD_INTRO_*_ROW).
-export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove" | "R-question" | "R-intro-runs" | "R-intro-save" | "R-intro-triad";
+// Plan 029, Part C (units C-U3, C-U5; docs/plans/2026-12-10-029-intro-triads-investigation.md C3): the arc's rows
+// "R-adapt" (a wordless point at the card's "Test this", stage 2) and "R-author" (a wordless point at the words box,
+// stage 3), raised only with the page's arc option (intro=1); not rows of FLOOD_SITUATION_ROWS
+// (engine/external/flood-situations.ts FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW).
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove" | "R-question" | "R-intro-runs" | "R-intro-save" | "R-intro-triad" | "R-adapt" | "R-author";
 
 export interface FloodSituationRow {
   readonly id: FloodCandidateRowId;
@@ -78,7 +82,8 @@ export interface FloodSituationRow {
   // Plan 020 PW1: "PW" for a counterclaim posed in the "Prove me wrong" card (FLOOD_PROVE_ROW).
   // Plan 021 OX4: "OQ" for the open page's point at the question field (FLOOD_QUESTION_ROW).
   // Plan 029 U7: "IR", "IS", "IT" for the intro sequence's runs point, save point and triad.
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW" | "OQ" | "IR" | "IS" | "IT";
+  // Plan 029 Part C: "AD" (adapt: R-adapt) and "AU" (author: R-author).
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW" | "OQ" | "IR" | "IS" | "IT" | "AD" | "AU";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),
@@ -95,7 +100,9 @@ export interface FloodSituationRow {
   // Plan 021 OX4: "question-set" (the open page's question point, dropped when the student sets a question first).
   // Plan 029 U7: "saved" (the intro save point): dropped by a `saved` entry for a run of the page, or by a run's Start
   // (the save window closes at the next Start).
-  readonly dropWhen: "looked" | "run-started" | "question-set" | "saved" | null;
+  // Plan 029 Part C: "adapted" (R-adapt: dropped when the student saves an adaptation of the card's statement first) and
+  // "authored" (R-author: dropped when the student writes in the think box on the page first).
+  readonly dropWhen: "looked" | "run-started" | "question-set" | "saved" | "adapted" | "authored" | null;
   // A move the owner approved under D10 (raised only with d10 "approved").
   readonly newMove: boolean;
 }

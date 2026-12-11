@@ -39,7 +39,11 @@ import { createWildfireSituationsSource, type WildfireSituationsMember } from ".
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
-import { createFloodSituationsSource, type FloodIntroPresenter, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+import { createFloodSituationsSource, type FloodArcPresenter, type FloodIntroPresenter, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+// Plan 029 Part C: the arc after the intro pages.
+import { createArcPresenter } from "./arc";
+import { arcStagesOf } from "../evidence/arc-stages";
+import { testFromIdsOf } from "../evidence/claims";
 // Plan 029, unit U8: the intro sequence (only with intro=1).
 import { createIntroPresenter, floodIntroReaderFor, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
 import { draftsOn } from "./scaffold-words";
@@ -823,6 +827,9 @@ function mountFloodSituations(
   // Plan 029, unit U8: the intro sequence, only with intro=1 (in no defaults profile) and its requirements met; a
   // refusal is stated on `__hazbot.introRefused` and the chooser mounts without it, exactly as before.
   const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView);
+  // Plan 029 Part C: the arc (R-adapt, R-author), only with intro=1; independent of the intro presenter's refusals (the
+  // arc's rows are points at existing controls, not intro rows).
+  const arc = mountArcPresenter(ctx, actions, search, openView);
   const external = createFloodExternal({
     record: actions.record,
     dispatch: (request) => actions.dispatcher.dispatch(request),
@@ -864,6 +871,8 @@ function mountFloodSituations(
       : {}),
      // Plan 029, U8: the intro sequence, only with intro=1 (mountIntroPresenter).
     ...(intro !== null ? { intro } : {}),
+    // Plan 029 Part C: the arc, only with intro=1 (mountArcPresenter).
+    ...(arc !== null ? { arc } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
@@ -938,6 +947,32 @@ function mountIntroPresenter(
   });
   ctx.debug.intro = { rows: rows.map((r) => r.id), carried: () => presenter.carried(), showing: () => plain(presenter.showing()) };
   return { situations, present: (row, key, point) => presenter.present(row, key, point) };
+}
+
+// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3; docs/completion/029-C.md): the arc's
+// presenter for the flood situations (features/arc.ts), or null. Only with intro=1 (in no defaults profile). It needs a
+// page list the stages are counted on (curricula/index.ts introScopeListOf) and not the open page (in no page order).
+// The stage boundaries are the curriculum's (`arcStages`, else the default); "Test this" takes the curriculum's own
+// statements (evidence/claims.ts testFromIdsOf). Otherwise the reason is on `__hazbot.arcRefused`. Debug: __hazbot.arc.
+function mountArcPresenter(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "dispatcher">,
+  search: string,
+  openView: OpenView | null,
+): FloodArcPresenter | null {
+  if (!introOn(search)) return null;
+  const refuse = (reason: string): null => {
+    ctx.debug.arcRefused = `the arc (intro=1) is refused: ${reason}`;
+    return null;
+  };
+  if (openView !== null) return refuse("the open page is in no curriculum's page order");
+  const curriculum = curriculumFor(ctx.sim);
+  const pageOrder = curriculum === null ? undefined : introScopeListOf(curriculum);
+  if (curriculum === null || pageOrder === undefined) return refuse("the curriculum has no page list (K12, K1)");
+  const stages = arcStagesOf(curriculum);
+  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never) });
+  ctx.debug.arc = { stages, carried: () => presenter.carried() };
+  return { situations: { pageOrder, stages, testFromIds: testFromIdsOf(curriculum.statements) }, present: (row, key, anchor) => presenter.present(row, key, anchor) };
 }
 
 export const mountFloodChooser = mountSituations;

@@ -115,6 +115,8 @@ import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introSho
 import { floodIntroReaderFor } from "../../sims/flooding-model/facts/intro-reader";
 import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
+// Plan 029, Part C: the arc's shared pure readers.
+import { ARC_ADAPT_ANCHOR, ARC_AUTHOR_ANCHOR, adaptMomentAt, adaptedFrom, effectiveStage, heldStatements, stageOf, unpromptedAdaptations, wroteOn, type ArcStageBoundaries } from "../../evidence/arc-stages";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
 // curriculum (curricula/geo-flood-678/situations.ts; the curriculum's `situations` member) and re-exports them here.
@@ -262,9 +264,37 @@ export const FLOOD_INTRO_TRIAD_ROW: FloodSituationRow = { id: "R-intro-triad", s
 const INTRO_ROWS: readonly FloodSituationRow[] = [FLOOD_INTRO_RUNS_ROW, FLOOD_INTRO_SAVE_ROW, FLOOD_INTRO_TRIAD_ROW];
 export const isIntroRow = (id: FloodCandidateRowId): boolean => id === "R-intro-runs" || id === "R-intro-save" || id === "R-intro-triad";
 
+// Plan 029, Part C (docs/plans/2026-12-10-029-intro-triads-investigation.md C3, units C-U3 and C-U5; the owner's answers
+// in "Owner's answers on the arc": C-stages yes, C-adapt test-this, C-point yes, C-author-trigger both): THE ARC after
+// the intro pages, raised ONLY when the page gives the situations its arc option (`arc`: intro=1, in no defaults
+// profile; default absent, so without it nothing here changes and the E2/H2 harness, which passes no such option, is
+// unchanged). Not rows of FLOOD_SITUATION_ROWS (the table and its tests are unchanged). Family-neutral readers
+// (evidence/arc-stages.ts); the page's stage is counted on the curriculum's page list (stageOf, the curriculum's
+// `arcStages`), after the early trigger (effectiveStage: a stage-2 page behaves as stage 3 once the student has made two
+// unprompted adaptations). Both are WORDLESS points at existing controls, moves of the run's budget and the visit's cap
+// (the owner's C-point "within the move budget"), never delivered while a run is open (flood-scheduler.ts), each
+// dropped when the student does the thing unaided first, and once per page visit (per statement for R-adapt):
+//  - R-adapt (C-U3, stage 2): at the student's Agree or Disagree citing a run to a statement "Test this" may take up on
+//    the page (the arc's `testFromIds`), when an EARLIER Agree or Disagree citing a run to it was followed by a
+//    seen-enough moment for it (or its counterpart) on a later run (Part C C3 option (a); evidence/arc-stages.ts
+//    adaptMomentAt) and the student has not adapted it yet: a point at the card's "Test this" (ARC_ADAPT_ANCHOR), which
+//    the card shows once answered. Dropped by an adaptation of that statement ("did it unaided first (adapted)").
+//  - R-author (C-U5, stage 3): at a run's close (its series in, as R-suggest's), when the run showed enough of NO
+//    statement the student holds (answered Agree or Disagree, or adapted; a counterpart counts as the statement) and the
+//    student has written nothing in the think box on the page: a point at the words box (ARC_AUTHOR_ANCHOR). Dropped by
+//    a think-box entry on the page ("did it unaided first (wrote)").
+// On stage-1 pages (and pages on no list) neither is raised: the intro sequence and the prior paradigm hold there.
+export const FLOOD_ADAPT_ROW: FloodSituationRow = { id: "R-adapt", situation: "AD", folds: [], when: ["stance-given"], move: "point:test-this", card: false, priority: 6, check: "reach", dropWhen: "adapted", newMove: false };
+export const FLOOD_AUTHOR_ROW: FloodSituationRow = { id: "R-author", situation: "AU", folds: [], when: ["run-ended", "run-cut"], move: "point:words", card: false, priority: 6, check: "reach", dropWhen: "authored", newMove: false };
+export const isArcRow = (id: FloodCandidateRowId): boolean => id === "R-adapt" || id === "R-author";
+
 export const rowOf = (id: FloodCandidateRowId): FloodSituationRow =>
   isIntroRow(id)
     ? INTRO_ROWS.find((r) => r.id === id)!
+    : id === "R-adapt"
+    ? FLOOD_ADAPT_ROW
+    : id === "R-author"
+    ? FLOOD_AUTHOR_ROW
     : id === "R-resource"
     ? FLOOD_RESOURCE_ROW
     : id === "R-triad"
@@ -355,6 +385,18 @@ export interface FloodSituationsOptions {
   readonly continuesVisit?: (e: EvidenceEntry) => boolean;
   // Plan 029 U7: the intro sequence (intro=1). Absent: none of its rows is raised.
   readonly intro?: FloodIntroSituations;
+  // Plan 029 Part C: the arc (intro=1). Absent: neither R-adapt nor R-author is raised.
+  readonly arc?: FloodArcSituations;
+}
+
+// Plan 029 Part C: what the situations need for the arc.
+export interface FloodArcSituations {
+  // The curriculum's page list (curricula/index.ts introScopeListOf) and its stage boundaries (evidence/arc-stages.ts
+  // arcStagesOf).
+  readonly pageOrder: readonly string[];
+  readonly stages: ArcStageBoundaries;
+  // The statements "Test this" may take up on the page (evidence/claims.ts testFromIdsOf).
+  readonly testFromIds: ReadonlySet<string>;
 }
 
 // Plan 029 U7: what the situations need for the intro sequence.
@@ -846,6 +888,23 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
     for (const id of introShown([e], introRows(p))) for (const sg of introRows(p).find((r) => r.id === id)!.signs) once.add(`R-card|${sg}`);
   };
 
+  // ---- Plan 029 Part C: the arc (see FLOOD_ADAPT_ROW). Reads only the record so far (`seen`).
+  const arc = opts.arc ?? null;
+  const arcStage = (p: string) => (arc === null ? null : effectiveStage(stageOf(arc.pageOrder, p, arc.stages), unpromptedAdaptations(seen)));
+  const adaptAt = (e: EvidenceEntry, p: string, out: FloodCandidate[]): void => {
+    if (arc === null || e.kind !== "statement" || arcStage(p) !== 2) return;
+    const id = e.statementId;
+    if (!arc.testFromIds.has(id) || adaptedFrom(seen, id) || !adaptMomentAt(seen, e, moments, floodCounterpart)) return;
+    add(out, make(FLOOD_ADAPT_ROW, id, e, p, { points: [ARC_ADAPT_ANCHOR] }));
+  };
+  const authorAtClose = (pc: PendingClose, out: FloodCandidate[]): void => {
+    if (arc === null || arcStage(pc.page) !== 3 || wroteOn(seen, pc.page)) return;
+    const held = heldStatements(seen);
+    const shown = moments.filter((m) => m.startedSeq === pc.startedSeq || m.with.includes(pc.startedSeq)).flatMap((m) => [m.claim, floodCounterpart(m.claim)]);
+    if (shown.some((c) => c !== null && held.has(c))) return;
+    add(out, make(FLOOD_AUTHOR_ROW, null, seen.find((x) => x.seq === pc.seq)!, pc.page, { points: [ARC_AUTHOR_ANCHOR] }));
+  };
+
   const observe = (e: EvidenceEntry, fired: readonly FloodTriggerFired[]) => {
     seen.push(e);
     const early: FloodCandidate[] = [];
@@ -859,6 +918,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       pending = null;
       close(pc, early);
       if (intro !== null) introAtClose(pc, early);
+      if (arc !== null) authorAtClose(pc, early);
     }
     for (const f of fired) {
       if (f.trigger === "page-left") {
@@ -916,6 +976,8 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
           if (!runEver.has(p)) facts.push({ fact: "S5", seq: e.seq, page: p, claim: f.statementId });
           if (row?.position.position === "stated-nothing-behind" && (f.response === "agree" || f.response === "disagree")) facts.push({ fact: "S8", seq: e.seq, page: p, claim: f.statementId });
           if (row?.position.path === "P3" && f.response === "agree" && row.kind !== null && "claim" in row.kind && (row.kind.claim === "effect" || row.kind.claim === "condition")) facts.push({ fact: "S6", seq: e.seq, page: p, claim: f.statementId });
+          // Plan 029 Part C, C-U3: R-adapt at the answer (the card now shows "Test this").
+          if (arc !== null) adaptAt(e, p, out);
         }
       }
       const group = fired.flatMap((f) => (f.trigger === "seen-enough" ? [f.moment] : []));
@@ -939,6 +1001,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       pending = null;
       close(pc, out);
       if (intro !== null) introAtClose(pc, out);
+      if (arc !== null) authorAtClose(pc, out);
     }
     return { early, candidates: out, facts };
   };

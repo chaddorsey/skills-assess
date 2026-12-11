@@ -48,6 +48,16 @@ export const INTRO_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:save-run": { by: "css", selector: '[data-testid="saved-runs-save-run"]' },
 };
 
+// Plan 029, Part C (units C-U3, C-U5; docs/plans/2026-12-10-029-intro-triads-investigation.md C3): the arc's page anchors,
+// only with intro=1, beside INTRO_PAGE_ANCHORS (and for the same reason a table of their own):
+//  - page:test-this: the statement card's "Test this" (features/statement.ts `statement-test`, shown on an answered card
+//    when features/claim-test.ts offers it): the wordless point of R-adapt;
+//  - page:words: the words box, the claim composer (features/words-box.ts, `flood-words`): the wordless point of R-author.
+export const ARC_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
+  "page:test-this": { by: "css", selector: '[data-testid="statement-test"]' },
+  "page:words": { by: "css", selector: '[data-testid="flood-words"]' },
+};
+
 // The vocabulary with the page anchors added; refused when an id is already one of its anchors.
 // Plan 029 U7: `extra` (INTRO_PAGE_ANCHORS with intro=1) is added after them; default none, exactly as before.
 export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Record<string, AnchorLocator>> = {}): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
@@ -59,7 +69,7 @@ export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Recor
 
 // A page anchor's rectangle on our page, in viewport pixels; not found when the control is absent, hidden or empty.
 export function pageAnchorRect(id: string, doc: Document = document): AnchorLookup {
-  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id];
+  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id];
   if (loc === undefined || loc.by !== "css") return { found: false, testId: id };
   const el = doc.querySelector(loc.selector);
   if (!el || !el.isConnected) return { found: false, testId: id };
@@ -83,7 +93,8 @@ export function withPageTargets(
   intro: boolean = false,
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
   if (!tourOn(search) && !also && !intro) return { targets: base, refused: null };
-  const added = withPageAnchors(base?.vocabulary ?? vocabulary, intro ? INTRO_PAGE_ANCHORS : {});
+  // Plan 029 Part C: the arc's anchors with the intro's (intro=1 only).
+  const added = withPageAnchors(base?.vocabulary ?? vocabulary, intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS } : {});
   if (!added.ok) return { targets: base, refused: added.reason };
   return {
     refused: null,

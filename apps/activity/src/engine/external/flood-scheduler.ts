@@ -273,7 +273,10 @@ export type FloodSuppression =
   // Plan 021, unit OX4 (OX-D2 (b)): the open page's question point, when the student sets a question first.
   | "did it unaided first (a question set)"
   // Plan 029, unit U7: the intro save point, when the student saves a run of the page first.
-  | "did it unaided first (a save)";
+  | "did it unaided first (a save)"
+  // Plan 029 Part C: R-adapt, when the student adapts the statement first; R-author, when the student writes on the page first.
+  | "did it unaided first (adapted)"
+  | "did it unaided first (wrote)";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -386,6 +389,12 @@ const isResource = (c: FloodCandidate): boolean => c.row === "R-resource";
 const isProve = (c: FloodCandidate): boolean => c.row === "R-prove";
 // Plan 029, unit U7.
 const isIntroTriad = (c: FloodCandidate): boolean => c.row === "R-intro-triad";
+// Plan 029 Part C (flood-situations.ts FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW; raised only with the arc option, intro=1): the
+// arc's two wordless points. Moves of the run's budget and the visit's cap like any point, but, unlike the other points,
+// NEVER delivered while a run is open (not even paused past the peak: the brief's "never during a run"), due no earlier
+// than the run's close, as a counterclaim is; R-adapt dropped by an adaptation of its statement, R-author by a think-box
+// entry on its page (the student did it unaided first).
+const isArcPoint = (c: FloodCandidate): boolean => c.row === "R-adapt" || c.row === "R-author";
 
 interface Pending {
   readonly c: FloodCandidate;
@@ -468,7 +477,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 018 FT2: a triad is blocked by any open run. SC1: only with `triadWaitsForClose`; otherwise as a card (D8).
   const isTriad = (c: FloodCandidate): boolean => c.row === "R-triad";
   const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
-  const blockedFor = (c: FloodCandidate): boolean => (companionSpans && spanOpen) || (strictTriad(c) || isProve(c) ? runOf(c.page).open : blockedPage(c.page));
+  const blockedFor = (c: FloodCandidate): boolean => (companionSpans && spanOpen) || (strictTriad(c) || isProve(c) || isArcPoint(c) ? runOf(c.page).open : blockedPage(c.page));
   // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
   // Plan 029, unit U7: the intro triad at 1.4, ahead of R-triad.
   const rank = (c: FloodCandidate): number => (isIntroTriad(c) ? 1.4 : isTriad(c) ? 1.5 : rowFor(c.row).priority);
@@ -481,13 +490,13 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
           ? `${c.row}:${c.triggerSeq}:${c.claim ?? ""}`
           : `${c.row}:${c.triggerSeq}`;
   // A card, or a resource offer (RC1), or a counterclaim (PW1): waits while a run blocks it.
-  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c) || isProve(c);
+  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c) || isProve(c) || isArcPoint(c);
   const decide = (c: FloodCandidate, outcome: FloodDecision["outcome"], why: FloodSuppression | null, at: number): FloodDecision => ({ candidate: c, outcome, why, at, decisionKey: key(c) });
 
   const dueOf = (x: Pending): number | null => {
     if (waitsForRun(x.c) && blockedFor(x.c)) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
-    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
+    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) || isArcPoint(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
     // Plan 021, unit OX4 (companionSpans): no earlier than the last companion span's close.
     if (waitsForRun(x.c) && companionSpans) t = Math.max(t, spanClosedAt);
     // Plan 020 PW1: never before the page's first run's close, and the next quiet gap after the visit's last card.
@@ -561,6 +570,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         return true;
       });
     }
+    // Plan 029 Part C: an adaptation of its statement drops a pending R-adapt; a think-box entry on its page, R-author.
+    if (e.kind === "thinking" && pend.some((x) => isArcPoint(x.c))) {
+      const from = (e as { from?: unknown }).from;
+      pend = pend.filter((x) => {
+        if (x.c.row === "R-adapt" && typeof from === "string" && from === x.c.claim) return out.push(decide(x.c, "suppressed", "did it unaided first (adapted)", e.at)), false;
+        if (x.c.row === "R-author" && e.rung === x.c.page) return out.push(decide(x.c, "suppressed", "did it unaided first (wrote)", e.at)), false;
+        return true;
+      });
+    }
     // Drops: the student did the thing first.
     if (p !== null && e.kind === "student-event" && e.actor === "student") {
       const started = fired.some((f) => f.trigger === "run-started");
@@ -584,7 +602,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
               (held.get(x.c.page) ?? held.set(x.c.page, []).get(x.c.page)!).push(x.c);
               out.push(decide(x.c, "suppressed", "held: offered at the next entry", e.at));
             } else out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
-          } else if ((isResource(x.c) || isProve(x.c)) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
+          } else if ((isResource(x.c) || isProve(x.c) || isArcPoint(x.c)) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
           else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
         }
         pend = [];
