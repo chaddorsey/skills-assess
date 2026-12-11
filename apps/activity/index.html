@@ -306,6 +306,30 @@
         object-fit: contain;
         border-radius: 8px;
       }
+      /* Plan 019, unit AM1 (the owner, 2026-12-11, verbatim: "Also, the
+         About this model modals can be smaller but they need images."): the
+         "About this model" note's view (data-kind="note") is a smaller modal,
+         at most 600 px wide, its height by its content up to a maximum (then
+         it scrolls inside), its text at the same size as before; its picture
+         (pictures=1, in flood's and wildfire's profiles) is under the title,
+         above the lines, at most 200 px tall. A card's view keeps RC2's large
+         modal above (the owner's answer 5 of plan 018). Evolution Readiness's
+         note takes the same size (features/resources.ts is shared). */
+      .resource-view[data-kind="note"] {
+        width: min(600px, calc(100vw - 48px));
+        height: fit-content;
+        max-height: min(760px, calc(100vh - 48px));
+      }
+      .resource-view[data-kind="note"] .resource-view-body {
+        padding: 28px 32px 32px;
+      }
+      .resource-view[data-kind="note"] .resource-view-media {
+        margin: 4px 0 8px;
+      }
+      .resource-view[data-kind="note"] .resource-view-picture {
+        flex: 1 1 100%;
+        max-height: 200px;
+      }
       .resource-view-title {
         display: flex;
         align-items: center;

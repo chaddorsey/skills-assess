@@ -135,8 +135,11 @@ test("wildfire A2P3 with pictures=1 (internal testing): the card's thumbnail and
     await expect(pic).toHaveCount(1, { timeout: STEP_MS });
     await expect.poll(() => pic.evaluate((i) => (i as HTMLImageElement).naturalWidth), { timeout: STEP_MS }).toBeGreaterThan(0);
     await expect(pic).toHaveAttribute("data-loaded", "", { timeout: STEP_MS });
-    expect(await pic.getAttribute("data-licence")).toBe("not-established");
-    expect(await pic.getAttribute("data-internal-test-only")).toBe("");
+    // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner
+    // cleared the module's pictures, 2026-12-08): "cleared", with no internal-test-only mark. Was "not-established"
+    // and data-internal-test-only "".
+    expect(await pic.getAttribute("data-licence")).toBe("cleared");
+    expect(await pic.getAttribute("data-internal-test-only")).toBeNull();
     expect(await pic.getAttribute("alt")).toBe("");
   } else {
     await expect(pic).toHaveCount(0, { timeout: STEP_MS });

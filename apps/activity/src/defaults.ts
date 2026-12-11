@@ -117,6 +117,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // 025-SBG.md): the storyboard (storyboard/switch.ts; the notebook icon at the upper right) on every flood page.
     // Appended after AP4's tour=1, so the earlier order is kept. Not in wildfire's or the Lab's profile.
     ["storyboard", "1"],
+    // Plan 019, unit AM1 (the plan's amendment "(the owner, 2026-12-11): the "About this model" modals"; the owner,
+    // verbatim: "Also, the About this model modals can be smaller but they need images."; the module's pictures
+    // cleared for product use, 2026-12-08; docs/completion/019-AM1.md): the resource cards' and the note's pictures
+    // (features/resources.ts PICTURES_PARAM; committed under public/resource-media/). Appended after SB-G's storyboard=1,
+    // so the earlier order is kept. `pictures=` or `pictures=0` in the URL still turns it off. Was: in no profile (R2,
+    // "internal testing only"; OD13 left it to the owner).
+    ["pictures", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
@@ -141,6 +148,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // Was: neither in wildfire's profile. Still not in the Lab's.
     ["notebook", "1"],
     ["storyboard", "1"],
+    // Plan 019, unit AM1 (as in flood's profile above; docs/completion/019-AM1.md): the resource pictures. Appended after
+    // SB-I's entries, so their order is kept. Was: in no profile. Not in the Lab's or Evolution Readiness's profile
+    // (neither table names a picture).
+    ["pictures", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
