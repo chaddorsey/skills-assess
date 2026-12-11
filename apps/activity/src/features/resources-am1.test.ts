@@ -170,12 +170,13 @@ describe("AM1: each \"About this model\" note has a picture of the model", () =>
 });
 
 describe("AM1: a card's view is marked a card and keeps its layout", () => {
-  it("wildfire a2p3, pictures=1: the fire-triangle card's view is data-kind card, its picture after its words, with a tray thumbnail", async () => {
+  it("wildfire a2p3, pictures=1: the fire-triangle card's view is data-kind card, its picture after its words; no tray thumbnail", async () => {
     const m = mountWildfire("a2p3", "?resources=1&pictures=1");
     m.run();
     await m.h.idle();
     const item = app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement;
-    expect(item.querySelector("img")).not.toBeNull();
+    // Named edit (plan 019, the owner's answer on AM2, 2026-12-11: no thumbnail in the tray; a tray item is its words only).
+    expect(item.querySelector("img")).toBeNull();
     item.click();
     const view = app.querySelector<HTMLDialogElement>('[data-testid="resource-view"]')!;
     expect(view.dataset.kind).toBe("card");

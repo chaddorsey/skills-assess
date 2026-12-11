@@ -151,11 +151,12 @@ describe("AM2: a picture for flood's risk-word card (the owner: \"find a picture
     expect(FLOOD_CONTEXT_WORDS.find((r) => r.id === "W-CX-risk-word-alt")).toMatchObject({ status: "draft", text: RISK_ALT });
   });
 
-  it("pictures=1 without drafts=1: the card's view shows the picture after its words, alt=\"\" (a draft is not shown); a tray thumbnail", async () => {
+  it("pictures=1 without drafts=1: the card's view shows the picture after its words, alt=\"\" (a draft is not shown); no tray thumbnail", async () => {
     await floodRisk("?resources=1&pictures=1");
     const item = app.querySelector('[data-card="risk-word"]') as HTMLButtonElement;
     expect(item.textContent).toBe("Risk. Homes beside a river, with a storm coming.");
-    expect(item.querySelector("img")!.getAttribute("src")).toBe(`${RESOURCE_MEDIA_BASE}flood/model-risk-storm.jpg`);
+    // Named edit (plan 019, the owner's answer on AM2, 2026-12-11: no thumbnail in the tray; a tray item is its words only).
+    expect(item.querySelector("img")).toBeNull();
     item.click();
     const view = app.querySelector<HTMLDialogElement>('[data-testid="resource-view"]')!;
     expect(view.dataset.kind).toBe("card");

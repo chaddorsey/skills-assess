@@ -118,13 +118,16 @@ test("wildfire A2P3, resources=1 without drafts=1: the note, and exactly the app
   expect(errors).toEqual([]);
 });
 
-test("wildfire A2P3 with pictures=1 (internal testing): the card's thumbnail and its picture after the words, marked; words unchanged", async ({ page }) => {
+// Named edit (plan 019, the owner's answer on AM2, 2026-12-11: no thumbnail in the tray; a tray item is its words only).
+// Was: "the card's thumbnail and its picture after the words".
+test("wildfire A2P3 with pictures=1: the card's tray item is its words only, and its picture is after the words in the opened view, marked; words unchanged", async ({ page }) => {
   test.setTimeout(TEST_MS);
   mkdirSync(SCRATCH, { recursive: true });
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await bootWildfire(page, `${WILDFIRE}&pictures=1`);
   await poseNatural(page);
+  await expect(page.locator('[data-testid="resource-tray"] .tray-item img, [data-testid="resource-tray"] .tray-item video')).toHaveCount(0);
   await page.locator('[data-testid="resource-card"][data-card="fire-natural"]').click({ timeout: STEP_MS });
   const view = page.getByTestId("resource-view");
   await expect(view.locator("p")).toHaveText([NATURAL], { timeout: STEP_MS });
