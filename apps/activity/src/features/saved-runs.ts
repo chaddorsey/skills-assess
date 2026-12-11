@@ -100,12 +100,15 @@ import { itemView, setupsOf } from "../evidence/frames";
 import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
 import { draftsOn } from "./scaffold-words";
-import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
+import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayOpenOptions, type ReplayViewer } from "./replay";
 import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunDisplayState, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
 // Plan 020, unit RN1: the rich run card and the wide Runs tab's sort and filter (behind notebook=1, with their words).
 import { arrangeCards, createRichCards, itemsInClaims, peakKey, peakStep, PEAK_START, type ArrangeCard, type PeakState } from "./run-cards";
 import type { RunCardFaceFacts, RunCardLiveRead } from "../evidence/run-card-face";
+// Plan 025, unit SB-D: the "Add to storyboard" button (only with the option `addToStoryboard`; docs/completion/025-SBD.md).
+import { storyAddButton } from "../storyboard/add-button";
+import type { DrawerItem } from "../storyboard/types";
 
 export type { CardStatus, Graph };
 // Wildfire's card words and graph readers, in evidence/run-card.ts since RR1
@@ -340,6 +343,27 @@ export interface SavedRuns {
   // Plan 016, unit L6c: the model now in view, by its source id (null: the page's own). "Save this run" and "Save
   // this moment" offer its run.
   show(id: string | null): void;
+  // Plan 025, unit SB-D: what the storyboard's sources read of the shelf (storyboard/sources.ts). Reads only.
+  readonly story: ShelfStory;
+}
+
+// Plan 025, unit SB-D (docs/completion/025-SBD.md): the shelf's content store (pictures) and its replay, for the
+// storyboard. `replay` opens the item's replay exactly as its card's Replay button does; false when it cannot.
+export interface ShelfStory {
+  // SB-F: and `put`, for the pictures a replay takes at a moment (storyboard/moments.ts; never the record).
+  readonly content: Pick<ContentStore, "get" | "put">;
+  // Whether the item can be replayed here: on the shelf, saved reproducible, and its frame's source has a viewer.
+  canReplay(item: string): boolean;
+  // SB-F: `extras` go to the viewer's `open` ("Create a card from this moment"); the card's own Replay passes none.
+  replay(item: string, extras?: ReplayOpenOptions): boolean;
+}
+
+// The words of where an item or a statement was made ("Activity 5, page 5"), by the curriculum's pages; the page id
+// itself when the page names no source activity, "" for none. (Was the shelf's own closure; plan 025 SB-D shares it.)
+export function savedPageLabel(pages: { readonly list: readonly unknown[]; readonly retired?: Readonly<Record<string, string>> }, page: string | null): string {
+  const p = pages.list.find((x) => (x as { id?: unknown }).id === (pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+  if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
+  return page ?? "";
 }
 
 // Plan 016, unit L6c (6b.3 L6, "Amended ... after L6's bail-out"): one source per frame. The page's own simulation is
@@ -410,6 +434,9 @@ export interface MountSavedRunsOptions {
   // Plan 019, N1: the page's search, for the note's draft words (drafts=1).
   // Defaults to the merged parameters (defaults.ts pageSearch()).
   readonly search?: string;
+  // Plan 025, unit SB-D (SB-D7): with it, each card has an "Add to storyboard" button that calls it; without it (no
+  // storyboard=1) there is no button and the shelf is byte-identical.
+  readonly addToStoryboard?: (item: DrawerItem) => void;
 }
 
 // The page's simulation parameters as the frame was given them: its `src`
@@ -600,11 +627,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   root.append(heading, saveRow, status, empty, list);
   host.append(root);
 
-  const pageLabel = (page: string | null): string => {
-    const p = ctx.sim.pages.list.find((x) => x.id === (ctx.sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
-    if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
-    return page ?? "";
-  };
+  const pageLabel = (page: string | null): string => savedPageLabel(ctx.sim.pages, page);
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const liveStartedSeq = (s: Source | null = own): number | null => (s && (s.phase.current.phase === "running" || s.phase.current.phase === "paused") ? s.phase.current.startedSeq : null);
   // L6c: an item's card reads "still running" by its own frame's source.
@@ -738,6 +761,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     details.append(summary, body);
     if (rich && face) rich.bind(details, saved.item, face.facts);
     li.append(details);
+    // Plan 025, unit SB-D: "Add to storyboard", only with the option.
+    if (o.addToStoryboard) {
+      li.dataset.storyAdd = "true";
+      li.append(storyAddButton({ kind: "run", ref: saved.item }, o.addToStoryboard));
+    }
     return li;
   };
 
@@ -1316,7 +1344,25 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     later();
     return true;
   };
+  // Plan 025, unit SB-D: the storyboard's read of the shelf; `replay` is the card's Replay button's own path.
+  const shelfItem = (item: string): SavedEntry | null => shelf(record.entries()).find((s) => s.item === item) ?? null;
+  const story: ShelfStory = {
+    content,
+    canReplay(item) {
+      const saved = shelfItem(item);
+      return saved !== null && saved.reproducible && (sourceOfItem(saved)?.viewer ?? null) !== null;
+    },
+    replay(item, extras) {
+      const saved = shelfItem(item);
+      const v = saved ? (sourceOfItem(saved)?.viewer ?? null) : null;
+      if (!saved || !v || !saved.reproducible) return false;
+      const model = cardModel(record.entries(), saved, cache.get(item)?.state ?? null, cardContext(saved));
+      void (extras ? v.open(saved, model.title, extras) : v.open(saved, model.title)).then(() => later());
+      return true;
+    },
+  };
   const feature: SavedRuns = {
+    story,
     addSource,
     show(id) {
       shownId = id;

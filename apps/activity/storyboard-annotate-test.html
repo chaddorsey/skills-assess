@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storyboard annotator test</title>
+  <!-- Plan 025, unit SB-C: a static test page for the drawing overlay. Served by the dev server only; not a build input. -->
+  <style>
+    @font-face { font-family: "Notebook Hand"; src: url("/fonts/patrick-hand/PatrickHand-Regular.ttf") format("truetype"); }
+    :root { --nb-hand: "Notebook Hand", "Patrick Hand", "Comic Sans MS", cursive; }
+    body {
+      margin: 0; padding: 28px 32px 48px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #2b2b2b;
+      background-color: #fbf8f1;
+      background-image:
+        linear-gradient(rgba(86, 134, 189, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(86, 134, 189, 0.16) 1px, transparent 1px),
+        linear-gradient(rgba(86, 134, 189, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(86, 134, 189, 0.07) 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+    }
+    h1 { font: 600 18px/1.2 system-ui, sans-serif; margin: 0 0 18px; }
+    .card { display: inline-flex; gap: 112px; padding: 16px 112px 16px 16px; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(40, 32, 16, 0.12); }
+    .slot { position: relative; width: 400px; aspect-ratio: 4 / 3; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px #e4dfd4; }
+    .slot.small { width: 200px; }
+    .pencil { position: absolute; top: 6px; right: 6px; z-index: 4; width: 30px; height: 30px; border-radius: 8px; border: 0; cursor: pointer;
+      background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); display: inline-flex; align-items: center; justify-content: center; }
+    .pencil svg { width: 18px; height: 18px; fill: none; stroke: #3a3f47; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .slot.editing .pencil { display: none; }
+    .smalls { margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; }
+    .smalls p { margin: 0 0 6px; color: #6b6458; }
+    pre { margin-top: 20px; font-size: 11px; color: #6b6458; max-width: 1000px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Storyboard annotator: two view slots, then the same shapes smaller</h1>
+  <div class="card">
+    <div class="slot" id="slot-graph"></div>
+    <div class="slot" id="slot-picture"></div>
+  </div>
+  <div class="smalls">
+    <div><p>Small copy (graph)</p><div class="slot small" id="small-graph"></div></div>
+    <div><p>Small copy (picture)</p><div class="slot small" id="small-picture"></div></div>
+  </div>
+  <pre id="out"></pre>
+  <script type="module" src="/src/storyboard/annotate-test-page.ts"></script>
+</body>
+</html>
