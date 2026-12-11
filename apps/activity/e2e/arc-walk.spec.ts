@@ -105,6 +105,14 @@ async function agreeOnCard(page: Page): Promise<string> {
     const values = await picker.locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).filter((v) => v !== ""));
     await picker.selectOption(values.at(-1)!, { timeout: STEP_MS });
     await card.getByTestId("statement-use-run").click({ timeout: STEP_MS });
+    // BR4 (named edit; br4a: R-adapt was raised after run 4's answer but REFUSED, because the card's "Test this" is
+    // hidden while its "Why?" box is open, features/statement.ts syncTest): the student skips "Why?", as a student moving
+    // on would, so the card is back to its answered state with "Test this" shown when the point falls due.
+    const skip = card.getByTestId("statement-why-skip");
+    if (await skip.isVisible().catch(() => false)) {
+      await skip.click({ timeout: STEP_MS });
+      return `agreed ${id}, cited run ${values.at(-1)}, skipped Why?`;
+    }
     return `agreed ${id}, cited run ${values.at(-1)}`;
   }
   return `agreed ${id}, no picker`;
