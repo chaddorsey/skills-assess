@@ -5,6 +5,8 @@
 // engine. jsdom plays no video: the clip's element and attributes are checked,
 // not its playback.
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   EVO_OPENING,
   FLOOD_OPENING,
@@ -153,18 +155,22 @@ describe("the owner's wording, fixed", () => {
     expect(OPENING_WORDS.startExploring).toBe("Start Exploring");
   });
 
-  // Plan 028, unit OP: the Evolution Readiness opening's words are the owner's, approved 2026-12-10
-  // (docs/completion/028-OWNER-ANSWERS-2026-12-10.md, rows D-opening-captions, D-opening-know, D-opening-wonder).
-  it("the Evolution Readiness captions and questions are the owner's words exactly (approved 2026-12-10)", () => {
+  // Plan 028, unit OP: the Evolution Readiness opening's captions are the owner's, approved 2026-12-10
+  // (docs/completion/028-OWNER-ANSWERS-2026-12-10.md, row D-opening-captions). Plan 028, unit SQ (named edit; was the
+  // owner's know/wonder questions, rows D-opening-know and D-opening-wonder): the questions are the real unit's three
+  // discovery questions, verbatim (opening-real.json OP-E-wonder-1 … 3), the second and third sharing the wonder slot.
+  it("the Evolution Readiness captions are the owner's words; the questions are the real unit's three, verbatim", () => {
     expect(EVO_OPENING.clip.captions).toEqual([
       "Plants and animals live almost everywhere on Earth.",
       "Some do well in one place and poorly in another.",
       "You may have noticed this where you live.",
     ]);
     expect(EVO_OPENING.questions.map((x) => [x.id, x.text])).toEqual([
-      ["know", "What do you know about how plants and animals survive in the places they live?"],
-      ["wonder", "What are some things you wonder about or would like to know about how living things survive when a place changes?"],
+      ["know", "Where did all life come from?"],
+      ["wonder", "Why have some plants and animals died while others survived? Why are there so many different forms of life?"],
     ]);
+    const real = JSON.parse(readFileSync(join(__dirname, "../../../../docs/pedagogy/review/evo-real-2026-12-10/opening-real.json"), "utf8")) as { wonder: { text: string }[] };
+    expect(EVO_OPENING.questions.map((x) => x.text).join(" ")).toBe(real.wonder.map((w) => w.text).join(" "));
     expect(EVO_OPENING).toMatchObject({ id: "evo-opening", sim: "evolution-readiness", page: "a1p3", clip: { src: "/opening/evo-opening.mp4", poster: "/opening/evo-opening.jpg" } });
   });
 
@@ -187,6 +193,16 @@ describe("the owner's wording, fixed", () => {
       ["Bumblebee on flowers", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
     ]);
     for (const c of EVO_OPENING.credits) expect(c.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  });
+
+  // Plan 028, unit SQ (was: every opening printed the DoD line): the DoD line only where the clip holds DoD footage.
+  it("the DoD credits line shows only for an opening whose clip holds DoD footage (wildfire, flood; not evo)", () => {
+    expect(Object.values(OPENINGS).map((c) => [c.id, c.dodFootage])).toEqual([["wildfire-opening", true], ["flood-opening", true], ["evo-opening", false]]);
+    for (const [sim, pageId, dod] of [["wildfire-model", "a2p3", true], ["flooding-model", FLOOD_OPENING.page, true], ["evolution-readiness", "a1p3", false]] as const) {
+      page(sim, pageId, "?opening=modal").opening!.attach();
+      const ps = [...q("opening-credits")!.querySelectorAll(":scope > p")].map((p) => p.textContent);
+      expect([sim, ps]).toEqual([sim, dod ? [OPENING_WORDS.creditsChanged, OPENING_WORDS.creditsDod] : [OPENING_WORDS.creditsChanged]]);
+    }
   });
 
   it("no opening string holds a word design rule 4 forbids", () => {

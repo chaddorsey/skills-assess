@@ -42,6 +42,8 @@ test("evo a1p3, opening=modal: the clip plays with its captions, then the questi
   const credits = page.getByTestId("opening-credits");
   await credits.locator("summary").click();
   await expect(credits.locator("li")).toHaveCount(4);
+  // Plan 028 SQ: evo's clip holds no DoD footage (contracts EVO_OPENING.dodFootage false), so no DoD line.
+  await expect(credits).not.toContainText("Department of Defense");
   console.log(`MEDIA credits text: ${JSON.stringify(await credits.innerText())}`);
   console.log(`MEDIA credits links: ${JSON.stringify(await credits.locator("a").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href")])))}`);
   await credits.scrollIntoViewIfNeeded();

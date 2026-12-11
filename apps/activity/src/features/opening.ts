@@ -278,7 +278,9 @@ export function buildOpening(
     li.append(".");
     list.appendChild(li);
   }
-  credits.append(list, el("p", {}, OPENING_WORDS.creditsChanged), el("p", {}, OPENING_WORDS.creditsDod));
+  credits.append(list, el("p", {}, OPENING_WORDS.creditsChanged));
+  // Plan 028, unit SQ (was: always): the DoD line only for an opening whose clip holds DoD footage (contracts dodFootage).
+  if (content.dodFootage === true) credits.appendChild(el("p", {}, OPENING_WORDS.creditsDod));
 
   if (steps) steps.adopt(questions);
   root.append(transcript, clip, steps ? steps.root : questions, start, credits);

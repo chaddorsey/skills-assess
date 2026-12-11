@@ -60,6 +60,10 @@ export interface OpeningContent {
     { readonly id: "wonder"; readonly text: string },
   ];
   readonly credits: readonly OpeningCredit[];
+  // Plan 028, unit SQ: whether the clip holds U.S. Department of Defense footage (DVIDS), so the credits carry
+  // OPENING_WORDS.creditsDod. Before this field every opening printed that line; wildfire's and flood's clips hold DoD
+  // footage (true, their credits unchanged); evo's holds none (false). Absent: no DoD line.
+  readonly dodFootage?: boolean;
 }
 
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
@@ -88,6 +92,8 @@ export const WILDFIRE_OPENING = {
     { id: "know", text: "What do you know about wildfires and what causes them?" },
     { id: "wonder", text: "What are some things you wonder about or would like to know about wildfires?" },
   ],
+  // Plan 028 SQ: DVIDS footage (U.S. National Guard and others; the credits below), so the DoD line is printed.
+  dodFootage: true,
   credits: [
     {
       title: "Perry Fire Video",
@@ -140,6 +146,8 @@ export const FLOOD_OPENING = {
     { id: "know", text: "What do you know about floods and what causes them?" },
     { id: "wonder", text: "What are some things you wonder about or would like to know about floods?" },
   ],
+  // Plan 028 SQ: DVIDS footage (U.S. National Guard and others; the credits below), so the DoD line is printed.
+  dodFootage: true,
   credits: [
     {
       title: "Bright Angel Flash Flood",
@@ -195,10 +203,22 @@ export const EVO_OPENING = {
       "You may have noticed this where you live.",
     ],
   },
+  // Plan 028, unit SQ (the owner: "The documents and curriculum from the Concord site take precedence"; plan 028 section
+  // 8; was the owner's two questions "What do you know about how plants and animals survive in the places they live?"
+  // and "What are some things you wonder about or would like to know about how living things survive when a place
+  // changes?"): the real unit's three discovery questions, verbatim (docs/pedagogy/review/evo-real-2026-12-10/
+  // opening-real.json, OP-E-wonder-1 … 3; source docs/inputs/teacher/evolution-readiness/gdoc-1JnWkpauNpASAgkTURbr5TKnSHSu8uZQMuNlJauLUHdc.txt,
+  // lesson plan "Evolution: Life on Earth Story", step 3). The shared type holds exactly two slots, know and wonder (a
+  // third would change the contract; "connect" is a flood stance, flood-triggers.ts), so the first question takes the
+  // first slot and the other two, adjacent bullets of the same list, share the second, joined by a space; no word added.
+  // The slot ids stay "know" and "wonder" (record ids): the first slot's question is a wonder question too
+  // (docs/completion/028-SQ.md, part 3).
   questions: [
-    { id: "know", text: "What do you know about how plants and animals survive in the places they live?" },
-    { id: "wonder", text: "What are some things you wonder about or would like to know about how living things survive when a place changes?" },
+    { id: "know", text: "Where did all life come from?" },
+    { id: "wonder", text: "Why have some plants and animals died while others survived? Why are there so many different forms of life?" },
   ],
+  // Plan 028 SQ: no DoD footage (the four credits below: NPS, public domain, NPS, CC0), so no DoD line.
+  dodFootage: false,
   credits: [
     {
       title: "Grand Canyon National Park: B-roll Video - Cactus Flowers & Pollinators",
