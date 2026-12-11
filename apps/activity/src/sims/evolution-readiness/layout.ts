@@ -95,12 +95,16 @@ export const ER_ANCHORS_BY_MODEL: { readonly [M in ErIncarnationId]: readonly st
   Object.entries(own).map(([m, ids]) => [m, [...TOOLBAR, ...ER_TOOLBAR_BY_MODEL[m as ErIncarnationId], ...ids]]),
 ) as unknown as { readonly [M in ErIncarnationId]: readonly string[] };
 
-export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true } = {
+export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string } = {
   barControls: [],
   panel: null,
   anchorsByModel: ER_ANCHORS_BY_MODEL,
   // Plan 022, unit ER4.
   reachControls: true,
+  // Plan 028, unit FX (the owner's D-dock-overlap = yes, 2026-12-10): the shell's frame (shell/shell.css `.er-frame`,
+  // centred in the slot by shell.js fitFrame). The claim dock keeps off it (features/claim-dock.ts `dockPlacement`):
+  // it covered the page-title strip and the top box's sun marker (docs/completion/028-BR.md).
+  dockContent: ".er-frame",
 };
 
 export interface ErSurface {
