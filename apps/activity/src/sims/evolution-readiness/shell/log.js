@@ -626,7 +626,14 @@
       seed: shell.seed,
       getTick: function () { return win.hazbotRun && typeof win.hazbotRun.current === "function" ? win.hazbotRun.current().tick : 0; },
       // Plan 025 (BG3), unit RP8: the state reading at a start, a stop and (taken on entry to the library's reset) a reset.
-      getState: function () { return win.hazbotRun && typeof win.hazbotRun.modelState === "function" ? win.hazbotRun.modelState() : null; },
+      getState: function () {
+        if (!(win.hazbotRun && typeof win.hazbotRun.modelState === "function")) return null;
+        var st = win.hazbotRun.modelState();
+        // Per-box places (run.js `places()`), beside the state; modelState() itself is unchanged (its digests are pinned).
+        var pl = st && typeof win.hazbotRun.places === "function" ? win.hazbotRun.places() : null;
+        if (pl) { var copy = {}; for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) copy[k] = st[k]; copy.places = pl; return copy; }
+        return st;
+      },
       // Plan 028, unit SB: the graph history (below), when the page has the state hook's step listeners.
       getGraph: history ? history.read : undefined,
       post: function (action, data) { endpoint.post("log", { action: action, data: data }); }
