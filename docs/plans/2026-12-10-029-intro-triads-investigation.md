@@ -952,3 +952,30 @@ thinking box; for evo, the words box with approved starters (er-028).
 5. **Wildfire's short sequence.** With three ordered pages, wildfire would barely reach Stage 2. Extend wildfire's page
    order, or compress its stages to one page each? *Recommend one page each* (intro a2p3, adapt a2p4, author a2p5) until
    the order grows.
+
+---
+
+# Owner rounds after Part C (merged 2026-12-11 from the main checkout's untracked copy of this file; nothing lost from either copy)
+
+## Round 2 built; round 3 questions with the owner (2026-12-11 about 00:15 EST)
+
+Round 2 is on branch `intro-triads` (worktree `/Users/chaddorsey/.hazbot-worktrees/intro-triads`, head `f5d53a1c`;
+note `docs/completion/029-R2.md` there, which also holds Part C of this plan in that branch's copy of this file:
+when the two copies differ, merge them, losing neither). Outcome: with the statements approved today no achievable
+intro triad exists on flood's first two model pages (a1p7, a2p1: no gauges; the page's prescribed run is a long
+storm; two near statements are only counted by the reader after a short storm). IF-1, IF-2 and IF-3 are withdrawn;
+flood's list is empty, so `intro=1` is refused on flood. Scope is the first two model pages
+(`INTRO_SCOPE_MODEL_PAGES = 2`); achievability is rule IT13; the over-budget exemption is in.
+The owner's questions are on https://claude.ai/artifact/BCPP7KoGZTXgpkPnUvr1P3 (slug
+`52925c68-6dff-4fb1-93b4-a72845ae4016`, collection `answers`; rows in
+`docs/pedagogy/review/intro-triads-round-3-2026-12-11/extra-sections.json`): R2-Q1…Q4, C-stages, C-adapt, C-point,
+C-author-trigger, C-wildfire, R3-IF-3. Nothing further is built on plan 029 until they are answered.
+
+## Owner's answers to R2-Q1…Q4 (2026-12-11 about 00:20 EST, in chat)
+
+Verbatim: *"1-3 yes; 4 later."* So: **R2-Q1 lift** the short-storm condition on ST-F-009 and ST-F-032 (the ordinary
+statement cards read the same condition, as the owner was told) and propose the row ST-F-002 / ST-F-009 / ST-F-032
+for flood's first page; **R2-Q2 commission** two new true statements for flood's first page, one seen on the map and
+one on the graph (drafts for the owner; nothing approved by the build); **R2-Q3 yes**: after a run that flooded
+nothing, the runs nudge points at the setting the page prescribes; **R2-Q4 later**: the Lab's pages count as later
+pages of the flood sequence, so no intro triads there. The arc questions (C-*) and R3-IF-3 are not answered yet.
