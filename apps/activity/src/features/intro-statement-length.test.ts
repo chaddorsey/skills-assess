@@ -33,10 +33,13 @@ const uncapturedPairs = (t: string): string[] => {
 // Characters the committed metrics never captured (no width at any size): the fit cannot be computed in jsdom at all.
 // ST-FI-001 begins with "E", which no measured statement or sign wording has; the next HAZBOT_WRITE_SIGN_METRICS run (a
 // browser run, owed) must capture it. Its 59 characters are fewer than ST-F-002's sign wording (68), which fits.
-const UNMEASURABLE: Record<string, string[]> = { "ST-FI-001": ["E"] };
+// Plan 029 BR (named edit; was { "ST-FI-001": ["E"] }): the browser capture (family-pages-long.spec.ts with
+// HAZBOT_WRITE_SIGN_METRICS=1, queue run br1, 2026-12-11) now takes the intro-only statements, so "E" and their pairs are
+// captured; every intro-only statement is measured, and none is pinned as unmeasurable.
+const UNMEASURABLE: Record<string, string[]> = {};
 
 describe("plan 029 R4: the intro-only statements fit the family's signs (stagger)", () => {
-  it("the characters the committed metrics did not capture are pinned (only ST-FI-001's capital E)", () => {
+  it("the characters the committed metrics did not capture are pinned (none since the BR capture; was ST-FI-001's capital E)", () => {
     const got = Object.fromEntries(INTRO_STATEMENTS.flatMap((s) => {
       const miss = [...new Set([...s.words].filter((c) => !capturedChar(c)))];
       return miss.length ? [[s.id, miss]] : [];
