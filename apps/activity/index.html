@@ -1276,6 +1276,26 @@
         color: #8a8178;
         cursor: default;
       }
+      /* Plan 025 SB-E: "Create a card from this moment" (only in a replay started from the storyboard). */
+      .replay-viewer-moment {
+        grid-column: 1 / -1;
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border: 1px solid #c48a16;
+        border-radius: 999px;
+        background: #fff8e3;
+        color: #2f2a24;
+        font: 600 13px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .replay-viewer-moment::before { content: "+"; font-weight: 700; color: #c48a16; }
+      .replay-viewer-moment:hover:not(:disabled) { background: #ffefc2; }
+      .replay-viewer-moment:focus-visible { outline: 3px solid rgba(196, 138, 22, 0.45); outline-offset: 2px; }
+      .replay-viewer-moment:disabled { opacity: 0.55; cursor: progress; }
+      .replay-viewer-moment[hidden] { display: none; }
       .replay-viewer-scrubber {
         width: 100%;
         accent-color: #2f2a24;
