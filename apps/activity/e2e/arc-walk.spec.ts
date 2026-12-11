@@ -116,13 +116,21 @@ test("arc page 3 (a2p6, stage 2): an answered statement shown again and re-answe
   // statements compare starting water levels (src/features/arc-a2p6-reach.test.ts), so the runs alternate Low and High
   // water. At most five runs (a fixed count): after each, answer the card on screen, until the point comes (jsdom: the
   // card after run 2, the point after run 4's answer).
-  const waters = ["Low", "High", "Low", "High", "Low"];
+  // BR3 (named edit; the gate found by e2e/br3-a2p6-gates.spec.ts, docs/completion/030-BR3.md): a card is due only after
+  // the quiet interval, 20 s after the student's last act (D4 quietMs; the run's end counts as one). BR2's walk waited
+  // 12 s and then pressed Restart, so every card stayed pending. Now, after each run, it waits up to 35 s for the card,
+  // answers it, and after run 4 (jsdom: the point follows run 4's answer) waits up to 30 s (the answer is an act too) for the point at "Test this".
+  const waters = ["Low", "High", "Low", "High"];
+  const agreeShown = async () => {
+    const agree = page.getByTestId("statement-card").getByTestId("statement-agree");
+    return (await agree.isVisible().catch(() => false)) && (await agree.isEnabled().catch(() => false));
+  };
   for (let k = 0; k < waters.length; k++) {
     if ((await pointsSince(page, enter)).includes("page:test-this")) break;
     await runToEnd(page, sim, "Heavy", "Long", waters[k]);
-    await page.waitForTimeout(6_000);
+    await expect.poll(agreeShown, { timeout: 35_000, intervals: [1000] }).toBe(true).catch(() => undefined);
     note(`run ${k + 1}: answer`, await agreeOnCard(page));
-    await page.waitForTimeout(6_000);
+    if (k >= 3) await expect.poll(async () => pointsSince(page, enter), { timeout: 30_000, intervals: [1000] }).toContain("page:test-this").catch(() => undefined);
     note(`run ${k + 1}: decisions`, (await decisions(page)).filter((d) => /^R-(card|revisit|adapt|triad|intro)/.test(d)));
     note(`run ${k + 1}: points`, await pointsSince(page, enter));
   }
