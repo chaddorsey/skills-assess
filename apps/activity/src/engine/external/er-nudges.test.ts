@@ -91,6 +91,9 @@ function world(page: string, rows: readonly ErSituationRow[], opts: ErReaderOpti
     delivered: () => src.decisions().filter((d) => d.outcome === "delivered").map((d) => [d.row, d.claim]),
     says: () => sent.flatMap((s) => (s.action.type === "say" ? [(s.action as { text: string }).text] : [])),
     points: () => sent.flatMap((s) => (s.action.type === "pointAt" ? [(s.action as { target: { id: string } }).target.id] : [])),
+    // Plan 028 FIN: the anchors rung (pulse) and the number of clearPulse sent.
+    pulses: () => sent.flatMap((s) => (s.action.type === "pulse" ? [(s.action as { anchor: string }).anchor] : [])),
+    clears: () => sent.filter((s) => s.action.type === "clearPulse").length,
   };
 }
 
@@ -131,8 +134,12 @@ describe("R-er-first-run (P0): a first act with no run on the page", () => {
     expect(w.delivered()).toEqual([["R-er-first-run", null]]);
     expect(w.points()).toEqual(["play"]);
     expect(w.says()).toEqual([words("W17-first-run")]);
-    expect(w.sent.map((s) => s.action.type)).toEqual(["lookAt", "pointAt", "say", "goHome"]);
-    expect(w.sent[3]!.at - w.sent[0]!.at).toBe(ER_NUDGE_HOLD_MS);
+    // Plan 028 FIN: the point rings Play (pulse) right after it; the ring is cleared with goHome after the hold.
+    expect(w.sent.map((s) => s.action.type)).toEqual(["lookAt", "pointAt", "pulse", "say", "clearPulse", "goHome"]);
+    expect((w.sent[2]!.action as { anchor: string }).anchor).toBe("play");
+    expect(w.sent[2]!.at).toBe(w.sent[1]!.at);
+    expect(w.sent[4]!.at - w.sent[0]!.at).toBe(ER_NUDGE_HOLD_MS);
+    expect(w.sent[5]!.at - w.sent[0]!.at).toBe(ER_NUDGE_HOLD_MS);
   });
   it("dropped when the student starts the model first; never raised when the page already had a run", () => {
     const w = world("a1p3", NUDGES);
@@ -165,6 +172,7 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     w.quiet();
     expect(w.delivered()).toEqual([["R-er-control", null]]);
     expect(w.points()).toEqual(["mountains3"]);
+    expect(w.pulses()).toEqual(["mountains3"]); // plan 028 FIN: the point rings its control
     expect(w.says()).toEqual([words("W17-control-mountains")]);
   });
   it("a4p3: not raised when the student changed the height first; held stale when changed after the close", () => {
@@ -189,6 +197,7 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     w.pause(plants(1));
     w.quiet();
     expect(w.points()).toEqual(["remove-hawks"]);
+    expect(w.pulses()).toEqual(["remove-hawks"]); // plan 028 FIN: the point rings its control
     expect(w.says()).toEqual([words("W17-control-remove")]);
     const v = world("a10p5", NUDGES);
     v.ev("OrganismsRemoved", { species: "hawks" });
@@ -207,6 +216,7 @@ describe("R-er-control (S1): a run closed and the page's control never changed",
     w.quiet();
     expect(w.decisions().filter((d) => d.row === "R-er-control")).toHaveLength(1);
     expect(w.points()).toEqual(["build-button"]);
+    expect(w.pulses()).toEqual(["build-button"]); // plan 028 FIN: the point rings its control
   });
   it("a page with no such control (a1p3) raises none", () => {
     const w = world("a1p3", NUDGES);
@@ -225,6 +235,7 @@ describe("R-er-display (S4): a run whose counts changed, the page's graph never 
     w.quiet();
     expect(w.delivered()).toEqual([["R-er-display", null]]);
     expect(w.points()).toEqual(["make-graph"]);
+    expect(w.pulses()).toEqual(["make-graph"]); // plan 028 FIN: the point rings its control
     expect(w.says()).toEqual([words("W17-display")]);
   });
   it("not raised when the counts did not change, when the graph was opened first, or on a page with no graph button", () => {
@@ -268,6 +279,7 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     w.quiet();
     expect(w.delivered()).toEqual([["R-er-suggest", "ST-E-035"]]);
     expect(w.points()).toEqual(["play"]);
+    expect([w.pulses(), w.clears()]).toEqual([["play"], 1]); // plan 028 FIN: the point rings Play
     expect(w.says()).toEqual([words("W17-suggest")]);
   });
   it("revisit: answered ST-E-035, then a run that showed it: the question, then the statement in a second bubble", () => {
@@ -279,6 +291,7 @@ describe("R-er-suggest (S2) and R-er-revisit (S9b): the student's answer, and wh
     w.quiet();
     expect(w.delivered()).toEqual([["R-er-revisit", "ST-E-035"]]);
     expect(w.points()).toEqual([]);
+    expect([w.pulses(), w.clears()]).toEqual([[], 0]); // plan 028 FIN: no point, no ring
     expect(w.says()).toEqual([words("W17-revisit"), `\u201c${TEXT_OF.get("ST-E-035")!}\u201d [draft]`]);
     const at = (type: string) => w.sent.filter((x) => x.action.type === type).map((x) => x.at);
     expect(at("say")[1]! - at("say")[0]!).toBe(ER_REVISIT_STATEMENT_MS);

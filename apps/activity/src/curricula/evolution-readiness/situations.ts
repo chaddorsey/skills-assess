@@ -163,7 +163,8 @@ export const ER_NUDGE_MOVE: MoveEntry = {
   who: "hazbot",
   what: "Hazbot looks and points at one control of the page (Play, a page control, a graph button), or at nothing, and says the row's draft words when the page may show them (drafts=1); then goes home.",
   tier: "indicate",
-  actions: ["lookAt", "pointAt", "say", "goHome"],
+  // Plan 028 FIN: a point also rings the control (pulse), cleared at the end of the hold (clearPulse).
+  actions: ["lookAt", "pointAt", "pulse", "say", "clearPulse", "goHome"],
   rung: null,
   channels: ["rule"],
   trigger: "The Evolution Readiness situations rows R-er-revisit, R-er-suggest, R-er-display, R-er-control, R-er-first-run and R-er-question (curricula/evolution-readiness/situations.ts ER_SITUATION_ROWS; engine/external/er-situations-reader.ts).",

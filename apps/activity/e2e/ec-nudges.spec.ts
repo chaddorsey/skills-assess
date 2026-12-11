@@ -2,8 +2,11 @@
 // card (curricula/evolution-readiness/situations.ts ER_SITUATION_ROWS; engine/external/er-situations-reader.ts), each
 // raised by real presses in the live page and delivered by the common source: Hazbot looks and points at the row's
 // control and says the row's DRAFT words (W17-*, marked "[draft]"; every URL carries drafts=1, since the rows and their
-// words are PROPOSED). The switches are the statement card's (as ec-statements.spec.ts: claims, statements, facts,
-// tiers, situations), so the card and the nudges share each run's budget as they will.
+// words are PROPOSED). The switches are the statement card's (as ec-statements.spec.ts: claims, statements, tiers,
+// situations), so the card and the nudges share each run's budget as they will. Plan 028 FIN: `facts=1` dropped from
+// the address (it is refused on evo, "has a facts member that is not of flood's record-fold shape", and did nothing;
+// docs/completion/028-FIN.md). Each pointing nudge also rings its control: a `.pulse-ring` encloses the pointed-at
+// control within 4 px (as er-actions.spec.ts asserts for a dispatched pulse).
 //
 //  1. a1p3: a seed planted and nothing else: R-er-first-run points at Play and says W17-first-run.
 //  2. a4p3: Play, Pause, with the mountains never changed: R-er-control points at mountains3 and says
@@ -25,7 +28,7 @@ const FRAME_PATH = "/sim/evolution-readiness/index.html";
 const LOAD_MS = 180_000;
 const NUDGE_MS = 90_000;
 const SHOTS = new URL("../../../docs/completion/028-SI-shots/", import.meta.url);
-const ADDRESS = (page: string, extra = "") => `/?sim=evolution-readiness&page=${page}&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1${extra}`;
+const ADDRESS = (page: string, extra = "") => `/?sim=evolution-readiness&page=${page}&claims=1&statements=1&tiers=1&situations=1&drafts=1${extra}`;
 const WORDS = (id: string): string => `${EVO_SCAFFOLD_WORDS.find((r) => r.id === id)!.text} [draft]`;
 const STATEMENT = (id: string): string => EVO_PROPOSED_STATEMENTS.find((s) => s.id === id)!.words;
 const T0 = Date.now();
@@ -134,6 +137,29 @@ async function answerCard(page: Page, claim: string): Promise<void> {
   step(`answered ${claim}`);
 }
 
+// Plan 028 FIN: a pulse ring (features/ring.ts places its box inline) encloses the pointed-at control within
+// RING_TOLERANCE px on every side, as er-actions.spec.ts reads it. Polled: the ring is placed when the nudge's
+// actions are dispatched and cleared ER_NUDGE_HOLD_MS (10 s) later.
+const RING_TOLERANCE = 4;
+async function ringed(page: Page, anchor: string): Promise<void> {
+  const found = await page.evaluate((a) => (window as any).__hazbot.bridge.anchorRect(a), anchor);
+  expect(found.found, `${anchor}: the bridge finds it`).toBe(true);
+  const t = found.rect as { x: number; y: number; width: number; height: number };
+  const sides = async () => {
+    const rings = await page.locator(".pulse-ring").evaluateAll((els) =>
+      els.filter((el) => el.isConnected).map((el) => {
+        const s = (el as HTMLElement).style;
+        return { x: parseFloat(s.left), y: parseFloat(s.top), width: parseFloat(s.width), height: parseFloat(s.height) };
+      }),
+    );
+    return rings.map((r) => [t.x - r.x, t.y - r.y, r.x + r.width - (t.x + t.width), r.y + r.height - (t.y + t.height)]);
+  };
+  await expect
+    .poll(async () => (await sides()).some((g) => g.every((x) => x >= 0 && x <= RING_TOLERANCE + 0.01)), { timeout: 9_000, intervals: [200] })
+    .toBe(true);
+  console.log(`SI-RING ${anchor}`, JSON.stringify({ target: t, sides: await sides() }));
+}
+
 const shoot = (page: Page, name: string) => page.screenshot({ path: new URL(name, SHOTS).pathname });
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -152,6 +178,7 @@ test("a1p3: a seed and nothing else: Hazbot points at Play and says the first-ru
   await expect.poll(async () => (await events(page, "OrganismsAdded")).length, { timeout: 30_000 }).toBe(1);
   const d = await delivered(page, "R-er-first-run");
   expect(d.points).toEqual(["play"]);
+  await ringed(page, "play");
   await expect(speech(page)).toHaveText(WORDS("W17-first-run"), { timeout: 30_000 });
   await shoot(page, "first-run.png");
   expect(await events(page, "ModelStarted")).toEqual([]);
@@ -167,6 +194,7 @@ test("a4p3: a run with the mountains never changed: Hazbot points at a mountain 
   const stopped = await run(page, sim, frame, 40);
   const d = await delivered(page, "R-er-control");
   expect(d.points).toEqual(["mountains3"]);
+  await ringed(page, "mountains3");
   await expect(speech(page)).toHaveText(WORDS("W17-control-mountains"), { timeout: 30_000 });
   await shoot(page, "control.png");
   const ds = await decisions(page);
@@ -197,6 +225,7 @@ test("a1p4: seeds, a run whose counts changed, the graph never opened: Hazbot po
   expect(JSON.stringify(started.data.state.counts)).not.toBe(JSON.stringify(stopped.data.state.counts));
   const d = await delivered(page, "R-er-display");
   expect(d.points).toEqual(["make-graph"]);
+  await ringed(page, "make-graph");
   await expect(speech(page)).toHaveText(WORDS("W17-display"), { timeout: 30_000 });
   await shoot(page, "display.png");
   expect(errors).toEqual([]);
@@ -261,6 +290,7 @@ test("a4p2: both statements answered, then a run on the empty field that shows n
   await run(page, sim, frame, 10);
   const d = await delivered(page, "R-er-suggest");
   expect([d.claim, d.points]).toEqual(["ST-E-012", ["play"]]);
+  await ringed(page, "play");
   await expect(speech(page)).toHaveText(WORDS("W17-suggest"), { timeout: 30_000 });
   await shoot(page, "suggest.png");
   expect(await events(page, "OrganismsAdded")).toEqual([]);

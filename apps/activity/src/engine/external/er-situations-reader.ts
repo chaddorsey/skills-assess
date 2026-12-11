@@ -467,8 +467,11 @@ export function createErSituationsReader(rows: readonly ErSituationRow[], opts: 
       const anchor = c.points[0] ?? null;
       const target = anchor === null ? null : ({ kind: "anchor", id: anchor } as const);
       const text = wordsOf(id, c.page);
+      // Plan 028 FIN: a ring (`pulse`) on the pointed-at control after the point, so the cue is visible while Hazbot
+      // points from his home corner (as flood's `ringed()` does, there only under its ladder; evo has no ladder, so
+      // always). Cleared (clearPulse) with the goHome at the end of the hold.
       const now: Action[] = [
-        ...(target === null ? [] : ([{ type: "lookAt", target }, { type: "pointAt", target }] as Action[])),
+        ...(target === null ? [] : ([{ type: "lookAt", target }, { type: "pointAt", target }, { type: "pulse", anchor: target.id }] as Action[])),
         ...(text === null ? [] : ([{ type: "say", presenter: "hazbot", text }] as Action[])),
       ];
       if (now.length === 0) return { kind: "actions", pick: { claim: c.claim ?? "", move: c.move }, steps: [] };
@@ -478,7 +481,7 @@ export function createErSituationsReader(rows: readonly ErSituationRow[], opts: 
         id === "R-er-revisit" && text !== null && c.claim !== null
           ? [{ waitMs: ER_REVISIT_STATEMENT_MS, actions: [{ type: "say", presenter: "hazbot", text: `\u201c${STATEMENT_WORDS.get(c.claim) ?? c.claim}\u201d${text.endsWith(" [draft]") ? " [draft]" : ""}` } as Action] }]
           : [];
-      return { kind: "actions", pick: { claim: c.claim ?? "", move: c.move }, steps: [{ waitMs: 0, actions: now }, ...statement, { waitMs: ER_NUDGE_HOLD_MS, actions: [{ type: "goHome" } as Action] }] };
+      return { kind: "actions", pick: { claim: c.claim ?? "", move: c.move }, steps: [{ waitMs: 0, actions: now }, ...statement, { waitMs: ER_NUDGE_HOLD_MS, actions: [...(target === null ? [] : [{ type: "clearPulse" } as Action]), { type: "goHome" } as Action] }] };
     },
     check(entries, c) {
       if ((c.row as unknown as string) !== "R-er-card") return checkErNudge(entries, c);
