@@ -1,6 +1,13 @@
 # Wildfire's sentence starter in the claim-card box, and Hazbot reading it as "the frame" (plan 020, unit WF6, 2026-12-11)
 
-**PROPOSED, NOT APPROVED.** Nothing on this sheet is built or shown to a student. No word row was entered in any store,
+**APPROVED AND BUILT (2026-12-11).** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). Every best guess below (D-1..D-8) is approved as written, and unit WF7
+built it (`docs/completion/020-WF7.md`). The rows are in the store as `W-ST-W-*`, all approved. **Left out, offered
+nowhere (D-3 B):** "wind direction" (`W-ST-W-variable-wind-direction`) and "the fire's intensity"
+(`W-ST-W-outcome-intensity`): no row holds them, the adapter's starter lists omit them, and the generator's check refuses
+them. The text from here on is WF6's proposal as it was written, kept for its reasoning; its "not built" and "draft" are
+WF6's, before the approval.
+
+**Was: PROPOSED, NOT APPROVED.** Nothing on this sheet is built or shown to a student. No word row was entered in any store,
 no switch, profile, engine rule, fixture or test was changed for it. Each decision ends with a blank **Owner:** line.
 Until the owner answers, wildfire's card box has no starter and Hazbot reads a card exactly as
 `docs/completion/020-WF5.md` describes (row 5 asks after any fair run).
@@ -143,7 +150,7 @@ Proposed ids, under a prefix of wildfire's own (`W-ST-W-`, as the Lab's are `W-S
 `-direction-decrease`, `-direction-stay-the-same`), each naming its approved `W-ST-*` row as its source, exactly as the
 Lab's `W-ST-lab-*` copies were made.
 
-**Owner (the nine new words; one mark per row, or "all A" / "all B"):** ____
+**Owner (the nine new words; one mark per row, or "all A" / "all B"):** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). Read as: all A for the seven kept words ("drought", "wind speed", "terrain steepness", "vegetation", "the spark's position", "the fire's spread", "the area burned"), approved in the old box's form; "wind direction" and "the fire's intensity" left out (D-3 B). Entered by unit WF7.
 
 ## 4. Per page: which variables the starter offers
 
@@ -165,7 +172,7 @@ box behaved.
 - **C. Only the page's own variable.** Rejected: it hands the student the variable to test, and the starter is no longer
   their idea.
 
-**Owner (D-4):** ____
+**Owner (D-4):** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). A: the same list on a2p3, a2p4 and a2p5. Built by unit WF7.
 
 ## 5. How Hazbot would read a starter-made card as "the frame" (the next build's design, for approval; not built)
 
@@ -204,7 +211,7 @@ The two are the same words: flood's approved `W-ST-sentence` is "If I increase {
 
 **Best guess: A.**
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-1: A, the shared approved shape (copies W-ST-W-sentence etc.). Built by unit WF7.
 
 ### D-2. "because"
 
@@ -219,7 +226,7 @@ The two are the same words: flood's approved `W-ST-sentence` is "If I increase {
 plan 020), and a second text field changes the card for every simulation. The cost of A: a student who adds a reason by
 hand loses the frame for that card; Hazbot then reads it as free text (as today).
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-2: A, "because" stays free text. Built by unit WF7.
 
 ### D-3. The two choices with no order (wind direction, vegetation) and the outcome the model cannot show (intensity)
 
@@ -232,7 +239,7 @@ Any of these is a small change in the build (the wildfire adapter's starter list
 
 **Best guess: B.**
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-3: B, wind direction and the fire's intensity left out; vegetation kept. Built by unit WF7.
 
 ### D-4. Per page (section 4)
 
@@ -249,7 +256,7 @@ Any of these is a small change in the build (the wildfire adapter's starter list
 
 **Best guess: A.**
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-5: A, copies under W-ST-W-, each naming its approved W-ST-* row (`copyOf`). Built by unit WF7.
 
 ### D-6. Optional, or the box's default
 
@@ -258,7 +265,7 @@ Any of these is a small change in the build (the wildfire adapter's starter list
 
 **Best guess: A.** It is how the old box and flood's box both work, and the owner's design keeps free text first.
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-6: A, optional, under the text box, as on flood. Built by unit WF7.
 
 ### D-7. A free-text card with no starter
 
@@ -268,7 +275,7 @@ Any of these is a small change in the build (the wildfire adapter's starter list
 
 **Best guess: A.**
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-7: A, a free-text card leaves Hazbot as WF5 left it. Built by unit WF7.
 
 ### D-8. The switch
 
@@ -278,7 +285,7 @@ Any of these is a small change in the build (the wildfire adapter's starter list
 
 **Best guess: A**, with a test that every engine fixture and WF5's scenarios read byte-identically.
 
-**Owner:** ____
+**Owner:** The owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). D-8: A, read under `cards=1`, with the identity check (apps/activity/src/engine/wf7.test.ts). Built by unit WF7.
 
 ## 7. Rejected, and why
 
