@@ -785,9 +785,13 @@ import { STORYBOARD_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 const PLAN_025 = 'docs/plans/2026-12-10-025-feat-storyboard-plan.md';
 test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 025 round 5 but W-SB-replay-goto (a draft); their table is rowLine of each', () => {
   const d = doc();
-  assert.equal(d.storyboard.length, 57);
+  // Unit SB-G after the merge with SB-R and SB-W (named edit; was 57 rows and only W-SB-replay-goto a draft): five
+  // more drafts, SB-R's W-SB-too-large and SB-W's four wildfire words.
+  assert.equal(d.storyboard.length, 62);
   const drafts = d.storyboard.filter((r) => r.status === 'draft').map((r) => r.id);
-  assert.deepEqual(drafts, ['W-SB-replay-goto']);
+  assert.deepEqual(drafts, ['W-SB-replay-goto', 'W-SB-too-large', 'W-SB-wf-fastest', 'W-SB-wf-hours', 'W-SB-wf-length', 'W-SB-wf-sparks']);
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-hours').text, '{h} hours');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-too-large').text, 'That is too big to keep in the storyboard. Make it smaller, then save again.');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-replay-goto').text, 'Go to that page to replay it');
   assert.equal(d.storyboard.find((r) => r.id === 'W-SB-axis-hours').text, 'Hours');
   // Every W-SB word SB-E listed, with its words unchanged.

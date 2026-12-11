@@ -59,6 +59,7 @@ export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-SB-stat-peak-at","status":"approved","text":"at hour","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-text","status":"approved","text":"Your words","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-toggle","status":"approved","text":"Storyboard","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-too-large","status":"draft","text":"That is too big to keep in the storyboard. Make it smaller, then save again.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-tool-move","status":"approved","text":"Move","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-tool-type","status":"approved","text":"Type","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-two-views","status":"approved","text":"Two views","parts":[],"statement":null,"placeConfirmed":false},
@@ -66,4 +67,8 @@ export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-SB-view","status":"approved","text":"View","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-view-map","status":"approved","text":"Map","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-view-model","status":"approved","text":"Model","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-fastest","status":"draft","text":"fastest","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-hours","status":"draft","text":"{h} hours","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-length","status":"draft","text":"Length","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-wf-sparks","status":"draft","text":"Sparks","parts":[],"statement":null,"placeConfirmed":false},
 ];

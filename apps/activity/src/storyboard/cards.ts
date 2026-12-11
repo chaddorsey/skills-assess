@@ -33,6 +33,8 @@ import { injectCardStyle } from "./card-style";
 import { momentOfView } from "./moments";
 import type { StoryPageNav } from "./sources";
 import { isDraftWord } from "./words";
+// Plan 025, round 5, SB-record (unit SB-R): the drawing size check and its word.
+import { drawingTooLarge, JOURNAL_WORDS } from "./journal";
 
 export const CARD_WORDS: StoryWords = {
   "W-SB-create-card": "Create Card",
@@ -59,7 +61,7 @@ const REUSED: StoryWords = { "W-CL-think": "I think", "W-CL-claim": "I claim" };
 function wordOf(word: (id: string) => string, id: string): string {
   const t = word(id);
   if (t && t !== id) return t;
-  return CARD_WORDS[id] ?? REUSED[id] ?? id;
+  return CARD_WORDS[id] ?? REUSED[id] ?? (JOURNAL_WORDS as Readonly<Record<string, string>>)[id] ?? id;
 }
 
 // ---- small DOM helpers ----------------------------------------------------------------------------------------------
@@ -310,7 +312,6 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
   interface LiveSlot { readonly i: number; readonly host: HTMLElement; readonly layer: HTMLElement; readonly pick: HTMLSelectElement; view: RunView | undefined; overlay: SVGSVGElement | null }
   let live: LiveSlot[] = [];
   let momentShown: HTMLElement[] = [];
-  let pending: ReturnType<typeof setTimeout> | null = null;
   const momentOf = (b: ArtifactBlock): number | null => (b.moment === undefined || b.moment === null ? null : b.moment);
   const momentLabel = (m: number | null): string => (m === null ? wordOf(ctx.word, "W-SB-moment-whole") : `${capital(run.timeline?.unit ?? "")} ${m}`.trim());
 
@@ -353,9 +354,16 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     const overlay = ctx.drawShapes(host, shapesOf(cur, viewId)) ?? null;
     live.push({ i, host, layer, pick, view, overlay });
 
-    pencil.addEventListener("click", () => {
-      if (session) return;
-      // The view the slot shows NOW (the slider may have moved a moment-picture slot since it was drawn).
+    // Plan 025, round 5, SB-record (unit SB-R): a drawing too large for one record entry (journal.ts
+    // `drawingTooLarge`) is not saved: the tools reopen with the drawing as drawn, and a message says why
+    // (W-SB-too-large, a DRAFT word; without drafts=1 SB-R's default words, via wordOf). It is never dropped silently.
+    let tooLarge: HTMLElement | null = null;
+    const clearTooLarge = (): void => {
+      tooLarge?.remove();
+      tooLarge = null;
+    };
+    const openSession = (initial: readonly Shape[]): void => {
+      // Unit SB-G: the view the slot shows NOW (the slider may have moved a moment-picture slot since it was drawn).
       const viewId = cur.views[i]!;
       setAnnotating(true, host);
       const end = (): void => {
@@ -367,16 +375,31 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
           // The annotator may already have closed itself.
         }
       };
-      session = ctx.annotate(host, shapesOf(cur, viewId), {
+      session = ctx.annotate(host, initial, {
         save: (shapes) => {
           end();
+          if (drawingTooLarge(cur.id, viewId, shapes)) {
+            if (!tooLarge) {
+              tooLarge = el(doc, "div", { class: "sbc-too-large", role: "alert", "data-testid": "sbc-too-large" }, wordOf(ctx.word, "W-SB-too-large"));
+              tooLarge.style.cssText = "margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#fff5e6;border:1px solid #e0b872;color:#4a3410;font:400 13px/1.3 system-ui,sans-serif;";
+              wrap.append(tooLarge);
+            }
+            openSession(shapes);
+            return;
+          }
+          clearTooLarge();
           commit(withViews(cur, cur.views, { ...drawingsOf(cur), [viewId]: shapes }));
         },
         cancel: () => {
           end();
+          clearTooLarge();
           draw();
         },
       });
+    };
+    pencil.addEventListener("click", () => {
+      if (session) return;
+      openSession(shapesOf(cur, cur.views[i]!));
     });
     wrap.append(head, host);
     return wrap;
@@ -426,7 +449,7 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     }
   };
 
-  // A moment from the slider: the views redraw in place at once; the block is updated after the drag settles.
+  // A moment from the slider: the views redraw in place at once; the block is updated when the drag ends.
   const setMoment = (m: number | null, settle: boolean): void => {
     cur = { ...cur, moment: m };
     card.dataset.moment = m === null ? "whole" : String(m);
@@ -440,13 +463,11 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
       if (e.classList.contains("sbc-back-moment")) e.hidden = m === null;
     }
     momentShown[0]?.closest(".sbc-moment")?.setAttribute("data-whole", String(m === null));
-    if (pending) clearTimeout(pending);
-    pending = null;
+    // Unit SB-G after the merge with SB-R (was: also a debounced update 180 ms into a pause of the drag): the block is
+    // updated only when the drag ends (the range's `change`), so ONE drag is ONE `artifact` entry in the record,
+    // however long it lasts and whichever moment pictures it passes (SB-R's journal writes a views change at once
+    // and a moment-only change after its settle time, which a slow drag outlasted).
     if (settle) ctx.update(cur);
-    else pending = setTimeout(() => {
-      pending = null;
-      ctx.update(cur);
-    }, 180);
   };
 
   const momentControl = (): HTMLElement | null => {

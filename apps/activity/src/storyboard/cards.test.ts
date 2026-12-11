@@ -303,6 +303,10 @@ describe("artifact view card (SB-D10)", () => {
       expect(card.querySelector(".sbc-moment-label")!.textContent).toBe("Hour 20");
       expect(h.update).not.toHaveBeenCalled();
       vi.advanceTimersByTime(300);
+      // Unit SB-G after the merge with SB-R (named edit; was: one update 180 ms into the pause): no update until the
+      // drag ends (the range's change), so one drag is one record entry.
+      expect(h.update).not.toHaveBeenCalled();
+      range.dispatchEvent(new Event("change"));
       expect(h.update).toHaveBeenCalledTimes(1);
       expect(h.update).toHaveBeenLastCalledWith({ ...dual, moment: 20 });
       btn(card, "moment-whole").click();

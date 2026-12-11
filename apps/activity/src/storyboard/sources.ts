@@ -15,7 +15,7 @@ import type { RunCardFace, RunCardFaceFacts, RunCardGraph } from "../evidence/ru
 import { deriveRunCores } from "../evidence/runs";
 import { shelf } from "../evidence/saved";
 import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, xOf, yOf, type PlotBox } from "../features/run-cards";
-import { runLifecycleOf, runRecordOf, type Graph, type RunsSim } from "../features/run-record";
+import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunsSim } from "../features/run-record";
 import { cardModel, runEndOf, savedPageLabel, type ShelfStory } from "../features/saved-runs";
 import type { ClaimSource, RunSource, RunView, StorySources, StoryWords, ViewId } from "./types";
 import { ADD_WORDS } from "./add-button";
@@ -89,6 +89,11 @@ export interface StoryViewsInput {
   // SB-F: the shelf card's own graph (features/saved-runs.ts `cardModel`: its simulation's `card.outcome.graph`;
   // wildfire's area burned per zone), or null; read with no end state (the sources never read the `state` piece).
   readonly cardGraph?: Graph | null;
+  // SB-W: the shelf card's own facts (features/saved-runs.ts `cardModel`: its simulation's `card.setup` lines and
+  // `card.outcome` words, as the saved-run card shows them; its status), and the data of the item's start entry and of
+  // its end (a run's end entry, a moment's pause entry; null when none). For a provider whose simulation has no
+  // run-card face (wildfire) to give the item's chips and stats.
+  readonly card?: StoryCardFacts;
   // Whether the item is a run that ended by itself (its own picture is then "At the end", else "At the pause").
   readonly finished: boolean;
   // The face's words (approved rows W-NB-rc-*), or null when they may not be shown.
@@ -98,7 +103,21 @@ export interface StoryViewsInput {
   readonly doc?: Document;
 }
 export interface MomentPicture { readonly step: number; readonly src: string }
-export type StoryViewsProvider = (input: StoryViewsInput) => { readonly views: readonly RunView[]; readonly timeline?: { readonly steps: number; readonly unit: string } };
+export interface StoryCardFacts {
+  readonly setup: readonly string[];
+  readonly outcome: string;
+  readonly status: CardStatus;
+  readonly startData: unknown;
+  readonly endData: unknown;
+}
+// SB-W: a provider may also give the item's `chips` and `stats` (storyboard/types.ts `RunSource`); the sources use them
+// when the run-card face gives none (no face: wildfire). Absent: none.
+export type StoryViewsProvider = (input: StoryViewsInput) => {
+  readonly views: readonly RunView[];
+  readonly timeline?: { readonly steps: number; readonly unit: string };
+  readonly chips?: RunSource["chips"];
+  readonly stats?: RunSource["stats"];
+};
 
 // The run's length in hours: the longest series' last hour, else the face's fixed x axis.
 export function timelineSteps(facts: RunCardFaceFacts): number | null {
@@ -344,6 +363,17 @@ export function createStorySources(o: StorySourcesOptions): StorySources & Story
   const frameViews = o.frameViews ?? {};
   const onShelf = (entries: readonly EvidenceEntry[]): SavedEntry[] => [...shelf(entries)].reverse().filter((s) => s.frame === undefined || Object.hasOwn(frameViews, s.frame));
 
+  // SB-W: the data of an item's start entry and of its end (a run's end entry by its lifecycle; a moment's pause).
+  const dataAt = (entries: readonly EvidenceEntry[], seq: number | null): unknown => {
+    const e = seq === null ? undefined : entries.find((x) => x.seq === seq);
+    return e?.kind === "student-event" ? e.data : null;
+  };
+  const cardData = (entries: readonly EvidenceEntry[], saved: SavedEntry): { startData: unknown; endData: unknown } => {
+    if (saved.itemKind === "moment") return { startData: dataAt(entries, saved.startedSeq), endData: dataAt(entries, saved.pausedSeq) };
+    const end = runEndOf(entries, saved.startedSeq, runLifecycleOf(o.sim));
+    return { startData: dataAt(entries, saved.startedSeq), endData: end && end.kind !== "open" ? end.endData : null };
+  };
+
   const runOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): RunSource => {
     const model = cardModel(entries, saved, null, { loadSeq: 0, liveStartedSeq: null, pageLabel, timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), sim: o.sim });
     let facts: RunCardFaceFacts | null = null;
@@ -358,12 +388,13 @@ export function createStorySources(o: StorySourcesOptions): StorySources & Story
     load(saved.item);
     const pics = pictures.get(saved.item) ?? { peak: null, end: null, moments: [] };
     const provider = saved.frame !== undefined ? frameViews[saved.frame]! : viewsOf;
-    const shown = provider({ saved, facts, cardGraph: model.graph, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
+    const card: StoryCardFacts = { setup: model.setup, outcome: model.burned, status: model.status, ...cardData(entries, saved) };
+    const shown = provider({ saved, facts, cardGraph: model.graph, card, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
     return {
       item: saved.item,
       label: model.pageLabel ? `${model.title}, ${model.pageLabel}` : model.title,
-      chips: facts ? facts.chips.map((c) => ({ id: c.id, text: c.text })) : [],
-      stats: facts ? runStats(facts, word) : [],
+      chips: facts ? facts.chips.map((c) => ({ id: c.id, text: c.text })) : (shown.chips ?? []),
+      stats: facts ? runStats(facts, word) : (shown.stats ?? []),
       views: shown.views,
       ...(shown.timeline ? { timeline: shown.timeline } : {}),
       canReplay: saved.page === o.page && (o.shelf?.canReplay(saved.item) ?? false),

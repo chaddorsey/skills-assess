@@ -7,7 +7,8 @@
 //  - W-CL-think and W-CL-claim are the claim cards' approved words, reused in their own sense (CLAIM_CARD_WORDS).
 // Was (SB-E): the units' in-code defaults merged here (STORY_WORDS). The units' default maps (SHELL_WORDS, CARD_WORDS,
 // ...) stay in their files only as their own tests' fixtures and as the fallback of a unit drawn without a word
-// function; words.test.ts checks that every one of them is an approved row with the same words.
+// function; words.test.ts checks that every one of them is a row with the same words (approved, but SB-R's
+// JOURNAL_WORDS W-SB-too-large, a draft: its default is the visible fallback when the row may not be shown).
 import { CLAIM_CARD_WORDS, STORYBOARD_WORDS } from "@hazbot/contracts";
 import { scaffoldWording } from "../features/scaffold-words";
 

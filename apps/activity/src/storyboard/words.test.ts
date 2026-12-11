@@ -10,6 +10,8 @@ import { MOMENT_WORDS } from "./moments";
 import { SHELL_WORDS } from "./shell";
 import { SOURCE_WORDS } from "./sources";
 import { isDraftWord, storyWord } from "./words";
+import { JOURNAL_WORDS } from "./journal";
+import { WILDFIRE_STORY_WORDS } from "./views";
 
 const FIXTURES = { ...SHELL_WORDS, ...CARD_WORDS, ...ANNOTATE_WORDS, ...SOURCE_WORDS, ...MOMENT_WORDS, ...ADD_WORDS };
 
@@ -20,6 +22,16 @@ describe("plan 025 SB-G: the storyboard's words", () => {
       const row = STORYBOARD_WORDS.find((r) => r.id === id);
       expect(row?.status, id).toBe("approved");
       expect(row?.text, id).toBe(text);
+    }
+  });
+  // Unit SB-G after the merge: SB-R's and SB-W's defaults are DRAFT rows with exactly those words.
+  it("SB-R's and SB-W's default words are draft rows with the same words; shown only with drafts=1", () => {
+    for (const [id, text] of Object.entries({ ...JOURNAL_WORDS, ...WILDFIRE_STORY_WORDS })) {
+      const row = STORYBOARD_WORDS.find((r) => r.id === id);
+      expect(row?.status, id).toBe("draft");
+      expect(row?.text, id).toBe(text);
+      expect(storyWord("")(id), id).toBe("");
+      expect(storyWord("?drafts=1")(id), id).toBe(`${text} [draft]`);
     }
   });
   it("approved words show without drafts=1; the reused claim words are the claim cards' rows", () => {

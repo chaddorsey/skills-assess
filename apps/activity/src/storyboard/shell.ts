@@ -63,6 +63,9 @@ export interface StoryboardOptions {
   readonly debug?: { [feature: string]: unknown };
   readonly doc?: Document;
   readonly storage?: StorageLike | null;
+  // Plan 025, round 5, SB-record (unit SB-R): the store to use, given by the mount (live.ts gives the journaled store,
+  // storyboard/journal.ts, the one writer that also writes the record). Absent: a plain store over `storage`.
+  readonly store?: StoryStore;
 }
 
 export interface StoryboardStatus {
@@ -100,7 +103,7 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
     return t && t !== id ? t : (SHELL_WORDS[id] ?? id);
   };
   injectStyle(doc);
-  const store = o.storage === undefined ? createStoryStore(o.curriculum) : createStoryStore(o.curriculum, o.storage);
+  const store = o.store ?? (o.storage === undefined ? createStoryStore(o.curriculum) : createStoryStore(o.curriculum, o.storage));
 
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
     const n = doc.createElement(tag);
@@ -515,6 +518,9 @@ export function storyboardCss(fontUrl: string): string {
 .sb-toggle.sb-pulse { animation: sb-pulse 1.1s var(--sb-ease); }
 /* SB-E: hidden while a page modal (the opening, the context deck, a replay) is up. */
 body:has(dialog:modal) .sb-toggle { visibility: hidden; }
+/* SB-W: on a page with no central-question band (wildfire), the resources tray sits at the top right, under the
+   toggle; it moves down below the toggle. With the band (flood) the tray is already below it. */
+.surface:not(:has(.cq-band)) > .surface-tray { margin-top: 46px; }
 @keyframes sb-pulse {
   0% { box-shadow: 0 0 0 0 rgba(63, 111, 159, 0.55); transform: scale(1); }
   30% { transform: scale(1.12); }

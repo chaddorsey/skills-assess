@@ -2,6 +2,7 @@ import { CONTENT_PIECES, type EvidenceEntry } from "@hazbot/contracts";
 import { openingLinkProblem, openingProblem } from "./opening";
 import { contextLinkProblem, contextProblem } from "./context";
 import { cmmTurnLinkProblem, cmmTurnProblem } from "./cmm";
+import { storyboardLinkProblem, storyboardProblem } from "./storyboard";
 import type { ContentLine } from "./content";
 import { noteLinkProblem, noteProblem } from "./note";
 import { questionProblem } from "./question";
@@ -82,6 +83,10 @@ export function parseExport(text: string): { entries: EvidenceEntry[]; content: 
     if (context !== null) throw new Error(`line ${i + 1}: context entry refused: ${context}`);
     const timeCourse = timeCourseProblem(entry) ?? timeCourseLinkProblem(entry, out);
     if (timeCourse !== null) throw new Error(`line ${i + 1}: time-course entry refused: ${timeCourse}`);
+    // Plan 025, SB-R: a storyboard edit op (storyboard.ts). A record made without storyboard=1 holds none and reads as
+    // before.
+    const story = storyboardProblem(entry) ?? storyboardLinkProblem(entry, out);
+    if (story !== null) throw new Error(`line ${i + 1}: storyboard entry refused: ${story}`);
     // Plan 024, CM1: a "Change my mind" turn (cmm.ts). A record made without cmm=1 holds none and reads as before.
     const cmm = cmmTurnProblem(entry) ?? cmmTurnLinkProblem(entry, out);
     if (cmm !== null) throw new Error(`line ${i + 1}: cmm-turn entry refused: ${cmm}`);
