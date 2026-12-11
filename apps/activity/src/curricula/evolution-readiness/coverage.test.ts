@@ -85,12 +85,27 @@ describe("Evolution Readiness: coverage (plan 023, EC3)", () => {
     }
   });
 
-  it("each LP-E- learning point has at least 1 statement", () => {
-    expect(lesson.learning_points.length).toBeGreaterThan(0);
-    for (const lp of lesson.learning_points) {
-      expect(lp.id).toMatch(/^LP-E-/);
-      expect(rows.some((s) => s.knowledge === `K-${lp.id}`), `${lp.id} has a statement`).toBe(true);
-    }
+  // Plan 028 SQ (docs/completion/028-SQ.md, part 4; was: every point has a statement): the lesson file is unit RC's
+  // rebuild on the real big ideas. Every point kept from plan 023 has a statement; RC's nine new points have none yet
+  // (the statements unit writes them; this list is what it owes, and shrinks as it does).
+  it("each LP-E- learning point kept from plan 023 has at least 1 statement; the new ones without are named", () => {
+    expect(lesson.learning_points.length).toBe(26);
+    for (const lp of lesson.learning_points) expect(lp.id).toMatch(/^LP-E-/);
+    const without = lesson.learning_points.filter((lp) => !rows.some((s) => s.knowledge === `K-${lp.id}`)).map((lp) => lp.id);
+    expect(without).toEqual(["LP-E-C16", "LP-E-C17", "LP-E-C18", "LP-E-C19", "LP-E-C20", "LP-E-C21", "LP-E-C22", "LP-E-C23", "LP-E-R2"]);
+  });
+
+  // Plan 028 SQ: every one of the 21 pages serves at least one point; LP-E-C16 and LP-E-C19 are taught off-screen and
+  // serve no page; LP-E-P2 is kept as ours; LP-E-P1 is dropped.
+  it("every page serves a learning point; C16 and C19 are taught off-screen; P2 kept, P1 dropped", () => {
+    const full = lesson as unknown as { learning_points: { id: string; taughtOffScreen?: boolean }[]; pages: Record<string, { learning_points: string[] }>; dropped: { id: string }[] };
+    expect(Object.keys(full.pages).sort()).toEqual([...ER_CURRICULUM_PAGE_IDS].sort());
+    for (const [page, p] of Object.entries(full.pages)) expect([page, p.learning_points.length > 0]).toEqual([page, true]);
+    const served = new Set(Object.values(full.pages).flatMap((p) => p.learning_points));
+    expect(full.learning_points.filter((l) => !served.has(l.id)).map((l) => l.id)).toEqual(["LP-E-C16", "LP-E-C19"]);
+    expect(full.learning_points.filter((l) => l.taughtOffScreen).map((l) => l.id)).toEqual(["LP-E-C16", "LP-E-C19"]);
+    expect(full.learning_points.some((l) => l.id === "LP-E-P2")).toBe(true);
+    expect(full.dropped.map((d) => d.id)).toEqual(["LP-E-P1"]);
   });
 
   it("each MC-E- node has at least 1 statement and cites a literature entry or is inferred", () => {

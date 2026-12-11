@@ -382,7 +382,9 @@
      {
       "node": "K-LP-E-R1",
       "statementsOnNode": [
-       "ST-E-006"
+       "ST-E-003",
+       "ST-E-006",
+       "ST-E-050"
       ]
      }
     ],
@@ -3011,9 +3013,10 @@
   {
    "id": "ST-E-003",
    "about": "procedure",
-   "node": "K-LP-E-P1",
+   "node": "K-LP-E-R1",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": false,
+   "nodeWas": "K-LP-E-P1"
   },
   {
    "id": "ST-E-009",
@@ -3039,9 +3042,10 @@
   {
    "id": "ST-E-050",
    "about": "procedure",
-   "node": "K-LP-E-P1",
+   "node": "K-LP-E-R1",
    "nodeKind": "knowledge",
-   "reviewed_by_owner": false
+   "reviewed_by_owner": false,
+   "nodeWas": "K-LP-E-P1"
   }
  ]
 }

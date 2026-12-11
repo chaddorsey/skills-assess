@@ -16,11 +16,11 @@ Five statements make no claim about how the model behaves (how to compare, how m
 
 ## GAP-E-02 (no-claim)
 
-Learning points whose statements are all about entries, so no claim record stands on them.
+Learning points with no claim record: LP-E-P2's statements are all about entries; plan 028 RC's new points (C16 to C23, R2) have no statement yet (plan 028 SQ, part 4: the next unit writes statements).
 
-- Evidence: learningPoints: LP-E-P1, LP-E-P2.
+- Evidence: learningPoints: LP-E-P2, LP-E-C16, LP-E-C17, LP-E-C18, LP-E-C19, LP-E-C20, LP-E-C21, LP-E-C22, LP-E-C23, LP-E-R2.
 - Authoring: A claim about the model on each, if the owner wants one (for example what a page's graph counts, tied to a rule).
-- Recommendation: later. Both are method and representation points; the statements already pose them.
+- Recommendation: later. P2 is a representation point the statements already pose; the new points await the statements unit (plan 028 SQ: LP-E-P1 was dropped, its statements re-pointed to LP-E-R1).
 - Owner: author | leave out | later:
 
 ## GAP-E-03 (model-limits)

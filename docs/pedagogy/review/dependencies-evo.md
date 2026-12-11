@@ -33,4 +33,3 @@ learning-point edge of `knowledge-edges-evo.json` carried to the first claim rec
 ## Learning-point edges not carried down
 
 - K-LP-E-R1 requires K-LP-E-P2: K-LP-E-P2 has no claim record (its statements are about entries).
-- K-LP-E-R1 requires K-LP-E-P1: K-LP-E-P1 has no claim record (its statements are about entries).

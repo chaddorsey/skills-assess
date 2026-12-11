@@ -29,7 +29,7 @@ export const EVO_PROPOSED_STATEMENTS = [
   {
     id: "ST-E-003",
     words: "To find a seed's best box, plant that same kind of seed in every box.",
-    nodeId: "K-LP-E-P1",
+    nodeId: "K-LP-E-R1",
     nodeKind: "knowledge",
     pages: ["a1p3", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
@@ -397,7 +397,7 @@ export const EVO_PROPOSED_STATEMENTS = [
   {
     id: "ST-E-050",
     words: "To find out what one kind does, change that kind and keep the rest the same.",
-    nodeId: "K-LP-E-P1",
+    nodeId: "K-LP-E-R1",
     nodeKind: "knowledge",
     pages: ["a10p5", "a10p8", "a10p9"],
     responses: ["agree", "disagree", "wonder"],

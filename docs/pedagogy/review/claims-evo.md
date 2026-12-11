@@ -159,7 +159,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
   - `diff = Math.abs(size - (water*10))` (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md; interactives/environments/water-field.coffee lines 24-26)
 - Owner: approve | change:
 
-## LP-E-C5: Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young.
+## LP-E-C5: Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.
 
 ### ST-E-010 (knowledge, mechanism)
 
@@ -187,7 +187,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
   - `It won't make a flower and it won't drop any seeds.` (docs/sims/evolution-readiness/inputs/messages.json)
 - Owner: approve | change:
 
-## LP-E-C6: Young are mostly like their parents.
+## LP-E-C6: Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.
 
 ### ST-E-012 (knowledge, effect)
 
@@ -336,7 +336,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
 - **Flag:** model-mechanism-differs
 - Owner: approve | change:
 
-## LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed.
+## LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.
 
 ### ST-E-018 (misconception, mechanism)
 
@@ -419,7 +419,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
   - `if successful && (allExtinct || willAnyoneSurvive)` (docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md; interactives/models/mountain-sunlight-variation.coffee lines 136-138)
 - Owner: approve | change:
 
-## LP-E-C11: An animal that cannot find enough food dies, and more animals eating the same food leave less for each.
+## LP-E-C11: Animals that need the same food compete for it, and when the food is limited, not all of them survive.
 
 ### ST-E-031 (knowledge, effect)
 
@@ -516,7 +516,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
   - `new Trait {name: "max offspring distance", default: 200 }` (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; interactives/species/fast-plants-roots.coffee lines 17-17)
 - Owner: approve | change:
 
-## LP-E-C14: An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young.
+## LP-E-C14: An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.
 
 ### ST-E-042 (knowledge, effect)
 
@@ -600,7 +600,7 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
   - `agent.die();` (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md; vendor.js lines 35574-35580)
 - Owner: approve | change:
 
-## LP-E-R1: A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction.
+## LP-E-R1: Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.
 
 ### ST-E-006 (knowledge, effect)
 
@@ -621,8 +621,8 @@ model behaves. The label is `claim-kinds.json`'s `unclassified.<id>.about`.
 
 | Id | About | Node | Wording | Owner: approve \| change: |
 |---|---|---|---|---|
-| ST-E-003 | procedure | K-LP-E-P1 | To find a seed's best box, plant that same kind of seed in every box. | |
+| ST-E-003 | procedure | K-LP-E-R1 | To find a seed's best box, plant that same kind of seed in every box. | |
 | ST-E-009 | representation | K-LP-E-P2 | A tall bar on the graph means many plants of that kind made flowers. | |
 | ST-E-025 | representation | K-LP-E-P2 | Counting all the plants or animals shows a change that looking at one cannot show. | |
 | ST-E-044 | procedure | MC-X-single-run | One hunt is enough to tell which rabbits a hawk catches most. | |
-| ST-E-050 | procedure | K-LP-E-P1 | To find out what one kind does, change that kind and keep the rest the same. | |
+| ST-E-050 | procedure | K-LP-E-R1 | To find out what one kind does, change that kind and keep the rest the same. | |

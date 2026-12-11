@@ -241,17 +241,12 @@
   "K-LP-E-C14 requires K-LP-E-C9",
   "K-LP-E-C15 requires K-LP-E-C11",
   "K-LP-E-C11 requires K-LP-E-C1",
-  "K-LP-E-R1 requires K-LP-E-P2",
-  "K-LP-E-R1 requires K-LP-E-P1"
+  "K-LP-E-R1 requires K-LP-E-P2"
  ],
  "notPushedDown": [
   {
    "lpEdge": "K-LP-E-R1 requires K-LP-E-P2",
    "why": "K-LP-E-P2 has no claim record (its statements are about entries)"
-  },
-  {
-   "lpEdge": "K-LP-E-R1 requires K-LP-E-P1",
-   "why": "K-LP-E-P1 has no claim record (its statements are about entries)"
   }
  ]
 }

@@ -883,7 +883,7 @@
   {
    "id": "ST-E-003",
    "text": "To find a seed's best box, plant that same kind of seed in every box.",
-   "knowledge": "K-LP-E-P1",
+   "knowledge": "K-LP-E-R1",
    "pages": [
     "lesson:E:a1p3",
     "lesson:E:a5p2"
@@ -898,7 +898,9 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "The design of activity 1 and the model's own prompt on a1p3, which asks for the rest of the seeds to go in the other boxes (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-74). Settled by doing it: with one kind in all five boxes the boxes differ only in light (or, on a5p2, only in water), and exactly one box flowers. The rival practice is the existing node MC-X-confounded-comparison.",
    "author": "i1",
-   "part_id": "TMP-i1-07"
+   "part_id": "TMP-i1-07",
+   "knowledgeWas": "K-LP-E-P1",
+   "knowledgeNote": "Plan 028 SQ (docs/completion/028-SQ.md, part 4): LP-E-P1 (change one thing, keep the rest the same) was dropped by unit RC (no real goal names it); re-pointed to LP-E-R1 (the real unit's hypothesis-and-model point), the nearest remaining method point. A PROVISIONAL pointer for the statements unit to settle; the wording is unchanged."
   },
   {
    "id": "ST-E-004",
@@ -1813,7 +1815,7 @@
   {
    "id": "ST-E-050",
    "text": "To find out what one kind does, change that kind and keep the rest the same.",
-   "knowledge": "K-LP-E-P1",
+   "knowledge": "K-LP-E-R1",
    "pages": [
     "lesson:E:a10p5",
     "lesson:E:a10p8",
@@ -1829,7 +1831,9 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "Activity 10, open pages (a10p5, a10p8), where the student designs the test: each kind has its own add and remove button (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Test: compare a run in which one kind alone is removed with a run in which two are removed at once; in the second, the graph cannot say which removal did what. The existing cross-cutting node MC-X-confounded-comparison is the rival idea.",
    "author": "i4",
-   "part_id": "TMP-i4-14"
+   "part_id": "TMP-i4-14",
+   "knowledgeWas": "K-LP-E-P1",
+   "knowledgeNote": "Plan 028 SQ (docs/completion/028-SQ.md, part 4): LP-E-P1 (change one thing, keep the rest the same) was dropped by unit RC (no real goal names it); re-pointed to LP-E-R1 (the real unit's hypothesis-and-model point), the nearest remaining method point. A PROVISIONAL pointer for the statements unit to settle; the wording is unchanged."
   },
   {
    "id": "ST-F-001",
