@@ -12,11 +12,17 @@
 // in one showSigns. Picture 01. The student picks the rabbit's PROP-F-O1 (a proposal, in the store since FT2): its
 // card opens with the opinion answer (picture 02); the student chooses it; the answer takes up the support.
 // Test 2 (wildfire, A2P5, `engine=causal&family=1&triads=1`, single signs retired): one run (a spark in each zone,
-// Start, burns out); the engine's statement row poses ST-W-012 ON THE CARD (no triad targets it; with the family on
+// the student opens the graph (plan 030 WR2: so wildfire's graph row 4 does not take the run's end; see
+// openGraphAsStudent), Start, burns out); the engine's statement row poses ST-W-012 ON THE CARD (no triad targets it; with the family on
 // and no `signs=1`, no single sign: support presenter activity, no family action). The student answers Wonder and
-// reloads: on the new visit the row decides ST-W-011 and the wildfire triad rule (engine/policy/causal.ts
-// decideTriad) shows TR-W-04 (ST-W-011, ST-W-012, ST-W-013) with the row's support (presenter sibling, decisionKey
-// `statement:<visit>`). Picture 03. The student picks ST-W-013; its card opens (picture 04).
+// reloads: on the new visit the student makes one run again (plan 030 WR2, the owner's round-8 R8-ft2 = here: since
+// plan 020 WF2, commit 44545ff2, the row poses only after a run completed on the current visit, "no run has been
+// completed on this page during this visit"; the spec's visit 2 ran none, so it waited 300 s for a posing that could not
+// come, and failed in docs/completion/030-WR.md's batch), then the row decides ST-W-011 and the wildfire triad rule
+// (engine/policy/causal.ts decideTriad) shows TR-W-04 (ST-W-011, ST-W-012, ST-W-013) with the row's support (presenter
+// sibling, decisionKey `statement:<visit>`). Picture 03. The student picks ST-W-013; its card opens (picture 04). The
+// page runs with wildfire's defaults profile (apps/activity/src/defaults.ts: cards=1, notebook=1, starters=1 and the
+// rest, merged into the URL's switches). WR2 also holds this test to 5 minutes with bounded waits (was: 15 min + 80 min).
 //
 // Pictures to docs/completion/018-FT2-shots/.
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -35,6 +41,13 @@ const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 900_000;
 const RUN_MS = 600_000;
 const RUN_LIMIT_MS = 40 * 60_000;
+// Plan 030 WR2: the wildfire test's bounds (the whole test 5 minutes; a page load, a run, a posing each bounded).
+const WF_TEST_MS = 300_000;
+const WF_LOAD_MS = 90_000;
+const WF_RUN_MS = 60_000;
+// A posing after a run's end (it030wr2a: none within 45 s of the end on visit 1, the engine's thinking-box support
+// spoke first; the budget's quiet interval is 20 s, ENGINE_BUDGET). The note records how long each took.
+const WF_POSE_MS = 110_000;
 const BANDS = [3, 8, 15];
 const SHOTS = new URL("../../../docs/completion/018-FT2-shots/", import.meta.url);
 const fw = (id: string) => [...FLOOD_STATEMENTS, ...FLOOD_PROPOSAL_STATEMENTS].find((r) => r.id === id)!.words;
@@ -211,6 +224,17 @@ const graphOpen = async (page: Page): Promise<boolean> => {
   return names.at(-1) === "ChartTabShown";
 };
 
+// Plan 030 WR2: the student opens the simulation's graph (its own tab, as e2e/claims-demo.spec.ts opens it), unless it
+// is open. Wildfire's engine row 4 (engine/policy/causal.ts: "fair test, a fire large enough to show on the graph, graph
+// never opened by the student") outranks the statement row; on a run whose fire grew past 6,000 acres in a zone it took
+// the run's end with its graph-tab episode and no statement came within 110 s (attempt it030wr2b; on it030wrb's run the
+// statement came, so the fire's size decides). A student who has looked at the graph is the case this test is about.
+async function openGraphAsStudent(page: Page, sim: FrameLocator): Promise<void> {
+  if (await graphOpen(page)) return;
+  await sim.locator('[data-testid="right-panel"] #base').click({ timeout: 30_000 });
+  await expect.poll(() => graphOpen(page), { timeout: 30_000 }).toBe(true);
+}
+
 // Recent record entries, compactly, for a diagnosis.
 const recent = async (page: Page, sinceAt: number): Promise<string[]> =>
   (await record(page))
@@ -326,13 +350,13 @@ async function clearAll(page: Page, sim: FrameLocator): Promise<void> {
   await expect.poll(async () => (await sparkModel(page)).sparks).toBe(0);
 }
 
-// Start, and wait for the run to burn out by itself.
-async function runToEnd(page: Page, sim: FrameLocator): Promise<void> {
+// Start, and wait for the run to burn out by itself (`limit`: plan 030 WR2's bounded wait for the wildfire test).
+async function runToEnd(page: Page, sim: FrameLocator, limit = RUN_LIMIT_MS): Promise<void> {
   const before = (await h<any[]>(page, "events")).filter((e) => e.name === "SimulationEnded").length;
   await sim.locator('[data-testid="start-button"]').click();
   await page.mouse.move(640, 780); // parked on the page margin, off every control
   await expect
-    .poll(async () => (await h<any[]>(page, "events")).filter((e) => e.name === "SimulationEnded").length, { timeout: RUN_LIMIT_MS, intervals: [2000] })
+    .poll(async () => (await h<any[]>(page, "events")).filter((e) => e.name === "SimulationEnded").length, { timeout: limit, intervals: [2000] })
     .toBeGreaterThan(before);
   const ended = (await h<any[]>(page, "events")).filter((e) => e.name === "SimulationEnded").at(-1);
   expect(ended.data.reason).toBe("ByItself");
@@ -418,19 +442,22 @@ test("flood A1P7: at P3, the cut's moment raises R-triad TR-F-01 in place of ST-
 });
 
 test("wildfire A2P5 (engine=causal, family=1, triads=1): visit 1 poses ST-W-012 on the card (single signs retired); visit 2 the rule shows TR-W-04 and the pick of ST-W-013 opens its card", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 2 * RUN_LIMIT_MS);
+  // Plan 030 WR2: 5 minutes in all; every wait below is bounded within it.
+  test.setTimeout(WF_TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const boot = async (): Promise<FrameLocator> => {
     await page.goto("/?page=a2p5&engine=causal&family=1&triads=1", { waitUntil: "commit" });
-    await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.engine, undefined, { timeout: 600_000 });
+    await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.engine, undefined, { timeout: WF_LOAD_MS });
     const s = page.frameLocator(SIM);
-    await expect(s.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });
-    await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: 600_000 });
+    await expect(s.locator('[data-testid="start-button"]')).toBeVisible({ timeout: WF_LOAD_MS });
+    await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: WF_LOAD_MS });
     await h(page, "hazbotReady");
-    await page.waitForFunction(() => !!(window as any).__hazbot?.family && !!(window as any).__hazbot?.triads, undefined, { timeout: 600_000 });
+    await page.waitForFunction(() => !!(window as any).__hazbot?.family && !!(window as any).__hazbot?.triads, undefined, { timeout: WF_LOAD_MS });
     return s;
   };
+  // What the record holds, for the note when a poll below fails (kinds and the statement / support / action lines).
+  const brief = async () => (await record(page)).filter((e) => ["rung", "statement", "support", "action-dispatched"].includes(e.kind) || (e.kind === "student-event" && /^Simulation(Started|Ended)$/.test(e.name))).map((e) => [e.seq, e.kind, e.name ?? e.statementId ?? e.target ?? e.action?.type ?? e.rung ?? ""]);
   const sim = await boot();
   // The single sign is retired: no poseByFamily without signs=1.
   expect(await page.evaluate(() => typeof (window as any).__hazbot.statement.poseByFamily)).toBe("undefined");
@@ -438,9 +465,15 @@ test("wildfire A2P5 (engine=causal, family=1, triads=1): visit 1 poses ST-W-012 
   // ---- Visit 1: one run, as a student would; the row poses ST-W-012 on the card.
   const terrain = await cellState(page);
   notes.run1Sparks = await placeSparks(page, sim, [candidates(terrain, 0, "top"), candidates(terrain, 1, "bottom")], "run1");
-  await runToEnd(page, sim);
-  await expect.poll(async () => (await record(page)).some((e) => e.kind === "statement" && e.statementId === "ST-W-012"), { timeout: 300_000, intervals: [1000] }).toBe(true);
+  await openGraphAsStudent(page, sim);
+  await runToEnd(page, sim, WF_RUN_MS);
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "statement" && e.statementId === "ST-W-012"), { timeout: WF_POSE_MS, intervals: [1000] }).toBe(true).catch(async (err) => {
+    notes.visit1Record = await brief();
+    throw err;
+  });
   let rec = await record(page);
+  const endAt = (r: any[]) => r.filter((e) => e.kind === "student-event" && e.name === "SimulationEnded").at(-1).at;
+  notes.visit1PosedAfterEndMs = rec.find((e) => e.kind === "statement" && e.statementId === "ST-W-012").at - endAt(rec);
   const s1 = rec.find((e) => e.kind === "support" && e.target === "ST-W-012");
   expect(s1).toMatchObject({ source: "rules", ladderRung: 6, presenter: "activity" });
   expect(rec.find((e) => e.kind === "statement" && e.statementId === "ST-W-012")).toMatchObject({ presenter: "activity", supportSeq: s1.seq, response: null });
@@ -451,10 +484,19 @@ test("wildfire A2P5 (engine=causal, family=1, triads=1): visit 1 poses ST-W-012 
   await page.getByTestId("statement-save-prediction").click();
   await expect(page.getByTestId("statement-status")).toHaveText("Saved. You can answer again.");
 
-  // ---- Visit 2: a reload; the rule shows TR-W-04 with the row's support.
-  await boot();
-  await expect.poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.action.type === "showSigns"), { timeout: 300_000, intervals: [1000] }).toBe(true);
+  // ---- Visit 2: a reload and one run on this visit (plan 020 WF2's gate: the row poses only after a run completed on
+  // the current visit); then the rule shows TR-W-04 with the row's support.
+  const sim2 = await boot();
+  const terrain2 = await cellState(page);
+  notes.run2Sparks = await placeSparks(page, sim2, [candidates(terrain2, 0, "top"), candidates(terrain2, 1, "bottom")], "run2");
+  await openGraphAsStudent(page, sim2);
+  await runToEnd(page, sim2, WF_RUN_MS);
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.action.type === "showSigns"), { timeout: WF_POSE_MS, intervals: [1000] }).toBe(true).catch(async (err) => {
+    notes.visit2Record = await brief();
+    throw err;
+  });
   rec = await record(page);
+  notes.visit2ShownAfterEndMs = rec.find((e) => e.kind === "action-dispatched" && e.action.type === "showSigns").at - endAt(rec);
   const visit = rec.filter((e) => e.kind === "rung").at(-1);
   const s2 = rec.find((e) => e.kind === "support" && e.target === "ST-W-011");
   expect(s2).toMatchObject({ intent: "compare", source: "rules", ladderRung: 6, presenter: "sibling", decisionKey: `statement:${visit.seq}` });
