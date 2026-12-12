@@ -16,7 +16,11 @@
 //   IT1  exactly three signs, three different ids;
 //   IT2  every sign an approved statement of the curriculum's table (no PROP-*, no GAP-*);
 //   IT3  every sign a G1 claim record with trueInModel exactly true or false (not unknown, not an "about" statement);
-//   IT4  one run: the reveal is `within-run` with minimumRuns 1, or (wildfire only) `zones-or-runs` with minimumRuns <= 3;
+//   IT4  one run: the reveal is `within-run` with minimumRuns 1, or (wildfire only) `zones-or-runs` with minimumRuns at
+//        most the PAGE'S ZONE COUNT (plan 030 WR2, the owner's round-8 WR-W-018-zones = tighten: "on wildfire, one run
+//        means at most the page's zone count"; was: minimumRuns <= 3 on every page). Read as a sign rule against the
+//        largest zone count of the row's activity's pages in the page order (wildfire-page-table.ts zoneCount), and per
+//        page in IT13 (a page whose zone count is below the sign's minimumRuns is not achievable for it);
 //   IT5  offered in full: the row's PAGES (the activity's pages, in the curriculum's page order, on which every sign's
 //        reveal lists `offers: "all"`) are not empty, and include the activity's ANCHOR page (B3: the first page of the
 //        activity on which at least one row of the activity passes IT5) -- a row that cannot be posed there never is;
@@ -29,6 +33,12 @@
 //        sheet reports "measured"/"unmeasured" instead (recorded in docs/completion/030-U1-U8.md);
 //   IT10 not all three false (the owner's answer to B9 Q1, 2026-12-10: three true allowed, all-false not);
 //   IT11 at most one sign whose reveal has a non-empty `vary` (needs a setting change from the page's defaults);
+//        on WILDFIRE (plan 030 WR2, the owner's round-8 WR-W-IT11-IT12 = page-target: "a change the page asks for (its
+//        targets and prescribed settings) counts as the page's run"): a vary entry counts as the page's own run, not as
+//        a setting change, when its setting is one of the page's `targets`, or the page's `prescribed` entries for it
+//        name two or more different values (a2p5: spark bottom in zone 1, top in zone 2). IT11 and IT12 are then read
+//        page by page over the row's offered pages (IT5; the activity's pages when none) and must hold together on one
+//        page. Flood and Evolution Readiness are read as before (unchanged: docs/completion/030-WR2.md shows it);
 //   IT12 at least one TRUE sign whose reveal has an empty `vary` (the owner's addendum: "at least one statement that can
 //        be supported by the run they have already saved"). B7 U3 lists IT1-IT11; B1 defines IT12 as a composition rule
 //        too, and it is checkable, so it is checked (recorded as a choice in the completion note).
@@ -43,8 +53,9 @@
 //        any offered value; any other setting stays at the page's run value: the value the page tells the student to set
 //        (`prescribed`), else the simulation's value at load (FLOOD_LOAD_DEFAULTS). So a row is checked against the run a
 //        new student plausibly makes at the page's defaults and instructions, never against a run the page neither sets
-//        up nor asks for. A simulation with no page-run table here (wildfire, evo, the Lab, Connected Bio today) fails
-//        IT13 with that reason. The row's PAGES (the generated `pages`) are the pages where IT5 and IT13 both pass.
+//        up nor asks for. A simulation with no page-run table here (the Lab, Connected Bio today) fails IT13 with that
+//        reason. Evolution Readiness: evoPageRun (plan 030 EP). Wildfire: wildfirePageRun (plan 030 WR2, the owner's
+//        round-8 WR-W-IT13, built with the first wildfire intro rows, the WR2 drafts), from wildfire-page-table.ts. The row's PAGES (the generated `pages`) are the pages where IT5 and IT13 both pass.
 //   IT14 IN SCOPE (plan 030 round 2, Part 3; the owner: "it should return to our prior paradigm after the first couple
 //        pages"): the row is posable (IT5 and IT13) on a page of the intro scope, the curriculum's first
 //        INTRO_SCOPE_MODEL_PAGES pages of its page order (the constant of apps/activity/src/evidence/intro-sequence.ts,
@@ -86,6 +97,8 @@ import { readerStatus, statusOf } from './pedagogy/reader-status.mjs';
 import { checkList, measureList } from './pedagogy-reading.mjs';
 
 export const INTRO_FILE = 'docs/pedagogy/store/authored/intro-triads.json';
+// Plan 030 WR2: DRAFTED intro-only statements and rows, waiting for the owner (never generated, never posed).
+export const DRAFTS_FILE = 'docs/pedagogy/store/authored/intro-drafts.json';
 export const INTRO_SHEET = 'docs/pedagogy/review/intro-triads.md';
 export const MECHANISM_RULES = ['refutable', 'shown'];
 // Plan 030 EP (the owner's round-4 BR4-E-IE-* = candidate, "keep as a candidate until its reader exists"): a CANDIDATE row
@@ -95,12 +108,19 @@ export const STATUSES = ['PROPOSED', 'CANDIDATE', 'APPROVED', 'WITHDRAWN'];
 // IT16: the readers an intro-only statement may name, each over ONE run's series (apps/activity/src/sims/flooding-model/
 // facts/intro-reader.ts implements exactly these; packages/contracts IntroStatementReader is their union).
 export const INTRO_READER_KINDS = ['past-the-peak', 'floods-after-rain-start', 'peak-below-fraction'];
+// Plan 030 WR2: wildfire's intro-only readers, each over ONE run's logged outcome (apps/activity/src/sims/wildfire-model/
+// facts/intro-drafts.ts implements exactly these; its test keeps the two lists equal). Only DRAFTS name them so far.
+export const WILDFIRE_INTRO_READER_KINDS = ['most-unburned', 'speeds-up', 'burns-out'];
+// The reader kinds an intro-only statement of a curriculum may name (flood's for every curriculum but wildfire).
+export const readerKindsOf = (curriculum) => (curriculum === 'wildfire-830' ? WILDFIRE_INTRO_READER_KINDS : INTRO_READER_KINDS);
 export const INTRO_SURFACE_KINDS = ['map', 'graph'];
 // IT16: the curriculum's reading bar (scripts/pedagogy-reading.mjs header: flood's statement table at 30e055d, 47
 // strings, at most 23 words and 111 characters, mean index 4.74).
 // Plan 030 EP: Evolution Readiness's bar is plan 023 D9's (scripts/pedagogy-reading.mjs header: each string <= 25 words
 // and <= 118 characters; the statement table's mean <= 4.74). Evo has no intro-only statement, so today it reads nothing.
-export const READING_BARS = { 'geo-flood-678': { maxWords: 23, maxChars: 111, maxMean: 4.74 }, 'evolution-readiness-000': { maxWords: 25, maxChars: 118, maxMean: 4.74 } };
+// Plan 030 WR2: wildfire's bar is its statement table's, as measured in scripts/pedagogy-reading.mjs's header
+// (statements/wildfire.ts at 30e055d: 53 strings, at most 25 words and 118 characters, mean index 5.73).
+export const READING_BARS = { 'geo-flood-678': { maxWords: 23, maxChars: 111, maxMean: 4.74 }, 'evolution-readiness-000': { maxWords: 25, maxChars: 118, maxMean: 4.74 }, 'wildfire-830': { maxWords: 25, maxChars: 118, maxMean: 5.73 } };
 const live = (r) => r.status !== 'WITHDRAWN';
 
 // IT13: the Flood Explorer's value of each setting at load, when neither the page nor the student sets it: the
@@ -131,7 +151,7 @@ export const INTRO_CURRICULA = {
     sim: 'wildfire-model', prefix: 'W', reader: 'wildfire-model',
     pageOrder: ['apps/activity/src/curricula/wildfire-830/index.ts', 'WILDFIRE_PAGE_ORDER'],
     signWordings: ['packages/contracts/src/statements/sign-wordings.ts', 'WILDFIRE_SIGN_WORDINGS'],
-    affordances: 'docs/pedagogy/store/authored/affordances-wildfire.json', pageRun: null,
+    affordances: 'docs/pedagogy/store/authored/affordances-wildfire.json', pageRun: 'wildfire',
   },
 };
 
@@ -151,6 +171,45 @@ function signWordingsOf(readFile, [file, name]) {
 const { FLOOD_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/flood-page-table.ts')).href);
 // Plan 030 EP: Evolution Readiness's page table (no imports of its own), for its page order and page run.
 const { ER_PAGE_TABLE, ER_PAGE_ORDER } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
+// Plan 030 WR2: wildfire's page table (as scripts/pedagogy-reveal.mjs reads it).
+const { WILDFIRE_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-page-table.ts')).href);
+
+// Plan 030 WR2 (the owner's round-8 WR-W-IT13 = after-rows, "build them together with the first wildfire intro rows"):
+// IT13 (b) on WILDFIRE: what the page's own run allows, per setting, from wildfire-page-table.ts. A TARGET (the page asks
+// the student to vary it) may take any value the page offers (drought: Setup's levels; wind speed 0..30 mph; spark
+// position: the target's values, else any place); a setting the page PRESCRIBES takes the values it names; any other
+// setting keeps the page's START value (the preset's zones, wind). Zone settings are the union over the start's zones.
+// Wind speed is in mph as the screen shows it (as the reveal's holds name it). Null for a page not in the table.
+const ZONE_SETTINGS = { drought: 'drought', vegetation: 'vegetation', terrain: 'terrain' };
+export function wildfirePageRun(page, table = WILDFIRE_PAGE_TABLE) {
+  const row = table.find((r) => r.id === page);
+  if (!row) return null;
+  const out = {};
+  const presc = (v) => [...new Set(row.prescribed.filter((p) => p.variable === v).flatMap((p) => p.values))];
+  for (const [s, key] of Object.entries(ZONE_SETTINGS)) {
+    const start = [...new Set(row.start.zones.map((z) => z[key]))];
+    if (row.targets.includes(s)) out[s] = { allowed: [...(row.targetValues[s] ?? row.offered[s])], value: start[0], why: 'the page asks the student to vary it' };
+    else if (presc(s).length) out[s] = { allowed: presc(s), value: presc(s)[0], why: 'the page tells the student to set it' };
+    else out[s] = { allowed: start, value: start[0], why: "the page's start (its preset)" };
+  }
+  const mph = Array.from({ length: row.offered['wind-speed'].max - row.offered['wind-speed'].min + 1 }, (_, i) => row.offered['wind-speed'].min + i);
+  if (row.targets.includes('wind-speed')) out['wind-speed'] = { allowed: mph, value: row.start.wind.mph, why: 'the page asks the student to vary it' };
+  else if (presc('wind-speed').length) out['wind-speed'] = { allowed: presc('wind-speed'), value: presc('wind-speed')[0], why: 'the page tells the student to set it' };
+  else out['wind-speed'] = { allowed: [row.start.wind.mph], value: row.start.wind.mph, why: "the page's start (its preset)" };
+  out['wind-direction'] = row.targets.includes('wind-direction') ? { allowed: ['any angle'], value: row.start.wind.direction, why: 'the page asks the student to vary it' } : { allowed: [row.start.wind.direction], value: row.start.wind.direction, why: "the page's start (its preset)" };
+  const sp = row.targets.includes('spark-position') ? [...(row.targetValues['spark-position'] ?? ['any place'])] : presc('spark-position').length ? presc('spark-position') : ['any place'];
+  out['spark-position'] = { allowed: sp, value: sp[0], why: row.targets.includes('spark-position') ? 'the page asks the student to vary it' : presc('spark-position').length ? 'the page tells the student to set it' : 'the page names no place' };
+  return out;
+}
+// Plan 030 WR2: the page's zone count (IT4 on wildfire), and the settings whose change the page itself asks for (IT11,
+// IT12 on wildfire): its targets, and a setting the page prescribes two or more different values for.
+export const wildfireZoneCount = (page, table = WILDFIRE_PAGE_TABLE) => table.find((r) => r.id === page)?.zoneCount ?? null;
+export function wildfirePageAsks(page, table = WILDFIRE_PAGE_TABLE) {
+  const row = table.find((r) => r.id === page);
+  if (!row) return [];
+  const many = [...new Set(row.prescribed.map((p) => p.variable))].filter((v) => new Set(row.prescribed.filter((p) => p.variable === v).flatMap((p) => p.values)).size >= 2);
+  return [...new Set([...row.targets, ...many])];
+}
 
 // Plan 030 EP, IT13 (b) on Evolution Readiness: what the page's own run allows, per setting. The flower-box pages that
 // hold intro rows (a1p3, a1p4) have no control of their own: what a run shows depends only on where the student plants,
@@ -197,7 +256,9 @@ export function loadIntroContext(curriculum, readFile = readRoot, readers = read
   const surf = surfaces ?? entry.surfaces ?? {};
   const stmts = statements ?? entry.statements ?? [];
   const lesson = JSON.parse(readFile(`docs/pedagogy/store/authored/lesson-${c.sim}.json`));
-  const ctx = { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : c.pageRun === 'evo' ? evoPageRun(p) : null) };
+  const ctx = { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : c.pageRun === 'evo' ? evoPageRun(p) : c.pageRun === 'wildfire' ? wildfirePageRun(p) : null) };
+  // Plan 030 WR2: wildfire's zone counts (IT4) and page-asked settings (IT11, IT12); null elsewhere (unchanged rules).
+  if (c.pageRun === 'wildfire') { ctx.zoneCount = (p) => wildfireZoneCount(p); ctx.pageAsks = (p) => wildfirePageAsks(p); }
   ctx.introStatements = new Map((Array.isArray(stmts) ? stmts : []).filter((x) => x && typeof x.id === 'string').map((x) => [x.id, x]));
   ctx.learningPoints = new Set((lesson.learning_points || []).map((l) => l.id));
   ctx.introConditions = conditionsOf(rows ?? entry.rows ?? []);
@@ -226,6 +287,11 @@ export function achievableOn(signs, page, ctx) {
       if (!ctx.affordances.has(x)) reasons.push(`${id}'s surface "${x}" is not an affordance of ${ctx.info.affordances}`);
       else if (!offers.has(x)) reasons.push(`${id}'s surface "${x}" is not on ${page} (the page offers ${[...offers].filter((o) => ctx.affordances.get(o).kind === 'display').join(', ')})`);
     }
+  }
+  // Plan 030 WR2 (IT4 tightened, per page): on wildfire a sign whose one run needs more zones than the page has.
+  if (ctx.zoneCount) for (const id of signs) {
+    const rv = revealOf(id, ctx);
+    if (rv && rv.comparison === 'zones-or-runs' && rv.minimumRuns > (ctx.zoneCount(page) ?? 0)) reasons.push(`${id} needs ${rv.minimumRuns} zones in one run; ${page} has ${ctx.zoneCount(page)}`);
   }
   const run = ctx.pageRun(page);
   if (!run) return { ok: false, recipe: null, reasons: [...reasons, `no page-run table for ${ctx.info.sim} (IT13 (b) cannot be checked)`] };
@@ -356,11 +422,13 @@ export function checkIntroRows(curriculum, rows, ctx) {
       const rv = revealOf(id, ctx);
       if (!rv || rv.cannotShow) se('IT4: no G3 reveal entry a run can show');
       else {
-        const one = (rv.comparison === 'within-run' && rv.minimumRuns === 1) || (ctx.info.sim === 'wildfire-model' && rv.comparison === 'zones-or-runs' && rv.minimumRuns <= 3);
-        if (!one) se(`IT4: not one run (comparison ${rv.comparison}, minimumRuns ${rv.minimumRuns})`);
+        // Plan 030 WR2: on wildfire, at most the zone count of the activity's pages (was: <= 3).
+        const zones = ctx.zoneCount ? Math.max(0, ...ctx.pageOrder.filter((p) => activityOf(p) === r.activity).map((p) => ctx.zoneCount(p) ?? 0)) : 0;
+        const one = (rv.comparison === 'within-run' && rv.minimumRuns === 1) || (ctx.info.sim === 'wildfire-model' && rv.comparison === 'zones-or-runs' && rv.minimumRuns <= zones);
+        if (!one) se(`IT4: not one run (comparison ${rv.comparison}, minimumRuns ${rv.minimumRuns}${ctx.zoneCount ? `; the pages of ${r.activity} have at most ${zones} zones` : ''})`);
       }
       // IT6.
-      if (intro ? !INTRO_READER_KINDS.includes(ctx.introStatements.get(id).reader?.kind) : statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') se(`IT6: no computable reader (${intro ? `intro reader ${ctx.introStatements.get(id).reader?.kind}` : statusOf(ctx.readers, ctx.info.reader, id)})`);
+      if (intro ? !readerKindsOf(curriculum).includes(ctx.introStatements.get(id).reader?.kind) : statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') se(`IT6: no computable reader (${intro ? `intro reader ${ctx.introStatements.get(id).reader?.kind}` : statusOf(ctx.readers, ctx.info.reader, id)})`);
       // IT7.
       const m = r.mechanism?.[id];
       const names = g1?.claimKind === 'mechanism';
@@ -419,9 +487,27 @@ export function checkIntroRows(curriculum, rows, ctx) {
     }
     // IT10, IT11, IT12 (over the signs whose truth is known).
     if (truth.size === 3 && [...truth.values()].every((v) => v === false)) re('IT10: all three statements are false in the model');
-    const varies = signs.filter((s) => (revealOf(s, ctx)?.vary || []).length > 0);
-    if (varies.length > 1) re(`IT11: ${varies.length} signs need a setting change (${varies.join(', ')}), at most 1`);
-    if (truth.size === 3 && !signs.some((s) => truth.get(s) === true && (revealOf(s, ctx)?.vary || []).length === 0)) re('IT12: no true sign a run with the page\'s default settings can support');
+    if (ctx.pageAsks) {
+      // Plan 030 WR2 (WR-W-IT11-IT12 = page-target): on wildfire, page by page; a change the page asks for is its run.
+      const pages = offered.length ? offered : ctx.pageOrder.filter((p) => activityOf(p) === r.activity);
+      const per = pages.map((p) => {
+        const asks = ctx.pageAsks(p);
+        const varies = signs.filter((s) => (revealOf(s, ctx)?.vary || []).some((v) => !v.setting || !asks.includes(v.setting)));
+        const it11 = varies.length <= 1;
+        const it12 = truth.size !== 3 || signs.some((s) => truth.get(s) === true && !varies.includes(s));
+        return { p, varies, it11, it12 };
+      });
+      if (!per.some((x) => x.it11 && x.it12)) {
+        const say = per.map((x) => `${x.p}: ${x.varies.length ? x.varies.join(', ') : 'none'}`).join('; ');
+        if (!per.some((x) => x.it11)) re(`IT11: on every page more than one sign needs a setting change the page does not ask for (${say}), at most 1`);
+        if (!per.some((x) => x.it12)) re(`IT12: on no page does a true sign need no setting change beyond what the page asks for (${say})`);
+        if (per.some((x) => x.it11) && per.some((x) => x.it12)) re(`IT11: IT11 and IT12 hold on no page together (${say})`);
+      }
+    } else {
+      const varies = signs.filter((s) => (revealOf(s, ctx)?.vary || []).length > 0);
+      if (varies.length > 1) re(`IT11: ${varies.length} signs need a setting change (${varies.join(', ')}), at most 1`);
+      if (truth.size === 3 && !signs.some((s) => truth.get(s) === true && (revealOf(s, ctx)?.vary || []).length === 0)) re('IT12: no true sign a run with the page\'s default settings can support');
+    }
   }
   return errs;
 }
@@ -456,7 +542,7 @@ export function checkIntroStatements(curriculum, entry, ctx) {
     if (!INTRO_SURFACE_KINDS.includes(s.surface)) se(`surface must be one of ${INTRO_SURFACE_KINDS.join(', ')}`);
     if (!ctx.surfaces[s.id]) se(`IT13: has no surfaces.${s.id} entry`);
     const rd = s.reader || {};
-    if (!INTRO_READER_KINDS.includes(rd.kind)) se(`IT6: reader kind "${rd.kind}" is not one of ${INTRO_READER_KINDS.join(', ')}`);
+    if (!readerKindsOf(curriculum).includes(rd.kind)) se(`IT6: reader kind "${rd.kind}" is not one of ${readerKindsOf(curriculum).join(', ')}`);
     if (rd.kind === 'peak-below-fraction' && !(rd.fraction > 0 && rd.fraction <= 0.5 && rd.mapAcres > 0)) se('reader peak-below-fraction needs 0 < fraction <= 0.5 and mapAcres');
     if (rd.kind === 'floods-after-rain-start' && !(Number.isInteger(rd.delayHours) && rd.delayHours > 0)) se('reader floods-after-rain-start needs delayHours, a positive integer');
     if (typeof rd.why !== 'string' || !rd.why.trim()) se('reader has no why');
@@ -533,6 +619,93 @@ export function introStatementRows(doc, readFile = readRoot) {
     out.push({ id: s.id, curriculum: cur, words: s.text, trueInModel: s.trueInModel, reader, hold: s.hold.map(claimMapHold) });
   }
   return out;
+}
+
+// ---- Plan 030 WR2: the DRAFTS (docs/pedagogy/store/authored/intro-drafts.json), checked and reported, never generated.
+// A draft statement is an intro-only statement with status PROPOSED and NO approval. Its check is IT16 with the approval
+// set aside (a provisional record, used for the check only); a draft row's report runs the whole row check (IT1 to
+// IT14) twice: AS DRAFTED (every draft sign then fails IT2, "no approval", which is the expected state) and WITH THE
+// DRAFTS' APPROVAL ASSUMED (what the row's check would say if the owner approved its drafted statements as written).
+export const IT_RULES = ['IT1', 'IT2', 'IT3', 'IT4', 'IT5', 'IT6', 'IT7', 'IT8', 'IT9', 'IT10', 'IT11', 'IT12', 'IT13', 'IT14'];
+const PROVISIONAL = { date: '0000-00-00', by: 'nobody: a provisional record for the drafts check only (plan 030 WR2)', how: 'not approved' };
+export const ruleOfError = (e) => (/ (IT\d+)[:]/.exec(e) || [])[1] || 'other';
+
+export function readDraftsFile(readFile = readRoot) {
+  try { return JSON.parse(readFile(DRAFTS_FILE)); } catch { return null; }
+}
+
+// { errors, rows: [{ id, signs, asDrafted: { rule: [errors] }, approved: { rule: [errors] } }] } per curriculum.
+export function checkIntroDrafts(drafts, readFile = readRoot, intro = readIntroFile(readFile)) {
+  const errors = [];
+  const report = {};
+  if (!drafts) return { errors, report };
+  if (!drafts.curricula || typeof drafts.curricula !== 'object') return { errors: ['IT drafts: the file has no curricula object'], report };
+  const readers = readerStatus(readFile);
+  for (const [cur, entry] of Object.entries(drafts.curricula)) {
+    const e = (m) => errors.push(`IT drafts ${cur}: ${m}`);
+    const base = intro?.curricula?.[cur] ?? {};
+    const list = Array.isArray(entry?.statements) ? entry.statements : [];
+    for (const st of list) {
+      if (st?.status !== 'PROPOSED') e(`${st?.id}: a draft's status is PROPOSED`);
+      if (st?.approval !== undefined) e(`${st?.id}: a draft carries no approval (an approved statement moves to ${INTRO_FILE})`);
+      if ((base.statements || []).some((x) => x.id === st?.id)) e(`${st?.id}: the id is already an intro-only statement of ${INTRO_FILE}`);
+    }
+    for (const r of entry?.rows || []) {
+      if (r?.status !== 'PROPOSED') e(`${r?.id}: a draft row's status is PROPOSED`);
+      if ((base.rows || []).some((x) => x.id === r?.id)) e(`${r?.id}: the id is already a row of ${INTRO_FILE}`);
+    }
+    const surfaces = { ...(base.surfaces || {}), ...(entry?.surfaces || {}) };
+    const statements = [...(base.statements || []), ...list];
+    const approvedAll = [...(base.statements || []), ...list.map(({ status: _s, ...x }) => ({ ...x, approval: PROVISIONAL }))];
+    const ctxAs = loadIntroContext(cur, readFile, readers, surfaces, statements, [...(base.rows || []), ...(entry?.rows || [])]);
+    const ctxOk = loadIntroContext(cur, readFile, readers, surfaces, approvedAll, [...(base.rows || []), ...(entry?.rows || [])]);
+    if (!ctxAs) { e('not a curriculum an intro triad may name'); continue; }
+    // IT16 on the drafts, the approval set aside.
+    const it16 = checkIntroStatements(cur, { statementsScope: entry.statementsScope, statements: list.map(({ status: _s, ...x }) => ({ ...x, approval: PROVISIONAL })) }, ctxOk);
+    errors.push(...it16.map((x) => `IT drafts ${cur}: ${x}`));
+    errors.push(...checkSurfaces(cur, entry?.surfaces, ctxOk).map((x) => `IT drafts ${cur}: ${x}`));
+    const byRule = (errs, row) => Object.fromEntries([...IT_RULES, 'other'].map((k) => [k, errs.filter((x) => x.includes(`: ${row.id}:`) && ruleOfError(x) === k)]).filter(([k, v]) => k !== 'other' || v.length));
+    report[cur] = (entry?.rows || []).map((row) => {
+      const asDrafted = checkIntroRows(cur, [row], ctxAs);
+      const approved = checkIntroRows(cur, [row], ctxOk);
+      return { id: row.id, signs: row.signs, offeredOn: offeredPagesOf(row, ctxOk), posedOn: scopedPagesOf(row, ctxOk), recipe: Object.fromEntries(offeredPagesOf(row, ctxOk).map((p) => [p, achievableOn(row.signs, p, ctxOk).recipe])), asDrafted: byRule(asDrafted, row), approved: byRule(approved, row) };
+    });
+  }
+  return { errors, report };
+}
+
+// The sheet's section for the drafts.
+function renderDrafts(drafts, readFile) {
+  const L = [];
+  const { errors, report } = checkIntroDrafts(drafts, readFile);
+  for (const [cur, entry] of Object.entries(drafts.curricula || {})) {
+    L.push(`## Drafts: ${cur} (NOT APPROVED; from \`${DRAFTS_FILE}\`; never generated or posed)`);
+    L.push('');
+    L.push('| Id | Draft | Wording (DRAFT) | Truth | Surface | Reader | Hold |');
+    L.push('|---|---|---|---|---|---|---|');
+    for (const st of entry.statements || []) L.push(`| ${st.id} | ${st.draft} | ${st.text} | ${truthWord(st.trueInModel)} | ${st.surface} (${(entry.surfaces?.[st.id]?.shows || []).join(' + ')}) | ${st.reader?.kind} | ${(st.hold || []).length ? st.hold.map((h) => `${h.setting} ${h.values.join('/')}`).join(', ') : 'none'} |`);
+    L.push('');
+    for (const st of entry.statements || []) L.push(`- ${st.id} evidence: ${st.evidence}`);
+    L.push('');
+    for (const r of report[cur] || []) {
+      L.push(`### ${r.id} (activity a2): ${r.signs.join(' / ')}. PROPOSED, NOT APPROVED`);
+      L.push('');
+      L.push(`Offered in full on: ${r.offeredOn.join(', ') || 'none'}; posable (IT5, IT13, IT14) with the drafts approved: ${r.posedOn.join(', ') || 'none'}.${Object.entries(r.recipe).map(([p, rc]) => ` ${p}'s one run: ${recipeText(rc)}.`).join('')}`);
+      L.push('');
+      L.push('As drafted, the check stops at IT2 for each unapproved draft sign, so that sign\'s IT3 to IT9 are read only in the right-hand column.');
+      L.push('');
+      L.push('| Rule | As drafted | With the drafts approved as written |');
+      L.push('|---|---|---|');
+      for (const k of IT_RULES) {
+        const cell = (x) => (x[k] || []).length ? `fails: ${x[k].map((m) => m.replace(/^IT [^:]+: [^:]+: /, '')).join('; ').replace(/\|/g, '\\|')}` : 'passes';
+        L.push(`| ${k} | ${cell(r.asDrafted)} | ${cell(r.approved)} |`);
+      }
+      L.push('');
+    }
+  }
+  L.push(errors.length ? `Drafts check: FAILS\n\n${errors.map((x) => `- ${x}`).join('\n')}` : 'Drafts check: the drafts pass IT16 with the approval set aside, and their surfaces and ids pass.');
+  L.push('');
+  return L;
 }
 
 // ---- The owner's review sheet.
@@ -622,6 +795,9 @@ export function renderIntroSheet(doc, readFile = readRoot) {
       L.push('');
     }
   }
+  // Plan 030 WR2: the drafts, after every curriculum (so the curricula's own sections are unchanged).
+  const drafts = readDraftsFile(readFile);
+  if (drafts) L.push(...renderDrafts(drafts, readFile));
   return `${L.join('\n').trimEnd()}\n`;
 }
 
@@ -633,6 +809,8 @@ export function readIntroFile(readFile = readRoot) {
 export function checkIntroCommitted(readFile = readRoot) {
   const doc = readIntroFile(readFile);
   const errs = checkIntroTriads(doc, readFile);
+  // Plan 030 WR2: the drafts' own check (not the rule report: a draft row may fail rules; that is what the sheet shows).
+  errs.push(...checkIntroDrafts(readDraftsFile(readFile), readFile, doc).errors);
   let current = null;
   try { current = readFile(INTRO_SHEET); } catch { current = null; }
   if (current !== renderIntroSheet(doc, readFile)) errs.push(`IT: ${INTRO_SHEET} is not what the script writes; run node scripts/pedagogy-intro-triads.mjs`);

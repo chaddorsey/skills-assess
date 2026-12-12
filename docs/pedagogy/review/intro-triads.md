@@ -184,3 +184,137 @@ Offered in full on: a1p4. Achievable (IT13) on: a1p4.
 Why: Plan 030 BR4 (BR4-E-IE-a1p4-B), for a1p4: two true statements and one false; ST-E-001 is also on a1p3. One run with the packets planted across the boxes settles each: a kind flowering in one box and not in another (ST-E-001), two kinds flowering in different boxes (ST-E-005), a plant doing worse in a brighter box than in a darker one (ST-E-008 discounted).
 
 Check: IT1 to IT15 pass.
+
+## wildfire-830
+
+No row may be posed (every row is withdrawn, or there is none).
+
+### IW-1 (activity a2) WITHDRAWN
+
+Signs: ST-W-011, ST-W-012, ST-W-013. Withdrawn 2026-12-11 by the owner (round-8 review page, read 2026-12-12 01:18Z), recorded by plan 030 WR2: The owner's round-8 answer WR-W-IW-1 = drop, the label "drop: not a wildfire intro triad" (rows as the owner saw them: docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json, section wr; answers: docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json). Recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WR2". Do not re-propose it as a wildfire intro triad.
+
+Why it was proposed: Plan 030 B5 IW-1 (a2p5): triad TR-W-04's three signs; one run with a spark at the bottom of one Mountains zone and one at the top of the other settles all three (plan 030 WR: on the real recorded a2p5 run ST-W-011 was supported and ST-W-012, 013 discounted, docs/completion/030-WR.md).
+
+### IW-2 (activity a3) WITHDRAWN
+
+Signs: ST-W-016, ST-W-018, ST-W-001. Withdrawn 2026-12-11 by the owner (round-8 review page, read 2026-12-12 01:18Z), recorded by plan 030 WR2: The owner's round-8 answer WR-W-IW-2-IW-3 = withdraw, the label "withdraw: drop IW-2 and IW-3" (docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json, section wr; docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json). Plan 030 WR's evidence: no one run settles it (ST-W-001 needs the zones to differ in drought, ST-W-016 and ST-W-018 in vegetation with drought the same), and a3p2 is not in wildfire's page order (a2p3, a2p4, a2p5). Recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WR2".
+
+Why it was proposed: Plan 030 B5 IW-2 (a3p2): Grass against Forest, three vegetation kinds, two drought levels.
+
+### IW-3 (activity a2) WITHDRAWN
+
+Signs: ST-W-001, ST-W-003, ST-W-016. Withdrawn 2026-12-11 by the owner (round-8 review page, read 2026-12-12 01:18Z), recorded by plan 030 WR2: The owner's round-8 answer WR-W-IW-2-IW-3 = withdraw, the label "withdraw: drop IW-2 and IW-3" (docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json, section wr; docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json). Plan 030 WR's evidence: three different set-ups (drought; a spark on a slope; vegetation), so no one run settles it. Recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WR2".
+
+Why it was proposed: Plan 030 B5 IW-3 (a2p3, wildfire's first model page): drought, the spark's place, Grass against Forest.
+
+## Drafts: wildfire-830 (NOT APPROVED; from `docs/pedagogy/store/authored/intro-drafts.json`; never generated or posed)
+
+| Id | Draft | Wording (DRAFT) | Truth | Surface | Reader | Hold |
+|---|---|---|---|---|---|---|
+| ST-WI-001 | WR2-D1 | When the fire goes out, most of the land in each zone has not burned. | TRUE in the model | map (map) | most-unburned | terrain Plains, vegetation Shrub, wind-speed 0 |
+| ST-WI-002 | WR2-D2 | At first the fire spreads slowly, and then it spreads faster. | TRUE in the model | graph (graph) | speeds-up | none |
+| ST-WI-003 | WR2-D3 | The fire stops spreading by itself, even though nobody puts it out. | TRUE in the model | graph (graph) | burns-out | none |
+| ST-WI-004 | WR2-D4 | A fire spreads at the same speed from start to finish. | FALSE in the model | graph (graph) | speeds-up | none |
+| ST-WI-005 | WR2-D5 | A fire keeps spreading until all the land in its zone has burned. | FALSE in the model | map (map) | most-unburned | none |
+| ST-WI-006 | WR2-D6 | A fire never stops on its own; people have to put it out. | FALSE in the model | graph (graph) | burns-out | none |
+
+- ST-WI-001 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every one of the 33 runs every zone burned under half of its cells: the most any zone burned was 16.9853 percent (18,561 acres; Medium Drought, a 90.6-hour run); the least 0.6198 percent (No Drought). 33 of 33 runs supported it; none went the other way.
+- ST-WI-002 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every run each zone's first hour on the graph was 0.0114 or 0.0116 thousand acres, and its steepest hour 0.1252 to 1.0417. 33 of 33 supported it; none went the other way. Also true on the 8 a2p4 runs at 0 and 20 mph (first hour 0.0114 to 0.1042, steepest 0.2431 to 2.197).
+- ST-WI-003 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. Every run ended by itself (SimulationEnded "ByItself") after 42.6, 51.4, 66.6, 75.8, 90.6 to 90.8 or 100.2 model hours: the model stops a low-intensity fire's spread on a day drawn at random (probability 0.6, 0.6, 0.7, 0.8, 1.0 on days 1 to 5; docs/research/pedagogy/12-presets.md 5.3), so the length varies from run to run but every run ends. 33 of 33.
+- ST-WI-004 evidence: False in the model: every line on the graph starts nearly flat and gets steeper (the evidence of ST-WI-002). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 runs discounted it.
+- ST-WI-005 evidence: False in the model: the fire goes out with most of each zone unburned (the evidence of ST-WI-001: at most 16.9853 percent of a zone on a2p3; at most 41.8905 percent on the a2p4 runs at 20 mph). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 a2p3 runs, and all 8 a2p4 runs, discounted it.
+- ST-WI-006 evidence: False in the model: every run that is not cut ends by itself, with no fire line or helitack (a2p3 offers neither; the evidence of ST-WI-003). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 discounted it.
+
+### IW-4 (activity a2): ST-W-001 / ST-WI-001 / ST-WI-004. PROPOSED, NOT APPROVED
+
+Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, wind-speed 0, wind-direction 0, spark-position bottom.
+
+As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
+
+| Rule | As drafted | With the drafts approved as written |
+|---|---|---|
+| IT1 | passes | passes |
+| IT2 | fails: sign 2 (ST-WI-001): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-004): IT2: an intro-only statement with no approval { date, by, how } | passes |
+| IT3 | passes | passes |
+| IT4 | passes | passes |
+| IT5 | passes | passes |
+| IT6 | passes | passes |
+| IT7 | passes | passes |
+| IT8 | passes | passes |
+| IT9 | passes | passes |
+| IT10 | passes | passes |
+| IT11 | passes | passes |
+| IT12 | passes | passes |
+| IT13 | passes | passes |
+| IT14 | passes | passes |
+
+### IW-5 (activity a2): ST-W-001 / ST-WI-002 / ST-WI-005. PROPOSED, NOT APPROVED
+
+Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, terrain Mountains, wind-speed 0, wind-direction 0, spark-position bottom.
+
+As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
+
+| Rule | As drafted | With the drafts approved as written |
+|---|---|---|
+| IT1 | passes | passes |
+| IT2 | fails: sign 2 (ST-WI-002): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-005): IT2: an intro-only statement with no approval { date, by, how } | passes |
+| IT3 | passes | passes |
+| IT4 | passes | passes |
+| IT5 | passes | passes |
+| IT6 | passes | passes |
+| IT7 | passes | passes |
+| IT8 | passes | passes |
+| IT9 | passes | passes |
+| IT10 | passes | passes |
+| IT11 | passes | passes |
+| IT12 | passes | passes |
+| IT13 | passes | passes |
+| IT14 | passes | passes |
+
+### IW-6 (activity a2): ST-W-001 / ST-WI-005 / ST-WI-006. PROPOSED, NOT APPROVED
+
+Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, terrain Mountains, wind-speed 0, wind-direction 0, spark-position bottom.
+
+As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
+
+| Rule | As drafted | With the drafts approved as written |
+|---|---|---|
+| IT1 | passes | passes |
+| IT2 | fails: sign 2 (ST-WI-005): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-006): IT2: an intro-only statement with no approval { date, by, how } | passes |
+| IT3 | passes | passes |
+| IT4 | passes | passes |
+| IT5 | passes | passes |
+| IT6 | passes | passes |
+| IT7 | passes | passes |
+| IT8 | passes | passes |
+| IT9 | passes | passes |
+| IT10 | passes | passes |
+| IT11 | passes | passes |
+| IT12 | passes | passes |
+| IT13 | passes | passes |
+| IT14 | passes | passes |
+
+### IW-7 (activity a2): ST-WI-001 / ST-WI-002 / ST-WI-006. PROPOSED, NOT APPROVED
+
+Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, wind-speed 0, wind-direction 0, spark-position bottom.
+
+As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
+
+| Rule | As drafted | With the drafts approved as written |
+|---|---|---|
+| IT1 | passes | passes |
+| IT2 | fails: sign 1 (ST-WI-001): IT2: an intro-only statement with no approval { date, by, how }; sign 2 (ST-WI-002): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-006): IT2: an intro-only statement with no approval { date, by, how } | passes |
+| IT3 | passes | passes |
+| IT4 | passes | passes |
+| IT5 | passes | passes |
+| IT6 | passes | passes |
+| IT7 | passes | passes |
+| IT8 | passes | passes |
+| IT9 | passes | passes |
+| IT10 | passes | passes |
+| IT11 | passes | passes |
+| IT12 | passes | passes |
+| IT13 | passes | passes |
+| IT14 | passes | passes |
+
+Drafts check: the drafts pass IT16 with the approval set aside, and their surfaces and ids pass.
