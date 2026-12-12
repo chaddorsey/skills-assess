@@ -1,0 +1,1852 @@
+{
+ "drought": [
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 13,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6143,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 19,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 25,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 66.6131,
+   "burnPercentage": [
+    4.7572,
+    4.7637
+   ],
+   "burnedAcres": [
+    5286,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.3643,
+    0.4398
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 31,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 37,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 90.8135,
+   "burnPercentage": [
+    9.5816,
+    9.9527
+   ],
+   "burnedAcres": [
+    10646,
+    10876
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.5236,
+    0.5787
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 43,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 49,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 66.6143,
+   "burnPercentage": [
+    4.7572,
+    4.7637
+   ],
+   "burnedAcres": [
+    5286,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.3643,
+    0.4398
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-mild",
+   "startedSeq": 55,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6143,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 18,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 24,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 30,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 36,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 42,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6143,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 48,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 90.6131,
+   "burnPercentage": [
+    9.5764,
+    16.9853
+   ],
+   "burnedAcres": [
+    10640,
+    18561
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.5236,
+    1.0417
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 54,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6143,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-mild-medium",
+   "startedSeq": 60,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 66.6143,
+   "burnPercentage": [
+    4.7572,
+    7.8676
+   ],
+   "burnedAcres": [
+    5286,
+    8597
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.3643,
+    0.625
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 17,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    4.7637
+   ],
+   "burnedAcres": [
+    1860,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1708,
+    0.4398
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 23,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    4.7637
+   ],
+   "burnedAcres": [
+    1860,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1708,
+    0.4398
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 29,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    4.7637
+   ],
+   "burnedAcres": [
+    1860,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1821,
+    0.4398
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 35,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 100.2143,
+   "burnPercentage": [
+    3.2386,
+    9.9527
+   ],
+   "burnedAcres": [
+    3598,
+    10876
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2391,
+    0.5903
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 41,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4151,
+   "burnPercentage": [
+    0.6198,
+    1.4548
+   ],
+   "burnedAcres": [
+    689,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.2431
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 47,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    4.7637
+   ],
+   "burnedAcres": [
+    1860,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1708,
+    0.4398
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 53,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4151,
+   "burnPercentage": [
+    0.6198,
+    1.4548
+   ],
+   "burnedAcres": [
+    689,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.2431
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-mild",
+   "startedSeq": 59,
+   "zones": [
+    "No Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4139,
+   "burnPercentage": [
+    0.6198,
+    1.4548
+   ],
+   "burnedAcres": [
+    689,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.2431
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 19,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4151,
+   "burnPercentage": [
+    0.6198,
+    2.3319
+   ],
+   "burnedAcres": [
+    689,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 25,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 100.2131,
+   "burnPercentage": [
+    3.2386,
+    16.98
+   ],
+   "burnedAcres": [
+    3598,
+    18555
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2391,
+    1.0417
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 31,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    7.8676
+   ],
+   "burnedAcres": [
+    1860,
+    8597
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1821,
+    0.625
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 37,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4139,
+   "burnPercentage": [
+    0.6198,
+    2.3319
+   ],
+   "burnedAcres": [
+    689,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 43,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4139,
+   "burnPercentage": [
+    0.6198,
+    2.3319
+   ],
+   "burnedAcres": [
+    689,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 49,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    7.8676
+   ],
+   "burnedAcres": [
+    1860,
+    8597
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1708,
+    0.625
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 55,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 51.4151,
+   "burnPercentage": [
+    0.6198,
+    2.3319
+   ],
+   "burnedAcres": [
+    689,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1252,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p3-no-medium",
+   "startedSeq": 61,
+   "zones": [
+    "No Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 75.8135,
+   "burnPercentage": [
+    1.6736,
+    7.8676
+   ],
+   "burnedAcres": [
+    1860,
+    8597
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.1708,
+    0.625
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr-a2p3-drought",
+   "startedSeq": 18,
+   "zones": [
+    "Mild Drought",
+    "Medium Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    2.3319
+   ],
+   "burnedAcres": [
+    1722,
+    2548
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.3472
+   ],
+   "drought": "drier-faster",
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  }
+ ],
+ "wind": [
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 13,
+   "windySeq": 45,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 90: 92.2865 thousand acres at 20 mph against 21.1053 at 0 mph",
+    "zone 2 by hour 90: 70.653 thousand acres at 20 mph against 21.9333 at 0 mph",
+    "calm run seq 13 read at the natural end; windy run seq 45 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 13,
+   "windySeq": 109,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 81: 61.0504 thousand acres at 20 mph against 20.9573 at 0 mph",
+    "zone 2 by hour 81: 39.4585 thousand acres at 20 mph against 21.8754 at 0 mph",
+    "calm run seq 13 read at the natural end; windy run seq 109 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 13,
+   "windySeq": 173,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 81: 61.0503 thousand acres at 20 mph against 20.9573 at 0 mph",
+    "zone 2 by hour 81: 39.4584 thousand acres at 20 mph against 21.8754 at 0 mph",
+    "calm run seq 13 read at the natural end; windy run seq 173 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 13,
+   "windySeq": 237,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 81: 61.0502 thousand acres at 20 mph against 20.9573 at 0 mph",
+    "zone 2 by hour 81: 39.4584 thousand acres at 20 mph against 21.8754 at 0 mph",
+    "calm run seq 13 read at the natural end; windy run seq 237 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 77,
+   "windySeq": 45,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 66: 80.4819 thousand acres at 20 mph against 10.4842 at 0 mph",
+    "zone 2 by hour 66: 59.3792 thousand acres at 20 mph against 10.4978 at 0 mph",
+    "calm run seq 77 read at the natural end; windy run seq 45 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 141,
+   "windySeq": 45,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 54.7664 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 36.4609 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 141 read at the natural end; windy run seq 45 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 205,
+   "windySeq": 45,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 54.7664 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 36.4609 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 205 read at the natural end; windy run seq 45 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 77,
+   "windySeq": 109,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 66: 60.6861 thousand acres at 20 mph against 10.4842 at 0 mph",
+    "zone 2 by hour 66: 39.3544 thousand acres at 20 mph against 10.4978 at 0 mph",
+    "calm run seq 77 read at the natural end; windy run seq 109 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 77,
+   "windySeq": 173,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 66: 60.686 thousand acres at 20 mph against 10.4842 at 0 mph",
+    "zone 2 by hour 66: 39.3543 thousand acres at 20 mph against 10.4978 at 0 mph",
+    "calm run seq 77 read at the natural end; windy run seq 173 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 77,
+   "windySeq": 237,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 66: 60.6859 thousand acres at 20 mph against 10.4842 at 0 mph",
+    "zone 2 by hour 66: 39.3543 thousand acres at 20 mph against 10.4978 at 0 mph",
+    "calm run seq 77 read at the natural end; windy run seq 237 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 141,
+   "windySeq": 109,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 51.0443 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 32.6643 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 141 read at the natural end; windy run seq 109 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 205,
+   "windySeq": 109,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 51.0443 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 32.6643 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 205 read at the natural end; windy run seq 109 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 141,
+   "windySeq": 173,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 51.0442 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 32.6642 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 141 read at the natural end; windy run seq 173 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 141,
+   "windySeq": 237,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 51.0441 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 32.6527 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 141 read at the natural end; windy run seq 237 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 205,
+   "windySeq": 173,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 51.0442 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 32.6642 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 205 read at the natural end; windy run seq 173 read at the natural end"
+   ]
+  },
+  {
+   "claim": "ST-W-006",
+   "page": "a2p4",
+   "calmSeq": 205,
+   "windySeq": 237,
+   "verdict": "supports",
+   "result": "windier-more",
+   "detail": [
+    "zone 1 by hour 42: 51.0441 thousand acres at 20 mph against 3.415 at 0 mph",
+    "zone 2 by hour 42: 32.6527 thousand acres at 20 mph against 3.206 at 0 mph",
+    "calm run seq 205 read at the natural end; windy run seq 237 read at the natural end"
+   ]
+  }
+ ],
+ "windRuns": [
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 13,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 90.8135,
+   "burnPercentage": [
+    9.5764,
+    9.9527
+   ],
+   "burnedAcres": [
+    10640,
+    10876
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.5236,
+    0.5787
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 45,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 20,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 100.0127,
+   "burnPercentage": [
+    41.8905,
+    32.0693
+   ],
+   "burnedAcres": [
+    46545,
+    35044
+   ],
+   "firstHour": [
+    0.1025,
+    0.1042
+   ],
+   "steepestHour": [
+    2.197,
+    1.4237
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 77,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 66.6143,
+   "burnPercentage": [
+    4.7572,
+    4.7637
+   ],
+   "burnedAcres": [
+    5286,
+    5205
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.3643,
+    0.4398
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 109,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 20,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 81.0143,
+   "burnPercentage": [
+    27.7014,
+    17.9044
+   ],
+   "burnedAcres": [
+    30779,
+    19565
+   ],
+   "firstHour": [
+    0.1025,
+    0.1042
+   ],
+   "steepestHour": [
+    2.197,
+    1.4237
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 141,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6143,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 173,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 20,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 81.0143,
+   "burnPercentage": [
+    27.7014,
+    17.9044
+   ],
+   "burnedAcres": [
+    30779,
+    19565
+   ],
+   "firstHour": [
+    0.1025,
+    0.1042
+   ],
+   "steepestHour": [
+    2.197,
+    1.4237
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 205,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 0,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 42.6155,
+   "burnPercentage": [
+    1.5496,
+    1.4548
+   ],
+   "burnedAcres": [
+    1722,
+    1590
+   ],
+   "firstHour": [
+    0.0114,
+    0.0116
+   ],
+   "steepestHour": [
+    0.2618,
+    0.2431
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-001:supports",
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  },
+  {
+   "fixture": "wr2-a2p4-wind",
+   "startedSeq": 237,
+   "zones": [
+    "Mild Drought",
+    "Mild Drought"
+   ],
+   "mph": 20,
+   "sparks": [
+    "neither",
+    "neither"
+   ],
+   "how": "natural end",
+   "hours": 81.0131,
+   "burnPercentage": [
+    27.7014,
+    17.9044
+   ],
+   "burnedAcres": [
+    30779,
+    19565
+   ],
+   "firstHour": [
+    0.1025,
+    0.1042
+   ],
+   "steepestHour": [
+    2.197,
+    1.4237
+   ],
+   "drought": null,
+   "drafts": [
+    "ST-WI-002:supports",
+    "ST-WI-003:supports",
+    "ST-WI-004:discounts",
+    "ST-WI-005:discounts",
+    "ST-WI-006:discounts"
+   ]
+  }
+ ]
+}

@@ -524,3 +524,58 @@ The owner answered all 8 round-5 rows (`docs/pedagogy/review/answers-2026-12-11-
 - Still without a reader on evo: ST-E-011 (not funded); ST-E-006 and 007 on a2p2 (a field model, no per-box data).
 - Plan 030 work not started: Lab statements; wildfire claim readers, then wildfire claim cards. Connected Bio's
   opening is on hold by the owner.
+
+## 17. Round-7 answers (2026-12-11): the ER2 readers stand as built
+
+The owner answered the three round-7 rows with the recommended choices
+(`docs/pedagogy/review/answers-2026-12-11-intro-round-7/responses.json`): `ER2-E-019-would` = seen, `ER2-E-013-box` =
+new-box, `ER2-E-inspect-pages` = three-only. All three are what unit ER2 built; no code change. Section 16's
+merged-tree browser run (queue label `mainer2`): ea1-evo-arc, ie1-evo-intro, er-boots, defaults-on, it1-intro-triad
+all exit 0. No review page is open. Not started and awaiting the owner's word to begin: Lab statements; wildfire
+claim readers, then wildfire claim cards; Connected Bio's opening (on hold). Nothing on main is pushed.
+
+## 18. The Lab and wildfire readers (2026-12-11, evening); round 8 open
+
+The owner, in chat: "Do the Lab statements and the wildfire claim readers".
+
+- **Plan 030 unit WR** (`docs/completion/030-WR.md`; merge `ba228fbd`): pure wildfire claim readers
+  (`apps/activity/src/sims/wildfire-model/facts/claims.ts`) for ST-W-001, 003, 008, 011–016, 018, 020, each confirmed on
+  a real recording; read by nothing a student sees; nothing added to the record. Finding: no triad of approved
+  statements can be settled by one ordinary run on a2p3 (wildfire's intro page by the owner's `C-wildfire`).
+- **Plan 030 unit LB** (`docs/completion/030-LB.md`; merge `9a787c4a`, the plan-030 file's two appended sections both
+  kept): per-run readers for the Lab's five statements and the adapt point on the Lab's pages through the shared
+  presenter. Off by default (`intro=1` is not in the Lab's profile), and as built never reached in real use, because
+  nothing on the Lab brings an answered statement back for the second answer flood's moment waits for.
+- Checked on the merged tree (`9a787c4a`): tsc clean ×5; vitest activity 440 files, 5932 passed; `test:scripts` 495
+  pass; pedagogy-check 33. Pins and browser runs were the units', on their branches.
+- `ft2-triads`' wildfire test fails on main and has since WF2 (`44545ff2`, 2026-12-09): the engine poses a statement only
+  after a run completed in the current visit, and the spec's second visit runs none. Not caused by plan 030; diagnosis
+  by reading, no browser run. Not fixed (round-8 row `R8-ft2`).
+- **Round 8** is open: page https://claude.ai/artifact/MYPBXfBKGmVskT43C3j9Zw (slug
+  `a6587ffa-df2d-4111-aba5-2a9d6a424f26`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-8-2026-12-11/`; 5 `LB-*` rows, 12 `WR-W-*` rows, `R8-ft2`.
+
+## 19. Round-8 answers applied (2026-12-11, night); round 9 open
+
+The owner answered all 18 round-8 rows (`docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json`, commit
+`7fc77561`). Three differ from the recommendation: `LB-budget` = exempt, `WR-W-IW-1` = drop, `WR-W-adapt-write` = fund.
+
+- **Plan 030 unit LB2** (`docs/completion/030-LB2.md`; merge `b15a5921`): the Lab's adapt point comes at a run's end
+  (Reset or a Starting Water Level change), `intro=1` is in the Lab's defaults profile (the owner's `LB-default`),
+  and the point is outside the Lab's visit budget. Checked on the merged tree: tsc clean ×5; vitest activity 441 files,
+  5944 passed; `test:scripts` 495; pedagogy-check 33.
+- **Plan 030 unit WR2** (`docs/completion/030-WR2.md`; merge `044c113d`, the plan-030 file's appended sections all
+  kept): six intro-only a2p3 statements ST-WI-001…006 drafted in `docs/pedagogy/store/authored/intro-drafts.json`
+  (PROPOSED; no generator reads the file; unseen by students), with readers and 33 real recorded a2p3 runs; rows
+  IW-1…3 withdrawn; the intro check's wildfire rules (page-target, zone count, IT13 table) with flood's and evo's
+  results byte-identical before and after; the two-run wind reader for ST-W-006 (`facts/wind.ts`, wired nowhere);
+  `ft2-triads`' wildfire test fixed (test only). Checked on the merged tree: tsc clean ×5; vitest activity 444 files,
+  5983 passed; `test:scripts` 501; pedagogy-check 33. Pins and browser batches were the units', on their branches;
+  a merged-tree browser run is queue label `mainlb2` (g9-dispute-button, lb1-lab-arc, lab-switches, defaults-on).
+- **Round 9** is open: page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug
+  `7238f7f8-7efc-495a-bc79-38c3dd98d0ae`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-9-2026-12-11/`; rows `WR2-D1`…`D6` (the drafted wordings), `WR2-rows`,
+  `WR2-a2p4`, `WR2-001-hold`, `WR2-wind-speeds`, `LB2-author-budget`.
+- Not started: moving approved drafts into `intro-triads.json`; wildfire's intro port and wiring; wildfire's claim
+  cards / "Test this" / pointable box (the owner's `C-wildfire-pieces`: after the readers); ST-F-010 is posed by no
+  Lab rule.

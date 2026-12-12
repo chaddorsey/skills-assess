@@ -16,7 +16,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
 import { statusOf } from './pedagogy/reader-status.mjs';
-import { loadIntroContext, revealOf, signText, offeredPagesOf, achievableOn, recipeText, checkIntroRows, activityOf, introScopeSize, isIntroStatement, truthOf, INTRO_READER_KINDS } from './pedagogy-intro-triads.mjs';
+import { loadIntroContext, revealOf, signText, offeredPagesOf, achievableOn, recipeText, checkIntroRows, activityOf, introScopeSize, isIntroStatement, truthOf, readerKindsOf } from './pedagogy-intro-triads.mjs';
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -39,7 +39,7 @@ export function signOnPage(id, page, ctx) {
   if (!rv || rv.cannotShow) lacks.push('a reveal a run can show (IT4)');
   else if (!(rv.comparison === 'within-run' && rv.minimumRuns === 1)) lacks.push(`one run (IT4: ${rv.comparison}, ${rv.minimumRuns} runs)`);
   else if (!(rv.availableOn || []).some((a) => a.page === page && a.offers === 'all')) lacks.push(`the page's offer (IT5: ${(rv.availableOn || []).find((a) => a.page === page)?.offers ?? 'none'}${(rv.availableOn || []).find((a) => a.page === page)?.missing ? `, missing ${(rv.availableOn || []).find((a) => a.page === page).missing.join('; ')}` : ''})`);
-  if (intro ? !INTRO_READER_KINDS.includes(ctx.introStatements.get(id).reader?.kind) : statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') lacks.push(`a computable reader (IT6: ${intro ? ctx.introStatements.get(id).reader?.kind : statusOf(ctx.readers, ctx.info.reader, id)})`);
+  if (intro ? !readerKindsOf(ctx.curriculum).includes(ctx.introStatements.get(id).reader?.kind) : statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') lacks.push(`a computable reader (IT6: ${intro ? ctx.introStatements.get(id).reader?.kind : statusOf(ctx.readers, ctx.info.reader, id)})`);
   let recipe = null;
   if (rv && !rv.cannotShow) {
     const a = achievableOn([id], page, ctx);

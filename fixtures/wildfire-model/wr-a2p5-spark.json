@@ -1,0 +1,459 @@
+{
+ "about": "Plan 030 WR: the record of e2e/wr1-wildfire-readers.spec.ts walk a2p5-spark on a2p5, a real run made in the browser through the simulation's own controls; read by src/sims/wildfire-model/facts/claims-recorded.test.ts. Written only with HAZBOT_WR1_WRITE=1.",
+ "page": "a2p5",
+ "entries": [
+  {
+   "seq": 1,
+   "at": 1797033059278,
+   "rung": null,
+   "kind": "session",
+   "sessionId": "c882854e-5475-4f4a-a03c-9e33bd0d102d",
+   "persisted": true
+  },
+  {
+   "seq": 2,
+   "at": 1797033059278,
+   "rung": "a2p5",
+   "kind": "rung",
+   "enteredRung": "a2p5"
+  },
+  {
+   "seq": 3,
+   "at": 1797033060602,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationMouseEnter",
+   "data": {
+    "clientX": 582,
+    "clientY": 765,
+    "percentX": 46,
+    "percentY": 95
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 4,
+   "at": 1797033060602,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SparkButtonClicked",
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 5,
+   "at": 1797033060955,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SparkPlaced",
+   "data": {
+    "x": 0.11715480859703148,
+    "y": 0.41509429885272664,
+    "elevation": 4446.3164282054495
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 6,
+   "at": 1797033061230,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationMouseLeave",
+   "data": {
+    "clientX": -163,
+    "clientY": -11,
+    "percentX": -13,
+    "percentY": -1
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 7,
+   "at": 1797033061297,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationMouseEnter",
+   "data": {
+    "clientX": 582,
+    "clientY": 765,
+    "percentX": 46,
+    "percentY": 95
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 8,
+   "at": 1797033061297,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SparkButtonClicked",
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 9,
+   "at": 1797033061701,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SparkPlaced",
+   "data": {
+    "x": 0.8786611297261963,
+    "y": 0.3396226402807203,
+    "elevation": 15036.625971143174
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 10,
+   "at": 1797033061945,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationMouseLeave",
+   "data": {
+    "clientX": -163,
+    "clientY": -11,
+    "percentX": -13,
+    "percentY": -1
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 11,
+   "at": 1797033061979,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationMouseEnter",
+   "data": {
+    "clientX": 811,
+    "clientY": 763,
+    "percentX": 65,
+    "percentY": 95
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 12,
+   "at": 1797033061979,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SpeedChanged",
+   "data": {
+    "previousMultiplier": 1,
+    "multiplier": 4,
+    "label": "2x"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 13,
+   "at": 1797033062044,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationStarted",
+   "data": {
+    "preset": "mountainTwoZoneFixedTerrain",
+    "modelWidth": 120000,
+    "modelHeight": 80000,
+    "gridWidth": 240,
+    "cellSize": 500,
+    "gridHeight": 160,
+    "elevation": "data/mountains-mountains-heightmap.png",
+    "sparks": [
+     {
+      "x": 0.11715480859703148,
+      "y": 0.41509429885272664,
+      "zoneIdx": 0,
+      "tpi": [
+       -394.1888010171051,
+       -1426.7500725016525,
+       -2771.5311187631305
+      ]
+     },
+     {
+      "x": 0.8786611297261963,
+      "y": 0.3396226402807203,
+      "zoneIdx": 1,
+      "tpi": [
+       458.89526569291775,
+       2511.014145752866,
+       5061.939570669194
+      ]
+     }
+    ],
+    "maxTimeStep": 180,
+    "modelDayInSeconds": 8,
+    "windSpeed": 0,
+    "windDirection": 0,
+    "neighborsDist": 2.5,
+    "minCellBurnTime": 200,
+    "heightmapMaxElevation": 20000,
+    "tpiBands": [
+     3,
+     8,
+     15
+    ],
+    "tpiMarginFraction": 0.02,
+    "tpiDebug": false,
+    "zonesCount": 2,
+    "zones": [
+     {
+      "vegetation": "Shrub",
+      "terrainType": "Mountains",
+      "droughtLevel": "Mild Drought"
+     },
+     {
+      "vegetation": "Shrub",
+      "terrainType": "Mountains",
+      "droughtLevel": "Mild Drought"
+     }
+    ],
+    "towns": [],
+    "fillTerrainEdges": true,
+    "riverData": "data/river-texmap.png",
+    "windScaleFactor": 0.2,
+    "showModelDimensions": false,
+    "fireLineDelay": 1440,
+    "helitackDelay": 240,
+    "maxFireLineLength": 15000,
+    "helitackDropRadius": 2640,
+    "showBurnIndex": false,
+    "showVegetationKey": false,
+    "terrainGlyphContrast": [
+     6,
+     6,
+     6,
+     7
+    ],
+    "terrainGlyphContrastBurnt": 6,
+    "showZoneLines": true,
+    "showCoordsOnClick": false,
+    "unburntIslandProbability": 0.5,
+    "fireSurvivalProbability": 0.1,
+    "islandSeed": 991349115,
+    "runSeed": 4244448305,
+    "droughtIndexLocked": false,
+    "severeDroughtAvailable": false,
+    "riverColor": [
+     0.067,
+     0.529,
+     0.882,
+     1
+    ],
+    "fireLineAvailable": false,
+    "helitackAvailable": false,
+    "forestWithSuppressionAvailable": false,
+    "logMonitor": false,
+    "hazbotSidebar": false,
+    "bottomBarBaseline": false,
+    "topLines": false,
+    "cameraSettings": false,
+    "fireLineMarkers": [],
+    "wind": {
+     "speed": 0,
+     "direction": 0,
+     "scaleFactor": 0.2
+    },
+    "speedMultiplier": 4,
+    "speedLabel": "2x"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 14,
+   "at": 1797033062058,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationMouseLeave",
+   "data": {
+    "clientX": -163,
+    "clientY": -11,
+    "percentX": -13,
+    "percentY": -1
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 15,
+   "at": 1797033066634,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "SimulationEnded",
+   "data": {
+    "reason": "ByItself",
+    "outcome": {
+     "durationMinutes": 3312.856,
+     "durationHours": 55.2143,
+     "zones": [
+      {
+       "zoneIndex": 0,
+       "burnPercentage": 12.2314,
+       "burnedAcres": 13590.45,
+       "burnRates": [
+        0.4326,
+        0.8196,
+        0.4667,
+        0.4212,
+        0.5806,
+        0.6716,
+        0.6489,
+        0.6375,
+        0.8196,
+        0.8538,
+        0.7399,
+        0.6033,
+        0.4667,
+        0.6375,
+        0.9335,
+        0.8196,
+        0.979,
+        0.9448,
+        0.9335,
+        1.0245,
+        0.979,
+        0.9335,
+        0.8993,
+        0.7627,
+        0.8993,
+        0.7741,
+        0.6602,
+        0.8424,
+        0.7855,
+        0.8196,
+        0.8765,
+        0.535,
+        0.4553,
+        0.3074,
+        0.444,
+        0.2732,
+        0.2049,
+        0.2049,
+        0.1594,
+        0.148,
+        0.0911,
+        0.1708,
+        0.1252,
+        0.0911,
+        0.0114,
+        0.0569,
+        0.0114,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "maxBurnRate": 1.0245,
+       "timeOfMaxBurnRate": 20
+      },
+      {
+       "zoneIndex": 1,
+       "burnPercentage": 2.0903,
+       "burnedAcres": 2284.2057,
+       "burnRates": [
+        0.0579,
+        0.0463,
+        0.0347,
+        0.0463,
+        0.0694,
+        0.0463,
+        0.081,
+        0.081,
+        0.0926,
+        0.0926,
+        0.0926,
+        0.1042,
+        0.1157,
+        0.1157,
+        0.1389,
+        0.1852,
+        0.1505,
+        0.1042,
+        0.1968,
+        0.1852,
+        0.1505,
+        0.1852,
+        0.2315,
+        0.2431,
+        0.1736,
+        0.2083,
+        0.2083,
+        0.1968,
+        0.1968,
+        0.2199,
+        0.2199,
+        0.1736,
+        0.081,
+        0.0579,
+        0,
+        0,
+        0.0231,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "maxBurnRate": 0.2431,
+       "timeOfMaxBurnRate": 24
+      }
+     ],
+     "towns": []
+    }
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  }
+ ]
+}

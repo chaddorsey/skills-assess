@@ -1,0 +1,434 @@
+{
+ "about": "Plan 030 LB: the record of e2e/lb1-lab-arc.spec.ts test 1 (Lab a3p2, defaults=on&intro=1): two real runs that showed ST-F-035 (295 model steps while paused, then the page's periodic read), the card's two answers, the adapt point. Read by apps/activity/src/sims/lab/facts/arc-reader-recorded.test.ts.",
+ "entries": [
+  {
+   "seq": 1,
+   "at": 1797033153448,
+   "rung": null,
+   "kind": "session",
+   "sessionId": "8c049cc6-0266-46b8-907f-6c0ae0ebd8c9",
+   "persisted": true,
+   "sim": "lab"
+  },
+  {
+   "seq": 2,
+   "at": 1797033153448,
+   "rung": "a3p2",
+   "kind": "rung",
+   "enteredRung": "a3p2"
+  },
+  {
+   "seq": 3,
+   "at": 1797033153957,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "seed": 42296846
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 4,
+   "at": 1797033154265,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 5,
+   "at": 1797033154271,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 4,
+   "readAt": "pause",
+   "ticks": 10,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 0,
+   "pavementStanding": 0,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 6,
+   "at": 1797033154688,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "seed": 42296846
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 7,
+   "at": 1797033155692,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 6,
+   "readAt": "moment",
+   "ticks": 336,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 37,
+   "pavementStanding": 161,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 8,
+   "at": 1797033155981,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 9,
+   "at": 1797033155984,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 8,
+   "readAt": "pause",
+   "ticks": 345,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 37,
+   "pavementStanding": 160,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 10,
+   "at": 1797033156281,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "ReloadedModel",
+   "data": {
+    "rainProbability": 0.5
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 11,
+   "at": 1797033156281,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 10,
+   "readAt": "cut",
+   "ticks": 345,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 37,
+   "pavementStanding": 160,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 12,
+   "at": 1797033176286,
+   "rung": "a3p2",
+   "kind": "support",
+   "intent": "compare",
+   "target": "ST-F-035",
+   "ladderRung": 6,
+   "source": "rules",
+   "presenter": "activity",
+   "decisionKey": "R-lab-card:7"
+  },
+  {
+   "seq": 13,
+   "at": 1797033176286,
+   "rung": "a3p2",
+   "kind": "statement",
+   "statementId": "ST-F-035",
+   "presenter": "activity",
+   "words": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+   "response": null,
+   "supportSeq": 12
+  },
+  {
+   "seq": 14,
+   "at": 1797033176732,
+   "rung": "a3p2",
+   "kind": "statement",
+   "statementId": "ST-F-035",
+   "posedSeq": 13,
+   "response": "agree",
+   "evidence": [
+    {
+     "kind": "run",
+     "run": 1
+    }
+   ],
+   "prediction": null,
+   "assistance": "prompted-content",
+   "supportSeq": 12
+  },
+  {
+   "seq": 15,
+   "at": 1797033176732,
+   "rung": "a3p2",
+   "kind": "uptake",
+   "supportSeq": 12,
+   "outcome": "taken"
+  },
+  {
+   "seq": 16,
+   "at": 1797033176820,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "seed": 3258727717
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 17,
+   "at": 1797033177097,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 18,
+   "at": 1797033177102,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 17,
+   "readAt": "pause",
+   "ticks": 9,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 0,
+   "pavementStanding": 0,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 19,
+   "at": 1797033177519,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "seed": 3258727717
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 20,
+   "at": 1797033178523,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 19,
+   "readAt": "moment",
+   "ticks": 335,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 32,
+   "pavementStanding": 158,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 21,
+   "at": 1797033178581,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 22,
+   "at": 1797033178584,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 21,
+   "readAt": "pause",
+   "ticks": 337,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 36,
+   "pavementStanding": 156,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 23,
+   "at": 1797033178881,
+   "rung": "a3p2",
+   "kind": "student-event",
+   "name": "ReloadedModel",
+   "data": {
+    "rainProbability": 0.5
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 24,
+   "at": 1797033178881,
+   "rung": "a3p2",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 23,
+   "readAt": "cut",
+   "ticks": 337,
+   "template": "state/low-res/permeability.json",
+   "bankColumns": null,
+   "saturatedBankColumns": null,
+   "standingBankColumns": null,
+   "riverTopY": null,
+   "farmStanding": 36,
+   "pavementStanding": 156,
+   "bankRainInRiver": null
+  },
+  {
+   "seq": 25,
+   "at": 1797033179126,
+   "rung": "a3p2",
+   "kind": "statement",
+   "statementId": "ST-F-035",
+   "presenter": "activity",
+   "words": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+   "response": null,
+   "supportSeq": null
+  },
+  {
+   "seq": 26,
+   "at": 1797033179198,
+   "rung": "a3p2",
+   "kind": "statement",
+   "statementId": "ST-F-035",
+   "posedSeq": 25,
+   "response": "agree",
+   "evidence": [
+    {
+     "kind": "run",
+     "run": 2
+    }
+   ],
+   "prediction": null,
+   "assistance": "prompted-content",
+   "supportSeq": null
+  },
+  {
+   "seq": 27,
+   "at": 1797033199200,
+   "rung": "a3p2",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "lookAt",
+    "target": {
+     "kind": "anchor",
+     "id": "page:test-this"
+    }
+   }
+  },
+  {
+   "seq": 28,
+   "at": 1797033199200,
+   "rung": "a3p2",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pointAt",
+    "target": {
+     "kind": "anchor",
+     "id": "page:test-this"
+    }
+   }
+  },
+  {
+   "seq": 29,
+   "at": 1797033199201,
+   "rung": "a3p2",
+   "kind": "action-dispatched",
+   "source": "rules",
+   "action": {
+    "type": "pulse",
+    "anchor": "page:test-this"
+   }
+  }
+ ]
+}

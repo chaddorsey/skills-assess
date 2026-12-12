@@ -1,0 +1,144 @@
+{
+ "sections": [
+  {
+   "id": "WR",
+   "title": "Plan 030 WR: wildfire's claim readers, and what they mean for wildfire's intro page",
+   "what": "Prepared in plan 030 WR (docs/completion/030-WR.md, branch intro-triads) for the owner's next decision. NOTHING here is approved and no wording was written: every statement quoted is an approved statement in its approved words (ST-W-003 in its approved sign wording). The readers are built (they change nothing a student sees); each row below is a reading the build had to choose or a question the readers raise for wildfire's intro, adapt and write pages (a2p3, a2p4, a2p5).",
+   "rows": [
+    {
+     "id": "WR-W-intro-a2p3",
+     "text": "Wildfire's intro page is a2p3 (your C-wildfire answer: intro a2p3, adapt a2p4, write a2p5). With the readers now built, NO triad of approved statements can be settled by the one run a2p3 asks for. What should wildfire's intro triad be?",
+     "context": "a2p3 asks the student to set two Plains zones to different drought levels and place a spark in each. That run settles exactly one statement that has a reader: ST-W-001 (\"A fire spreads faster in drought than in the same vegetation if it's moist\") (the real recorded a2p3 run, zone 2 at Medium Drought: supported). The only reader that settles three statements from one run is the spark comparison: both zones on Mountains, one spark at the bottom and one at the top. That is a2p5's own run, two setting changes away from a2p3's. Checked by the intro-triad check itself: all 165 three-statement rows of the eleven wildfire statements with a reader fail rules IT11, IT12 and IT13 on activity a2 (docs/completion/030-WR-data/it-probe.out.json). Flood was in the same place in round 2; you then approved new intro-only statements (ST-FI-001..005). No wording is drafted here.",
+     "recommend": "commission",
+     "choices": [
+      "commission: draft new intro-only statements for a2p3 that one drought run settles, for your approval (as flood's ST-FI-001..005)",
+      "a2p5: pose wildfire's intro triad on a2p5, whose own run settles IW-1 (below); the stages would shift",
+      "none: no wildfire intro triad for now",
+      "other: say which"
+     ]
+    },
+    {
+     "id": "WR-W-IW-1",
+     "text": "Candidate (not approved): IW-1 = ST-W-011 (\"A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.\") / ST-W-012 (\"Fire runs faster downhill because gravity pulls it down.\") / ST-W-013 (\"A fire is like a ball: it goes downhill faster than uphill.\"). These are triad TR-W-04's signs. Keep it as a candidate?",
+     "context": "One run settles all three: two Mountains zones, a spark at the bottom of one and at the top of the other. On the real recorded a2p5 run (exactly what a2p5 asks for) the bottom fire's steepest hour was 1.02 against 0.24 thousand acres per hour, so ST-W-011 was supported and ST-W-012 and ST-W-013 were discounted. The check: IT1 to IT10 pass (IT6 passes now; before this unit it failed); IT11 and IT12 fail (each sign's comparison changes a setting: as written, these rules fail every wildfire row, see WR-W-IT11-IT12); IT13 fails (wildfire has no page-run table or surface list yet, see WR-W-IT13). On a2p3 the run needs Mountains in both zones and the sparks on a slope, which the page does not ask for.",
+     "recommend": "candidate",
+     "choices": [
+      "candidate: keep it as a candidate (for a2p5, or a2p3 if you choose so)",
+      "drop: not a wildfire intro triad",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-IW-2-IW-3",
+     "text": "Plan 030's other two wildfire candidates: IW-2 = ST-W-016 (\"Thin, closely spaced vegetation like grass lets a fire spread faster than forest does.\") / ST-W-018 (\"Some kinds of vegetation cannot burn at all.\") / ST-W-001 (\"A fire spreads faster in drought than in the same vegetation if it's moist\") (a3p2) and IW-3 = ST-W-001 (\"A fire spreads faster in drought than in the same vegetation if it's moist\") / ST-W-003 (\"Where the spark is put in a zone does not change how the fire spreads.\") / ST-W-016 (\"Thin, closely spaced vegetation like grass lets a fire spread faster than forest does.\") (a2p3). Withdraw both?",
+     "context": "Both now have readers for every sign, but neither can be settled by one run. IW-2's ST-W-001 needs the zones to differ in drought while ST-W-016 and ST-W-018 need them to differ in vegetation with drought the same. IW-3 needs three different setups (drought, spark on a slope, vegetation). IW-2 is also on a3p2, which is not in wildfire's page order (a2p3, a2p4, a2p5). The real a3p2 run (Grass, Shrub, Forest) did settle ST-W-016 (supported) and ST-W-018 (discounted) together.",
+     "recommend": "withdraw",
+     "choices": [
+      "withdraw: drop IW-2 and IW-3",
+      "keep: keep them as candidates",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-IT11-IT12",
+     "text": "Intro-triad rules IT11 (at most one sign needs a setting change) and IT12 (at least one true sign a run at the page's default settings supports) fail EVERY wildfire row, because every wildfire comparison changes a setting between zones. Should a change the PAGE ITSELF asks for count as the page's default run?",
+     "context": "On flood a setting change meant leaving the page's set-up. On wildfire a2p3 the page asks the student to make the zones differ in drought, so the change in ST-W-001's comparison is the page's own run. With this reading, on a2p3 only ST-W-001 counts as settled by the page's run; on a2p5 (which asks for a spark at the bottom and one at the top) ST-W-011 and the seven statements read through it count. The check is not changed until you decide.",
+     "recommend": "page-target",
+     "choices": [
+      "page-target: a change the page asks for (its targets and prescribed settings) counts as the page's run",
+      "as-is: keep IT11 and IT12 as written (no wildfire row can pass)",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-IT13",
+     "text": "Rule IT13 (achievable) needs, per simulation, a table of what each page's run allows and the screen surfaces each statement is read on. Wildfire has neither, so every wildfire row fails IT13. Build them for wildfire's three ordered pages?",
+     "context": "Flood and Evolution Readiness have them (scripts/pedagogy-intro-triads.mjs floodPageRun, evoPageRun; intro-triads.json surfaces). For wildfire the table would come from the wildfire page table (packages/contracts/src/sims/wildfire-page-table.ts: start, targets, prescribed) and the surfaces from affordances-wildfire.json (graph, map). Data and check only; nothing on screen. Only useful once there is a wildfire intro row to check (WR-W-intro-a2p3).",
+     "recommend": "after-rows",
+     "choices": [
+      "after-rows: build them together with the first wildfire intro rows",
+      "now: build them now",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-spread-measure",
+     "text": "How the readers read \"the slope of each zone's line\" (the reveal of ST-W-001, ST-W-011 and the statements read through it): as built, the zone's steepest hour (maxBurnRate), the measure the wildfire engine already uses for spread. The other reading: the acres each zone had burned by the same hour. OK?",
+     "context": "On all three real recorded runs the two readings agree (a2p5: steepest hour 1.02 against 0.24, acres 13,590 against 2,284; a2p3: 0.35 against 0.26, acres 2,548 against 1,722; a3p2 Grass against Forest: 2.13 against 0.12, acres 9,452 against 121). The record keeps both, so the reading can change without new recording. Equal steepest hours give no result.",
+     "recommend": "steepest-hour",
+     "choices": [
+      "steepest-hour: as built",
+      "acres-by-hour: the acres burned by the same hour",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-016-reads",
+     "text": "ST-W-016 (\"Thin, closely spaced vegetation like grass lets a fire spread faster than forest does.\"): its reveal names two reads, the slope of each line and the acres burned when the fire is out. As built, a run settles it only at the fire's natural end and only when both reads agree. OK?",
+     "context": "So a run paused or restarted before the fire burned out never settles ST-W-016, and a run where Grass is steeper but Forest burned more acres settles nothing. On the real a3p2 run both agreed (Grass faster and more acres).",
+     "recommend": "both",
+     "choices": [
+      "both: both reads must agree, at the natural end (as built)",
+      "either: the slope alone is enough, at any read",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-other-way",
+     "text": "When a run comes out against the model (for example the top fire burns faster than the bottom one, which runs can do: repeated wildfire runs vary a lot), the readers say it DISCOUNTS the true statement (ST-W-011 (\"A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.\")) but settle NO false statement read through it. OK?",
+     "context": "The false statements read through ST-W-011 either name a cause the model cannot show (gravity, oxygen, heat, fuel at the top, the ball) or say the spark's place makes no difference; two identical zones already differ by chance (the repo's plains fixture: 0.125 against 0.114), so a difference is not evidence for them. As built, no reader ever says a run supports a statement that is false in the model. Only runs that come out the model's way are counted as showing a statement for the intro sequence.",
+     "recommend": "as-built",
+     "choices": [
+      "as-built: discount the true statement; settle no false one",
+      "none: settle nothing at all when a run comes out against the model",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-pause",
+     "text": "Readers of the slope (ST-W-001, ST-W-011 and the statements read through it) also read a run at a pause, or a run cut by Restart, from the outcome the simulation logs then (a saved moment is read up to its pause). Readers of burned acres at burn-out (ST-W-016, ST-W-018) need the fire's natural end. OK?",
+     "context": "In one run every spark lights at Start, so the zones' lines share their hours at any pause. An early pause can give a result from a few hours of fire; no minimum length is set (that would be a bar the build invented).",
+     "recommend": "as-built",
+     "choices": [
+      "as-built: slope reads at any pause or end; acres at burn-out only",
+      "end-only: every reader only at the natural end",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-018-zones",
+     "text": "ST-W-018 (\"Some kinds of vegetation cannot burn at all.\") needs three zones (Grass, Shrub, Forest) to be settled by one run. Wildfire's three ordered pages have two zones, yet the check's rule IT4 lets wildfire statements with up to three zones or runs count as one run. Tighten IT4 to the page's zone count?",
+     "context": "As written IT4 passes ST-W-018 on a2p3, where one run cannot settle it (two zones). Its reader reads it only from a three-zone run (the real a3p2 run: all three burned, so it was discounted). A check change only; nothing on screen.",
+     "recommend": "tighten",
+     "choices": [
+      "tighten: on wildfire, one run means at most the page's zone count",
+      "as-is",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-extra-readers",
+     "text": "Beyond the statements named for this unit, the same spark comparison also reads ST-W-008 (\"The fire on a mountain behaves differently only because of the wind, not because of the slope.\") (its own reveal: the same comparison with the wind at 0 mph) and ST-W-020 (\"There is more vegetation at the top of the mountain, so the fire spreads faster from there.\") (read through ST-W-011). Both were added as readers (discounted only). Keep them?",
+     "context": "Both are false in the model. On the real a2p5 run (calm, as the page loads) both were discounted. They change nothing on screen.",
+     "recommend": "keep",
+     "choices": [
+      "keep",
+      "drop: remove these two readers",
+      "other"
+     ]
+    },
+    {
+     "id": "WR-W-adapt-write",
+     "text": "For the later unit (wildfire's claim cards, \"Test this\" and the pointable box, after these readers): the adapt page a2p4 (wind) has no statement its own runs settle by one run, while the write page a2p5's own run settles eight. Should a two-run reader for wind (ST-W-006 (\"A stronger wind makes a fire burn more acres in the same amount of time.\"), needs two runs at two wind speeds) be built before the adapt point on a2p4?",
+     "context": "a2p4 asks the student to compare runs at different wind speeds; its zones are two identical Plains zones, which settle nothing (two twin zones always differ a little by chance). The adapt point (a run shows again a statement the student answered) could only fire on a2p4 from a statement whose reader reads one run. Nothing is built for this.",
+     "recommend": "later",
+     "choices": [
+      "later: decide with the cards unit",
+      "fund: build a two-run wind reader",
+      "other"
+     ]
+    }
+   ]
+  }
+ ]
+}

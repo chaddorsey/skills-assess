@@ -1,0 +1,41 @@
+{
+ "read": "2026-12-12 after 23:32Z, by the orchestrator with the artifact database tool; all 11 documents, one per row",
+ "source": "round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae), collection answers, written 2026-12-12T23:28Z to 23:32Z. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json. Differ from the recommendation: WR2-D1 = drop (ST-WI-001 is not a wildfire statement), WR2-rows = other with the note 'IW-6', WR2-wind-speeds = any-two. No draft was edited: ST-WI-002\u2026006 are approved as written.",
+ "orchestratorReading": "WR2-rows 'IW-6' is read as: wildfire's intro triad on a2p3 is IW-6 (ST-W-001 / ST-WI-005 / ST-WI-006), and only IW-6 is approved as a row. IW-4 and IW-7 hold the dropped ST-WI-001 and cannot stand; IW-5 is not approved. WR2-001-hold is moot since ST-WI-001 is dropped.",
+ "answers": {
+  "LB2-author-budget": {
+   "choice": "keep"
+  },
+  "WR2-001-hold": {
+   "choice": "as-built"
+  },
+  "WR2-D1": {
+   "choice": "drop"
+  },
+  "WR2-D2": {
+   "choice": "approve"
+  },
+  "WR2-D3": {
+   "choice": "approve"
+  },
+  "WR2-D4": {
+   "choice": "approve"
+  },
+  "WR2-D5": {
+   "choice": "approve"
+  },
+  "WR2-D6": {
+   "choice": "approve"
+  },
+  "WR2-a2p4": {
+   "choice": "a2p3-only"
+  },
+  "WR2-rows": {
+   "choice": "other",
+   "note": "IW-6"
+  },
+  "WR2-wind-speeds": {
+   "choice": "any-two"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 030 (docs/plans/2026-12-10-030-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 030 round 2 (docs/completion/030-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved unless its row or statement carries an approval record (plan 030, \"Owner's answers on round 4\": IF-5 to IF-8 APPROVED; the intro-only scope, the two reader thresholds and the learning-point links confirmed). Plan 030 round 4 (docs/completion/030-R4.md): (1) a row may carry `introConditions`, per sign { hold, ruling }: an INTRO-ONLY run condition that replaces the sign's G3 `hold` for the intro checks (IT13), the intro selection and the intro sequence's reading of a saved run, and nothing else (the owner's R3-effect, intro-only); every live row of a curriculum naming the sign must carry the same one. (2) each curriculum may carry `statements`, the INTRO-ONLY statement table (`statementsScope: \"intro-only\"`): owner-approved statements (ST-<prefix>I-nnn) entered here and NOT in the curriculum's statement table, claims, reveal or approval stores, so no ordinary card, triad, reach, tier or report can pose or read them; generated into packages/contracts/src/statements/intro-triads.ts INTRO_STATEMENTS, posed only through an intro row. Each: { id, draft, text, trueInModel, evidence, surface, reader { kind, ... }, hold, learningPoints, learningPointFlag, approval }.",
+  "_about": "Plan 030 (docs/plans/2026-12-10-030-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 030 round 2 (docs/completion/030-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved unless its row or statement carries an approval record (plan 030, \"Owner's answers on round 4\": IF-5 to IF-8 APPROVED; the intro-only scope, the two reader thresholds and the learning-point links confirmed). Plan 030 round 4 (docs/completion/030-R4.md): (1) a row may carry `introConditions`, per sign { hold, ruling }: an INTRO-ONLY run condition that replaces the sign's G3 `hold` for the intro checks (IT13), the intro selection and the intro sequence's reading of a saved run, and nothing else (the owner's R3-effect, intro-only); every live row of a curriculum naming the sign must carry the same one. (2) each curriculum may carry `statements`, the INTRO-ONLY statement table (`statementsScope: \"intro-only\"`): owner-approved statements (ST-<prefix>I-nnn) entered here and NOT in the curriculum's statement table, claims, reveal or approval stores, so no ordinary card, triad, reach, tier or report can pose or read them; generated into packages/contracts/src/statements/intro-triads.ts INTRO_STATEMENTS, posed only through an intro row. Each: { id, draft, text, trueInModel, evidence, surface, reader { kind, ... }, hold, learningPoints, learningPointFlag, approval }. Plan 030 WR2 (docs/completion/030-WR2.md; the owner's round-8 answers): curriculum wildfire-830 holds plan 030 B5's three wildfire candidates IW-1 to IW-3, WITHDRAWN on the owner's answers, and the surface list of the wildfire statements with a reader (rule IT13, WR-W-IT13); wildfire's DRAFTED intro-only statements and rows are NOT here (they are not approved): docs/pedagogy/store/authored/intro-drafts.json.",
   "date": "2026-12-10",
   "reviewed_by_owner": false,
   "curricula": {
@@ -532,6 +532,126 @@
             "field"
           ],
           "why": "Read flower box by flower box on the model's field (G3 reveal-evo.json read: \"a plant in the brightest or wettest box that does worse than in a darker or drier one\"); the reader is facts/boxes.ts over the recorded per-box state (plan 030 EP)."
+        }
+      }
+    },
+    "wildfire-830": {
+      "rows": [
+        {
+          "id": "IW-1",
+          "activity": "a2",
+          "signs": [
+            "ST-W-011",
+            "ST-W-012",
+            "ST-W-013"
+          ],
+          "status": "WITHDRAWN",
+          "why": "Plan 030 B5 IW-1 (a2p5): triad TR-W-04's three signs; one run with a spark at the bottom of one Mountains zone and one at the top of the other settles all three (plan 030 WR: on the real recorded a2p5 run ST-W-011 was supported and ST-W-012, 013 discounted, docs/completion/030-WR.md).",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "the owner (round-8 review page, read 2026-12-12 01:18Z), recorded by plan 030 WR2",
+            "reason": "The owner's round-8 answer WR-W-IW-1 = drop, the label \"drop: not a wildfire intro triad\" (rows as the owner saw them: docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json, section wr; answers: docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json). Recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section \"Unit WR2\". Do not re-propose it as a wildfire intro triad."
+          }
+        },
+        {
+          "id": "IW-2",
+          "activity": "a3",
+          "signs": [
+            "ST-W-016",
+            "ST-W-018",
+            "ST-W-001"
+          ],
+          "status": "WITHDRAWN",
+          "why": "Plan 030 B5 IW-2 (a3p2): Grass against Forest, three vegetation kinds, two drought levels.",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "the owner (round-8 review page, read 2026-12-12 01:18Z), recorded by plan 030 WR2",
+            "reason": "The owner's round-8 answer WR-W-IW-2-IW-3 = withdraw, the label \"withdraw: drop IW-2 and IW-3\" (docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json, section wr; docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json). Plan 030 WR's evidence: no one run settles it (ST-W-001 needs the zones to differ in drought, ST-W-016 and ST-W-018 in vegetation with drought the same), and a3p2 is not in wildfire's page order (a2p3, a2p4, a2p5). Recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section \"Unit WR2\"."
+          }
+        },
+        {
+          "id": "IW-3",
+          "activity": "a2",
+          "signs": [
+            "ST-W-001",
+            "ST-W-003",
+            "ST-W-016"
+          ],
+          "status": "WITHDRAWN",
+          "why": "Plan 030 B5 IW-3 (a2p3, wildfire's first model page): drought, the spark's place, Grass against Forest.",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "the owner (round-8 review page, read 2026-12-12 01:18Z), recorded by plan 030 WR2",
+            "reason": "The owner's round-8 answer WR-W-IW-2-IW-3 = withdraw, the label \"withdraw: drop IW-2 and IW-3\" (docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json, section wr; docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json). Plan 030 WR's evidence: three different set-ups (drought; a spark on a slope; vegetation), so no one run settles it. Recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section \"Unit WR2\"."
+          }
+        }
+      ],
+      "surfaces": {
+        "ST-W-001": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: the slope of each zone's line (each zone's steepest hour), G3's read for ST-W-001 (apps/activity/src/sims/wildfire-model/facts/claims.ts, the drought comparison)."
+        },
+        "ST-W-003": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry, read through its counterpart ST-W-011 (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-008": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry at 0 mph (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-011": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-012": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry, read through its counterpart ST-W-011 (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-013": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry, read through its counterpart ST-W-011 (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-014": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry, read through its counterpart ST-W-011 (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-015": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry, read through its counterpart ST-W-011 (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
+        },
+        "ST-W-016": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: the slope of each zone's line and the acres each zone burned when the fire is out (G3's two reads for ST-W-016; the owner's round-8 WR-W-016-reads = both)."
+        },
+        "ST-W-018": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: whether each zone's line rises above zero by the fire's end (G3's graph read for ST-W-018; its map read, whether some cells of each zone burned, shows the same and is not needed)."
+        },
+        "ST-W-020": {
+          "shows": [
+            "graph"
+          ],
+          "why": "Read on the Acres Burned vs. Time graph: which zone's line is steeper (each zone's steepest hour), the spark comparison of ST-W-011's G3 entry, read through its counterpart ST-W-011 (apps/activity/src/sims/wildfire-model/facts/claims.ts). The reveal's map read (how far across the mountain each fire has burned) is not recorded, so the graph is what a student must see."
         }
       }
     }

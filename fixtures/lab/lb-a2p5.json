@@ -1,0 +1,345 @@
+{
+ "about": "Plan 030 LB: the record of e2e/lb1-lab-arc.spec.ts test 3 (Lab a2p5, defaults=on&intro=1): a real Low run (real time to bank rain in the river, then advanced by the model's own steps while paused) and a real High run (advanced by the model's own steps while paused), same rain. Read by apps/activity/src/sims/lab/facts/arc-reader-recorded.test.ts.",
+ "entries": [
+  {
+   "seq": 1,
+   "at": 1797033258776,
+   "rung": null,
+   "kind": "session",
+   "sessionId": "002b6ee7-4f64-49ec-b86b-82aeba31e869",
+   "persisted": true,
+   "sim": "lab"
+  },
+  {
+   "seq": 2,
+   "at": 1797033258776,
+   "rung": "a2p5",
+   "kind": "rung",
+   "enteredRung": "a2p5"
+  },
+  {
+   "seq": 3,
+   "at": 1797033259386,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-low.json",
+    "seed": 1759021396
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 4,
+   "at": 1797033266393,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 3,
+   "readAt": "moment",
+   "ticks": 214,
+   "template": "state/low-res/water-table-low.json",
+   "bankColumns": 252,
+   "saturatedBankColumns": 0,
+   "standingBankColumns": 0,
+   "riverTopY": -50,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 1
+  },
+  {
+   "seq": 5,
+   "at": 1797033266701,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-low.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 6,
+   "at": 1797033266705,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 5,
+   "readAt": "pause",
+   "ticks": 224,
+   "template": "state/low-res/water-table-low.json",
+   "bankColumns": 252,
+   "saturatedBankColumns": 0,
+   "standingBankColumns": 0,
+   "riverTopY": -50,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 1
+  },
+  {
+   "seq": 7,
+   "at": 1797033268113,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-low.json",
+    "seed": 1759021396
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 8,
+   "at": 1797033270902,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-low.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 9,
+   "at": 1797033270906,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 8,
+   "readAt": "pause",
+   "ticks": 1286,
+   "template": "state/low-res/water-table-low.json",
+   "bankColumns": 252,
+   "saturatedBankColumns": 0,
+   "standingBankColumns": 0,
+   "riverTopY": -43,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 3
+  },
+  {
+   "seq": 10,
+   "at": 1797033271151,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "ReloadedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-high.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 11,
+   "at": 1797033271151,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 10,
+   "readAt": "cut",
+   "ticks": 1286,
+   "template": "state/low-res/water-table-low.json",
+   "bankColumns": 252,
+   "saturatedBankColumns": 0,
+   "standingBankColumns": 0,
+   "riverTopY": -43,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 3
+  },
+  {
+   "seq": 12,
+   "at": 1797033271153,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "PulldownChanged",
+   "data": {
+    "id": "templatePulldown",
+    "selected": "High",
+    "label": "Starting Water Level",
+    "property": "template",
+    "value": "state/low-res/water-table-high.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 13,
+   "at": 1797033271482,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-high.json",
+    "seed": 3987251082
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 14,
+   "at": 1797033271754,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-high.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 15,
+   "at": 1797033271762,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 14,
+   "readAt": "pause",
+   "ticks": 10,
+   "template": "state/low-res/water-table-high.json",
+   "bankColumns": 253,
+   "saturatedBankColumns": 0,
+   "standingBankColumns": 0,
+   "riverTopY": -25,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 0
+  },
+  {
+   "seq": 16,
+   "at": 1797033275276,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StartedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-high.json",
+    "seed": 3987251082
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 17,
+   "at": 1797033276304,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 16,
+   "readAt": "moment",
+   "ticks": 1142,
+   "template": "state/low-res/water-table-high.json",
+   "bankColumns": 253,
+   "saturatedBankColumns": 169,
+   "standingBankColumns": 122,
+   "riverTopY": -17,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 0
+  },
+  {
+   "seq": 18,
+   "at": 1797033276404,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "StoppedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-high.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 19,
+   "at": 1797033276410,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 18,
+   "readAt": "pause",
+   "ticks": 1146,
+   "template": "state/low-res/water-table-high.json",
+   "bankColumns": 253,
+   "saturatedBankColumns": 179,
+   "standingBankColumns": 125,
+   "riverTopY": -17,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 0
+  },
+  {
+   "seq": 20,
+   "at": 1797033276701,
+   "rung": "a2p5",
+   "kind": "student-event",
+   "name": "ReloadedModel",
+   "data": {
+    "rainProbability": 0.5,
+    "template": "state/low-res/water-table-high.json"
+   },
+   "actor": "student",
+   "causeSeq": null,
+   "assistance": "unaided",
+   "supportSeq": null
+  },
+  {
+   "seq": 21,
+   "at": 1797033276701,
+   "rung": "a2p5",
+   "kind": "time-course",
+   "sim": "lab",
+   "actor": "activity",
+   "endedSeq": 20,
+   "readAt": "cut",
+   "ticks": 1146,
+   "template": "state/low-res/water-table-high.json",
+   "bankColumns": 253,
+   "saturatedBankColumns": 179,
+   "standingBankColumns": 125,
+   "riverTopY": -17,
+   "farmStanding": null,
+   "pavementStanding": null,
+   "bankRainInRiver": 0
+  }
+ ]
+}

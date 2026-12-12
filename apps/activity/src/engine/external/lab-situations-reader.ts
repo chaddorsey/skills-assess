@@ -16,6 +16,10 @@
 //    `tour`), its `wait` lines kept as the waits between steps.
 //  - The pick is held to the Lab's claims part now (`checkLabCandidate` over the whole record: the moment check for a
 //    card, checkPick for a tour, channel `rule`).
+//  - Plan 030 LB: the Lab's run CLOSES (`introCloses`, the common rows source's watcher of a family's closes, read by
+//    the arc's rows, engine/external/arc-situations.ts, and only with the arc option, i.e. intro on): a span completed
+//    (Reset or a template change) or abandoned (a page load), on the page its Start was on. Only the Lab's own events
+//    (a companion frame's entries are another simulation's). Without the arc option nothing reads it.
 //  - A tour is stale when the student used its affordance on the page after it was raised (the row's `dropWhen: "used"`,
 //    which the common scheduler does not read: it knows flood's "looked" and "run-started").
 import { LAB_AFFORDANCES, type Action, type EvidenceEntry } from "@hazbot/contracts";
@@ -26,6 +30,7 @@ import { createLabRunTracker } from "../../sims/lab/run-lifecycle";
 import type { FloodCandidate } from "./flood-situations";
 import type { FloodTriggerFired } from "./flood-triggers";
 import type { RowsPlan, SituationsReader } from "./rows-situations";
+import type { IntroClose } from "./intro-situations";
 
 // A Lab row as the common scheduler reads it: its priority, whether it is a card, and nothing it drops (see the header).
 // The ids are the Lab's (LabSituationRowId); the scheduler only compares them, so the cast names no flood row.
@@ -113,6 +118,23 @@ export function createLabSituationsReader(rows: readonly LabSituationRow[]): Sit
     name: "lab",
     rows: rows.map(schedulerRowOf),
     triggers: createLabTriggerReader,
+    // Plan 030 LB: see the header.
+    introCloses() {
+      const tracker = createLabRunTracker();
+      const pageOf = new Map<number, string>();
+      return {
+        observe(e): IntroClose[] {
+          let t: ReturnType<typeof tracker.observe>;
+          if (e.kind === "session") t = tracker.observeSession?.(e.seq) ?? { kind: "none" };
+          else if (e.kind === "student-event" && (e as { frame?: string }).frame === undefined) t = tracker.observe(e.name, e.data, e.seq);
+          else return [];
+          if (t.kind === "started" && e.rung !== null) pageOf.set(t.startedSeq, e.rung);
+          if (t.kind !== "completed" && t.kind !== "abandoned") return [];
+          const page = pageOf.get(t.startedSeq);
+          return page === undefined ? [] : [{ page, startedSeq: t.startedSeq, run: `lab:${t.startedSeq}` }];
+        },
+      };
+    },
     candidates() {
       const seen: EvidenceEntry[] = [];
       return {

@@ -133,7 +133,9 @@ export const labFace: Curriculum<LabFaceParts> = {
   // are ADAPT pages, counted by their place in flood's sequence: a2p5 with a2p6 (after a2p1, model page 2), a3p2 with
   // a3p4 (after a2p6). Flood's default boundaries. The intro scope never includes them (round 3's R2-Q4 stands: the
   // scope counts flood's page order, which does not list them; the Lab face has no intro rows). The Lab's profile has
-  // no notebook, so "Test this" does not exist there; unchanged.
+  // no notebook, so "Test this" does not exist there; unchanged. Plan 030 LB2 (named edit of that last sentence, now
+  // out of date): the Lab's profile has held notebook=1 since plan 030 BR and intro=1 since LB2, so by default "Test
+  // this" is on an answered Lab card and the arc's adapt point rings it (sims/intro-ports.ts, docs/completion/030-LB2.md).
   arcStages: { introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } },
 };
 

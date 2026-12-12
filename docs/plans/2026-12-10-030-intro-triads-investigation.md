@@ -1239,3 +1239,127 @@ model's frame). Layout only.
 
 New rows from ER2's readings (none approved): `docs/completion/030-ER2-rows.json` (`ER2-E-019-would`,
 `ER2-E-013-box`, `ER2-E-inspect-pages`).
+
+<!-- The section below was appended 2026-12-11 (plan 030 WR). -->
+
+## Unit WR: wildfire's claim readers (2026-12-11)
+
+Source: the owner, 2026-12-11, in chat: *"Do the Lab statements and the wildfire claim readers"*. This section covers
+the wildfire claim readers (B7 U10a's readers); the Lab statements were another session's, in another worktree. Unit
+WR's note, `docs/completion/030-WR.md`, records what was built and measured; where it and this section differ, this
+section wins. The owner's decisions it raises are in `docs/completion/030-WR-rows.json` (nothing approved).
+
+**Built (readers only; nothing a student sees changed):** `apps/activity/src/sims/wildfire-model/facts/claims.ts`, pure
+readers that say whether ONE run supports or discounts a statement, from the run's logged setup (zones, wind, sparks
+with their tpi) and outcome (per zone `maxBurnRate`, `burnedAcres`): ST-W-011 (spark at the bottom vs the top of a
+mountain) with ST-W-003, 012, 013, 014, 015, 020 read through it and ST-W-008 at 0 mph (false ones discounted only);
+ST-W-001 (drought); ST-W-016 (Grass vs Forest, slope and acres at burn-out); ST-W-018 (three kinds all burn; discounted
+only). `reader-status.json` lists these eleven as computable (wildfire was empty). Each is confirmed on a real
+browser-recorded run (`fixtures/wildfire-model/wr-*.json`). Nothing was added to the record. Not wired into the intro
+ports: no wildfire intro row is approved, and the cards / "Test this" pieces are the later unit (`C-wildfire-pieces`).
+
+**Not read, and why** (so it is not re-proposed without new recording or a ruling): ST-W-039 (the record logs no model
+time for a fire line or helitack, "a good move" makes it impossible to discount, and its pages are outside wildfire's
+page order); ST-W-049 (four vegetation kinds, at most three zones); ST-W-011's map read (no map at a time is recorded).
+
+**Measured for the arc:** with approved statements, no intro triad is achievable on wildfire's intro page a2p3: its own
+run (drought varied between two Plains zones) settles only ST-W-001; the only reader that settles three statements from
+one run is the spark comparison, a2p5's own run. The intro-triad check, run on all 165 three-sign rows of the eleven
+(`docs/completion/030-WR-data/it-probe.out.json`), passes IT6 for every row now and fails IT11, IT12 and IT13 for every
+row (IT11 and IT12 as written fail any wildfire row; IT13 has no wildfire page-run table). Row `WR-W-intro-a2p3` asks the
+owner (recommend: commission intro-only a2p3 statements, as flood's round 4).
+## Unit LB: the Lab's statements in the arc (2026-12-11)
+
+The owner (relayed by the orchestrator, 2026-12-11): "Do the Lab statements and the wildfire claim readers". This
+section is the Lab half (branch `lab-intro`, worktree `/Users/chaddorsey/.hazbot-worktrees/lab-intro`, from main
+`3ed4f3c1`); the unit's note `docs/completion/030-LB.md` records what was built and measured, and its open rows are in
+`docs/completion/030-LB-rows.json` (none approved). Where the note and this section differ, this section wins.
+
+- **Built, behind intro=1 only:** the adapt point on both Lab pages (the owner's `C-lab-pages` = stage-2), on the Lab's
+  rows path through the family-neutral arc raiser and presenter, at flood's moment (`C-adapt-when` = as-built: right
+  after the student's second answer to a statement, after a run that showed it). Per-run readers for all five Lab
+  statements: ST-F-034, 035, 043, 044 by the card's own single-read conditions, read per run; ST-F-010 by a new two-run
+  reader (a Low and a High run, same rain; row `LB-010-pair`). "Test this" already took every Lab id.
+- **Found:** the Lab has no way to bring an answered statement back (R-lab-card poses a statement only at the page's
+  first moment for it and only before any answer; no row calls the card's revisit), so flood's moment is not reachable
+  by a Lab student today. The build did not choose another moment: row `LB-bring-back` (recommended: run-end, Evolution
+  Readiness's moment). Also: the Lab's two-moves-per-visit budget can drop the point on a2p5 (row `LB-budget`).
+- **Not changed:** the Lab's defaults profile has no `intro`, so by default a Lab student sees nothing new (row
+  `LB-default`); no intro triads, triads or wording on the Lab; TR-F-L1/L2 stay drafts there; `IT-unknown` untouched.
+- Pins: replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`
+  unchanged (gates in the note).
+
+<!-- The section below was appended 2026-12-11 (plan 030 LB2). -->
+
+## Unit LB2: the owner's round-8 answers for the Lab (2026-12-11)
+
+Source: the owner's answers `docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json` (rows as the owner
+saw them: `docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json`, section `lb`): `LB-bring-back` = run-end,
+`LB-default` = after-bring-back, `LB-budget` = exempt, `LB-010-pair` = as-built, `LB-034-reading` = card. Branch
+`lab-intro`; the note `docs/completion/030-LB2.md` records what was built and measured (where it and this section
+differ, this section wins). This section supersedes the "Not changed" bullet of "Unit LB" above.
+
+- **The moment (run-end):** on the Lab the adapt point comes when a run of the page that shows again a statement the
+  student answered (Agree or Disagree citing a run) before that run ENDS, as on Evolution Readiness: the Lab port's
+  `arcAdaptAt` is `"run-close"` (`apps/activity/src/sims/intro-ports.ts`). A Lab run ends at its span's close, from the
+  Lab's own lifecycle (`sims/lab/run-lifecycle.ts`): Reset or the Starting Water Level menu completes it; a page load
+  abandons it, and then the reload's page entry drops the point (measured; no ring after a reload). A Pause is not an
+  end. LB's "answer" moment (flood's rule) stays in the code, used by no port: rejected by this answer because nothing
+  on the Lab brings an answered statement back.
+- **On by default:** `intro=1` is last in the Lab's defaults profile (`apps/activity/src/defaults.ts`); `intro=0` turns
+  it off. The Lab gets only the arc's points; no intro triads (R2-Q4), none added.
+- **Budget (exempt):** R-adapt on the Lab is outside its per-visit move budget (scheduler option `arcAdaptOverBudget`,
+  set only by the Lab port): not counted, not held back. Flood's and Evolution Readiness's arc points, and the Lab's
+  write-your-own point, stay inside their budgets (row `LB2-author-budget` in `docs/completion/030-LB2-rows.json` asks
+  about the latter; nothing approved).
+- **The Lab as a companion tab on the open flood page:** unchanged and checked (jsdom): the page merges flood's
+  profile, the arc is refused there with its stated reason, the Lab's arc reader is not mounted, and two Lab spans with
+  a hosted statement answered between them raise no arc point.
+- Pins unchanged: replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`.
+## Unit WR2: the owner's round-8 answers for wildfire (2026-12-11)
+
+Source: the owner's round-8 answers (`docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json`; the rows
+as the owner saw them, each choice's label: `docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json`,
+sections `wr` and `r8-test`). The answers are the authority; this section records what each one changed. Unit WR2's
+note, `docs/completion/030-WR2.md`, records what was built and measured; its open rows are in
+`docs/completion/030-WR2-rows.json` (none approved). Where the note and this section differ, this section wins.
+
+- **`WR-W-intro-a2p3` = commission** ("draft new intro-only statements for a2p3 that one drought run settles, for your
+  approval (as flood's ST-FI-001..005)"). Six DRAFTS, status PROPOSED, no approval, in a new file
+  `docs/pedagogy/store/authored/intro-drafts.json` that no generator reads (`intro-triads.json` gets a statement only
+  on approval, as flood's did in round 4): ST-WI-001 (true, map) "When the fire goes out, most of the land in each zone
+  has not burned."; ST-WI-002 (true, graph) "At first the fire spreads slowly, and then it spreads faster."; ST-WI-003
+  (true, graph) "The fire stops spreading by itself, even though nobody puts it out."; ST-WI-004 (false, ST-WI-002's
+  counterpart) "A fire spreads at the same speed from start to finish."; ST-WI-005 (false, ST-WI-001's counterpart) "A
+  fire keeps spreading until all the land in its zone has burned."; ST-WI-006 (false, ST-WI-003's counterpart) "A fire
+  never stops on its own; people have to put it out." Each has a pure reader
+  (`apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts`) tested on synthetic records, a mutation check and 33
+  real recorded a2p3 runs (all 33 settled all six the model's way; none went the other way). Four draft rows IW-4 to
+  IW-7 (three with ST-W-001); each passes IT1 to IT14 with its drafts approved and fails only IT2 as drafted.
+  **Rejected while drafting, so not re-proposed without new measurement:** a statement on the drier zone burning MORE
+  ACRES (the same comparison as ST-W-001, so a row with both would show one fact twice); a "drier fire burns out
+  sooner/later" statement (on the recorded Mild/Medium run the drier zone's last burning hour was earlier, so neither
+  direction is reliably true); anything about fire crossing from one zone to the other (per-zone acres cannot tell
+  which fire burned a cell).
+- **`WR-W-IW-1` = drop; `WR-W-IW-2-IW-3` = withdraw.** IW-1, IW-2, IW-3 (B5) are WITHDRAWN rows in
+  `intro-triads.json`, curriculum `wildfire-830`, each with the owner's answer as its reason. Do not re-propose them.
+- **`WR-W-IT11-IT12` = page-target.** On wildfire only, a sign's `vary` entry counts as the page's own run when its
+  setting is a page `target` or the page prescribes two or more values for it; IT11 and IT12 are read page by page and
+  must hold together on one page. Flood's and evo's results are byte-identical (`docs/completion/030-WR2-data/
+  flood-evo-invariance.{before,after}.json`).
+- **`WR-W-018-zones` = tighten.** On wildfire IT4 allows `zones-or-runs` with minimumRuns at most the zone count of the
+  activity's pages (was: at most 3), and IT13 refuses a page with fewer zones than a sign needs. ST-W-018 now fails IT4
+  on a2 (two zones).
+- **`WR-W-IT13` = after-rows** ("build them together with the first wildfire intro rows"): built with the drafts.
+  `wildfirePageRun` (from `wildfire-page-table.ts`) and wildfire's `surfaces` in `intro-triads.json` (the eleven
+  statements with a one-run reader; all on the graph).
+- **`WR-W-adapt-write` = fund** ("build a two-run wind reader"): `apps/activity/src/sims/wildfire-model/facts/wind.ts`
+  reads ST-W-006 from a 0 mph run and a 20 mph run (G3's two values) with the same zones and sparks; listed computable
+  in `reader-status.json`; on 8 real a2p4 runs all 16 calm/windy pairs supported it. Readers only: nothing on screen.
+- **Record only:** `WR-W-spread-measure` = steepest-hour, `WR-W-016-reads` = both, `WR-W-other-way` = as-built,
+  `WR-W-pause` = as-built, `WR-W-extra-readers` = keep. Nothing changed.
+- **`R8-ft2` = here.** `apps/activity/e2e/ft2-triads.spec.ts`'s wildfire test now makes a run on visit 2 and opens the
+  graph as the student (wildfire's row 4, "graph never opened by the student", outranks the statement row when a zone
+  burned 6,000 acres or more); held to 5 minutes. Test only.
+- **Nothing a wildfire student sees changed:** no wildfire intro row is posed (none exists outside the drafts file), no
+  profile change, no wiring of any new reader.
