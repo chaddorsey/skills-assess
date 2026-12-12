@@ -1,0 +1,21 @@
+{
+ "sections": [
+  {
+   "id": "LB2",
+   "title": "Plan 030 LB2: the Lab's adapt point after your round-8 answers",
+   "what": "Built in plan 030 LB2 (docs/completion/030-LB2.md, branch lab-intro) from your round-8 answers: LB-bring-back = run-end, LB-default = after-bring-back, LB-budget = exempt, LB-010-pair = as-built, LB-034-reading = card. On a Lab page opened with no switches, a student who answers a statement and then runs the model again so that the run shows that statement again sees the ring on that statement's \"Test this\" when the run ends (Reset, or the Starting Water Level menu). NOTHING here is approved. One choice the build could not make is below. No wording was written.",
+   "rows": [
+    {
+     "id": "LB2-author-budget",
+     "text": "Your LB-budget answer took the adapt point (the ring on \"Test this\") out of the Lab's per-visit move budget. The Lab's other arc point, the write-your-own point (Hazbot points at the words box), is still inside that budget. Should it be exempt too?",
+     "context": "LB2 did only what LB-budget named: the adapt point. The write-your-own point comes on the Lab only after the student has twice adapted a statement unprompted (your C-early-stage1), and only at the end of a run that showed none of the statements the student holds. With the Lab's budget of two moves per page visit, it can be dropped for that visit when a card and the Starting Water Level tour have already come. On flood and Evolution Readiness both arc points stay inside the budget, as before.",
+     "recommend": "keep",
+     "choices": [
+      "keep: the write-your-own point stays inside the Lab's visit budget (as built)",
+      "exempt: the write-your-own point also does not count against the Lab's visit budget and is not held back by it"
+     ]
+    }
+   ]
+  }
+ ]
+}
