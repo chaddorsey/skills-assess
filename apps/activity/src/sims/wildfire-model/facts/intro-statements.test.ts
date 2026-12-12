@@ -1,8 +1,10 @@
-// Plan 030, unit WR2: the readers of wildfire's DRAFTED intro-only statements (./intro-drafts.ts) on SYNTHETIC records,
-// kind by kind, each shown settled and not settled. The mutation check of docs/completion/030-WR2.md removed each key
-// condition in turn and saw at least one case here fail. Also: the drafts' rules against the drafts file
-// (docs/pedagogy/store/authored/intro-drafts.json), the reader kinds against the intro check's list
-// (scripts/pedagogy-intro-triads.mjs WILDFIRE_INTRO_READER_KINDS), and the scope (nothing a student sees names them).
+// Plan 030, unit WR2: the readers of wildfire's intro-only statements (./intro-statements.ts; was ./intro-drafts.ts, the
+// drafts' readers) on SYNTHETIC records, kind by kind, each shown settled and not settled. The mutation check of
+// docs/completion/030-WR2.md removed each key condition in turn and saw at least one case here fail.
+// Plan 030 WP (the owner's round-9 answers: ST-WI-002..006 approved, ST-WI-001 dropped; named edits throughout): the
+// rules come from the generated table (INTRO_STATEMENTS); ST-WI-001's cases are gone, except the hold, now shown on a
+// rule built here (no approved statement has a hold); the sync is with intro-triads.json, not the drafts file; the scope
+// case lists the modules that name an intro-only wildfire id now that the page reads them with intro=1.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,13 +12,13 @@ import type { EvidenceEntry } from "@hazbot/contracts";
 import { INTRO_STATEMENTS } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import {
-  WILDFIRE_INTRO_DRAFT_IDS,
-  WILDFIRE_INTRO_DRAFT_RULES,
+  WILDFIRE_INTRO_IDS,
+  WILDFIRE_INTRO_RULES,
   WILDFIRE_INTRO_READER_KINDS,
-  deriveWildfireIntroDraftReadings,
-  wildfireIntroDraftReadings,
-  wildfireIntroDraftsReader,
-} from "./intro-drafts";
+  deriveWildfireIntroReadings,
+  wildfireIntroReadings,
+  wildfireIntroStatementsReader,
+} from "./intro-statements";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../..");
 const json = (f: string) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
@@ -65,20 +67,26 @@ function run(o: { zones?: Z[]; mph?: number; out?: ReturnType<typeof outcome>; c
   else r.ev("SimulationEnded", { reason: "SimulationRestarted", ...out });
   return { r, s };
 }
-const read = (x: { r: Rec; s: number }, bound: number | null = null) => wildfireIntroDraftReadings(x.r.entries, x.s, bound).map((y) => `${y.id}:${y.verdict}`).sort();
-const ALL_MODEL_WAY = ["ST-WI-001:supports", "ST-WI-002:supports", "ST-WI-003:supports", "ST-WI-004:discounts", "ST-WI-005:discounts", "ST-WI-006:discounts"];
+const read = (x: { r: Rec; s: number }, bound: number | null = null) => wildfireIntroReadings(x.r.entries, x.s, bound).map((y) => `${y.id}:${y.verdict}`).sort();
+const ALL_MODEL_WAY = ["ST-WI-002:supports", "ST-WI-003:supports", "ST-WI-004:discounts", "ST-WI-005:discounts", "ST-WI-006:discounts"];
 
-describe("plan 030 WR2: an a2p3 run that burns out the model's way settles all six drafts", () => {
+describe("plan 030 WR2: an a2p3 run that burns out the model's way settles all five approved statements (WP: was six drafts)", () => {
   it("natural end, both zones under half burned, both lines get steeper", () => {
     expect(read(run())).toEqual(ALL_MODEL_WAY);
   });
 });
 
-describe("plan 030 WR2: most-unburned (ST-WI-001 true, ST-WI-005 false)", () => {
-  const mu = (x: { r: Rec; s: number }) => read(x).filter((y) => /ST-WI-00[15]/.test(y));
-  it("a zone at half or more: ST-WI-001 discounted, ST-WI-005 not settled", () => {
-    expect(mu(run({ out: outcome(zone(0, 1.5), zone(1, 50)) }))).toEqual(["ST-WI-001:discounts"]);
-    expect(mu(run({ out: outcome(zone(0, 49.99), zone(1, 2)) }))).toEqual(["ST-WI-001:supports", "ST-WI-005:discounts"]);
+describe("plan 030 WR2: most-unburned (ST-WI-005 false; WP: ST-WI-001, its true draft, dropped)", () => {
+  const mu = (x: { r: Rec; s: number }) => read(x).filter((y) => /ST-WI-005/.test(y));
+  // A true rule of the kind, with ST-WI-001's former hold, built here: the "other way" and the hold have no approved
+  // statement now, and the kind's code still has both.
+  const TRUE_MU = { id: "X-MU", trueInModel: true, kind: "most-unburned" as const, hold: [{ setting: "terrain" as const, values: ["Plains"] }, { setting: "vegetation" as const, values: ["Shrub"] }, { setting: "wind-speed" as const, values: [0] }] };
+  const muTrue = (x: { r: Rec; s: number }) => wildfireIntroReadings(x.r.entries, x.s, null, [TRUE_MU]).map((y) => `${y.id}:${y.verdict}`);
+  it("a zone at half or more: ST-WI-005 not settled (a true rule of the kind discounted); every zone under half: ST-WI-005 discounted", () => {
+    expect(mu(run({ out: outcome(zone(0, 1.5), zone(1, 50)) }))).toEqual([]);
+    expect(muTrue(run({ out: outcome(zone(0, 1.5), zone(1, 50)) }))).toEqual(["X-MU:discounts"]);
+    expect(mu(run({ out: outcome(zone(0, 49.99), zone(1, 2)) }))).toEqual(["ST-WI-005:discounts"]);
+    expect(muTrue(run({ out: outcome(zone(0, 49.99), zone(1, 2)) }))).toEqual(["X-MU:supports"]);
   });
   it("a zone that burned nothing (no fire in it): nothing", () => {
     expect(mu(run({ out: outcome(zone(0, 0, [0, 0], 0), zone(1, 2)) }))).toEqual([]);
@@ -87,10 +95,12 @@ describe("plan 030 WR2: most-unburned (ST-WI-001 true, ST-WI-005 false)", () => 
     expect(mu(run({ close: "pause" }))).toEqual([]);
     expect(mu(run({ close: "cut" }))).toEqual([]);
   });
-  it("ST-WI-001's hold (Plains, Shrub, 0 mph): outside it ST-WI-001 is not read; ST-WI-005 (no hold) still is", () => {
-    expect(mu(run({ zones: [PS("Mild Drought", "Grass"), PS("Medium Drought", "Grass")] }))).toEqual(["ST-WI-005:discounts"]);
-    expect(mu(run({ zones: [PS("Mild Drought", "Shrub", "Foothills"), PS("Medium Drought", "Shrub", "Foothills")] }))).toEqual(["ST-WI-005:discounts"]);
-    expect(mu(run({ mph: 10 }))).toEqual(["ST-WI-005:discounts"]);
+  it("a hold (Plains, Shrub, 0 mph, as ST-WI-001 had): outside it the rule is not read; ST-WI-005 (no hold) still is", () => {
+    for (const x of [run({ zones: [PS("Mild Drought", "Grass"), PS("Medium Drought", "Grass")] }), run({ zones: [PS("Mild Drought", "Shrub", "Foothills"), PS("Medium Drought", "Shrub", "Foothills")] }), run({ mph: 10 })]) {
+      expect(mu(x)).toEqual(["ST-WI-005:discounts"]);
+      expect(muTrue(x)).toEqual([]);
+    }
+    expect(muTrue(run())).toEqual(["X-MU:supports"]);
   });
   it("a missing zone outcome: nothing", () => {
     expect(mu(run({ out: outcome(zone(0, 1)) }))).toEqual([]);
@@ -137,31 +147,30 @@ describe("plan 030 WR2: a fair run (no setup change, no tool)", () => {
 describe("plan 030 WR2: the intro port's shape and the whole-record fold", () => {
   it("the port returns what a run SHOWS (true supported, false discounted), on the run's own page only, up to the bound", () => {
     const x = run();
-    expect(wildfireIntroDraftsReader(x.r.entries, "a2p3", x.s, null).sort()).toEqual([...WILDFIRE_INTRO_DRAFT_IDS].sort());
-    expect(wildfireIntroDraftsReader(x.r.entries, "a2p4", x.s, null)).toEqual([]);
+    expect(wildfireIntroStatementsReader(x.r.entries, "a2p3", x.s, null).sort()).toEqual([...WILDFIRE_INTRO_IDS].sort());
+    expect(wildfireIntroStatementsReader(x.r.entries, "a2p4", x.s, null)).toEqual([]);
     // A saved moment before the end: only the pause-readable kind (no pause logged here, so nothing).
-    expect(wildfireIntroDraftsReader(x.r.entries, "a2p3", x.s, x.s)).toEqual([]);
-    // The other way: a true draft discounted is not "shown".
+    expect(wildfireIntroStatementsReader(x.r.entries, "a2p3", x.s, x.s)).toEqual([]);
+    // The other way: a true statement discounted is not "shown".
     const y = run({ out: outcome(zone(0, 1, [0.3, 0.1]), zone(1, 60, [0.3, 0.2])) });
-    expect(wildfireIntroDraftsReader(y.r.entries, "a2p3", y.s, null).sort()).toEqual(["ST-WI-003", "ST-WI-006"]);
+    expect(wildfireIntroStatementsReader(y.r.entries, "a2p3", y.s, null).sort()).toEqual(["ST-WI-003", "ST-WI-006"]);
   });
   it("the fold reads every run of the record", () => {
     const x = run();
     x.r.ev("SimulationRestarted");
     x.r.ev("SimulationStarted", started([PS(), PS()]));
     x.r.ev("SimulationEnded", { reason: "ByItself", ...outcome(zone(0, 1), zone(1, 1)) });
-    expect(deriveWildfireIntroDraftReadings(x.r.entries).map((y) => y.startedSeq).filter((v, i, a) => a.indexOf(v) === i)).toHaveLength(2);
+    expect(deriveWildfireIntroReadings(x.r.entries).map((y) => y.startedSeq).filter((v, i, a) => a.indexOf(v) === i)).toHaveLength(2);
   });
 });
 
-describe("plan 030 WR2: the drafts agree with the drafts file, the intro check and the scope", () => {
-  const drafts = json("docs/pedagogy/store/authored/intro-drafts.json").curricula["wildfire-830"];
-  it("the rules equal the drafts file's statements (id, truth, reader kind, hold); every draft is PROPOSED with no approval", () => {
-    expect(drafts.statements.map((s: any) => ({ id: s.id, trueInModel: s.trueInModel, kind: s.reader.kind, hold: s.hold }))).toEqual(WILDFIRE_INTRO_DRAFT_RULES.map((r) => ({ id: r.id, trueInModel: r.trueInModel, kind: r.kind, hold: r.hold })));
-    for (const s of drafts.statements) {
-      expect(s.status).toBe("PROPOSED");
-      expect(s.approval).toBeUndefined();
-    }
+describe("plan 030 WP: the rules agree with intro-triads.json, the intro check and the scope", () => {
+  const entry = json("docs/pedagogy/store/authored/intro-triads.json").curricula["wildfire-830"];
+  it("the rules equal intro-triads.json's wildfire statements (id, truth, reader kind, hold), each approved; ST-WI-001 is not one", () => {
+    expect(entry.statements.map((s: any) => ({ id: s.id, trueInModel: s.trueInModel, kind: s.reader.kind, hold: s.hold }))).toEqual(WILDFIRE_INTRO_RULES.map((r) => ({ id: r.id, trueInModel: r.trueInModel, kind: r.kind, hold: r.hold })));
+    for (const s of entry.statements) expect(s.approval.date).toBe("2026-12-12");
+    expect(WILDFIRE_INTRO_IDS).toEqual(["ST-WI-002", "ST-WI-003", "ST-WI-004", "ST-WI-005", "ST-WI-006"]);
+    expect(INTRO_STATEMENTS.filter((s) => s.curriculum === "wildfire-830").map((s) => s.id)).toEqual([...WILDFIRE_INTRO_IDS]);
   });
   it("the reader kinds equal the intro check's WILDFIRE_INTRO_READER_KINDS", () => {
     const src = readFileSync(path.join(ROOT, "scripts/pedagogy-intro-triads.mjs"), "utf8");
@@ -169,8 +178,7 @@ describe("plan 030 WR2: the drafts agree with the drafts file, the intro check a
     expect(m).not.toBeNull();
     expect(JSON.parse(`[${m![1]!.replace(/'/g, '"')}]`)).toEqual([...WILDFIRE_INTRO_READER_KINDS]);
   });
-  it("no draft is in the generated intro-only table, and in src/ only this module and its tests name a draft id", () => {
-    expect(INTRO_STATEMENTS.filter((s) => (WILDFIRE_INTRO_DRAFT_IDS as readonly string[]).includes(s.id))).toEqual([]);
+  it("in src/ only the intro modules, the curriculum's K18 comment and tests name a wildfire intro-only id (ST-WI-)", () => {
     const hits: string[] = [];
     const walk = (d: string) => {
       for (const f of readdirSync(d)) {
@@ -180,6 +188,6 @@ describe("plan 030 WR2: the drafts agree with the drafts file, the intro check a
       }
     };
     walk(path.join(ROOT, "apps/activity/src"));
-    expect(hits.sort()).toEqual(["sims/wildfire-model/facts/intro-drafts-recorded.test.ts", "sims/wildfire-model/facts/intro-drafts.test.ts", "sims/wildfire-model/facts/intro-drafts.ts"]);
+    expect(hits.filter((h) => !/\.test\.ts$/.test(h)).sort()).toEqual(["curricula/wildfire-830/index.ts", "sims/wildfire-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
   });
 });

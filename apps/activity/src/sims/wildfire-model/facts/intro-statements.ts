@@ -1,11 +1,15 @@
 // Plan 030, unit WR2 (docs/completion/030-WR2.md; the owner's round-8 answer WR-W-intro-a2p3 = commission: "draft new
 // intro-only statements for a2p3 that one drought run settles, for your approval (as flood's ST-FI-001..005)"): the
-// READERS of wildfire's DRAFTED intro-only statements ST-WI-001..006. The statements are DRAFTS, status PROPOSED, in
-// docs/pedagogy/store/authored/intro-drafts.json (their wording is there, never here); none is approved, and nothing on a
-// student's page reads this module (no intro port, row, card, nudge or profile names it). It exists so that the owner
-// sees each draft with a reader that is already built and tested on real recorded runs, as flood's ST-FI readers were.
+// READERS of wildfire's intro-only statements. Was ./intro-drafts.ts, the readers of the drafts ST-WI-001..006.
 //
-// Pure: entries in, plain data out. One run, read as ./claims.ts reads it (wildfireRunView: the run's Start setup, its
+// Plan 030 WP (docs/completion/030-WP.md; the owner's round-9 answers, docs/pedagogy/review/answers-2026-12-12-intro-
+// round-9/responses.json): ST-WI-002..006 are APPROVED as written (WR2-D2..D6 = approve) and live in
+// docs/pedagogy/store/authored/intro-triads.json (generated into contracts INTRO_STATEMENTS); ST-WI-001 is DROPPED
+// (WR2-D1 = drop; its rule, most-unburned with a2p3's hold, is removed; the kind stays, ST-WI-005 reads it). The rules
+// below are now READ FROM THE GENERATED TABLE (INTRO_STATEMENTS, curriculum wildfire-830: id, truth, reader kind, hold),
+// not listed here. The page reads them only with intro=1, through ./intro-reader.ts (sims/intro-ports.ts).
+//
+// Pure: entries in, plain data out. One run, read as ./claims.ts reads it (wildfireRunView, its Start setup, its
 // last outcome at or before the bound, and why it is not fair: a setup change or a tool during the run).
 //
 // THE READER KINDS (scripts/pedagogy-intro-triads.mjs WILDFIRE_INTRO_READER_KINDS lists the same three; the test keeps
@@ -21,10 +25,11 @@
 //    put it out; the model's low-intensity end, docs/research/pedagogy/12-presets.md 5.3). No other way: a run cut or
 //    paused shows nothing about whether the fire would have stopped.
 // A statement's HOLD (as an intro-only statement's own hold, rule IT16): the run's setup must meet it (every zone's
-// terrain / vegetation / drought among the values; the wind's miles per hour among the values), else no result.
+// terrain / vegetation / drought among the values; the wind's miles per hour among the values), else no result. (No
+// approved statement has a hold today; ST-WI-001's was the only one.)
 // THE VERDICTS, as ./claims.ts (the owner's round-8 WR-W-other-way = as-built): a run the model's way SUPPORTS a true
-// draft and DISCOUNTS a false one; a run the other way DISCOUNTS a true draft and settles no false one.
-import type { EvidenceEntry, RunSetupFacts } from "@hazbot/contracts";
+// statement and DISCOUNTS a false one; a run the other way DISCOUNTS a true statement and settles no false one.
+import { INTRO_STATEMENTS, type EvidenceEntry, type RunSetupFacts } from "@hazbot/contracts";
 import { createRunTracker } from "../../../evidence/runs";
 import { wildfireRunView, type WildfireRunView, type WildfireReadHow, type WildfireVerdict } from "./claims";
 
@@ -36,28 +41,22 @@ export interface WildfireIntroHold {
   readonly values: readonly (string | number)[];
 }
 
-export interface WildfireIntroDraftRule {
+export interface WildfireIntroRule {
   readonly id: string;
   readonly trueInModel: boolean;
   readonly kind: WildfireIntroReaderKind;
   readonly hold: readonly WildfireIntroHold[];
 }
 
-// The drafts' rules (ids, truth, reader, hold), as intro-drafts.json lists them; the test keeps the two equal.
-const A2P3_RUN: readonly WildfireIntroHold[] = [
-  { setting: "terrain", values: ["Plains"] },
-  { setting: "vegetation", values: ["Shrub"] },
-  { setting: "wind-speed", values: [0] },
-];
-export const WILDFIRE_INTRO_DRAFT_RULES: readonly WildfireIntroDraftRule[] = [
-  { id: "ST-WI-001", trueInModel: true, kind: "most-unburned", hold: A2P3_RUN },
-  { id: "ST-WI-002", trueInModel: true, kind: "speeds-up", hold: [] },
-  { id: "ST-WI-003", trueInModel: true, kind: "burns-out", hold: [] },
-  { id: "ST-WI-004", trueInModel: false, kind: "speeds-up", hold: [] },
-  { id: "ST-WI-005", trueInModel: false, kind: "most-unburned", hold: [] },
-  { id: "ST-WI-006", trueInModel: false, kind: "burns-out", hold: [] },
-];
-export const WILDFIRE_INTRO_DRAFT_IDS: readonly string[] = WILDFIRE_INTRO_DRAFT_RULES.map((r) => r.id);
+// The approved intro-only statements' rules, from the generated table (its holds in the claims map's spelling).
+export const WILDFIRE_INTRO_CURRICULUM = "wildfire-830";
+export const WILDFIRE_INTRO_RULES: readonly WildfireIntroRule[] = INTRO_STATEMENTS.filter((s) => s.curriculum === WILDFIRE_INTRO_CURRICULUM).map((s) => ({
+  id: s.id,
+  trueInModel: s.trueInModel,
+  kind: s.reader.kind as WildfireIntroReaderKind,
+  hold: s.hold.map((h) => ({ setting: h.id as WildfireIntroHold["setting"], values: [...h.values] })),
+}));
+export const WILDFIRE_INTRO_IDS: readonly string[] = WILDFIRE_INTRO_RULES.map((r) => r.id);
 
 // The model's way and the other way of each kind.
 export const KIND_WAYS: { readonly [K in WildfireIntroReaderKind]: { readonly modelWay: string; readonly otherWay: string | null } } = {
@@ -116,7 +115,7 @@ export function introKindResult(v: WildfireRunView, kind: WildfireIntroReaderKin
   return { result: null, detail: [...detail, "the zones do not agree: no result"] };
 }
 
-export function draftVerdictOf(rule: WildfireIntroDraftRule, result: string | null): WildfireVerdict | null {
+export function introVerdictOf(rule: WildfireIntroRule, result: string | null): WildfireVerdict | null {
   if (result === null) return null;
   const ways = KIND_WAYS[rule.kind];
   if (result === ways.modelWay) return rule.trueInModel ? "supports" : "discounts";
@@ -124,7 +123,7 @@ export function draftVerdictOf(rule: WildfireIntroDraftRule, result: string | nu
   return null;
 }
 
-export interface WildfireIntroDraftReading {
+export interface WildfireIntroReading {
   readonly id: string;
   readonly page: string;
   readonly startedSeq: number;
@@ -136,15 +135,15 @@ export interface WildfireIntroDraftReading {
   readonly detail: readonly string[];
 }
 
-// Every draft one run (by its `startedSeq`) settles, read at its last outcome at or before `bound`.
-export function wildfireIntroDraftReadings(entries: readonly EvidenceEntry[], startedSeq: number, bound: number | null = null): WildfireIntroDraftReading[] {
+// Every approved intro-only statement one run (by its `startedSeq`) settles, read at its last outcome at or before `bound`.
+export function wildfireIntroReadings(entries: readonly EvidenceEntry[], startedSeq: number, bound: number | null = null, rules: readonly WildfireIntroRule[] = WILDFIRE_INTRO_RULES): WildfireIntroReading[] {
   const v = wildfireRunView(entries, startedSeq, bound);
   if (!v || !v.read) return [];
-  const out: WildfireIntroDraftReading[] = [];
-  for (const rule of WILDFIRE_INTRO_DRAFT_RULES) {
+  const out: WildfireIntroReading[] = [];
+  for (const rule of rules) {
     if (holdProblem(v.setup, rule.hold) !== null) continue;
     const r = introKindResult(v, rule.kind);
-    const verdict = draftVerdictOf(rule, r.result);
+    const verdict = introVerdictOf(rule, r.result);
     if (verdict === null) continue;
     out.push({ id: rule.id, page: v.page, startedSeq, run: v.run, seq: v.read.seq, how: v.read.how, verdict, result: r.result!, detail: r.detail });
   }
@@ -152,18 +151,18 @@ export function wildfireIntroDraftReadings(entries: readonly EvidenceEntry[], st
 }
 
 // Every run of the record, each read at its close (or its last pause while it is open).
-export function deriveWildfireIntroDraftReadings(entries: readonly EvidenceEntry[]): WildfireIntroDraftReading[] {
+export function deriveWildfireIntroReadings(entries: readonly EvidenceEntry[]): WildfireIntroReading[] {
   const starts: number[] = [];
   const tracker = createRunTracker();
   for (const e of entries) if (e.kind === "student-event" && tracker.observe(e.name, e.data, e.seq).kind === "started") starts.push(e.seq);
-  return starts.flatMap((s) => wildfireIntroDraftReadings(entries, s));
+  return starts.flatMap((s) => wildfireIntroReadings(entries, s));
 }
 
-// The intro port's shape (evidence/intro-sequence.ts IntroReader): the drafts a saved run of `page` has SHOWN (supports
-// a true one, discounts a false one). NOT wired anywhere: the drafts are not approved.
-export function wildfireIntroDraftsReader(entries: readonly EvidenceEntry[], page: string, startedSeq: number, pausedSeq: number | null): string[] {
-  return wildfireIntroDraftReadings(entries, startedSeq, pausedSeq)
+// The intro port's shape (evidence/intro-sequence.ts IntroReader): the approved intro-only statements a saved run of
+// `page` has SHOWN (supports a true one, discounts a false one). Joined with ./claims.ts's reader in ./intro-reader.ts.
+export function wildfireIntroStatementsReader(entries: readonly EvidenceEntry[], page: string, startedSeq: number, pausedSeq: number | null): string[] {
+  return wildfireIntroReadings(entries, startedSeq, pausedSeq)
     .filter((r) => r.page === page)
-    .filter((r) => (WILDFIRE_INTRO_DRAFT_RULES.find((x) => x.id === r.id)!.trueInModel ? r.verdict === "supports" : r.verdict === "discounts"))
+    .filter((r) => (WILDFIRE_INTRO_RULES.find((x) => x.id === r.id)!.trueInModel ? r.verdict === "supports" : r.verdict === "discounts"))
     .map((r) => r.id);
 }

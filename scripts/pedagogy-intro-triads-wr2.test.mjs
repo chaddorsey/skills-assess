@@ -37,29 +37,35 @@ test('WR2, IT11/IT12 page-target: a change the page asks for is its own run (a2p
   assert.ok(bad.some((e) => e.includes('IT11: on every page more than one sign needs a setting change the page does not ask for')), bad.join('\n'));
 });
 
-test('WR2: IW-1 to IW-3 are WITHDRAWN on the owner\'s round-8 answers, and no wildfire row is generated', () => {
+test('WR2: IW-1 to IW-3 are WITHDRAWN on the owner\'s round-8 answers', () => {
+  // Plan 030 WP (named edit; was: the file's wildfire rows were IW-1..3 only, no wildfire row generated, no statements):
+  // the round-9 answers add IW-4 and IW-7 WITHDRAWN, IW-6 APPROVED and generated on a2p3 only, and ST-WI-002..006 (the
+  // WP test, scripts/pedagogy-intro-triads-wp.test.mjs, pins those).
   const doc = readIntroFile();
-  assert.deepEqual(doc.curricula[W].rows.map((r) => [r.id, r.status]), [['IW-1', 'WITHDRAWN'], ['IW-2', 'WITHDRAWN'], ['IW-3', 'WITHDRAWN']]);
-  assert.ok(doc.curricula[W].rows.every((r) => /WR-W-IW-(1|2-IW-3)/.test(r.withdrawn.reason)));
-  assert.deepEqual(introTableRows(doc).filter((r) => r.curriculum === W), []);
-  assert.equal(doc.curricula[W].statements, undefined);
+  assert.deepEqual(doc.curricula[W].rows.slice(0, 3).map((r) => [r.id, r.status]), [['IW-1', 'WITHDRAWN'], ['IW-2', 'WITHDRAWN'], ['IW-3', 'WITHDRAWN']]);
+  assert.ok(doc.curricula[W].rows.slice(0, 3).every((r) => /WR-W-IW-(1|2-IW-3)/.test(r.withdrawn.reason)));
 });
 
-test('WR2 drafts: the committed drafts pass their own check; each draft row fails only IT2 as drafted and passes IT1 to IT14 with the drafts approved', () => {
+test('WR2 drafts: the committed drafts pass their own check; IW-5 (the one draft row left, plan 030 WP) passes IT1 to IT14 as drafted and with the drafts approved', () => {
+  // Plan 030 WP (named edit; was four draft rows IW-4..7, each failing only IT2 as drafted, posable on a2p3 and a2p4):
+  // ST-WI-002..006 are approved (in intro-triads.json), so IW-5's signs are all approved and it passes as drafted too.
   const { errors, report } = checkIntroDrafts(readDraftsFile());
   assert.deepEqual(errors, []);
-  assert.deepEqual(report[W].map((r) => r.id), ['IW-4', 'IW-5', 'IW-6', 'IW-7']);
+  assert.deepEqual(report[W].map((r) => r.id), ['IW-5']);
   for (const r of report[W]) {
     for (const k of IT_RULES) assert.deepEqual(r.approved[k], [], `${r.id} ${k}`);
-    assert.deepEqual(Object.entries(r.asDrafted).filter(([, v]) => v.length).map(([k]) => k), ['IT2'], r.id);
-    assert.ok(r.asDrafted.IT2.every((e) => e.includes('an intro-only statement with no approval')));
+    for (const k of IT_RULES) assert.deepEqual(r.asDrafted[k], [], `${r.id} ${k}`);
     assert.deepEqual(r.posedOn, ['a2p3', 'a2p4']);
   }
 });
 
 test('WR2 drafts: an approved draft, a status other than PROPOSED, a colliding id, or an unknown reader kind fails the drafts check', () => {
+  // Plan 030 WP (named edit; was: the committed drafts file's first statement, ST-WI-001): the file holds no draft
+  // statement now, so the cases put a draft of the same shape back (ST-WI-007, an id never used) and change it.
   const base = readDraftsFile();
-  const withStatement = (f) => { const d = structuredClone(base); f(d.curricula[W].statements[0]); return checkIntroDrafts(d).errors; };
+  const draft = { id: 'ST-WI-007', status: 'PROPOSED', draft: 'fixture', text: 'When the fire goes out, most of the land in each zone has not burned.', trueInModel: true, evidence: 'fixture', surface: 'map', reader: { kind: 'most-unburned', why: 'fixture' }, hold: [], holdWhy: 'fixture', learningPoints: ['LP-W-C4'], learningPointFlag: 'fixture' };
+  const withStatement = (f) => { const d = structuredClone(base); const s = structuredClone(draft); f(s); d.curricula[W].statements = [s]; d.curricula[W].surfaces = { 'ST-WI-007': { shows: ['map'], why: 'fixture' } }; return checkIntroDrafts(d).errors; };
+  assert.deepEqual(withStatement(() => {}), []);
   assert.ok(withStatement((s) => { s.approval = { date: '2026-12-11', by: 'x', how: 'x' }; }).some((e) => e.includes('a draft carries no approval')));
   assert.ok(withStatement((s) => { s.status = 'APPROVED'; }).some((e) => e.includes("a draft's status is PROPOSED")));
   assert.ok(withStatement((s) => { s.reader.kind = 'past-the-peak'; }).some((e) => e.includes('IT6: reader kind "past-the-peak" is not one of most-unburned, speeds-up, burns-out')));

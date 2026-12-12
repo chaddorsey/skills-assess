@@ -1,3 +1,6 @@
+// Plan 030 WP (named edits: the module and its names renamed, ./intro-drafts.ts -> ./intro-statements.ts; ST-WI-001, dropped
+// by the owner's round-9 WR2-D1, is no longer read, so "all six" is now the five approved; the wind reader reads any two
+// speeds (WR2-wind-speeds = any-two), and the WP recording of a2p4 runs at 10 and 30 mph is read; IW-6's port reader).
 // Plan 030, unit WR2: the drafted intro-only statements' readers (./intro-drafts.ts), the drought reader (ST-W-001,
 // ./claims.ts) and the two-run wind reader (./wind.ts) on REAL runs, recorded in the browser by
 // e2e/wr2-wildfire-intro-drafts.spec.ts with HAZBOT_WR2_WRITE=1 (attempt it030wr2a, docs/completion/030-WR2.md). Each
@@ -9,13 +12,14 @@
 //  - fixtures/wildfire-model/wr2-a2p4-wind.json         a2p4, runs at 0 and 20 mph by turns;
 // and plan 030 WR's fixtures/wildfire-model/wr-a2p3-drought.json (one run, zone 2 Medium). Read only.
 // With HAZBOT_WR2_SUMMARY=<file> the per-run summary the completion note quotes is also written there.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { compareRun, wildfireRunView } from "./claims";
-import { WILDFIRE_INTRO_DRAFT_IDS, deriveWildfireIntroDraftReadings, wildfireIntroDraftsReader } from "./intro-drafts";
+import { WILDFIRE_INTRO_IDS, deriveWildfireIntroReadings, wildfireIntroStatementsReader } from "./intro-statements";
+import { wildfireIntroReader } from "./intro-reader";
 import { deriveWildfireWindReadings } from "./wind";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../..");
@@ -26,7 +30,7 @@ const r4 = (n: number) => Math.round(n * 10000) / 10000;
 
 function summary(name: string) {
   const es = load(name);
-  const drafts = deriveWildfireIntroDraftReadings(es);
+  const drafts = deriveWildfireIntroReadings(es);
   return startsOf(es).map((s) => {
     const v = wildfireRunView(es, s)!;
     const o = v.read!.outcome;
@@ -61,19 +65,33 @@ describe("plan 030 WR2: the drafts' readers on real a2p3 runs (repeated)", () =>
     }
   });
 
-  it("every run settles all six drafts the model's way: ST-WI-001, 002, 003 supported; ST-WI-004, 005, 006 discounted", () => {
-    for (const r of all) expect(r.drafts.sort(), `${r.fixture} ${r.startedSeq}`).toEqual(["ST-WI-001:supports", "ST-WI-002:supports", "ST-WI-003:supports", "ST-WI-004:discounts", "ST-WI-005:discounts", "ST-WI-006:discounts"]);
-    // And so the intro port shows every draft on a2p3, none on another page.
+  it("every run settles all five approved statements the model's way: ST-WI-002, 003 supported; ST-WI-004, 005, 006 discounted", () => {
+    for (const r of all) expect(r.drafts.sort(), `${r.fixture} ${r.startedSeq}`).toEqual(["ST-WI-002:supports", "ST-WI-003:supports", "ST-WI-004:discounts", "ST-WI-005:discounts", "ST-WI-006:discounts"]);
+    // And so the intro port shows every one on a2p3, none on another page.
     for (const name of DROUGHT) {
       const es = load(name);
       for (const s of startsOf(es)) {
-        expect(wildfireIntroDraftsReader(es, "a2p3", s, null).sort()).toEqual([...WILDFIRE_INTRO_DRAFT_IDS].sort());
-        expect(wildfireIntroDraftsReader(es, "a2p4", s, null)).toEqual([]);
+        expect(wildfireIntroStatementsReader(es, "a2p3", s, null).sort()).toEqual([...WILDFIRE_INTRO_IDS].sort());
+        expect(wildfireIntroStatementsReader(es, "a2p4", s, null)).toEqual([]);
       }
     }
   });
 
-  it("measured: the most any zone burned is 16.9853 percent (Medium Drought, a 90.6-hour run), far from ST-WI-001's bar of 50", () => {
+  it("WP: IW-6's three signs on the port reader (claims joined with the intro-only statements): ST-WI-005 and 006 on all 33 runs, ST-W-001 on the 25 that differ in drought", () => {
+    let n = 0;
+    for (const name of DROUGHT) {
+      const es = load(name);
+      for (const s of startsOf(es)) {
+        const shown = wildfireIntroReader(es, "a2p3", s, null);
+        const twins = wildfireRunView(es, s)!.setup.zones.every((z, _i, zs) => z.drought === zs[0]!.drought);
+        expect(["ST-W-001", "ST-WI-005", "ST-WI-006"].filter((x) => shown.includes(x)), `${name} ${s}`).toEqual(twins ? ["ST-WI-005", "ST-WI-006"] : ["ST-W-001", "ST-WI-005", "ST-WI-006"]);
+        if (!twins) n++;
+      }
+    }
+    expect(n).toBe(25);
+  });
+
+  it("measured: the most any zone burned is 16.9853 percent (Medium Drought, a 90.6-hour run), far from the most-unburned bar of 50 (ST-WI-005)", () => {
     expect(Math.max(...all.flatMap((r) => r.burnPercentage))).toBe(16.9853);
   });
   it("measured: every line's first hour is 0.0114 or 0.0116 thousand acres; every steepest hour is 0.1252 or more", () => {
@@ -93,15 +111,34 @@ describe("plan 030 WR2: the drafts' readers on real a2p3 runs (repeated)", () =>
 });
 
 describe("plan 030 WR2: the two-run wind reader on real a2p4 runs", () => {
-  it("every 0 mph run against every 20 mph run of the walk: the 20 mph run burned more in every zone by the last common hour (ST-W-006 supported)", () => {
+  it("every 0 mph run against every 20 mph run of the walk: the 20 mph run burned more in every zone by the last common hour (ST-W-006 supported); WP: two runs at one speed give nothing", () => {
     const es = load("wr2-a2p4-wind");
     const runs = summary("wr2-a2p4-wind");
     const calm = runs.filter((r) => r.mph === 0).length;
     const windy = runs.filter((r) => r.mph === 20).length;
     expect(calm).toBeGreaterThan(0);
     expect(windy).toBeGreaterThan(0);
+    expect(calm + windy).toBe(runs.length);
     const w = deriveWildfireWindReadings(es);
     expect(w).toHaveLength(calm * windy);
-    for (const x of w) expect(x.verdict).toBe("supports");
+    for (const x of w) expect([x.verdict, x.mph]).toEqual(["supports", [0, 20]]);
+  });
+});
+
+// Plan 030 WP (WR2-wind-speeds = any-two): REAL a2p4 runs at 10 and 30 mph by turns (two windy speeds, one direction),
+// recorded by e2e/wr2-wildfire-intro-drafts.spec.ts walk WP-f with HAZBOT_WP_WRITE=1 (docs/completion/030-WP.md).
+const WP_WIND = path.join(ROOT, "fixtures/wildfire-model/wp-a2p4-wind-10-30.json");
+describe.skipIf(!existsSync(WP_WIND))("plan 030 WP: the two-run wind reader on real a2p4 runs at 10 and 30 mph", () => {
+  it("every 10 mph run against every 30 mph run: the 30 mph run burned more in every zone by the last common hour (ST-W-006 supported); same-speed pairs give nothing", () => {
+    const es = load("wp-a2p4-wind-10-30");
+    const runs = summary("wp-a2p4-wind-10-30");
+    const slow = runs.filter((r) => r.mph === 10).length;
+    const fast = runs.filter((r) => r.mph === 30).length;
+    expect(slow).toBeGreaterThan(1);
+    expect(fast).toBeGreaterThan(1);
+    expect(slow + fast).toBe(runs.length);
+    const w = deriveWildfireWindReadings(es);
+    expect(w).toHaveLength(slow * fast);
+    for (const x of w) expect([x.verdict, x.mph]).toEqual(["supports", [10, 30]]);
   });
 });

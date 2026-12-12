@@ -69,10 +69,16 @@ export interface IntroHold {
 // "floods-after-rain-start" (at most 1 acre up to the rain's start hour plus delayHours, flooded later),
 // "peak-below-fraction" (past a flooded peak, and the highest area below fraction x mapAcres). \`hold\`: the run's
 // settings the reader requires (claims-map spelling).
+// Plan 030 WP (the owner's round-9 WR2-D2..D6 = approve): wildfire's intro-only statements (curriculum wildfire-830)
+// are read by wildfire's three kinds over ONE run's logged outcome (apps/activity/src/sims/wildfire-model/facts/
+// intro-statements.ts): "most-unburned", "speeds-up", "burns-out". Flood's reader reads flood's rows only.
 export type IntroStatementReader =
   | { readonly kind: "past-the-peak" }
   | { readonly kind: "floods-after-rain-start"; readonly delayHours: number }
-  | { readonly kind: "peak-below-fraction"; readonly fraction: number; readonly mapAcres: number };
+  | { readonly kind: "peak-below-fraction"; readonly fraction: number; readonly mapAcres: number }
+  | { readonly kind: "most-unburned" }
+  | { readonly kind: "speeds-up" }
+  | { readonly kind: "burns-out" };
 
 export interface IntroStatementRow {
   readonly id: string;

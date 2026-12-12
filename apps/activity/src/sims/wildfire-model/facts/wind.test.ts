@@ -1,6 +1,10 @@
 // Plan 030, unit WR2: the two-run wind reader (./wind.ts, ST-W-006) on SYNTHETIC records, each condition shown settled
 // and not settled. The mutation check of docs/completion/030-WR2.md removed each key condition in turn and saw at least
 // one case here fail. Also: the rule against G1 (truth) and G3 (ST-W-006's reveal: two runs, wind 0 against 20 mph).
+// Plan 030 WP (the owner's round-9 WR2-wind-speeds = any-two): any two DIFFERENT speeds, the faster run burning more
+// (named edits: the "speeds other than 0 and 20" case now expects readings; new cases for two windy runs, the
+// direction, the same speed, an unknown speed; the G3 case keeps G3's 0 and 20 as one pair the reader takes). The
+// mutation check of docs/completion/030-WP.md (030-WP-data/mutations.py) ran over this file.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,10 +82,24 @@ describe("plan 030 WR2: the two-run wind reader (ST-W-006)", () => {
     expect(pair(started(0), CALM, started(20), out(zone(0, [0.3, 0.6, 0.4]), zone(1, [0.05, 0.1, 0.1]))).reading).toBeNull();
     expect(pair(started(0), CALM, started(20), CALM).reading).toBeNull();
   });
-  it("speeds other than 0 and 20 mph (the reveal's two values): nothing", () => {
-    expect(pair(started(0), CALM, started(10), WINDY).reading).toBeNull();
-    expect(pair(started(5), CALM, started(20), WINDY).reading).toBeNull();
+  it("WP (any-two): any two different speeds, the faster run read as the windier one", () => {
+    expect(pair(started(0), CALM, started(10), WINDY).reading).toMatchObject({ verdict: "supports", mph: [0, 10] });
+    expect(pair(started(5), CALM, started(20), WINDY).reading).toMatchObject({ verdict: "supports", mph: [5, 20] });
+    expect(pair(started(30), CALM, started(10), WINDY).reading).toMatchObject({ verdict: "discounts", result: "windier-less", mph: [10, 30] });
+    const { s1, s2, reading } = pair(started(25), WINDY, started(15), CALM);
+    expect(reading).toMatchObject({ verdict: "supports", slowerSeq: s2, fasterSeq: s1, mph: [15, 25] });
+    expect(reading!.detail[0]).toContain("at 25 mph against");
+    expect(s1).toBeLessThan(s2);
+  });
+  it("WP: the same speed twice, or a speed not logged: nothing", () => {
     expect(pair(started(0), CALM, started(0), WINDY).reading).toBeNull();
+    expect(pair(started(10), CALM, started(10), WINDY).reading).toBeNull();
+    const unknown = { ...started(20), wind: undefined, windSpeed: undefined };
+    expect(pair(started(0), CALM, unknown as never, WINDY).reading).toBeNull();
+  });
+  it("WP: two windy runs from two directions: nothing; from one direction: read", () => {
+    expect(pair(started(10, { direction: 0 }), CALM, started(30, { direction: 90 }), WINDY).reading).toBeNull();
+    expect(pair(started(10, { direction: 90 }), CALM, started(30, { direction: 90 }), WINDY).reading).toMatchObject({ verdict: "supports" });
   });
   it("the zones differ between the runs: nothing", () => {
     expect(pair(started(0), CALM, started(20, { zones: [PS("Medium Drought"), PS()] }), WINDY).reading).toBeNull();
@@ -90,7 +108,7 @@ describe("plan 030 WR2: the two-run wind reader (ST-W-006)", () => {
     expect(pair(started(0), CALM, started(20, { tpi: [TOP, FLAT] }), WINDY).reading).toBeNull();
     expect(pair(started(0, { sparks: 1 }), CALM, started(20), WINDY).reading).toBeNull();
   });
-  it("a different wind direction does not matter (one run is calm)", () => {
+  it("a different wind direction does not matter when one run is calm", () => {
     expect(pair(started(0, { direction: 0 }), CALM, started(20, { direction: 90 }), WINDY).reading).toMatchObject({ verdict: "supports" });
   });
   it("the runs on two pages: nothing", () => {
@@ -114,9 +132,9 @@ describe("plan 030 WR2: the two-run wind reader (ST-W-006)", () => {
     expect(wildfireWindReader(r.entries, "a2p4", s1, null)).toEqual([]);
     expect(wildfireWindReader(r.entries, "a2p3", s2, null)).toEqual([]);
     const s3 = r.run(started(0), CALM);
-    expect(deriveWildfireWindReadings(r.entries).map((x) => [x.calmSeq, x.windySeq])).toEqual([[s1, s2], [s3, s2]]);
+    expect(deriveWildfireWindReadings(r.entries).map((x) => [x.slowerSeq, x.fasterSeq])).toEqual([[s1, s2], [s3, s2]]);
   });
-  it("agrees with G1 (true) and G3 (ST-W-006: runs, two, wind 0 against 20 mph; no statement read through it)", () => {
+  it("agrees with G1 (true) and G3 (ST-W-006: runs, two, wind 0 against 20 mph, one pair the reader takes; no statement read through it)", () => {
     expect(WILDFIRE_WIND_READER_IDS).toEqual(["ST-W-006"]);
     const g1 = json("docs/pedagogy/store/authored/claims-wildfire.json").claims.find((c: { id: string }) => c.id === "ST-W-006");
     expect(g1.trueInModel).toBe(true);

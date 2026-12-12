@@ -350,7 +350,9 @@ export function pagesOf(row, ctx) {
   return offeredPagesOf(row, ctx).filter((p) => achievableOn(row.signs, p, ctx).ok);
 }
 // The row's pages in the intro scope (IT14): what the generator writes as `pages`.
-export const scopedPagesOf = (row, ctx) => pagesOf(row, ctx).filter((p) => scopePagesOf(ctx).includes(p));
+// Plan 030 WP (the owner's round-9 WR2-a2p4 = a2p3-only): a row's authored `onlyPages` (with `onlyPagesWhy`, the
+// owner's ruling) limits them further; IT14 checks that each page it names is one of the row's posable in-scope pages.
+export const scopedPagesOf = (row, ctx) => pagesOf(row, ctx).filter((p) => scopePagesOf(ctx).includes(p) && (!Array.isArray(row.onlyPages) || row.onlyPages.includes(p)));
 // B3's anchor page of an activity, as scoped by round 2: the first page of the intro scope on which any live row of
 // `rows` is posable.
 export function anchorPageOf(activity, rows, ctx) {
@@ -482,6 +484,13 @@ export function checkIntroRows(curriculum, rows, ctx) {
         // each intro-scope page offering a row poses its own; was: the row also had to be posable on its activity's
         // ANCHOR (the first such page), which no a1p4 row is. Flood's rows each sit on one scope page, so unchanged.
         const scoped = scopedPagesOf(r, ctx);
+        if (r.onlyPages !== undefined) {
+          // Plan 030 WP: `onlyPages`, the owner's limit of the row's pages (each a posable page in scope), and why.
+          const inScope = pages.filter((p) => scopePagesOf(ctx).includes(p));
+          if (!Array.isArray(r.onlyPages) || !r.onlyPages.length) re('IT14: onlyPages must be a non-empty list of pages');
+          else for (const p of r.onlyPages) if (!inScope.includes(p)) re(`IT14: onlyPages names ${p}, where the row is not posable in the intro scope (posable in scope: ${inScope.join(', ') || 'none'})`);
+          if (typeof r.onlyPagesWhy !== 'string' || !r.onlyPagesWhy.trim()) re('IT14: onlyPages needs onlyPagesWhy (the ruling that limits the row\'s pages)');
+        }
         if (!scoped.length) re(`IT14: posable only on ${pages.join(', ')}, past the intro scope (the first ${ctx.scope} model pages: ${scopePagesOf(ctx).join(', ')})`);
       }
     }
@@ -649,6 +658,14 @@ export function checkIntroDrafts(drafts, readFile = readRoot, intro = readIntroF
       if (st?.status !== 'PROPOSED') e(`${st?.id}: a draft's status is PROPOSED`);
       if (st?.approval !== undefined) e(`${st?.id}: a draft carries no approval (an approved statement moves to ${INTRO_FILE})`);
       if ((base.statements || []).some((x) => x.id === st?.id)) e(`${st?.id}: the id is already an intro-only statement of ${INTRO_FILE}`);
+    }
+    // Plan 030 WP: a dropped draft's id is retired: { id, draft, date, by, reason }, and no intro-only statement of either
+    // file may take it again.
+    const dropped = entry?.dropped ?? [];
+    if (!Array.isArray(dropped)) e('dropped must be a list');
+    else for (const x of dropped) {
+      if (!/^ST-[A-Z]+I-\d{3}$/.test(x?.id || '') || !/^\d{4}-\d{2}-\d{2}$/.test(x?.date || '') || !x?.by || !x?.reason) e(`dropped ${x?.id}: needs { id, date, by, reason }`);
+      if ([...(base.statements || []), ...list].some((st) => st?.id === x?.id)) e(`${x?.id}: a dropped draft's id is retired, never reused`);
     }
     for (const r of entry?.rows || []) {
       if (r?.status !== 'PROPOSED') e(`${r?.id}: a draft row's status is PROPOSED`);

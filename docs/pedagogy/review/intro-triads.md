@@ -187,7 +187,23 @@ Check: IT1 to IT15 pass.
 
 ## wildfire-830
 
-No row may be posed (every row is withdrawn, or there is none).
+### Intro-only statements (IT16; scope "intro-only": in no ordinary table, posed only through an intro row)
+
+| Id | Draft | Wording (approved) | Truth | Surface | Reader | Hold | Learning points (for the owner to confirm) |
+|---|---|---|---|---|---|---|---|
+| ST-WI-002 | WR2-D2 | At first the fire spreads slowly, and then it spreads faster. | TRUE in the model | graph (graph) | speeds-up: speeds-up (intro-drafts.ts): in every zone some later hour's rate on the graph is above the first hour's (the line starts nearly flat and gets steeper); any read (a pause, the end or a cut), as the slope readers (the owner's round-8 WR-W-pause = as-built). | none | LP-W-P2: NOT confirmed: the owner approved the wording (round 9, WR2-D2 = approve); the learning-point link was not asked on its own (row WP-LP of docs/completion/030-WP-rows.json asks). Was (plan 030 WR2): Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-P2 (interpret graphical displays to identify linear and NONLINEAR relationships): the curve of the Acres Burned line. |
+| ST-WI-003 | WR2-D3 | The fire stops spreading by itself, even though nobody puts it out. | TRUE in the model | graph (graph) | burns-out: burns-out (intro-drafts.ts): the run ended by itself (SimulationEnded "ByItself"): the fire went out with nobody putting it out (the model's low-intensity end, docs/research/pedagogy/12-presets.md 5.3). A cut or paused run shows nothing. | none | LP-W-C4: NOT confirmed: the owner approved the wording (round 9, WR2-D3 = approve); the learning-point link was not asked on its own (row WP-LP of docs/completion/030-WP-rows.json asks). Was (plan 030 WR2): Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4 (factors influencing wildfire PROGRESSION): a fire's spread comes to an end. |
+| ST-WI-004 | WR2-D4 | A fire spreads at the same speed from start to finish. | FALSE in the model | graph (graph) | speeds-up: Discounted by speeds-up (the same reader as ST-WI-002): a line that gets steeper is not a fire at one speed. speeds-up (intro-drafts.ts): in every zone some later hour's rate on the graph is above the first hour's (the line starts nearly flat and gets steeper); any read (a pause, the end or a cut), as the slope readers (the owner's round-8 WR-W-pause = as-built). | none | LP-W-P2: NOT confirmed: the owner approved the wording (round 9, WR2-D4 = approve); the learning-point link was not asked on its own (row WP-LP of docs/completion/030-WP-rows.json asks). Was (plan 030 WR2): Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-P2, as ST-WI-002 (its false counterpart; never pair the two in one row). |
+| ST-WI-005 | WR2-D5 | A fire keeps spreading until all the land in its zone has burned. | FALSE in the model | map (map) | most-unburned: Discounted by most-unburned (the same reader as ST-WI-001, without its hold): a fire that went out with most of its zone unburned did not burn it all. most-unburned (apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts): at the fire's natural end, every zone burned some land and every zone's burnPercentage (the simulation's own percent of the zone's cells that ignited) is below 50. "Most" is read as "more than half"; no other bar. | none | LP-W-C4: NOT confirmed: the owner approved the wording (round 9, WR2-D5 = approve); the learning-point link was not asked on its own (row WP-LP of docs/completion/030-WP-rows.json asks). Was (plan 030 WR2): Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4, as ST-WI-001 (its false counterpart; never pair the two in one row). |
+| ST-WI-006 | WR2-D6 | A fire never stops on its own; people have to put it out. | FALSE in the model | graph (graph) | burns-out: Discounted by burns-out (the same reader as ST-WI-003): the run ended by itself, with no fire line or helitack (no tool on a2p3). burns-out (intro-drafts.ts): the run ended by itself (SimulationEnded "ByItself"): the fire went out with nobody putting it out (the model's low-intensity end, docs/research/pedagogy/12-presets.md 5.3). A cut or paused run shows nothing. | none | LP-W-C4: NOT confirmed: the owner approved the wording (round 9, WR2-D6 = approve); the learning-point link was not asked on its own (row WP-LP of docs/completion/030-WP-rows.json asks). Was (plan 030 WR2): Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4, as ST-WI-003 (its false counterpart; never pair the two in one row). |
+
+- ST-WI-002 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every run each zone's first hour on the graph was 0.0114 or 0.0116 thousand acres, and its steepest hour 0.1252 to 1.0417. 33 of 33 supported it; none went the other way. Also true on the 8 a2p4 runs at 0 and 20 mph (first hour 0.0114 to 0.1042, steepest 0.2431 to 2.197). Approval: 2026-12-12, the owner: WR2-D2 = approve (label "approve: as written"; no draft was edited) on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence". Drafted by plan 030 WR2 (docs/completion/030-WR2.md) as draft WR2-D2.
+- ST-WI-003 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. Every run ended by itself (SimulationEnded "ByItself") after 42.6, 51.4, 66.6, 75.8, 90.6 to 90.8 or 100.2 model hours: the model stops a low-intensity fire's spread on a day drawn at random (probability 0.6, 0.6, 0.7, 0.8, 1.0 on days 1 to 5; docs/research/pedagogy/12-presets.md 5.3), so the length varies from run to run but every run ends. 33 of 33. Approval: 2026-12-12, the owner: WR2-D3 = approve (label "approve: as written"; no draft was edited) on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence". Drafted by plan 030 WR2 (docs/completion/030-WR2.md) as draft WR2-D3.
+- ST-WI-004 evidence: False in the model: every line on the graph starts nearly flat and gets steeper (the evidence of ST-WI-002). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 runs discounted it. Approval: 2026-12-12, the owner: WR2-D4 = approve (label "approve: as written"; no draft was edited) on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence". Drafted by plan 030 WR2 (docs/completion/030-WR2.md) as draft WR2-D4.
+- ST-WI-005 evidence: False in the model: the fire goes out with most of each zone unburned (the evidence of ST-WI-001: at most 16.9853 percent of a zone on a2p3; at most 41.8905 percent on the a2p4 runs at 20 mph). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 a2p3 runs, and all 8 a2p4 runs, discounted it. Approval: 2026-12-12, the owner: WR2-D5 = approve (label "approve: as written"; no draft was edited) on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence". Drafted by plan 030 WR2 (docs/completion/030-WR2.md) as draft WR2-D5.
+- ST-WI-006 evidence: False in the model: every run that is not cut ends by itself, with no fire line or helitack (a2p3 offers neither; the evidence of ST-WI-003). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 discounted it. Approval: 2026-12-12, the owner: WR2-D6 = approve (label "approve: as written"; no draft was edited) on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence". Drafted by plan 030 WR2 (docs/completion/030-WR2.md) as draft WR2-D6.
+
+Check: IT16 passes.
 
 ### IW-1 (activity a2) WITHDRAWN
 
@@ -207,46 +223,41 @@ Signs: ST-W-001, ST-W-003, ST-W-016. Withdrawn 2026-12-11 by the owner (round-8 
 
 Why it was proposed: Plan 030 B5 IW-3 (a2p3, wildfire's first model page): drought, the spark's place, Grass against Forest.
 
+### IW-4 (activity a2) WITHDRAWN
+
+Signs: ST-W-001, ST-WI-001, ST-WI-004. Withdrawn 2026-12-12 by the owner (round-9 review page, read 2026-12-12 after 23:32Z), recorded by plan 030 WP: WR2-D1 = drop (label "drop: not a wildfire statement") on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence": ST-WI-001, which this row holds, is dropped; and WR2-rows = other, the owner's note "IW-6" (the orchestrator's reading, recorded in the responses file: "IW-4 and IW-7 hold the dropped ST-WI-001 and cannot stand").
+
+Why it was proposed: Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission). One a2p3 run (two Plains zones, a spark in each, drought differing) settles all three signs: the slope of each line (ST-W-001, true), the unburned land on the map when the fire is out (ST-WI-001, true) and the line's curve (ST-WI-004, false, discounted). Three different things to look at: the graph's two slopes, the map, one line's shape.
+
+### IW-7 (activity a2) WITHDRAWN
+
+Signs: ST-WI-001, ST-WI-002, ST-WI-006. Withdrawn 2026-12-12 by the owner (round-9 review page, read 2026-12-12 after 23:32Z), recorded by plan 030 WP: WR2-D1 = drop (label "drop: not a wildfire statement") on the owner's round-9 review page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug 7238f7f8-7efc-495a-bc79-38c3dd98d0ae, collection answers, written 2026-12-12T23:28Z to 23:32Z), committed on main (0937390a) as docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json; rows as the owner saw them, each choice's label: docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json; recorded in docs/plans/2026-12-10-030-intro-triads-investigation.md, section "Unit WP: the owner's round-9 answers, and wildfire's intro sequence": ST-WI-001, which this row holds, is dropped; and WR2-rows = other, the owner's note "IW-6" (the orchestrator's reading, recorded in the responses file: "IW-4 and IW-7 hold the dropped ST-WI-001 and cannot stand").
+
+Why it was proposed: Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission), without ST-W-001: settled by any a2p3 run that burns out, even at the page's defaults (both zones Mild): the unburned land on the map (ST-WI-001, true), the line's curve (ST-WI-002, true), the fire going out by itself (ST-WI-006, false, discounted).
+
+### IW-6 (activity a2; posed on a2p3) APPROVED
+
+Offered in full on: a2p3, a2p4, a2p5. Achievable (IT13) on: a2p3, a2p4, a2p5.
+
+- a2p3: the one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place.
+- a2p4: the one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place.
+- a2p5: the one run: drought Mild Drought, vegetation Shrub, terrain Mountains, wind-speed 0, wind-direction 0, spark-position bottom.
+
+| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |
+|---|---|---|---|---|---|---|
+| 1 | ST-W-001 | A fire spreads faster in drought than in the same vegetation if it's moist | TRUE in the model | computable; sign measured: fits stagger | graph | zones-or-runs, minimumRuns 2 ("Two zones (or runs) at two different drought levels, any two."); seen-enough condition none; needs a setting change (drought) |
+| 2 | ST-WI-005 (intro-only) | A fire keeps spreading until all the land in its zone has burned. | FALSE in the model | intro reader most-unburned; sign unmeasured | map | within-run, minimumRuns 1 ("one run's series, read by the intro reader most-unburned"); seen-enough condition intro reader most-unburned; no setting change from the page's defaults |
+| 3 | ST-WI-006 (intro-only) | A fire never stops on its own; people have to put it out. | FALSE in the model | intro reader burns-out; sign unmeasured | graph | within-run, minimumRuns 1 ("one run's series, read by the intro reader burns-out"); seen-enough condition intro reader burns-out; no setting change from the page's defaults |
+
+Why: Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission). One a2p3 run (two Plains zones, a spark in each, drought differing) settles all three signs: the slope of each line (ST-W-001, true), the unburned land on the map (ST-WI-005, false, discounted) and the fire going out by itself (ST-WI-006, false, discounted). One true, two false.
+
+Check: IT1 to IT15 pass.
+
 ## Drafts: wildfire-830 (NOT APPROVED; from `docs/pedagogy/store/authored/intro-drafts.json`; never generated or posed)
 
 | Id | Draft | Wording (DRAFT) | Truth | Surface | Reader | Hold |
 |---|---|---|---|---|---|---|
-| ST-WI-001 | WR2-D1 | When the fire goes out, most of the land in each zone has not burned. | TRUE in the model | map (map) | most-unburned | terrain Plains, vegetation Shrub, wind-speed 0 |
-| ST-WI-002 | WR2-D2 | At first the fire spreads slowly, and then it spreads faster. | TRUE in the model | graph (graph) | speeds-up | none |
-| ST-WI-003 | WR2-D3 | The fire stops spreading by itself, even though nobody puts it out. | TRUE in the model | graph (graph) | burns-out | none |
-| ST-WI-004 | WR2-D4 | A fire spreads at the same speed from start to finish. | FALSE in the model | graph (graph) | speeds-up | none |
-| ST-WI-005 | WR2-D5 | A fire keeps spreading until all the land in its zone has burned. | FALSE in the model | map (map) | most-unburned | none |
-| ST-WI-006 | WR2-D6 | A fire never stops on its own; people have to put it out. | FALSE in the model | graph (graph) | burns-out | none |
 
-- ST-WI-001 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every one of the 33 runs every zone burned under half of its cells: the most any zone burned was 16.9853 percent (18,561 acres; Medium Drought, a 90.6-hour run); the least 0.6198 percent (No Drought). 33 of 33 runs supported it; none went the other way.
-- ST-WI-002 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every run each zone's first hour on the graph was 0.0114 or 0.0116 thousand acres, and its steepest hour 0.1252 to 1.0417. 33 of 33 supported it; none went the other way. Also true on the 8 a2p4 runs at 0 and 20 mph (first hour 0.0114 to 0.1042, steepest 0.2431 to 2.197).
-- ST-WI-003 evidence: Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. Every run ended by itself (SimulationEnded "ByItself") after 42.6, 51.4, 66.6, 75.8, 90.6 to 90.8 or 100.2 model hours: the model stops a low-intensity fire's spread on a day drawn at random (probability 0.6, 0.6, 0.7, 0.8, 1.0 on days 1 to 5; docs/research/pedagogy/12-presets.md 5.3), so the length varies from run to run but every run ends. 33 of 33.
-- ST-WI-004 evidence: False in the model: every line on the graph starts nearly flat and gets steeper (the evidence of ST-WI-002). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 runs discounted it.
-- ST-WI-005 evidence: False in the model: the fire goes out with most of each zone unburned (the evidence of ST-WI-001: at most 16.9853 percent of a zone on a2p3; at most 41.8905 percent on the a2p4 runs at 20 mph). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 a2p3 runs, and all 8 a2p4 runs, discounted it.
-- ST-WI-006 evidence: False in the model: every run that is not cut ends by itself, with no fire line or helitack (a2p3 offers neither; the evidence of ST-WI-003). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 discounted it.
-
-### IW-4 (activity a2): ST-W-001 / ST-WI-001 / ST-WI-004. PROPOSED, NOT APPROVED
-
-Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, wind-speed 0, wind-direction 0, spark-position bottom.
-
-As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
-
-| Rule | As drafted | With the drafts approved as written |
-|---|---|---|
-| IT1 | passes | passes |
-| IT2 | fails: sign 2 (ST-WI-001): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-004): IT2: an intro-only statement with no approval { date, by, how } | passes |
-| IT3 | passes | passes |
-| IT4 | passes | passes |
-| IT5 | passes | passes |
-| IT6 | passes | passes |
-| IT7 | passes | passes |
-| IT8 | passes | passes |
-| IT9 | passes | passes |
-| IT10 | passes | passes |
-| IT11 | passes | passes |
-| IT12 | passes | passes |
-| IT13 | passes | passes |
-| IT14 | passes | passes |
 
 ### IW-5 (activity a2): ST-W-001 / ST-WI-002 / ST-WI-005. PROPOSED, NOT APPROVED
 
@@ -257,53 +268,7 @@ As drafted, the check stops at IT2 for each unapproved draft sign, so that sign'
 | Rule | As drafted | With the drafts approved as written |
 |---|---|---|
 | IT1 | passes | passes |
-| IT2 | fails: sign 2 (ST-WI-002): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-005): IT2: an intro-only statement with no approval { date, by, how } | passes |
-| IT3 | passes | passes |
-| IT4 | passes | passes |
-| IT5 | passes | passes |
-| IT6 | passes | passes |
-| IT7 | passes | passes |
-| IT8 | passes | passes |
-| IT9 | passes | passes |
-| IT10 | passes | passes |
-| IT11 | passes | passes |
-| IT12 | passes | passes |
-| IT13 | passes | passes |
-| IT14 | passes | passes |
-
-### IW-6 (activity a2): ST-W-001 / ST-WI-005 / ST-WI-006. PROPOSED, NOT APPROVED
-
-Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, terrain Mountains, wind-speed 0, wind-direction 0, spark-position bottom.
-
-As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
-
-| Rule | As drafted | With the drafts approved as written |
-|---|---|---|
-| IT1 | passes | passes |
-| IT2 | fails: sign 2 (ST-WI-005): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-006): IT2: an intro-only statement with no approval { date, by, how } | passes |
-| IT3 | passes | passes |
-| IT4 | passes | passes |
-| IT5 | passes | passes |
-| IT6 | passes | passes |
-| IT7 | passes | passes |
-| IT8 | passes | passes |
-| IT9 | passes | passes |
-| IT10 | passes | passes |
-| IT11 | passes | passes |
-| IT12 | passes | passes |
-| IT13 | passes | passes |
-| IT14 | passes | passes |
-
-### IW-7 (activity a2): ST-WI-001 / ST-WI-002 / ST-WI-006. PROPOSED, NOT APPROVED
-
-Offered in full on: a2p3, a2p4, a2p5; posable (IT5, IT13, IT14) with the drafts approved: a2p3, a2p4. a2p3's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction 0, spark-position any place. a2p4's one run: drought Mild Drought, vegetation Shrub, terrain Plains, wind-speed 0, wind-direction any angle, spark-position any place. a2p5's one run: drought Mild Drought, vegetation Shrub, wind-speed 0, wind-direction 0, spark-position bottom.
-
-As drafted, the check stops at IT2 for each unapproved draft sign, so that sign's IT3 to IT9 are read only in the right-hand column.
-
-| Rule | As drafted | With the drafts approved as written |
-|---|---|---|
-| IT1 | passes | passes |
-| IT2 | fails: sign 1 (ST-WI-001): IT2: an intro-only statement with no approval { date, by, how }; sign 2 (ST-WI-002): IT2: an intro-only statement with no approval { date, by, how }; sign 3 (ST-WI-006): IT2: an intro-only statement with no approval { date, by, how } | passes |
+| IT2 | passes | passes |
 | IT3 | passes | passes |
 | IT4 | passes | passes |
 | IT5 | passes | passes |
