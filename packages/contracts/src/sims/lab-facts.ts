@@ -113,6 +113,31 @@ export const LAB_SEEN_ENOUGH_RULES: readonly LabSeenEnoughRule[] = [
   { claim: "ST-F-043", condition: "bank-rain-in-river", page: "a2p5" },
 ];
 
+// ---- Per-run readers for the arc (plan 030 LB; docs/completion/030-LB.md; not student-facing; no wording) --------------
+//
+// The arc's adapt point (plan 030 Part C, R-adapt; the owner's C-lab-pages = stage-2) needs to know which statements ONE
+// Lab run (an observation span) showed. The four seen-enough rules above are read per span for that (a span showed a
+// rule's claim when one of its reads meets the rule's condition: the same single-read conditions the ordinary card's
+// moment uses, but per span, not only the first on the page). The fifth Lab statement, ST-F-010 (misconception), has an
+// approved Lab reveal that is a comparison of two runs (reveal-lab.json: vary the starting water level low against
+// high, hold the rain, read the banks; minimumRuns 2). Its reader, built in LB (a reading the owner is asked to
+// confirm, row LB-010-pair in docs/completion/030-LB-rows.json):
+//  - a span at `low` and an EARLIER span of the same page at `high`, or the other way round, both with the same
+//    `rainProbability` at their opening Start (not null);
+//  - the High span has a read with standing water on a bank column (`water-table-at-surface`'s measure,
+//    standingBankColumns above 0) at model ticks t, and the Low span has a read at ticks t or later with NO standing
+//    water on any bank column (standingBankColumns exactly 0): with the same rain and at least as long, the run that
+//    started wetter brought water to the surface and the drier one did not;
+//  - the LATER-started span of the pair is the run that showed it.
+export const LAB_TEMPLATE_LOW = "state/low-res/water-table-low.json";
+export interface LabStartLevelPairReader {
+  readonly claim: string;
+  readonly page: string;
+  readonly low: string;
+  readonly high: string;
+}
+export const LAB_START_LEVEL_PAIR: LabStartLevelPairReader = { claim: "ST-F-010", page: "a2p5", low: LAB_TEMPLATE_LOW, high: LAB_TEMPLATE_HIGH };
+
 // How a moment was found (plan 018 F2's shape, `how`): from a read of the model's state.
 export const LAB_SEEN_ENOUGH_HOW = "state-read";
 
