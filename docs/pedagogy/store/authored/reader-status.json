@@ -18,8 +18,8 @@
     },
     "wildfire-model": {
       "rule": "authored",
-      "source": "plan 030 A5.3 and B5: wildfire has no claim-specific reader; its seen-enough moment is one generic condition, fire-stopped-spreading (apps/activity/src/sims/wildfire-model/facts/index.ts, OD9). Plan 030 unit U10a would add ST-W-011, 016 and 018.",
-      "computable": [],
+      "source": "Plan 030 unit WR (docs/completion/030-WR.md; the owner, 2026-12-11: \"Do the Lab statements and the wildfire claim readers\"): the claim readers apps/activity/src/sims/wildfire-model/facts/claims.ts (WILDFIRE_CLAIM_RULES), one run each, read from the run's logged setup (zones, wind, sparks with their tpi) and outcome (per zone maxBurnRate and burnedAcres): ST-W-011 by the spark comparison (two Mountains zones, a spark at the bottom and one at the top), and the false statements read through it, ST-W-003, 012, 013, 014, 015, 020 (discounted only), with ST-W-008 (the same comparison at 0 mph, its own reveal); ST-W-001 by the drought comparison; ST-W-016 by the vegetation comparison at burn-out (slope and acres agree); ST-W-018 (discounted only) by three zones of Grass, Shrub and Forest all burning. Kept in step by apps/activity/src/sims/wildfire-model/facts/claims.test.ts. Before WR: none (OD9's one generic moment, facts/index.ts). Not read: ST-W-039, ST-W-049 (030-WR.md says why).",
+      "computable": ["ST-W-001", "ST-W-003", "ST-W-008", "ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-016", "ST-W-018", "ST-W-020"],
       "approximate": []
     }
   }

@@ -1,6 +1,6 @@
 // Plan 030, unit U3 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U3 "Done when": "fixtures: IF-1
 // passes, IF-2 (all true) passes, an all-false row fails IT10, a row with ST-F-008 fails IT4, with ST-F-004 fails IT3,
-// with a PROP-* fails IT2, with ST-W-011 fails IT6; node scripts/pedagogy-check.mjs exits 0 on HEAD data").
+// with a PROP-* fails IT2, with ST-W-011 fails IT6 [plan 030 WR: now ST-W-006; ST-W-011 has a reader]; node scripts/pedagogy-check.mjs exits 0 on HEAD data").
 //
 // IF-2 here is the row as authored (unit U11): activity a3, not a1 as B5 wrote it. B5 believed ST-F-033's reveal offers
 // all on a1p7; reveal-flood.json gives a1p7 `offers: "part"` (missing "time-period at present"), so on a1 the row fails
@@ -101,8 +101,14 @@ test('round 2, IT-unknown (owner: no): ST-F-034 and ST-F-035 (G1 truth unknown) 
   }
 });
 test('U3: a row with a PROP-* sign fails IT2', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'PROP-F-O1'])], ctxF), 'IT2'));
-test('U3: a row with ST-W-011 fails IT6 (wildfire has no claim-specific reader)', () =>
-  only(checkIntroRows(W, [row('IW-1', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-013'])], ctxW), 'IT6'));
+// Plan 030 WR (named edit; was "U3: a row with ST-W-011 fails IT6 (wildfire has no claim-specific reader)"): wildfire's
+// claim readers (apps/activity/src/sims/wildfire-model/facts/claims.ts) make ST-W-011, 012 and 013 computable, so IW-1
+// no longer fails IT6; a wildfire statement with no reader (ST-W-006, two runs at two wind speeds) still does.
+test('U3: a wildfire row fails IT6 on a statement with no reader (ST-W-006); IW-1 (ST-W-011, 012, 013) no longer fails IT6', () => {
+  only(checkIntroRows(W, [row('IW-9', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-006'])], ctxW), 'IT6');
+  const errs = checkIntroRows(W, [row('IW-1', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-013'])], ctxW);
+  assert.ok(!errs.some((e) => e.includes('IT6:')), errs.join('\n'));
+});
 
 test('U3: the other rules each fire on their own fixture', () => {
   only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-001', 'ST-F-032'])], ctxF), 'IT1');

@@ -1,6 +1,6 @@
 // Plan 030, unit U2 (docs/plans/2026-12-10-030-intro-triads-investigation.md B7, U2 "Done when": "a test asserts the
 // computable sets exactly: flood = ids with `seenEnough` in reveal-flood.json; Lab = {ST-F-034, 035, 043, 044}; evo =
-// {ST-E-022, 023, 031, 035}, then plan 030 unit EP: + ST-E-001, 002, 004, 005, 006, 007, 008, 021; wildfire = {}").
+// {ST-E-022, 023, 031, 035}, then plan 030 unit EP: + ST-E-001, 002, 004, 005, 006, 007, 008, 021; wildfire = {}", then plan 030 unit WR: wildfire's eleven).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,7 +27,10 @@ test('U2: the Lab, evo and wildfire sets exactly', () => {
   // (facts/inspect.ts), 019 (facts/young-places.ts).
   assert.deepEqual(sorted(table['evolution-readiness'].computable), ['ST-E-001', 'ST-E-002', 'ST-E-004', 'ST-E-005', 'ST-E-006', 'ST-E-007', 'ST-E-008', 'ST-E-013', 'ST-E-014', 'ST-E-015', 'ST-E-016', 'ST-E-017', 'ST-E-019', 'ST-E-021', 'ST-E-022', 'ST-E-023', 'ST-E-031', 'ST-E-035']);
   assert.equal(statusOf(table, 'evolution-readiness', 'ST-E-051'), 'approximate');
-  assert.deepEqual(sorted(table['wildfire-model'].computable), []);
+  // Plan 030 WR (named edit): wildfire's claim readers (apps/activity/src/sims/wildfire-model/facts/claims.ts); was [].
+  assert.deepEqual(sorted(table['wildfire-model'].computable), ['ST-W-001', 'ST-W-003', 'ST-W-008', 'ST-W-011', 'ST-W-012', 'ST-W-013', 'ST-W-014', 'ST-W-015', 'ST-W-016', 'ST-W-018', 'ST-W-020']);
   assert.equal(statusOf(table, 'evolution-readiness', 'ST-E-024'), 'approximate');
-  assert.equal(statusOf(table, 'wildfire-model', 'ST-W-011'), 'none');
+  assert.equal(statusOf(table, 'wildfire-model', 'ST-W-011'), 'computable');
+  assert.equal(statusOf(table, 'wildfire-model', 'ST-W-039'), 'none');
+  assert.equal(statusOf(table, 'wildfire-model', 'ST-W-049'), 'none');
 });
