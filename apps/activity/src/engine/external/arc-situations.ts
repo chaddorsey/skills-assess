@@ -16,13 +16,15 @@
 // On stage-1 pages and pages on no list neither is raised.
 //
 // Plan 030 LB (docs/completion/030-LB.md; the Lab face): `adaptAt` says WHEN R-adapt is raised.
-//  - "run-close" (the default; Evolution Readiness, the owner's EA-adapt-moment = run-end): at the close of the run that
-//    shows again a statement answered before it (above).
+//  - "run-close" (the default; Evolution Readiness, the owner's EA-adapt-moment = run-end; and, since plan 030 LB2, the
+//    Lab face, the owner's LB-bring-back = run-end): at the close of the run that shows again a statement answered
+//    before it (above).
 //  - "answer" (the owner's C-adapt-when = as-built, flood's rule: "the point at 'Test this' comes right after the
 //    student's second answer to a statement"): at an Agree or Disagree citing a run, when an EARLIER such answer to the
 //    same statement exists and a run of the page that started between the two showed it (evidence/arc-stages.ts
 //    adaptMomentAt, flood's own function, over the family's per-run readings of the page's closed runs so far). Used by
-//    the Lab face (sims/intro-ports.ts). Nothing else changes: R-author is raised at a run's close in both modes.
+//    the Lab face in LB; since LB2 no port uses it (kept, tested, as the option the owner's LB-bring-back did not
+//    choose; engine/external/lab-arc.test.ts). Nothing else changes: R-author is raised at a run's close in both modes.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { adaptAtRunClose, authorAtRunClose, type ArcReader } from "../../evidence/arc-close";
 import { ARC_ADAPT_ANCHOR, ARC_AUTHOR_ANCHOR, adaptMomentAt, adaptedFrom, effectiveStage, stageOf, unpromptedAdaptations, wroteOn, type ArcStageBoundaries } from "../../evidence/arc-stages";

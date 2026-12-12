@@ -1,24 +1,25 @@
-// Plan 030 LB (docs/completion/030-LB.md; the owner's C-lab-pages = stage-2: the Lab's two pages are ADAPT pages;
-// C-adapt-when = as-built: the point at "Test this" comes right after the student's second answer to a statement, after
-// a run that showed it): the arc's adapt point on the Lab, in a browser, with the Lab's defaults profile on
-// (`defaults=on`; the Playwright build has the profile off) and `intro=1` in the address (the Lab's profile has no
-// intro switch: row LB-default asks the owner).
-//  1. a3p2, intro=1: run 1 (Start, Pause, the model advanced 295 steps by its own animator while paused, as
-//     lab-facts.spec.ts does, Start until the page records ST-F-035's moment read, Pause, Reset); the rules (R-lab-card)
-//     pose ST-F-035; the student agrees citing run 1 (and skips "Why?"); run 2 the same; the Lab has NO row that brings
-//     an answered statement back (row LB-bring-back), so the spec puts the card up again by the card's own debug handle
-//     (`__hazbot.statement.pose`); the student agrees citing run 2 and skips "Why?" -> R-adapt delivered: Hazbot's
-//     wordless point and the ring at "Test this" on ST-F-035's card (pointAt page:test-this, pulse page:test-this).
-//  2. a3p2, intro=0, the same walk: no arc handle, no R-adapt, no point at "Test this". And the Lab's default (the profile
-//     on, no intro in the address): the same (no arc handle).
-//  3. a2p5, intro=1: real runs for the readers' tests. A Low run (rain as the page starts it) runs until the page records
-//     a moment read (bank rain in the river, ST-F-043), is paused, advanced to about 1,200 model ticks, read again, and
-//     the Starting Water Level menu is set to High (which ends the span); a High run is advanced to about 1,100 ticks and
-//     read (water at the surface on a bank: ST-F-034, ST-F-044; with the Low run, ST-F-010's pair). Asserted: the reads
-//     the readers need are in the record. With HAZBOT_LB_WRITE=1 (and only then) the records of tests 1 and 3 are written
-//     to fixtures/lab/lb-a3p2.json and lb-a2p5.json (read by sims/lab/facts/arc-reader-recorded.test.ts).
-// The model never ends on its own (016-L0.md). Every test is held to 5 minutes; every wait is bounded. Pictures to
-// docs/completion/030-LB-shots/.
+// Plan 030 LB (docs/completion/030-LB.md; the owner's C-lab-pages = stage-2: the Lab's two pages are ADAPT pages) and
+// plan 030 LB2 (docs/completion/030-LB2.md; the owner's round-8 answers LB-bring-back = run-end, LB-default =
+// after-bring-back, LB-budget = exempt): the arc's adapt point on the Lab, in a browser, with the Lab's defaults profile
+// on (`defaults=on`; the Playwright build has the profile off), which now holds intro=1.
+// Named edits in LB2: LB's test 1 had `intro=1` in the address and put ST-F-035's card up a second time by the card's
+// debug handle (`__hazbot.statement.pose`) for a second answer; LB2's walk has NO debug handle and ONE answer. LB's test 2
+// asserted that the profile had no intro; it now asserts intro=0 and the profile off. Pictures go to 030-LB2-shots/.
+//  1. a3p2, by default (`defaults=on`, nothing else): run 1 (Start, Pause, the model advanced 295 steps by its own
+//     animator while paused, as lab-facts.spec.ts does, Start until the page records ST-F-035's moment read, Pause,
+//     Reset); the rules (R-lab-card) pose ST-F-035; the student agrees citing run 1 (and skips "Why?"); run 2 the same,
+//     and its Reset ENDS it -> R-adapt delivered: Hazbot's wordless point and the ring at "Test this" on ST-F-035's card
+//     (pointAt page:test-this, pulse page:test-this), raised at run 2's ReloadedModel.
+//  2. a3p2 with `intro=0` in the address, the same walk: no arc handle, no R-adapt, no point at "Test this". And the
+//     profile off with no intro (the Playwright build's default): no arc handle.
+//  3. a2p5, by default: real runs for the readers' tests. A Low run (rain as the page starts it) runs until the page
+//     records a moment read (bank rain in the river, ST-F-043), is paused, advanced to about 1,200 model ticks, read
+//     again, and the Starting Water Level menu is set to High (which ends the span); a High run is advanced to about
+//     1,100 ticks and read (water at the surface on a bank: ST-F-034, ST-F-044; with the Low run, ST-F-010's pair).
+//     Asserted: the reads the readers need are in the record. With HAZBOT_LB_WRITE=1 (and only then) the records of
+//     tests 1 and 3 are written to fixtures/lab/lb-a3p2.json and lb-a2p5.json (read by
+//     sims/lab/facts/arc-reader-recorded.test.ts; LB2 did not rewrite them).
+// The model never ends on its own (016-L0.md). Every test is held to 5 minutes; every wait is bounded.
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -29,7 +30,7 @@ const LOAD_MS = 120_000;
 const READ_MS = 60_000;
 const RULE_MS = 60_000;
 const STEP_MS = 15_000;
-const SHOTS = new URL("../../../docs/completion/030-LB-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/030-LB2-shots/", import.meta.url);
 const FIXTURES = new URL("../../../fixtures/lab/", import.meta.url);
 const WRITE = process.env.HAZBOT_LB_WRITE === "1";
 
@@ -52,7 +53,7 @@ const writeFixture = async (page: Page, name: string, about: string) => {
   writeFileSync(new URL(name, FIXTURES), JSON.stringify({ about, entries: await record(page) }, null, 1) + "\n");
 };
 
-async function boot(page: Page, query: string): Promise<void> {
+async function boot(page: Page, query: string, card = true): Promise<void> {
   await page.goto(`/?${query}`, { timeout: LOAD_MS });
   await expect(page.locator(SIM)).toHaveCount(1, { timeout: LOAD_MS });
   await expect(page.frameLocator(SIM).locator("#interactive")).toHaveAttribute("data-connected", "1", { timeout: LOAD_MS });
@@ -66,7 +67,8 @@ async function boot(page: Page, query: string): Promise<void> {
       { timeout: LOAD_MS, intervals: [500] },
     )
     .toBe(true);
-  await expect.poll(() => page.evaluate(() => typeof (window as any).__hazbot?.statement), { timeout: 30_000, intervals: [250] }).toBe("object");
+  // LB2: with the profile off (no statements=1) the page has no card to wait for.
+  if (card) await expect.poll(() => page.evaluate(() => typeof (window as any).__hazbot?.statement), { timeout: 30_000, intervals: [250] }).toBe("object");
 }
 
 // The student's Start/Pause or Reset (the shell's own controls), then the event in the record.
@@ -115,86 +117,92 @@ async function agree(page: Page, n: number): Promise<string> {
   return `agreed, cited "${chosen.text}", skipped Why?`;
 }
 
-// Test 1 and 2's walk on a3p2 up to the second answer.
-async function a3p2Walk(page: Page): Promise<void> {
+// Test 1 and 2's walk on a3p2: run 1, the rules' card, ONE answer, run 2 (ended by its Reset). No debug handle.
+async function a3p2Walk(page: Page): Promise<number> {
   await a3p2Run(page);
   await expect.poll(async () => (await decisions(page)).filter((d) => d.startsWith("R-lab-card")), { timeout: RULE_MS, intervals: [500] }).toEqual(["R-lab-card ST-F-035 delivered"]);
   const card = page.getByTestId("statement-card");
   await expect(card).toHaveAttribute("data-statement", "ST-F-035", { timeout: STEP_MS });
   note("answer 1", await agree(page, 1));
   await expect(card.getByTestId("statement-test")).toBeVisible({ timeout: STEP_MS });
+  const beforeRun2 = (await record(page)).at(-1).seq;
   await a3p2Run(page);
-  // The Lab has no row that brings it back (row LB-bring-back): the card's own pose, as a debug handle.
-  expect(await page.evaluate(() => (window as any).__hazbot.statement.whyNot("ST-F-035"))).toBeNull();
-  await page.evaluate(() => (window as any).__hazbot.statement.pose("ST-F-035"));
-  await expect(card).toHaveAttribute("data-statement", "ST-F-035", { timeout: STEP_MS });
-  await expect(card.getByTestId("statement-agree")).toBeVisible({ timeout: STEP_MS });
-  note("answer 2", await agree(page, 2));
   const answers = (await record(page)).filter((e) => e.kind === "statement" && e.response !== null).map((e) => [e.statementId, e.response, e.evidence]);
   note("answers", answers);
-  expect(answers).toEqual([
-    ["ST-F-035", "agree", [{ kind: "run", run: 1 }]],
-    ["ST-F-035", "agree", [{ kind: "run", run: 2 }]],
-  ]);
+  expect(answers).toEqual([["ST-F-035", "agree", [{ kind: "run", run: 1 }]]]);
+  return beforeRun2;
 }
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("LB a3p2 (intro=1): ST-F-035 answered after run 1, shown again by run 2, answered again -> the ring at Test this on its card", async ({ page }) => {
-  test.setTimeout(TEST_MS);
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
-  await boot(page, "sim=lab&page=a3p2&defaults=on&intro=1");
-  const state = await page.evaluate(() => ({ arc: (window as any).__hazbot.arc?.stages ?? null, introRefused: (window as any).__hazbot.introRefused ?? null, arcRefused: (window as any).__hazbot.arcRefused ?? null, reader: (window as any).__hazbot.floodChooser?.reader ?? null }));
-  note("state", state);
-  expect(state.arc).toEqual({ introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } });
-  expect(state.reader).toBe("lab");
-  expect(state.arcRefused).toBeNull();
-  expect(state.introRefused).toMatch(/nothing of the intro sequence is mounted \(the arc's points are/);
-  await a3p2Walk(page);
-  const before = (await record(page)).at(-1).seq;
-  await expect.poll(async () => (await decisions(page)).filter((d) => d.startsWith("R-adapt")), { timeout: RULE_MS, intervals: [500] }).toEqual(["R-adapt ST-F-035 delivered"]);
-  await expect.poll(async () => (await dispatched(page)).filter((d) => d.endsWith("page:test-this")), { timeout: STEP_MS, intervals: [250] }).toEqual(["lookAt page:test-this", "pointAt page:test-this", "pulse page:test-this"]);
-  note("carried", await page.evaluate(() => (window as any).__hazbot.arc.carried()));
-  note("decisions", await decisions(page));
-  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-035");
-  await expect(page.getByTestId("statement-card").getByTestId("statement-test")).toBeVisible();
-  await page.waitForTimeout(800);
-  await shot(page, "01-a3p2-adapt-ring.png");
-  // No word from Hazbot.
-  expect((await record(page)).filter((e) => e.seq > before && e.kind === "action-dispatched" && (e.action.type === "say" || e.action.type === "setPrompt"))).toEqual([]);
-  await writeFixture(page, "lb-a3p2.json", "Plan 030 LB: the record of e2e/lb1-lab-arc.spec.ts test 1 (Lab a3p2, defaults=on&intro=1): two real runs that showed ST-F-035 (295 model steps while paused, then the page's periodic read), the card's two answers, the adapt point. Read by apps/activity/src/sims/lab/facts/arc-reader-recorded.test.ts.");
-  expect(errors).toEqual([]);
-});
-
-test("LB a3p2 (intro=0): the same walk, nothing of the arc; and the Lab's default (no intro in the address): no arc", async ({ page }) => {
+test("LB2 a3p2 by default: ST-F-035 answered once after run 1, shown again by run 2, run 2 ends -> the ring at Test this on its card", async ({ page }) => {
   test.setTimeout(TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await boot(page, "sim=lab&page=a3p2&defaults=on");
-  const byDefault = await page.evaluate(() => ({ added: (window as any).__hazbot.defaults.added, arc: (window as any).__hazbot.arc ?? null, introRefused: (window as any).__hazbot.introRefused ?? null }));
-  note("by default", byDefault);
-  expect(byDefault.added).not.toContain("intro=1");
-  expect(byDefault.arc).toBeNull();
-  expect(byDefault.introRefused).toBeNull();
+  const state = await page.evaluate(() => ({ added: (window as any).__hazbot.defaults.added, arc: (window as any).__hazbot.arc?.stages ?? null, introRefused: (window as any).__hazbot.introRefused ?? null, arcRefused: (window as any).__hazbot.arcRefused ?? null, reader: (window as any).__hazbot.floodChooser?.reader ?? null }));
+  note("state", state);
+  expect(state.added).toContain("intro=1");
+  expect(state.arc).toEqual({ introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } });
+  expect(state.reader).toBe("lab");
+  expect(state.arcRefused).toBeNull();
+  expect(state.introRefused).toMatch(/nothing of the intro sequence is mounted \(the arc's points are/);
+  const beforeRun2 = await a3p2Walk(page);
+  await expect.poll(async () => (await decisions(page)).filter((d) => d.startsWith("R-adapt")), { timeout: RULE_MS, intervals: [500] }).toEqual(["R-adapt ST-F-035 delivered"]);
+  await expect.poll(async () => (await dispatched(page)).filter((d) => d.endsWith("page:test-this")), { timeout: STEP_MS, intervals: [250] }).toEqual(["lookAt page:test-this", "pointAt page:test-this", "pulse page:test-this"]);
+  const carried = await page.evaluate(() => (window as any).__hazbot.arc.carried());
+  note("carried", carried);
+  note("decisions", await decisions(page));
+  // Raised at run 2's end (its Reset: a ReloadedModel after run 2 began), not at an answer; one posing, one answer.
+  const rec = await record(page);
+  const key = ((await page.evaluate(() => (window as any).__hazbot.floodChooser.decisions())) as any[]).find((d) => d.row === "R-adapt").decisionKey as string;
+  const trigger = rec.find((e) => e.seq === Number(key.split(":")[1]));
+  note("trigger", { seq: trigger?.seq, kind: trigger?.kind, name: trigger?.name, beforeRun2 });
+  expect(trigger).toMatchObject({ kind: "student-event", name: "ReloadedModel" });
+  expect(trigger.seq).toBeGreaterThan(beforeRun2);
+  expect(rec.filter((e) => e.kind === "statement" && e.response === null).map((e) => e.statementId)).toEqual(["ST-F-035"]);
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-035");
+  await expect(page.getByTestId("statement-card").getByTestId("statement-test")).toBeVisible();
+  await page.waitForTimeout(800);
+  await shot(page, "01-a3p2-default-adapt-ring.png");
+  // No word from Hazbot.
+  expect(rec.filter((e) => e.seq > beforeRun2 && e.kind === "action-dispatched" && (e.action.type === "say" || e.action.type === "setPrompt"))).toEqual([]);
+  await writeFixture(page, "lb-a3p2.json", "Plan 030 LB: the record of e2e/lb1-lab-arc.spec.ts test 1 (Lab a3p2, defaults=on): two real runs that showed ST-F-035 (295 model steps while paused, then the page's periodic read), the card's answer, the adapt point. Read by apps/activity/src/sims/lab/facts/arc-reader-recorded.test.ts.");
+  expect(errors).toEqual([]);
+});
+
+test("LB2 a3p2 with intro=0: the same walk, nothing of the arc; and the profile off with no intro: no arc", async ({ page }) => {
+  test.setTimeout(TEST_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "sim=lab&page=a3p2", false);
+  const profileOff = await page.evaluate(() => ({ added: (window as any).__hazbot.defaults?.added ?? [], arc: (window as any).__hazbot.arc ?? null, introRefused: (window as any).__hazbot.introRefused ?? null }));
+  note("profile off", profileOff);
+  expect(profileOff.added).toEqual([]);
+  expect(profileOff.arc).toBeNull();
+  expect(profileOff.introRefused).toBeNull();
   await boot(page, "sim=lab&page=a3p2&defaults=on&intro=0");
-  expect(await page.evaluate(() => (window as any).__hazbot.arc ?? null)).toBeNull();
+  const off = await page.evaluate(() => ({ added: (window as any).__hazbot.defaults.added, arc: (window as any).__hazbot.arc ?? null, introRefused: (window as any).__hazbot.introRefused ?? null }));
+  note("intro=0", off);
+  expect(off.added).not.toContain("intro=1");
+  expect(off.arc).toBeNull();
+  expect(off.introRefused).toBeNull();
   await a3p2Walk(page);
-  // Past the moment R-adapt would have come (the quiet interval after the answer, 20 s, and more).
+  // Past the moment R-adapt would have come (the quiet interval after run 2's end, 20 s, and more).
   await page.waitForTimeout(30_000);
   const d = await decisions(page);
   note("decisions", d);
   expect(d).toEqual(["R-lab-card ST-F-035 delivered"]);
   expect((await dispatched(page)).filter((x) => x.endsWith("page:test-this"))).toEqual([]);
-  await shot(page, "02-a3p2-intro-off.png");
+  await shot(page, "02-a3p2-intro-0.png");
   expect(errors).toEqual([]);
 });
 
-test("LB a2p5 (intro=1): a Low run and a High run of the same rain, read for the readers (ST-F-043, ST-F-034/044, ST-F-010)", async ({ page }) => {
+test("LB a2p5 (by default): a Low run and a High run of the same rain, read for the readers (ST-F-043, ST-F-034/044, ST-F-010)", async ({ page }) => {
   test.setTimeout(TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await boot(page, "sim=lab&page=a2p5&defaults=on&intro=1");
+  await boot(page, "sim=lab&page=a2p5&defaults=on");
   const shell = page.frameLocator(SIM);
   // Low (the page's starting level): run in real time until a moment read (bank rain in the river).
   await press(page, "StartedModel");
@@ -229,6 +237,6 @@ test("LB a2p5 (intro=1): a Low run and a High run of the same rain, read for the
   expect(reads.some((r) => r.template?.includes("low") && (r.bankRainInRiver ?? 0) > 0)).toBe(true);
   expect(reads.some((r) => r.template?.includes("high") && (r.standing ?? 0) > 0)).toBe(true);
   await shot(page, "03-a2p5-high-run.png");
-  await writeFixture(page, "lb-a2p5.json", "Plan 030 LB: the record of e2e/lb1-lab-arc.spec.ts test 3 (Lab a2p5, defaults=on&intro=1): a real Low run (real time to bank rain in the river, then advanced by the model's own steps while paused) and a real High run (advanced by the model's own steps while paused), same rain. Read by apps/activity/src/sims/lab/facts/arc-reader-recorded.test.ts.");
+  await writeFixture(page, "lb-a2p5.json", "Plan 030 LB: the record of e2e/lb1-lab-arc.spec.ts test 3 (Lab a2p5, defaults=on&intro=1 in LB): a real Low run (real time to bank rain in the river, then advanced by the model's own steps while paused) and a real High run (advanced by the model's own steps while paused), same rain. Read by apps/activity/src/sims/lab/facts/arc-reader-recorded.test.ts.");
   expect(errors).toEqual([]);
 });

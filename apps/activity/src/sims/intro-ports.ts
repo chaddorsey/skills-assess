@@ -9,8 +9,16 @@
 //    (R-er-first-run's); plan 030 EA: its arc reader (sims/evolution-readiness/facts/arc-reader.ts erArcReading).
 //  - The Lab water model (plan 030 LB, docs/completion/030-LB.md; the owner's C-lab-pages = stage-2): NO intro sequence
 //    (the Lab face has no intro rows; R2-Q4: its pages are later pages of flood's sequence), so no `intro` part; its arc
-//    reader (sims/lab/facts/arc-reader.ts labArcReading), and R-adapt at the student's second answer, flood's rule (the
-//    owner's C-adapt-when = as-built), `arcAdaptAt: "answer"`.
+//    reader (sims/lab/facts/arc-reader.ts labArcReading).
+//    Plan 030 LB2 (docs/completion/030-LB2.md; the owner's round-8 answers,
+//    docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json):
+//     - LB-bring-back = run-end: R-adapt when a run of the page that shows again a statement the student answered
+//       before that run ENDS, as on Evolution Readiness (`arcAdaptAt: "run-close"`). A Lab run ends at its observation
+//       span's close (sims/lab/run-lifecycle.ts: Reset or the Starting Water Level menu completes it, a page load
+//       abandons it; engine/external/lab-situations-reader.ts `introCloses`). Was `arcAdaptAt: "answer"` (LB: flood's
+//       rule, at the student's second answer, which nothing on the Lab could bring about).
+//     - LB-budget = exempt: the adapt point does not count against the Lab's per-visit move budget and is not held
+//       back by it (`arcAdaptOverBudget: true`).
 // A simulation not listed has no intro sequence (features/engine.ts refuses intro=1 there with a stated reason).
 // Plan 030 LB: `reader` and `startAnchor` became the optional `intro` part (a port may carry the arc alone).
 import type { IntroTriadRow } from "@hazbot/contracts";
@@ -33,12 +41,15 @@ export interface IntroPort {
   readonly arcReader?: ArcReader;
   // Plan 030 LB: when the rows path raises R-adapt (engine/external/arc-situations.ts `adaptAt`). Absent: "run-close".
   readonly arcAdaptAt?: "run-close" | "answer";
+  // Plan 030 LB2: R-adapt outside the face's move budget (engine/external/flood-scheduler.ts `arcAdaptOverBudget`).
+  // Absent: within it (the owner's C-point).
+  readonly arcAdaptOverBudget?: boolean;
 }
 
 export const INTRO_PORTS: Readonly<Record<string, IntroPort>> = {
   "flooding-model": { intro: { reader: (rows) => floodIntroReaderFor(rows), startAnchor: "start-stop-button" } },
   "evolution-readiness": { intro: { reader: () => erBoxesIntroReader, startAnchor: "play" }, arcReader: erArcReading },
-  lab: { arcReader: labArcReading, arcAdaptAt: "answer" },
+  lab: { arcReader: labArcReading, arcAdaptAt: "run-close", arcAdaptOverBudget: true },
 };
 
 export const introPortOf = (adapter: { readonly key?: string } | null | undefined): IntroPort | null => INTRO_PORTS[adapter?.key ?? ""] ?? null;

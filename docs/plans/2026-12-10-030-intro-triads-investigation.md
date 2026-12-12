@@ -1288,3 +1288,31 @@ section is the Lab half (branch `lab-intro`, worktree `/Users/chaddorsey/.hazbot
   `LB-default`); no intro triads, triads or wording on the Lab; TR-F-L1/L2 stay drafts there; `IT-unknown` untouched.
 - Pins: replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`
   unchanged (gates in the note).
+
+<!-- The section below was appended 2026-12-11 (plan 030 LB2). -->
+
+## Unit LB2: the owner's round-8 answers for the Lab (2026-12-11)
+
+Source: the owner's answers `docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json` (rows as the owner
+saw them: `docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json`, section `lb`): `LB-bring-back` = run-end,
+`LB-default` = after-bring-back, `LB-budget` = exempt, `LB-010-pair` = as-built, `LB-034-reading` = card. Branch
+`lab-intro`; the note `docs/completion/030-LB2.md` records what was built and measured (where it and this section
+differ, this section wins). This section supersedes the "Not changed" bullet of "Unit LB" above.
+
+- **The moment (run-end):** on the Lab the adapt point comes when a run of the page that shows again a statement the
+  student answered (Agree or Disagree citing a run) before that run ENDS, as on Evolution Readiness: the Lab port's
+  `arcAdaptAt` is `"run-close"` (`apps/activity/src/sims/intro-ports.ts`). A Lab run ends at its span's close, from the
+  Lab's own lifecycle (`sims/lab/run-lifecycle.ts`): Reset or the Starting Water Level menu completes it; a page load
+  abandons it, and then the reload's page entry drops the point (measured; no ring after a reload). A Pause is not an
+  end. LB's "answer" moment (flood's rule) stays in the code, used by no port: rejected by this answer because nothing
+  on the Lab brings an answered statement back.
+- **On by default:** `intro=1` is last in the Lab's defaults profile (`apps/activity/src/defaults.ts`); `intro=0` turns
+  it off. The Lab gets only the arc's points; no intro triads (R2-Q4), none added.
+- **Budget (exempt):** R-adapt on the Lab is outside its per-visit move budget (scheduler option `arcAdaptOverBudget`,
+  set only by the Lab port): not counted, not held back. Flood's and Evolution Readiness's arc points, and the Lab's
+  write-your-own point, stay inside their budgets (row `LB2-author-budget` in `docs/completion/030-LB2-rows.json` asks
+  about the latter; nothing approved).
+- **The Lab as a companion tab on the open flood page:** unchanged and checked (jsdom): the page merges flood's
+  profile, the arc is refused there with its stated reason, the Lab's arc reader is not mounted, and two Lab spans with
+  a hosted statement answered between them raise no arc point.
+- Pins unchanged: replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`.

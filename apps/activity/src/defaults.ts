@@ -137,8 +137,9 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
     // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
     // turning it off): the intro sequence and the arc (evidence/intro-sequence.ts introOn). Appended last, so the earlier
-    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's or the Lab's profile
-    // (no intro rows: features/engine.ts refuses intro there).
+    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's profile (no intro
+    // rows: features/engine.ts refuses intro there). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
+    // profile"): the Lab's profile gains intro=1 for the arc's points only (the owner's LB-default; see the `lab` entry).
     ["intro", "1"],
   ],
   "wildfire-model": [
@@ -207,8 +208,9 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
     // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
     // turning it off): the intro sequence and the arc (evidence/intro-sequence.ts introOn). Appended last, so the earlier
-    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's or the Lab's profile
-    // (no intro rows: features/engine.ts refuses intro there).
+    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's profile (no intro
+    // rows: features/engine.ts refuses intro there). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
+    // profile"): the Lab's profile gains intro=1 for the arc's points only (the owner's LB-default; see the `lab` entry).
     ["intro", "1"],
   ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
@@ -240,6 +242,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // claim dock (plan 020 CC1), and an answered card shows "Test this" (plan 021 OX9), the control the arc's adapt point
     // (plan 030 Part C, R-adapt) points at. Was: notebook in no Lab profile.
     ["notebook", "1"],
+    // Plan 030 LB2 (the owner's round-8 LB-default = after-bring-back, "add intro=1 to the Lab's profile together with the
+    // answer to LB-bring-back"; LB-bring-back = run-end; docs/pedagogy/review/answers-2026-12-11-intro-round-8/
+    // responses.json; docs/completion/030-LB2.md): the arc's points on the Lab's pages (the adapt point when a run that
+    // shows an answered statement again ends; the write-your-own point after two unprompted adaptations). The Lab has
+    // no intro triads (R2-Q4), and none are added: `__hazbot.introRefused` states that nothing of the intro sequence is
+    // mounted. Appended last, so the earlier order is kept; `intro=0` turns it off. Was: intro in no Lab profile.
+    ["intro", "1"],
   ],
 };
 

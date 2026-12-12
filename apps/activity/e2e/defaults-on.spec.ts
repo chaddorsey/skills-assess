@@ -206,7 +206,13 @@ const DF3_SHOTS = new URL("../../../docs/completion/019-DF3-shots/", import.meta
 // Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
 // Plan 030 BR (named edit; was ending at "situations=1"): the owner, 2026-12-11, "Yes, add the notebook to the Lab's profile".
-const LAB_ADDED = ["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1"];
+// Plan 030 LB2 (named edit; was ending at "notebook=1"): the owner's round-8 LB-default = after-bring-back: intro=1 last.
+const LAB_ADDED = ["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1", "intro=1"];
+// Plan 030 LB2 (named edit of the Lab case below; was {}): with intro in the Lab's profile, the page states that nothing
+// of the intro sequence is mounted there (the Lab has no intro triads, K18) while the arc's points are; this key only.
+const LAB_INTRO_REFUSALS = {
+  introRefused: "intro=1 is refused: the curriculum \"geo-flood-678\" has no intro triads (K18); nothing of the intro sequence is mounted (the arc's points are: this simulation has an arc reader)",
+};
 
 // Save in the words box is visible at 1440x900 without scrolling: neither the thinking region nor the window is
 // scrolled, Save lies inside the region's box and the window, and the point at Save's centre is Save.
@@ -285,7 +291,9 @@ test("DF3: the Lab A2P5 with the profile on (OL10): its entry is added; the fami
   const rec = await record(page);
   const rejected = rec.filter((e) => e.kind === "action-rejected");
   expect(rejected, JSON.stringify(rejected)).toEqual([]);
-  expect(await refusals(page)).toEqual({});
+  expect(await refusals(page)).toEqual(LAB_INTRO_REFUSALS);
+  // Plan 030 LB2 (added): the arc is mounted on the Lab page by default (its stages handle), and nothing refuses it.
+  expect(await page.evaluate(() => (window as any).__hazbot.arc?.stages ?? null)).toEqual({ introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } });
   expect(seen.errors).toEqual([]);
   test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
   await page.screenshot({ path: new URL("04-lab-a2p5-defaults-on.png", DF3_SHOTS).pathname });
