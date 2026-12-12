@@ -29,10 +29,13 @@ const ev = (name: string, data: unknown = null): StreamEvent => ({ name, data, a
 const wt = (ticks: number, standing: number, template: string, bankRainInRiver = 0): LabStateRead => ({ ticks, template, bankColumns: 253, saturatedBankColumns: standing + 3, standingBankColumns: standing, riverTopY: -21, farmStanding: null, pavementStanding: null, bankRainInRiver });
 const PORT = INTRO_PORTS.lab!;
 
-function world(page: string, opts: { arc?: boolean; adaptAt?: "run-close" | "answer"; overBudget?: boolean } = {}) {
-  let t = 1_000_000;
+function world(page: string, opts: { arc?: boolean; adaptAt?: "run-close" | "answer"; overBudget?: boolean; initial?: readonly EvidenceEntry[]; at?: number } = {}) {
+  let t = opts.at ?? 1_000_000;
   const timers: { at: number; fn: () => void; live: boolean }[] = [];
-  const r = createRecord({ store: createMemoryStore([], "lab"), now: () => t, sessionId: "lab-arc-rows", runLifecycle: labRunLifecycle });
+  // LB2: `initial`, the stored record a page LOAD reads (a reload: the record appends its session entry, which abandons
+  // an open span, then the page's rung entry).
+  const store = createMemoryStore(opts.initial ?? [], "lab");
+  const r = createRecord({ store, now: () => t, sessionId: "lab-arc-rows", runLifecycle: labRunLifecycle });
   r.setRung(page);
   const carried: string[] = [];
   const present = (row: string, _key: string, anchor: string, statement: string | null) => {
@@ -92,7 +95,7 @@ function world(page: string, opts: { arc?: boolean; adaptAt?: "run-close" | "ans
     const posed = [...r.entries()].reverse().find((e) => e.kind === "statement" && e.response === null && e.statementId === id)!;
     return r.append({ kind: "statement", statementId: id, posedSeq: posed.seq, response: "agree", evidence: [{ kind: "run", run }], prediction: null, assistance: "unaided", supportSeq: null } as never);
   };
-  return { r, src, carried, quiet, span, answer, pose: (id: string) => pose(id, null), until };
+  return { r, store, src, carried, quiet, span, answer, pose: (id: string) => pose(id, null), until, now: () => t };
 }
 const HIGH = { rainProbability: 0.5, template: LAB_TEMPLATE_HIGH };
 const LOW = { rainProbability: 0.5, template: LAB_TEMPLATE_LOW };
@@ -186,6 +189,26 @@ describe("plan 030 LB2: R-adapt on a2p5 when a run that shows the answered state
     w.r.appendStreamEvent(ev("ReloadedModel", HIGH));
     w.quiet();
     expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual(["R-adapt page:test-this ST-F-034"]);
+  });
+  it("a page LOAD while run 2 is open (it abandons the span: the Lab's lifecycle) raises the point at the load, and the load's page entry drops it: no ring after a reload", () => {
+    const w = world("a2p5");
+    w.span(HIGH, wt(1040, 2, LAB_TEMPLATE_HIGH), wt(1100, 4, LAB_TEMPLATE_HIGH));
+    w.quiet();
+    w.answer("ST-F-034", 1);
+    w.quiet();
+    w.until(1000 + w.r.entries().at(-1)!.at);
+    const s2 = w.r.appendStreamEvent(ev("StartedModel", HIGH))!.seq;
+    w.r.append(labTimeCourseDraft(s2, wt(1040, 2, LAB_TEMPLATE_HIGH), "moment"));
+    expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
+    w.src.dispose();
+    // The reload: the same stored record, a new page (its session entry abandons run 2, then its rung entry).
+    const v = world("a2p5", { initial: w.store.load(), at: w.now() + 5000 });
+    v.quiet(120_000);
+    const abandoned = v.r.entries().find((e) => e.kind === "abandoned");
+    expect(abandoned).toMatchObject({ startedSeq: s2 });
+    expect(v.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
+    const d = v.src.decisions().filter((x) => x.row === "R-adapt");
+    expect(d.map((x) => [x.claim, x.outcome, x.why])).toEqual([["ST-F-034", "suppressed", "no quiet moment before the student left"]]);
   });
   it("run 2 does not show it -> none; with the arc off -> none; never answered -> none; answered only AFTER run 2 started -> none", () => {
     const a = world("a2p5");
