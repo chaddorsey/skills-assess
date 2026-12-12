@@ -20,10 +20,12 @@ const fixture = () => {
   return { from, root };
 };
 
-test('parseManifest reads id, file and kind from each non-blank row', () => {
+// Named edit (2026-12-12, the held-picture check on main): a row also carries its recorded fetch status (the fifth
+// column; undefined where the manifest has none). Was: id, file and kind only.
+test('parseManifest reads id, file, kind and the fetch status from each non-blank row', () => {
   assert.deepEqual(parseManifest('X\tx.png\tpicture\turl\n\nY\ty.mp4\tvideo\turl\t200\n'), [
-    { id: 'X', file: 'x.png', kind: 'picture' },
-    { id: 'Y', file: 'y.mp4', kind: 'video' },
+    { id: 'X', file: 'x.png', kind: 'picture', status: undefined },
+    { id: 'Y', file: 'y.mp4', kind: 'video', status: '200' },
   ]);
 });
 
@@ -31,7 +33,10 @@ test('copies each listed file that exists, byte for byte, into the target sub-fo
   const { from, root } = fixture();
   const r = copyMedia({ from, root });
   assert.deepEqual(r.copied, ['wildfire-media/a.png', 'wildfire-media/b.mp4', 'flood-media/c.jpg']);
-  assert.deepEqual(r.missing, ['flood-media/gone.png']);
+  // Named edit (2026-12-12, the held-picture check on main): a listed file whose manifest row records a failed fetch
+  // (403) was never held, so it is reported as not fetched and is not missing. Was: missing ['flood-media/gone.png'].
+  assert.deepEqual(r.missing, []);
+  assert.deepEqual(r.notFetched, ['flood-media/gone.png (fetch status 403)']);
   assert.equal(readFileSync(path.join(root, TARGET, 'wildfire', 'a.png'), 'utf8'), 'A');
   assert.equal(readFileSync(path.join(root, TARGET, 'flood', 'c.jpg'), 'utf8'), 'C');
 });

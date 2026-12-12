@@ -42,15 +42,22 @@ export function parseManifest(text) {
     .map((l) => l.replace(/\r$/, ''))
     .filter((l) => l.trim() !== '')
     .map((l) => {
-      const [id, file, kind] = l.split('\t');
-      return { id, file, kind };
+      // `status`: the HTTP status recorded when the orchestrator fetched the file (flood's manifest has it as its fifth
+      // column; wildfire's has none, so it is undefined there).
+      const [id, file, kind, , status] = l.split('\t');
+      return { id, file, kind, status };
     });
 }
 
-// Copies (or, with check, only looks). Returns { copied, missing } with paths relative to the source folder.
+// Copies (or, with check, only looks). Returns { copied, missing, notFetched } with paths relative to the source folder.
+// `notFetched` (2026-12-12): a listed file that is absent AND whose manifest row records a fetch that failed (a status
+// other than 200). It was never held, so it is reported but is not "missing": the check does not fail on it. Found on
+// main: flood's CI-a5p1-22373, `...Global_Air_Temp_Anomaly.png`, status 403 at the module's host; no resource table
+// names it. A file whose row says 200 (or has no status) and is absent IS missing, as before.
 export function copyMedia({ from, root = ROOT, check = false }) {
   const copied = [];
   const missing = [];
+  const notFetched = [];
   for (const [dir, sub] of SETS) {
     const src = path.join(from, dir);
     const manifest = path.join(src, 'manifest.tsv');
@@ -65,7 +72,8 @@ export function copyMedia({ from, root = ROOT, check = false }) {
       }
       const file = path.join(src, row.file);
       if (!existsSync(file)) {
-        missing.push(`${dir}/${row.file}`);
+        if (row.status !== undefined && row.status !== '' && row.status !== '200') notFetched.push(`${dir}/${row.file} (fetch status ${row.status})`);
+        else missing.push(`${dir}/${row.file}`);
         continue;
       }
       if (!check) {
@@ -76,7 +84,7 @@ export function copyMedia({ from, root = ROOT, check = false }) {
       copied.push(`${dir}/${row.file}`);
     }
   }
-  return { copied, missing };
+  return { copied, missing, notFetched };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -85,8 +93,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const from = i >= 0 ? args[i + 1] : process.env.HAZBOT_DATA ?? path.join(homedir(), 'hazbot-data');
   // Plan 019, unit AM1: always a check (see the header). Was: `const check = args.includes('--check');`.
   const check = true;
-  const { copied, missing } = copyMedia({ from, check });
+  const { copied, missing, notFetched } = copyMedia({ from, check });
   console.log(`${check ? 'found' : 'copied'} ${copied.length} file(s)${check ? '' : ` into ${TARGET}`}; missing ${missing.length}`);
   for (const m of missing) console.log(`  missing: ${m}`);
+  for (const m of notFetched) console.log(`  never fetched (not held, not counted as missing): ${m}`);
   process.exit(check && missing.length > 0 ? 1 : 0);
 }
