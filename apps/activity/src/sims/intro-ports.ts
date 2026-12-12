@@ -19,6 +19,11 @@
 //       rule, at the student's second answer, which nothing on the Lab could bring about).
 //     - LB-budget = exempt: the adapt point does not count against the Lab's per-visit move budget and is not held
 //       back by it (`arcAdaptOverBudget: true`).
+//  - Wildfire (plan 030 WP, docs/completion/030-WP.md; the owner's round-9 answers): its reader (sims/wildfire-model/
+//    facts/intro-reader.ts: the claim readers joined with the intro-only statements' readers) and "start-button" (the
+//    model's Start, the anchor wildfire's engine and tours point at). No arc reader: the adapt and write points on
+//    wildfire are the later cards unit's (C-wildfire-pieces). Mounted on the engine's page (features/engine.ts
+//    mountEngineIntro), not on a rows path: wildfire has no situations scheduler in its profile.
 // A simulation not listed has no intro sequence (features/engine.ts refuses intro=1 there with a stated reason).
 // Plan 030 LB: `reader` and `startAnchor` became the optional `intro` part (a port may carry the arc alone).
 import type { IntroTriadRow } from "@hazbot/contracts";
@@ -28,6 +33,7 @@ import { erBoxesIntroReader } from "./evolution-readiness/facts/boxes";
 import type { ArcReader } from "../evidence/arc-close";
 import { erArcReading } from "./evolution-readiness/facts/arc-reader";
 import { labArcReading } from "./lab/facts/arc-reader";
+import { wildfireIntroReaderFor } from "./wildfire-model/facts/intro-reader";
 
 export interface IntroPort {
   // The intro sequence's part: its reader and the anchor of its Start (where the runs nudge points). Absent: no intro
@@ -50,6 +56,7 @@ export const INTRO_PORTS: Readonly<Record<string, IntroPort>> = {
   "flooding-model": { intro: { reader: (rows) => floodIntroReaderFor(rows), startAnchor: "start-stop-button" } },
   "evolution-readiness": { intro: { reader: () => erBoxesIntroReader, startAnchor: "play" }, arcReader: erArcReading },
   lab: { arcReader: labArcReading, arcAdaptAt: "run-close", arcAdaptOverBudget: true },
+  "wildfire-model": { intro: { reader: (rows) => wildfireIntroReaderFor(rows), startAnchor: "start-button" } },
 };
 
 export const introPortOf = (adapter: { readonly key?: string } | null | undefined): IntroPort | null => INTRO_PORTS[adapter?.key ?? ""] ?? null;

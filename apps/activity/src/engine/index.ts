@@ -160,6 +160,13 @@ export interface EngineOptions {
   // (`startIntent`, `startStatement`) as `episode-open`; the page calls
   // `evaluate()` when the tour ends. Absent: never busy, as before.
   readonly busy?: () => boolean;
+  // Plan 030 WP (docs/completion/030-WP.md; the owner's BR2 "ordinary statement cards wait until the intro triad is
+  // answered" and round-4 R4-card-over-signs = wait, as on flood and Evolution Readiness): why the page's intro sequence
+  // holds the statement row now (the sequence live on this page, or its signs up), or null. While it holds, the row
+  // poses nothing (no card, no triad) and is not marked fired, so it is decided again at its own time once the hold
+  // ends; an outside start (`startStatement`) is refused `not-poseable` with that reason. Given by features/engine.ts
+  // only with intro=1 (mountEngineIntro); absent (every other caller): exactly as before.
+  readonly statementHold?: () => string | null;
   // Overrides, for tests.
   readonly timing?: Partial<{ debounceMs: number; elicitTimeoutMs: number }>;
   readonly ladder?: Pick<LadderOptions, "budget" | "waits" | "graceMs">;
@@ -491,6 +498,8 @@ export function createEngine(opts: EngineOptions): Engine {
   const poseStatement = (r: ReturnType<typeof read>): boolean => {
     const table = opts.statements;
     if (!table || !ui.poseStatement) return false;
+    // Plan 030 WP: held by the page's intro sequence (EngineOptions.statementHold); decided again when it ends.
+    if (opts.statementHold?.() != null) return false;
     // Plan 020, unit WF7: with the cards reading, a starter-made card is a wish to test (engine/facts/statements.ts).
     const signals = statementSignals(r.entries, page, opts.claimReading === "cards" ? { claimReading: "cards" } : {});
     const s = decideStatement(r.facts, r.state, { table, signals, fired });
@@ -681,6 +690,9 @@ export function createEngine(opts: EngineOptions): Engine {
         }
         if (!active()) return { ok: false, reason: "not-poseable", detail: `the causal engine does not act on this page (${page ?? "no page"})` };
         if (busy()) return BUSY;
+        // Plan 030 WP: held by the page's intro sequence (EngineOptions.statementHold).
+        const held = opts.statementHold?.() ?? null;
+        if (held !== null) return { ok: false, reason: "not-poseable", detail: held };
         // A start while an episode or a question is open is refused as for any proposal.
         // Plan 019, F4d: the refusal carries `until` (openUntil), read only by a caller that holds on it.
         if (openQuestion !== null) return { ok: false, reason: "episode-open", detail: "a question card is open", ...untilOf(openUntil(intent)) };

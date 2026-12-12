@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan 028 SI: + scaffoldWording
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_BUDGET, ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
@@ -46,7 +46,10 @@ import { ARC_POINT_HOLD_MS, createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
 import { testFromIdsOf } from "../evidence/claims";
 // Plan 030, unit U8: the intro sequence (only with intro=1).
-import { createIntroPresenter, introPortOf, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
+import { createIntroPresenter, INTRO_POINT_HOLD_MS, introPortOf, introEligibleRows, introFaded, introOn, introRowsOn, introRowsOnFor, introSignsUp, introTriadAnswered } from "./intro-sequence";
+// Plan 030 WP: the intro sequence on a page whose causal engine chooses the moves (wildfire), only with intro=1.
+import { createEngineIntroSource, type EngineIntroSource } from "../engine/external/engine-intro";
+import { currentPage } from "./statement";
 import { draftsOn } from "./scaffold-words";
 import { deriveRunCores } from "../evidence/runs";
 import { fadeOn } from "../engine/external/flood-fade";
@@ -283,6 +286,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   // (`statementPosing: "external"`). Without situations=1 this is false and nothing below changes.
   const situationsHere = engineSituationsRefusal(ctx.sim, pageSearch(), true) === null;
   let engine: Engine | null = null;
+  // Plan 030 WP: the page's intro sequence (mountEngineIntro below), only with intro=1; bound after the engine exists.
+  // While one of its points is held the engine is busy; while it holds the statement row the row poses nothing.
+  let intro: EngineIntro | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
   });
@@ -323,7 +329,10 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // Plan 020, unit WF5: with cards=1 the rules read the claim cards card by card (engine/state/cards.ts).
     ...(cardsOn(pageSearch()) ? { claimReading: "cards" as const } : {}),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
-    busy: () => paused.open() || busy?.() === true,
+    // Plan 030 WP: and, with intro=1 only, an intro point held (mountEngineIntro); without it `intro` is null, as before.
+    busy: () => paused.open() || busy?.() === true || intro?.source.holding() === true,
+    // Plan 030 WP: with intro=1 only, the intro sequence's hold on the statement row (mountEngineIntro).
+    ...(introOn(pageSearch()) ? { statementHold: () => intro?.statementHold() ?? null } : {}),
   });
   // When the viewer closes, the engine reads the record again (as when the
   // tour ends), on its own clock: a debounce later.
@@ -388,7 +397,145 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   };
   // Plan 019, unit F4: the situations table's ports, for mountSituations (only with situations=1 and what it needs).
   if (situationsHere) ENGINE_SITUATION_PORTS.set(ctx.debug, { external });
+  // Plan 030 WP: the intro sequence, only with intro=1 and what it needs (mountEngineIntro states its refusals).
+  intro = mountEngineIntro(ctx, actions, statements, e, pageSearch(), () => paused.open() || busy?.() === true);
   return engine;
+}
+
+// ---- Plan 030 WP: the intro sequence on a page whose causal engine chooses the moves (wildfire) ----
+//
+// docs/completion/030-WP.md; the owner's round-9 answers (docs/pedagogy/review/answers-2026-12-12-intro-round-9/
+// responses.json): wildfire's intro triad IW-6 on a2p3 (WR2-rows, note "IW-6"; WR2-a2p4 = a2p3-only). Plan B3.4:
+// "wildfire: no situations in its profile, so a small mounted feature reading the same pure predicates". The SAME
+// raiser (engine/external/intro-situations.ts, inside engine/external/engine-intro.ts's schedule), the SAME presenter
+// (features/intro-sequence.ts createIntroPresenter: the wordless runs point at Start, the wordless save point at "Save
+// this run", the intro triad chosen by the saved run, its signs sent away at the next Start after the answer) and the
+// SAME rules (evidence/intro-sequence.ts) as flood's and Evolution Readiness's; the simulation's port (sims/intro-ports.ts:
+// its reader and its Start anchor). No new word.
+// It needs: intro=1; the intro poser (features/statement.ts: triads=1 with a family, and the curriculum's intro rows,
+// K18); the simulation's saved-runs shelf (its adapter's runRecord and runPhase) and run lifecycle; an intro port; a
+// page list; at least one posable row. Otherwise the reason is on `__hazbot.introRefused` and nothing of it exists.
+// On a page with no intro row of its own (wildfire's a2p4 and a2p5) it raises nothing and holds nothing.
+// Debug: __hazbot.intro = { rows, carried(), showing(), decisions(), pending(), hold() }.
+interface EngineIntro {
+  readonly source: EngineIntroSource;
+  statementHold(): string | null;
+}
+
+export function mountEngineIntro(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  statements: Pick<StatementPoser, "intro"> | null,
+  engine: Pick<Engine, "ladder" | "status" | "evaluate">,
+  search: string,
+  pageBusy: () => boolean,
+  o: { readonly quietMs?: number; readonly pollMs?: number } = {},
+): EngineIntro | null {
+  if (!introOn(search)) return null;
+  const refuse = (reason: string): null => {
+    ctx.debug.introRefused = `intro=1 is refused: ${reason}`;
+    console.warn(ctx.debug.introRefused);
+    return null;
+  };
+  const curriculum = curriculumFor(ctx.sim);
+  if (curriculum?.introTriads === undefined || curriculum.introTriads.length === 0) return refuse(`the curriculum "${curriculum?.id ?? "(none)"}" has no intro triads (K18); nothing of the intro sequence is mounted`);
+  const poser = statements?.intro;
+  if (poser === undefined) return refuse("the intro triad is put up by the family: it needs triads=1 with family=");
+  const adapter = resolveSim(ctx.sim);
+  if (adapter?.runRecord === undefined || adapter.runPhase === undefined || adapter.runLifecycle === undefined) return refuse("this simulation has no saved-runs shelf (its adapter's runRecord and runPhase) or no run lifecycle");
+  const port = introPortOf(adapter)?.intro;
+  if (port === undefined) return refuse(`the simulation "${adapter.key}" has no intro port (sims/intro-ports.ts: a reader and a Start anchor)`);
+  const pageOrder = introScopeListOf(curriculum);
+  if (pageOrder === undefined) return refuse("the curriculum has no page list (K12, K1)");
+  const rows = introEligibleRows(curriculum.introTriads, { drafts: draftsOn(search), memberIsDraft: curriculum.drafts?.includes("introTriads") === true });
+  if (rows.length === 0) return refuse(`the curriculum "${curriculum.id}" has its intro triads proposed, not approved (shown only with drafts=1)`);
+  const questionPages = curriculum.questions?.pages;
+  const lifecycle = adapter.runLifecycle;
+  const runOpenNow = (entries: readonly EvidenceEntry[]): boolean => {
+    const t = lifecycle.create();
+    for (const e of entries) if (e.kind === "student-event" && (e as { frame?: unknown }).frame === undefined) t.observe(e.name, e.data, e.seq);
+    return t.openSeq !== null;
+  };
+  const reader = port.reader(rows);
+  const faded = (entries: readonly EvidenceEntry[]) => introFaded(entries, deriveRunCores(entries, lifecycle).map((r) => r.core));
+  const presenter = createIntroPresenter({
+    record: actions.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request as never),
+    poser: poser.poser,
+    page: () => currentPage(actions.record.entries()) ?? "",
+    rows: (p) => introRowsOn(rows, p, pageOrder, questionPages),
+    reader,
+    targetOk: (id) => poser.targetOk(id),
+    nodeKindOf: (id) => poser.nodeKindOf(id),
+    // Wildfire's statement rules have no "paused past the peak" allowance (flood's D8): a triad waits for the run's end.
+    pausedPastPeak: false,
+    runOpen: runOpenNow,
+    startAnchor: port.startAnchor,
+  });
+  const quietMs = o.quietMs ?? ENGINE_BUDGET.minQuietIntervalMs;
+  // The engine's next evaluation once an intro point's hold is over (the engine was busy meanwhile).
+  const evaluateLater = (ms: number) => window.setTimeout(() => engine.evaluate(), ms);
+  const source = createEngineIntroSource({
+    rows,
+    pageOrder,
+    ...(questionPages !== undefined ? { questionPages } : {}),
+    reader,
+    faded,
+    startAnchor: port.startAnchor,
+    record: actions.record,
+    lifecycle,
+    engineIdle: () => {
+      if (pageBusy()) return { why: "the page is busy (a tour, the opening or the replay viewer)" };
+      const ls = engine.ladder();
+      if (ls.open !== null) return { why: "an engine episode is open" };
+      if (engine.status().openQuestion !== null) return { why: "the engine's question card is open" };
+      const ended = ls.budget.lastEndedAt;
+      if (ended !== null && ended + quietMs > Date.now()) return { why: "the engine's quiet interval", until: ended + quietMs };
+      return null;
+    },
+    runOpen: runOpenNow,
+    present: (row, key, point) => {
+      const ok = presenter.present(row, key, point);
+      if (ok && row !== "R-intro-triad") evaluateLater(INTRO_POINT_HOLD_MS + 50);
+      return ok;
+    },
+    holdMs: INTRO_POINT_HOLD_MS,
+    now: Date.now,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    ...(o.pollMs !== undefined ? { pollMs: o.pollMs } : {}),
+  });
+  // The statement row's hold (EngineOptions.statementHold): on the page now, the sequence live (rows offered, not faded,
+  // the intro triad not answered: BR2) or the intro triad's signs up (R4-card-over-signs).
+  const statementHold = (): string | null => {
+    const entries = actions.record.entries();
+    const page = currentPage(entries);
+    if (page === null) return null;
+    const here = introRowsOn(rows, page, pageOrder, questionPages);
+    if (here.length === 0) return null;
+    if (introSignsUp(entries, here)) return "the intro triad's signs are up (plan 030 R4-card-over-signs = wait)";
+    const live = introRowsOnFor(entries, rows, page, pageOrder, questionPages);
+    if (live.length > 0 && !faded(entries) && !introTriadAnswered(entries, live)) return "the intro sequence is live on this page: statement cards wait until the intro triad is answered (plan 030 BR2)";
+    return null;
+  };
+  // When the hold ends, the engine reads the record again (its statement row may pose now).
+  let wasHeld = statementHold() !== null;
+  actions.record.subscribe(() => {
+    const held = statementHold() !== null;
+    if (wasHeld && !held) evaluateLater(0);
+    wasHeld = held;
+  });
+  ctx.debug.intro = {
+    rows: rows.map((r) => r.id),
+    carried: () => presenter.carried(),
+    showing: () => plain(presenter.showing()),
+    decisions: () => source.decisions(),
+    pending: () => source.pending(),
+    hold: () => statementHold(),
+  };
+  return { source, statementHold };
 }
 
 // ---- Plan 019, unit F4: the situations table on a simulation whose engine poses its statements (wildfire) ----

@@ -97,6 +97,7 @@
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
   CERTAINTIES,
+  INTRO_STATEMENTS,
   STATEMENT_RESPONSES,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
@@ -115,7 +116,9 @@ import {
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
-import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type SignWordings, type TriadPoser } from "./statement-family";
+import { createFamilyPoser, createIntroTriadPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type IntroTriadPoser, type SignWordings, type TriadPoser } from "./statement-family";
+// Plan 030 WP: the intro switch.
+import { introOn } from "../evidence/intro-sequence";
 import { scaffoldWording, type WordingTable } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
@@ -1150,6 +1153,19 @@ export interface StatementPoser {
   readonly triads?: TriadPoser;
   // The triads shown to this student so far (once per student), read from the record.
   triadsShown?(): ReadonlySet<string>;
+  // Plan 030 WP: only with intro=1, the triad poser, and a curriculum with intro rows (wildfire's IW-6): the intro poser
+  // (statement-family.ts createIntroTriadPoser over this card's triad options, with the curriculum's intro-only
+  // statements added), whether a statement may be its target here, and a statement's node kind (for the support's
+  // intent). The engine page's intro presenter (features/engine.ts mountEngineIntro) poses through it.
+  readonly intro?: { readonly poser: IntroTriadPoser; targetOk(id: string): boolean; nodeKindOf(id: string): string | null };
+}
+
+// Plan 030 WP (the owner's round-9 answers: wildfire's ST-WI-002..006 approved as intro-only statements): a curriculum's
+// INTRO-ONLY statements (contracts INTRO_STATEMENTS, generated from intro-triads.json's own statement table) as rows the
+// card and the intro poser can hold, as flood's FLOOD_INTRO_STATEMENT_ROWS (features/flood-statement.ts). In no ordinary
+// table: only with intro=1 does the card's table hold them, and only an intro row poses them. A claim's responses.
+export function introOnlyRowsOf(curriculumId: string): readonly { id: string; words: string; nodeId: null; nodeKind: "intro"; pages: readonly string[]; responses: readonly ("agree" | "disagree" | "wonder")[] }[] {
+  return INTRO_STATEMENTS.filter((s) => s.curriculum === curriculumId).map((s) => ({ id: s.id, words: s.words, nodeId: null, nodeKind: "intro" as const, pages: [] as readonly string[], responses: ["agree", "disagree", "wonder"] as const }));
 }
 
 // The page's family, for posing (plan 007, T6): its siblings in slot order and
@@ -1199,9 +1215,16 @@ export function mountStatement(
   const momentFacts = isMomentFacts(simFacts) ? simFacts : null;
   const revisitHere = revisitOn(search) && map !== null && momentFacts !== null;
   const wording = { wording: curriculum?.wording ?? null };
-  const card = mountStatementCard(ctx.surface.thinking, record, table, {
+  // Plan 030 WP: with intro=1 on a curriculum with intro rows (wildfire's IW-6) and the triads (a family), the card's
+  // table also holds the curriculum's intro-only statements, so a pick of an intro-only sign opens its card; such a
+  // statement is read off ONE run (sims/wildfire-model/facts/intro-statements.ts), so its card offers the run picker, as
+  // flood's (plan 030 BR). Otherwise the table and the picker are exactly as before.
+  const introRows = introOn(search) && triadsOn(search) && family !== undefined && family.siblings.length > 0 && curriculum !== null && (curriculum.introTriads?.length ?? 0) > 0 ? introOnlyRowsOf(curriculum.id) : [];
+  const isIntroOnly = (id: string): boolean => introRows.some((r) => r.id === id);
+  const cardTable = introRows.length > 0 ? [...table, ...introRows] : table;
+  const card = mountStatementCard(ctx.surface.thinking, record, cardTable, {
     certainty: certaintyOn(search),
-    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsIn(map!) }, askWhy: { search }, ...wording } : {}),
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: introRows.length > 0 ? (id: string) => isIntroOnly(id) || bearsOnRunsIn(map!)(id) : bearsOnRunsIn(map!) }, askWhy: { search }, ...wording } : {}),
     ...(revisitHere ? { revisit: { search }, ...wording } : {}),
     ...(viewing.savedWord !== undefined ? { savedWord: viewing.savedWord } : {}),
   });
@@ -1232,29 +1255,46 @@ export function mountStatement(
   // statement must be in the table and of the page the record is on; a pick opens this card. Debug handle only until
   // FT2. Without triads=1 nothing of it exists.
   let triads: TriadPoser | undefined;
+  let intro: StatementPoser["intro"] | undefined;
   if (triadsOn(search)) {
     if (!family || family.siblings.length === 0) {
       ctx.debug.triadsRefused = "triads=1 is refused: it needs a family on the page (family=)";
     } else {
-      triads = createTriadPoser({
+      const whyNot = (id: string): string | null => {
+        const row = WILDFIRE_STATEMENTS.find((r) => r.id === id);
+        const page = currentPage(record.entries());
+        if (!row) return `${id} is not an approved wildfire statement`;
+        return page !== null && (row.pages as readonly string[]).includes(page) ? null : `${id} is not a statement of this page (${String(page)})`;
+      };
+      const base = {
         record,
         dispatch: family.dispatch,
         siblings: family.siblings,
         table: WILDFIRE_STATEMENTS,
         signWordings: WILDFIRE_SIGN_WORDINGS,
-        triads: WILDFIRE_TRIADS,
         runOpen,
-        whyNot: (id) => {
-          const row = WILDFIRE_STATEMENTS.find((r) => r.id === id);
-          const page = currentPage(record.entries());
-          if (!row) return `${id} is not an approved wildfire statement`;
-          return page !== null && (row.pages as readonly string[]).includes(page) ? null : `${id} is not a statement of this page (${String(page)})`;
-        },
+        whyNot,
         // Plan 018 FT2 (the owner's answer 1 of 2026-12-06): a rival's card opens on this page through the triad
         // only; the statements' page lists are unchanged.
-        rivalWhyNot: (id) => (WILDFIRE_STATEMENTS.some((r) => r.id === id) ? null : `${id} is not an approved wildfire statement`),
-      });
+        rivalWhyNot: (id: string) => (WILDFIRE_STATEMENTS.some((r) => r.id === id) ? null : `${id} is not an approved wildfire statement`),
+      };
+      triads = createTriadPoser({ ...base, triads: WILDFIRE_TRIADS });
       ctx.debug.triads = triadsDebug(triads, WILDFIRE_TRIADS);
+      // Plan 030 WP: the intro poser, only with intro=1 on a curriculum with intro rows (above): the same options, the
+      // intro-only statements added to its table; an intro-only statement may be any sign or the target (it has no page
+      // list: only its intro row, offered where the authoring check says, poses it), the poser's own run rule still
+      // applies (nothing while a run is open). Without intro=1 nothing here exists.
+      if (introRows.length > 0) {
+        const introTable = [...WILDFIRE_STATEMENTS, ...introRows];
+        const introBase = {
+          ...base,
+          table: introTable,
+          whyNot: (id: string) => (isIntroOnly(id) ? null : whyNot(id)),
+          rivalWhyNot: (id: string) => (introTable.some((r) => r.id === id) ? null : `${id} is not an approved wildfire statement or intro-only statement`),
+          targetOnPage: (id: string) => isIntroOnly(id) || whyNot(id) === null,
+        };
+        intro = { poser: createIntroTriadPoser(introBase), targetOk: introBase.targetOnPage, nodeKindOf: (id) => introTable.find((r) => r.id === id)?.nodeKind ?? null };
+      }
     }
   }
   // Plan 019, unit F2: bringing a claim back, behind revisit=1: the debug handle gains `revisit(id, runRef)`,
@@ -1279,7 +1319,7 @@ export function mountStatement(
       revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,
     });
   }
-  const withTriads = triads ? { triads, triadsShown: () => triadsShown(record.entries(), WILDFIRE_TRIADS) } : {};
+  const withTriads = triads ? { triads, triadsShown: () => triadsShown(record.entries(), WILDFIRE_TRIADS), ...(intro ? { intro } : {}) } : {};
   if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card, ...withTriads };
   return {
     ...withTriads,

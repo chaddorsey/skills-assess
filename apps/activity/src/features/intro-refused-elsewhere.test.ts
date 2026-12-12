@@ -28,10 +28,11 @@ const EVO_REFUSAL = 'intro=1 is refused: the curriculum "evolution-readiness-000
 // Plan 030 EP (named edits; the owner's round-4 BR4-E-mechanism = port): Evolution Readiness now has intro rows (IE-1 to
 // IE-3), so it is no longer refused for having none; wildfire and the Lab face still are.
 describe("intro=1 on a curriculum with no intro rows is refused, stated", () => {
-  it("introCurriculumRefusal: wildfire and the Lab face refused by name; flood and (EP) evo not; intro off: null", () => {
+  it("introCurriculumRefusal: the Lab face refused by name; flood, (EP) evo and (WP) wildfire not; intro off: null", () => {
     expect(introCurriculumRefusal(curriculumFor(erAdapter), "?intro=1")).toBeNull();
     expect(EVO_REFUSAL).toMatch(/has no intro triads/);
-    expect(introCurriculumRefusal(curriculumFor(wildfireAdapter), "?intro=1")).toMatch(/^intro=1 is refused: the curriculum "wildfire-830" has no intro triads \(K18\)/);
+    // Plan 030 WP (named edit; was refused "has no intro triads (K18)"): wildfire holds IW-6.
+    expect(introCurriculumRefusal(curriculumFor(wildfireAdapter), "?intro=1")).toBeNull();
     expect(introCurriculumRefusal(curriculumFor(labAdapter), "?intro=1")).toMatch(/^intro=1 is refused: the curriculum "[^"]+" has no intro triads \(K18\)/);
     expect(introCurriculumRefusal(curriculumFor(floodAdapter), "?intro=1")).toBeNull();
     expect(introCurriculumRefusal(curriculumFor(erAdapter), "?page=a1p3")).toBeNull();
