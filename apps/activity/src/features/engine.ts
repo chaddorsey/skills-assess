@@ -800,7 +800,7 @@ function mountRowsSituations(
   const arcP = reader.introCloses !== undefined && arcReader !== undefined ? mountArcPresenter(ctx, actions, search, null) : null;
   const rowsArc =
     arcP !== null && arcReader !== undefined
-      ? { situations: { ...arcP.situations, reader: arcReader, ...(port?.arcAdaptAt !== undefined ? { adaptAt: port.arcAdaptAt } : {}) }, holds: ROWS_ARC_HOLDS, holdMs: ARC_POINT_HOLD_MS, present: (row: "R-adapt" | "R-author", key: string, anchor: string, statement: string | null) => arcP.present(row, key, anchor, statement) }
+      ? { situations: { ...arcP.situations, reader: arcReader, ...(port?.arcAdaptAt !== undefined ? { adaptAt: port.arcAdaptAt } : {}) }, holds: ROWS_ARC_HOLDS, holdMs: ARC_POINT_HOLD_MS, ...(port?.arcAdaptOverBudget === true ? { adaptOverBudget: true } : {}), present: (row: "R-adapt" | "R-author", key: string, anchor: string, statement: string | null) => arcP.present(row, key, anchor, statement) }
       : null;
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),

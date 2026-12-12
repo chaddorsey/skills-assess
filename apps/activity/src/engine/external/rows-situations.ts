@@ -83,6 +83,9 @@ export interface RowsArc {
   readonly holds: ReadonlySet<string>;
   // How long a made R-adapt point stays (features/arc.ts ARC_POINT_HOLD_MS); the held cards wait that long after it.
   readonly holdMs?: number;
+  // Plan 030 LB2 (the owner's LB-budget = exempt): R-adapt outside the face's move budget (the scheduler's option
+  // `arcAdaptOverBudget`). Absent: within it, as before.
+  readonly adaptOverBudget?: boolean;
   present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string, statement: string | null): boolean;
 }
 
@@ -157,7 +160,7 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
           (scheduler.pending().some((p) => p.row === "R-adapt" && p.page === c.page) || opts.now() < (adaptMadeAt.get(c.page) ?? -Infinity) + (arc.o.holdMs ?? 0))
       : null;
   const waitsFor = introWaits === null && arcWaits === null ? null : (c: FloodCandidate): boolean => introWaits?.(c) === true || arcWaits?.(c) === true;
-  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(waitsFor !== null ? { waitsFor } : {}) });
+  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(waitsFor !== null ? { waitsFor } : {}), ...(arc?.o.adaptOverBudget === true ? { arcAdaptOverBudget: true } : {}) });
   const log: RowsSourceDecision[] = [];
   const results = new Map<string, RowsCarryResult>();
   // Supports awaiting their uptake: support seq -> the posing's seq.

@@ -27,6 +27,7 @@ import { proveOn } from "./features/prove-switch";
 import { cmmOn } from "./features/cmm-switch";
 import { storyboardOn } from "./storyboard/switch";
 import { companionChoice, readSwitch } from "./features/companion";
+import { introOn } from "./evidence/intro-sequence";
 
 const ON = { on: true, source: "build" } as const;
 const OFF = { on: false, source: "build" } as const;
@@ -254,7 +255,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
     // Plan 030 BR (named edit; was ending at "situations=1"): the owner's "Yes, add the notebook to the Lab's profile".
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1"]);
+    // Plan 030 LB2 (named edit; was ending at "notebook=1"): the owner's LB-default = after-bring-back, with LB-bring-back
+    // = run-end: intro=1 appended last (the arc's points only; the Lab has no intro triads).
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1", "intro=1"]);
     for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
     for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
@@ -323,7 +326,13 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // floodFactsOn and floodTiersOn below still read true.
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "&drafts=1" after "&flood-ladder=1".
     // Plan 030 BR (named edit; was ending at "&situations=1"): + "&notebook=1" (the owner, 2026-12-11).
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1");
+    // Plan 030 LB2 (named edit; was ending at "&notebook=1"): + "&intro=1" (the owner's LB-default, round 8).
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1&intro=1");
+    // Plan 030 LB2 (added): intro reads as on from the profile, and intro=0 in the address turns it off.
+    expect(introOn(s)).toBe(true);
+    const introOff = mergeDefaults("?sim=lab&page=a2p5&intro=0", "lab", ON);
+    expect(introOff.added).not.toContain("intro=1");
+    expect(introOn(introOff.search)).toBe(false);
     expect(claimsOn(s)).toBe(true);
     expect(floodStatementsOn(s)).toBe(true);
     expect(floodFactsOn(s)).toBe(true);

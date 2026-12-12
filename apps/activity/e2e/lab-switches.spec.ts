@@ -16,6 +16,9 @@
 //     mounted, nothing refused; and an approved-only boot (`defaults=on&drafts=0`): since plan 019 G4 ("Rows yes",
 //     2026-12-08) the rows are approved and still mounted, not marked drafts, no `*Refused` key (was: not mounted, the
 //     reason on `situationsDraftsOnly`).
+//     Plan 030 LB2 (named edit; docs/completion/030-LB2.md): the profile now adds intro=1 too (the owner's round-8
+//     LB-default), so the one `*Refused` key is `introRefused` (nothing of the intro sequence on the Lab; the arc's
+//     points are mounted); with intro=0 in the address: no intro=1, no arc handle, no `*Refused` key.
 //
 // The model never ends on its own (016-L0.md). Every wait is bounded; each test's timeout is at most 5 minutes.
 import type { Frame, Page } from "@playwright/test";
@@ -32,6 +35,10 @@ const SWITCHES = "claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1";
 const modelFrame = (page: Page): Frame | undefined => page.frames().filter((f) => f.url().includes("/sim/lab/water/lab-embeddable.html")).at(-1);
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
 const named = async (page: Page, name: string): Promise<number> => (await record(page)).filter((e) => e.kind === "student-event" && e.name === name).length;
+// Plan 030 LB2 (the owner's LB-default: intro=1 in the Lab's profile): the one `*Refused` key the profile now brings.
+const LAB_INTRO_REFUSALS = {
+  introRefused: "intro=1 is refused: the curriculum \"geo-flood-678\" has no intro triads (K18); nothing of the intro sequence is mounted (the arc's points are: this simulation has an arc reader)",
+};
 const refusals = (page: Page) => page.evaluate(() => Object.fromEntries(Object.entries((window as any).__hazbot).filter(([k]) => /Refused$/.test(k))));
 
 async function boot(page: Page, query: string): Promise<void> {
@@ -147,11 +154,20 @@ test("a2p5 with the profile on: the four switches added, the Lab's rows mounted,
   const added = (await page.evaluate(() => (window as any).__hazbot.defaults)).added as string[];
   for (const k of ["ask=1", "revisit=1", "starters=1", "situations=1"]) expect(added).toContain(k);
   expect(added).not.toContain("triads=1");
+  // Plan 030 LB2 (added): intro=1 is in the Lab's profile (the owner's LB-default), for the arc's points only.
+  expect(added).toContain("intro=1");
   expect(await page.evaluate(() => (window as any).__hazbot.floodChooser?.reader ?? null)).toBe("lab");
-  expect(await refusals(page)).toEqual({});
+  // Plan 030 LB2 (named edit; was {}): the one stated key, that nothing of the intro sequence is mounted on the Lab.
+  expect(await refusals(page)).toEqual(LAB_INTRO_REFUSALS);
   await boot(page, "sim=lab&page=a2p5&defaults=on&drafts=0");
   expect(await page.evaluate(() => { const c = (window as any).__hazbot.floodChooser; return c ? [c.reader, c.drafts] : null; })).toEqual(["lab", false]);
   expect(await page.evaluate(() => (window as any).__hazbot.situationsDraftsOnly ?? null)).toBeNull();
+  // Plan 030 LB2 (named edit; was {}): as above.
+  expect(await refusals(page)).toEqual(LAB_INTRO_REFUSALS);
+  // Plan 030 LB2 (added): intro=0 in the address turns it off: no intro=1 added, no arc handle, no refusal key.
+  await boot(page, "sim=lab&page=a2p5&defaults=on&intro=0");
+  expect((await page.evaluate(() => (window as any).__hazbot.defaults)).added as string[]).not.toContain("intro=1");
+  expect(await page.evaluate(() => (window as any).__hazbot.arc ?? null)).toBeNull();
   expect(await refusals(page)).toEqual({});
   expect(errors).toEqual([]);
 });

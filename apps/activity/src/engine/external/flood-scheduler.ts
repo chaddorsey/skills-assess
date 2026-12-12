@@ -384,6 +384,12 @@ export interface FloodSchedulerOptions {
   // (R-intro-runs, R-intro-save, R-intro-triad) count against, and are held back by, the visit's cap of moves. True is
   // the rule before BR4.
   readonly introUsesVisitCap?: boolean;
+  // Plan 030 LB2 (the owner's round-8 LB-budget = exempt, "the adapt point does not count against the Lab's visit budget
+  // and is not held back by it"; docs/completion/030-LB2.md): true makes R-adapt no move of the budget: not counted in
+  // the moves (per visit or per run) or the visit's cap, and never suppressed by them. Its other rules stay (never
+  // during a run, dropped by an adaptation). Set by the rows source only from a port that asks for it (the Lab:
+  // sims/intro-ports.ts `arcAdaptOverBudget`). Absent or false: exactly as before (C-point: within the budget).
+  readonly arcAdaptOverBudget?: boolean;
   // Plan 030 EP (the owner's round-4 R4-card-over-signs = wait, "Yes: the ordinary card waits until the signs are
   // cleared"): whether a pending candidate WAITS now (it is not due while this says so, and is due again, at its own
   // time, once it stops). Set by createFloodScaffold and the rows source only with intro=1: an ordinary statement card
@@ -442,7 +448,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const introNudgesUseMoves = options.introNudgesUseMoves ?? INTRO_NUDGES_USE_MOVES;
   const introTriadTakesCard = options.introTriadTakesCard ?? INTRO_TRIAD_TAKES_CARD;
   const introFree = (c: FloodCandidate): boolean => ((c.row === "R-intro-runs" || c.row === "R-intro-save") && !introNudgesUseMoves) || (isIntroTriad(c) && !introTriadTakesCard);
-  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c);
+  // Plan 030 LB2 (LB-budget = exempt): R-adapt outside the budget, only with the option (usesVisitCap follows usesMoves).
+  const arcAdaptOverBudget = options.arcAdaptOverBudget === true;
+  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c) && !(arcAdaptOverBudget && c.row === "R-adapt");
   // Plan 030 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
   const introTriadOverBudget = options.introTriadOverBudget ?? INTRO_TRIAD_OVER_BUDGET;
   const overBudget = (c: FloodCandidate): boolean => introTriadOverBudget && isIntroTriad(c);
