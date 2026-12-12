@@ -1,0 +1,63 @@
+{
+ "sections": [
+  {
+   "id": "LB",
+   "title": "Plan 030 LB: the Lab's statements in the arc (the adapt point on a2p5 and a3p2)",
+   "what": "Prepared in plan 030 LB (docs/completion/030-LB.md, branch lab-intro) for the owner's next decision. NOTHING here is approved. The Lab's two pages are adapt pages (your C-lab-pages = stage-2). LB built the Lab's per-run readers and put the adapt point (a ring on \"Test this\") on the Lab's rows path with flood's moment (your C-adapt-when: right after the student's second answer to a statement, after a run that showed it). It is reachable today only with intro=1 in the address, and only when the statement is answered twice. Each row below is a choice the build could not make. No wording was written.",
+   "rows": [
+    {
+     "id": "LB-bring-back",
+     "text": "The Lab has no way to bring an answered statement back, so a Lab student never gives the second answer that flood's moment for the adapt point waits for. How should the point come on the Lab?",
+     "context": "On flood, the revisit card (R-revisit) puts an answered statement up again beside a later run that showed it; the student's second answer then brings the ring on \"Test this\". On the Lab, the card (R-lab-card) puts a statement up only at the page's FIRST moment for it and only before any answer, and nothing calls the card's revisit, so a statement is never put up twice. As built, the point comes only if the statement is put up again some other way (the browser check used a debug handle). Evolution Readiness, by your EA-adapt-moment = run-end, rings \"Test this\" when a later run that shows the answered statement again ENDS, with no second answer. That is one setting for the Lab (sims/intro-ports.ts). A Lab revisit row would be new code, and it would show the card again to every Lab student, also with intro off unless it is kept behind it.",
+     "recommend": "run-end",
+     "choices": [
+      "run-end: ring \"Test this\" when a later run that shows the answered statement again ends, as on Evolution Readiness (one setting)",
+      "revisit: build a Lab revisit row that puts the answered statement up again after a run that shows it; the ring follows the second answer, as on flood",
+      "as-built: keep flood's moment; no ring on the Lab until something puts a statement up again"
+     ]
+    },
+    {
+     "id": "LB-default",
+     "text": "Should the Lab's adapt point be on by default, as intro is for flood and Evolution Readiness? That means adding intro=1 to the Lab's own defaults profile.",
+     "context": "Today the Lab's profile has no intro switch, so a Lab student gets none of the arc unless the address says intro=1. LB did not change the Lab's profile. With intro=1 the Lab gets only the arc's points (the adapt point; the write-your-own point after two unprompted adaptations, by your C-early-stage1); the Lab has no intro triads (R2-Q4) and none are added. intro=0 would turn it off. Until LB-bring-back is answered, turning it on changes nothing a student can reach.",
+     "recommend": "after-bring-back",
+     "choices": [
+      "after-bring-back: add intro=1 to the Lab's profile together with the answer to LB-bring-back",
+      "now: add intro=1 to the Lab's profile now",
+      "keep-off: leave it reachable only with intro=1 in the address"
+     ]
+    },
+    {
+     "id": "LB-010-pair",
+     "text": "ST-F-010 (\"How wet the ground already is does not matter; only the size of the storm does.\"): as built, two Lab runs on a2p5 show it when they have the same rain, one starts at Low and one at High, the High run has water standing on a bank, and the Low run, read at the same model time or later, has none. The later of the two runs is the one that showed it. OK?",
+     "context": "Its approved Lab reveal compares a Low and a High run with the same rain and reads the banks. LB built this reading from the Lab's own record (the runs' settings and the page's reads); there was none before. Today no row puts ST-F-010 up on the Lab, so this reading matters only once something does, and for the write-your-own point's check that a held statement can be read.",
+     "recommend": "as-built",
+     "choices": [
+      "as-built: High wet on a bank, Low dry at the same time or later, same rain",
+      "more-water: the High run shows more standing water on the banks than the Low run at the same time, even if both have some"
+     ]
+    },
+    {
+     "id": "LB-034-reading",
+     "text": "ST-F-034 (\"When the ground is already full of water, new rain cannot soak in, so it floods the land.\"): for the adapt point, a Lab run shows it when, at High, water stands on a bank. That is the moment the Lab's card already uses. Its approved reveal compares a Low and a High run. Keep the card's reading?",
+     "context": "LB reads the four Lab statements that already had a moment (ST-F-034, 035, 043, 044) by the same single-read conditions, once per run instead of only the first time on the page. For ST-F-034 the other reading would need a Low run and a High run with the same rain, as ST-F-010's does.",
+     "recommend": "card",
+     "choices": [
+      "card: the card's moment, water standing on a bank at High (as built)",
+      "reveal: a Low and a High run with the same rain, as the reveal reads it"
+     ]
+    },
+    {
+     "id": "LB-budget",
+     "text": "On a2p5 the Lab's move budget (two moves per page visit) is often spent before the adapt point: the Starting Water Level tour after the first run, then a card. The point is then dropped for that visit. Keep it inside the budget?",
+     "context": "Your C-point says the arc's points come within the move budget. The Lab counts its budget per page VISIT (plan 020 PA1), not per run as flood does now. Measured in LB's tests: a walk on a2p5 where the student never used the Starting Water Level menu before the first run ended had its tour and the card for ST-F-044 delivered, and the adapt point suppressed (\"budget: two moves already this visit\"). Flood's and Evolution Readiness's intro nudges are outside the visit's cap (your BR3-budget follow).",
+     "recommend": "keep",
+     "choices": [
+      "keep: within the visit's two moves (as built, your C-point)",
+      "exempt: the adapt point does not count against the Lab's visit budget and is not held back by it"
+     ]
+    }
+   ]
+  }
+ ]
+}

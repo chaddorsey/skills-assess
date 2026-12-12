@@ -1239,3 +1239,24 @@ model's frame). Layout only.
 
 New rows from ER2's readings (none approved): `docs/completion/030-ER2-rows.json` (`ER2-E-019-would`,
 `ER2-E-013-box`, `ER2-E-inspect-pages`).
+
+## Unit LB: the Lab's statements in the arc (2026-12-11)
+
+The owner (relayed by the orchestrator, 2026-12-11): "Do the Lab statements and the wildfire claim readers". This
+section is the Lab half (branch `lab-intro`, worktree `/Users/chaddorsey/.hazbot-worktrees/lab-intro`, from main
+`3ed4f3c1`); the unit's note `docs/completion/030-LB.md` records what was built and measured, and its open rows are in
+`docs/completion/030-LB-rows.json` (none approved). Where the note and this section differ, this section wins.
+
+- **Built, behind intro=1 only:** the adapt point on both Lab pages (the owner's `C-lab-pages` = stage-2), on the Lab's
+  rows path through the family-neutral arc raiser and presenter, at flood's moment (`C-adapt-when` = as-built: right
+  after the student's second answer to a statement, after a run that showed it). Per-run readers for all five Lab
+  statements: ST-F-034, 035, 043, 044 by the card's own single-read conditions, read per run; ST-F-010 by a new two-run
+  reader (a Low and a High run, same rain; row `LB-010-pair`). "Test this" already took every Lab id.
+- **Found:** the Lab has no way to bring an answered statement back (R-lab-card poses a statement only at the page's
+  first moment for it and only before any answer; no row calls the card's revisit), so flood's moment is not reachable
+  by a Lab student today. The build did not choose another moment: row `LB-bring-back` (recommended: run-end, Evolution
+  Readiness's moment). Also: the Lab's two-moves-per-visit budget can drop the point on a2p5 (row `LB-budget`).
+- **Not changed:** the Lab's defaults profile has no `intro`, so by default a Lab student sees nothing new (row
+  `LB-default`); no intro triads, triads or wording on the Lab; TR-F-L1/L2 stay drafts there; `IT-unknown` untouched.
+- Pins: replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`
+  unchanged (gates in the note).
