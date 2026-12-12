@@ -1,0 +1,60 @@
+{
+ "read": "2026-12-12 after 01:18Z (2026-12-11 evening EST), by the orchestrator with the artifact database tool; all 18 documents, one per row",
+ "source": "round-8 review page https://claude.ai/artifact/MYPBXfBKGmVskT43C3j9Zw (slug a6587ffa-df2d-4111-aba5-2a9d6a424f26), collection answers. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json. No notes. Three answers differ from the recommendation: LB-budget = exempt (rec. keep), WR-W-IW-1 = drop (rec. candidate), WR-W-adapt-write = fund (rec. later).",
+ "answers": {
+  "LB-010-pair": {
+   "choice": "as-built"
+  },
+  "LB-034-reading": {
+   "choice": "card"
+  },
+  "LB-bring-back": {
+   "choice": "run-end"
+  },
+  "LB-budget": {
+   "choice": "exempt"
+  },
+  "LB-default": {
+   "choice": "after-bring-back"
+  },
+  "R8-ft2": {
+   "choice": "here"
+  },
+  "WR-W-016-reads": {
+   "choice": "both"
+  },
+  "WR-W-018-zones": {
+   "choice": "tighten"
+  },
+  "WR-W-IT11-IT12": {
+   "choice": "page-target"
+  },
+  "WR-W-IT13": {
+   "choice": "after-rows"
+  },
+  "WR-W-IW-1": {
+   "choice": "drop"
+  },
+  "WR-W-IW-2-IW-3": {
+   "choice": "withdraw"
+  },
+  "WR-W-adapt-write": {
+   "choice": "fund"
+  },
+  "WR-W-extra-readers": {
+   "choice": "keep"
+  },
+  "WR-W-intro-a2p3": {
+   "choice": "commission"
+  },
+  "WR-W-other-way": {
+   "choice": "as-built"
+  },
+  "WR-W-pause": {
+   "choice": "as-built"
+  },
+  "WR-W-spread-measure": {
+   "choice": "steepest-hour"
+  }
+ }
+}
