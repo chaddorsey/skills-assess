@@ -1316,3 +1316,50 @@ differ, this section wins). This section supersedes the "Not changed" bullet of 
   profile, the arc is refused there with its stated reason, the Lab's arc reader is not mounted, and two Lab spans with
   a hosted statement answered between them raise no arc point.
 - Pins unchanged: replay `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`.
+## Unit WR2: the owner's round-8 answers for wildfire (2026-12-11)
+
+Source: the owner's round-8 answers (`docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json`; the rows
+as the owner saw them, each choice's label: `docs/pedagogy/review/intro-round-8-2026-12-11/extra-sections.json`,
+sections `wr` and `r8-test`). The answers are the authority; this section records what each one changed. Unit WR2's
+note, `docs/completion/030-WR2.md`, records what was built and measured; its open rows are in
+`docs/completion/030-WR2-rows.json` (none approved). Where the note and this section differ, this section wins.
+
+- **`WR-W-intro-a2p3` = commission** ("draft new intro-only statements for a2p3 that one drought run settles, for your
+  approval (as flood's ST-FI-001..005)"). Six DRAFTS, status PROPOSED, no approval, in a new file
+  `docs/pedagogy/store/authored/intro-drafts.json` that no generator reads (`intro-triads.json` gets a statement only
+  on approval, as flood's did in round 4): ST-WI-001 (true, map) "When the fire goes out, most of the land in each zone
+  has not burned."; ST-WI-002 (true, graph) "At first the fire spreads slowly, and then it spreads faster."; ST-WI-003
+  (true, graph) "The fire stops spreading by itself, even though nobody puts it out."; ST-WI-004 (false, ST-WI-002's
+  counterpart) "A fire spreads at the same speed from start to finish."; ST-WI-005 (false, ST-WI-001's counterpart) "A
+  fire keeps spreading until all the land in its zone has burned."; ST-WI-006 (false, ST-WI-003's counterpart) "A fire
+  never stops on its own; people have to put it out." Each has a pure reader
+  (`apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts`) tested on synthetic records, a mutation check and 33
+  real recorded a2p3 runs (all 33 settled all six the model's way; none went the other way). Four draft rows IW-4 to
+  IW-7 (three with ST-W-001); each passes IT1 to IT14 with its drafts approved and fails only IT2 as drafted.
+  **Rejected while drafting, so not re-proposed without new measurement:** a statement on the drier zone burning MORE
+  ACRES (the same comparison as ST-W-001, so a row with both would show one fact twice); a "drier fire burns out
+  sooner/later" statement (on the recorded Mild/Medium run the drier zone's last burning hour was earlier, so neither
+  direction is reliably true); anything about fire crossing from one zone to the other (per-zone acres cannot tell
+  which fire burned a cell).
+- **`WR-W-IW-1` = drop; `WR-W-IW-2-IW-3` = withdraw.** IW-1, IW-2, IW-3 (B5) are WITHDRAWN rows in
+  `intro-triads.json`, curriculum `wildfire-830`, each with the owner's answer as its reason. Do not re-propose them.
+- **`WR-W-IT11-IT12` = page-target.** On wildfire only, a sign's `vary` entry counts as the page's own run when its
+  setting is a page `target` or the page prescribes two or more values for it; IT11 and IT12 are read page by page and
+  must hold together on one page. Flood's and evo's results are byte-identical (`docs/completion/030-WR2-data/
+  flood-evo-invariance.{before,after}.json`).
+- **`WR-W-018-zones` = tighten.** On wildfire IT4 allows `zones-or-runs` with minimumRuns at most the zone count of the
+  activity's pages (was: at most 3), and IT13 refuses a page with fewer zones than a sign needs. ST-W-018 now fails IT4
+  on a2 (two zones).
+- **`WR-W-IT13` = after-rows** ("build them together with the first wildfire intro rows"): built with the drafts.
+  `wildfirePageRun` (from `wildfire-page-table.ts`) and wildfire's `surfaces` in `intro-triads.json` (the eleven
+  statements with a one-run reader; all on the graph).
+- **`WR-W-adapt-write` = fund** ("build a two-run wind reader"): `apps/activity/src/sims/wildfire-model/facts/wind.ts`
+  reads ST-W-006 from a 0 mph run and a 20 mph run (G3's two values) with the same zones and sparks; listed computable
+  in `reader-status.json`; on 8 real a2p4 runs all 16 calm/windy pairs supported it. Readers only: nothing on screen.
+- **Record only:** `WR-W-spread-measure` = steepest-hour, `WR-W-016-reads` = both, `WR-W-other-way` = as-built,
+  `WR-W-pause` = as-built, `WR-W-extra-readers` = keep. Nothing changed.
+- **`R8-ft2` = here.** `apps/activity/e2e/ft2-triads.spec.ts`'s wildfire test now makes a run on visit 2 and opens the
+  graph as the student (wildfire's row 4, "graph never opened by the student", outranks the statement row when a zone
+  burned 6,000 acres or more); held to 5 minutes. Test only.
+- **Nothing a wildfire student sees changed:** no wildfire intro row is posed (none exists outside the drafts file), no
+  profile change, no wiring of any new reader.

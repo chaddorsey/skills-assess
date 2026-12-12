@@ -55,8 +55,9 @@ test('round 2, IT13 positive: the page offers its surfaces (from affordances-flo
   assert.equal(achievableOn(['ST-F-013', 'ST-F-012'], 'a2p6', ctxF).ok, true);
   // A sign with no authored surface fails (a) with that reason.
   assert.deepEqual(achievableOn(['ST-F-002'], 'a1p7', { ...ctxF, surfaces: {} }).reasons, ['ST-F-002 names no surface (surfaces.ST-F-002.shows)']);
-  // A simulation with no page-run table: wildfire.
-  assert.ok(achievableOn(['ST-W-011'], 'a2p5', ctxW).reasons.some((r) => r.startsWith('no page-run table for wildfire-model')));
+  // A simulation with no page-run table. Plan 030 WR2 (named edit; was wildfire itself, which now has wildfirePageRun):
+  // wildfire's context with its page run taken away.
+  assert.ok(achievableOn(['ST-W-011'], 'a2p5', { ...ctxW, pageRun: () => null }).reasons.some((r) => r.startsWith('no page-run table for wildfire-model')));
 });
 
 test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and is not generated', () => {
@@ -103,9 +104,10 @@ test('round 2, IT-unknown (owner: no): ST-F-034 and ST-F-035 (G1 truth unknown) 
 test('U3: a row with a PROP-* sign fails IT2', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'PROP-F-O1'])], ctxF), 'IT2'));
 // Plan 030 WR (named edit; was "U3: a row with ST-W-011 fails IT6 (wildfire has no claim-specific reader)"): wildfire's
 // claim readers (apps/activity/src/sims/wildfire-model/facts/claims.ts) make ST-W-011, 012 and 013 computable, so IW-1
-// no longer fails IT6; a wildfire statement with no reader (ST-W-006, two runs at two wind speeds) still does.
-test('U3: a wildfire row fails IT6 on a statement with no reader (ST-W-006); IW-1 (ST-W-011, 012, 013) no longer fails IT6', () => {
-  only(checkIntroRows(W, [row('IW-9', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-006'])], ctxW), 'IT6');
+// no longer fails IT6; a wildfire statement with no reader still does.
+// Plan 030 WR2 (named edit; was ST-W-006, which now has the two-run wind reader facts/wind.ts): ST-W-021 (no reader).
+test('U3: a wildfire row fails IT6 on a statement with no reader (ST-W-021); IW-1 (ST-W-011, 012, 013) no longer fails IT6', () => {
+  only(checkIntroRows(W, [row('IW-9', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-021'])], ctxW), 'IT6');
   const errs = checkIntroRows(W, [row('IW-1', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-013'])], ctxW);
   assert.ok(!errs.some((e) => e.includes('IT6:')), errs.join('\n'));
 });

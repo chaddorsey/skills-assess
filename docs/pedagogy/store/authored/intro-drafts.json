@@ -1,0 +1,229 @@
+{
+  "_about": "Plan 030 WR2 (docs/completion/030-WR2.md; the owner's round-8 answer WR-W-intro-a2p3 = commission, \"draft new intro-only statements for a2p3 that one drought run settles, for your approval (as flood's ST-FI-001..005)\"): DRAFTED intro-only statements and intro rows, waiting for the owner. NOTHING HERE IS APPROVED, and nothing here reaches a student: no generator reads this file (packages/contracts/src/statements/intro-triads.ts is generated from intro-triads.json only), no intro port, card or profile names these ids. Each statement: { id ST-<prefix>I-nnn, status PROPOSED, draft, text, trueInModel, evidence, surface, reader { kind, why } (a kind of scripts/pedagogy-intro-triads.mjs readerKindsOf, implemented in apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts), hold, holdWhy, learningPoints, learningPointFlag } and NO approval. Rows: { id, activity, signs, why, status PROPOSED }. Checked by scripts/pedagogy-intro-triads.mjs checkIntroDrafts (rule IT16 with the approval set aside, the surfaces, ids that collide with nothing in intro-triads.json) and reported rule by rule (IT1 to IT14) on the owner's sheet docs/pedagogy/review/intro-triads.md, section \"Drafts\". The owner's rows: docs/completion/030-WR2-rows.json. On approval a statement moves to intro-triads.json's statements with an approval record (as flood's ST-FI-001..005 did in plan 030 round 4, docs/completion/030-R4.md); a dropped draft's id is retired, never reused.",
+  "date": "2026-12-11",
+  "reviewed_by_owner": false,
+  "curricula": {
+    "wildfire-830": {
+      "statementsScope": "intro-only",
+      "statements": [
+        {
+          "id": "ST-WI-001",
+          "status": "PROPOSED",
+          "draft": "WR2-D1",
+          "text": "When the fire goes out, most of the land in each zone has not burned.",
+          "trueInModel": true,
+          "evidence": "Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every one of the 33 runs every zone burned under half of its cells: the most any zone burned was 16.9853 percent (18,561 acres; Medium Drought, a 90.6-hour run); the least 0.6198 percent (No Drought). 33 of 33 runs supported it; none went the other way.",
+          "surface": "map",
+          "reader": {
+            "kind": "most-unburned",
+            "why": "most-unburned (apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts): at the fire's natural end, every zone burned some land and every zone's burnPercentage (the simulation's own percent of the zone's cells that ignited) is below 50. \"Most\" is read as \"more than half\"; no other bar."
+          },
+          "hold": [
+            {
+              "setting": "terrain",
+              "values": [
+                "Plains"
+              ]
+            },
+            {
+              "setting": "vegetation",
+              "values": [
+                "Shrub"
+              ]
+            },
+            {
+              "setting": "wind-speed",
+              "values": [
+                0
+              ]
+            }
+          ],
+          "holdWhy": "Measured only at a2p3's own run (Plains, Shrub, calm, drought No to Medium); a run outside these settings is not read for it.",
+          "learningPoints": [
+            "LP-W-C4"
+          ],
+          "learningPointFlag": "Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4 (factors influencing wildfire formation and PROGRESSION): how far a fire spreads before it goes out. No point names a fire's extent."
+        },
+        {
+          "id": "ST-WI-002",
+          "status": "PROPOSED",
+          "draft": "WR2-D2",
+          "text": "At first the fire spreads slowly, and then it spreads faster.",
+          "trueInModel": true,
+          "evidence": "Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. In every run each zone's first hour on the graph was 0.0114 or 0.0116 thousand acres, and its steepest hour 0.1252 to 1.0417. 33 of 33 supported it; none went the other way. Also true on the 8 a2p4 runs at 0 and 20 mph (first hour 0.0114 to 0.1042, steepest 0.2431 to 2.197).",
+          "surface": "graph",
+          "reader": {
+            "kind": "speeds-up",
+            "why": "speeds-up (intro-drafts.ts): in every zone some later hour's rate on the graph is above the first hour's (the line starts nearly flat and gets steeper); any read (a pause, the end or a cut), as the slope readers (the owner's round-8 WR-W-pause = as-built)."
+          },
+          "hold": [],
+          "holdWhy": "None: the line starts flat on every set-up a run can have (each fire starts from one cell).",
+          "learningPoints": [
+            "LP-W-P2"
+          ],
+          "learningPointFlag": "Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-P2 (interpret graphical displays to identify linear and NONLINEAR relationships): the curve of the Acres Burned line."
+        },
+        {
+          "id": "ST-WI-003",
+          "status": "PROPOSED",
+          "draft": "WR2-D3",
+          "text": "The fire stops spreading by itself, even though nobody puts it out.",
+          "trueInModel": true,
+          "evidence": "Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. Every run ended by itself (SimulationEnded \"ByItself\") after 42.6, 51.4, 66.6, 75.8, 90.6 to 90.8 or 100.2 model hours: the model stops a low-intensity fire's spread on a day drawn at random (probability 0.6, 0.6, 0.7, 0.8, 1.0 on days 1 to 5; docs/research/pedagogy/12-presets.md 5.3), so the length varies from run to run but every run ends. 33 of 33.",
+          "surface": "graph",
+          "reader": {
+            "kind": "burns-out",
+            "why": "burns-out (intro-drafts.ts): the run ended by itself (SimulationEnded \"ByItself\"): the fire went out with nobody putting it out (the model's low-intensity end, docs/research/pedagogy/12-presets.md 5.3). A cut or paused run shows nothing."
+          },
+          "hold": [],
+          "holdWhy": "None: every run that is not cut ends by itself (the model's own end).",
+          "learningPoints": [
+            "LP-W-C4"
+          ],
+          "learningPointFlag": "Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4 (factors influencing wildfire PROGRESSION): a fire's spread comes to an end."
+        },
+        {
+          "id": "ST-WI-004",
+          "status": "PROPOSED",
+          "draft": "WR2-D4",
+          "text": "A fire spreads at the same speed from start to finish.",
+          "trueInModel": false,
+          "evidence": "False in the model: every line on the graph starts nearly flat and gets steeper (the evidence of ST-WI-002). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 runs discounted it.",
+          "surface": "graph",
+          "reader": {
+            "kind": "speeds-up",
+            "why": "Discounted by speeds-up (the same reader as ST-WI-002): a line that gets steeper is not a fire at one speed. speeds-up (intro-drafts.ts): in every zone some later hour's rate on the graph is above the first hour's (the line starts nearly flat and gets steeper); any read (a pause, the end or a cut), as the slope readers (the owner's round-8 WR-W-pause = as-built)."
+          },
+          "hold": [],
+          "holdWhy": "None.",
+          "learningPoints": [
+            "LP-W-P2"
+          ],
+          "learningPointFlag": "Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-P2, as ST-WI-002 (its false counterpart; never pair the two in one row)."
+        },
+        {
+          "id": "ST-WI-005",
+          "status": "PROPOSED",
+          "draft": "WR2-D5",
+          "text": "A fire keeps spreading until all the land in its zone has burned.",
+          "trueInModel": false,
+          "evidence": "False in the model: the fire goes out with most of each zone unburned (the evidence of ST-WI-001: at most 16.9853 percent of a zone on a2p3; at most 41.8905 percent on the a2p4 runs at 20 mph). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 a2p3 runs, and all 8 a2p4 runs, discounted it.",
+          "surface": "map",
+          "reader": {
+            "kind": "most-unburned",
+            "why": "Discounted by most-unburned (the same reader as ST-WI-001, without its hold): a fire that went out with most of its zone unburned did not burn it all. most-unburned (apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts): at the fire's natural end, every zone burned some land and every zone's burnPercentage (the simulation's own percent of the zone's cells that ignited) is below 50. \"Most\" is read as \"more than half\"; no other bar."
+          },
+          "hold": [],
+          "holdWhy": "None: any natural end with most of every lit zone unburned discounts it, whatever the set-up.",
+          "learningPoints": [
+            "LP-W-C4"
+          ],
+          "learningPointFlag": "Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4, as ST-WI-001 (its false counterpart; never pair the two in one row)."
+        },
+        {
+          "id": "ST-WI-006",
+          "status": "PROPOSED",
+          "draft": "WR2-D6",
+          "text": "A fire never stops on its own; people have to put it out.",
+          "trueInModel": false,
+          "evidence": "False in the model: every run that is not cut ends by itself, with no fire line or helitack (a2p3 offers neither; the evidence of ST-WI-003). Real browser-recorded runs (e2e/wr2-wildfire-intro-drafts.spec.ts, attempt it030wr2a with HAZBOT_WR2_WRITE=1; fixtures/wildfire-model/wr2-a2p3-*.json, 4 walks of 8 runs each, repeated with Restart, plus plan 030 WR's wr-a2p3-drought.json; per-run summary docs/completion/030-WR2-data/recorded-summary.json; pinned by apps/activity/src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts): 33 a2p3 runs, both zones Plains / Shrub, calm, one spark in the middle of each zone, drought Mild/Mild (8), Mild/Medium (9), No/Mild (8), No/Medium (8); every run ended by itself. 33 of 33 discounted it.",
+          "surface": "graph",
+          "reader": {
+            "kind": "burns-out",
+            "why": "Discounted by burns-out (the same reader as ST-WI-003): the run ended by itself, with no fire line or helitack (no tool on a2p3). burns-out (intro-drafts.ts): the run ended by itself (SimulationEnded \"ByItself\"): the fire went out with nobody putting it out (the model's low-intensity end, docs/research/pedagogy/12-presets.md 5.3). A cut or paused run shows nothing."
+          },
+          "hold": [],
+          "holdWhy": "None.",
+          "learningPoints": [
+            "LP-W-C4"
+          ],
+          "learningPointFlag": "Chosen by the build (plan 030 WR2), for the owner to confirm: LP-W-C4, as ST-WI-003 (its false counterpart; never pair the two in one row)."
+        }
+      ],
+      "surfaces": {
+        "ST-WI-001": {
+          "shows": [
+            "map"
+          ],
+          "why": "When the fire is out the map shows each zone's burned patch beside the land that did not burn."
+        },
+        "ST-WI-002": {
+          "shows": [
+            "graph"
+          ],
+          "why": "The Acres Burned vs. Time graph: each zone's line is nearly flat at first, then steeper."
+        },
+        "ST-WI-003": {
+          "shows": [
+            "graph"
+          ],
+          "why": "The Acres Burned vs. Time graph: each zone's line stops rising and stays flat when the fire is out (the run stops by itself)."
+        },
+        "ST-WI-004": {
+          "shows": [
+            "graph"
+          ],
+          "why": "As ST-WI-002: a line that gets steeper shows a fire that sped up."
+        },
+        "ST-WI-005": {
+          "shows": [
+            "map"
+          ],
+          "why": "As ST-WI-001: the land left unburned when the fire is out."
+        },
+        "ST-WI-006": {
+          "shows": [
+            "graph"
+          ],
+          "why": "As ST-WI-003: the lines go flat with nobody fighting the fire."
+        }
+      },
+      "rows": [
+        {
+          "id": "IW-4",
+          "activity": "a2",
+          "signs": [
+            "ST-W-001",
+            "ST-WI-001",
+            "ST-WI-004"
+          ],
+          "status": "PROPOSED",
+          "why": "Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission). One a2p3 run (two Plains zones, a spark in each, drought differing) settles all three signs: the slope of each line (ST-W-001, true), the unburned land on the map when the fire is out (ST-WI-001, true) and the line's curve (ST-WI-004, false, discounted). Three different things to look at: the graph's two slopes, the map, one line's shape."
+        },
+        {
+          "id": "IW-5",
+          "activity": "a2",
+          "signs": [
+            "ST-W-001",
+            "ST-WI-002",
+            "ST-WI-005"
+          ],
+          "status": "PROPOSED",
+          "why": "Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission). One a2p3 run (two Plains zones, a spark in each, drought differing) settles all three signs: the slope of each line (ST-W-001, true), the line's curve (ST-WI-002, true) and the unburned land on the map (ST-WI-005, false, discounted)."
+        },
+        {
+          "id": "IW-6",
+          "activity": "a2",
+          "signs": [
+            "ST-W-001",
+            "ST-WI-005",
+            "ST-WI-006"
+          ],
+          "status": "PROPOSED",
+          "why": "Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission). One a2p3 run (two Plains zones, a spark in each, drought differing) settles all three signs: the slope of each line (ST-W-001, true), the unburned land on the map (ST-WI-005, false, discounted) and the fire going out by itself (ST-WI-006, false, discounted). One true, two false."
+        },
+        {
+          "id": "IW-7",
+          "activity": "a2",
+          "signs": [
+            "ST-WI-001",
+            "ST-WI-002",
+            "ST-WI-006"
+          ],
+          "status": "PROPOSED",
+          "why": "Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission), without ST-W-001: settled by any a2p3 run that burns out, even at the page's defaults (both zones Mild): the unburned land on the map (ST-WI-001, true), the line's curve (ST-WI-002, true), the fire going out by itself (ST-WI-006, false, discounted)."
+        }
+      ]
+    }
+  }
+}
