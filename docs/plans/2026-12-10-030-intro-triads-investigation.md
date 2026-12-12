@@ -1239,3 +1239,32 @@ model's frame). Layout only.
 
 New rows from ER2's readings (none approved): `docs/completion/030-ER2-rows.json` (`ER2-E-019-would`,
 `ER2-E-013-box`, `ER2-E-inspect-pages`).
+
+<!-- The section below was appended 2026-12-11 (plan 030 WR). -->
+
+## Unit WR: wildfire's claim readers (2026-12-11)
+
+Source: the owner, 2026-12-11, in chat: *"Do the Lab statements and the wildfire claim readers"*. This section covers
+the wildfire claim readers (B7 U10a's readers); the Lab statements were another session's, in another worktree. Unit
+WR's note, `docs/completion/030-WR.md`, records what was built and measured; where it and this section differ, this
+section wins. The owner's decisions it raises are in `docs/completion/030-WR-rows.json` (nothing approved).
+
+**Built (readers only; nothing a student sees changed):** `apps/activity/src/sims/wildfire-model/facts/claims.ts`, pure
+readers that say whether ONE run supports or discounts a statement, from the run's logged setup (zones, wind, sparks
+with their tpi) and outcome (per zone `maxBurnRate`, `burnedAcres`): ST-W-011 (spark at the bottom vs the top of a
+mountain) with ST-W-003, 012, 013, 014, 015, 020 read through it and ST-W-008 at 0 mph (false ones discounted only);
+ST-W-001 (drought); ST-W-016 (Grass vs Forest, slope and acres at burn-out); ST-W-018 (three kinds all burn; discounted
+only). `reader-status.json` lists these eleven as computable (wildfire was empty). Each is confirmed on a real
+browser-recorded run (`fixtures/wildfire-model/wr-*.json`). Nothing was added to the record. Not wired into the intro
+ports: no wildfire intro row is approved, and the cards / "Test this" pieces are the later unit (`C-wildfire-pieces`).
+
+**Not read, and why** (so it is not re-proposed without new recording or a ruling): ST-W-039 (the record logs no model
+time for a fire line or helitack, "a good move" makes it impossible to discount, and its pages are outside wildfire's
+page order); ST-W-049 (four vegetation kinds, at most three zones); ST-W-011's map read (no map at a time is recorded).
+
+**Measured for the arc:** with approved statements, no intro triad is achievable on wildfire's intro page a2p3: its own
+run (drought varied between two Plains zones) settles only ST-W-001; the only reader that settles three statements from
+one run is the spark comparison, a2p5's own run. The intro-triad check, run on all 165 three-sign rows of the eleven
+(`docs/completion/030-WR-data/it-probe.out.json`), passes IT6 for every row now and fails IT11, IT12 and IT13 for every
+row (IT11 and IT12 as written fail any wildfire row; IT13 has no wildfire page-run table). Row `WR-W-intro-a2p3` asks the
+owner (recommend: commission intro-only a2p3 statements, as flood's round 4).
