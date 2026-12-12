@@ -28,7 +28,8 @@ test('U2: the Lab, evo and wildfire sets exactly', () => {
   assert.deepEqual(sorted(table['evolution-readiness'].computable), ['ST-E-001', 'ST-E-002', 'ST-E-004', 'ST-E-005', 'ST-E-006', 'ST-E-007', 'ST-E-008', 'ST-E-013', 'ST-E-014', 'ST-E-015', 'ST-E-016', 'ST-E-017', 'ST-E-019', 'ST-E-021', 'ST-E-022', 'ST-E-023', 'ST-E-031', 'ST-E-035']);
   assert.equal(statusOf(table, 'evolution-readiness', 'ST-E-051'), 'approximate');
   // Plan 030 WR (named edit): wildfire's claim readers (apps/activity/src/sims/wildfire-model/facts/claims.ts); was [].
-  assert.deepEqual(sorted(table['wildfire-model'].computable), ['ST-W-001', 'ST-W-003', 'ST-W-008', 'ST-W-011', 'ST-W-012', 'ST-W-013', 'ST-W-014', 'ST-W-015', 'ST-W-016', 'ST-W-018', 'ST-W-020']);
+  // Plan 030 WR2 (named edit; was the eleven without ST-W-006): + ST-W-006, the two-run wind reader (facts/wind.ts).
+  assert.deepEqual(sorted(table['wildfire-model'].computable), ['ST-W-001', 'ST-W-003', 'ST-W-006', 'ST-W-008', 'ST-W-011', 'ST-W-012', 'ST-W-013', 'ST-W-014', 'ST-W-015', 'ST-W-016', 'ST-W-018', 'ST-W-020']);
   assert.equal(statusOf(table, 'evolution-readiness', 'ST-E-024'), 'approximate');
   assert.equal(statusOf(table, 'wildfire-model', 'ST-W-011'), 'computable');
   assert.equal(statusOf(table, 'wildfire-model', 'ST-W-039'), 'none');

@@ -15,6 +15,7 @@ import {
   wildfireClaimsIntroReader,
   wildfireRunView,
 } from "./claims";
+import { WILDFIRE_WIND_READER_IDS } from "./wind";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../..");
 const json = (f: string) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
@@ -276,7 +277,8 @@ describe("plan 030 WR: the readers agree with reader-status.json, G1 and G3", ()
   const g1 = new Map<string, unknown>(json("docs/pedagogy/store/authored/claims-wildfire.json").claims.map((c: { id: string; trueInModel: unknown }) => [c.id, c.trueInModel]));
   const g3 = new Map<string, { seeCounterpart?: string }>(json("docs/pedagogy/store/authored/reveal-wildfire.json").entries.map((e: { id: string }) => [e.id, e]));
   it("reader-status.json lists exactly the statements a rule reads, as computable", () => {
-    expect([...status.computable].sort()).toEqual([...WILDFIRE_CLAIM_READER_IDS].sort());
+    // Plan 030 WR2 (named edit; was WILDFIRE_CLAIM_READER_IDS alone): plus the two-run wind reader's ST-W-006 (./wind.ts).
+    expect([...status.computable].sort()).toEqual([...WILDFIRE_CLAIM_READER_IDS, ...WILDFIRE_WIND_READER_IDS].sort());
     expect(status.approximate).toEqual([]);
   });
   it("each rule's truth is G1's and its reveal is the G3 entry the statement points to", () => {
