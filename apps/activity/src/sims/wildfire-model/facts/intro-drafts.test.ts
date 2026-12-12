@@ -107,9 +107,13 @@ describe("plan 030 WR2: speeds-up (ST-WI-002 true, ST-WI-004 false)", () => {
   it("no later hour above the first in every zone: ST-WI-002 discounted, ST-WI-004 not settled", () => {
     expect(su(run({ out: outcome(zone(0, 1, [0.3, 0.3, 0.1]), zone(1, 1, [0.2, 0.1])) }))).toEqual(["ST-WI-002:discounts"]);
   });
+  it("a line that never rises above its first hour (flat) is not 'faster': ST-WI-002 discounted", () => {
+    expect(su(run({ out: outcome(zone(0, 1, [0.2, 0.2]), zone(1, 1, [0.2, 0.2, 0.1])) }))).toEqual(["ST-WI-002:discounts"]);
+  });
   it("the zones disagree, or a line has one hour: nothing", () => {
     expect(su(run({ out: outcome(zone(0, 1, [0.3, 0.1]), zone(1, 1, [0.1, 0.3])) }))).toEqual([]);
     expect(su(run({ out: outcome(zone(0, 1, [0.3]), zone(1, 1, [0.1, 0.3])) }))).toEqual([]);
+    expect(su(run({ out: outcome(zone(0, 1, [0.3]), zone(1, 1, [0.2])) }))).toEqual([]);
   });
 });
 
