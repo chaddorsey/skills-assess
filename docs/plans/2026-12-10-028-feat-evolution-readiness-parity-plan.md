@@ -554,3 +554,28 @@ The owner, in chat: "Do the Lab statements and the wildfire claim readers".
 - **Round 8** is open: page https://claude.ai/artifact/MYPBXfBKGmVskT43C3j9Zw (slug
   `a6587ffa-df2d-4111-aba5-2a9d6a424f26`, collection `answers`), sources in
   `docs/pedagogy/review/intro-round-8-2026-12-11/`; 5 `LB-*` rows, 12 `WR-W-*` rows, `R8-ft2`.
+
+## 19. Round-8 answers applied (2026-12-11, night); round 9 open
+
+The owner answered all 18 round-8 rows (`docs/pedagogy/review/answers-2026-12-11-intro-round-8/responses.json`, commit
+`7fc77561`). Three differ from the recommendation: `LB-budget` = exempt, `WR-W-IW-1` = drop, `WR-W-adapt-write` = fund.
+
+- **Plan 030 unit LB2** (`docs/completion/030-LB2.md`; merge `b15a5921`): the Lab's adapt point comes at a run's end
+  (Reset or a Starting Water Level change), `intro=1` is in the Lab's defaults profile (the owner's `LB-default`),
+  and the point is outside the Lab's visit budget. Checked on the merged tree: tsc clean ×5; vitest activity 441 files,
+  5944 passed; `test:scripts` 495; pedagogy-check 33.
+- **Plan 030 unit WR2** (`docs/completion/030-WR2.md`; merge `044c113d`, the plan-030 file's appended sections all
+  kept): six intro-only a2p3 statements ST-WI-001…006 drafted in `docs/pedagogy/store/authored/intro-drafts.json`
+  (PROPOSED; no generator reads the file; unseen by students), with readers and 33 real recorded a2p3 runs; rows
+  IW-1…3 withdrawn; the intro check's wildfire rules (page-target, zone count, IT13 table) with flood's and evo's
+  results byte-identical before and after; the two-run wind reader for ST-W-006 (`facts/wind.ts`, wired nowhere);
+  `ft2-triads`' wildfire test fixed (test only). Checked on the merged tree: tsc clean ×5; vitest activity 444 files,
+  5983 passed; `test:scripts` 501; pedagogy-check 33. Pins and browser batches were the units', on their branches;
+  a merged-tree browser run is queue label `mainlb2` (g9-dispute-button, lb1-lab-arc, lab-switches, defaults-on).
+- **Round 9** is open: page https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT (slug
+  `7238f7f8-7efc-495a-bc79-38c3dd98d0ae`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-9-2026-12-11/`; rows `WR2-D1`…`D6` (the drafted wordings), `WR2-rows`,
+  `WR2-a2p4`, `WR2-001-hold`, `WR2-wind-speeds`, `LB2-author-budget`.
+- Not started: moving approved drafts into `intro-triads.json`; wildfire's intro port and wiring; wildfire's claim
+  cards / "Test this" / pointable box (the owner's `C-wildfire-pieces`: after the readers); ST-F-010 is posed by no
+  Lab rule.
