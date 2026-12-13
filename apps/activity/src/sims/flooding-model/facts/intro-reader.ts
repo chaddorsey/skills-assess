@@ -89,6 +89,10 @@ export function introStatementShown(s: Pick<IntroStatementRow, "reader" | "hold"
       for (let h = until + 1; h < area.length; h++) if (flooded(area[h])) return true;
       return false;
     }
+    // Plan 030 WP: wildfire's kinds (contracts IntroStatementReader) are not read over a flood series; only a row naming
+    // the statement brings it here, and no flood row names a wildfire statement.
+    default:
+      return false;
   }
 }
 

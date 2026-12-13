@@ -1363,3 +1363,49 @@ note, `docs/completion/030-WR2.md`, records what was built and measured; its ope
   burned 6,000 acres or more); held to 5 minutes. Test only.
 - **Nothing a wildfire student sees changed:** no wildfire intro row is posed (none exists outside the drafts file), no
   profile change, no wiring of any new reader.
+
+<!-- The section below was appended 2026-12-12 (plan 030 WP). -->
+
+## Unit WP: the owner's round-9 answers, and wildfire's intro sequence (2026-12-12)
+
+Source: the owner's round-9 answers, `docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json` (review page
+https://claude.ai/artifact/F75APAHyGYFWUzG6V8scdT, written 2026-12-12T23:28Z to 23:32Z; its `orchestratorReading`
+recorded there), the rows as the owner saw them in `docs/pedagogy/review/intro-round-9-2026-12-11/extra-sections.json`.
+Unit WP's note, `docs/completion/030-WP.md`, records what was built and measured; its open rows are in
+`docs/completion/030-WP-rows.json` (none approved). Where the note and this section differ, this section wins. This
+section supersedes WR2's "Nothing a wildfire student sees changed" for pages loaded with `intro=1`.
+
+| Row | Answer | Its label, verbatim | Done in WP |
+|---|---|---|---|
+| `WR2-D2`..`WR2-D6` | `approve` | "approve: as written" | ST-WI-002..006 entered in `intro-triads.json` (intro-only, approval records citing the responses file), the ST-FI route; the learning-point links stay unconfirmed (row `WP-LP`) |
+| `WR2-D1` | `drop` | "drop: not a wildfire statement" | ST-WI-001 removed; its id retired (`intro-drafts.json` `dropped`); its reader rule removed |
+| `WR2-rows` | `other`, note "IW-6" | "other: say which" | IW-6 (ST-W-001 / ST-WI-005 / ST-WI-006) APPROVED; IW-4, IW-7 WITHDRAWN (they hold ST-WI-001); IW-5 left a PROPOSED draft (row `WP-IW-5`) |
+| `WR2-a2p4` | `a2p3-only` | "a2p3 only: wildfire's intro rows are posed on a2p3" | row field `onlyPages` (checked by IT14); IW-6 generated with `pages: ["a2p3"]` |
+| `WR2-001-hold` | `as-built` | "as built: a2p3's settings only" | moot (ST-WI-001 dropped) |
+| `WR2-wind-speeds` | `any-two` | "any two: any two different speeds, the faster one should burn more" | `facts/wind.ts` reads any two different known speeds (two windy runs: one direction, row `WP-wind-direction`); 8 real a2p4 runs at 10 and 30 mph recorded, all 16 pairs support ST-W-006; wired nowhere |
+| `LB2-author-budget` | `keep` | "keep: the write-your-own point stays inside the Lab's visit budget (as built)" | recorded only |
+
+**Wildfire's intro sequence, built behind `intro=1` only** (not in wildfire's defaults profile; row `WP-default`): on
+a2p3 the wordless runs point at Start, the wordless save point at "Save this run" (for a run that supports ST-W-001, a
+true sign of IW-6; the fallback after run 4), then IW-6 chosen by the saved run, through the SAME raiser
+(`engine/external/intro-situations.ts`), presenter (`features/intro-sequence.ts`) and rules
+(`evidence/intro-sequence.ts`) as flood's and Evolution Readiness's, mounted on the engine's page (B3.4: no situations
+scheduler on wildfire) by `features/engine.ts mountEngineIntro` with a pure schedule `engine/external/engine-intro.ts`,
+and the port `sims/intro-ports.ts` (`sims/wildfire-model/facts/intro-reader.ts`, Start `start-button`). It takes turns
+with the engine: an intro point waits while an engine episode or question is open (and 2 s after an episode ends; not
+the engine's 20 s quiet interval, measured to starve the runs point), and holds the engine for its 10 s; the engine's
+statement row is held while the sequence is live or its signs are up, and an intro posing is not the visit's one
+posing (BR3-budget = follow). The intro family stands left of the graph panel on a2p3 (R5-covered = fix, as on evo).
+With intro off wildfire is as on main (jsdom equality of actions and posings; the browser case without `intro=1`; the
+replay and flood H2 pins).
+
+**Not built (the owner's `C-wildfire-pieces` = commission-later):** the adapt point on a2p4 and the write point on a2p5;
+a scoped proposal is in `docs/completion/030-WP.md`.
+
+**Rejected in WP, and why** (so they are not re-proposed without new measurement): (1) the intro point waiting for the
+engine's own 20 s quiet interval: measured in the browser (attempts it030wp5 to it030wp7) to keep run 1's runs point
+waiting past 90 s, until the next Start drops it; (2) mounting a situations scheduler on wildfire for the intro rows (B3.4
+rejected "one generic situations row for every family", wildfire having no scheduler in its profile; beside the engine
+it would be a second chooser of Hazbot's moves); (3) withdrawing IW-5 without the owner's word (the answer named IW-6
+and did not drop IW-5); (4) the intro family's default placement on a2p3: measured, the rabbit's sign stood over the open
+graph panel (ST-W-001's evidence).

@@ -5,6 +5,7 @@
 // Data only (tables from contracts, and from this folder: unit R2's resource table): everything under sims/ may import this file, so it imports nothing from features/, realisers/,
 // actions/dispatcher or the stage (actions/import-graph.test.ts, "nothing under sims/ realises an action").
 import {
+  INTRO_TRIADS,
   WILDFIRE_AFFORDANCES,
   WILDFIRE_CLAIM_AFFORDANCES,
   WILDFIRE_CLAIM_MAP,
@@ -101,4 +102,9 @@ export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   // sheet docs/pedagogy/review/situations-wildfire.md). Read only by features/engine.ts mountSituations behind
   // situations=1 with engine=causal and claims=1; its rows pose approved statements through the engine's card only.
   situations: WILDFIRE_SITUATIONS,
+  // K18 (plan 030 WP, docs/completion/030-WP.md; the owner's round-9 answers WR2-rows, note "IW-6", and WR2-a2p4 =
+  // a2p3-only): wildfire's intro triads, generated from docs/pedagogy/store/authored/intro-triads.json: IW-6
+  // (ST-W-001 / ST-WI-005 / ST-WI-006), APPROVED, offered on a2p3 only. Read only with intro=1, which is NOT in wildfire's
+  // defaults profile (defaults.ts; row WP-default asks the owner): without it nothing reads this member.
+  introTriads: INTRO_TRIADS.filter((r) => r.curriculum === WILDFIRE_CURRICULUM_ID),
 };

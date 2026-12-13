@@ -27,10 +27,13 @@ describe("plan 030 U1: K18 introTriads, a curriculum member", () => {
   it("is absent on every curriculum but flood's, whose member is present and holds round 4's IF-5 to IF-8 (APPROVED)", () => {
     const present = CURRICULA.filter((c) => curriculumParts(c)!.introTriads !== null).map((c) => c.id);
     // Plan 030 EP (named edit; was ["geo-flood-678"]): Evolution Readiness holds IE-1 to IE-3, CANDIDATE.
-    expect(present).toEqual(["geo-flood-678", "evolution-readiness-000"]);
+    // Plan 030 WP (named edit; was without wildfire): wildfire holds IW-6 (APPROVED, a2p3 only).
+    expect(present).toEqual(["wildfire-830", "geo-flood-678", "evolution-readiness-000"]);
     const flood = CURRICULA.find((c) => c.id === "geo-flood-678")!;
     expect(flood.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "APPROVED", ["a1p7"]], ["IF-6", "APPROVED", ["a1p7"]], ["IF-7", "APPROVED", ["a1p7"]], ["IF-8", "APPROVED", ["a2p1"]]]);
-    expect(INTRO_TRIADS.map((r) => r.id)).toEqual(["IF-5", "IF-6", "IF-7", "IF-8", "IE-1", "IE-2", "IE-3"]);
+    expect(INTRO_TRIADS.map((r) => r.id)).toEqual(["IF-5", "IF-6", "IF-7", "IF-8", "IE-1", "IE-2", "IE-3", "IW-6"]);
+    const wildfire = CURRICULA.find((c) => c.id === "wildfire-830")!;
+    expect(wildfire.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IW-6", "APPROVED", ["a2p3"]]]);
   });
 
   it("every simulation's curriculum lists it as absent but flood's", () => {
@@ -38,7 +41,8 @@ describe("plan 030 U1: K18 introTriads, a curriculum member", () => {
       .filter((a) => a.curriculum !== undefined)
       .map((a) => [a.key, curriculumParts(a.curriculum, a)!.introTriads === null ? "curriculum.introTriads" : "present"]);
     expect(Object.fromEntries(absent)).toEqual({
-      "wildfire-model": "curriculum.introTriads",
+      // Plan 030 WP (named edit; was "curriculum.introTriads").
+      "wildfire-model": "present",
       "flooding-model": "present",
       "connected-bio-spaces": "curriculum.introTriads",
       lab: "curriculum.introTriads",

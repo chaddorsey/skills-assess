@@ -1,5 +1,7 @@
 // Plan 030, unit WR2 (docs/completion/030-WR2.md): REAL wildfire runs for the drafted intro-only statements of a2p3
-// (src/sims/wildfire-model/facts/intro-drafts.ts, drafts ST-WI-001..006, none approved) and the two-run wind reader of
+// (src/sims/wildfire-model/facts/intro-drafts.ts, drafts ST-WI-001..006, none approved; plan 030 WP: now
+// intro-statements.ts, ST-WI-002..006 approved, ST-WI-001 dropped; the file's name is kept so its attempts stay
+// comparable) and the two-run wind reader of
 // a2p4 (src/sims/wildfire-model/facts/wind.ts, ST-W-006). Each run is made in the browser as a student makes it, through
 // the simulation's own controls (Setup, its sliders, Spark, the speed slider, Start, Restart); nothing of ours presses
 // anything in the model, and the page is wildfire's ordinary page with its defaults profile. Nothing here changes what
@@ -15,13 +17,18 @@
 // run after BUDGET_MS of the test). Which way each run came out is the model's, not asserted here; the committed
 // recordings' readings are pinned by src/sims/wildfire-model/facts/intro-drafts-recorded.test.ts. With
 // HAZBOT_WR2_WRITE=1 (and only then) each walk's record is written to fixtures/wildfire-model/wr2-<walk>.json.
+// Plan 030 WP (the owner's round-9 WR2-wind-speeds = any-two): one more walk,
+//   WP-f   a2p4: a spark in the middle of each zone; runs at 10 mph and at 30 mph by turns (two windy speeds, one
+//          direction), repeated; written to fixtures/wildfire-model/wp-a2p4-wind-10-30.json with HAZBOT_WP_WRITE=1
+//          only (its own flag, so the WR2 recordings are not rewritten), read by
+//          src/sims/wildfire-model/facts/intro-statements-recorded.test.ts.
 // Every test is held to 5 minutes; every wait is bounded. The speed slider is set to 2x.
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
 import { clickAsStudent } from "../../../tools/e2e/pointer";
 import { wildfireRunView } from "../src/sims/wildfire-model/facts/claims";
-import { deriveWildfireIntroDraftReadings } from "../src/sims/wildfire-model/facts/intro-drafts";
+import { deriveWildfireIntroReadings } from "../src/sims/wildfire-model/facts/intro-statements";
 import { deriveWildfireWindReadings } from "../src/sims/wildfire-model/facts/wind";
 
 const SIM = '[data-testid="sim-frame"]';
@@ -32,6 +39,7 @@ const RUN_MS = 120_000;
 const BANDS = [3, 8, 15];
 const FIXTURES = new URL("../../../fixtures/wildfire-model/", import.meta.url);
 const WRITE = process.env.HAZBOT_WR2_WRITE === "1";
+const WP_WRITE = process.env.HAZBOT_WP_WRITE === "1";
 
 interface Point { x: number; y: number }
 interface CellState { grid: { gridWidth: number; gridHeight: number }; zoneIndex: number[]; elevation: number[]; sparks: Point[] }
@@ -238,8 +246,8 @@ async function finish(page: Page, walk: string, pageId: string, notes: Record<st
     const v = wildfireRunView(entries, s);
     return { startedSeq: s, mph: v?.setup.wind.mph, zones: v?.setup.codes, how: v?.read?.how, hours: v?.read?.outcome.durationHours, burned: v?.read?.outcome.zones.map((z) => [z.burnPercentage, z.maxBurnRate]) };
   });
-  notes.drafts = deriveWildfireIntroDraftReadings(entries).map((r) => `${r.startedSeq} ${r.id}:${r.verdict} (${r.result})`);
-  notes.wind = deriveWildfireWindReadings(entries).map((r) => `${r.calmSeq}+${r.windySeq} ${r.claim}:${r.verdict}`);
+  notes.drafts = deriveWildfireIntroReadings(entries).map((r) => `${r.startedSeq} ${r.id}:${r.verdict} (${r.result})`);
+  notes.wind = deriveWildfireWindReadings(entries).map((r) => `${r.slowerSeq}+${r.fasterSeq} (${r.mph.join("/")} mph) ${r.claim}:${r.verdict}`);
   test.info().annotations.push({ type: "wr2-notes", description: JSON.stringify(notes).slice(0, 8000) });
   console.log(`WR2-${walk} ${JSON.stringify(notes)}`);
   if (WRITE) {
@@ -312,6 +320,35 @@ test("WR2-e: a2p4, a spark in the middle of each zone, runs at 0 mph and 20 mph 
   const entries = await finish(page, "a2p4-wind", "a2p4", notes);
   const starts = entries.filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").map((e) => e.seq);
   expect(starts.map((s) => wildfireRunView(entries, s)!.setup.wind.mph)).toEqual(starts.map((_, i) => (i % 2 === 0 ? 0 : 20)));
+  for (const s of starts) {
+    const v = wildfireRunView(entries, s)!;
+    expect(v.unfair).toEqual([]);
+    expect(v.read?.how).toBe("natural end");
+  }
+});
+
+test("WP-f: a2p4, a spark in the middle of each zone, runs at 10 mph and 30 mph by turns, repeated", async ({ page }) => {
+  test.setTimeout(TEST_MS);
+  const t0 = Date.now();
+  const notes: Record<string, unknown> = {};
+  const sim = await boot(page, "a2p4");
+  await sparksInMiddles(page, sim, notes, "sparks");
+  await setSpeed2x(page, sim);
+  const speed = (i: number) => (i % 2 === 0 ? 10 : 30);
+  notes.count = await repeatRuns(page, sim, t0, async (i) => {
+    const cur = await simFrame(page).evaluate(() => Math.round((window as any).sim.wind.speed / (window as any).sim.config.windScaleFactor));
+    if (cur !== speed(i)) await setWind(page, sim, speed(i));
+    await sparksInMiddles(page, sim, notes, `run${i + 1}`);
+  });
+  const entries = await finish(page, "a2p4-wind-10-30", "a2p4", notes);
+  if (WP_WRITE) {
+    writeFileSync(
+      new URL("wp-a2p4-wind-10-30.json", FIXTURES),
+      JSON.stringify({ about: "Plan 030 WP: the record of e2e/wr2-wildfire-intro-drafts.spec.ts walk WP-f on a2p4 (runs at 10 and 30 mph by turns, a spark in the middle of each zone): real runs made in the browser through the simulation's own controls, repeated with Restart; read by src/sims/wildfire-model/facts/intro-statements-recorded.test.ts. Written only with HAZBOT_WP_WRITE=1.", page: "a2p4", entries }, null, 1) + "\n",
+    );
+  }
+  const starts = entries.filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").map((e) => e.seq);
+  expect(starts.map((s) => wildfireRunView(entries, s)!.setup.wind.mph)).toEqual(starts.map((_, i) => speed(i)));
   for (const s of starts) {
     const v = wildfireRunView(entries, s)!;
     expect(v.unfair).toEqual([]);

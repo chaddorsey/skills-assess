@@ -1,0 +1,139 @@
+{
+ "sections": [
+  {
+   "id": "WP",
+   "title": "Plan 030 WP: wildfire's intro sequence on a2p3 (IW-6), after your round-9 answers",
+   "what": "Built in plan 030 WP (docs/completion/030-WP.md, branch intro-triads) on your round-9 answers: ST-WI-002..006 approved, ST-WI-001 dropped, IW-6 wildfire's intro triad on a2p3 only, the wind reader on any two speeds. Wildfire's intro sequence (the wordless runs point at Start, the wordless save point at 'Save this run', then IW-6 chosen by the saved run) runs ONLY with intro=1 in the address: it is NOT in wildfire's defaults profile. NOTHING here is approved; each row is a choice the build made or could not make.",
+   "rows": [
+    {
+     "id": "WP-default",
+     "text": "Turn wildfire's intro sequence on by default (put intro=1 in wildfire's defaults profile, as flood's and Evolution Readiness's since your round-5 'Merge and leave intro=1 on for testing')?",
+     "context": "Today a wildfire student sees it only with intro=1 in the address; with intro=0 or without intro=1 wildfire behaves as on main (shown in docs/completion/030-WP.md: the same engine moves and posings in the jsdom walk, and the browser case without intro=1). On a2p3 with intro=1 the engine's ordinary statement card waits until the intro triad is answered and its signs leave at the next Start (as on flood). On a2p4 and a2p5 nothing changes (IW-6 is a2p3 only).",
+     "recommend": "on",
+     "choices": [
+      {
+       "id": "on",
+       "label": "on: intro=1 in wildfire's defaults profile; intro=0 turns it off (as flood and Evolution Readiness)"
+      },
+      {
+       "id": "off",
+       "label": "off: keep it reachable with intro=1 only (as built)"
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    },
+    {
+     "id": "WP-IW-5",
+     "text": "IW-5 (ST-W-001 / ST-WI-002 / ST-WI-005) is still a PROPOSED draft row (docs/pedagogy/store/authored/intro-drafts.json). Withdraw it, or keep it as a second wildfire row?",
+     "context": "Your WR2-rows answer named IW-6 only; IW-4 and IW-7 were withdrawn because they held the dropped ST-WI-001. IW-5 was neither approved nor dropped, so it was left a PROPOSED draft, posed nowhere. One intro triad is posed per activity, the first row the saved run settles: every run that settles IW-5 also settles IW-6 (both hold ST-WI-005 and ST-W-001), so as a second row IW-5 would be posed only if ordered first.",
+     "recommend": "withdraw",
+     "choices": [
+      {
+       "id": "withdraw",
+       "label": "withdraw: IW-5 is not a wildfire intro triad"
+      },
+      {
+       "id": "keep-draft",
+       "label": "keep it a draft (as built)"
+      },
+      {
+       "id": "approve-second",
+       "label": "approve it as a second row after IW-6"
+      }
+     ]
+    },
+    {
+     "id": "WP-LP",
+     "text": "Confirm the learning-point links of the approved intro-only statements: ST-WI-002 and ST-WI-004 to LP-W-P2 (graphs: nonlinear relationships), ST-WI-003, ST-WI-005, ST-WI-006 to LP-W-C4 (factors in wildfire progression)?",
+     "context": "WR2 chose these links and flagged each for you; round 9 approved the wordings (WR2-D2..D6) without asking about the links. Each statement's learningPointFlag in intro-triads.json now says 'NOT confirmed'. Nothing a student sees reads the link.",
+     "recommend": "confirm",
+     "choices": [
+      {
+       "id": "confirm",
+       "label": "confirm: as chosen"
+      },
+      {
+       "id": "other",
+       "label": "other: say which"
+      }
+     ]
+    },
+    {
+     "id": "WP-save-true-sign",
+     "text": "On a2p3 at the page's settings (both zones Mild Drought) no run supports a TRUE sign of IW-6 (ST-W-001 needs the zones to differ in drought), so the save point comes only after run 4 (the fallback). Keep that, or let the save point count a run that discounts IW-6's false signs on wildfire?",
+     "context": "Your IT-discount answer (round 2): the save point counts only a true sign a run supports; choosing the triad may use either. IW-6 has one true sign. A student who changes a zone's drought (what a2p3 asks) gets the save point after run 2 (measured in jsdom and in the browser). A student who never changes it gets the runs point after runs 1 to 3 and the save point after run 4; their save then chooses IW-6 by ST-WI-005 and ST-WI-006 (both discounted by any run that burns out).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: true signs only (your IT-discount), the fallback after run 4"
+      },
+      {
+       "id": "any-sign",
+       "label": "any sign: on wildfire a run that discounts a false sign of IW-6 also earns the save point"
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    },
+    {
+     "id": "WP-engine-turns",
+     "text": "How the intro points take turns with wildfire's engine: an intro point waits while the engine is in the middle of something (an episode open, its question card, a tour) and for 2 s after the engine's last episode ends; while an intro point is held (10 s) the engine starts nothing and evaluates again after. OK?",
+     "context": "Flood and Evolution Readiness run the intro rows inside their situations scheduler; wildfire's moves are chosen by its causal engine, so WP added a small schedule beside it (engine/external/engine-intro.ts). Measured in the browser (attempts it030wp5 to it030wp7): when the intro point also waited for the engine's own 20 s quiet interval, the engine's episodes at a run's end (the thinking-box invitation climbing its rungs, then a watch-only episode, each ending restarting that interval) kept run 1's runs point waiting past 90 s, so a student who starts the next run meanwhile never sees it. As built: 2 s after the last episode ends. The engine is delayed at most by one held point (10 s). A student who starts the next run before a point comes loses it for that run (as on flood).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: the intro point once no engine episode is open (2 s after one ends)"
+      },
+      {
+       "id": "engine-quiet",
+       "label": "engine-quiet: the intro point also waits for the engine's 20 s quiet interval (it may then not come at all before the next run)"
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    },
+    {
+     "id": "WP-visit-card",
+     "text": "Wildfire's engine poses one statement per page visit. WP does not count the intro triad's posing as that one (your BR3-budget = follow: an ordinary card may follow the intro triad in the same visit), so on a2p3 an ordinary card can come after the intro triad's signs leave. OK?",
+     "context": "Measured in jsdom: after the answer and the next Start the engine's statement row posed its ordinary card at its own time (engine/facts/statements.ts: a posing whose support is an intro row's is not the visit's posing; it still counts as posed). Without intro=1 no such support exists, so nothing changes.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: the ordinary card may follow in the same visit"
+      },
+      {
+       "id": "one",
+       "label": "one: the intro triad is a2p3's one posing for that visit"
+      }
+     ]
+    },
+    {
+     "id": "WP-wind-direction",
+     "text": "The wind reader now reads any two speeds (your WR2-wind-speeds = any-two). When BOTH runs have wind, WP also requires the same wind direction (the reveal holds the direction); when one run is calm the direction is not compared. OK?",
+     "context": "Under WR2's rule one run was always calm, so the direction never mattered. With two windy runs (for example 10 and 30 mph) a different direction sends the fires to different places, which the reveal's hold excludes. Real runs: 8 a2p4 runs at 10 and 30 mph by turns, one direction: all 16 pairs supported ST-W-006 (fixtures/wildfire-model/wp-a2p4-wind-10-30.json). Still wired nowhere.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: the same direction when both runs have wind"
+      },
+      {
+       "id": "any-direction",
+       "label": "any direction"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

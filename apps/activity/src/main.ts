@@ -52,7 +52,7 @@ import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { withPageTargets } from "./features/page-anchors";
 // Plan 030, unit U7: the intro switch (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off).
-import { introOn, introScopePages } from "./evidence/intro-sequence";
+import { introOn, introRowsOn, introScopePages } from "./evidence/intro-sequence";
 import { introScopeListOf } from "./curricula/index";
 import { mountOpenView, openStatementsOn } from "./features/open-statements";
 // Plan 021, unit OX4.
@@ -472,7 +472,12 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     // (`introFamilySlots`, Evolution Readiness's); otherwise null (slotsOver, as before).
     const introPlace = (adapter.layout as { readonly introFamilySlots?: { readonly left: number; readonly right: number; readonly hand?: "R" | "L" } }).introFamilySlots;
     const scopeList = adapter.curriculum ? introScopeListOf(adapter.curriculum) : undefined;
-    const familyPlace = introOn(search) && introPlace !== undefined && scopeList !== undefined && introScopePages(scopeList).includes(page.id) ? introPlace : null;
+    // Plan 030 WP (named edit; was: on every page of the intro scope): only on a page of the intro scope where an intro
+    // row is offered (introRowsOn), so on wildfire's a2p4 (in the scope, IW-6 offered on a2p3 only: the owner's
+    // WR2-a2p4) the family stands where it always has. Evolution Readiness unchanged: its rows are offered on both a1p3
+    // and a1p4.
+    const offeredHere = scopeList !== undefined && introRowsOn(adapter.curriculum?.introTriads ?? [], page.id, scopeList, adapter.curriculum?.questions?.pages).length > 0;
+    const familyPlace = introOn(search) && introPlace !== undefined && scopeList !== undefined && introScopePages(scopeList).includes(page.id) && offeredHere ? introPlace : null;
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam, (request) => actions.dispatcher.dispatch(request), familyPlace)));
   }
   // The inspector (docs/completion/inspector.md), only when the URL carries

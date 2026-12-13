@@ -129,7 +129,9 @@ describe("plan 030 R4 Part 2: the intro-only statements' readers (one run's seri
 describe("plan 030 R4 Part 2: the intro-only statements are in no ordinary table (the scope)", () => {
   const ids = INTRO_STATEMENTS.map((s) => s.id);
   it("five, the owner's approved wordings exactly", () => {
-    expect(INTRO_STATEMENTS.map((s) => [s.id, s.words])).toEqual([
+    // Plan 030 WP (named edit; was the whole table): flood's rows; wildfire's ST-WI-002..006 follow (pinned by
+    // sims/wildfire-model/facts/intro-statements.test.ts and scripts/pedagogy-intro-triads-wp.test.mjs).
+    expect(INTRO_STATEMENTS.filter((s) => s.curriculum === "geo-flood-678").map((s) => [s.id, s.words])).toEqual([
       ["ST-FI-001", "Even in a big storm, most of the land on the map stays dry."],
       ["ST-FI-002", "In this storm, the water covers only a small part of the map."],
       ["ST-FI-003", "The flood grows to its biggest size, then gets smaller."],
@@ -155,7 +157,9 @@ describe("plan 030 R4 Part 2: the intro-only statements are in no ordinary table
       .filter((f) => /\bINTRO_STATEMENTS\b/.test(readFileSync(f, "utf8")))
       .map((f) => path.relative(src, f))
       .sort();
-    expect(users).toEqual(["features/flood-statement.ts", "sims/flooding-model/facts/intro-reader.ts"]);
+    // Plan 030 WP (named edit; was flood's two only): wildfire's card and intro poser (features/statement.ts
+    // introOnlyRowsOf, read only with intro=1) and its intro-only statements' readers.
+    expect(users).toEqual(["features/flood-statement.ts", "features/statement.ts", "sims/flooding-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
   });
 });
 

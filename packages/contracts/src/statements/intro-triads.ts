@@ -53,10 +53,16 @@ export interface IntroHold {
 // "floods-after-rain-start" (at most 1 acre up to the rain's start hour plus delayHours, flooded later),
 // "peak-below-fraction" (past a flooded peak, and the highest area below fraction x mapAcres). `hold`: the run's
 // settings the reader requires (claims-map spelling).
+// Plan 030 WP (the owner's round-9 WR2-D2..D6 = approve): wildfire's intro-only statements (curriculum wildfire-830)
+// are read by wildfire's three kinds over ONE run's logged outcome (apps/activity/src/sims/wildfire-model/facts/
+// intro-statements.ts): "most-unburned", "speeds-up", "burns-out". Flood's reader reads flood's rows only.
 export type IntroStatementReader =
   | { readonly kind: "past-the-peak" }
   | { readonly kind: "floods-after-rain-start"; readonly delayHours: number }
-  | { readonly kind: "peak-below-fraction"; readonly fraction: number; readonly mapAcres: number };
+  | { readonly kind: "peak-below-fraction"; readonly fraction: number; readonly mapAcres: number }
+  | { readonly kind: "most-unburned" }
+  | { readonly kind: "speeds-up" }
+  | { readonly kind: "burns-out" };
 
 export interface IntroStatementRow {
   readonly id: string;
@@ -75,6 +81,7 @@ export const INTRO_TRIADS: readonly IntroTriadRow[] = [
   { id: "IE-1", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-001", "ST-E-002", "ST-E-004"], status: "APPROVED", pages: ["a1p3"], truths: [true, true, false], introHolds: {} },
   { id: "IE-2", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-005", "ST-E-006", "ST-E-007"], status: "APPROVED", pages: ["a1p4"], truths: [true, true, false], introHolds: {} },
   { id: "IE-3", curriculum: "evolution-readiness-000", activity: "a1", signs: ["ST-E-001", "ST-E-005", "ST-E-008"], status: "APPROVED", pages: ["a1p4"], truths: [true, true, false], introHolds: {} },
+  { id: "IW-6", curriculum: "wildfire-830", activity: "a2", signs: ["ST-W-001", "ST-WI-005", "ST-WI-006"], status: "APPROVED", pages: ["a2p3"], truths: [true, false, false], introHolds: {} },
 ];
 
 export const INTRO_STATEMENTS: readonly IntroStatementRow[] = [
@@ -83,4 +90,9 @@ export const INTRO_STATEMENTS: readonly IntroStatementRow[] = [
   { id: "ST-FI-003", curriculum: "geo-flood-678", words: "The flood grows to its biggest size, then gets smaller.", trueInModel: true, reader: { "kind": "past-the-peak" }, hold: [] },
   { id: "ST-FI-004", curriculum: "geo-flood-678", words: "In this storm, the flooded area goes up and then comes back down.", trueInModel: true, reader: { "kind": "past-the-peak" }, hold: [] },
   { id: "ST-FI-005", curriculum: "geo-flood-678", words: "It has to rain for a while before the land starts to flood.", trueInModel: true, reader: { "kind": "floods-after-rain-start", "delayHours": 12 }, hold: [] },
+  { id: "ST-WI-002", curriculum: "wildfire-830", words: "At first the fire spreads slowly, and then it spreads faster.", trueInModel: true, reader: { "kind": "speeds-up" }, hold: [] },
+  { id: "ST-WI-003", curriculum: "wildfire-830", words: "The fire stops spreading by itself, even though nobody puts it out.", trueInModel: true, reader: { "kind": "burns-out" }, hold: [] },
+  { id: "ST-WI-004", curriculum: "wildfire-830", words: "A fire spreads at the same speed from start to finish.", trueInModel: false, reader: { "kind": "speeds-up" }, hold: [] },
+  { id: "ST-WI-005", curriculum: "wildfire-830", words: "A fire keeps spreading until all the land in its zone has burned.", trueInModel: false, reader: { "kind": "most-unburned" }, hold: [] },
+  { id: "ST-WI-006", curriculum: "wildfire-830", words: "A fire never stops on its own; people have to put it out.", trueInModel: false, reader: { "kind": "burns-out" }, hold: [] },
 ];

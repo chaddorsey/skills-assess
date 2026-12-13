@@ -73,7 +73,8 @@ test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and
   // Plan 030, "Owner's answers on round 4" (named edit; was IF-5 to IF-8 PROPOSED): the four are APPROVED.
   assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'WITHDRAWN'], ['IF-5', 'APPROVED'], ['IF-6', 'APPROVED'], ['IF-7', 'APPROVED'], ['IF-8', 'APPROVED']]);
   // Plan 030 EP (named edit; was the four flood ids only): flood's live rows, then Evolution Readiness's three candidates.
-  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8', 'IE-1', 'IE-2', 'IE-3']);
+  // Plan 030 WP (named edit; was without IW-6): then wildfire's approved IW-6 (the owner's round-9 WR2-rows, note "IW-6").
+  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8', 'IE-1', 'IE-2', 'IE-3', 'IW-6']);
 });
 
 test('U3: IF-2 on a1, as B5 placed it, fails IT5 (ST-F-033 is offered only in part on a1p7)', () => {
@@ -246,7 +247,8 @@ test('round 4, IT16: the intro-only statements pass, and each guard bites (scope
 });
 
 test('round 4, IT16: the generated table holds the five approved wordings exactly (Q2-M1, M2, G1, G2, G3), with their readers', () => {
-  assert.deepEqual(introStatementRows(authored4()).map((s) => [s.id, s.words, s.reader.kind]), [
+  // Plan 030 WP (named edit; was the whole table): flood's rows (wildfire's ST-WI-002..006 follow them; the WP test pins those).
+  assert.deepEqual(introStatementRows(authored4()).filter((s) => s.curriculum === 'geo-flood-678').map((s) => [s.id, s.words, s.reader.kind]), [
     ['ST-FI-001', 'Even in a big storm, most of the land on the map stays dry.', 'peak-below-fraction'],
     ['ST-FI-002', 'In this storm, the water covers only a small part of the map.', 'peak-below-fraction'],
     ['ST-FI-003', 'The flood grows to its biggest size, then gets smaller.', 'past-the-peak'],

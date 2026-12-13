@@ -20,6 +20,9 @@ export interface WildfireLayout extends SimLayout {
   // `barControls`, because merging would move Hazbot's feet on any page where
   // those two stand taller (not measured; see docs/completion/S6.md).
   readonly barTopControls: readonly string[];
+  // Plan 030 WP: where the intro triad's family stands (main.ts, features/family.ts slotsBetween), as Evolution
+  // Readiness's `introFamilySlots`.
+  readonly introFamilySlots: { readonly left: number; readonly right: number; readonly hand: "R" | "L" };
 }
 
 export const wildfireLayout: WildfireLayout = {
@@ -38,6 +41,13 @@ export const wildfireLayout: WildfireLayout = {
   // The graph panel slides in from the right by its own width, and its tab
   // moves with it (upstream right-panel.scss).
   panel: { slides: true, panelAnchor: "right-panel", tabAnchor: "right-panel-tab" },
+  // Plan 030 WP (the owner's round-5 R5-covered = fix, "Yes: place the signs clear of the model's controls", applied on
+  // wildfire as on Evolution Readiness): with intro=1, on a2p3 (the page that offers IW-6), the family stands between
+  // these fractions of the simulation's width, each sign in its right hand (on screen left of its body), so the three
+  // boards stand over the land, left of the graph panel (which slides in over the right third: measured in attempt
+  // it030wp4, the rabbit's board at x 1010-1197 stood over the open graph, ST-W-001's evidence, and a control under it)
+  // and above the bottom bar. Every other page, and intro off, keep slotsOver as before.
+  introFamilySlots: { left: 0.16, right: 0.61, hand: "R" },
 };
 
 // The surface capabilities wildfire has (K7: a member present is a capability

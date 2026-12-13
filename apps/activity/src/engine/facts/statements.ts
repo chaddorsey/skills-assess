@@ -42,7 +42,17 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
   const posedHere = new Set<number>();
   const standingWonder = new Map<number, number | null>();
   let framedThisVisitSeq: number | null = null;
+  // Plan 030 WP (the owner's BR3-budget = follow, "Yes: intro moves do not count against the limit": after the intro
+  // triad is answered an ordinary statement card may follow in the same visit): a posing whose support is an intro
+  // row's (`decisionKey` "intro:<row>:...", features/intro-sequence.ts) is not the visit's one posing. It still counts as
+  // posed (`posed`: B3.3's hand-off, the intro triad's statements count as posed). Only intro=1 writes such a support,
+  // so without it nothing here changes.
+  const introSupports = new Set<number>();
   for (const e of entries) {
+    if (e.kind === "support" && typeof e.decisionKey === "string" && e.decisionKey.startsWith("intro:")) {
+      introSupports.add(e.seq);
+      continue;
+    }
     if (e.kind === "student-event") {
       // Runs are tracked per page, as each page's facts track them.
       const key = e.rung ?? "";
@@ -61,7 +71,7 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
       framedThisVisitSeq = null;
     } else if (e.kind === "statement" && e.response === null) {
       if (!posed.includes(e.statementId)) posed.push(e.statementId);
-      if (e.rung === page && posedThisVisitSeq === null) posedThisVisitSeq = e.seq;
+      if (e.rung === page && posedThisVisitSeq === null && !introSupports.has(e.supportSeq ?? -1)) posedThisVisitSeq = e.seq;
       if (e.rung === page) posedHere.add(e.seq);
     } else if (e.kind === "statement" && posedHere.has(e.posedSeq)) {
       // Plan 012, unit G15: an opinion answer is neither a Wonder nor an agree
