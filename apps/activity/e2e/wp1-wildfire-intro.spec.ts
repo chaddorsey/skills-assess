@@ -147,16 +147,9 @@ async function droughtZone2(page: Page, sim: FrameLocator, drought: string): Pro
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready?.(), undefined, { timeout: STEP_MS });
   await expect.poll(async () => !!(await cellState(page))?.grid, { timeout: STEP_MS }).toBe(true);
 }
-// The speed slider by keyboard (its own input; the arrow keys, as a student may): with the defaults profile the page's
-// notebook column and claim dock stand beside the model, and a click at the mark was taken by neither (attempt it030wp1:
-// the label stayed "1x"), so the keys are used. Bounded: at most 6 presses.
-async function setSpeed2x(page: Page, sim: FrameLocator): Promise<void> {
-  const label = () => simFrame(page).evaluate(() => (window as any).sim.speedLabel as string);
-  const input = sim.locator('[data-testid="speed-control"] input[type="range"]').first();
-  await input.focus({ timeout: STEP_MS });
-  for (let i = 0; i < 6 && (await label()) !== "2x"; i++) await input.press("ArrowRight", { timeout: STEP_MS });
-  await expect.poll(label, { timeout: 10_000 }).toBe("2x");
-}
+// The speed is left at 1x: with the defaults profile neither a click at the speed slider's 2x mark nor its arrow keys
+// changed the model's speed label (attempts it030wp1 and it030wp2, "1x" after 10 s each); a run at 1x ends by itself in
+// well under RUN_MS.
 // The student opens the simulation's graph (its own tab), so wildfire's engine row 4 ("graph never opened") is not the
 // run's end (as e2e/ft2-triads.spec.ts does since plan 030 WR2).
 async function openGraph(page: Page, sim: FrameLocator): Promise<void> {
@@ -167,7 +160,6 @@ async function openGraph(page: Page, sim: FrameLocator): Promise<void> {
 }
 // Start, and wait (bounded) for the run to end by itself. Returns the run's start seq.
 async function runToEnd(page: Page, sim: FrameLocator): Promise<number> {
-  const before = (await events(page, "SimulationEnded")).length;
   if ((await events(page, "SimulationStarted")).length > 0) {
     const r = (await events(page, "SimulationRestarted")).length;
     await sim.locator('[data-testid="restart-button"]').click({ timeout: STEP_MS });
@@ -175,6 +167,9 @@ async function runToEnd(page: Page, sim: FrameLocator): Promise<number> {
     await expect.poll(async () => (await sparkModel(page)).started, { timeout: STEP_MS }).toBe(false);
   }
   await sparksInMiddles(page, sim);
+  // Counted after the Restart (a Restart after an ended run logs its own SimulationEnded, reason "SimulationRestarted":
+  // attempt it030wp3).
+  const before = (await events(page, "SimulationEnded")).length;
   await sim.locator('[data-testid="start-button"]').click({ timeout: STEP_MS });
   await page.mouse.move(5, 5);
   await expect.poll(async () => (await events(page, "SimulationEnded")).length, { timeout: RUN_MS, intervals: [1000] }).toBeGreaterThan(before);
@@ -212,20 +207,21 @@ async function measureSigns(page: Page, name: string): Promise<{ layouts: any[];
   await page.waitForTimeout(2500);
   const layouts = (await page.evaluate(() => (window as any).__hazbot.family.signLayouts())) as any[];
   const boards = ((await page.evaluate(() => (window as any).__hazbot.family.boards())) as (Box | null)[]).filter((b): b is Box => b !== null);
-  const ids: string[] = await simFrame(page).evaluate(() =>
-    [...document.querySelectorAll("[data-testid]")]
-      .filter((e) => {
+  // Every visible control of the model's frame (a button, an input, a select, a link, an element with a button, slider,
+  // tab or checkbox role), with or without a data-testid, in page coordinates (the frame's box plus the element's box).
+  // Attempt it030wp4 counted only test-id'd controls and missed one under the rabbit's board on the open graph panel.
+  const frameBox = (await page.locator(SIM).boundingBox())!;
+  const raw = (await simFrame(page).evaluate(() =>
+    [...document.querySelectorAll("button, input, select, a[href], [role=button], [role=slider], [role=tab], [role=checkbox]")]
+      .map((e) => {
         const r = (e as HTMLElement).getBoundingClientRect();
-        const control = e.tagName === "BUTTON" || e.tagName === "INPUT" || e.tagName === "SELECT" || e.getAttribute("role") === "button" || e.getAttribute("role") === "slider";
-        return control && r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden";
+        const id = e.getAttribute("data-testid") ?? `${e.tagName.toLowerCase()}:${((e as HTMLElement).innerText || e.getAttribute("aria-label") || "").trim().slice(0, 24)}`;
+        const shown = r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden" && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+        return shown ? { id, x: r.x, y: r.y, w: r.width, h: r.height } : null;
       })
-      .map((e) => e.getAttribute("data-testid")!),
-  );
-  const controls: { id: string; box: Box }[] = [];
-  for (const id of [...new Set(ids)]) {
-    const b = await page.frameLocator(SIM).locator(`[data-testid="${id}"]`).first().boundingBox({ timeout: STEP_MS }).catch(() => null);
-    if (b) controls.push({ id, box: { x: b.x, y: b.y, w: b.width, h: b.height } });
-  }
+      .filter((x) => x !== null),
+  )) as { id: string; x: number; y: number; w: number; h: number }[];
+  const controls = raw.map((c) => ({ id: c.id, box: { x: frameBox.x + c.x, y: frameBox.y + c.y, w: c.w, h: c.h } }));
   const pairs = boards.flatMap((p, i) => boards.slice(i + 1).flatMap((q, k) => (meet(p, q) ? [[i, i + 1 + k]] : [])));
   const covered = controls.filter((c) => boards.some((b) => meet(b, c.box))).map((c) => c.id);
   note(`${name} layouts`, layouts);
@@ -249,22 +245,58 @@ test("WP-a a2p3 (intro=1): runs point, save point, IW-6 chosen by the saved run,
   expect(await page.evaluate(() => (window as any).__hazbot.intro.hold())).toMatch(/intro sequence is live/);
 
   await droughtZone2(page, sim, "Medium Drought");
-  await setSpeed2x(page, sim);
   await openGraph(page, sim);
 
+  // The engine's own first move (row 1, the thinking-box invitation, started at the page's load) is an episode that
+  // climbs its rungs while nothing takes it up; an intro point never comes over an open episode (engine-intro.ts), so
+  // at run 1's close it would wait for that episode (attempt it030wp5: not delivered within 90 s of the close; it030wp4:
+  // delivered). This student waits until Hazbot has finished before the first Start (bounded), as one who reads first.
+  const idle = () => page.evaluate(() => (window as any).__hazbot.engine.ladder().open === null);
+  const waitIdle = async (label: string) => {
+    const t0 = Date.now();
+    await expect.poll(idle, { timeout: 120_000, intervals: [1000] }).toBe(true);
+    note(`${label}: waited for the engine's episode`, Date.now() - t0);
+  };
+  await waitIdle("before run 1");
+
+  // What the engine and the schedule were doing, for the note when a wait below fails.
+  const state = async () =>
+    page.evaluate(() => {
+      const hz = (window as any).__hazbot;
+      const l = hz.engine.ladder();
+      return {
+        decisions: hz.intro.decisions(),
+        pending: hz.intro.pending(),
+        open: l.open && { target: l.open.target, rung: l.open.rung, intent: l.open.intent, phase: l.open.phase, startRung: l.open.startRung },
+        lastEndedAt: l.budget.lastEndedAt,
+        now: Date.now(),
+        question: hz.engine.status().openQuestion,
+        trace: hz.engine.trace().map((t: any) => `${t.row} ${t.key} ${t.target} ${t.result}`),
+        tail: hz.record().slice(-14).map((e: any) => [e.seq, e.kind, e.name ?? e.action?.type ?? e.statementId ?? e.target ?? ""]),
+      };
+    });
   // Run 1: the runs point at Start.
   const run1 = await runToEnd(page, sim);
-  await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-runs:\d+ delivered$/.test(d)), { timeout: POINT_MS, intervals: [1000] }).toBe(true);
-  expect(await pointsAt(page, run1)).toContain("start-button");
+  await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-runs:\d+ delivered$/.test(d)), { timeout: POINT_MS, intervals: [1000] }).toBe(true).catch(async (err) => {
+    note("state at the failed wait for the runs point", await state());
+    throw err;
+  });
+  // The presenter's acts follow the delivery (lookAt, then pointAt once Hazbot has turned: attempt it030wp3 read the
+  // record before the pointAt).
+  await expect.poll(() => pointsAt(page, run1), { timeout: STEP_MS, intervals: [500] }).toContain("start-button");
   await page.waitForTimeout(1200);
   await shot(page, "w01-a2p3-runs-point.png");
   note("run 1 decisions", await decisions(page));
 
   // Run 2: the save point at "Save this run" (run 2 supports ST-W-001: the drier zone's line steeper).
   await expect.poll(async () => page.evaluate(() => (window as any).__hazbot.intro.pending().length), { timeout: POINT_MS }).toBe(0);
+  await waitIdle("before run 2");
   const run2 = await runToEnd(page, sim);
-  await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-save:\d+ delivered$/.test(d)), { timeout: POINT_MS, intervals: [1000] }).toBe(true);
-  expect(await pointsAt(page, run2)).toContain("page:save-run");
+  await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-save:\d+ delivered$/.test(d)), { timeout: POINT_MS, intervals: [1000] }).toBe(true).catch(async (err) => {
+    note("state at the failed wait for the save point", await state());
+    throw err;
+  });
+  await expect.poll(() => pointsAt(page, run2), { timeout: STEP_MS, intervals: [500] }).toContain("page:save-run");
   await page.waitForTimeout(1200);
   await shot(page, "w02-a2p3-save-point.png");
   note("run 2 decisions", await decisions(page));
@@ -347,7 +379,6 @@ test("WP-b a2p3 WITHOUT intro=1 (wildfire's defaults profile has none): the same
   expect(merged.on).toBe(true);
   expect(new URLSearchParams(merged.search).get("intro")).toBeNull();
   await droughtZone2(page, sim, "Medium Drought");
-  await setSpeed2x(page, sim);
   await openGraph(page, sim);
   await runToEnd(page, sim);
   await page.waitForTimeout(15_000);
@@ -372,7 +403,6 @@ test("WP-c a2p4 with intro=1: IW-6 is a2p3 only: two runs and a save, no intro r
   const sim = await boot(page, "a2p4", "&intro=1");
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
   expect(await page.evaluate(() => (window as any).__hazbot.intro.rows)).toEqual(["IW-6"]);
-  await setSpeed2x(page, sim);
   await openGraph(page, sim);
   await runToEnd(page, sim);
   await page.waitForTimeout(15_000);

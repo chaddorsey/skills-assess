@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan 028 SI: + scaffoldWording
-import { ENGINE_BUDGET, ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
@@ -417,6 +417,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
 // page list; at least one posable row. Otherwise the reason is on `__hazbot.introRefused` and nothing of it exists.
 // On a page with no intro row of its own (wildfire's a2p4 and a2p5) it raises nothing and holds nothing.
 // Debug: __hazbot.intro = { rows, carried(), showing(), decisions(), pending(), hold() }.
+export const INTRO_ENGINE_SETTLE_MS = 2_000;
 interface EngineIntro {
   readonly source: EngineIntroSource;
   statementHold(): string | null;
@@ -472,7 +473,12 @@ export function mountEngineIntro(
     runOpen: runOpenNow,
     startAnchor: port.startAnchor,
   });
-  const quietMs = o.quietMs ?? ENGINE_BUDGET.minQuietIntervalMs;
+  // How long after the engine's last episode ended an intro point waits (Hazbot settles first). NOT the engine's own quiet
+  // interval (ENGINE_BUDGET.minQuietIntervalMs, 20 s): measured in the browser (attempts it030wp5 to it030wp7), the
+  // engine's episodes at a run's end (the thinking-box invitation climbing its rungs, then a watch-only episode, each
+  // ending resets that interval) kept the runs point waiting past 90 s, until the student's next Start dropped it. With
+  // a short settle the point comes once no episode is open; the engine then waits only for the point's hold.
+  const quietMs = o.quietMs ?? INTRO_ENGINE_SETTLE_MS;
   // The engine's next evaluation once an intro point's hold is over (the engine was busy meanwhile).
   const evaluateLater = (ms: number) => window.setTimeout(() => engine.evaluate(), ms);
   const source = createEngineIntroSource({
@@ -490,7 +496,7 @@ export function mountEngineIntro(
       if (ls.open !== null) return { why: "an engine episode is open" };
       if (engine.status().openQuestion !== null) return { why: "the engine's question card is open" };
       const ended = ls.budget.lastEndedAt;
-      if (ended !== null && ended + quietMs > Date.now()) return { why: "the engine's quiet interval", until: ended + quietMs };
+      if (ended !== null && ended + quietMs > Date.now()) return { why: "the engine's last episode has just ended (settling)", until: ended + quietMs };
       return null;
     },
     runOpen: runOpenNow,

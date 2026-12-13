@@ -1160,7 +1160,7 @@ export interface StatementPoser {
   readonly intro?: { readonly poser: IntroTriadPoser; targetOk(id: string): boolean; nodeKindOf(id: string): string | null };
 }
 
-// Plan 030 WP (the owner's round-9 answers: wildfire's ST-WI-002..006 approved as intro-only statements): a curriculum's
+// Plan 030 WP (the owner's round-9 answers: wildfire's five drafted intro-only statements approved): a curriculum's
 // INTRO-ONLY statements (contracts INTRO_STATEMENTS, generated from intro-triads.json's own statement table) as rows the
 // card and the intro poser can hold, as flood's FLOOD_INTRO_STATEMENT_ROWS (features/flood-statement.ts). In no ordinary
 // table: only with intro=1 does the card's table hold them, and only an intro row poses them. A claim's responses.

@@ -11,8 +11,10 @@
 // HOW IT COOPERATES WITH THE ENGINE'S OWN MOVES (the thinking-box invitation, the graph prompt, the statement card or
 // triad, cards=1, the starter):
 //  - It never acts while the engine is in the middle of something: a ladder episode open, a question card open, the
-//    page busy (a tour, the opening, the replay viewer), or the engine's own quiet interval after its last episode not
-//    yet over (`engineIdle` says until when). It retries when that ends, or at the next record entry.
+//    page busy (a tour, the opening, the replay viewer), or the engine's last episode ended only a moment ago
+//    (`engineIdle` says until when: features/engine.ts INTRO_ENGINE_SETTLE_MS, 2 s; NOT the engine's own 20 s quiet
+//    interval, which measured in the browser kept the runs point waiting until the student's next Start dropped it).
+//    It retries when that ends, or at the next record entry.
 //  - While one of its points is held (lookAt, pointAt, a ring, home after INTRO_POINT_HOLD_MS), `holding()` is true:
 //    the page gives the engine that as `busy`, so the engine starts nothing over it and evaluates again after.
 //  - The engine's statement row (a card or an ordinary triad) is HELD on a page where the intro sequence is live (rows
