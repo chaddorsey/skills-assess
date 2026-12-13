@@ -579,3 +579,21 @@ The owner answered all 18 round-8 rows (`docs/pedagogy/review/answers-2026-12-11
 - Not started: moving approved drafts into `intro-triads.json`; wildfire's intro port and wiring; wildfire's claim
   cards / "Test this" / pointable box (the owner's `C-wildfire-pieces`: after the readers); ST-F-010 is posed by no
   Lab rule.
+
+## 20. Round-9 answers applied (2026-12-12); round 10 open
+
+- Section 19's merged-tree browser run (queue label `mainlb2`): g9-dispute-button 7, lb1-lab-arc 3, lab-switches 3,
+  defaults-on 7; all passed.
+- The owner answered all 11 round-9 rows (`docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json`,
+  commit `0937390a`): ST-WI-002…006 approved as written; ST-WI-001 dropped; `WR2-rows` = other, note "IW-6", read by
+  the orchestrator as IW-6 (ST-W-001 / ST-WI-005 / ST-WI-006) being the one approved row; a2p3 only; the wind reader on
+  any two speeds; `LB2-author-budget` keep.
+- **Plan 030 unit WP** (`docs/completion/030-WP.md`; merge `44e0396a`): those approvals; wildfire's intro sequence on
+  a2p3 through the shared presenter, mounted beside wildfire's engine (`features/engine.ts` `mountEngineIntro`),
+  behind `intro=1` and NOT in wildfire's defaults profile; IW-5 left PROPOSED. Checked on the merged tree: tsc clean
+  ×5; vitest activity 446 files, 6000 passed; `test:scripts` 506; pedagogy-check 33. Pins and the browser batch were
+  the unit's, on its branch; a merged-tree browser run is queue label `mainwp`.
+- **Round 10** is open: page https://claude.ai/artifact/YAanBFeaXi7xjrFbRVfL85 (slug
+  `fc61cf33-b078-4fe3-8ac7-612b342b8a76`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-10-2026-12-12/`; seven `WP-*` rows and `R10-wf-arc`.
+- Not built: wildfire's adapt point (a2p4) and write point (a2p5); the scoped proposal is in `030-WP.md`.
