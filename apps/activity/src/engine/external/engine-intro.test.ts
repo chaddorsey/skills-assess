@@ -122,6 +122,8 @@ describe("plan 030 WP: the intro schedule on an engine's page", () => {
     const s2 = v.run();
     v.save(s2);
     expect(v.source.decisions().map((d) => `${d.row} ${d.outcome}: ${d.why}`)).toContain("R-intro-save dropped: the student saved a run of the page");
+    // Gone from what is pending (the save raised the triad in its place).
+    expect(v.source.pending().map((p) => p.row)).toEqual(["R-intro-triad"]);
   });
 
   it("a save raises the triad; it waits while a run is open, then is presented; a page change drops what is pending", () => {

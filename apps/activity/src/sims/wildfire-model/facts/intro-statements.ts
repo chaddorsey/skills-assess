@@ -29,7 +29,7 @@
 // approved statement has a hold today; ST-WI-001's was the only one.)
 // THE VERDICTS, as ./claims.ts (the owner's round-8 WR-W-other-way = as-built): a run the model's way SUPPORTS a true
 // statement and DISCOUNTS a false one; a run the other way DISCOUNTS a true statement and settles no false one.
-import { INTRO_STATEMENTS, type EvidenceEntry, type RunSetupFacts } from "@hazbot/contracts";
+import { INTRO_STATEMENTS, type EvidenceEntry, type IntroStatementRow, type RunSetupFacts } from "@hazbot/contracts";
 import { createRunTracker } from "../../../evidence/runs";
 import { wildfireRunView, type WildfireRunView, type WildfireReadHow, type WildfireVerdict } from "./claims";
 
@@ -50,12 +50,13 @@ export interface WildfireIntroRule {
 
 // The approved intro-only statements' rules, from the generated table (its holds in the claims map's spelling).
 export const WILDFIRE_INTRO_CURRICULUM = "wildfire-830";
-export const WILDFIRE_INTRO_RULES: readonly WildfireIntroRule[] = INTRO_STATEMENTS.filter((s) => s.curriculum === WILDFIRE_INTRO_CURRICULUM).map((s) => ({
+export const introRuleOf = (s: Pick<IntroStatementRow, "id" | "trueInModel" | "reader" | "hold">): WildfireIntroRule => ({
   id: s.id,
   trueInModel: s.trueInModel,
   kind: s.reader.kind as WildfireIntroReaderKind,
   hold: s.hold.map((h) => ({ setting: h.id as WildfireIntroHold["setting"], values: [...h.values] })),
-}));
+});
+export const WILDFIRE_INTRO_RULES: readonly WildfireIntroRule[] = INTRO_STATEMENTS.filter((s) => s.curriculum === WILDFIRE_INTRO_CURRICULUM).map(introRuleOf);
 export const WILDFIRE_INTRO_IDS: readonly string[] = WILDFIRE_INTRO_RULES.map((r) => r.id);
 
 // The model's way and the other way of each kind.

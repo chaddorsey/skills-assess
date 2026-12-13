@@ -16,6 +16,7 @@ import {
   WILDFIRE_INTRO_RULES,
   WILDFIRE_INTRO_READER_KINDS,
   deriveWildfireIntroReadings,
+  introRuleOf,
   wildfireIntroReadings,
   wildfireIntroStatementsReader,
 } from "./intro-statements";
@@ -104,6 +105,12 @@ describe("plan 030 WR2: most-unburned (ST-WI-005 false; WP: ST-WI-001, its true 
   });
   it("a missing zone outcome: nothing", () => {
     expect(mu(run({ out: outcome(zone(0, 1)) }))).toEqual([]);
+  });
+  it("WP: a generated row's hold (claims-map spelling) becomes the rule's hold, and is applied", () => {
+    const rule = introRuleOf({ id: "X-HOLD", trueInModel: true, reader: { kind: "most-unburned" }, hold: [{ item: "setting", id: "wind-speed", values: [0] }, { item: "setting", id: "vegetation", values: ["Shrub"] }] as never });
+    expect(rule).toEqual({ id: "X-HOLD", trueInModel: true, kind: "most-unburned", hold: [{ setting: "wind-speed", values: [0] }, { setting: "vegetation", values: ["Shrub"] }] });
+    const grass = run({ zones: [PS("Mild Drought", "Grass"), PS("Medium Drought", "Grass")] });
+    expect(wildfireIntroReadings(grass.r.entries, grass.s, null, [rule])).toEqual([]);
   });
 });
 
