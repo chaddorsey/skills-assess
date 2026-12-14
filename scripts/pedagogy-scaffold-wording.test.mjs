@@ -408,12 +408,28 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
   const d = doc();
   // Plan 020, unit RN1: the run cards' draft rows (W-NB-rc-*) follow the four; their own test is below.
   assert.deepEqual(d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-')).map((r) => [r.id, r.status, r.section, r.text]), [
-    ['W-NB-tab-claims', 'approved', 'W-NB', 'My claims'], // was ['W-NB-tab-claims', 'draft', 'W-NB', 'Claims']
-    ['W-NB-tab-runs', 'approved', 'W-NB', 'My runs'], // was ['W-NB-tab-runs', 'draft', 'W-NB', 'Runs']
+    // Plan 031 unit N (named edit): the owner's capitals, "My Claims" and "My Runs" (plan 031 "Wording the owner gave";
+    // was 'My claims' and 'My runs', themselves once ['draft', 'Claims'] and ['draft', 'Runs']).
+    ['W-NB-tab-claims', 'approved', 'W-NB', 'My Claims'],
+    ['W-NB-tab-runs', 'approved', 'W-NB', 'My Runs'],
     ['W-NB-expand', 'approved', 'W-NB', 'Open the notebook wide'], // was 'draft'
     ['W-NB-collapse', 'approved', 'W-NB', 'Put the notebook back at the side'], // was 'draft'
+    // Plan 031 unit N (named edit): the owner's own words of plan 031, each approved by being the owner's (the plan's list).
+    ['W-NB-tab-questions', 'approved', 'W-NB', 'My Questions'],
+    ['W-NB-make-claim', 'approved', 'W-NB', 'Make a claim'],
+    ['W-NB-make-another', 'approved', 'W-NB', 'Make another claim'],
+    ['W-NB-view-claims', 'approved', 'W-NB', 'View my claims'],
+    ['W-NB-add-run', 'approved', 'W-NB', 'Add a run that shows it'],
+    ['W-NB-investigate', 'approved', 'W-NB', 'Investigate my claim'],
+    ['W-NB-post', 'approved', 'W-NB', 'Post My Claim'],
+    ['W-NB-posted', 'approved', 'W-NB', 'My Posted Claims'],
+    ['W-NB-wonder', 'approved', 'W-NB', 'I wonder'],
+    ['W-NB-remove', 'approved', 'W-NB', 'Remove'],
+    ['W-NB-pick-sign', 'approved', 'W-NB', 'Whom do you agree or disagree with? Pick a sign.'],
   ]);
-  for (const r of d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-'))) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
+  for (const r of d.notebook.filter((r) => ['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
+  // Plan 031 unit N: the tabs and the new rows cite the owner's plan-031 direction.
+  for (const r of d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-') && !['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /The owner, 2026-12-14, verbatim \(plan 031/);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-NB-')));
   const ts = read(NOTEBOOK_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.notebook.map(rowLine));

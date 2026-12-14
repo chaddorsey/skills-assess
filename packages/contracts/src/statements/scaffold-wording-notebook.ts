@@ -7,10 +7,21 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const NOTEBOOK_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-NB-tab-claims","status":"approved","text":"My claims","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-NB-tab-runs","status":"approved","text":"My runs","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-tab-claims","status":"approved","text":"My Claims","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-tab-runs","status":"approved","text":"My Runs","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-expand","status":"approved","text":"Open the notebook wide","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-collapse","status":"approved","text":"Put the notebook back at the side","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-tab-questions","status":"approved","text":"My Questions","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-make-claim","status":"approved","text":"Make a claim","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-make-another","status":"approved","text":"Make another claim","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-view-claims","status":"approved","text":"View my claims","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-add-run","status":"approved","text":"Add a run that shows it","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-investigate","status":"approved","text":"Investigate my claim","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-post","status":"approved","text":"Post My Claim","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-posted","status":"approved","text":"My Posted Claims","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-wonder","status":"approved","text":"I wonder","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-remove","status":"approved","text":"Remove","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-pick-sign","status":"approved","text":"Whom do you agree or disagree with? Pick a sign.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-rc-graph-area","status":"approved","text":"Flood area","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-rc-graph-gauge","status":"approved","text":"Gauge","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-rc-unit-acres","status":"approved","text":"acres","parts":[],"statement":null,"placeConfirmed":false},
