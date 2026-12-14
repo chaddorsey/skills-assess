@@ -110,6 +110,9 @@ export interface CaptionBox {
 export interface CaptionBoxOptions {
   readonly pollMs?: number;
   readonly host?: HTMLElement;
+  // Plan 031, unit T (T1): more rectangles the box is never placed over (the tour's gloss box, features/tour-glosses.ts).
+  // Absent: none, as before.
+  readonly avoid?: () => readonly Rect[];
 }
 
 // The box that draws a caption row's words beside its anchor (the realiser). `rows` gives the words (approved rows only).
@@ -133,7 +136,7 @@ export function createCaptionBox(
       return a.found && a.rect.width > 0 && a.rect.height > 0 ? [{ id, rect: a.rect }] : [];
     });
     const bands = simBands(frameBox(), found.filter((f) => barIds.has(f.id)).map((f) => f.rect), found.find((f) => f.id === panelId)?.rect ?? null);
-    return [...found.map((f) => f.rect), ...bands];
+    return [...found.map((f) => f.rect), ...bands, ...(opts.avoid?.() ?? [])];
   };
   const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
   const grow = (r: Rect, d: number): Rect => ({ x: r.x - d, y: r.y - d, width: r.width + 2 * d, height: r.height + 2 * d });

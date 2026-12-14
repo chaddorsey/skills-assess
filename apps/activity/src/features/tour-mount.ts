@@ -21,11 +21,16 @@ import { createTour, tourOn, type Tour } from "./tour";
 import { checkReady, placed, READY_POLL_MS, startReady, tourTargets, type ReadyVerdict } from "./tour-ready";
 import { pageSearch } from "../defaults";
 import { curriculumFor } from "../curricula/index";
-import { captionedTours, createCaptionBox } from "./tour-captions";
+import { captionedTours, createCaptionBox, type CaptionBox } from "./tour-captions";
+import { playControlOf, shapeTours } from "./tour-stops";
+import { createTourGlossBox, type TourGlossBox } from "./tour-glosses";
+import type { GlossSpec } from "./glosses";
 
 export function mountTour(
   ctx: FeatureContext,
-  actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox">,
+  // Plan 031, unit T: and `keepClear` when given (features/actions.ts; main.ts gives it): Hazbot stands clear of the
+  // ringed control, its gloss and its caption. Absent (tests' fakes): he stands as before.
+  actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox"> & Partial<Pick<Actions, "keepClear" | "anchorRect">>,
   // Plan 020, unit FR2: `anchorRect`, when given (main.ts gives the page's bridge), places a tour caption
   // (features/tour-captions.ts); without it no caption is drawn. Was Pick<Bridge, "ready">.
   bridge: Pick<Bridge, "ready"> & Partial<Pick<Bridge, "anchorRect">>,
@@ -47,12 +52,36 @@ export function mountTour(
   }
   // Plan 020, unit FR2 (the owner's G-2 B, round 3): the page tours with their approved captions, from the curriculum's
   // context member (`framing.tourCaptions`). A curriculum without one: the scripts exactly as before, and no caption.
-  const member = curriculumFor(ctx.sim)?.context ?? null;
-  const captioned = captionedTours(simScripts, member);
+  const curriculum = curriculumFor(ctx.sim);
+  const member = curriculum?.context ?? null;
+  // Plan 031, unit T (T2, T3; features/tour-stops.ts): every page tour shaped on the page: it ends on the simulation's
+  // Play/Start control (its layout's `playControl`; none: unchanged), and Hazbot moves to each anchor he points at, the
+  // ring first. Before the captions are put in, so a caption follows the (moved) ring of its control.
+  const shaped = shapeTours(simScripts, playControlOf(ctx.sim.layout));
+  const captioned = captionedTours(shaped.scripts, member);
   const anchorRect = bridge.anchorRect?.bind(bridge);
-  const captionBox = member?.framing !== undefined && anchorRect !== undefined ? createCaptionBox(ctx, { anchorRect }, member.wording) : null;
-  // No box (no caption table, or no way to place one): the scripts exactly as the simulation has them.
-  const scripts = captionBox ? captioned.scripts : simScripts;
+  // Plan 031, unit T (T1; features/tour-glosses.ts): the ringed control's approved gloss, shown with the tour (tour=1
+  // alone, not glosses=1), from the curriculum's `glosses` member. The two boxes keep off each other.
+  let glossBox: TourGlossBox | null = null;
+  let captionBox: CaptionBox | null = null;
+  const captionRect = () => {
+    const c = captionBox?.showing();
+    return c ? [c.rect] : [];
+  };
+  glossBox = anchorRect !== undefined ? createTourGlossBox(ctx, { anchorRect }, curriculum?.glosses as readonly GlossSpec[] | undefined, { search, avoid: captionRect, ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}) }) : null;
+  captionBox =
+    member?.framing !== undefined && anchorRect !== undefined
+      ? createCaptionBox(ctx, { anchorRect }, member.wording, {
+          avoid: () => {
+            const g = glossBox?.rect();
+            return g ? [g] : [];
+          },
+        })
+      : null;
+  // No caption box (no caption table, or no way to place one): the shaped scripts without captions.
+  const scripts = captionBox ? captioned.scripts : shaped.scripts;
+  // Plan 031, unit T (T3): Hazbot keeps off the ringed control and its ring, its gloss and its caption while they show.
+  actions.keepClear?.(() => [...(glossBox?.keepClear() ?? []), ...captionRect()]);
   // How each wait ended (for the debug handle): the script, the verdict, and
   // how long it waited.
   const readiness: Readiness[] = [];
@@ -70,11 +99,16 @@ export function mountTour(
     ready,
     onIdle,
     ...(captionBox ? { captions: { rows: captioned.rows, show: captionBox.show, clear: captionBox.clear } } : {}),
+    ...(glossBox ? { rings: { ring: glossBox.ring, unring: glossBox.unring } } : {}),
   });
   ctx.debug.tour = {
     status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown,
     // Plan 020, unit FR2: the captions shown, not shown (and why) and ended, and the one showing now.
-    ...(captionBox ? { captions: () => captionBox.log(), captionShowing: () => captionBox.showing() } : {}),
+    ...(captionBox ? { captions: () => captionBox!.log(), captionShowing: () => captionBox!.showing() } : {}),
+    // Plan 031, unit T: the tour glosses shown, not shown (and why) and ended; the one showing now; how each page tour
+    // came to end on Play (features/tour-stops.ts EndOnPlay).
+    ...(glossBox ? { glosses: () => glossBox!.log(), glossShowing: () => glossBox!.showing() } : {}),
+    endOnPlay: () => ({ ...shaped.endOnPlay }),
   };
   return tour;
 }

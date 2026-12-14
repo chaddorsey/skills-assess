@@ -295,6 +295,14 @@ export interface Actions {
   // viewport pixels. Read-only; the tour's readiness uses them.
   locate(target: Target): Point | null;
   frameBox(): Rect;
+  // Plan 031, unit T (T3; docs/completion/031-T.md): while `provider` is set and gives rectangles, Hazbot's standing spot
+  // for a move (moveTo, stepTo) keeps his box (his posed body and his pointing reach, `hazbotExtent`) off every one of
+  // them, by the family's stand-aside rule (stand-aside.ts `placeAside`, the rectangles added to the siblings' boxes),
+  // and inside the window with his head on screen. The page tour gives the ringed control with its ring, its gloss and
+  // its caption (features/tour-mount.ts). null ends it. Never set (every page without tour=1): exactly as before.
+  keepClear(provider: (() => readonly Rect[]) | null): void;
+  // Plan 031, unit T: where an anchor is now, exactly as its ring finds it (a companion's or a page anchor included).
+  anchorRect(id: string): AnchorLookup;
 }
 
 export const PAGE_CHANGE_ABSENT = "this page has no page change (it needs engine=causal on a wildfire page)";
@@ -664,7 +672,25 @@ export function mountActions(
     return placeAside(spot, hazbotExtent(), occupied, { minX: 40, maxX: window.innerWidth - 40, minY: 120, maxY: window.innerHeight - 8 });
   };
   const clearOfFamily = (spot: Point): Point => placedClear(spot).spot;
-  const placeFor = (point: Point): Point => clearOfFamily(standingSpot(point));
+  // Plan 031, unit T (T3): the page's keep-clear rectangles (Actions.keepClear), added to the family's obstacles for a
+  // move; with any, the bounds keep Hazbot's head on screen (his extent's `up` below the window's top). None: as before.
+  let keepClearOf: (() => readonly Rect[]) | null = null;
+  const keepClearNow = (): readonly Box[] => {
+    try {
+      return keepClearOf?.() ?? [];
+    } catch {
+      return [];
+    }
+  };
+  const placeFor = (point: Point): Point => {
+    const spot = standingSpot(point);
+    const keep = keepClearNow();
+    if (keep.length === 0 || !hazbot) return clearOfFamily(spot);
+    const extent = hazbotExtent();
+    const occupied = [...familyObstacles(), ...keep];
+    const bounds = { minX: 40, maxX: window.innerWidth - 40, minY: Math.max(120, Math.ceil(extent.up) + 4), maxY: window.innerHeight - 8 };
+    return placeAside(spot, extent, occupied, bounds).spot;
+  };
 
   const go = async (point: Point, gait: "float" | "walk"): Promise<void> => {
     const h = onStage();
@@ -994,6 +1020,10 @@ export function mountActions(
       }
     },
     frameBox,
+    keepClear(provider) {
+      keepClearOf = provider;
+    },
+    anchorRect: (id) => anchorRectOf(id),
     bindAssist(hook) {
       assistHook = hook;
     },

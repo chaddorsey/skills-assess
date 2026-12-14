@@ -13,10 +13,13 @@
 import type { SimLayout } from "@hazbot/contracts";
 import { labRegionLocator } from "@hazbot/sim-host/sims/lab";
 
-export const labLayout: SimLayout & { readonly reachControls: true } = {
+export const labLayout: SimLayout & { readonly reachControls: true; readonly playControl: string } = {
   barControls: [],
   panel: null,
   reachControls: true,
+  // Plan 031, unit T (T2; features/tour-stops.ts `endOnPlay`): the Play/Start control a page tour ends on (tour=1 only;
+  // the simulation's scripts are unchanged).
+  playControl: "start-pause",
 };
 
 export interface LabSurface {
