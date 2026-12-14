@@ -1,0 +1,30 @@
+{
+ "read": "2026-12-14 after 13:52Z, by the orchestrator with the artifact database tool; all 8 documents, one per row",
+ "source": "round-10 review page https://claude.ai/artifact/YAanBFeaXi7xjrFbRVfL85 (slug fc61cf33-b078-4fe3-8ac7-612b342b8a76), collection answers, written 2026-12-14T13:51Z to 13:52Z. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/intro-round-10-2026-12-12/extra-sections.json. No notes. Every answer is the recommended choice. WP-default = on: intro=1 goes into wildfire's defaults profile. R10-wf-arc = here: this session builds wildfire's adapt point (a2p4) and write-your-own point (a2p5).",
+ "answers": {
+  "R10-wf-arc": {
+   "choice": "here"
+  },
+  "WP-IW-5": {
+   "choice": "withdraw"
+  },
+  "WP-LP": {
+   "choice": "confirm"
+  },
+  "WP-default": {
+   "choice": "on"
+  },
+  "WP-engine-turns": {
+   "choice": "as-built"
+  },
+  "WP-save-true-sign": {
+   "choice": "as-built"
+  },
+  "WP-visit-card": {
+   "choice": "as-built"
+  },
+  "WP-wind-direction": {
+   "choice": "as-built"
+  }
+ }
+}
