@@ -161,8 +161,13 @@ describe("plan 030 WA: the adapt point on a2p4 (R-adapt at the run's close, EA-a
     const close = p.closes().at(-1)!;
     expect(p.debug.arc.pending()).toEqual([{ row: "R-adapt", decisionKey: `R-adapt:${close}:ST-W-006`, statement: "ST-W-006" }]);
     expect(p.debug.arc.hold()).toMatch(/adapt point is pending/);
-    await p.quiet(30_000);
+    // The engine's statement row waits meanwhile (an outside start is refused with the hold's reason).
+    expect(p.engine.startStatement("ST-W-007", "rival", { source: "rules" })).toMatchObject({ ok: false, reason: "not-poseable", detail: expect.stringMatching(/adapt point is pending/) });
+    for (let k = 0; k < 60 && !p.decisions().includes(`R-adapt:${close}:ST-W-006 delivered`); k++) await p.quiet(500);
     expect(p.decisions()).toContain(`R-adapt:${close}:ST-W-006 delivered`);
+    // While the point is held (10 s) the engine is busy: it starts nothing.
+    expect(p.engine.startStatement("ST-W-007", "rival", { source: "rules" })).toMatchObject({ ok: false, reason: "episode-open" });
+    await p.quiet(5_000);
     expect(p.debug.arc.carried()).toEqual([{ row: "R-adapt", decisionKey: `R-adapt:${close}:ST-W-006`, at: "page:test-this" }]);
     const acts = p.record.entries().filter((e) => e.kind === "action-dispatched" && e.seq > close).map((e) => (e as { action: { type: string } }).action.type);
     const i = acts.indexOf("pulse");
@@ -346,4 +351,18 @@ describe("plan 030 WA: nothing of it with intro=0 (wildfire as before this plan)
       expect(none.moves).toEqual(zero.moves);
     });
   }
+});
+
+describe("plan 030 WA: a2p3 (stage 1, the intro page): no arc point; the intro's runs point is made from home", () => {
+  it("run 1's close: the runs point at Start, preceded by goHome (WP's picture w01: he pointed from where the engine left him); no arc decision", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    await p.run([PLAINS, ["Plains", "Shrub", "Medium Drought"]], [FLAT_A, FLAT_B], OUT.SLOPE);
+    await p.quiet(30_000);
+    const close = p.closes()[0]!;
+    const after = p.record.entries().filter((e) => e.kind === "action-dispatched" && e.seq > close).map((e) => e as unknown as { action: { type: string; target?: { id: string } } });
+    const i = after.findIndex((e) => e.action.type === "pointAt" && e.action.target?.id === "start-button");
+    expect(i).toBeGreaterThan(1);
+    expect(after.slice(i - 2, i + 1).map((e) => e.action.type)).toEqual(["goHome", "lookAt", "pointAt"]);
+    expect(p.decisions()).toEqual([]);
+  });
 });

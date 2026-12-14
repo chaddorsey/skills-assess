@@ -47,7 +47,7 @@ const stub = (script: (close: IntroClose, e: EvidenceEntry) => readonly { row: E
   },
 });
 
-function world(o: { raiser?: ArcRaiser; idle?: () => { why: string; until?: number } | null; other?: () => boolean; present?: (row: EngineArcRow, statement: string | null) => boolean; page?: string } = {}) {
+function world(o: { raiser?: ArcRaiser; idle?: () => { why: string; until?: number } | null; other?: () => boolean; present?: (row: EngineArcRow, statement: string | null) => boolean; page?: string; runOpen?: () => boolean } = {}) {
   const t = { now: 1_000_000 };
   const timers: { at: number; fn: () => void; id: number }[] = [];
   let id = 0;
@@ -61,6 +61,7 @@ function world(o: { raiser?: ArcRaiser; idle?: () => { why: string; until?: numb
     engineIdle: o.idle ?? (() => null),
     ...(o.other ? { otherHolding: o.other } : {}),
     runOpen: (es) => {
+      if (o.runOpen) return o.runOpen();
       const tr = wildfireRunLifecycle.create();
       for (const e of es) if (e.kind === "student-event") tr.observe(e.name, e.data, e.seq);
       return tr.openSeq !== null;
@@ -132,20 +133,34 @@ describe("plan 030 WA: the arc's schedule on the engine's page", () => {
     expect(w.outcomes()).toEqual(["R-author delivered"]);
   });
 
-  it("waits while the engine is busy (until it says when; else it looks again), and while another point of the page is held", () => {
-    let busyUntil = 1_000_000 + 30_000 + 4_000;
-    let other = true;
-    const w = world({ idle: () => (w.t.now < busyUntil ? { why: "an engine episode is open", until: busyUntil } : null), other: () => other });
+  it("waits while the engine is busy (until it says when), and while another point of the page is held", () => {
+    const busyUntil = 1_000_000 + 30_000 + 4_000;
+    const w = world({ idle: () => (w.t.now < busyUntil ? { why: "an engine episode is open", until: busyUntil } : null) });
     w.run();
     w.advance(3_000);
     expect(w.presented).toEqual([]);
-    w.advance(2_000);
-    // The engine is idle now; another point is held.
-    expect(w.presented).toEqual([]);
-    other = false;
     w.advance(1_000);
     expect(w.presented.map((p) => p.row)).toEqual(["R-author"]);
-    busyUntil = 0;
+    let other = true;
+    const v = world({ other: () => other });
+    v.run();
+    v.advance(5_000);
+    expect(v.presented).toEqual([]);
+    other = false;
+    v.advance(1_000);
+    expect(v.presented.map((p) => p.row)).toEqual(["R-author"]);
+  });
+
+  it("never during a run: a point found due while a run is open is dropped, not made", () => {
+    let open = false;
+    const busy = { on: true };
+    const w = world({ idle: () => (busy.on ? { why: "busy" } : null), runOpen: () => open });
+    w.run();
+    open = true;
+    busy.on = false;
+    w.advance(2_000);
+    expect(w.presented).toEqual([]);
+    expect(w.outcomes()).toEqual(["R-author dropped: a run is open"]);
   });
 
   it("dropped when the student starts a run before it is made (never during a run), and at a page change", () => {

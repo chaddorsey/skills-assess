@@ -145,3 +145,14 @@ describe.skipIf(!NAMES.every((n) => existsSync(path.join(ROOT, "fixtures/wildfir
     for (const x of c) expect(x.shown).toEqual(["ST-W-001", ...INTRO]);
   });
 });
+
+// Every recording of wildfire's ordered pages (a2p3, a2p4, a2p5) of plans 030 WR, WR2 and WP. Row WA-author-intro-held's
+// evidence: every run burned out by itself and showed all five intro-only statements at its close.
+const ALL = ["wr2-a2p3-mild-mild", "wr2-a2p3-mild-medium", "wr2-a2p3-no-mild", "wr2-a2p3-no-medium", "wr-a2p3-drought", "wr2-a2p4-wind", "wp-a2p4-wind-10-30", "wr-a2p5-spark"];
+describe.skipIf(!ALL.every((n) => existsSync(path.join(ROOT, "fixtures/wildfire-model", `${n}.json`))))("plan 030 WA: the intro-only statements on every recorded run of a2p3, a2p4 and a2p5", () => {
+  it("50 runs; each close shows all five intro-only statements (a held one never counts as not shown on these pages)", () => {
+    const closes = ALL.flatMap((n) => atCloses(load(n)));
+    expect(closes).toHaveLength(50);
+    for (const x of closes) expect(x.shown.filter((id) => id.startsWith("ST-WI-"))).toEqual(INTRO);
+  });
+});
