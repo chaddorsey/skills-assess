@@ -22,18 +22,20 @@ describe("plan 030 WA: canTell on wildfire's pages", () => {
     const cannot = (page: string) => ids.filter((id) => !wildfireArcCanTell(id, page));
     // No claim record (no G3 reveal): ST-W-002, 004, 005, 009 and the cross-cutting ST-X-001, 003. Reveal lists the page,
     // no reader: ST-W-010.
-    const NO = ["ST-W-002", "ST-W-004", "ST-W-005", "ST-W-009", "ST-W-010", "ST-X-001", "ST-X-003"];
+    // Plan 031 unit N (N11, the owner's round-11 WA-author-cantell = strict; named edit): ST-W-007 joins them (no reader);
+    // was: told by its reveal ("cannot-show": not shown is a reading).
+    const NO = ["ST-W-002", "ST-W-004", "ST-W-005", "ST-W-007", "ST-W-009", "ST-W-010", "ST-X-001", "ST-X-003"];
     expect(cannot("a2p4")).toEqual(NO);
     expect(cannot("a2p5")).toEqual(NO);
-    // ST-W-007 ("cannot-show": the model cannot show it) has no reveal page: not shown is a reading, so it can be told.
+    // ST-W-007 ("cannot-show": the model cannot show it) has no reveal page and no reader: strict, so it cannot be told.
     expect(wildfireRevealPages("ST-W-007")).toEqual([]);
-    expect(wildfireArcCanTell("ST-W-007", "a2p4")).toBe(true);
+    expect(wildfireArcCanTell("ST-W-007", "a2p4")).toBe(false);
     // A see-counterpart reveal is read through its counterpart (ST-W-003 through ST-W-011): a2p5 is a reveal page, and
     // the spark reader reads it.
     expect(wildfireRevealPages("ST-W-003")).toEqual(wildfireRevealPages("ST-W-011"));
     expect(wildfireRevealPages("ST-W-003")).toContain("a2p5");
     expect(wildfireArcReads("ST-W-003")).toBe(true);
-    // ST-W-016 (vegetation) lists a2p3 and a2p4, not a2p5: on a2p5 "not shown" is the reveal's reading.
+    // ST-W-016 (vegetation) lists a2p3 and a2p4, not a2p5; it has a reader, so it can be told on a2p5 (strict keeps it).
     expect(wildfireRevealPages("ST-W-016").filter((p) => p.startsWith("a2"))).toEqual(["a2p3", "a2p4"]);
     expect(wildfireArcCanTell("ST-W-016", "a2p5")).toBe(true);
     // An id of no table at all: cannot tell.

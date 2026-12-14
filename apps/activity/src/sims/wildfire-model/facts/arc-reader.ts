@@ -50,11 +50,15 @@ export function wildfireRevealPages(id: string, seen: ReadonlySet<string> = new 
 // a run can show it).
 export const wildfireArcReads = (id: string): boolean => WILDFIRE_CLAIM_READER_IDS.includes(id) || WILDFIRE_WIND_READER_IDS.includes(id) || WILDFIRE_INTRO_IDS.includes(id);
 
-// Whether a run of `page` can be read for `id` at all (see the header).
-export function wildfireArcCanTell(id: string, page: string): boolean {
+// Whether a run of `page` can be read for `id` at all.
+// Plan 031 unit N (N11; the owner's round-11 answer WA-author-cantell = strict, "strict: only statements with a reader
+// count; any other held statement stops the point"; docs/pedagogy/review/answers-2026-12-14-intro-round-11/
+// responses.json; named edit): only a statement a wildfire reader reads can be told; every other held statement (no
+// claim record; a reveal that does not list the page; a "cannot-show" reveal) is "cannot tell", which stops the
+// write-your-own point. Was (EA-author-cantell = keep, as Evolution Readiness still reads it): a statement whose reveal
+// does not list the page counted as "not shown" there (true here). `page` is kept for the port's shape.
+export function wildfireArcCanTell(id: string, _page: string): boolean {
   if (WILDFIRE_INTRO_IDS.includes(id)) return true;
-  if (claimOf(id) === undefined) return false;
-  if (!wildfireRevealPages(id).includes(page)) return true;
   return wildfireArcReads(id);
 }
 
