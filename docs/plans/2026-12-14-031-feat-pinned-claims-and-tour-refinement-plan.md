@@ -143,3 +143,83 @@ The owner answered the nine round-11 rows (page https://claude.ai/artifact/Y7Zk8
 `fbf5f0a1-3097-49de-a2f4-bf9499f91e5d`; saved in
 `docs/pedagogy/review/answers-2026-12-14-intro-round-11/responses.json`): all as built / recommended except
 `WA-author-cantell` = strict.
+
+## State after the first build (2026-12-14)
+
+- Unit T is on `ux031-tours` (head `3d4ad3ab`; `docs/completion/031-T.md`, nine open rows in `031-T-rows.json`).
+  Unit N is on `ux031-notebook` (head `74e93216`; `docs/completion/031-N.md`, twelve open rows in `031-N-rows.json`).
+  Both are merged into `ux031` (head `74be2728`, no conflicts). Those notes exist on the branches, not on `main`.
+- Checked on the merged `ux031` tree by the orchestrator: tsc clean ×5; vitest activity 452 files, 6068 passed;
+  reporting 183 passed. Pins, `test:scripts` and pedagogy-check were the units', on their branches. Browser: only each
+  unit's two short smoke runs; unit N's pictures cover the Lab and wildfire, and only the first screen of flood and
+  evo (the context deck blocked the rest; the fixed spec was not re-run).
+- Record additions by unit N: a pinned statement (a first card version with empty text and `from` = the statement
+  id), `removed: true` on a later version, and a storyboard drawer item of kind `question`.
+- Served for the owner from the `ux031` worktree: `npx vite --port 5480 --strictPort` in `apps/activity`
+  (http://localhost:5480/?sim=<sim>&page=<page>&defaults=on). `main` is untouched by plan 031's code.
+- Existing browser specs are expected to break and are not fixed (lists in the two notes). Nothing is pushed.
+
+## The owner's first-look feedback (2026-12-14, in chat, verbatim) — iteration 2
+
+> Great. Remove the "To find out," and "To look closer," from glosses and always start the sentence with the verb that
+> follows those. And there's a Start highlight that happens too early in the a1p7 tour.
+>
+> When I choose a card from a triad, once I fill in the Why explanation in my own words, there should be only a "Test
+> this claim" button and a small "Dismiss" link. The Test this claim button should make this a claim directly -- the
+> card should no longer be shown once I've answered it; either it's a claim I'm testing or it's dismissed.
+>
+> Also, I got two cards just now -- one was added to the claims board with my Disagree properly. But another card
+> appeared prompting me to say the claim in my own words. The former is correct for the initial interaction -- the card
+> should appear pinned with an Edit link. But the Edit link should open the current restate-in-own-words UI along with
+> the run-adding machinery, so we combine the two modes. There should also be a subtle garbage can link in the lower
+> right corner of pinned claims that sends them to a "Discarded" portion at the bottom of the past claims accordion.
+>
+> Bugs: The pinned claims window doesn't vertical-scroll fully. When I post a claim, the pill under the question only
+> reads "I claim." I just saw a "This claim was removed." card in my storyboard drawer but I'm not sure what claim it's
+> for. I added a sub-question and it shows up twice, once under the Sub-question link with no storyboard button and
+> once under the question with a storyboard button. It should show up under the question only. If I add the main
+> question to the storyboard, I get a blank card in the drawer. The Change My Mind character that says only one place
+> will flood does not go away when I show it a run that has multiple places on the run flooded.
+>
+> Tweaks: The Disagree pill on a claim card should be in red, stamp-like text at a slight angle as if stamped onto the
+> card. Questions, runs, and claims that are added to the storyboard already should have a "storyboard-check" icon for
+> the button to indicate that they're already in the storyboard. The "Add a run that shows it" link and Attach Saved
+> Runs button are redundant -- the link malfunctions sometimes; let's remove it.
+>
+> We should figure out how and when to indicate the student should move to the next page. Let's set a reasonable gauge
+> and have the robot point to the Next Page button and have the button ring glow when the student gets there.
+
+New owner wording from this message (approved as the owner's words): `Test this claim` (button), `Dismiss` (link),
+`Discarded` (heading). Gloss wording change, by the owner: drop the lead-ins "To find out," and "To look closer," and
+start the sentence with the verb that followed, capitalised.
+
+The orchestrator's reading, by item:
+
+- **I2-T1 (glosses).** Every gloss that begins "To find out, " or "To look closer, " loses that lead-in in the
+  authored store and everything generated from it; approval records note the owner's edit of 2026-12-14.
+- **I2-T2.** Flood a1p7's tour rings Start too early: Start is ringed once, at the end only.
+- **I2-N1 (a card picked from a triad).** After the pick and the student's "Why" in their own words, the card shows
+  only the button "Test this claim" and a small link "Dismiss". "Test this claim" makes it a pinned claim under
+  investigation directly; either way the card is then gone (a claim being tested, or dismissed). Apply the same end
+  state to an ordinary statement card where it has the same steps; say where a family's card differs.
+- **I2-N2 (no second card).** After Agree/Disagree the statement appears pinned with an "Edit" link and NO separate
+  card asking the student to say it in their own words. "Edit" on a pinned claim opens one combined editor: the
+  restate-in-your-own-words UI together with the run-adding machinery.
+- **I2-N3 (discard).** A subtle garbage-can link in the lower right corner of each pinned claim moves it to a
+  "Discarded" portion at the bottom of the "My Posted Claims" accordion (the owner's "past claims accordion").
+  "Remove" on an "I wonder" card does the same.
+- **I2-N4 (bugs).** (a) The pinned-claims area scrolls fully. (b) A posted claim's pill under the question shows the
+  claim's words, not only "I claim". (c) No "This claim was removed." card in the storyboard drawer: a removed or
+  discarded claim's drawer item is taken out, or shows which claim it was. (d) A sub-question shows once, under its
+  question, with the storyboard button; not also under the "Sub-question" link. (e) Adding the main question to the
+  storyboard gives a card with the question's words, not a blank card.
+- **I2-N5 (tweaks).** The Disagree chip on a claim card is red, stamp-like text at a slight angle. A question, run or
+  claim already in the storyboard shows a "storyboard-check" icon on its button. The link "Add a run that shows it"
+  is removed; the "Attach saved runs" button stays as the one way to add a run.
+- **I2-C1 (Change my mind).** The flood "Change my mind" character whose statement says only one place will flood
+  must go away when shown a run in which more than one place flooded. Find why it does not and fix it.
+- **I2-P1 (next page).** A reasonable, family-neutral gauge for "this page is done", at which Hazbot points at the
+  Next Page button and the button's ring glows. The unit proposes and builds a default gauge and records it as a row
+  for the owner; wordless; once per page visit; never during a run; it must not nag a student who stays.
+
+Testing mode is unchanged (minimal browser; a link for the owner first).
