@@ -1,0 +1,33 @@
+{
+ "read": "2026-12-14 after 19:12Z, by the orchestrator with the artifact database tool; all 9 documents, one per row",
+ "source": "round-11 review page https://claude.ai/artifact/Y7Zk82mqcA1R1N1DGSn6fN (slug fbf5f0a1-3097-49de-a2f4-bf9499f91e5d), collection answers. Rows as the owner saw them, with each choice's label: docs/pedagogy/review/intro-round-11-2026-12-14/extra-sections.json. No notes. One answer differs from the recommendation: WA-author-cantell = strict (rec. keep). The owner, in chat: 'I answered round 11 mostly to leave things where they are because I now want to take a step back.' The next direction is plan 031.",
+ "answers": {
+  "WA-a2p4-reach": {
+   "choice": "as-built"
+  },
+  "WA-adapt-moment": {
+   "choice": "run-end"
+  },
+  "WA-author-cantell": {
+   "choice": "strict"
+  },
+  "WA-author-intro-held": {
+   "choice": "as-built"
+  },
+  "WA-budget": {
+   "choice": "as-built"
+  },
+  "WA-dock-cover": {
+   "choice": "leave"
+  },
+  "WA-home": {
+   "choice": "as-built"
+  },
+  "WA-test-this-switch": {
+   "choice": "as-built"
+  },
+  "WA-wind-pair": {
+   "choice": "as-built"
+  }
+ }
+}
