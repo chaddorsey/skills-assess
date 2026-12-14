@@ -14,7 +14,7 @@
 //
 // All or nothing on words: while a W-CT row may not be shown, nothing is offered (`__hazbot.claimTestRefused`) and the
 // card and the notebook are exactly as before. Debug: __hazbot.claimTest.status().
-import { CLAIM_TEST_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
+import { CLAIM_TEST_WORDS, NOTEBOOK_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
 import type { ClaimCards, ClaimTestWordId, ClaimTestWords, ClaimWord } from "./claim-cards";
 import type { Notebook } from "./notebook";
 import { shownAs } from "./scaffold-words";
@@ -59,12 +59,25 @@ export function mountClaimTest(o: ClaimTestOptions): ClaimTest | null {
   }
   const words = got.words;
   if (!o.card.offerTest) return null;
+  // Plan 031 iteration 2 (I2-N1, I2-N2; docs/completion/031-N.md "Iteration 2"): the answered card offers only "Test this
+  // claim" (W-NB-test-claim, the owner's words) and a small "Dismiss" (W-NB-dismiss); either puts the card away.
+  // "Test this claim" keeps the statement pinned (pinning it if the answer did not: features/claim-cards.ts `test`) and
+  // opens My Claims on it; "Dismiss" discards that pin. Was (OX9): "Test this" opened a separate "I think" card asking
+  // for the student's own words (the owner's "two cards"); that is now the pinned card's "Edit".
+  const row = (id: string): { text: string; draft: boolean } | null => {
+    const r = NOTEBOOK_WORDS.find((x) => x.id === id);
+    const as = r ? shownAs(r, o.search) : null;
+    return r && as !== null && r.text !== null ? { text: r.text, draft: as === "draft" } : null;
+  };
+  const testLabel = row("W-NB-test-claim") ?? words["W-CT-test"];
+  const dismissLabel = row("W-NB-dismiss");
   o.card.offerTest({
-    label: words["W-CT-test"],
+    label: testLabel,
     onTest: (t) => {
       o.notebook?.show("claims");
       o.cards.test({ statementId: t.statementId, words: t.words }, words);
     },
+    ...(dismissLabel ? { dismiss: { label: dismissLabel, onDismiss: (t: { readonly statementId: string }) => void o.cards.dismiss(t.statementId) } } : {}),
   });
   const handle: ClaimTest = { status: () => ({ offered: true, testing: o.cards.testing() }) };
   if (o.debug) o.debug.claimTest = handle;

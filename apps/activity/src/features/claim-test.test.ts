@@ -86,9 +86,12 @@ describe('"Test this" on the statement card', () => {
     tid<HTMLButtonElement>("statement-frame-back")!.click();
     wonder();
     expect(b.hidden).toBe(false);
-    expect(b.textContent).toBe("Test this");
+    // Plan 031 iteration 2 (I2-N1; named edit): "Test this claim" (the owner's words), then the small "Dismiss"; Close
+    // is hidden. Was "Test this", beside Close.
+    expect(b.textContent).toBe("Test this claim");
     expect(b.dataset.wording).toBeUndefined();
-    expect(b.nextElementSibling).toBe(tid("statement-close"));
+    expect(b.nextElementSibling).toBe(tid("statement-dismiss"));
+    expect(tid("statement-close")!.hidden).toBe(true);
   });
 
   it("any answer counts: the opinion answer too", () => {
@@ -116,7 +119,7 @@ describe('"Test this" on the statement card', () => {
       expect(m.debug.claimTestRefused).toBeUndefined();
       m.card.pose("ST-F-026");
       wonder();
-      expect(tid("statement-test")!.textContent).toBe("Test this");
+      expect(tid("statement-test")!.textContent).toBe("Test this claim"); // plan 031 iteration 2: was "Test this"
       expect(tid("statement-test")!.dataset.wording).toBeUndefined();
       // A W-CT row made a draft again: refused, with nothing offered.
       const debug2: Record<string, unknown> = {};
@@ -158,76 +161,41 @@ describe('"Test this" on the statement card', () => {
   });
 });
 
-describe('the new "I think" card', () => {
-  const openTest = () => {
+// Plan 031 iteration 2 (I2-N1, I2-N2; named edit): the separate "I think" card OX9 opened is retired (the owner: "I got
+// two cards ... The former is correct"). "Test this claim" keeps the statement pinned and puts the card away; "Dismiss"
+// discards the pin and puts the card away. Was: four tests of the card (open, Save, Cancel, replace).
+describe('"Test this claim" and "Dismiss"', () => {
+  const answered = () => {
     const m = mount();
     m.card.pose("ST-F-026");
     wonder();
-    tid<HTMLButtonElement>("statement-test")!.click();
     return m;
   };
-
-  it("opens at the top of the pinned strip with an empty, focused box and the statement's words read only above it; the notebook shows My claims", () => {
-    const { notebook, test } = openTest();
+  it("Test this claim: My Claims opens on the pinned statement; the card goes; no second card; nothing more written", async () => {
+    const { notebook, test, words } = answered();
+    await Promise.resolve();
+    await Promise.resolve();
+    const before = record.entries().length;
+    tid<HTMLButtonElement>("statement-test")!.click();
     expect(notebook.show).toHaveBeenCalledWith("claims");
-    const li = tid("claim-test-card")!;
-    expect(li.parentElement).toBe(tid("claim-pinned"));
-    expect(li.parentElement!.firstElementChild).toBe(li);
-    expect(tid("claim-pinned")!.hidden).toBe(false);
-    expect(li.dataset.from).toBe("ST-F-026");
-    expect(tid("claim-test-from-words", li)!.textContent).toBe(ROW.words);
-    expect(tid("claim-test-from", li)!.querySelector("textarea, input")).toBeNull();
-    const box = tid<HTMLTextAreaElement>("claim-test-text", li)!;
-    expect(box.value).toBe("");
-    expect(document.activeElement).toBe(box);
-    // Named edit (plan 020, round 3, item W-CT approved as drafted): the prompt is unmarked (was: "... [draft]").
-    expect(box.placeholder).toBe("Put this idea in your own words");
-    expect(tid<HTMLButtonElement>("claim-test-save", li)!.disabled).toBe(true);
-    expect(test!.status()).toEqual({ offered: true, testing: "ST-F-026" });
-  });
-
-  it("Save writes only the student's words and the id: version 1, I think, from; the card is pinned; the statement's words are not in the record's thinking", () => {
-    const { test } = openTest();
-    const before = record.entries().length;
-    const box = tid<HTMLTextAreaElement>("claim-test-text")!;
-    box.value = "  More rain should mean more flooding.  ";
-    box.dispatchEvent(new Event("input"));
-    expect(tid<HTMLButtonElement>("claim-test-save")!.disabled).toBe(false);
-    tid<HTMLButtonElement>("claim-test-save")!.click();
-    const added = record.entries().slice(before);
-    expect(added).toHaveLength(1);
-    expect(added[0]).toMatchObject({ kind: "thinking", box: "think", version: 1, previousSeq: null, claim: "claim-1", form: "think", from: "ST-F-026", text: "More rain should mean more flooding.", evidence: [] });
-    expect(JSON.stringify(thinking())).not.toContain(ROW.words);
+    expect(tid("statement-card")).toBeNull();
     expect(tid("claim-test-card")).toBeNull();
-    const pinned = q<HTMLElement>('[data-testid="claim-pinned"] [data-testid="claim-card"][data-claim="claim-1"]')!;
-    expect(pinned.dataset.form).toBe("think");
-    expect(document.activeElement).toBe(tid("claim-edit", pinned));
-    expect(test!.status().testing).toBeNull();
-  });
-
-  it("Cancel writes nothing and closes it; a second press for the same statement keeps the open card and its words", () => {
-    const { test } = openTest();
-    const box = tid<HTMLTextAreaElement>("claim-test-text")!;
-    box.value = "half";
-    tid<HTMLButtonElement>("statement-test")!.click();
-    expect(tid<HTMLTextAreaElement>("claim-test-text")!.value).toBe("half");
-    const before = record.entries().length;
-    tid<HTMLButtonElement>("claim-test-cancel")!.click();
     expect(record.entries().length).toBe(before);
-    expect(tid("claim-test-card")).toBeNull();
-    expect(tid("claim-pinned")!.hidden).toBe(true);
-    expect(test!.status().testing).toBeNull();
+    expect(words.cards!.status().pinned).toEqual(["claim-1"]);
+    expect(test!.status()).toEqual({ offered: true, testing: null });
+    expect(JSON.stringify(thinking())).not.toContain(ROW.words);
   });
-
-  it("a press for another statement replaces the open card (its unsaved words are dropped)", () => {
-    const m = openTest();
-    tid<HTMLTextAreaElement>("claim-test-text")!.value = "half";
-    m.card.pose("ST-F-005");
-    wonder();
-    tid<HTMLButtonElement>("statement-test")!.click();
-    const cards = [...document.querySelectorAll<HTMLElement>('[data-testid="claim-test-card"]')];
-    expect(cards.map((c) => c.dataset.from)).toEqual(["ST-F-005"]);
-    expect(tid<HTMLTextAreaElement>("claim-test-text")!.value).toBe("");
+  it("Dismiss: the pin is discarded (a removed version); the card goes", async () => {
+    const { words } = answered();
+    await Promise.resolve();
+    await Promise.resolve();
+    tid<HTMLButtonElement>("statement-dismiss")!.click();
+    expect(tid("statement-card")).toBeNull();
+    expect(thinking().map((e) => [e.version, e.removed ?? null])).toEqual([
+      [1, null],
+      [2, true],
+    ]);
+    expect(words.cards!.status()).toMatchObject({ pinned: [], discarded: ["claim-1"] });
   });
 });
 

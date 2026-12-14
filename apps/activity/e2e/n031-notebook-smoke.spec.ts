@@ -62,6 +62,10 @@ async function boot(page: Page, f: Family): Promise<void> {
         (run as { name: string; data: unknown }[]).forEach((e, i) =>
           put({ seq: 3 + i, at: at + 1000 * (i + 1), rung: pg, kind: "student-event", name: e.name, data: e.data, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null }),
         );
+        // Iteration 2: a pinned claim that already cites run 1 (an older record's shape: the run link is gone, and the
+        // spec saves no run), so "Post My Claim" can be pictured.
+        const n = 3 + (run as unknown[]).length;
+        put({ seq: n, at: at + 10_000, rung: pg, kind: "thinking", box: "think", version: 1, previousSeq: null, text: "Rain makes a bigger flood.", because: "", frame: null, evidence: [{ kind: "run", run: 1 }], ideaSource: "student", kept: false, assistance: "unaided", supportSeq: null, claim: "claim-1", form: "think" });
       },
       [FLOOD_PREFIX, RUN, f.page] as const,
     );
@@ -114,15 +118,11 @@ for (const f of FAMILIES) {
       await page.getByTestId("notebook-tab-claims").click();
     });
 
-    // 2. Investigate my claim (with the seeded run where there is one): pinned, the section collapsed.
+    // 2. Investigate my claim: pinned, the section collapsed. (Flood: the seeded pinned claim is already there; the
+    // claim-making section is then reached through "Make another claim".)
     await step(`${f.key} investigate`, async () => {
+      if (await visible(page, '[data-testid="claim-make-another"]')) await page.getByTestId("claim-make-another").click();
       await page.getByTestId(`${f.box}-text`).fill("More rain makes a bigger flood.");
-      if (await visible(page, `[data-testid="${f.box}-add-run"]`)) {
-        await page.getByTestId(`${f.box}-add-run`).click();
-        const choice = page.locator(`[data-testid="${f.box}-run-choice"]`).first();
-        if ((await choice.count()) > 0) await choice.click();
-        else note(`${f.key} no run to choose`, null);
-      }
       await page.getByTestId(`${f.box}-save`).click();
       await page.getByTestId("claim-make-another").waitFor({ state: "visible", timeout: STEP_MS });
       await shot(page, `${f.key}-03-investigating-pinned.png`);
@@ -169,6 +169,9 @@ for (const f of FAMILIES) {
       if (await skip.isVisible().catch(() => false)) await skip.click();
       await page.locator('[data-testid="claim-card"][data-wonder="true"]').first().waitFor({ state: "visible", timeout: STEP_MS });
       await shot(page, `${f.key}-06-i-wonder.png`);
+      // Iteration 2: the answered card waits for "Test this claim" or "Dismiss" (the dock holds one card at a time).
+      const settle = card.getByTestId("statement-test");
+      if (await settle.isVisible().catch(() => false)) await settle.click();
     });
 
     // 6. A triad: the floating note, then a pick.
@@ -189,10 +192,45 @@ for (const f of FAMILIES) {
       await shot(page, `${f.key}-07-triad-note.png`);
       const pick = page.locator('[data-testid="family-pick"] button:not([hidden])').first();
       if (!shown || (await pick.count()) === 0) return;
-      await pick.click();
+      // The signs bob, so Playwright never finds the hit area "stable": the press is forced (run n031c timed out here).
+      await pick.click({ force: true });
       await page.waitForTimeout(2_500);
       await shot(page, `${f.key}-08-triad-picked.png`);
       note(`${f.key} pinned after pick`, await page.evaluate(() => (window as any).__hazbot.claims?.status?.().pinned ?? null));
+      // Iteration 2 (I2-N1): answer the picked card (Wonder), skip "Why?" if asked; only "Test this claim" and "Dismiss".
+      const card = page.locator('[data-testid="statement-card"]').first();
+      await card.waitFor({ state: "visible", timeout: STEP_MS });
+      await card.getByTestId("statement-wonder").click();
+      for (const k of ["if", "then", "will", "because"]) await card.getByTestId(`statement-frame-${k}`).fill("more rain");
+      await card.getByTestId("statement-save-prediction").click();
+      const skip = card.getByTestId("statement-why-skip");
+      if (await skip.isVisible().catch(() => false)) await skip.click();
+      await card.getByTestId("statement-test").waitFor({ state: "visible", timeout: STEP_MS });
+      await shot(page, `${f.key}-09-test-this-claim.png`);
+      await card.getByTestId("statement-test").click();
+      await page.waitForTimeout(800);
+      note(`${f.key} card gone`, (await page.locator('[data-testid="statement-card"]').count()) === 0);
+      await shot(page, `${f.key}-10-after-test-this-claim.png`);
+    });
+
+    // 7. Discard a pinned claim (the garbage can) and open My Posted Claims to see "Discarded".
+    await step(`${f.key} discard`, async () => {
+      const bin = page.locator('[data-testid="claim-pinned"] [data-testid="claim-discard"]:visible').first();
+      if ((await bin.count()) === 0) {
+        note(`${f.key} nothing to discard`, null);
+        return;
+      }
+      await bin.click();
+      const toggle = page.getByTestId("claim-posted-toggle");
+      await toggle.waitFor({ state: "visible", timeout: STEP_MS });
+      if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+      await shot(page, `${f.key}-11-discarded.png`);
+      // The Edit editor of a pinned claim (one editor: own words and Attach saved runs).
+      const edit = page.locator('[data-testid="claim-pinned"] [data-testid="claim-edit"]:visible').first();
+      if ((await edit.count()) > 0) {
+        await edit.click();
+        await shot(page, `${f.key}-12-edit-one-editor.png`);
+      }
     });
     note(`${f.key} page errors`, errors);
   });

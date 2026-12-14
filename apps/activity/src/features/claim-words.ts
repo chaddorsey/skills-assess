@@ -72,7 +72,9 @@ export function mountClaimWords(
     // Plan 031 unit N (N3, N5): in card mode, the claim-making section's words (the owner's: "Make a claim", "Add a run
     // that shows it", "Investigate my claim"); each falls back to the box's own word were its row not shown here.
     cards: "words" in cardState ? { save: (c) => cardsRef?.save(c) ?? false, words: claimMakingWords(search, o.words) } : null,
-    ...(o.runSlot === false ? { runSlot: false } : {}),
+    // Plan 031 iteration 2 (I2-N5): in card mode no run slot (the box and a card's edit): "Attach saved runs" is the one
+    // way to add a run. Without the cards, as before.
+    ...(o.runSlot === false || "words" in cardState ? { runSlot: false } : {}),
   });
   if ("words" in cardState) {
     const boxEl = ctx.surface.thinking.querySelector<HTMLElement>(`:scope > [data-testid="${o.name}"]`);
@@ -94,7 +96,7 @@ export function mountClaimWords(
         ...(o.bringWord !== undefined ? { bringWord: o.bringWord } : {}),
         debug: ctx.debug,
         ...(o.addToStoryboard ? { addToStoryboard: o.addToStoryboard } : {}),
-        ...(o.runSlot === false ? { runSlot: false } : {}),
+        runSlot: false,
         ...(o.testFromIds !== undefined ? { testFromIds: o.testFromIds } : {}),
         ...(o.activityQuestion ? { activityQuestion: o.activityQuestion } : {}),
       });

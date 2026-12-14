@@ -121,7 +121,8 @@ export function applyStoryOp(doc: Storyboard, op: Op): Storyboard {
     case "block-update":
       return mapBlock(doc, op.block.id, () => copy(op.block) as Block);
     case "drawer-add":
-      return doc.drawer.some((d) => sameItem(d, op.item)) ? doc : { ...doc, drawer: insertAt(doc.drawer, op.index, { kind: op.item.kind, ref: op.item.ref }) };
+      // Plan 031 iteration 2 (I2-N4 e): a question keeps its words (was { kind, ref } only: a blank tile after the fold).
+      return doc.drawer.some((d) => sameItem(d, op.item)) ? doc : { ...doc, drawer: insertAt(doc.drawer, op.index, itemData(op.item as DrawerItem)) };
     case "drawer-remove":
       return { ...doc, drawer: doc.drawer.filter((d) => !sameItem(d, op.item)) };
   }

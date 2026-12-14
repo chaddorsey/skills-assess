@@ -269,7 +269,9 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   //    statement earlier in the record (an answer is not needed: the pick comes before it). Not an adaptation ("Test
   //    this" always has the student's words). No new field: the shape (empty `text`, `from` a statement id) is the mark.
   //  - `removed`: true only on a later version of a statement, written by "Remove" on a pinned "I wonder" card: the card
-  //    leaves the pinned claims. Its words, form and evidence are the version before's. Absent on every other version,
+  //    leaves the pinned claims. Its words, form and evidence are the version before's. Plan 031 iteration 2 (I2-N1,
+  //    I2-N3): the same version is written by a pinned claim's garbage can and by "Dismiss" on the statement card it was
+  //    pinned from (DISCARD); the card is then listed under "Discarded". No new field. Absent on every other version,
   //    so every record written before plan 031 reads exactly as before; card-move readers leave such a version out.
   readonly removed?: true;
 }

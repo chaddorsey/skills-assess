@@ -14,7 +14,7 @@ import { createSurface } from "../surface";
 import { SIMS } from "../sims/index";
 import { mountFloodWords } from "./flood-words";
 import { CLAIM_CARDS_CSS, CLAIM_CARDS_STYLE_ID, CLAIM_WORD_IDS, claimCardWords, claimCardsState } from "./claim-cards";
-import { planNewClaim } from "../evidence/claims";
+import { planClaimEdit, planClaimRun, planNewClaim } from "../evidence/claims";
 
 const PAGE = "a2p1";
 const BASE = "?sim=flooding-model&page=a2p1&facts=1&attach=1";
@@ -53,11 +53,16 @@ const q = <E extends Element = HTMLElement>(sel: string, root: ParentNode = app)
 const qa = (sel: string, root: ParentNode = app): HTMLElement[] => [...root.querySelectorAll<HTMLElement>(sel)];
 const tid = (id: string, root: ParentNode = app) => q(`[data-testid="${id}"]`, root);
 const card = (claim: string) => q(`[data-testid="claim-card"][data-claim="${claim}"]`);
+// Plan 031 iteration 2 (I2-N5; named edit): card mode has no run slot; a run is cited at the record (planClaimRun) after
+// the box's "Investigate my claim", as the box's run pulldown cited it before (was: the pulldown set to `runNo`).
+let cur: EvidenceRecord | null = null;
 const write = (text: string, runNo: string = ""): void => {
-  tid("flood-words-text").closest("fieldset")!;
   (tid("flood-words-text") as HTMLTextAreaElement).value = text;
-  (tid("flood-words-run") as HTMLSelectElement).value = runNo;
   (tid("flood-words-save") as HTMLButtonElement).click();
+  if (runNo !== "" && cur) {
+    const id = ([...cur.entries()].reverse().find((e) => e.kind === "thinking" && typeof (e as ThinkingEntry).claim === "string") as ThinkingEntry).claim!;
+    cur.append(planClaimRun(cur.entries(), id, Number(runNo))!);
+  }
 };
 
 describe("the words", () => {
@@ -126,6 +131,7 @@ describe("without the switches nothing changes", () => {
 
 describe("cards (notebook=1)", () => {
   const mount = (r: EvidenceRecord, search = ON, page = PAGE) => {
+    cur = r;
     const ctx = ctxFor();
     const w = mountFloodWords(ctx, r, page, search)!;
     return { ctx, w };
@@ -177,15 +183,19 @@ describe("cards (notebook=1)", () => {
     expect(tid("claim-edit-form", card("claim-1")).hidden).toBe(false);
     expect((tid("claim-edit-text", card("claim-1")) as HTMLTextAreaElement).value).toBe("Rain floods.");
     (tid("claim-edit-text", card("claim-1")) as HTMLTextAreaElement).value = "Heavy rain floods more land.";
-    (tid("claim-edit-run", card("claim-1")) as HTMLSelectElement).value = "1";
+    // Plan 031 iteration 2 (named edit): no run slot in the edit (I2-N5); the run is cited first at the record and the
+    // edit keeps it. Was: the edit's run pulldown set to "1".
+    expect(tid("claim-edit-run", card("claim-1"))).toBeNull();
+    r.append(planClaimRun(r.entries(), "claim-1", 1)!);
     tid("claim-edit-save", card("claim-1")).click();
     expect(tid("claim-edit-form", card("claim-1")).hidden).toBe(true);
     const v = (kinds(r, "thinking") as ThinkingEntry[]).filter((e) => e.claim === "claim-1");
     expect(v.map((e) => [e.version, e.text, e.evidence])).toEqual([
       [1, "Rain floods.", []],
-      [2, "Heavy rain floods more land.", [{ kind: "run", run: 1 }]],
+      [2, "Rain floods.", [{ kind: "run", run: 1 }]],
+      [3, "Heavy rain floods more land.", [{ kind: "run", run: 1 }]],
     ]);
-    expect(v[1]!.previousSeq).toBe(v[0]!.seq);
+    expect(v[2]!.previousSeq).toBe(v[1]!.seq);
     expect(qa('[data-testid="claim-card"]')).toHaveLength(1);
     expect(tid("claim-text", card("claim-1")).textContent).toBe("Heavy rain floods more land.");
     expect(qa('[data-testid="claim-chip"]', card("claim-1")).map((x) => x.textContent)).toEqual(["Run 1"]);
@@ -193,7 +203,7 @@ describe("cards (notebook=1)", () => {
     tid("claim-edit", card("claim-1")).click();
     (tid("claim-edit-text", card("claim-1")) as HTMLTextAreaElement).value = "nope";
     tid("claim-edit-cancel", card("claim-1")).click();
-    expect(kinds(r, "thinking")).toHaveLength(2);
+    expect(kinds(r, "thinking")).toHaveLength(3);
   });
 
   // Plan 031 unit N (named edit): a new statement is pinned already, so the "I claim" cards here are written at the record
@@ -300,9 +310,9 @@ describe("cards (notebook=1)", () => {
     // Plan 031 unit N (named edit): "Post My Claim" makes the claim and attaches it (was: Save, then Attach).
     tid("claim-make", card("claim-1")).click();
     expect(kinds(r, "claim-attached")).toHaveLength(1);
-    tid("claim-edit", card("claim-1")).click();
-    (tid("claim-edit-run", card("claim-1")) as HTMLSelectElement).value = "";
-    tid("claim-edit-save", card("claim-1")).click();
+    // Plan 031 iteration 2 (named edit): no run slot in the edit; the run is taken off at the record (an edit citing
+    // none). Was: the edit's run pulldown cleared.
+    r.append(planClaimEdit(r.entries(), "claim-1", { text: "Run 1 shows it.", evidence: [] })!);
     await Promise.resolve();
     await Promise.resolve();
     expect(kinds(r, "claim-detached")).toEqual([expect.objectContaining({ claim: "claim-1", target: "question", runs: [], items: [] })]);
@@ -328,7 +338,8 @@ describe("cards (notebook=1)", () => {
     (tid("claim-subq-input") as HTMLInputElement).value = "Does a longer storm matter?";
     tid("claim-subq-form").dispatchEvent(new Event("submit", { cancelable: true }));
     expect(kinds(r, "sub-question")).toEqual([expect.objectContaining({ subQuestion: "subq-1", text: "Does a longer storm matter?" })]);
-    expect(tid("claim-subq-text").textContent).toBe("Does a longer storm matter?");
+    // Plan 031 iteration 2 (I2-N4 d; named edit): listed once, in My Questions (was `claim-subq-text` under the control).
+    expect(q('[data-question-kind="sub"] [data-testid="claim-question-text"]').textContent).toBe("Does a longer storm matter?");
     // With a sub-question, the card offers a list of places.
     expect(tid("claim-attach-question", card("claim-1")).hidden).toBe(true);
     const sel = tid("claim-attach-target", card("claim-1")) as HTMLSelectElement;

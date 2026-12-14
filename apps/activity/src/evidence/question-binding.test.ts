@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createRecord, type EvidenceRecord } from "./record";
 import { createMemoryStore } from "./store";
 import { questionBoundAt, questionInForceAt, questionKey } from "./question";
-import { QUESTION_TARGET, attachedTo, earlierQuestionOf, planClaimAttach, planMakeClaim, questionHistory } from "./claims";
+import { QUESTION_TARGET, attachedTo, earlierQuestionOf, planClaimAttach, planClaimRun, planMakeClaim, questionHistory } from "./claims";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { createSurface } from "../surface";
 import { SIMS } from "../sims/index";
@@ -52,12 +52,14 @@ const card = (claim: string) => q(`[data-testid="claim-card"][data-claim="${clai
 // alone, which wrote the claim form.
 let cur: EvidenceRecord | null = null;
 const write = (text: string, runNo = ""): void => {
+  // Plan 031 iteration 2 (named edit): card mode has no run slot (I2-N5); the run is cited at the record (planClaimRun),
+  // as the box's run slot cited it before. Was: the box's run pulldown set to `runNo`.
   (tid("flood-words-text") as HTMLTextAreaElement).value = text;
-  (tid("flood-words-run") as HTMLSelectElement).value = runNo;
   tid("flood-words-save").click();
   const r = cur!;
-  const id = [...r.entries()].reverse().find((e) => e.kind === "thinking" && typeof e.claim === "string")!;
-  const d = planMakeClaim(r.entries(), (id as { claim: string }).claim);
+  const id = ([...r.entries()].reverse().find((e) => e.kind === "thinking" && typeof e.claim === "string") as { claim: string }).claim;
+  if (runNo !== "") r.append(planClaimRun(r.entries(), id, Number(runNo))!);
+  const d = planMakeClaim(r.entries(), id);
   if (d) r.append(d);
 };
 const mount = (r: EvidenceRecord, search: string, page: string) => {
@@ -150,7 +152,9 @@ describe("OX2's completion metric: a question changed on the open page", () => {
     sel.dispatchEvent(new Event("change"));
     tid("claim-attach", card("claim-1")).click();
     chosen(r, "a3");
-    expect(qa('[data-testid="claim-subq"]')).toEqual([]);
+    // Plan 031 iteration 2 (I2-N4 d; named edit): sub-questions are listed once, in My Questions, every one (any
+    // question); the question in force's own list under the control is gone. Was: no `claim-subq` here (none in force).
+    expect(qa('[data-question-kind="sub"]').map((x) => x.dataset.question)).toEqual(["subq-1"]);
     // With no sub-question in force, the card offers the one button for the question again.
     expect(tid("claim-attach-question", card("claim-1")).hidden).toBe(false);
     expect(w.cards!.status().earlierQuestions).toEqual([
@@ -158,7 +162,7 @@ describe("OX2's completion metric: a question changed on the open page", () => {
     ]);
     expect(qa('[data-testid="claim-earlier-subq"]').map((x) => x.dataset.subq)).toEqual(["subq-1"]);
     subq("Does pavement matter?");
-    expect(qa('[data-testid="claim-subq"]').map((x) => x.dataset.subq)).toEqual(["subq-2"]);
+    expect(qa('[data-question-kind="sub"]').map((x) => x.dataset.question)).toEqual(["subq-1", "subq-2"]); // was claim-subq ["subq-2"]
   });
 
   it("the same question set again brings its claims back to the band (a question is its words, or its activity)", () => {

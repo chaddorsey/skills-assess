@@ -10,7 +10,7 @@
 //  - a run's `item` is the saved item's id (evidence/saved.ts `itemIdOf`: `run:<session>:<startedSeq>` for a run,
 //    `moment:<session>:<startedSeq>:<pausedSeq>` for a moment), the id the shelf and the content store use.
 import type { EvidenceEntry, SavedEntry, ScaffoldWordRow } from "@hazbot/contracts";
-import { claimEvidence, claimsOf } from "../evidence/claims";
+import { cardWords, claimEvidence, claimsOf } from "../evidence/claims";
 import type { RunCardFace, RunCardFaceFacts, RunCardGraph } from "../evidence/run-card-face";
 import { deriveRunCores } from "../evidence/runs";
 import { shelf } from "../evidence/saved";
@@ -412,7 +412,9 @@ export function createStorySources(o: StorySourcesOptions): StorySources & Story
 
   const claimOf = (entries: readonly EvidenceEntry[], items: readonly SavedEntry[], c: ReturnType<typeof claimsOf>[number]): ClaimSource => ({
     ref: c.claim,
-    text: c.latest.text,
+    // Plan 031 iteration 2 (I2-N4 c): a pinned statement the student has not put in words shows the statement's words
+    // (it was left out, so its drawer tile said "This claim was removed.").
+    text: cardWords(entries, c),
     state: c.form === "think" ? "think" : "claim",
     runs: claimItems(entries, c.claim, items, o.sim),
     where: c.page === null ? "" : pageLabel(c.page),
@@ -420,10 +422,11 @@ export function createStorySources(o: StorySourcesOptions): StorySources & Story
   const allClaims = (): ClaimSource[] => {
     const entries = o.record.entries();
     const items = onShelf(entries);
-    // Newest first, as the notebook lists them; a statement emptied of its words is left out.
+    // Newest first, as the notebook lists them; a statement emptied of its words is left out (plan 031 iteration 2: a
+    // pinned statement's words are the statement's; a discarded one is still listed, so its tile says which it was).
     return claimsOf(entries)
       .reverse()
-      .filter((c) => c.latest.text.trim() !== "")
+      .filter((c) => cardWords(entries, c).trim() !== "")
       .map((c) => claimOf(entries, items, c));
   };
 

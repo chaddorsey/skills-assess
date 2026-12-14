@@ -2954,6 +2954,51 @@
       }
     },
     {
+      "id": "W-NB-test-claim",
+      "section": "W-NB",
+      "where": "The statement card, once answered (plan 031 I2-N1): the button that makes the statement a claim under investigation and puts the card away.",
+      "a": "\"Test this claim\"",
+      "source": "The owner, 2026-12-14, first-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's first-look feedback ... iteration 2\")",
+      "flag": "label",
+      "text": "Test this claim",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback ... iteration 2\"; the plan lists it as new owner wording, approved as the owner's words): \"there should be only a \"Test this claim\" button and a small \"Dismiss\" link\""
+      }
+    },
+    {
+      "id": "W-NB-dismiss",
+      "section": "W-NB",
+      "where": "The statement card, once answered (plan 031 I2-N1): the small link that puts the card away without a claim.",
+      "a": "\"Dismiss\"",
+      "source": "The owner, 2026-12-14, first-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's first-look feedback ... iteration 2\")",
+      "flag": "label",
+      "text": "Dismiss",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback ... iteration 2\"; the plan lists it as new owner wording, approved as the owner's words): \"there should be only a \"Test this claim\" button and a small \"Dismiss\" link\""
+      }
+    },
+    {
+      "id": "W-NB-discarded",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 I2-N3): the heading of the portion at the bottom of \"My Posted Claims\" holding discarded claims.",
+      "a": "\"Discarded\"",
+      "source": "The owner, 2026-12-14, first-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's first-look feedback ... iteration 2\")",
+      "flag": "label",
+      "text": "Discarded",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback ... iteration 2\"; the plan lists it as new owner wording, approved as the owner's words): \"sends them to a \"Discarded\" portion at the bottom of the past claims accordion\""
+      }
+    },
+    {
       "id": "W-NB-rc-graph-area",
       "section": "W-NB",
       "where": "A run card in the notebook's Runs tab (apps/activity/src/features/run-cards.ts, plan 020 unit RN1), behind notebook=1 and shown only with drafts=1 while draft: the name of the card's main graph (flood area over time; the simulation's own graph is \"Total Flood Area vs. Time\"), its accessible name and the dot's label when flipping.",
