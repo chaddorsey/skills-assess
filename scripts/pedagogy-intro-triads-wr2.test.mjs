@@ -46,12 +46,19 @@ test('WR2: IW-1 to IW-3 are WITHDRAWN on the owner\'s round-8 answers', () => {
   assert.ok(doc.curricula[W].rows.slice(0, 3).every((r) => /WR-W-IW-(1|2-IW-3)/.test(r.withdrawn.reason)));
 });
 
-test('WR2 drafts: the committed drafts pass their own check; IW-5 (the one draft row left, plan 030 WP) passes IT1 to IT14 as drafted and with the drafts approved', () => {
+test('WR2 drafts: the committed drafts pass their own check; a draft row of IW-5\'s signs passes IT1 to IT14 as drafted and with the drafts approved', () => {
   // Plan 030 WP (named edit; was four draft rows IW-4..7, each failing only IT2 as drafted, posable on a2p3 and a2p4):
   // ST-WI-002..006 are approved (in intro-triads.json), so IW-5's signs are all approved and it passes as drafted too.
-  const { errors, report } = checkIntroDrafts(readDraftsFile());
+  // Plan 030 WA (named edit; was: the committed file's IW-5): the owner's round-10 WP-IW-5 = withdraw moved IW-5 to
+  // intro-triads.json as WITHDRAWN, so the committed drafts hold no row; the same signs are checked as fixture row IW-8.
+  const committed = checkIntroDrafts(readDraftsFile());
+  assert.deepEqual(committed.errors, []);
+  assert.deepEqual(committed.report[W] ?? [], []);
+  const withRow = structuredClone(readDraftsFile());
+  withRow.curricula[W].rows = [row('IW-8', ['ST-W-001', 'ST-WI-002', 'ST-WI-005'])];
+  const { errors, report } = checkIntroDrafts(withRow);
   assert.deepEqual(errors, []);
-  assert.deepEqual(report[W].map((r) => r.id), ['IW-5']);
+  assert.deepEqual(report[W].map((r) => r.id), ['IW-8']);
   for (const r of report[W]) {
     for (const k of IT_RULES) assert.deepEqual(r.approved[k], [], `${r.id} ${k}`);
     for (const k of IT_RULES) assert.deepEqual(r.asDrafted[k], [], `${r.id} ${k}`);
@@ -70,7 +77,8 @@ test('WR2 drafts: an approved draft, a status other than PROPOSED, a colliding i
   assert.ok(withStatement((s) => { s.status = 'APPROVED'; }).some((e) => e.includes("a draft's status is PROPOSED")));
   assert.ok(withStatement((s) => { s.reader.kind = 'past-the-peak'; }).some((e) => e.includes('IT6: reader kind "past-the-peak" is not one of most-unburned, speeds-up, burns-out')));
   assert.ok(withStatement((s) => { s.text = 'I think the fire goes out and most of the land in each zone has not burned.'; }).some((e) => e.includes('IT8')));
+  // Plan 030 WA (named edit; was: the committed file's first row, IW-5, renamed): the committed file holds no row now.
   const d = structuredClone(base);
-  d.curricula[W].rows[0].id = 'IW-1';
+  d.curricula[W].rows = [row('IW-1', ['ST-W-001', 'ST-WI-002', 'ST-WI-005'])];
   assert.ok(checkIntroDrafts(d).errors.some((e) => e.includes('IW-1: the id is already a row of')));
 });

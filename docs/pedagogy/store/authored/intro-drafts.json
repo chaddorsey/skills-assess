@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 030 WR2 (docs/completion/030-WR2.md; the owner's round-8 answer WR-W-intro-a2p3 = commission, \"draft new intro-only statements for a2p3 that one drought run settles, for your approval (as flood's ST-FI-001..005)\"): DRAFTED intro-only statements and intro rows, waiting for the owner. NOTHING HERE IS APPROVED, and nothing here reaches a student: no generator reads this file (packages/contracts/src/statements/intro-triads.ts is generated from intro-triads.json only), no intro port, card or profile names these ids. Each statement: { id ST-<prefix>I-nnn, status PROPOSED, draft, text, trueInModel, evidence, surface, reader { kind, why } (a kind of scripts/pedagogy-intro-triads.mjs readerKindsOf, implemented in apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts), hold, holdWhy, learningPoints, learningPointFlag } and NO approval. Rows: { id, activity, signs, why, status PROPOSED }. Checked by scripts/pedagogy-intro-triads.mjs checkIntroDrafts (rule IT16 with the approval set aside, the surfaces, ids that collide with nothing in intro-triads.json) and reported rule by rule (IT1 to IT14) on the owner's sheet docs/pedagogy/review/intro-triads.md, section \"Drafts\". The owner's rows: docs/completion/030-WR2-rows.json. On approval a statement moves to intro-triads.json's statements with an approval record (as flood's ST-FI-001..005 did in plan 030 round 4, docs/completion/030-R4.md); a dropped draft's id is retired, never reused. Plan 030 WP (docs/completion/030-WP.md; the owner's round-9 answers, docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json): ST-WI-002 to ST-WI-006 were approved as written and MOVED to intro-triads.json (with approval records); ST-WI-001 was dropped (listed under `dropped`: { id, draft, date, by, reason }; its id is never reused); rows IW-4 and IW-7 (they held ST-WI-001) were moved to intro-triads.json as WITHDRAWN and IW-6 as APPROVED; IW-5 stays here, PROPOSED: the owner chose IW-6 and did not drop IW-5 (row WP-IW-5 of docs/completion/030-WP-rows.json asks).",
+  "_about": "Plan 030 WR2 (docs/completion/030-WR2.md; the owner's round-8 answer WR-W-intro-a2p3 = commission, \"draft new intro-only statements for a2p3 that one drought run settles, for your approval (as flood's ST-FI-001..005)\"): DRAFTED intro-only statements and intro rows, waiting for the owner. NOTHING HERE IS APPROVED, and nothing here reaches a student: no generator reads this file (packages/contracts/src/statements/intro-triads.ts is generated from intro-triads.json only), no intro port, card or profile names these ids. Each statement: { id ST-<prefix>I-nnn, status PROPOSED, draft, text, trueInModel, evidence, surface, reader { kind, why } (a kind of scripts/pedagogy-intro-triads.mjs readerKindsOf, implemented in apps/activity/src/sims/wildfire-model/facts/intro-drafts.ts), hold, holdWhy, learningPoints, learningPointFlag } and NO approval. Rows: { id, activity, signs, why, status PROPOSED }. Checked by scripts/pedagogy-intro-triads.mjs checkIntroDrafts (rule IT16 with the approval set aside, the surfaces, ids that collide with nothing in intro-triads.json) and reported rule by rule (IT1 to IT14) on the owner's sheet docs/pedagogy/review/intro-triads.md, section \"Drafts\". The owner's rows: docs/completion/030-WR2-rows.json. On approval a statement moves to intro-triads.json's statements with an approval record (as flood's ST-FI-001..005 did in plan 030 round 4, docs/completion/030-R4.md); a dropped draft's id is retired, never reused. Plan 030 WP (docs/completion/030-WP.md; the owner's round-9 answers, docs/pedagogy/review/answers-2026-12-12-intro-round-9/responses.json): ST-WI-002 to ST-WI-006 were approved as written and MOVED to intro-triads.json (with approval records); ST-WI-001 was dropped (listed under `dropped`: { id, draft, date, by, reason }; its id is never reused); rows IW-4 and IW-7 (they held ST-WI-001) were moved to intro-triads.json as WITHDRAWN and IW-6 as APPROVED; IW-5 stays here, PROPOSED: the owner chose IW-6 and did not drop IW-5 (row WP-IW-5 of docs/completion/030-WP-rows.json asks). Plan 030 WA (docs/completion/030-WA.md; the owner's round-10 answers, docs/pedagogy/review/answers-2026-12-14-intro-round-10/responses.json): WP-IW-5 = withdraw, so IW-5 was MOVED to intro-triads.json as WITHDRAWN (withdrawn record citing that answer); no row is drafted here now.",
   "date": "2026-12-11",
   "reviewed_by_owner": false,
   "curricula": {
@@ -7,19 +7,7 @@
       "statementsScope": "intro-only",
       "statements": [],
       "surfaces": {},
-      "rows": [
-        {
-          "id": "IW-5",
-          "activity": "a2",
-          "signs": [
-            "ST-W-001",
-            "ST-WI-002",
-            "ST-WI-005"
-          ],
-          "status": "PROPOSED",
-          "why": "Drafted by plan 030 WR2 for the owner (WR-W-intro-a2p3 = commission). One a2p3 run (two Plains zones, a spark in each, drought differing) settles all three signs: the slope of each line (ST-W-001, true), the line's curve (ST-WI-002, true) and the unburned land on the map (ST-WI-005, false, discounted)."
-        }
-      ],
+      "rows": [],
       "dropped": [
         {
           "id": "ST-WI-001",
