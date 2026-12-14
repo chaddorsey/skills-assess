@@ -119,6 +119,9 @@ type Dispatch = (request: { readonly source: "rules"; readonly action: unknown }
 export interface NextPresenter {
   // Looks now; true when the point was started.
   check(): boolean;
+  // Debug only (__hazbot.next.point(), the smoke spec's picture): makes the point now, whatever the gauge and the
+  // blockers say. The page never calls it.
+  point(): void;
   status(): { readonly pointed: boolean; readonly why: string | null; readonly visit: PageVisit };
   dispose(): void;
 }
@@ -147,6 +150,10 @@ export function createNextPresenter(o: {
     why = nextBlocked(entries, v, now(), { next: c.next, enabled: c.enabled, busy: o.busy() });
     if (why === "already pointed in this visit") pointed = true;
     if (why !== null) return false;
+    point();
+    return true;
+  };
+  function point(): void {
     pointing = true;
     const target = { kind: "anchor", id: NEXT_ANCHOR } as const;
     void (async () => {
@@ -165,8 +172,7 @@ export function createNextPresenter(o: {
         }, NEXT_POINT_HOLD_MS);
       }
     })();
-    return true;
-  };
+  }
   let queued = false;
   const unsub = o.record.subscribe(() => {
     if (queued) return;
@@ -179,6 +185,7 @@ export function createNextPresenter(o: {
   const stop = timers.every(() => void check(), NEXT_CHECK_MS);
   return {
     check,
+    point,
     status: () => ({ pointed, why, visit: visit() }),
     dispose() {
       unsub();

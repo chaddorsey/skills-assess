@@ -566,7 +566,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
       busy: () => busy?.() === true,
       dispatch: (request) => actions.dispatcher.dispatch(request as never),
     });
-    debug.next = { status: () => JSON.parse(JSON.stringify(next.status())) as unknown, check: () => next.check() };
+    debug.next = { status: () => JSON.parse(JSON.stringify(next.status())) as unknown, check: () => next.check(), point: () => next.point() };
   }
   opening?.attach();
   contextReopen?.attach();
