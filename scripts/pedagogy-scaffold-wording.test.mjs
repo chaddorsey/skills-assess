@@ -426,6 +426,10 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
     ['W-NB-wonder', 'approved', 'W-NB', 'I wonder'],
     ['W-NB-remove', 'approved', 'W-NB', 'Remove'],
     ['W-NB-pick-sign', 'approved', 'W-NB', 'Whom do you agree or disagree with? Pick a sign.'],
+    // Plan 031 iteration 2 (named edit): the owner's first-look words.
+    ['W-NB-test-claim', 'approved', 'W-NB', 'Test this claim'],
+    ['W-NB-dismiss', 'approved', 'W-NB', 'Dismiss'],
+    ['W-NB-discarded', 'approved', 'W-NB', 'Discarded'],
   ]);
   for (const r of d.notebook.filter((r) => ['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
   // Plan 031 unit N: the tabs and the new rows cite the owner's plan-031 direction.
