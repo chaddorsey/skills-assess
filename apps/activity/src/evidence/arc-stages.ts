@@ -92,17 +92,32 @@ export function adaptationsOf(entries: readonly EvidenceEntry[]): Adaptation[] {
   const out: Adaptation[] = [];
   const lastPosing = new Map<string, number>();
   const points: number[] = [];
+  const pinned = new Map<string, { from: string; adapted: boolean }>();
   for (const e of entries) {
     if (e.kind === "statement" && e.response === null) lastPosing.set(e.statementId, e.seq);
     else if (e.kind === "action-dispatched" && e.action.type === "pointAt" && (e.action as { target?: { id?: unknown } }).target?.id === ARC_ADAPT_ANCHOR) points.push(e.seq);
     else if (e.kind === "thinking") {
-      const x = e as unknown as { version?: number; from?: unknown; supportSeq?: number | null };
+      const x = e as unknown as { version?: number; from?: unknown; supportSeq?: number | null; claim?: unknown; text?: unknown };
       // Plan 031 unit N: a PINNED statement (no words: Agree, Disagree, Wonder or a triad's pick pinned it) is not an
       // adaptation; "Test this" always carries the student's own words.
-      if (x.version !== 1 || typeof x.from !== "string" || CLAIM_ID.test(x.from) || (e as { text?: unknown }).text === "") continue;
-      const since = lastPosing.get(x.from) ?? -1;
+      // Plan 031 iteration 2 (I2-N2): the student now adapts a pinned statement through its "Edit" (one editor: their own
+      // words with the card's for reference); the FIRST version of a pinned statement that has words of the student's is
+      // the adaptation, `from` its first version's statement. A first version with words and `from` ("Test this" in
+      // older records) still is one.
+      let from: string | null = null;
+      if (x.version === 1 && typeof x.from === "string" && !CLAIM_ID.test(x.from) && x.text !== "") from = x.from;
+      else if (typeof x.claim === "string" && typeof x.text === "string" && x.text !== "") {
+        const pin = pinned.get(x.claim);
+        if (pin !== undefined && !pin.adapted) {
+          pin.adapted = true;
+          from = pin.from;
+        }
+      }
+      if (x.version === 1 && typeof x.claim === "string" && typeof x.from === "string" && !CLAIM_ID.test(x.from) && x.text === "") pinned.set(x.claim, { from: x.from, adapted: false });
+      if (from === null) continue;
+      const since = lastPosing.get(from) ?? -1;
       const pointed = points.some((s) => s > since && s < e.seq);
-      out.push({ seq: e.seq, from: x.from, page: e.rung, unprompted: (x.supportSeq ?? null) === null && !pointed });
+      out.push({ seq: e.seq, from, page: e.rung, unprompted: (x.supportSeq ?? null) === null && !pointed });
     }
   }
   return out;

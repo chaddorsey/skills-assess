@@ -609,6 +609,32 @@ export function planRemove(entries: readonly EvidenceEntry[], claim: string): Th
   return { ...nextVersion(latestOf(entries, claim)!, {}), removed: true };
 }
 
+// Plan 031 iteration 2 (I2-N1, I2-N3; the owner: "a subtle garbage can link in the lower right corner of pinned claims
+// that sends them to a "Discarded" portion"): DISCARD a pinned claim (the think form), from its garbage can or from
+// "Dismiss" on the statement card it was pinned from. The same record shape as "Remove": a later version with
+// `removed: true` (contracts ThinkingEntry), so nothing new is written; the card is then listed under "Discarded".
+export function canDiscard(entries: readonly EvidenceEntry[], claim: string): boolean {
+  const latest = latestOf(entries, claim);
+  return latest !== null && latest.removed !== true && latest.form === "think";
+}
+export function planDiscard(entries: readonly EvidenceEntry[], claim: string): ThinkingDraft | null {
+  if (!canDiscard(entries, claim)) return null;
+  return { ...nextVersion(latestOf(entries, claim)!, {}), removed: true };
+}
+
+// The card pinned from statement `id` in this page's activity and not discarded (the one "Test this claim" and
+// "Dismiss" act on), or null.
+export function activePinFrom(entries: readonly EvidenceEntry[], id: string, page: string, activityOf: (page: string) => string): string | null {
+  const here = activityOf(page);
+  return claimsOf(entries).find((c) => c.first.from === id && claimActivity(c, activityOf) === here && !claimRemoved(c))?.claim ?? null;
+}
+
+// The words a card shows: its latest words, or, for a pinned statement the student has not put in words, the
+// statement's words as posed. Never written to the record.
+export function cardWords(entries: readonly EvidenceEntry[], card: ClaimCard): string {
+  return card.latest.text === "" && isPinnedStatement(card) ? (statementWords(entries, card.first.from!) ?? "") : card.latest.text;
+}
+
 // "Add a run that shows it" on a card: a new version citing run `run` beside the runs it cites already (its words, form
 // and starter kept). Null when it already cites that run, or for a removed statement.
 export function planClaimRun(entries: readonly EvidenceEntry[], claim: string, run: number): ThinkingDraft | null {

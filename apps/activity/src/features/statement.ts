@@ -415,6 +415,12 @@ export interface StatementCard {
 export interface TestOffer {
   readonly label: { readonly text: string; readonly draft: boolean };
   onTest(t: { readonly statementId: string; readonly posedSeq: number; readonly words: string }): void;
+  // Plan 031 iteration 2 (I2-N1; the owner: "once I fill in the Why explanation in my own words, there should be only a
+  // "Test this claim" button and a small "Dismiss" link ... the card should no longer be shown once I've answered it"):
+  // with `dismiss`, an answered card (its "Why?" done or skipped) shows ONLY the offer's button and this small link;
+  // the answer buttons, the note and Close are hidden; either press puts the card away (after its callback). Absent:
+  // the OX9 card, exactly as before.
+  readonly dismiss?: { readonly label: { readonly text: string; readonly draft: boolean }; onDismiss(t: { readonly statementId: string; readonly posedSeq: number }): void };
 }
 
 // Plan 018, unit I4: what a brought-back card shows beside the statement. The caller (features/flood-statement.ts)
@@ -780,20 +786,49 @@ export function createStatementCard(
     const close = el("button", { type: "button", class: "statement-card-close", "data-testid": "statement-close", hidden: "" }, W.close);
     // Plan 021, unit OX9: "Test this", made only while offered (so a card never offered it has exactly its old DOM).
     let testButton: HTMLButtonElement | null = null;
+    let dismissLink: HTMLButtonElement | null = null;
     const syncTest = (answered: boolean): void => {
       if (testOffer === null) {
         testButton?.remove();
         testButton = null;
+        dismissLink?.remove();
+        dismissLink = null;
+        delete root.dataset.settled;
         return;
       }
       if (testButton === null) {
         const b = el("button", { type: "button", class: "statement-card-test", "data-testid": "statement-test" });
         setWords(b, testOffer.label);
-        b.addEventListener("click", () => testOffer?.onTest({ statementId: posing.statementId, posedSeq: posing.seq, words }));
+        b.addEventListener("click", () => {
+          const settle = testOffer?.dismiss !== undefined;
+          testOffer?.onTest({ statementId: posing.statementId, posedSeq: posing.seq, words });
+          if (settle) remove();
+        });
         close.before(b);
         testButton = b;
       }
-      testButton.hidden = !answered || state.mode !== "ask";
+      if (testOffer.dismiss && dismissLink === null) {
+        const d = el("button", { type: "button", class: "statement-card-dismiss", "data-testid": "statement-dismiss" });
+        setWords(d, testOffer.dismiss.label);
+        d.addEventListener("click", () => {
+          testOffer?.dismiss?.onDismiss({ statementId: posing.statementId, posedSeq: posing.seq });
+          remove();
+        });
+        close.before(d);
+        dismissLink = d;
+      }
+      const settled = answered && state.mode === "ask";
+      testButton.hidden = !settled;
+      if (dismissLink) dismissLink.hidden = !settled || !testOffer.dismiss;
+      // Plan 031 iteration 2 (I2-N1): settled with a dismiss, only the two controls show.
+      if (testOffer.dismiss && settled) {
+        buttons.hidden = true;
+        noRun.hidden = true;
+        close.hidden = true;
+        status.hidden = true;
+        if (rv?.question) rv.question.hidden = true;
+      } else status.hidden = false;
+      if (testOffer.dismiss) root.dataset.settled = String(settled);
     };
 
     // Plan 018, I2: the "Why?" box, built only when its prompt, Save and Skip may all be shown (TD5).

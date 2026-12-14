@@ -201,14 +201,19 @@ describe("plan 030 WA: the adapt point on a2p4 (R-adapt at the run's close, EA-a
     same.engine.dispose();
   });
 
-  it("adapted first through \"Test this\" (an I think card from ST-W-006): no point", async () => {
+  // Plan 031 iteration 2 (I2-N2; named edit): the student adapts through the pinned statement's "Edit" (one editor: own
+  // words, the card's for reference); "Test this claim" keeps the pin and puts the card away. Was: "Test this" opened a
+  // separate "I think" card whose Save wrote the adaptation.
+  it("adapted first through the pinned statement's Edit (own words for ST-W-006): no point", async () => {
     const p = await a2p4ToSt006(`${BASE}&intro=1`);
     document.querySelector<HTMLButtonElement>('[data-testid="statement-test"]')!.click();
-    const text = document.querySelector<HTMLTextAreaElement>('[data-testid="claim-test-text"]')!;
+    const pin = document.querySelector<HTMLElement>('[data-testid="claim-card"][data-pinned-from="ST-W-006"]')!;
+    pin.querySelector<HTMLButtonElement>('[data-testid="claim-edit"]')!.click();
+    const text = pin.querySelector<HTMLTextAreaElement>('[data-testid="claim-edit-text"]')!;
     text.value = "My words about wind";
-    text.dispatchEvent(new Event("input"));
-    document.querySelector<HTMLButtonElement>('[data-testid="claim-test-save"]')!.click();
-    expect(p.record.entries().some((e) => e.kind === "thinking" && (e as { from?: string }).from === "ST-W-006")).toBe(true);
+    text.dispatchEvent(new Event("input", { bubbles: true }));
+    pin.querySelector<HTMLButtonElement>('[data-testid="claim-edit-save"]')!.click();
+    expect(p.record.entries().some((e) => e.kind === "thinking" && (e as { text?: string }).text === "My words about wind")).toBe(true);
     await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.WINDY, 20);
     await p.quiet(30_000);
     expect(p.decisions()).toEqual([]);

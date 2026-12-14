@@ -19,6 +19,7 @@
 import { NOTEBOOK_FONT_URL } from "../features/notebook";
 import { mountEditor, CROSS, type Editor, type EditorTool } from "./editor";
 import { activePage, addDrawerItem, addPage, createStoryStore, deletePage, inDrawer, movePage, removeDrawerItem, renamePage, selectPage, type StorageLike, type StoryStore } from "./store";
+import { notifyStoryDrawer, setStoryDrawerProbe } from "./add-button";
 import type { DrawShapes, DrawerItem, OpenAnnotator, RenderCard, RenderDrawerItem, StorySources, StoryWords, Storyboard } from "./types";
 
 // The shell's and the editor's words (ids W-SB-*), as defaults until SB-E enters them as draft rows in the wording
@@ -381,6 +382,10 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
   };
   renderAll(store.get());
   const unsubscribe = store.subscribe(renderAll);
+  // Plan 031 iteration 2 (I2-N5): the "Add to storyboard" buttons show whether their item is in the drawer
+  // (storyboard/add-button.ts); told now and at every change of the document.
+  setStoryDrawerProbe((item) => inDrawer(store.get(), item));
+  const unsubscribeProbe = store.subscribe(() => notifyStoryDrawer());
   const unsources = o.sources.subscribe(() => renderDrawer(store.get(), true));
 
   // ---- Open and close --------------------------------------------------------------------------------------------
@@ -451,6 +456,8 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
     status,
     destroy() {
       unsubscribe();
+      unsubscribeProbe();
+      setStoryDrawerProbe(null);
       unsources();
       editor.destroy();
       doc.removeEventListener("keydown", onKey);

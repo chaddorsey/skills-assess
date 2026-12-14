@@ -47,13 +47,16 @@ import {
   canBringHere,
   canMakeClaim,
   canStillInvestigate,
+  activePinFrom,
+  canDiscard,
   canRemove,
+  cardWords,
   claimActivity,
   claimRemoved,
   isPinnedStatement,
   isWonderCard,
   pinStance,
-  planClaimRun,
+  planDiscard,
   planPinStatement,
   planRemove,
   statementWords,
@@ -87,7 +90,9 @@ import { storyAddButton } from "../storyboard/add-button";
 import type { DrawerItem } from "../storyboard/types";
 // Plan 031 unit N: the stance words a pinned statement shows ("Agree", "Disagree": the statement card's own, approved).
 import { STATEMENT_CARD_WORDS } from "./statement-words";
-import { questionKey } from "../evidence/question";
+import { questionBoundAt, questionKey } from "../evidence/question";
+// Plan 031 iteration 2 (I2-N2): the combined editor's reference and prompt are "Test this"'s words (W-CT-from, W-CT-prompt).
+import { claimTestWords } from "./claim-test";
 
 // ---- Words ----------------------------------------------------------------------------------------------------------
 
@@ -170,6 +175,9 @@ export interface TabModel {
   readonly claims: readonly ClaimCard[];
   // Statements of other activities (the collapsed "Past activities"), newest first.
   readonly past: readonly ClaimCard[];
+  // Plan 031 iteration 2 (I2-N3): this activity's discarded statements (a garbage can, "Dismiss" or "Remove"), newest
+  // first, listed read only under "Discarded" at the bottom of "My Posted Claims".
+  readonly discarded: readonly ClaimCard[];
 }
 
 // Which statements the tab shows where: the current activity's (its page's activity, by `activityOf`), split by form;
@@ -177,9 +185,11 @@ export interface TabModel {
 export function tabModel(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string): TabModel {
   const here = activityOf(page);
   // Plan 031 unit N: a removed statement ("Remove" on an "I wonder" card) is shown nowhere.
-  const all = claimsOf(entries).reverse().filter((c) => !claimRemoved(c));
+  const every = claimsOf(entries).reverse();
+  const all = every.filter((c) => !claimRemoved(c));
   const current = all.filter((c) => claimActivity(c, activityOf) === here);
   return {
+    discarded: every.filter((c) => claimRemoved(c) && claimActivity(c, activityOf) === here),
     pinned: current.filter((c) => c.form === "think"),
     claims: current.filter((c) => c.form === "claim"),
     past: all.filter((c) => claimActivity(c, activityOf) !== here),
@@ -263,7 +273,10 @@ export interface ClaimCards {
   // until its Save. False (nothing opened) for a blank id.
   test(from: TestFrom, words: ClaimTestWords): boolean;
   // Plan 021, unit OX9: the statement id of the new "I think" card open now, or null.
+  // Plan 031 iteration 2 (I2-N2): no such card is opened any more; always null.
   testing(): string | null;
+  // Plan 031 iteration 2 (I2-N1): "Dismiss" on the statement card: the card pinned from that statement is discarded.
+  dismiss(statementId: string): boolean;
   // CQ1's question band: its `cq-attached` slot lists the claims attached to the question.
   bindQuestion(band: HTMLElement): void;
   refresh(): void;
@@ -285,6 +298,8 @@ export interface ClaimCardsStatus {
   // "make" also when nothing is pinned), the "I wonder" cards, and the questions My Questions lists.
   readonly section: "pins" | "make";
   readonly wonder: readonly string[];
+  // Plan 031 iteration 2: this activity's discarded statements.
+  readonly discarded: readonly string[];
   readonly questions: readonly { readonly kind: "central" | "sub"; readonly key: string; readonly text: string }[];
 }
 
@@ -296,6 +311,8 @@ export interface EarlierQuestionStatus {
 }
 
 export const CLAIM_CARDS_STYLE_ID = "claim-cards-style";
+// Plan 031 iteration 2 (I2-N3): the garbage can (drawn, no glyph or word).
+const TRASH_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Plan 020, unit CC1: the pinned strip's floor (the pin, "I think" and about two lines of the first card show).
 export const PINNED_MIN_PX = 72;
@@ -338,6 +355,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   const subqOn = o.question;
 
   const P = o.pins ?? pinWords(o.search);
+  // Plan 031 iteration 2 (I2-N2): the combined editor's words (W-CT-from, W-CT-prompt), or null where not shown here.
+  const twGot = claimTestWords(o.search);
+  const TW: ClaimTestWords | null = "words" in twGot ? twGot.words : null;
   const pinned = el("ul", { id: "claim-pinned", class: "claim-pinned", "data-testid": "claim-pinned" });
   const list = el("ul", { id: "claim-list", class: "claim-list", "data-testid": "claim-list" });
   const subqs = el("section", { class: "claim-subqs", "data-testid": "claim-subqs" });
@@ -350,7 +370,14 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   if (!o.box.id) o.box.id = boxId;
   const viewPins = el("button", { type: "button", class: "claim-quiet claim-accordion", "data-testid": "claim-view-claims", "aria-expanded": "false", "aria-controls": "claim-pinned" }, pinWordText(P["W-NB-view-claims"]));
   const makeAnother = el("button", { type: "button", class: "claim-quiet claim-accordion", "data-testid": "claim-make-another", "aria-expanded": "false", "aria-controls": boxId }, pinWordText(P["W-NB-make-another"]));
-  const postedToggle = el("button", { type: "button", class: "claim-accordion claim-posted-toggle", "data-testid": "claim-posted-toggle", "aria-expanded": "false", "aria-controls": "claim-list" }, pinWordText(P["W-NB-posted"]));
+  const postedToggle = el("button", { type: "button", class: "claim-accordion claim-posted-toggle", "data-testid": "claim-posted-toggle", "aria-expanded": "false", "aria-controls": "claim-list claim-discarded" }, pinWordText(P["W-NB-posted"]));
+  // Plan 031 iteration 2 (I2-N3): "Discarded", the portion at the bottom of "My Posted Claims" (the owner's word).
+  const discardedSection = el("section", { id: "claim-discarded", class: "claim-discarded", "data-testid": "claim-discarded" });
+  const discardedWord = NOTEBOOK_WORDS.find((r) => r.id === "W-NB-discarded");
+  discardedSection.append(el("p", { class: "claim-discarded-heading", "data-testid": "claim-discarded-heading" }, discardedWord?.text ?? ""));
+  const discardedList = el("ul", { class: "claim-past-list", "data-testid": "claim-discarded-list" });
+  discardedSection.append(discardedList);
+  discardedSection.hidden = true;
   // Plan 031 unit N (N2): My Questions' list (moved into the notebook's first tab by features/notebook.ts); the
   // sub-questions' control and list (plan 020 CL1's `claim-subqs`) go with it.
   const questions = el("section", { class: "claim-questions", "data-testid": "claim-questions" });
@@ -375,7 +402,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   o.region.insertBefore(viewPins, o.box);
   o.region.insertBefore(pinned, o.box);
   o.region.insertBefore(makeAnother, o.box);
-  o.box.after(postedToggle, list, earlier, past, questions);
+  o.box.after(postedToggle, list, discardedSection, earlier, past, questions);
   // The accordions' presses. Focus goes where the student's eye goes: into the section just opened.
   makeAnother.addEventListener("click", () => {
     composing = true;
@@ -396,7 +423,6 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   });
 
   // Sub-questions: the add control and the list, only with the central question on this page.
-  const subqList = el("ul", { class: "claim-subq-list", "data-testid": "claim-subq-list" });
   if (subqOn) {
     const add = button("claim-subq-add", W["W-CL-subq-add"], "claim-quiet");
     const form = el("form", { class: "claim-subq-form", "data-testid": "claim-subq-form" });
@@ -421,7 +447,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       add.setAttribute("aria-expanded", "false");
       add.focus();
     });
-    subqs.append(add, form, subqList);
+    // Plan 031 iteration 2 (I2-N4 d): the sub-questions are listed once, under their question in My Questions (with the
+    // storyboard button); the control stays here. Was: also listed here, under the control.
+    subqs.append(add, form);
   } else subqs.hidden = true;
 
   const here = o.activityOf(o.page);
@@ -471,12 +499,20 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const make = button("claim-make", P["W-NB-post"] ?? W["W-CL-make-claim"], "claim-button claim-primary");
     // Plan 031 unit N (N7): a pinned statement's stance ("Agree", "Disagree", the statement card's words).
     const stance = el("span", { class: "claim-stance", "data-testid": "claim-stance" });
-    // Plan 031 unit N (N5, N7): "Add a run that shows it" on a pinned card (the run choices as buttons; with no run slot,
-    // wildfire's, the card's attach control opens instead), and "Remove" on an "I wonder" card.
-    const addRun = el("button", { type: "button", class: "claim-quiet claim-add-run", "data-testid": "claim-add-run", "aria-expanded": "false", "aria-controls": `${claim}-run-choices` }, pinWordText(P["W-NB-add-run"]));
-    const runChoices = el("div", { id: `${claim}-run-choices`, class: "claim-run-choices", role: "group", "aria-label": pinWordText(P["W-NB-add-run"]), "data-testid": "claim-run-choices" });
-    runChoices.hidden = true;
+    // Plan 031 unit N (N7): "Remove" on an "I wonder" card. Plan 031 iteration 2 (I2-N5; the owner: "The "Add a run that
+    // shows it" link and Attach Saved Runs button are redundant ... let's remove it"): the link is gone; "Attach saved
+    // runs" (the card's attach control) is the one way to add a run.
     const remove = el("button", { type: "button", class: "claim-quiet claim-remove", "data-testid": "claim-remove" }, pinWordText(P["W-NB-remove"]));
+    // Plan 031 iteration 2 (I2-N3): the garbage can, lower right of a pinned claim: discards it (to "Discarded"). An icon;
+    // its accessible name "Discard" is NOT approved wording (row N2-discard-name).
+    const discard = el("button", { type: "button", class: "claim-discard", "data-testid": "claim-discard", "aria-label": "Discard", title: "Discard" });
+    discard.innerHTML = TRASH_SVG;
+    // Plan 031 iteration 2 (I2-N2): the combined editor's reference: the card's words, read only (a pinned statement).
+    const fromRef = el("div", { class: "claim-test-from claim-edit-from", "data-testid": "claim-edit-from" });
+    const fromLabel = el("p", { class: "claim-test-from-label" }, TW ? shown(TW["W-CT-from"]) : "");
+    const fromWords = el("p", { class: "claim-test-from-words", "data-testid": "claim-edit-from-words" });
+    fromRef.append(fromLabel, fromWords);
+    fromRef.hidden = true;
     const attachRow = el("div", { class: "claim-attach-row", "data-testid": "claim-attach-row" });
     const attachQ = button("claim-attach-question", W["W-CL-attach-question"]);
     const targetLabel = el("label", { class: "claim-attach-label" }, shown(W["W-CL-attach-to"]));
@@ -485,7 +521,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const attachBtn = button("claim-attach", W["W-CL-attach"]);
     const need = el("span", { class: "claim-need", "data-testid": "claim-need" }, shown(W["W-CL-need-evidence"]));
     attachRow.append(attachQ, targetLabel, attachBtn, need);
-    actions.append(make, still, edit, addRun, remove);
+    actions.append(make, still, edit, remove);
 
     // The edit in place: the words and the run slot, Save and Cancel.
     const editForm = el("div", { class: "claim-edit", "data-testid": "claim-edit-form" });
@@ -498,8 +534,8 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const editRow = el("div", { class: "claim-actions" });
     editRow.append(editSave, editCancel);
     const runSlot = o.runSlot !== false;
-    if (runSlot) editForm.append(editText, runLabelEl, editRun, editRow);
-    else editForm.append(editText, editRow);
+    if (runSlot) editForm.append(fromRef, editText, runLabelEl, editRun, editRow);
+    else editForm.append(fromRef, editText, editRow);
     editForm.hidden = true;
 
     const editRunValue = (): number | null => {
@@ -510,7 +546,10 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       const n = Number(editRun.value);
       return editRun.value !== "" && Number.isInteger(n) ? n : null;
     };
+    // Plan 031 iteration 2: with no run slot an edit keeps every evidence ref the latest version cites (was: its first
+    // run only).
     const editContent = (): ClaimContent => {
+      if (!runSlot) return { text: editText.value, evidence: ((latestOf(record.entries())?.latest.evidence ?? []) as EvidenceRef[]).map((e) => ({ ...e })) };
       const run = editRunValue();
       return { text: editText.value, evidence: run === null ? [] : [{ kind: "run", run }] };
     };
@@ -524,8 +563,15 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       }
       return { text: c?.latest.text ?? "", because: "", frame: null, evidence: (c?.latest.evidence ?? []) as EvidenceRef[] };
     };
+    // Plan 031 iteration 2 (I2-N2, one editor): while the words are being edited the attach control still attaches to the
+    // version on the card (so runs can be added in the same editor); saving changed words with attachments asks the
+    // amendment-76 question as before. Was: attaching waited until the edit was saved.
+    const onScreenSaved = (): BoxContent => {
+      const c = latestOf(record.entries());
+      return { text: c?.latest.text ?? "", because: "", frame: null, evidence: (c?.latest.evidence ?? []) as EvidenceRef[] };
+    };
     const control: AttachControl | null = o.attach
-      ? createAttachControl({ name: claim, record, view: () => claimView(record.entries(), claim), onScreen, titles: o.attach.titles, focusFallback: () => [edit] })
+      ? createAttachControl({ name: claim, record, view: () => claimView(record.entries(), claim), onScreen: runSlot ? onScreen : onScreenSaved, titles: o.attach.titles, focusFallback: () => [edit] })
       : null;
 
     const fillRuns = (entries: readonly EvidenceEntry[], chosen: number | null): void => {
@@ -553,6 +599,13 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     edit.addEventListener("click", () => {
       const c = latestOf(record.entries());
       if (!c) return;
+      // Plan 031 iteration 2 (I2-N2): ONE editor for a pinned statement: the card's words read only ("The card said:"),
+      // the box for the student's own words ("Put this idea in your own words"), and the card's "Attach saved runs" open.
+      const pinnedSt = isPinnedStatement(c);
+      fromRef.hidden = !pinnedSt || TW === null;
+      fromWords.textContent = pinnedSt ? (statementWords(record.entries(), c.first.from!) ?? "") : "";
+      editText.placeholder = TW && (pinnedSt || c.form === "think") ? shown(TW["W-CT-prompt"]) : "";
+      if (control && control.group.hasAttribute("data-collapsed")) control.group.querySelector<HTMLButtonElement>(`[data-testid="${claim}-attach-open"]`)?.click();
       editText.value = c.latest.text;
       const ref = c.latest.evidence.find((x) => x.kind === "run");
       fillRuns(record.entries(), ref && ref.kind === "run" ? ref.run : null);
@@ -602,37 +655,12 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       refresh();
       (firstShownButton(pinned) ?? (makeAnother.hidden ? postedToggle : makeAnother)).focus();
     });
-    const fillRunChoices = (): void => {
-      const entries = record.entries();
-      const cited = new Set(claimEvidence(entries, claim).runs);
-      const opts2 = o.runChoices(entries).filter((c) => !cited.has(c.run));
-      runChoices.replaceChildren(
-        ...(opts2.length === 0
-          ? [el("span", { class: "claim-need", "data-testid": "claim-run-none" }, o.boxWords.noRun)]
-          : opts2.map((c) => {
-              const b = el("button", { type: "button", class: "claim-button claim-run-choice", "data-testid": "claim-run-choice", "data-run": String(c.run) }, c.description === "" ? c.label : `${c.label}: ${c.description}`);
-              b.addEventListener("click", () => {
-                const d = planClaimRun(record.entries(), claim, c.run);
-                runChoices.hidden = true;
-                addRun.setAttribute("aria-expanded", "false");
-                if (d) record.append(d);
-                (li.querySelector<HTMLElement>('[data-testid="claim-make"]:not([hidden])') ?? addRun).focus();
-              });
-              return b;
-            })),
-      );
-    };
-    addRun.addEventListener("click", () => {
-      if (o.runSlot === false) {
-        // Wildfire: no run slot; a run is added by attaching the saved run (the card's attach control, opened).
-        li.querySelector<HTMLButtonElement>(`[data-testid="${claim}-attach-open"]`)?.click();
-        return;
-      }
-      const open = runChoices.hidden;
-      if (open) fillRunChoices();
-      runChoices.hidden = !open;
-      addRun.setAttribute("aria-expanded", String(open));
-      if (open) runChoices.querySelector<HTMLElement>("button")?.focus();
+    discard.addEventListener("click", () => {
+      const d = planDiscard(record.entries(), claim);
+      if (!d) return;
+      record.append(d);
+      refresh();
+      (firstShownButton(pinned) ?? (makeAnother.hidden ? o.box.querySelector<HTMLElement>("textarea") : makeAnother))?.focus();
     });
     remove.addEventListener("click", () => {
       const d = planRemove(record.entries(), claim);
@@ -651,9 +679,10 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     });
     target.addEventListener("change", () => update(record.entries()));
 
-    li.append(pin, form, text, stance, editForm, chipsSlot, marks, actions, runChoices);
+    li.append(pin, form, text, stance, editForm, chipsSlot, marks, actions);
     if (subqOn) li.append(attachRow);
     if (control) li.append(control.ask, control.group);
+    li.append(discard);
     // Plan 031 unit N (seen in the smoke run's picture wildfire-06): a card made while its first version is being
     // delivered never had its attach control drawn (the control subscribes to the record after that entry), so it showed
     // its open-state heading and hint until the next entry. Drawn once now.
@@ -674,16 +703,15 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       // Plan 031 unit N: a pinned statement shows the statement's words as posed (the record's), until the student gives
       // it words of their own (an edit).
       const pinnedStatement = isPinnedStatement(c);
-      text.textContent = c.latest.text === "" && pinnedStatement ? (statementWords(entries, c.first.from!) ?? "") : c.latest.text;
+      text.textContent = cardWords(entries, c);
       if (pinnedStatement) li.dataset.pinnedFrom = c.first.from!;
       const st = pinnedStatement ? pinStance(entries, claim) : null;
       stance.textContent = st === "agree" ? STATEMENT_CARD_WORDS.agree : st === "disagree" ? STATEMENT_CARD_WORDS.disagree : "";
       stance.hidden = stance.textContent === "";
       if (st === "agree" || st === "disagree") stance.dataset.stance = st;
-      addRun.hidden = c.form !== "think" || P["W-NB-add-run"] === null || (o.runSlot === false && control === null);
       remove.hidden = !canRemove(entries, claim) || P["W-NB-remove"] === null;
-      if (addRun.hidden) runChoices.hidden = true;
-      else if (!runChoices.hidden) fillRunChoices();
+      // The garbage can on a pinned claim (not on an "I wonder" card, whose "Remove" does the same).
+      discard.hidden = !canDiscard(entries, claim) || !remove.hidden;
       chipsSlot.replaceChildren(chipsOf(entries, claim));
       const targets = attachedTargets(entries, claim);
       marks.replaceChildren(
@@ -752,42 +780,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   const views = new Map<string, CardView>();
   let band: HTMLElement | null = null;
 
-  // Plan 021, unit OX9: the new "I think" card "Test this" opens (not yet in the record), first in the pinned strip.
-  let pendingTest: { readonly from: string; readonly li: HTMLLIElement; readonly input: HTMLTextAreaElement } | null = null;
-  const makeTestCard = (from: TestFrom, TW: ClaimTestWords): { li: HTMLLIElement; input: HTMLTextAreaElement } => {
-    const li = el("li", { class: "claim-card claim-test-card", "data-testid": "claim-test-card", "data-form": "think", "data-from": from.statementId });
-    const formLabel = el("p", { class: "claim-form", "data-testid": "claim-form" }, shown(W["W-CL-think"]));
-    markDraft(formLabel, W["W-CL-think"]);
-    // The statement's words, read only, as a reference: displayed, never recorded.
-    const ref = el("div", { class: "claim-test-from", "data-testid": "claim-test-from" });
-    const refLabel = el("p", { class: "claim-test-from-label" }, shown(TW["W-CT-from"]));
-    markDraft(refLabel, TW["W-CT-from"]);
-    ref.append(refLabel, el("p", { class: "claim-test-from-words", "data-testid": "claim-test-from-words" }, from.words));
-    const input = el("textarea", { rows: "3", class: "claim-edit-text", "data-testid": "claim-test-text", placeholder: shown(TW["W-CT-prompt"]), "aria-label": TW["W-CT-prompt"].text });
-    const row = el("div", { class: "claim-actions" });
-    const save = button("claim-test-save", TW["W-CT-save"], "claim-button claim-primary");
-    const cancel = button("claim-test-cancel", TW["W-CT-cancel"], "claim-quiet");
-    row.append(save, cancel);
-    save.disabled = true;
-    input.addEventListener("input", () => {
-      save.disabled = input.value.trim() === "";
-    });
-    save.addEventListener("click", () => {
-      const d = planTestClaim(record.entries(), { text: input.value, from: from.statementId }, o.testFromIds);
-      if (!d) return;
-      pendingTest = null;
-      record.append(d);
-      refresh();
-      views.get(d.claim!)?.li.querySelector<HTMLElement>('[data-testid="claim-edit"]')?.focus();
-    });
-    cancel.addEventListener("click", () => {
-      pendingTest = null;
-      refresh();
-      o.box.querySelector<HTMLElement>("textarea")?.focus();
-    });
-    li.append(el("span", { class: "claim-pin", "aria-hidden": "true" }), formLabel, ref, input, row);
-    return { li, input };
-  };
+  // Plan 021, unit OX9's separate "I think" card opened by "Test this" is retired (plan 031 iteration 2, I2-N2: the owner,
+  // "I got two cards ... The former is correct"): the statement is pinned by the answer (or the triad's pick), and its
+  // "Edit" is the one place to put it in the student's own words.
 
   const sync = (target: HTMLElement, items: readonly HTMLElement[]): void => {
     const now = [...target.children];
@@ -798,21 +793,12 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   // box whole in the tab (so its Save is in view without scrolling), never less than PINNED_MIN_PX; beyond it the strip
   // scrolls by itself. Measured on each redraw and whenever the tab or the window changes size. Not laid out (a test's
   // DOM, or the Runs tab open): nothing is set.
+  // Plan 031 iteration 2 (I2-N4 a; the owner: "The pinned claims window doesn't vertical-scroll fully"): the stack and
+  // the box are never shown together any more, so the stack is never capped: it is as tall as its cards and the tab
+  // scrolls it whole. The cap's arithmetic (pinnedMaxHeight) is kept, unused here.
   const fitPinned = (): void => {
-    const region = o.region;
-    if (pinned.hidden || region.clientHeight === 0 || !pinned.isConnected) {
-      pinned.style.removeProperty("max-height");
-      if (pinned.getAttribute("style") === "") pinned.removeAttribute("style");
-      return;
-    }
-    const r = region.getBoundingClientRect();
-    const padBottom = parseFloat(getComputedStyle(region).paddingBottom) || 0;
-    const max = pinnedMaxHeight({
-      regionHeight: region.clientHeight - padBottom,
-      boxBottom: o.box.getBoundingClientRect().bottom - r.top + region.scrollTop - region.clientTop,
-      pinnedHeight: pinned.getBoundingClientRect().height,
-    });
-    pinned.style.maxHeight = `${max}px`;
+    pinned.style.removeProperty("max-height");
+    if (pinned.getAttribute("style") === "") pinned.removeAttribute("style");
   };
   const View = document.defaultView;
   if (View && "ResizeObserver" in View) new View.ResizeObserver(() => fitPinned()).observe(o.region);
@@ -829,10 +815,10 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       }
       v.update(entries);
     }
-    sync(pinned, [...(pendingTest ? [pendingTest.li] : []), ...m.pinned.map((c) => views.get(c.claim)!.li)]);
+    sync(pinned, m.pinned.map((c) => views.get(c.claim)!.li));
     sync(list, m.claims.map((c) => views.get(c.claim)!.li));
     // Plan 031 unit N (N3, N4): which view of My Claims is open (see `composing`).
-    const anyPinned = m.pinned.length > 0 || pendingTest !== null;
+    const anyPinned = m.pinned.length > 0;
     if (!anyPinned) composing = false;
     const showPins = anyPinned && !composing;
     pinned.hidden = !showPins;
@@ -843,46 +829,25 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     viewPins.setAttribute("aria-expanded", String(!pinned.hidden));
     o.region.dataset.claimSection = showPins ? "pins" : "make";
     fitPinned();
-    // The posted claims: the third accordion, its list shown only while opened.
-    postedToggle.hidden = m.claims.length === 0;
+    // The posted claims: the third accordion, its list shown only while opened. Plan 031 iteration 2 (I2-N3): the
+    // discarded statements at its bottom, under "Discarded", read only.
+    postedToggle.hidden = m.claims.length + m.discarded.length === 0;
     list.hidden = m.claims.length === 0 || !postedOpen;
-    postedToggle.setAttribute("aria-expanded", String(!list.hidden));
-
-    // Sub-questions of this activity, each with the claims attached to it.
-    if (subqOn) {
-      const by = new Map(claimsOf(entries).map((c) => [c.claim, c]));
-      subqList.replaceChildren(
-        ...currentSubqs(entries).map((s) => {
-          const li = el("li", { class: "claim-subq", "data-testid": "claim-subq", "data-subq": s.subQuestion });
-          li.append(el("p", { class: "claim-subq-text", "data-testid": "claim-subq-text" }, s.text));
-          const under = el("ul", { class: "claim-subq-claims", "data-testid": "claim-subq-claims" });
-          for (const id of attachedTo(entries, s.subQuestion)) {
-            const c = by.get(id);
-            if (!c) continue;
-            const row = el("li", { class: "claim-subq-claim", "data-testid": "claim-subq-claim", "data-claim": id });
-            const off = button("claim-detach", W["W-CL-detach"], "claim-quiet");
-            off.dataset.target = s.subQuestion;
-            off.addEventListener("click", () => {
-              const d = planClaimDetach(record.entries(), id, s.subQuestion);
-              if (d) record.append(d);
-            });
-            row.append(el("span", {}, `${shown(W["W-CL-claim"])} ${c.latest.text}`), off);
-            under.append(row);
-          }
-          under.hidden = under.children.length === 0;
-          li.append(under);
-          return li;
-        }),
-      );
-    }
+    discardedList.replaceChildren(
+      ...m.discarded.map((c) => {
+        const li = el("li", { class: "claim-card claim-card-past claim-card-discarded", "data-testid": "claim-discarded-card", "data-claim": c.claim, "data-form": c.form });
+        li.append(el("p", { class: "claim-text", "data-testid": "claim-text" }, cardWords(entries, c)));
+        return li;
+      }),
+    );
+    discardedSection.hidden = m.discarded.length === 0 || !postedOpen;
+    postedToggle.setAttribute("aria-expanded", String(postedOpen && !(list.hidden && discardedSection.hidden)));
 
     // Past activities: their statements and sub-questions, read only, collapsed.
-    const pastSubqs = subQuestionsOf(entries).filter((s) => s.page !== null && o.activityOf(s.page) !== here);
-    pastList.replaceChildren(
-      ...m.past.map((c) => pastCard(entries, c)),
-      ...pastSubqs.map((s) => el("li", { class: "claim-subq claim-card-past", "data-testid": "claim-past-subq", "data-subq": s.subQuestion }, s.text)),
-    );
-    past.hidden = m.past.length + pastSubqs.length === 0;
+    // Plan 031 iteration 2 (I2-N4 d): a past activity's sub-questions are listed once, under their question in My
+    // Questions (was: here too).
+    pastList.replaceChildren(...m.past.map((c) => pastCard(entries, c)));
+    past.hidden = m.past.length === 0;
 
     // Plan 021, unit OX2: the earlier questions, each with its claims and sub-questions (and theirs), read only.
     const groups = questionHistory(entries, o.page, o.activityOf).earlier;
@@ -942,18 +907,69 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     for (const sq of subQuestionsOf(entries)) add("sub", sq.subQuestion, sq.text);
     return out;
   };
+  // Plan 031 iteration 2 (I2-N4 d): a sub-question is listed once, UNDER its question (the question in force on its page
+  // when it was written: the student's written one, else the activity's), with its storyboard button and the claims
+  // attached to it; one whose question is not listed stands on its own.
+  const parentOf = (entries: readonly EvidenceEntry[], sq: { readonly page: string | null; readonly seq: number }): string | null => {
+    if (sq.page === null) return null;
+    const q = questionBoundAt(entries, sq.page, sq.seq);
+    if (q && q.source === "written") return questionKey(q);
+    return o.activityQuestion?.(sq.page)?.key ?? (q ? questionKey(q) : null);
+  };
   const renderQuestions = (entries: readonly EvidenceEntry[]): void => {
     const items = questionItems(entries);
+    const by = new Map(claimsOf(entries).map((c) => [c.claim, c]));
+    const subs = subQuestionsOf(entries);
+    const itemLi = (q: { kind: "central" | "sub"; key: string; text: string }): HTMLLIElement => {
+      const li = el("li", { class: `claim-question claim-question-${q.kind}`, "data-testid": "claim-question", "data-question-kind": q.kind, "data-question": q.key });
+      li.append(el("p", { class: "claim-question-text", "data-testid": "claim-question-text" }, q.text));
+      if (o.addToStoryboard) {
+        li.dataset.storyAdd = "true";
+        li.append(storyAddButton({ kind: "question", ref: q.key, text: q.text }, o.addToStoryboard));
+      }
+      if (q.kind === "sub") {
+        // The claims attached to this sub-question (plan 020 CL1), each with Detach.
+        const under = el("ul", { class: "claim-subq-claims", "data-testid": "claim-subq-claims" });
+        for (const id of attachedTo(entries, q.key)) {
+          const c = by.get(id);
+          if (!c) continue;
+          const row = el("li", { class: "claim-subq-claim", "data-testid": "claim-subq-claim", "data-claim": id });
+          const off = button("claim-detach", W["W-CL-detach"], "claim-quiet");
+          off.dataset.target = q.key;
+          off.addEventListener("click", () => {
+            const d = planClaimDetach(record.entries(), id, q.key);
+            if (d) record.append(d);
+          });
+          row.append(el("span", {}, `${shown(W["W-CL-claim"])} ${cardWords(entries, c)}`), off);
+          under.append(row);
+        }
+        under.hidden = under.children.length === 0;
+        li.append(under);
+      }
+      return li;
+    };
+    const centrals = items.filter((x) => x.kind === "central");
+    const centralKeys = new Set(centrals.map((x) => x.key));
+    const nested = new Map<string, HTMLLIElement[]>();
+    const loose: HTMLLIElement[] = [];
+    for (const q of items.filter((x) => x.kind === "sub")) {
+      const sq = subs.find((x) => x.subQuestion === q.key);
+      const parent = sq ? parentOf(entries, sq) : null;
+      if (parent !== null && centralKeys.has(parent)) nested.set(parent, [...(nested.get(parent) ?? []), itemLi(q)]);
+      else loose.push(itemLi(q));
+    }
     questionList.replaceChildren(
-      ...items.map((q) => {
-        const li = el("li", { class: `claim-question claim-question-${q.kind}`, "data-testid": "claim-question", "data-question-kind": q.kind, "data-question": q.key });
-        li.append(el("p", { class: "claim-question-text", "data-testid": "claim-question-text" }, q.text));
-        if (o.addToStoryboard) {
-          li.dataset.storyAdd = "true";
-          li.append(storyAddButton({ kind: "question", ref: q.key, text: q.text }, o.addToStoryboard));
+      ...centrals.map((q) => {
+        const li = itemLi(q);
+        const kids = nested.get(q.key) ?? [];
+        if (kids.length > 0) {
+          const ul = el("ul", { class: "claim-question-subs", "data-testid": "claim-question-subs" });
+          ul.append(...kids);
+          li.append(ul);
         }
         return li;
       }),
+      ...loose,
     );
     questionList.hidden = items.length === 0;
     // Plan 031 unit N (N2): every question goes into the storyboard's drawer by itself, once (the drawer ignores an
@@ -972,12 +988,13 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const under = underQuestion(entries, o.page, o.activityOf);
     const MAX = 3;
     const chips = under.slice(0, MAX).map((c) => {
-      const t = `${W["W-CL-claim"].text} ${c.latest.text}`;
+      // Plan 031 iteration 2 (I2-N4 b): a posted pinned statement shows its words (was "I claim " alone).
+      const t = `${W["W-CL-claim"].text} ${cardWords(entries, c)}`;
       return el("span", { class: "cq-claim", "data-testid": "cq-claim", "data-claim": c.claim, title: t }, t);
     });
     if (under.length > MAX) {
       const rest = under.slice(MAX);
-      chips.push(el("span", { class: "cq-claim cq-claim-more", "data-testid": "cq-claim-more", title: rest.map((c) => c.latest.text).join("\n") }, `+${rest.length}`));
+      chips.push(el("span", { class: "cq-claim cq-claim-more", "data-testid": "cq-claim-more", title: rest.map((c) => cardWords(entries, c)).join("\n") }, `+${rest.length}`));
     }
     slot.replaceChildren(...chips);
   };
@@ -1043,6 +1060,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
         subQuestions: g.subQuestions.map((s) => ({ id: s.subQuestion, text: s.text, claims: [...s.claims] })),
       })),
       section: o.region.dataset.claimSection === "pins" ? "pins" : "make",
+      discarded: m.discarded.map((c) => c.claim),
       wonder: m.pinned.filter((c) => isWonderCard(entries, c.claim)).map((c) => c.claim),
       questions: questionItems(entries),
       cards: claimsOf(entries).map((c) => {
@@ -1070,19 +1088,33 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       band = b;
       renderUnderQuestion(record.entries());
     },
-    test: (from, TW) => {
+    // Plan 031 iteration 2 (I2-N1, I2-N2): "Test this claim": the statement is (or stays) pinned, the pinned view opens,
+    // focus goes to its card. Was (OX9): a separate "I think" card asking for the student's own words.
+    test: (from) => {
       if (from.statementId === "") return false;
-      // Plan 031 unit N: the new card opens in the pinned view.
-      composing = false;
-      if (pendingTest?.from !== from.statementId) {
-        pendingTest = { from: from.statementId, ...makeTestCard(from, TW) };
+      let id = activePinFrom(record.entries(), from.statementId, o.page, o.activityOf);
+      if (id === null) {
+        const d = planPinStatement(record.entries(), from.statementId, o.page, o.activityOf);
+        if (d) id = (record.append(d) as { claim?: string }).claim ?? null;
       }
+      composing = false;
       refresh();
-      pendingTest.input.focus();
-      pendingTest.li.scrollIntoView?.({ block: "nearest" });
+      const li = id ? views.get(id)?.li : undefined;
+      if (li) {
+        firstShownButton(li)?.focus();
+        li.scrollIntoView?.({ block: "nearest" });
+      }
+      return id !== null;
+    },
+    testing: () => null,
+    dismiss: (statementId) => {
+      const id = activePinFrom(record.entries(), statementId, o.page, o.activityOf);
+      const d = id ? planDiscard(record.entries(), id) : null;
+      if (!d) return false;
+      record.append(d);
+      refresh();
       return true;
     },
-    testing: () => pendingTest?.from ?? null,
     refresh,
     status,
   };
@@ -1261,6 +1293,92 @@ export const CLAIM_CARDS_CSS = `
   font: 400 17px/1.25 var(--nb-hand, cursive);
   color: #2f2a24;
   overflow-wrap: anywhere;
+}
+.claim-question-subs {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+/* Plan 031 iteration 2 (I2-N5): the stance as a red rubber stamp, slightly turned (#b3261e on the cards' yellow, blue
+   or white: about 6:1 or better; the notebook's colours are the same in dark mode). */
+.claim-stance[data-stance="disagree"] {
+  padding: 0 6px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  color: #b3261e;
+  font: 800 13px/1.35 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  opacity: 0.88;
+}
+/* Plan 031 iteration 2 (I2-N3): the garbage can, quiet, at the card's lower right. */
+.claim-card { padding-bottom: 14px; }
+.claim-discard {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #6b6157;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.claim-discard:hover, .claim-discard:focus-visible {
+  opacity: 1;
+  color: #2f2a24;
+  background: rgba(255, 255, 255, 0.8);
+}
+.claim-discard:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 1px;
+}
+.claim-discard[hidden], .claim-discarded[hidden], .claim-edit-from[hidden] {
+  display: none !important;
+}
+.claim-discarded {
+  margin: 8px 0 0;
+}
+.claim-discarded-heading {
+  margin: 0 0 4px;
+  font: 400 15px/1.2 var(--nb-hand, cursive);
+  color: #6b6157;
+}
+.claim-card-discarded {
+  opacity: 0.7;
+}
+/* Plan 031 iteration 2 (I2-N1): the answered card's "Test this claim" and the small "Dismiss". */
+.statement-card[data-settled="true"] .statement-card-test {
+  padding: 4px 12px;
+  border: 1px solid #1a5fb4;
+  border-radius: 6px;
+  background: #1a5fb4;
+  color: #fff;
+  font: 500 13px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.statement-card-dismiss {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a5fb4;
+  font: 400 12px/1.3 system-ui, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.statement-card-dismiss[hidden] {
+  display: none;
 }
 .claim-question > button {
   position: absolute;

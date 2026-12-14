@@ -6,6 +6,7 @@
 import { FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIADS, NOTEBOOK_WORDS, type ActionRequest, type EvidenceEntry, type StreamEvent, type ThinkingEntry } from "@hazbot/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { adaptationsOf, wroteOn } from "../evidence/arc-stages";
+import { planClaimRun } from "../evidence/claims";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { recordSignPick } from "../evidence/sign-pick";
 import { createMemoryStore } from "../evidence/store";
@@ -57,15 +58,22 @@ const q = <E extends Element = HTMLElement>(sel: string, root: ParentNode = docu
 const qa = (sel: string, root: ParentNode = document): HTMLElement[] => [...root.querySelectorAll<HTMLElement>(sel)];
 const tid = (id: string, root: ParentNode = document) => q(`[data-testid="${id}"]`, root);
 const card = (claim: string) => q(`[data-testid="claim-card"][data-claim="${claim}"]`);
+// Plan 031 iteration 2 (I2-N5; named edit): card mode has no run slot; a run is cited at the record (planClaimRun) after
+// "Investigate my claim" (was: the box's hidden pulldown set to `runNo`). `cur` is the page's record (floodPage sets it).
+let cur: EvidenceRecord | null = null;
 const write = (text: string, runNo = ""): void => {
   (tid("flood-words-text") as HTMLTextAreaElement).value = text;
-  (tid("flood-words-run") as HTMLSelectElement).value = runNo;
   tid("flood-words-save").click();
+  if (runNo !== "" && cur) {
+    const id = thinking(cur).at(-1)!.claim!;
+    cur.append(planClaimRun(cur.entries(), id, Number(runNo))!);
+  }
 };
 
 // The flood page as main.ts builds it with the profile: the words box and the cards in the thinking region, a left
 // column with a shelf, the notebook over both.
 function floodPage(r: EvidenceRecord, search = ON, page = PAGE, add?: (item: unknown) => void) {
+  cur = r;
   const surface = createSurface(app);
   const debug = { events: () => [], messages: () => [], state: () => null, rectOf: () => ({ x: 0, y: 0, width: 0, height: 0 }) } as DebugHandle;
   const words = mountFloodWords({ sim: SIMS["flooding-model"] as never, surface, debug }, r, page, search, add ? { addToStoryboard: add as never } : {})!;
@@ -118,7 +126,9 @@ describe("N2: My Questions: the central questions and sub-questions, from every 
     expect(items[0]!.key).toBe("activity:a2");
     expect(items[1]!.key).toBe("activity:a1");
     expect(items[2]).toEqual({ kind: "sub", key: "subq-1", text: "Does a longer storm matter?" });
-    expect(qa('[data-testid="claim-question"]').map((x) => x.dataset.questionKind)).toEqual(["central", "central", "sub"]);
+    // Plan 031 iteration 2 (I2-N4 d; named edit): the sub-question is listed under its question (a2's), so in the DOM it
+    // follows a2's central question (was flat: central, central, sub).
+    expect(qa('[data-testid="claim-question"]').map((x) => x.dataset.questionKind)).toEqual(["central", "sub", "central"]);
     expect(add.mock.calls.map((c) => c[0])).toEqual(items.map((x) => ({ kind: "question", ref: x.key, text: x.text })));
     // A new sub-question is listed and added; the earlier ones are not added again.
     tid("claim-subq-add").click();
@@ -175,44 +185,21 @@ describe("N4: pinned claims fill My Claims; the two accordions exchange; My Post
   });
 });
 
-describe("N5: Add a run that shows it (a link, not a pulldown); Investigate my claim pins and collapses", () => {
-  it("the link shows the runs as buttons; the choice is a chip; Investigate pins with the run and collapses the section", () => {
+// Plan 031 iteration 2 (I2-N5; named edit): the link "Add a run that shows it" is removed everywhere; "Attach saved runs"
+// on the card is the one way to add a run. Was: two tests of the link (the box's run buttons; a pinned card's).
+describe("N5: no run link; Investigate my claim pins and collapses; a run is added with the card's Attach saved runs", () => {
+  it("no pulldown or link in the box; Investigate pins and collapses; the card has Attach saved runs", () => {
     const r = newRecord();
     run(r);
     const { words } = floodPage(r);
-    expect(tid("flood-words-run").hidden).toBe(true);
-    const link = tid("flood-words-add-run");
-    expect([link.tagName, link.textContent, link.getAttribute("aria-expanded")]).toEqual(["BUTTON", "Add a run that shows it", "false"]);
-    link.click();
-    expect(link.getAttribute("aria-expanded")).toBe("true");
-    const choices = qa('[data-testid="flood-words-run-choice"]');
-    expect(choices.map((b) => b.dataset.run)).toEqual(["1"]);
-    choices[0]!.click();
-    expect((tid("flood-words-run") as HTMLSelectElement).value).toBe("1");
-    expect(tid("flood-words-run-chosen").hidden).toBe(false);
-    expect(tid("flood-words-run-chosen").textContent).toMatch(/^Run 1/);
+    expect(qa('[data-testid="flood-words-run"], [data-testid="flood-words-add-run"], [data-testid="claim-add-run"]')).toEqual([]);
     (tid("flood-words-text") as HTMLTextAreaElement).value = "Heavy rain floods more land.";
     expect(tid("flood-words-save").textContent).toBe("Investigate my claim");
     tid("flood-words-save").click();
-    expect(thinking(r).map((e) => [e.claim, e.form, e.evidence])).toEqual([["claim-1", "think", [{ kind: "run", run: 1 }]]]);
+    expect(thinking(r).map((e) => [e.claim, e.form, e.evidence])).toEqual([["claim-1", "think", []]]);
     expect(words.cards!.status()).toMatchObject({ pinned: ["claim-1"], section: "pins" });
     expect(tid("flood-words").hidden).toBe(true);
-    expect(tid("flood-words-run-chosen").hidden).toBe(true);
-  });
-  it("on a pinned card, the same link adds a run: a new version citing it", () => {
-    const r = newRecord();
-    run(r);
-    floodPage(r);
-    write("Rain floods.");
-    const link = tid("claim-add-run", card("claim-1"));
-    expect(link.textContent).toBe("Add a run that shows it");
-    link.click();
-    qa('[data-testid="claim-run-choice"]', card("claim-1"))[0]!.click();
-    expect(thinking(r).map((e) => [e.version, e.evidence])).toEqual([
-      [1, []],
-      [2, [{ kind: "run", run: 1 }]],
-    ]);
-    expect(tid("claim-make", card("claim-1")).hidden).toBe(false);
+    expect(tid("claim-1-attach-open", card("claim-1")).textContent).toBe("Attach saved runs");
   });
 });
 
@@ -297,9 +284,8 @@ describe("N7: Agree or Disagree pins the statement; Wonder pins an \"I wonder\" 
     expect([tid("claim-form", card("claim-1")).textContent, card("claim-1").dataset.wonder]).toEqual(["I wonder", "true"]);
     expect(tid("claim-remove", card("claim-1")).hidden).toBe(false);
     expect(tid("claim-remove", card("claim-1")).textContent).toBe("Remove");
-    // A run added: "I think", no Remove.
-    tid("claim-add-run", card("claim-1")).click();
-    qa('[data-testid="claim-run-choice"]', card("claim-1"))[0]!.click();
+    // A run added (cited at the record: plan 031 iteration 2 removed the link): "I think", no Remove.
+    r.append(planClaimRun(r.entries(), "claim-1", 1)!);
     expect([tid("claim-form", card("claim-1")).textContent, card("claim-1").dataset.wonder]).toEqual(["I think", undefined]);
     expect(tid("claim-remove", card("claim-1")).hidden).toBe(true);
     // Remove: a new version marked removed; the card is gone everywhere.
@@ -399,7 +385,7 @@ describe("N9: the arc's write-your-own point rings the claim-making section, or 
 });
 
 describe("the same layout on wildfire's claim cards (no run slot, no central question)", () => {
-  it("Make a claim; Investigate pins; Add a run that shows it opens the card's attach control; no question listed", () => {
+  it("Make a claim; Investigate pins; the card's Attach saved runs (no run link); no question listed", () => {
     const surface = createSurface(app);
     const r = createRecord({ store: createMemoryStore([]), now: () => ++t, sessionId: "n031-wf" });
     r.setRung("a2p5");
@@ -414,7 +400,8 @@ describe("the same layout on wildfire's claim cards (no run slot, no central que
     // open heading and "Save what you think first" on a new card before this fix).
     expect(tid("claim-1-attached", card("claim-1")).hasAttribute("data-collapsed")).toBe(true);
     expect(tid("claim-1-attach-hint", card("claim-1")).hidden).toBe(true);
-    tid("claim-add-run", card("claim-1")).click();
-    expect(tid("claim-1-attach-open", card("claim-1")).getAttribute("aria-expanded")).toBe("true");
+    // Plan 031 iteration 2 (named edit): no run link; the card's Attach saved runs is the way (was: the link opened it).
+    expect(qa('[data-testid="claim-add-run"]')).toEqual([]);
+    expect(tid("claim-1-attach-open", card("claim-1"))).not.toBeNull();
   });
 });

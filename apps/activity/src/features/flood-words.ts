@@ -42,7 +42,7 @@ import { curriculumFor, resolveSim } from "../curricula/index";
 import { engineFreeFacts } from "../curricula/parts";
 import { starterOffer, type WordsBox } from "./words-box";
 import { attachOn } from "./attach-control";
-import type { ClaimCards } from "./claim-cards";
+import { claimCardsState, type ClaimCards } from "./claim-cards";
 import { mountClaimWords, titlesOf } from "./claim-words";
 import type { DrawerItem } from "../storyboard/types";
 import { questionOn, questionPlace } from "./question-switch";
@@ -110,7 +110,9 @@ export function mountFloodWords(
     runChoices: floodRunChoices,
     starter: starterOffer(vocabulary, starters ?? null, search),
     vocabulary,
-    attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
+    // Plan 031 iteration 2 (I2-N5): with the claim cards, every card has "Attach saved runs" (the one way to add a run),
+    // on every family (the Lab's profile has no attach=1). Without the cards, attach=1 decides, as before.
+    attach: attachOn(search) || "words" in claimCardsState(search) ? { titles: titlesOf(ctx.sim) } : null,
     activityOf: (p) => member?.pages[p] ?? p,
     question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page).kind !== "none",
     // Plan 021, unit OX2: a question-set entry's words (the student's own, or the curriculum's approved question;

@@ -164,9 +164,8 @@ export interface WordsBoxOptions {
   readonly cards?: {
     readonly save: (c: { readonly text: string; readonly evidence: readonly EvidenceRef[]; readonly starter: ThinkingStarter | null }) => boolean;
     // Plan 031 unit N (N3, N5; docs/completion/031-N.md): the claim-making section's words, the owner's own (rows
-    // W-NB-make-claim, W-NB-add-run, W-NB-investigate): the label "Make a claim" in place of "What I think", the link "Add
-    // a run that shows it" in place of the run pulldown (the pulldown stays in the DOM, hidden, holding the choice; the
-    // link shows the runs as buttons), and the button "Investigate my claim" in place of Save. Absent: as plan 020 CL1.
+    // W-NB-make-claim, W-NB-investigate): the label "Make a claim" in place of "What I think" and the button "Investigate
+    // my claim" in place of Save (`addRun` is no longer shown: plan 031 iteration 2). Absent: as plan 020 CL1.
     readonly words?: { readonly legend: string; readonly addRun: string; readonly investigate: string };
   } | null;
   // Plan 020, unit WF3 (wildfire's claim cards; docs/completion/020-WF3.md): false leaves out the run slot (its label and
@@ -254,60 +253,10 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
       })
     : null;
   const runSlot = opts.runSlot !== false;
-  // Plan 031 unit N (N5): with the claim-making words, the run pulldown is replaced by the link "Add a run that shows it",
-  // which shows the run choices as buttons; the chosen run is shown as a chip (its choice's own label). The pulldown
-  // stays, hidden, as the place the choice is held (so everything that reads or sets it is unchanged).
-  let runLink: { refresh(): void; clear(): void } | null = null;
-  if (runSlot && cardWords) {
-    const label = el("label", { for: `${name}-run`, hidden: "" }, W.runSlot);
-    runSel.hidden = true;
-    const link = el("button", { type: "button", class: "claim-quiet thinking-add-run", "data-testid": `${name}-add-run`, "aria-expanded": "false", "aria-controls": `${name}-run-choices` }, cardWords.addRun);
-    const chosen = el("span", { class: "claim-chip thinking-run-chosen", "data-testid": `${name}-run-chosen`, hidden: "" });
-    const choices = el("div", { id: `${name}-run-choices`, class: "thinking-run-choices", role: "group", "aria-label": cardWords.addRun, "data-testid": `${name}-run-choices`, hidden: "" });
-    const showChosen = (): void => {
-      const opt = Array.from(runSel.options).find((o) => o.value !== "" && o.value === runSel.value);
-      chosen.textContent = opt ? (opt.textContent ?? "") : "";
-      chosen.hidden = !opt;
-    };
-    const fill = (): void => {
-      const opts2 = Array.from(runSel.options).filter((o) => o.value !== "");
-      choices.replaceChildren(
-        ...(opts2.length === 0
-          ? [el("span", { class: "thinking-run-none", "data-testid": `${name}-run-none` }, W.noRun)]
-          : opts2.map((o) => {
-              const b = el("button", { type: "button", class: "claim-button thinking-run-choice", "data-testid": `${name}-run-choice`, "data-run": o.value, "aria-pressed": String(o.value === runSel.value) }, o.textContent ?? "");
-              b.addEventListener("click", () => {
-                runSel.value = o.value;
-                runSel.dispatchEvent(new Event("change", { bubbles: true }));
-                choices.hidden = true;
-                link.setAttribute("aria-expanded", "false");
-                showChosen();
-                link.focus();
-              });
-              return b;
-            })),
-      );
-    };
-    link.addEventListener("click", () => {
-      const open = choices.hidden;
-      if (open) fill();
-      choices.hidden = !open;
-      link.setAttribute("aria-expanded", String(open));
-      if (open) choices.querySelector<HTMLElement>("button")?.focus();
-    });
-    set.append(label, runSel, link, chosen, choices);
-    runLink = {
-      refresh: () => {
-        if (!choices.hidden) fill();
-        showChosen();
-      },
-      clear: () => {
-        choices.hidden = true;
-        link.setAttribute("aria-expanded", "false");
-        showChosen();
-      },
-    };
-  } else if (runSlot) set.append(el("label", { for: `${name}-run` }, W.runSlot), runSel);
+  // Plan 031 unit N (N5) built a link "Add a run that shows it" here; plan 031 iteration 2 (I2-N5) removed it: in card
+  // mode the box has no run slot (claim-words.ts passes runSlot false), and "Attach saved runs" on the card is the one
+  // way to add a run.
+  if (runSlot) set.append(el("label", { for: `${name}-run` }, W.runSlot), runSel);
   set.append(save, status);
   if (control) set.append(control.ask, control.group);
   ctx.surface.thinking.append(set);
@@ -325,7 +274,6 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
     if (chosen && !options.some((o) => o.value === chosen)) options.push(el("option", { value: chosen }, runLabel(Number(chosen))));
     runSel.replaceChildren(...options);
     runSel.value = chosen;
-    runLink?.refresh();
   };
 
   const plan = (): ThinkingDraft | null => {
@@ -345,7 +293,6 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
         // claim to be created").
         area.value = "";
         runSel.value = "";
-        runLink?.clear();
         starter = null;
         if (sel) for (const s of Object.values(sel)) s.value = "";
         status.textContent = W.saved;

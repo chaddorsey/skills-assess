@@ -21,6 +21,8 @@ const SVG = "http://www.w3.org/2000/svg";
 // A notebook with a plus; and a check (the "added" state).
 const NOTEBOOK_PLUS = "M4 2.5h7.5a1 1 0 0 1 1 1V9M4 2.5v11h5M4 2.5H3M4 13.5H3M6.5 5.5h3M12.5 10.5v4M10.5 12.5h4";
 const CHECK = "M3.5 8.5l3 3 6-7";
+// Plan 031 iteration 2: the "storyboard-check": the notebook with a check in place of the plus.
+const NOTEBOOK_CHECK = "M4 2.5h7.5a1 1 0 0 1 1 1V9M4 2.5v11h5M4 2.5H3M4 13.5H3M6.5 5.5h3M9.5 12.5l1.8 1.8 3.2-3.8";
 
 function icon(doc: Document, d: string): SVGSVGElement {
   const svg = doc.createElementNS(SVG, "svg");
@@ -36,6 +38,21 @@ function icon(doc: Document, d: string): SVGSVGElement {
   p.setAttribute("stroke-linejoin", "round");
   svg.append(p);
   return svg;
+}
+
+// Plan 031 iteration 2 (I2-N5; docs/completion/031-N.md): the "storyboard-check" state. The storyboard, once mounted
+// (storyboard/shell.ts), tells this module how to ask whether an item is in its drawer (`setStoryDrawerProbe`) and when
+// the drawer changes (`notifyStoryDrawer`); every button then shows, while its item is in the drawer, a notebook with a
+// check and the accessible name "Added to storyboard" (W-SB-added, approved), else the notebook with a plus and "Add to
+// storyboard". Without a probe (no storyboard mounted, a test) a button is exactly as before.
+let probe: ((item: DrawerItem) => boolean) | null = null;
+const live = new Set<() => void>();
+export function setStoryDrawerProbe(p: ((item: DrawerItem) => boolean) | null): void {
+  probe = p;
+  notifyStoryDrawer();
+}
+export function notifyStoryDrawer(): void {
+  for (const f of [...live]) f();
 }
 
 // The button for one item. `word` defaults to the wording store's approved rows (unit SB-G; was ADD_WORDS).
@@ -54,11 +71,33 @@ export function storyAddButton(item: DrawerItem, add: (item: DrawerItem) => void
   b.title = label;
   b.append(icon(doc, NOTEBOOK_PLUS));
   let timer: ReturnType<typeof setTimeout> | null = null;
+  // Plan 031 iteration 2: the drawn state, from the probe (see above); a button no longer on the page stops listening.
+  const draw = (): void => {
+    if (!b.isConnected && b.dataset.drawn === "true") {
+      live.delete(draw);
+      return;
+    }
+    b.dataset.drawn = "true";
+    if (timer !== null) return;
+    const inIt = probe !== null && probe(item);
+    if (inIt) b.dataset.inStoryboard = "true";
+    else delete b.dataset.inStoryboard;
+    const now = inIt ? word("W-SB-added") : label;
+    b.setAttribute("aria-label", now);
+    b.title = now;
+    b.replaceChildren(icon(doc, inIt ? NOTEBOOK_CHECK : NOTEBOOK_PLUS));
+  };
+  if (probe !== null) {
+    live.add(draw);
+    draw();
+  } else live.add(draw);
   b.addEventListener("click", (ev) => {
     // Inside a run card's <summary> or <details>, a press must not open or close the card.
     ev.preventDefault();
     ev.stopPropagation();
-    add({ kind: item.kind, ref: item.ref });
+    // Plan 031 iteration 2 (I2-N4 e): the whole item (a question carries its words); was { kind, ref } only, which left
+    // a question's drawer tile blank.
+    add({ ...item });
     b.dataset.added = "true";
     b.replaceChildren(icon(doc, CHECK));
     b.title = word("W-SB-added");
@@ -68,6 +107,7 @@ export function storyAddButton(item: DrawerItem, add: (item: DrawerItem) => void
       delete b.dataset.added;
       b.replaceChildren(icon(doc, NOTEBOOK_PLUS));
       b.title = label;
+      if (probe !== null) draw();
     }, ADDED_MS);
   });
   return b;
@@ -109,6 +149,10 @@ export const STORY_ADD_CSS = `
   color: #2f2a24;
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 0 0 1px rgba(52, 44, 34, 0.25);
+}
+.story-add[data-in-storyboard] {
+  opacity: 1;
+  color: #2c7a3f;
 }
 .story-add[data-added] {
   opacity: 1;
