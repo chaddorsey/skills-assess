@@ -1409,3 +1409,44 @@ rejected "one generic situations row for every family", wildfire having no sched
 it would be a second chooser of Hazbot's moves); (3) withdrawing IW-5 without the owner's word (the answer named IW-6
 and did not drop IW-5); (4) the intro family's default placement on a2p3: measured, the rabbit's sign stood over the open
 graph panel (ST-W-001's evidence).
+
+## Unit WA: the owner's round-10 answers, and wildfire's adapt and write points (2026-12-14)
+
+Source: the owner's round-10 answers, `docs/pedagogy/review/answers-2026-12-14-intro-round-10/responses.json` (review page
+https://claude.ai/artifact/YAanBFeaXi7xjrFbRVfL85, written 2026-12-14T13:51Z to 13:52Z), the rows as the owner saw them in
+`docs/pedagogy/review/intro-round-10-2026-12-12/extra-sections.json`. Unit WA's note, `docs/completion/030-WA.md`, records
+what was built and measured; its open rows are in `docs/completion/030-WA-rows.json` (none approved). Where the note and
+this section differ, this section wins. This section supersedes WP's "Not built: the adapt point on a2p4 and the write
+point on a2p5" and WP's "intro=1 is NOT in wildfire's defaults profile".
+
+| Row | Answer | Its label, verbatim | Done in WA |
+|---|---|---|---|
+| `WP-default` | `on` | "on: intro=1 in wildfire's defaults profile; intro=0 turns it off (as flood and Evolution Readiness)" | `["intro", "1"]` last in wildfire's profile, its own commit `aa66bda1`; named profile/spec edits |
+| `WP-IW-5` | `withdraw` | "withdraw: IW-5 is not a wildfire intro triad" | IW-5 moved to `intro-triads.json` as WITHDRAWN (record cites the answer); no draft row left |
+| `WP-LP` | `confirm` | "confirm: as chosen" | ST-WI-002..006 learning-point links marked CONFIRMED |
+| `WP-save-true-sign`, `WP-engine-turns`, `WP-visit-card`, `WP-wind-direction` | `as-built` | (each "as built: ...") | recorded only |
+| `R10-wf-arc` | `here` | "Build it in this session now" | built (below) |
+
+**Built, on by default for wildfire (intro=0 turns all of it off; with intro=0 wildfire is as before plan 030):**
+"Test this" on wildfire's statement card (the same control and approved W-CT words as flood's); wildfire's arc reader
+(`sims/wildfire-model/facts/arc-reader.ts`: claim readers + intro-only readers + the two-run wind reader; canTell as evo's
+and the Lab's); the arc on the engine's page through the SAME raiser (`engine/external/arc-situations.ts`, scheduled by the
+pure `engine/external/engine-arc.ts`) and presenter (`features/arc.ts`, via `features/engine.ts mountEngineArc`), taking
+turns with the engine as WP's intro points (`WP-engine-turns` as built); R-adapt on a2p4 at the CLOSE of the run that
+shows again an answered statement (wildfire's engine never re-poses a statement, so flood's second-answer moment cannot
+occur; evo's and the Lab's run-end applies; row `WA-adapt-moment`); R-author on a2p5 (stage 3); ordinary cards wait while
+an adapt point is pending or held (`EA-adapt-card-hold` = wait); `page:words` finds wildfire's words box. WP's "Hazbot
+points from wherever the engine left him" fixed (position only: presenters' `fromHome`, engine page only); the claim
+dock covering the zone 1 label and wind meter noted, not moved (row `WA-dock-cover`).
+
+**Measured consequences (rows for the owner):** on a2p4 the engine's first card is ST-W-010 (no reader), and ST-W-006
+comes only on a later visit (triad TR-W-03), so the adapt point needs a second visit (`WA-a2p4-reach`); every recorded
+run shows the intro-only statements, so a student holding ST-WI-005/006 never gets the a2p5 write point
+(`WA-author-intro-held`); held statements with no reader stop it (`WA-author-cantell`).
+
+**Rejected in WA, and why:** (1) flood's second-answer moment on wildfire (no second answer can occur: the engine never
+re-poses a statement); (2) a copy of the intro schedule for the arc inside engine-intro.ts (kept separate so the arc does
+not depend on the intro sequence's own refusals, as on the rows path where the arc is independent of the intro
+presenter); (3) counting the arc points in the engine's episode budget without the owner (row `WA-budget`); (4) writing
+any new reader (ST-W-010) or changing the engine's order on a2p4 (decisions: row `WA-a2p4-reach`); (5) moving the claim
+dock (plan 020's placement; row `WA-dock-cover`).
