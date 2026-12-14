@@ -143,3 +143,18 @@ The owner answered the nine round-11 rows (page https://claude.ai/artifact/Y7Zk8
 `fbf5f0a1-3097-49de-a2f4-bf9499f91e5d`; saved in
 `docs/pedagogy/review/answers-2026-12-14-intro-round-11/responses.json`): all as built / recommended except
 `WA-author-cantell` = strict.
+
+## State after the first build (2026-12-14)
+
+- Unit T is on `ux031-tours` (head `3d4ad3ab`; `docs/completion/031-T.md`, nine open rows in `031-T-rows.json`).
+  Unit N is on `ux031-notebook` (head `74e93216`; `docs/completion/031-N.md`, twelve open rows in `031-N-rows.json`).
+  Both are merged into `ux031` (head `74be2728`, no conflicts). Those notes exist on the branches, not on `main`.
+- Checked on the merged `ux031` tree by the orchestrator: tsc clean ×5; vitest activity 452 files, 6068 passed;
+  reporting 183 passed. Pins, `test:scripts` and pedagogy-check were the units', on their branches. Browser: only each
+  unit's two short smoke runs; unit N's pictures cover the Lab and wildfire, and only the first screen of flood and
+  evo (the context deck blocked the rest; the fixed spec was not re-run).
+- Record additions by unit N: a pinned statement (a first card version with empty text and `from` = the statement
+  id), `removed: true` on a later version, and a storyboard drawer item of kind `question`.
+- Served for the owner from the `ux031` worktree: `npx vite --port 5480 --strictPort` in `apps/activity`
+  (http://localhost:5480/?sim=<sim>&page=<page>&defaults=on). `main` is untouched by plan 031's code.
+- Existing browser specs are expected to break and are not fixed (lists in the two notes). Nothing is pushed.
