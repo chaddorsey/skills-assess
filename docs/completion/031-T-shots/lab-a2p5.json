@@ -1,0 +1,172 @@
+{
+ "url": "/?sim=lab&page=a2p5&tour=1",
+ "lab-a2p5-stop": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 284.89366313904964,
+    "y": 606.7716790762865
+   },
+   "head": {
+    "x": 287.77927402776623,
+    "y": 545.2646751335354
+   },
+   "handL": {
+    "x": 347.85817616889085,
+    "y": 542.4971208095094
+   },
+   "handR": {
+    "x": 258.3690363374234,
+    "y": 586.1718650907345
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 356,
+    "y": 509,
+    "width": 206,
+    "height": 57
+   }
+  ],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "template-pulldown",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a2p5": "moved",
+   "tour-a3p2": "moved"
+  }
+ },
+ "lab-a2p5-play": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 1092.1237823266715,
+    "y": 596.1780255742215
+   },
+   "head": {
+    "x": 1095.007537879489,
+    "y": 530.8031509406276
+   },
+   "handL": {
+    "x": 1155.0872418537333,
+    "y": 528.0356376646582
+   },
+   "handR": {
+    "x": 1065.5614788617129,
+    "y": 571.7103294990437
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 1160,
+    "y": 497,
+    "width": 82,
+    "height": 70
+   }
+  ],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "template-pulldown",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "rain-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-pause",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a2p5": "moved",
+   "tour-a3p2": "moved"
+  }
+ },
+ "home": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 84,
+    "y": 790
+   },
+   "head": {
+    "x": 84.00000010931436,
+    "y": 725.5165240324382
+   },
+   "handL": {
+    "x": 124.05770083680568,
+    "y": 768.9630908214831
+   },
+   "handR": {
+    "x": 43.94229850140947,
+    "y": 768.963090531334
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "template-pulldown",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "rain-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-pause",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a2p5": "moved",
+   "tour-a3p2": "moved"
+  }
+ },
+ "rejected": [],
+ "dispatched": [
+  "lookAt template-pulldown",
+  "moveTo template-pulldown",
+  "pointAt template-pulldown",
+  "pulse template-pulldown",
+  "clearPulse \"\"",
+  "lookAt rain-slider",
+  "moveTo rain-slider",
+  "pointAt rain-slider",
+  "pulse rain-slider",
+  "clearPulse \"\"",
+  "lookAt {\"name\":\"left-bank\",\"index\":0}",
+  "pointAt {\"name\":\"left-bank\",\"index\":0}",
+  "lookAt {\"name\":\"river\",\"index\":0}",
+  "pointAt {\"name\":\"river\",\"index\":0}",
+  "clearPulse \"\"",
+  "lookAt start-pause",
+  "moveTo start-pause",
+  "pointAt start-pause",
+  "pulse start-pause",
+  "clearPulse \"\"",
+  "goHome \"\""
+ ]
+}

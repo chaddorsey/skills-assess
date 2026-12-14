@@ -1,0 +1,131 @@
+{
+ "url": "/?sim=wildfire-model&page=a2p3&tour=1",
+ "wildfire-a2p3-stop": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 600,
+    "y": 581
+   },
+   "head": {
+    "x": 602.8866644972705,
+    "y": 518.7325093739765
+   },
+   "handL": {
+    "x": 662.9650776118658,
+    "y": 515.9649317173016
+   },
+   "handR": {
+    "x": 573.4968158481789,
+    "y": 559.6397058104934
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 636,
+    "y": 639,
+    "width": 68,
+    "height": 84
+   }
+  ],
+  "gloss": [
+   {
+    "x": 542,
+    "y": 595,
+    "width": 258,
+    "height": 32,
+    "text": "Each spark you place starts a fire there."
+   }
+  ],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "spark-button",
+    "shown": true,
+    "rows": [
+     "W4-W-spark"
+    ],
+    "rect": {
+     "x": 542,
+     "y": 595,
+     "width": 258,
+     "height": 32
+    }
+   }
+  ],
+  "endOnPlay": {
+   "tour-a2p3": "no-play-control",
+   "tour-a2p4": "no-play-control",
+   "tour-a2p5": "no-play-control"
+  }
+ },
+ "home": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 84,
+    "y": 690
+   },
+   "head": {
+    "x": 83.99999991790338,
+    "y": 625.5344323119167
+   },
+   "handL": {
+    "x": 124.15496753700168,
+    "y": 668.8624095851355
+   },
+   "handR": {
+    "x": 43.845032531379985,
+    "y": 668.86241024966
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "spark-button",
+    "shown": true,
+    "rows": [
+     "W4-W-spark"
+    ],
+    "rect": {
+     "x": 542,
+     "y": 595,
+     "width": 258,
+     "height": 32
+    }
+   },
+   {
+    "anchor": "spark-button",
+    "ended": "the tour cleared its ring"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a2p3": "no-play-control",
+   "tour-a2p4": "no-play-control",
+   "tour-a2p5": "no-play-control"
+  }
+ },
+ "rejected": [],
+ "dispatched": [
+  "lookAt terrain-button",
+  "moveTo terrain-button",
+  "pointAt terrain-button",
+  "lookAt {\"name\":\"zone\",\"index\":0}",
+  "pointAt {\"name\":\"zone\",\"index\":0}",
+  "lookAt {\"name\":\"zone\",\"index\":1}",
+  "pointAt {\"name\":\"zone\",\"index\":1}",
+  "lookAt spark-button",
+  "pulse spark-button",
+  "moveTo spark-button",
+  "pointAt spark-button",
+  "lookAt start-button",
+  "clearPulse \"\"",
+  "goHome \"\""
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "url": "/?sim=flooding-model&page=a1p7&tour=1",
+ "flood-a1p7-stop": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 359.3125,
+    "y": 667
+   },
+   "head": {
+    "x": 362.1975826951709,
+    "y": 605.0097644052436
+   },
+   "handL": {
+    "x": 422.2767231999717,
+    "y": 602.2422265557447
+   },
+   "handR": {
+    "x": 332.7770375018406,
+    "y": 645.9169497875457
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 395,
+    "y": 669,
+    "width": 88,
+    "height": 36
+   }
+  ],
+  "gloss": [
+   {
+    "x": 444,
+    "y": 587,
+    "width": 260,
+    "height": 49,
+    "text": "Amount of Rain: how heavy the rain is while it falls."
+   }
+  ],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 444,
+     "y": 587,
+     "width": 260,
+     "height": 50
+    }
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "flood-a1p7-play": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 794.5586672396895,
+    "y": 637
+   },
+   "head": {
+    "x": 797.4444017974688,
+    "y": 572.5695267993549
+   },
+   "handL": {
+    "x": 857.52324936949,
+    "y": 569.8019727663269
+   },
+   "handR": {
+    "x": 768.0364928646844,
+    "y": 613.4767166757277
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 808,
+    "y": 639,
+    "width": 72,
+    "height": 84
+   }
+  ],
+  "gloss": [],
+  "caption": [
+   {
+    "x": 449,
+    "y": 586,
+    "width": 260,
+    "height": 49,
+    "text": "To look again, drag the time slider to any moment of the flood."
+   }
+  ],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 444,
+     "y": 587,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "rain-intensity",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "rain-duration",
+    "shown": true,
+    "rows": [
+     "W4-storm-duration"
+    ],
+    "rect": {
+     "x": 412,
+     "y": 443,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "rain-duration",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "starting-water-level",
+    "shown": true,
+    "rows": [
+     "W4-starting-water-level"
+    ],
+    "rect": {
+     "x": 216,
+     "y": 570,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "starting-water-level",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "graph-tab",
+    "shown": true,
+    "rows": [
+     "W4-flood-size"
+    ],
+    "rect": {
+     "x": 450,
+     "y": 140,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "graph-tab",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "maps-tab",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "time-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-stop-button",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "home": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 84,
+    "y": 690
+   },
+   "head": {
+    "x": 83.99999999996494,
+    "y": 624.183315484239
+   },
+   "handL": {
+    "x": 124.1969751195959,
+    "y": 667.450969364732
+   },
+   "handR": {
+    "x": 43.80302389092944,
+    "y": 667.450969257874
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 444,
+     "y": 587,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "rain-intensity",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "rain-duration",
+    "shown": true,
+    "rows": [
+     "W4-storm-duration"
+    ],
+    "rect": {
+     "x": 412,
+     "y": 443,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "rain-duration",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "starting-water-level",
+    "shown": true,
+    "rows": [
+     "W4-starting-water-level"
+    ],
+    "rect": {
+     "x": 216,
+     "y": 570,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "starting-water-level",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "graph-tab",
+    "shown": true,
+    "rows": [
+     "W4-flood-size"
+    ],
+    "rect": {
+     "x": 450,
+     "y": 140,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "graph-tab",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "maps-tab",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "time-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-stop-button",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "rejected": [],
+ "dispatched": [
+  "lookAt rain-intensity",
+  "moveTo rain-intensity",
+  "pointAt rain-intensity",
+  "pulse rain-intensity",
+  "clearPulse \"\"",
+  "lookAt rain-duration",
+  "moveTo rain-duration",
+  "pointAt rain-duration",
+  "pulse rain-duration",
+  "clearPulse \"\"",
+  "lookAt starting-water-level",
+  "moveTo starting-water-level",
+  "pointAt starting-water-level",
+  "pulse starting-water-level",
+  "clearPulse \"\"",
+  "lookAt graph-tab",
+  "moveTo graph-tab",
+  "pointAt graph-tab",
+  "pulse graph-tab",
+  "clearPulse \"\"",
+  "lookAt maps-tab",
+  "moveTo maps-tab",
+  "pointAt maps-tab",
+  "pulse maps-tab",
+  "clearPulse \"\"",
+  "lookAt {\"name\":\"river-at-gauge-1\",\"index\":0}",
+  "pointAt {\"name\":\"river-at-gauge-1\",\"index\":0}",
+  "lookAt {\"name\":\"river-at-gauge-2\",\"index\":0}",
+  "pointAt {\"name\":\"river-at-gauge-2\",\"index\":0}",
+  "clearPulse \"\"",
+  "lookAt time-slider",
+  "moveTo time-slider",
+  "pointAt time-slider",
+  "pulse time-slider",
+  "clearPulse \"\"",
+  "lookAt start-stop-button",
+  "moveTo start-stop-button",
+  "pointAt start-stop-button",
+  "pulse start-stop-button",
+  "clearPulse \"\"",
+  "goHome \"\""
+ ]
+}
