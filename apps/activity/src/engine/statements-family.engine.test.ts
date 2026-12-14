@@ -664,8 +664,9 @@ describe("plan 018 FT2: the wildfire triad rule (engine/policy/causal.ts decideT
     q<HTMLButtonElement>(b, "statement-save-prediction").click();
     expect(b.of("statement").at(-1)).toMatchObject({ response: "wonder", posedSeq: posing.seq, supportSeq: support.seq });
     expect(b.of("uptake").filter((u) => u.supportSeq === support.seq)).toMatchObject([{ outcome: "taken" }]);
-    // The other two signs came down.
-    expect(b.requests.filter((r) => r.action.type === "lowerSigns").at(-1)!.action).toEqual({ type: "lowerSigns", siblings: ["chick", "crocodile"] });
+    // Plan 031 unit N (N8; named edit): the pick sends every sibling of the showing away at once (ONE familyLeave of all three); was: lowerSigns of the other two.
+    expect(b.requests.filter((r) => r.action.type === "familyLeave").at(-1)!.action).toEqual({ type: "familyLeave", siblings: ["chick", "crocodile", "rabbit"] });
+    expect(b.requests.some((r) => r.action.type === "lowerSigns")).toBe(false);
   });
 
   it("a family of two: no three-sign triad fits, so ST-W-011 goes on the card (never fewer signs)", async () => {

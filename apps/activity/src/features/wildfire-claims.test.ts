@@ -153,8 +153,9 @@ describe("with notebook=1: the claim cards in wildfire's thinking region", () =>
     expect(tid("thinking-maybe")).toBeNull();
     expect(tid(`${WILDFIRE_WORDS_NAME}-run`)).toBeNull();
     expect(qa("label").map((l) => l.textContent)).toEqual(["Write what you think."]);
-    expect(tid(`${WILDFIRE_WORDS_NAME}-save`).textContent).toBe("Save");
-    expect(q("legend").textContent).toBe("What I think");
+    // Plan 031 unit N (N3, N5; named edit): the claim-making section's words (was "Save" and "What I think").
+    expect(tid(`${WILDFIRE_WORDS_NAME}-save`).textContent).toBe("Investigate my claim");
+    expect(q("legend").textContent).toBe("Make a claim");
     expect(app.dataset.engine).toBe("causal");
     const region = q(".surface-thinking");
     expect(region.getAttribute("role")).toBe("region");
@@ -164,7 +165,8 @@ describe("with notebook=1: the claim cards in wildfire's thinking region", () =>
     expect(tid("claim-subq-add")).toBeNull();
   });
 
-  it("write, Save: a card (I claim) and the box clears; the entry carries a claim id and no frame, no run", () => {
+  // Plan 031 unit N (N5; named edit): the new statement is pinned, "I think" (was "I claim").
+  it("write, Investigate my claim: a pinned card (I think) and the box clears; the entry carries a claim id and no frame, no run", () => {
     const r = newRecord();
     mount(r, ON);
     tid(`${WILDFIRE_WORDS_NAME}-save`).click();
@@ -173,19 +175,20 @@ describe("with notebook=1: the claim cards in wildfire's thinking region", () =>
     write("Stronger wind makes the fire spread farther.");
     expect((tid(`${WILDFIRE_WORDS_NAME}-text`) as HTMLTextAreaElement).value).toBe("");
     expect(tid(`${WILDFIRE_WORDS_NAME}-status`).textContent).toBe("Saved.");
-    expect(card("claim-1").dataset.form).toBe("claim");
-    expect(tid("claim-form", card("claim-1")).textContent).toBe("I claim");
+    expect(card("claim-1").dataset.form).toBe("think");
+    expect(tid("claim-form", card("claim-1")).textContent).toBe("I think");
     expect(tid("claim-text", card("claim-1")).textContent).toBe("Stronger wind makes the fire spread farther.");
-    expect(kinds(r, "thinking")).toMatchObject([{ box: "think", version: 1, previousSeq: null, claim: "claim-1", form: "claim", frame: null, because: "", evidence: [], rung: PAGE }]);
+    expect(kinds(r, "thinking")).toMatchObject([{ box: "think", version: 1, previousSeq: null, claim: "claim-1", form: "think", frame: null, because: "", evidence: [], rung: PAGE }]);
     expect(tid("claim-attach-row", card("claim-1"))).toBeNull();
   });
 
-  it("Still investigating pins it as I think; a saved run attached; Make this a Claim; edit in place keeps the id and the run", () => {
+  // Plan 031 unit N (N5, N6; named edit): the statement is pinned when written (was: "I claim", then "Still
+  // investigating"); "Post My Claim" in place of "Make this a Claim".
+  it("pinned as I think when written; a saved run attached; Post My Claim; edit in place keeps the id and the run", () => {
     const r = newRecord();
     const item = savedRun(r);
     mount(r, ON);
     write("Wind matters more than slope.");
-    tid("claim-still", card("claim-1")).click();
     expect(card("claim-1").dataset.form).toBe("think");
     expect(card("claim-1").parentElement!.dataset.testid).toBe("claim-pinned");
     expect(tid("claim-make", card("claim-1")).hidden).toBe(true);
@@ -210,10 +213,9 @@ describe("with notebook=1: the claim cards in wildfire's thinking region", () =>
     keep.click();
     const versions = (kinds(r, "thinking") as ThinkingEntry[]).filter((e) => e.claim === "claim-1");
     expect(versions.map((e) => [e.version, e.form, e.text])).toEqual([
-      [1, "claim", "Wind matters more than slope."],
-      [2, "think", "Wind matters more than slope."],
-      [3, "claim", "Wind matters more than slope."],
-      [4, "claim", "Wind matters more than slope on a2p4."],
+      [1, "think", "Wind matters more than slope."],
+      [2, "claim", "Wind matters more than slope."],
+      [3, "claim", "Wind matters more than slope on a2p4."],
     ]);
     expect(tid("claim-text", card("claim-1")).textContent).toBe("Wind matters more than slope on a2p4.");
     expect(qa('[data-testid="claim-chip"]', card("claim-1")).map((x) => x.dataset.item)).toEqual([item.item]);
@@ -238,7 +240,8 @@ describe("with notebook=1: the claim cards in wildfire's thinking region", () =>
     write("Wind matters more than slope.");
     attach("claim-1", item.item);
     const sources = createStorySources({ record: r, sim: SIM as never, page: PAGE, search: ON, views: wildfireStoryViews });
-    expect(sources.claims()).toEqual([{ ref: "claim-1", text: "Wind matters more than slope.", state: "claim", runs: [item.item], where: expect.any(String) }]);
+    // Plan 031 unit N (named edit): pinned, so "think" (was "claim").
+    expect(sources.claims()).toEqual([{ ref: "claim-1", text: "Wind matters more than slope.", state: "think", runs: [item.item], where: expect.any(String) }]);
     expect(sources.claim("claim-1")!.where).toBe("Activity 2, page 4");
   });
 
@@ -267,7 +270,7 @@ describe("old records (thinking entries without claim ids)", () => {
     expect((tid(`${WILDFIRE_WORDS_NAME}-text`) as HTMLTextAreaElement).value).toBe("");
     write("Wind and slope together.");
     const last = r.entries().at(-1) as ThinkingEntry;
-    expect(last).toMatchObject({ kind: "thinking", box: "think", version: 1, previousSeq: null, claim: "claim-1", form: "claim" });
+    expect(last).toMatchObject({ kind: "thinking", box: "think", version: 1, previousSeq: null, claim: "claim-1", form: "think" }); // plan 031 N5: was "claim"
     // The old entries are unchanged and still in the record, before it.
     expect(JSON.stringify(r.entries().slice(0, -1))).toBe(before);
     expect((ctx.debug.claims as { status(): { cards: { claim: string }[] } }).status().cards.map((c) => c.claim)).toEqual(["claim-1"]);

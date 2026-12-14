@@ -14,7 +14,9 @@ export const isCardVersion = (e: EvidenceEntry): e is CardVersion => e.kind === 
 export const REVISED_AFTER_NEW_EVIDENCE = CARD_REVISION.descriptor;
 
 // The kind of move version `e` is, against `prev` (the entry its `previousSeq` names; undefined when the record does not hold it).
+// Plan 031 unit N: a "Remove" version (contracts ThinkingEntry `removed`, on a pinned "I wonder" card) is no move: null.
 export function cardMoveKind(e: CardVersion, prev: EvidenceEntry | undefined): CardMoveKind | null {
+  if (e.removed === true) return null;
   if (e.previousSeq === null) return "new-card";
   if (prev === undefined || !isCardVersion(prev) || prev.claim !== e.claim) return null;
   return CARD_FORM_MOVES.find((m) => m.from === prev.form && m.to === e.form)?.kind ?? CARD_REVISION.kind;

@@ -260,6 +260,18 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // An id, never the statement's words. A `claim-<n>` names a statement of the record; any other value a statement of
   // the statement tables (apps/activity/src/evidence/claims.ts `fromProblem`).
   readonly from?: string;
+  // Plan 031, unit N (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md N7, N8, N10;
+  // docs/completion/031-N.md "Record additions"):
+  //  - A PINNED STATEMENT is version 1 of a statement with `from` naming an approved statement id and `text` "" (the
+  //    student wrote nothing; the card shows the words the record already holds on the statement's posing). It is
+  //    appended for the student's Agree, Disagree or Wonder on a statement card, or a pick of a triad's sign (whose
+  //    posing follows the pick), so the statement becomes a claim under investigation. Its `from` needs a posing of that
+  //    statement earlier in the record (an answer is not needed: the pick comes before it). Not an adaptation ("Test
+  //    this" always has the student's words). No new field: the shape (empty `text`, `from` a statement id) is the mark.
+  //  - `removed`: true only on a later version of a statement, written by "Remove" on a pinned "I wonder" card: the card
+  //    leaves the pinned claims. Its words, form and evidence are the version before's. Absent on every other version,
+  //    so every record written before plan 031 reads exactly as before; card-move readers leave such a version out.
+  readonly removed?: true;
 }
 
 // Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").
@@ -635,7 +647,11 @@ export type StoryboardBlockData =
       readonly drawings?: Readonly<Record<string, readonly StoryboardShapeData[]>>;
       readonly moment?: number | null;
     };
-export interface StoryboardDrawerItemData { readonly kind: "run" | "claim"; readonly ref: string }
+// Plan 031 unit N (N2; docs/completion/031-N.md "Record additions"): a drawer item may be a question (an activity's
+// central question or a sub-question, put in the drawer by My Questions), carrying its words as `text`, exactly the words
+// My Questions shows (the curriculum's approved question, or the student's own). `text` only on a question; a run or
+// claim item is exactly as before, so every storyboard entry written before plan 031 reads as before.
+export interface StoryboardDrawerItemData { readonly kind: "run" | "claim" | "question"; readonly ref: string; readonly text?: string }
 export interface StoryboardPageData { readonly id: string; readonly title: string; readonly blocks: readonly StoryboardBlockData[] }
 export interface StoryboardDocData {
   readonly version: 1;

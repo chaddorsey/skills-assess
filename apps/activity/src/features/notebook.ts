@@ -54,15 +54,18 @@ export const NOTEBOOK_FONT_URL = `${import.meta.env.BASE_URL}fonts/patrick-hand/
 export const NOTEBOOK_STYLE_ID = "notebook-style";
 const DRAFT_MARK = "[draft]";
 
-export type NotebookTab = "claims" | "runs";
-export type NotebookWordId = "W-NB-tab-claims" | "W-NB-tab-runs" | "W-NB-expand" | "W-NB-collapse";
+// Plan 031 unit N (N1; docs/completion/031-N.md): three tabs, My Questions, My Claims and My Runs (the owner's words, in
+// that order). Was: Claims and Runs. The Claims tab still opens first: the pinned claims are the centre.
+export type NotebookTab = "questions" | "claims" | "runs";
+export const NOTEBOOK_TABS: readonly NotebookTab[] = ["questions", "claims", "runs"];
+export type NotebookWordId = "W-NB-tab-questions" | "W-NB-tab-claims" | "W-NB-tab-runs" | "W-NB-expand" | "W-NB-collapse";
 export interface NotebookWord {
   readonly text: string;
   readonly draft: boolean;
 }
 export type NotebookWords = Readonly<Record<NotebookWordId, NotebookWord>>;
 
-const WORD_IDS: readonly NotebookWordId[] = ["W-NB-tab-claims", "W-NB-tab-runs", "W-NB-expand", "W-NB-collapse"];
+const WORD_IDS: readonly NotebookWordId[] = ["W-NB-tab-questions", "W-NB-tab-claims", "W-NB-tab-runs", "W-NB-expand", "W-NB-collapse"];
 
 // The notebook's words on a page with this search, or the stated reason it is refused (a row not shown here).
 export function notebookWords(search: string, rows: readonly ScaffoldWordRow[] = NOTEBOOK_WORDS): { words: NotebookWords } | { refused: string } {
@@ -135,12 +138,14 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
   const tabs = make("div", { class: "notebook-tabs", role: "tablist", "data-testid": "notebook-tabs" });
   const tabButton = (tab: NotebookTab, w: NotebookWord): HTMLButtonElement =>
     make("button", { type: "button", role: "tab", id: `notebook-tab-${tab}`, class: "notebook-tab", "aria-controls": `notebook-${tab}`, "data-testid": `notebook-tab-${tab}`, ...draftAttr(w) }, shown(w));
+  const tabQuestions = tabButton("questions", W["W-NB-tab-questions"]);
   const tabClaims = tabButton("claims", W["W-NB-tab-claims"]);
   const tabRuns = tabButton("runs", W["W-NB-tab-runs"]);
   const expand = make("button", { type: "button", class: "notebook-expand", "aria-controls": "notebook", "data-testid": "notebook-expand" });
-  tabs.append(tabClaims, tabRuns, expand);
+  tabs.append(tabQuestions, tabClaims, tabRuns, expand);
 
   const page = (tab: NotebookTab): HTMLDivElement => make("div", { class: "notebook-page", id: `notebook-${tab}`, role: "tabpanel", "aria-labelledby": `notebook-tab-${tab}`, "data-testid": `notebook-${tab}` });
+  const questionsPage = page("questions");
   const claimsPage = page("claims");
   const runsPage = page("runs");
   // Unit N2's slot: sorting and filtering, shown only while the notebook is wide. Empty in NB1.
@@ -152,16 +157,21 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
   // Move, never re-create: the same elements with their listeners and test ids.
   claimsPage.append(o.claims);
   runsPage.append(tools, shelf);
+  // Plan 031 unit N (N2): My Questions holds the claim cards' questions section (features/claim-cards.ts
+  // `claim-questions`: the central questions, the sub-questions and their control), moved, never re-created. A page
+  // whose claim cards are not mounted has an empty My Questions.
+  const questionsSection = o.claims.querySelector<HTMLElement>('[data-testid="claim-questions"]');
+  if (questionsSection) questionsPage.append(questionsSection);
   if (saveRow) footer.append(saveRow);
   if (saveStatus) footer.append(saveStatus);
-  root.append(tabs, claimsPage, runsPage, footer);
+  root.append(tabs, questionsPage, claimsPage, runsPage, footer);
   o.column.append(root);
 
   let tab: NotebookTab = "claims";
   let wide = false;
   const show = (next: NotebookTab): void => {
     tab = next;
-    for (const [t, button, panel] of [["claims", tabClaims, claimsPage], ["runs", tabRuns, runsPage]] as const) {
+    for (const [t, button, panel] of [["questions", tabQuestions, questionsPage], ["claims", tabClaims, claimsPage], ["runs", tabRuns, runsPage]] as const) {
       const on = t === next;
       button.setAttribute("aria-selected", String(on));
       button.tabIndex = on ? 0 : -1;
@@ -184,12 +194,14 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
   show("claims");
   setWide(false);
 
+  tabQuestions.addEventListener("click", () => show("questions"));
   tabClaims.addEventListener("click", () => show("claims"));
   tabRuns.addEventListener("click", () => show("runs"));
+  const tabOf: Readonly<Record<NotebookTab, HTMLButtonElement>> = { questions: tabQuestions, claims: tabClaims, runs: tabRuns };
   // The tabs' keys (the ARIA tabs pattern): arrows and Home/End move to a tab and open it.
   tabs.addEventListener("keydown", (ev) => {
-    if (ev.target !== tabClaims && ev.target !== tabRuns) return;
-    const order: readonly NotebookTab[] = ["claims", "runs"];
+    if (ev.target !== tabQuestions && ev.target !== tabClaims && ev.target !== tabRuns) return;
+    const order = NOTEBOOK_TABS;
     const i = order.indexOf(tab);
     let next: NotebookTab | null = null;
     if (ev.key === "ArrowRight") next = order[(i + 1) % order.length]!;
@@ -199,7 +211,7 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     if (next === null) return;
     ev.preventDefault();
     show(next);
-    (next === "claims" ? tabClaims : tabRuns).focus();
+    tabOf[next].focus();
   });
   expand.addEventListener("click", () => setWide(!wide));
   // Esc puts the drawer back, unless a modal dialog (the replay viewer, the resource view) is open: Esc is its.
@@ -226,11 +238,12 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     },
     true,
   );
-  // Something new in the Claims region (a posed statement card, the opening's caption) while Runs is open: back to Claims.
+  // Something new in the Claims region (a posed statement card, the opening's caption) while Runs (plan 031: or My
+  // Questions) is open: back to Claims.
   const View = doc.defaultView;
   if (View && "MutationObserver" in View) {
     new View.MutationObserver((changes) => {
-      if (tab !== "runs") return;
+      if (tab === "claims") return;
       if (changes.some((c) => [...c.addedNodes].some((n) => n.nodeType === 1))) show("claims");
     }).observe(o.claims, { childList: true });
   }
@@ -310,6 +323,8 @@ export function notebookCss(fontUrl: string): string {
   --nb-margin: rgba(204, 82, 82, 0.5);
   --nb-postit: #fff3a6;
   --nb-postit-fold: #e8d877;
+  /* Plan 031 unit N (N7): the pastel blue of an "I wonder" card; the one colour token this unit adds. */
+  --nb-wonder: #dcebfb;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -351,15 +366,17 @@ export function notebookCss(fontUrl: string): string {
   border-radius: 10px 10px 0 0;
   background: #f1ebdf;
 }
+/* Plan 031 unit N (N1): three tabs share the row (was two at 14px side padding and 19px type). */
 .notebook-tab {
   margin: 0 0 -1px;
-  padding: 3px 14px 2px;
+  padding: 3px 9px 2px;
   border: 1px solid rgba(52, 44, 34, 0.18);
   border-bottom-color: transparent;
   border-radius: 8px 8px 0 0;
   background: #e8e0d1;
   color: #5a5147;
-  font: 400 19px/1.15 var(--nb-hand);
+  font: 400 17px/1.15 var(--nb-hand);
+  white-space: nowrap;
   cursor: pointer;
 }
 .notebook-tab[aria-selected="true"] {
@@ -457,6 +474,14 @@ export function notebookCss(fontUrl: string): string {
 .notebook .thinking-box > textarea {
   background: rgba(255, 255, 255, 0.7);
   font: 400 18px/1.3 var(--nb-hand);
+}
+/* Plan 031 unit N (N2): the My Questions page: the claim cards' questions section, on the paper as the claims are. */
+.notebook-page > .claim-questions {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  padding: 8px 10px 10px 28px;
+  overflow-y: auto;
 }
 /* The Runs page: the shelf, borderless on the paper. */
 .notebook-page > .saved-runs {

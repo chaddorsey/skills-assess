@@ -5,7 +5,7 @@
 // Pure operations (each returns a new document; the given one is never changed) and a tiny observable store that
 // writes through to storage. A missing, unreadable or malformed stored value gives a fresh document with one empty
 // page; a storage that throws (private windows, blocked site data) is treated as empty and writes are dropped.
-import type { Block, CardBlock, ClaimBlock, DrawerItem, RunBlock, StoryPage, Storyboard } from "./types";
+import type { Block, CardBlock, ClaimBlock, DrawerItem, RunBlock, StoryPage, Storyboard, TextBlock } from "./types";
 import { userMarks } from "../users/seam";
 
 export const storyboardKey = (curriculum: string): string => `storyboard:${curriculum}`;
@@ -53,7 +53,8 @@ function isBlock(x: unknown): x is Block {
   }
 }
 const isPage = (x: unknown): x is StoryPage => isObj(x) && isStr(x.id) && isStr(x.title) && Array.isArray(x.blocks) && x.blocks.every(isBlock);
-const isDrawerItem = (x: unknown): x is DrawerItem => isObj(x) && (x.kind === "run" || x.kind === "claim") && isStr(x.ref);
+// Plan 031 unit N: a question item carries its words (`text`).
+const isDrawerItem = (x: unknown): x is DrawerItem => isObj(x) && isStr(x.ref) && (x.kind === "run" || x.kind === "claim" || (x.kind === "question" && isStr(x.text)));
 
 // A stored value read back: the document when it has the shape, else null.
 export function parseStoryboard(raw: string | null): Storyboard | null {
@@ -178,14 +179,16 @@ export const inDrawer = (doc: Storyboard, item: DrawerItem): boolean => doc.draw
 // Adds an item at the end of the drawer; an item already there is not added twice.
 export function addDrawerItem(doc: Storyboard, item: DrawerItem): Storyboard {
   if (inDrawer(doc, item)) return doc;
-  return { ...doc, drawer: [...doc.drawer, { kind: item.kind, ref: item.ref }] };
+  return { ...doc, drawer: [...doc.drawer, item.kind === "question" ? { kind: item.kind, ref: item.ref, text: item.text ?? "" } : { kind: item.kind, ref: item.ref }] };
 }
 export function removeDrawerItem(doc: Storyboard, item: DrawerItem): Storyboard {
   if (!inDrawer(doc, item)) return doc;
   return { ...doc, drawer: doc.drawer.filter((d) => !sameItem(d, item)) };
 }
 // A drawer item dragged onto the paper: a COPY, as a new card block with a fresh id (the tile stays in the drawer).
-export function copyFromDrawer(item: DrawerItem): ClaimBlock | RunBlock {
+// Plan 031 unit N: a question becomes a text block holding its words.
+export function copyFromDrawer(item: DrawerItem): ClaimBlock | RunBlock | TextBlock {
+  if (item.kind === "question") return { id: newId("text"), kind: "text", text: item.text ?? "" };
   return item.kind === "claim"
     ? { id: newId("claim"), kind: "claim", claim: item.ref, expanded: false, runs: [] }
     : { id: newId("run"), kind: "run", item: item.ref };

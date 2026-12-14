@@ -674,7 +674,9 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
   const evidenceIds = new Set((ct?.indicators ?? []).flatMap((i) => i.items.map((x) => x.id)));
   const top = Math.max(-1, ...skills.map((s) => s.levelIndex));
   const growing = skills.filter((s) => s.trend === "growing");
-  const claims = entries.filter((e) => e.kind === "thinking" && e.text.trim() !== "" && e.form === "claim").length;
+  // Plan 031 unit N: a posted PINNED statement (its versions have no words: the card shows the statement's) counts too.
+  const pinned = new Set(entries.flatMap((e) => (e.kind === "thinking" && e.version === 1 && e.text === "" && typeof e.claim === "string" && typeof e.from === "string" ? [e.claim] : [])));
+  const claims = entries.filter((e) => e.kind === "thinking" && (e.text.trim() !== "" || (typeof e.claim === "string" && pinned.has(e.claim))) && e.form === "claim").length;
   const attached = entries.filter((e) => e.kind === "attachment" && e.op === "attach").length;
   const nUnits = units.list.length;
   const sbPages = v.storyboard.boards.reduce((n, b) => n + b.counts.pages, 0);

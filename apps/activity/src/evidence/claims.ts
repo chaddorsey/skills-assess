@@ -266,7 +266,11 @@ const textOf = (raw: string): string => raw.trim();
 // Best guess (docs/completion/020-CL1.md): every new statement starts as "I claim", with or without a run; "Still
 // investigating" is what turns one with no evidence into "I think" (the owner's words: "I should be able to say "Still
 // investigating" on a claim I don't have a run for yet and have it turn into an "I think" statement").
-export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent): ThinkingDraft | null {
+// Plan 031 unit N (N5, the owner 2026-12-14: "The Investigate button automatically adds the claim as a pinned claim and
+// collapses the claim-making UI again. That way, the default is to always be investigating a claim."): `form`, the
+// form version 1 takes; the claim cards' "Investigate my claim" passes "think" (pinned, under investigation). Default
+// "claim", as before.
+export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent, form: ClaimForm = "claim"): ThinkingDraft | null {
   const text = textOf(c.text);
   if (text === "") return null;
   return {
@@ -282,7 +286,7 @@ export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent)
     kept: false,
     ...(c.starter ? { starter: { variable: c.starter.variable, outcome: c.starter.outcome, direction: c.starter.direction } } : {}),
     claim: nextClaimId(entries),
-    form: "claim",
+    form,
   };
 }
 
@@ -358,6 +362,11 @@ export function claimFrom(entries: readonly EvidenceEntry[], claim: string): str
 // answer, an uncited one). "Test this" is offered only on an answered card, and a `from` must name such a statement.
 export function statementAnswered(entries: readonly EvidenceEntry[], id: string): boolean {
   return entries.some((e) => e.kind === "statement" && e.statementId === id && e.response !== null);
+}
+
+// Plan 031 unit N: whether the record holds a posing of statement `id` (a pinned statement's `from` needs one).
+export function statementPosed(entries: readonly EvidenceEntry[], id: string): boolean {
+  return entries.some((e) => e.kind === "statement" && e.statementId === id && e.response === null);
 }
 
 const latestOf = (entries: readonly EvidenceEntry[], claim: string): (ThinkingEntry & { claim: string; form: ClaimForm }) | null => {
@@ -516,6 +525,100 @@ export function planSubQuestion(entries: readonly EvidenceEntry[], raw: string):
   return text === null ? null : { kind: "sub-question", subQuestion: nextSubQuestionId(entries), text };
 }
 
+// ---- Plan 031, unit N: pinned statements, "I wonder", Remove, a run added -------------------------------------------
+//
+// docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md N5-N8, N10; docs/completion/031-N.md. The
+// owner, 2026-12-14, verbatim: "When a statement card is offered and The student agrees or disagrees, the statement
+// should automatically become another pinned claim under investigation. If the student clicks Wonder, the card should be
+// added to the pinned claims, but with a pastel blue card backgrond and "I wonder" instead of "I think" at the top. It
+// should have a Remove link, and also when a run is added, it should change to an I think statement with a yellow card."
+// "Once the student has chosen a sign, it should directly become a pinned claim at the top of the stack."
+//
+// A pinned statement is a statement whose first version has `from` an approved statement id and no words (contracts
+// ThinkingEntry, plan 031). Its words are the posing's (`statementWords`); its stance is the latest answer to that
+// statement (`pinStance`); it reads "I wonder" while that answer is Wonder and nothing has ever been cited or attached
+// to it (`isWonderCard`). Nothing here writes a statement's approved words into the record.
+
+const isStatementId = (from: unknown): from is string => typeof from === "string" && !CLAIM_ID.test(from);
+
+// Whether `card` is a pinned statement (its first version: `from` a statement id, no words).
+export const isPinnedStatement = (card: Pick<ClaimCard, "first">): boolean => isStatementId(card.first.from) && card.first.text === "";
+
+// Whether the statement's latest version is a "Remove".
+export const claimRemoved = (card: Pick<ClaimCard, "latest">): boolean => card.latest.removed === true;
+
+// The words of statement `id` as the record holds them: its latest posing's `words` (the words shown), or null.
+export function statementWords(entries: readonly EvidenceEntry[], id: string): string | null {
+  let words: string | null = null;
+  for (const e of entries) if (e.kind === "statement" && e.response === null && e.statementId === id) words = e.words;
+  return words;
+}
+
+// The latest answer to a pinned statement's statement (Agree, Disagree, Wonder or the opinion answer), or null.
+export function pinStance(entries: readonly EvidenceEntry[], claim: string): "agree" | "disagree" | "wonder" | "opinion" | null {
+  const from = claimFrom(entries, claim);
+  if (!isStatementId(from)) return null;
+  let stance: "agree" | "disagree" | "wonder" | "opinion" | null = null;
+  for (const e of entries) if (e.kind === "statement" && e.statementId === from && e.response !== null) stance = e.response;
+  return stance;
+}
+
+// Whether anything has ever been cited (a run in a version) or attached (an `attachment` op attach) to the statement.
+export function everHadEvidence(entries: readonly EvidenceEntry[], claim: string): boolean {
+  const vs = claimVersions(entries, claim);
+  if (vs.some((v) => v.evidence.length > 0)) return true;
+  const mine = new Set(vs.map((v) => v.seq));
+  return entries.some((e) => e.kind === "attachment" && e.op === "attach" && mine.has(e.thinkingSeq));
+}
+
+// An "I wonder" card: a pinned statement in the think form whose stance is Wonder and that has never had evidence.
+export function isWonderCard(entries: readonly EvidenceEntry[], claim: string): boolean {
+  const card = claimsOf(entries).find((c) => c.claim === claim);
+  if (!card || !isPinnedStatement(card) || card.form !== "think" || claimRemoved(card)) return false;
+  return pinStance(entries, claim) === "wonder" && !everHadEvidence(entries, claim);
+}
+
+// A pinned statement for statement `id`, unless the page's activity already has a card from it that has not been
+// removed (one card per statement per activity: a second answer, or the answer after a triad's pick, adds nothing).
+// Null also when the record holds no posing of `id`, or `id` is not an approved statement id.
+export function planPinStatement(entries: readonly EvidenceEntry[], id: string, page: string, activityOf: (page: string) => string): ThinkingDraft | null {
+  if (!isStatementId(id) || !STATEMENT_FROM_IDS.has(id) || !statementPosed(entries, id)) return null;
+  const here = activityOf(page);
+  if (claimsOf(entries).some((c) => c.first.from === id && claimActivity(c, activityOf) === here && !claimRemoved(c))) return null;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text: "",
+    because: "",
+    frame: null,
+    evidence: [],
+    ideaSource: "student",
+    kept: false,
+    claim: nextClaimId(entries),
+    form: "think",
+    from: id,
+  };
+}
+
+// "Remove": offered on an "I wonder" card only.
+export const canRemove = (entries: readonly EvidenceEntry[], claim: string): boolean => isWonderCard(entries, claim);
+export function planRemove(entries: readonly EvidenceEntry[], claim: string): ThinkingDraft | null {
+  if (!canRemove(entries, claim)) return null;
+  return { ...nextVersion(latestOf(entries, claim)!, {}), removed: true };
+}
+
+// "Add a run that shows it" on a card: a new version citing run `run` beside the runs it cites already (its words, form
+// and starter kept). Null when it already cites that run, or for a removed statement.
+export function planClaimRun(entries: readonly EvidenceEntry[], claim: string, run: number): ThinkingDraft | null {
+  const latest = latestOf(entries, claim);
+  if (!latest || latest.removed === true || !Number.isInteger(run) || run <= 0) return null;
+  if (latest.evidence.some((r) => r.kind === "run" && r.run === run)) return null;
+  const v = nextVersion(latest, { evidence: [...latest.evidence, { kind: "run", run }] });
+  return latest.starter ? { ...v, starter: { ...latest.starter } } : v;
+}
+
 // ---- Checks ----------------------------------------------------------------------------------------------------------
 
 // A `thinking` entry's CL1 fields: both or neither; `claim` of the form claim-<n>; `form` one of CLAIM_FORMS; only on
@@ -530,6 +633,10 @@ export function thinkingClaimProblem(x: unknown): string | null {
   if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
   if (!(CLAIM_FORMS as readonly unknown[]).includes(x.form)) return `form "${String(x.form)}" is not one of ${CLAIM_FORMS.join(", ")}`;
   if (x.box !== "think") return "a claim is a version of the think box";
+  // Plan 031 unit N: `removed` is true only, on a later version ("Remove" on a pinned "I wonder" card).
+  if ("removed" in x && (x.removed !== true || x.previousSeq === null)) return "removed is true, and only on a later version";
+  // Plan 031 unit N: a first version with no words is a pinned statement: its `from` names an approved statement.
+  if (x.version === 1 && x.text === "" && !(typeof x.from === "string" && !CLAIM_ID.test(x.from))) return "a statement with no words is a pinned statement, from an approved statement";
   return "from" in x ? fromProblem(x) : null;
 }
 
@@ -557,7 +664,9 @@ export function thinkingClaimLinkProblem(x: unknown, earlier: readonly EvidenceE
     // Plan 021, unit OX6: the statement it was brought from is an earlier statement in the record.
     if (typeof x.from === "string" && CLAIM_ID.test(x.from) && latestOf(earlier, x.from) === null) return `from: ${x.from} is not a statement in the record`;
     // Plan 021, unit OX9: a statement id names one the student has answered earlier in the record.
-    if (typeof x.from === "string" && !CLAIM_ID.test(x.from) && !statementAnswered(earlier, x.from)) return `from: ${x.from} has no answer in the record`;
+    // Plan 031 unit N: a PINNED statement (no words of the student's) needs only a posing of it (a triad's pick posts the
+    // posing before any answer); an adaptation keeps OX9's rule.
+    if (typeof x.from === "string" && !CLAIM_ID.test(x.from) && !statementAnswered(earlier, x.from) && !(x.text === "" && statementPosed(earlier, x.from))) return `from: ${x.from} has no answer in the record`;
     return null;
   }
   if (x.previousSeq !== latest.seq || x.version !== latest.version + 1) return `a version of ${x.claim} does not follow its latest (#${latest.seq})`;

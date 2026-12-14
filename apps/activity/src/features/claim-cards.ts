@@ -37,7 +37,7 @@
 //
 // The record (evidence/claims.ts): `thinking` entries with `claim` and `form`; `claim-attached` / `claim-detached`;
 // `sub-question`. Debug: __hazbot.claims.
-import { CLAIM_CARD_WORDS, type EvidenceEntry, type EvidenceRef, type QuestionSetEntry, type ScaffoldWordRow } from "@hazbot/contracts";
+import { CLAIM_CARD_WORDS, NOTEBOOK_WORDS, type EvidenceEntry, type EvidenceRef, type QuestionSetEntry, type ScaffoldWordRow } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import {
   QUESTION_TARGET,
@@ -47,7 +47,16 @@ import {
   canBringHere,
   canMakeClaim,
   canStillInvestigate,
+  canRemove,
   claimActivity,
+  claimRemoved,
+  isPinnedStatement,
+  isWonderCard,
+  pinStance,
+  planClaimRun,
+  planPinStatement,
+  planRemove,
+  statementWords,
   claimEvidence,
   claimView,
   claimsOf,
@@ -76,6 +85,9 @@ import type { WordsBoxWords } from "./words-box";
 // Plan 025, unit SB-D: the "Add to storyboard" button (only with the option `addToStoryboard`; docs/completion/025-SBD.md).
 import { storyAddButton } from "../storyboard/add-button";
 import type { DrawerItem } from "../storyboard/types";
+// Plan 031 unit N: the stance words a pinned statement shows ("Agree", "Disagree": the statement card's own, approved).
+import { STATEMENT_CARD_WORDS } from "./statement-words";
+import { questionKey } from "../evidence/question";
 
 // ---- Words ----------------------------------------------------------------------------------------------------------
 
@@ -124,6 +136,24 @@ export function claimCardWords(search: string, rows: readonly ScaffoldWordRow[] 
 }
 const shown = (w: ClaimWord): string => (w.draft ? `${w.text} [draft]` : w.text);
 
+// Plan 031 unit N (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Wording the owner gave"):
+// the owner's own words for the tabs' claim section, statement cards and triads, rows of the notebook's table
+// (NOTEBOOK_WORDS, W-NB-*), every one approved by being the owner's. Read like the W-CL rows; a row not shown here (never,
+// while all are approved) falls back to no label: the control is then left out (`pinWords` gives null for it).
+export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign"] as const;
+export type PinWordId = (typeof PIN_WORD_IDS)[number];
+export type PinWords = Readonly<Record<PinWordId, ClaimWord | null>>;
+export function pinWords(search: string, rows: readonly ScaffoldWordRow[] = NOTEBOOK_WORDS): PinWords {
+  const out: Partial<Record<PinWordId, ClaimWord | null>> = {};
+  for (const id of PIN_WORD_IDS) {
+    const r = rows.find((x) => x.id === id);
+    const as = r ? shownAs(r, search) : null;
+    out[id] = r && as !== null && r.text !== null ? { text: r.text, draft: as === "draft" } : null;
+  }
+  return out as PinWords;
+}
+export const pinWordText = (w: ClaimWord | null): string => (w === null ? "" : shown(w));
+
 // Whether the cards are on: notebook=1, the notebook's own words shown, and every card word shown. The reason when
 // refused (null when notebook=1 is not on at all: nothing is said then).
 export function claimCardsState(search: string, rows?: readonly ScaffoldWordRow[]): { words: ClaimWords } | { refused: string | null } {
@@ -146,7 +176,8 @@ export interface TabModel {
 // every other activity's in the past section.
 export function tabModel(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string): TabModel {
   const here = activityOf(page);
-  const all = claimsOf(entries).reverse();
+  // Plan 031 unit N: a removed statement ("Remove" on an "I wonder" card) is shown nowhere.
+  const all = claimsOf(entries).reverse().filter((c) => !claimRemoved(c));
   const current = all.filter((c) => claimActivity(c, activityOf) === here);
   return {
     pinned: current.filter((c) => c.form === "think"),
@@ -157,11 +188,14 @@ export function tabModel(entries: readonly EvidenceEntry[], page: string, activi
 
 // The statements shown under the central question on this page: those attached to it now, of this page's activity,
 // belonging to the question in force (plan 021, unit OX2: evidence/claims.ts `questionHistory`).
+// Plan 031 unit N (N6, "post it at the top by default"; named edit): newest first, so a claim just posted is the first
+// under the question. Was: in attach order.
 export function underQuestion(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string): ClaimCard[] {
   const by = new Map(claimsOf(entries).map((c) => [c.claim, c]));
   return questionHistory(entries, page, activityOf)
     .underQuestion.map((id) => by.get(id))
-    .filter((c): c is ClaimCard => c !== undefined);
+    .filter((c): c is ClaimCard => c !== undefined)
+    .reverse();
 }
 
 // ---- DOM -------------------------------------------------------------------------------------------------------------
@@ -203,6 +237,11 @@ export interface ClaimCardsOptions {
   // has none, plan 005 amendment 72), and an edit keeps the run its latest version cites (none there). Absent or true:
   // exactly as before.
   readonly runSlot?: boolean;
+  // Plan 031 unit N: the owner's plan-031 words (`pinWords`); absent: read from NOTEBOOK_WORDS for `search`.
+  readonly pins?: PinWords;
+  // Plan 031 unit N (N2): the central question of a page's activity (its key and words), for My Questions; absent or
+  // null for a page with none (the curriculum names none there, or no question member).
+  readonly activityQuestion?: (page: string) => { readonly key: string; readonly text: string } | null;
 }
 
 // Plan 021, unit OX9 ("Test this"; docs/completion/021-OX9.md): the words of the new "I think" card "Test this" opens
@@ -242,6 +281,11 @@ export interface ClaimCardsStatus {
   readonly earlierQuestions: readonly EarlierQuestionStatus[];
   // `from` only on a statement brought from a past one (plan 021, unit OX6), so every other card reads as before.
   readonly cards: readonly { readonly claim: string; readonly form: string; readonly text: string; readonly runs: readonly number[]; readonly items: readonly string[]; readonly targets: readonly string[]; readonly from?: string }[];
+  // Plan 031 unit N: which section of My Claims is open ("pins": the pinned claims; "make": the claim-making section;
+  // "make" also when nothing is pinned), the "I wonder" cards, and the questions My Questions lists.
+  readonly section: "pins" | "make";
+  readonly wonder: readonly string[];
+  readonly questions: readonly { readonly kind: "central" | "sub"; readonly key: string; readonly text: string }[];
 }
 
 export interface EarlierQuestionStatus {
@@ -268,6 +312,12 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
   if (text !== undefined) node.textContent = text;
   return node;
 };
+// Plan 031 unit N: the first button inside `root` that is shown (neither it nor a parent up to `root` hidden), for focus.
+const firstShownButton = (root: HTMLElement): HTMLElement | null =>
+  [...root.querySelectorAll<HTMLElement>("button")].find((b) => {
+    for (let n: HTMLElement | null = b; n && n !== root; n = n.parentElement) if (n.hidden) return false;
+    return true;
+  }) ?? null;
 const markDraft = (node: HTMLElement, w: ClaimWord): void => {
   if (w.draft) node.dataset.wording = "draft";
 };
@@ -287,9 +337,27 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   injectStyle();
   const subqOn = o.question;
 
-  const pinned = el("ul", { class: "claim-pinned", "data-testid": "claim-pinned" });
-  const list = el("ul", { class: "claim-list", "data-testid": "claim-list" });
+  const P = o.pins ?? pinWords(o.search);
+  const pinned = el("ul", { id: "claim-pinned", class: "claim-pinned", "data-testid": "claim-pinned" });
+  const list = el("ul", { id: "claim-list", class: "claim-list", "data-testid": "claim-list" });
   const subqs = el("section", { class: "claim-subqs", "data-testid": "claim-subqs" });
+  // Plan 031 unit N (N3, N4; docs/completion/031-N.md): My Claims is one section with two views, never both open: the
+  // pinned claims (the claims under investigation) with the claim-making section collapsed to the link "Make another
+  // claim" at the bottom; or the claim-making section open with the pinned claims collapsed to the link "View my claims"
+  // at the top. With nothing pinned the claim-making section is open and neither link shows. The posted claims are a
+  // third accordion at the bottom, "My Posted Claims" (collapsed until opened). Each link is a button with aria-expanded.
+  const boxId = o.box.id || "claim-compose";
+  if (!o.box.id) o.box.id = boxId;
+  const viewPins = el("button", { type: "button", class: "claim-quiet claim-accordion", "data-testid": "claim-view-claims", "aria-expanded": "false", "aria-controls": "claim-pinned" }, pinWordText(P["W-NB-view-claims"]));
+  const makeAnother = el("button", { type: "button", class: "claim-quiet claim-accordion", "data-testid": "claim-make-another", "aria-expanded": "false", "aria-controls": boxId }, pinWordText(P["W-NB-make-another"]));
+  const postedToggle = el("button", { type: "button", class: "claim-accordion claim-posted-toggle", "data-testid": "claim-posted-toggle", "aria-expanded": "false", "aria-controls": "claim-list" }, pinWordText(P["W-NB-posted"]));
+  // Plan 031 unit N (N2): My Questions' list (moved into the notebook's first tab by features/notebook.ts); the
+  // sub-questions' control and list (plan 020 CL1's `claim-subqs`) go with it.
+  const questions = el("section", { class: "claim-questions", "data-testid": "claim-questions" });
+  const questionList = el("ul", { class: "claim-question-list", "data-testid": "claim-question-list" });
+  questions.append(questionList, subqs);
+  let composing = false;
+  let postedOpen = false;
   const past = el("details", { class: "claim-past", "data-testid": "claim-past" });
   const pastSummary = el("summary", { "data-testid": "claim-past-summary" }, shown(W["W-CL-past"]));
   markDraft(pastSummary, W["W-CL-past"]);
@@ -304,8 +372,25 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   earlier.append(earlierSummary, earlierList);
   earlier.hidden = true;
   const bringWord = o.bringWord ?? null;
+  o.region.insertBefore(viewPins, o.box);
   o.region.insertBefore(pinned, o.box);
-  o.box.after(subqs, list, earlier, past);
+  o.region.insertBefore(makeAnother, o.box);
+  o.box.after(postedToggle, list, earlier, past, questions);
+  // The accordions' presses. Focus goes where the student's eye goes: into the section just opened.
+  makeAnother.addEventListener("click", () => {
+    composing = true;
+    refresh();
+    o.box.querySelector<HTMLElement>("textarea")?.focus();
+  });
+  viewPins.addEventListener("click", () => {
+    composing = false;
+    refresh();
+    (firstShownButton(pinned) ?? makeAnother).focus();
+  });
+  postedToggle.addEventListener("click", () => {
+    postedOpen = !postedOpen;
+    refresh();
+  });
 
   // Sub-questions: the add control and the list, only with the central question on this page.
   const subqList = el("ul", { class: "claim-subq-list", "data-testid": "claim-subq-list" });
@@ -379,7 +464,16 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const actions = el("div", { class: "claim-actions" });
     const edit = button("claim-edit", W["W-CL-edit"], "claim-quiet");
     const still = button("claim-still", W["W-CL-still"]);
-    const make = button("claim-make", W["W-CL-make-claim"], "claim-button claim-primary");
+    // Plan 031 unit N (N6): "Post My Claim" in place of "Make this a Claim" (the same control and test id).
+    const make = button("claim-make", P["W-NB-post"] ?? W["W-CL-make-claim"], "claim-button claim-primary");
+    // Plan 031 unit N (N7): a pinned statement's stance ("Agree", "Disagree", the statement card's words).
+    const stance = el("span", { class: "claim-stance", "data-testid": "claim-stance" });
+    // Plan 031 unit N (N5, N7): "Add a run that shows it" on a pinned card (the run choices as buttons; with no run slot,
+    // wildfire's, the card's attach control opens instead), and "Remove" on an "I wonder" card.
+    const addRun = el("button", { type: "button", class: "claim-quiet claim-add-run", "data-testid": "claim-add-run", "aria-expanded": "false", "aria-controls": `${claim}-run-choices` }, pinWordText(P["W-NB-add-run"]));
+    const runChoices = el("div", { id: `${claim}-run-choices`, class: "claim-run-choices", role: "group", "aria-label": pinWordText(P["W-NB-add-run"]), "data-testid": "claim-run-choices" });
+    runChoices.hidden = true;
+    const remove = el("button", { type: "button", class: "claim-quiet claim-remove", "data-testid": "claim-remove" }, pinWordText(P["W-NB-remove"]));
     const attachRow = el("div", { class: "claim-attach-row", "data-testid": "claim-attach-row" });
     const attachQ = button("claim-attach-question", W["W-CL-attach-question"]);
     const targetLabel = el("label", { class: "claim-attach-label" }, shown(W["W-CL-attach-to"]));
@@ -388,7 +482,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const attachBtn = button("claim-attach", W["W-CL-attach"]);
     const need = el("span", { class: "claim-need", "data-testid": "claim-need" }, shown(W["W-CL-need-evidence"]));
     attachRow.append(attachQ, targetLabel, attachBtn, need);
-    actions.append(make, still, edit);
+    actions.append(make, still, edit, addRun, remove);
 
     // The edit in place: the words and the run slot, Save and Cancel.
     const editForm = el("div", { class: "claim-edit", "data-testid": "claim-edit-form" });
@@ -489,9 +583,60 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       const d = planStillInvestigating(record.entries(), claim);
       if (d) record.append(d);
     });
+    // Plan 031 unit N (N6): "Post My Claim" makes the claim (the "I claim" form, plan 020's "Make this a Claim"), attaches
+    // it to the page's central question when the page shows one, and hands it to the storyboard's drawer. The posted claim
+    // leaves the pinned stack for "My Posted Claims" (opened, so it is seen).
     make.addEventListener("click", () => {
       const d = planMakeClaim(record.entries(), claim);
-      if (d) record.append(d);
+      if (!d) return;
+      record.append(d);
+      if (o.question) {
+        const a = planClaimAttach(record.entries(), claim, QUESTION_TARGET);
+        if (a) record.append(a);
+      }
+      o.addToStoryboard?.({ kind: "claim", ref: claim });
+      postedOpen = true;
+      refresh();
+      (firstShownButton(pinned) ?? (makeAnother.hidden ? postedToggle : makeAnother)).focus();
+    });
+    const fillRunChoices = (): void => {
+      const entries = record.entries();
+      const cited = new Set(claimEvidence(entries, claim).runs);
+      const opts2 = o.runChoices(entries).filter((c) => !cited.has(c.run));
+      runChoices.replaceChildren(
+        ...(opts2.length === 0
+          ? [el("span", { class: "claim-need", "data-testid": "claim-run-none" }, o.boxWords.noRun)]
+          : opts2.map((c) => {
+              const b = el("button", { type: "button", class: "claim-button claim-run-choice", "data-testid": "claim-run-choice", "data-run": String(c.run) }, c.description === "" ? c.label : `${c.label}: ${c.description}`);
+              b.addEventListener("click", () => {
+                const d = planClaimRun(record.entries(), claim, c.run);
+                runChoices.hidden = true;
+                addRun.setAttribute("aria-expanded", "false");
+                if (d) record.append(d);
+                (li.querySelector<HTMLElement>('[data-testid="claim-make"]:not([hidden])') ?? addRun).focus();
+              });
+              return b;
+            })),
+      );
+    };
+    addRun.addEventListener("click", () => {
+      if (o.runSlot === false) {
+        // Wildfire: no run slot; a run is added by attaching the saved run (the card's attach control, opened).
+        li.querySelector<HTMLButtonElement>(`[data-testid="${claim}-attach-open"]`)?.click();
+        return;
+      }
+      const open = runChoices.hidden;
+      if (open) fillRunChoices();
+      runChoices.hidden = !open;
+      addRun.setAttribute("aria-expanded", String(open));
+      if (open) runChoices.querySelector<HTMLElement>("button")?.focus();
+    });
+    remove.addEventListener("click", () => {
+      const d = planRemove(record.entries(), claim);
+      if (!d) return;
+      record.append(d);
+      refresh();
+      (firstShownButton(pinned) ?? o.box.querySelector<HTMLElement>("textarea"))?.focus();
     });
     attachQ.addEventListener("click", () => {
       const d = planClaimAttach(record.entries(), claim, QUESTION_TARGET);
@@ -503,7 +648,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     });
     target.addEventListener("change", () => update(record.entries()));
 
-    li.append(pin, form, text, editForm, chipsSlot, marks, actions);
+    li.append(pin, form, text, stance, editForm, chipsSlot, marks, actions, runChoices);
     if (subqOn) li.append(attachRow);
     if (control) li.append(control.ask, control.group);
     addStory(li, claim);
@@ -511,11 +656,27 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const update = (entries: readonly EvidenceEntry[]): void => {
       const c = latestOf(entries);
       if (!c) return;
-      const fw = c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
+      // Plan 031 unit N (N7): an "I wonder" card (a statement wondered about, nothing cited yet) is headed "I wonder".
+      const wonder = isWonderCard(entries, claim) && P["W-NB-wonder"] !== null;
+      const fw = wonder ? P["W-NB-wonder"]! : c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
       li.dataset.form = c.form;
+      if (wonder) li.dataset.wonder = "true";
+      else delete li.dataset.wonder;
       form.textContent = shown(fw);
       if (fw.draft) form.dataset.wording = "draft";
-      text.textContent = c.latest.text;
+      // Plan 031 unit N: a pinned statement shows the statement's words as posed (the record's), until the student gives
+      // it words of their own (an edit).
+      const pinnedStatement = isPinnedStatement(c);
+      text.textContent = c.latest.text === "" && pinnedStatement ? (statementWords(entries, c.first.from!) ?? "") : c.latest.text;
+      if (pinnedStatement) li.dataset.pinnedFrom = c.first.from!;
+      const st = pinnedStatement ? pinStance(entries, claim) : null;
+      stance.textContent = st === "agree" ? STATEMENT_CARD_WORDS.agree : st === "disagree" ? STATEMENT_CARD_WORDS.disagree : "";
+      stance.hidden = stance.textContent === "";
+      if (st === "agree" || st === "disagree") stance.dataset.stance = st;
+      addRun.hidden = c.form !== "think" || P["W-NB-add-run"] === null || (o.runSlot === false && control === null);
+      remove.hidden = !canRemove(entries, claim) || P["W-NB-remove"] === null;
+      if (addRun.hidden) runChoices.hidden = true;
+      else if (!runChoices.hidden) fillRunChoices();
       chipsSlot.replaceChildren(chipsOf(entries, claim));
       const targets = attachedTargets(entries, claim);
       marks.replaceChildren(
@@ -663,9 +824,22 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     }
     sync(pinned, [...(pendingTest ? [pendingTest.li] : []), ...m.pinned.map((c) => views.get(c.claim)!.li)]);
     sync(list, m.claims.map((c) => views.get(c.claim)!.li));
-    pinned.hidden = m.pinned.length === 0 && pendingTest === null;
+    // Plan 031 unit N (N3, N4): which view of My Claims is open (see `composing`).
+    const anyPinned = m.pinned.length > 0 || pendingTest !== null;
+    if (!anyPinned) composing = false;
+    const showPins = anyPinned && !composing;
+    pinned.hidden = !showPins;
+    o.box.hidden = showPins;
+    makeAnother.hidden = !showPins;
+    viewPins.hidden = !(anyPinned && composing);
+    makeAnother.setAttribute("aria-expanded", String(!o.box.hidden));
+    viewPins.setAttribute("aria-expanded", String(!pinned.hidden));
+    o.region.dataset.claimSection = showPins ? "pins" : "make";
     fitPinned();
-    list.hidden = m.claims.length === 0;
+    // The posted claims: the third accordion, its list shown only while opened.
+    postedToggle.hidden = m.claims.length === 0;
+    list.hidden = m.claims.length === 0 || !postedOpen;
+    postedToggle.setAttribute("aria-expanded", String(!list.hidden));
 
     // Sub-questions of this activity, each with the claims attached to it.
     if (subqOn) {
@@ -731,7 +905,58 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     earlier.hidden = earlierWord === null || groups.length === 0;
 
     renderUnderQuestion(entries);
+    renderQuestions(entries);
   };
+
+  // Plan 031 unit N (N2): My Questions: the central questions of every activity the student has been on (this page's
+  // first, then in the order first visited; the student's own written question in place of the curriculum's where the
+  // record holds one), then every sub-question in the record (any page), each with "Add to storyboard" when the
+  // storyboard is on. The sub-question control and this activity's sub-questions follow (`claim-subqs`, as before).
+  const questionItems = (entries: readonly EvidenceEntry[]): { kind: "central" | "sub"; key: string; text: string }[] => {
+    const out: { kind: "central" | "sub"; key: string; text: string }[] = [];
+    const seen = new Set<string>();
+    const add = (kind: "central" | "sub", key: string, text: string | null): void => {
+      if (text === null || text === "" || seen.has(key) || out.some((x) => x.kind === kind && x.text === text)) return;
+      seen.add(key);
+      out.push({ kind, key, text });
+    };
+    const central = (page: string | null): void => {
+      if (page === null) return;
+      const written = questionHistory(entries, page, o.activityOf).current;
+      if (written && written.source === "written") add("central", questionKey(written) ?? `q:${page}`, questionWords(written));
+      const aq = o.activityQuestion?.(page) ?? null;
+      if (aq) add("central", aq.key, aq.text);
+    };
+    central(o.page);
+    for (const e of entries) {
+      if (e.kind === "question-set") add("central", questionKey(e) ?? `q:${e.seq}`, questionWords(e));
+      else central(e.rung);
+    }
+    for (const sq of subQuestionsOf(entries)) add("sub", sq.subQuestion, sq.text);
+    return out;
+  };
+  const renderQuestions = (entries: readonly EvidenceEntry[]): void => {
+    const items = questionItems(entries);
+    questionList.replaceChildren(
+      ...items.map((q) => {
+        const li = el("li", { class: `claim-question claim-question-${q.kind}`, "data-testid": "claim-question", "data-question-kind": q.kind, "data-question": q.key });
+        li.append(el("p", { class: "claim-question-text", "data-testid": "claim-question-text" }, q.text));
+        if (o.addToStoryboard) {
+          li.dataset.storyAdd = "true";
+          li.append(storyAddButton({ kind: "question", ref: q.key, text: q.text }, o.addToStoryboard));
+        }
+        return li;
+      }),
+    );
+    questionList.hidden = items.length === 0;
+    // Plan 031 unit N (N2): every question goes into the storyboard's drawer by itself, once (the drawer ignores an
+    // item it already holds).
+    if (o.addToStoryboard) for (const q of items) if (!autoAdded.has(q.key)) {
+      autoAdded.add(q.key);
+      o.addToStoryboard({ kind: "question", ref: q.key, text: q.text });
+    }
+  };
+  const autoAdded = new Set<string>();
 
   // Under the central question: the claims attached to it, compactly (at most three, then a count).
   const renderUnderQuestion = (entries: readonly EvidenceEntry[]): void => {
@@ -750,6 +975,8 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     slot.replaceChildren(...chips);
   };
 
+  // Whether the student picked a sign of the showing at `shownSeq` (a `sign-pick` naming it).
+  const pickedShowing = (shownSeq: number): boolean => record.entries().some((x) => x.kind === "sign-pick" && x.shownSeq === shownSeq);
   record.subscribe((e) => {
     if (
       e.kind === "thinking" ||
@@ -760,9 +987,29 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       e.kind === "question-set" ||
       e.kind === "saved" ||
       e.kind === "unsaved" ||
+      e.kind === "statement" ||
       (e.kind === "student-event" && e.name === "SimulationEnded")
     )
       refresh();
+    // Plan 031 unit N (N7, N8): the student's Agree, Disagree or Wonder on a statement card, or a pick of a triad's sign
+    // (the posing the pick posts names the showing a `sign-pick` picked from), pins the statement (evidence/claims.ts
+    // planPinStatement: once per statement per activity), at the top of the stack, and the pinned view opens.
+    const pinFor =
+      e.kind === "statement" && e.response !== null
+        ? e.response === "agree" || e.response === "disagree" || e.response === "wonder"
+          ? e.statementId
+          : null
+        : e.kind === "statement" && e.response === null && e.presenter === "sibling" && pickedShowing(e.shownSeq)
+          ? e.statementId
+          : null;
+    if (pinFor !== null) {
+      queueMicrotask(() => {
+        const d = planPinStatement(record.entries(), pinFor, o.page, o.activityOf);
+        if (!d) return;
+        composing = false;
+        record.append(d);
+      });
+    }
     // The owner, 2026-12-09 (item 1): a claim left with no evidence is detached from every place it is attached to.
     // After the entry that took the evidence away; each detach is its own entry, and once detached nothing repeats.
     if (e.kind === "thinking" || e.kind === "attachment" || e.kind === "unsaved") {
@@ -788,6 +1035,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
         claims: [...g.claims],
         subQuestions: g.subQuestions.map((s) => ({ id: s.subQuestion, text: s.text, claims: [...s.claims] })),
       })),
+      section: o.region.dataset.claimSection === "pins" ? "pins" : "make",
+      wonder: m.pinned.filter((c) => isWonderCard(entries, c.claim)).map((c) => c.claim),
+      questions: questionItems(entries),
       cards: claimsOf(entries).map((c) => {
         const ev = claimEvidence(entries, c.claim);
         return { claim: c.claim, form: c.form, text: c.latest.text, runs: ev.runs, items: ev.items.map((i) => i.item), targets: attachedTargets(entries, c.claim), ...(c.first.from !== undefined ? { from: c.first.from } : {}) };
@@ -796,9 +1046,17 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   };
   const cards: ClaimCards = {
     save: (c) => {
-      const d = planNewClaim(record.entries(), c);
+      const d = planNewClaim(record.entries(), c, "think");
       if (!d) return false;
-      record.append(d);
+      // Plan 031 unit N (N5): "Investigate my claim" pins the claim and collapses the claim-making section; focus goes to
+      // the new pinned card's first control.
+      composing = false;
+      const v = record.append(d);
+      refresh();
+      queueMicrotask(() => {
+        const li = views.get(v.kind === "thinking" && v.claim ? v.claim : "")?.li;
+        if (li) firstShownButton(li)?.focus();
+      });
       return true;
     },
     bindQuestion: (b) => {
@@ -807,10 +1065,12 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     },
     test: (from, TW) => {
       if (from.statementId === "") return false;
+      // Plan 031 unit N: the new card opens in the pinned view.
+      composing = false;
       if (pendingTest?.from !== from.statementId) {
         pendingTest = { from: from.statementId, ...makeTestCard(from, TW) };
-        refresh();
       }
+      refresh();
       pendingTest.input.focus();
       pendingTest.li.scrollIntoView?.({ block: "nearest" });
       return true;
@@ -880,11 +1140,125 @@ export const CLAIM_CARDS_CSS = `
   gap: 8px;
   margin: 10px 0 0;
 }
+/* Plan 031 unit N (N7): an "I think" card is the notebook's Post-it yellow (--nb-postit, the run cards' yellow; was
+   #fffaf0); an "I wonder" card the one pastel blue token the notebook adds (--nb-wonder). Ink #2f2a24 on either: about
+   13:1 and 12:1 (the notebook has no dark theme; its paper and ink are fixed in both). */
 .claim-card[data-form="think"] {
   padding-top: 14px;
-  background: #fffaf0;
+  background: var(--nb-postit, #fff3a6);
   transform: rotate(-1.6deg);
   box-shadow: 0 1px 1px rgba(52, 44, 34, 0.2), 0 6px 10px -4px rgba(52, 44, 34, 0.45);
+}
+.claim-card[data-wonder="true"] {
+  background: var(--nb-wonder, #dcebfb);
+}
+.claim-card[data-wonder="true"] > .claim-form {
+  color: #1a4f8a;
+}
+.claim-stance {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 1px rgba(52, 44, 34, 0.25);
+  font: 500 12px/1.5 system-ui, sans-serif;
+  color: #2f2a24;
+}
+.claim-stance[hidden] {
+  display: none;
+}
+.claim-run-choices, .thinking-run-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+.claim-run-choices[hidden], .thinking-run-choices[hidden], .thinking-run-chosen[hidden], .claim-accordion[hidden], .claim-question-list[hidden] {
+  display: none !important;
+}
+.thinking-add-run {
+  justify-self: start;
+}
+.thinking-run-chosen {
+  justify-self: start;
+}
+/* Plan 031 unit N (N3, N4): the accordions of My Claims. With pinned claims and the claim-making section closed, the
+   cork fills the section. */
+.claim-accordion {
+  display: block;
+  margin: 6px 0;
+  font: 400 17px/1.3 var(--nb-hand, cursive);
+  text-align: left;
+}
+.claim-posted-toggle {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 2px 0;
+  border: 0;
+  border-top: 1px dashed rgba(52, 44, 34, 0.3);
+  background: none;
+  color: #2f2a24;
+  cursor: pointer;
+}
+.claim-posted-toggle::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 6px;
+  border-left: 6px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  vertical-align: middle;
+}
+.claim-posted-toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+.claim-accordion:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 1px;
+}
+.notebook .surface-thinking[data-claim-section="pins"] {
+  display: flex;
+  flex-direction: column;
+}
+.notebook .surface-thinking[data-claim-section="pins"] > .claim-pinned {
+  flex: 1 0 auto;
+  align-content: start;
+}
+/* Plan 031 unit N (N2): My Questions. */
+.claim-questions {
+  display: grid;
+  gap: 10px;
+}
+.claim-question-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.claim-question {
+  position: relative;
+  padding: 4px 30px 4px 8px;
+  border-left: 3px solid #1a5fb4;
+  background: rgba(26, 95, 180, 0.05);
+}
+.claim-question-central {
+  border-left-color: #8a5a1a;
+  background: rgba(255, 243, 166, 0.45);
+}
+.claim-question-text {
+  margin: 0;
+  font: 400 17px/1.25 var(--nb-hand, cursive);
+  color: #2f2a24;
+  overflow-wrap: anywhere;
+}
+.claim-question > button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
 }
 .claim-pinned > .claim-card:nth-child(even) {
   transform: rotate(1.3deg);

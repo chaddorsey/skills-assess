@@ -131,6 +131,15 @@ export function mountFloodWords(
     // Plan 030, Part C, unit C-U2: "Test this" reads the curriculum's own statements (flood: TEST_FROM_IDS itself).
     // Plan 030 BR2 (the owner, BR-evo-test-this: "behind the switch for now"): only with intro=1; otherwise TEST_FROM_IDS.
     testFromIds: testFromIdsFor(search, curriculum?.statements),
+    // Plan 031 unit N (N2): the central question of a page's activity, for My Questions, with question=1 only.
+    ...(questionOn(search)
+      ? {
+          activityQuestion: (p: string) => {
+            const place = questionPlace(member, curriculum?.id ?? null, p);
+            return place.kind === "activity" ? { key: `activity:${place.activity}`, text: place.text } : null;
+          },
+        }
+      : {}),
   });
 
   const feature: FloodWords = {

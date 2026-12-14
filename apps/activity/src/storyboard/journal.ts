@@ -35,6 +35,8 @@ export const JOURNAL_WORDS = {
 } as const;
 
 type Op = StoryboardOp;
+// Plan 031 unit N: a drawer item as the record holds it (a question with its words; a run or claim as before).
+const itemData = (d: DrawerItem): DrawerItem => (d.kind === "question" ? { kind: d.kind, ref: d.ref, text: d.text ?? "" } : { kind: d.kind, ref: d.ref });
 type StoryboardEntry = Extract<EvidenceEntry, { kind: "storyboard" }>;
 
 // ---- Equality on content (key order and undefined fields ignored, as JSON would keep them) ------------------------
@@ -251,9 +253,9 @@ export function diffStoryboard(prev: Storyboard, next: Storyboard): Op[] {
     }
   }
   // The drawer.
-  for (const d of prev.drawer) if (!next.drawer.some((x) => sameItem(x, d))) ops.push({ op: "drawer-remove", item: { kind: d.kind, ref: d.ref } });
+  for (const d of prev.drawer) if (!next.drawer.some((x) => sameItem(x, d))) ops.push({ op: "drawer-remove", item: itemData(d) });
   next.drawer.forEach((d, i) => {
-    if (!prev.drawer.some((x) => sameItem(x, d))) ops.push({ op: "drawer-add", item: { kind: d.kind, ref: d.ref }, index: i });
+    if (!prev.drawer.some((x) => sameItem(x, d))) ops.push({ op: "drawer-add", item: itemData(d), index: i });
   });
   // The active page.
   if (prev.active !== next.active) ops.push({ op: "page-select", page: next.active });

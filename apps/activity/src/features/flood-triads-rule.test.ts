@@ -109,14 +109,15 @@ describe("the external carries a rule's pose:triad (engine/external/flood.ts wit
     expect(statementLinkProblem(posing, r.entries().filter((e) => e.seq < posing.seq))).toBeNull();
     // One support for the showing: the pick writes none of its own.
     expect(r.entries().filter((e) => e.kind === "support")).toHaveLength(1);
-    expect(fam.g.requests.at(-1)!.action).toEqual({ type: "lowerSigns", siblings: ["chick", "crocodile"] });
+    // Plan 031 unit N (N8; named edit): the pick sends every sibling of the showing away at once (ONE familyLeave of all three); was: lowerSigns of the other two.
+    expect(fam.g.requests.at(-1)!.action).toEqual({ type: "familyLeave", siblings: ["chick", "crocodile", "rabbit"] });
     const card = ctx.surface.thinking.querySelector<HTMLElement>('[data-testid="statement-card"]')!;
     expect(card.querySelector('[data-testid="statement-card-text"]')!.textContent).toBe(words("ST-F-006"));
     card.querySelector<HTMLButtonElement>('[data-testid="statement-wonder"]')!.click();
     for (const k of ["if", "then", "will", "because"]) card.querySelector<HTMLInputElement>(`[data-testid="statement-frame-${k}"]`)!.value = "an invented blank";
     card.querySelector<HTMLButtonElement>('[data-testid="statement-save-prediction"]')!.click();
     expect(r.entries().filter((e) => e.kind === "uptake")).toMatchObject([{ supportSeq: support.seq, outcome: "taken" }]);
-    expect(kinds(r, from).slice(0, 6)).toEqual(["support", "dispatched familyEnter", "dispatched showSigns", "sign-pick", "statement", "dispatched lowerSigns"]);
+    expect(kinds(r, from).slice(0, 6)).toEqual(["support", "dispatched familyEnter", "dispatched showSigns", "sign-pick", "statement", "dispatched familyLeave"]); // plan 031 N8: was "dispatched lowerSigns"
   });
 
   it("with no pick the signs come down at the next Start and the support is superseded; nothing is posed", async () => {
