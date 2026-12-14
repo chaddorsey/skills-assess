@@ -65,6 +65,12 @@ export const ARC_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
 
 // The vocabulary with the page anchors added; refused when an id is already one of its anchors.
 // Plan 030 U7: `extra` (INTRO_PAGE_ANCHORS with intro=1) is added after them; default none, exactly as before.
+// Plan 031 iteration 2, I2-P1 (features/next-point.ts): the "Next page" button, the place of Hazbot's next-page point,
+// only with next=1.
+export const NEXT_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
+  "page:next": { by: "css", selector: '[data-testid="page-change-next"]' },
+};
+
 export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Record<string, AnchorLocator>> = {}): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
   for (const id of [...Object.keys(PAGE_ANCHORS), ...Object.keys(extra)]) {
     if (Object.hasOwn(vocabulary.anchors, id)) return { ok: false, reason: `the page anchor "${id}" is already an anchor of the page` };
@@ -74,7 +80,7 @@ export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Recor
 
 // A page anchor's rectangle on our page, in viewport pixels; not found when the control is absent, hidden or empty.
 export function pageAnchorRect(id: string, doc: Document = document): AnchorLookup {
-  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id];
+  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id] ?? NEXT_PAGE_ANCHORS[id];
   if (loc === undefined || loc.by !== "css") return { found: false, testId: id };
   const el = doc.querySelector(loc.selector);
   if (!el || !el.isConnected) return { found: false, testId: id };
@@ -96,10 +102,12 @@ export function withPageTargets(
   also: boolean = false,
   // Plan 030, unit U7: with intro=1, the intro anchors too (INTRO_PAGE_ANCHORS), with the page anchors. Default false.
   intro: boolean = false,
+  // Plan 031 iteration 2, I2-P1: with next=1, the Next page button (NEXT_PAGE_ANCHORS), with the page anchors. Default false.
+  next: boolean = false,
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
-  if (!tourOn(search) && !also && !intro) return { targets: base, refused: null };
-  // Plan 030 Part C: the arc's anchors with the intro's (intro=1 only).
-  const added = withPageAnchors(base?.vocabulary ?? vocabulary, intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS } : {});
+  if (!tourOn(search) && !also && !intro && !next) return { targets: base, refused: null };
+  // Plan 030 Part C: the arc's anchors with the intro's (intro=1 only). Plan 031 I2-P1: the Next page button (next=1).
+  const added = withPageAnchors(base?.vocabulary ?? vocabulary, { ...(intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS } : {}), ...(next ? NEXT_PAGE_ANCHORS : {}) });
   if (!added.ok) return { targets: base, refused: added.reason };
   return {
     refused: null,

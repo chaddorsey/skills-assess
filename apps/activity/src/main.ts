@@ -26,6 +26,7 @@ import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
+import { createNextPresenter, nextOn } from "./features/next-point";
 import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
@@ -214,7 +215,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const questionPoint = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null;
   // Plan 030, unit U7: with intro=1, the intro sequence's page anchor `page:save-run` (features/page-anchors.ts
   // INTRO_PAGE_ANCHORS) as well, for the wordless point at "Save this run". Without it, exactly as before.
-  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint, introOn(search));
+  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint, introOn(search), nextOn(search));
   if (paged.refused !== null) debug.pageAnchorsRefused = paged.refused;
   const actions = mountActions(ctx, bridge, hazbot, page.id, family, paged.targets);
   companion?.mount(actions.record);
@@ -549,6 +550,23 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
         debug,
       });
     });
+  }
+  // Plan 031 iteration 2, I2-P1 (features/next-point.ts): with next=1 (in every family's defaults profile) and the page's
+  // Next page control, Hazbot points at the control once a visit when the page's gauge is met. Debug: __hazbot.next.
+  if (nextOn(search) && pageChangeControl) {
+    const control = pageChangeControl;
+    const next = createNextPresenter({
+      record: actions.record,
+      page: page.id,
+      lifecycle: ctx.sim.runLifecycle,
+      control: () => {
+        const s = control.status();
+        return { next: s.next, enabled: s.enabled && s.shown };
+      },
+      busy: () => busy?.() === true,
+      dispatch: (request) => actions.dispatcher.dispatch(request as never),
+    });
+    debug.next = { status: () => JSON.parse(JSON.stringify(next.status())) as unknown, check: () => next.check() };
   }
   opening?.attach();
   contextReopen?.attach();
