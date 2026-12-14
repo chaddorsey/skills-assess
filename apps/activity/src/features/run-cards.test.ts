@@ -215,7 +215,7 @@ beforeEach(() => {
 });
 
 // Plan 025, unit SB-D: `addToStoryboard` is passed through when given (absent in every earlier test).
-function mountFlood(search: string, o: { face?: RunCardFace | null; live?: () => readonly number[]; capture?: CapturePort; addToStoryboard?: (item: { kind: "run" | "claim"; ref: string }) => void } = {}) {
+function mountFlood(search: string, o: { face?: RunCardFace | null; live?: () => readonly number[]; capture?: CapturePort; addToStoryboard?: (item: { kind: "run" | "claim" | "question"; ref: string; text?: string }) => void } = {}) {
   const root = document.createElement("main");
   document.body.append(root);
   const left = document.createElement("div");
@@ -392,7 +392,7 @@ const m0 = (html: string): number => (html.match(/data-testid="saved-card"/g) ??
 
 // Plan 025, unit SB-D (SB-D7; docs/completion/025-SBD.md): the "Add to storyboard" button on a run card, only with the option.
 describe("plan 025 SB-D: Add to storyboard", () => {
-  async function shelf(search: string, add?: (item: { kind: "run" | "claim"; ref: string }) => void): Promise<{ html: string; items: string[] }> {
+  async function shelf(search: string, add?: (item: { kind: "run" | "claim" | "question"; ref: string; text?: string }) => void): Promise<{ html: string; items: string[] }> {
     document.body.replaceChildren();
     document.getElementById("run-cards-style")?.remove();
     document.getElementById("story-add-style")?.remove();

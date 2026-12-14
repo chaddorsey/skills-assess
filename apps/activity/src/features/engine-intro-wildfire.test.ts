@@ -173,11 +173,14 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
     expect(answer).toBeDefined();
     // The saved run is the student's run 2 (the picker's run ordinal).
     expect(answer.evidence).toEqual([{ kind: "run", run: 2 }]);
-    // Answered: no longer live; the signs still up until the next Start, so the statement row still waits.
-    expect(p.debug.intro.hold()).toMatch(/signs are up/);
+    // Plan 031 unit N (N8; named edit): the pick sent the three siblings away at once (ONE familyLeave), so no sign is up
+    // and the statement row does not wait for a Start. Was: "the signs still up until the next Start, so the statement
+    // row still waits", and the familyLeave at the next Start.
+    expect(p.requests.filter((q) => q.action.type === "familyLeave")).toHaveLength(1);
+    expect(p.debug.intro.hold()).toBeNull();
     expect(enginePosings(p.record.entries()).filter((e) => (e as { statementId: string }).statementId !== "ST-WI-005")).toEqual([]);
 
-    // The next Start: ONE familyLeave of the three siblings; the hold ends.
+    // The next Start: no second familyLeave.
     p.ev("SimulationRestarted");
     p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
     await p.quiet(1_000);

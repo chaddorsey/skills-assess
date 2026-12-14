@@ -74,16 +74,20 @@ describe("the words: approved; a draft row would still be refused", () => {
   it("every row is approved (the owner, 2026-12-08): shown with notebook=1 alone, unmarked", () => {
     // was: every row "draft", the tabs "Claims" and "Runs".
     // Plan 020, RN1: the run cards' draft rows (W-NB-rc-*, features/run-cards.ts) share the table; the notebook reads only these four.
-    expect(NOTEBOOK_WORDS.filter((r) => !r.id.startsWith("W-NB-rc-")).map((r) => [r.id, r.status, r.text])).toEqual([
-      ["W-NB-tab-claims", "approved", "My claims"],
-      ["W-NB-tab-runs", "approved", "My runs"],
+    // Plan 031 unit N (named edit): the owner's capitals and the third tab (plan 031 "Wording the owner gave"); the
+    // other plan-031 rows (W-NB-make-claim ... W-NB-pick-sign) are read by the claim cards and the family, not here.
+    expect(NOTEBOOK_WORDS.filter((r) => ["W-NB-tab-questions", "W-NB-tab-claims", "W-NB-tab-runs", "W-NB-expand", "W-NB-collapse"].includes(r.id)).map((r) => [r.id, r.status, r.text])).toEqual([
+      ["W-NB-tab-claims", "approved", "My Claims"],
+      ["W-NB-tab-runs", "approved", "My Runs"],
       ["W-NB-expand", "approved", "Open the notebook wide"],
       ["W-NB-collapse", "approved", "Put the notebook back at the side"],
+      ["W-NB-tab-questions", "approved", "My Questions"],
     ]);
     expect(notebookWords("?notebook=1")).toEqual({
       words: {
-        "W-NB-tab-claims": { text: "My claims", draft: false },
-        "W-NB-tab-runs": { text: "My runs", draft: false },
+        "W-NB-tab-questions": { text: "My Questions", draft: false },
+        "W-NB-tab-claims": { text: "My Claims", draft: false },
+        "W-NB-tab-runs": { text: "My Runs", draft: false },
         "W-NB-expand": { text: "Open the notebook wide", draft: false },
         "W-NB-collapse": { text: "Put the notebook back at the side", draft: false },
       },
@@ -91,11 +95,13 @@ describe("the words: approved; a draft row would still be refused", () => {
   });
   it("draft rows (synthetic): without drafts=1 the words are refused with the row ids; with it, marked", () => {
     const w = notebookWords("?notebook=1", DRAFT_ROWS);
-    expect(w).toEqual({ refused: "notebook=1 is refused: its words (W-NB-tab-claims, W-NB-tab-runs, W-NB-expand, W-NB-collapse) are proposed, not approved (shown only with drafts=1)" });
+    // Plan 031 unit N (named edit): the third tab's row is read too; the capitals.
+    expect(w).toEqual({ refused: "notebook=1 is refused: its words (W-NB-tab-questions, W-NB-tab-claims, W-NB-tab-runs, W-NB-expand, W-NB-collapse) are proposed, not approved (shown only with drafts=1)" });
     expect(notebookWords("?notebook=1&drafts=1", DRAFT_ROWS)).toEqual({
       words: {
-        "W-NB-tab-claims": { text: "My claims", draft: true },
-        "W-NB-tab-runs": { text: "My runs", draft: true },
+        "W-NB-tab-questions": { text: "My Questions", draft: true },
+        "W-NB-tab-claims": { text: "My Claims", draft: true },
+        "W-NB-tab-runs": { text: "My Runs", draft: true },
         "W-NB-expand": { text: "Open the notebook wide", draft: true },
         "W-NB-collapse": { text: "Put the notebook back at the side", draft: true },
       },
@@ -104,7 +110,7 @@ describe("the words: approved; a draft row would still be refused", () => {
   it("an approved row is shown without drafts=1, unmarked", () => {
     const rows = NOTEBOOK_WORDS.map((r) => ({ ...r, status: "approved" as const }));
     const w = notebookWords("?notebook=1", rows);
-    expect("words" in w && w.words["W-NB-tab-runs"]).toEqual({ text: "My runs", draft: false });
+    expect("words" in w && w.words["W-NB-tab-runs"]).toEqual({ text: "My Runs", draft: false }); // plan 031: was "My runs"
   });
   it("draft rows (synthetic), notebook=1 without drafts=1: null, the reason on the debug handle, the page's bytes unchanged", () => {
     const p = page();
@@ -117,7 +123,7 @@ describe("the words: approved; a draft row would still be refused", () => {
     const p = page();
     mountNotebook({ column: p.column, claims: p.claims, shelf: p.shelf, search: `${ON}&drafts=1`, rows: DRAFT_ROWS });
     const claimsTab = document.querySelector<HTMLButtonElement>('[data-testid="notebook-tab-claims"]')!;
-    expect([claimsTab.textContent, claimsTab.dataset.wording]).toEqual(["My claims [draft]", "draft"]);
+    expect([claimsTab.textContent, claimsTab.dataset.wording]).toEqual(["My Claims [draft]", "draft"]); // plan 031: was "My claims [draft]"
     expect(document.querySelector('[data-testid="notebook-expand"]')!.getAttribute("aria-label")).toBe("Open the notebook wide [draft]");
   });
   it("no shelf: refused, nothing moved", () => {
@@ -140,7 +146,8 @@ describe("with the switch: the column re-homed", () => {
     // Every test id still there, each once; the notebook's own added.
     const after = [...document.querySelectorAll("[data-testid]")].map((e) => e.getAttribute("data-testid"));
     for (const id of ids) expect(after.filter((x) => x === id).length, String(id)).toBe(ids.filter((x) => x === id).length);
-    expect(after).toEqual(expect.arrayContaining(["notebook", "notebook-tab-claims", "notebook-tab-runs", "notebook-expand", "notebook-claims", "notebook-runs", "notebook-runs-tools", "notebook-footer"]));
+    // Plan 031 unit N (named edit): and the third tab and its panel.
+    expect(after).toEqual(expect.arrayContaining(["notebook", "notebook-tab-questions", "notebook-tab-claims", "notebook-tab-runs", "notebook-expand", "notebook-questions", "notebook-claims", "notebook-runs", "notebook-runs-tools", "notebook-footer"]));
     // Moved, not copied.
     expect(p.claims.querySelector("textarea")).toBe(textarea);
     expect(p.claims.parentElement!.dataset.testid).toBe("notebook-claims");
@@ -150,9 +157,11 @@ describe("with the switch: the column re-homed", () => {
     expect([...p.column.children].map((c) => c.getAttribute("data-testid"))).toEqual(["notebook"]);
     // The tab names and the control's label, approved: unmarked (was "Claims [draft]", "Runs [draft]", data-wording="draft").
     const claimsTab = document.querySelector<HTMLButtonElement>('[data-testid="notebook-tab-claims"]')!;
-    expect(claimsTab.textContent).toBe("My claims");
+    // Plan 031 unit N (named edit): the owner's capitals and the order My Questions, My Claims, My Runs.
+    expect(claimsTab.textContent).toBe("My Claims");
     expect(claimsTab.dataset.wording).toBeUndefined();
-    expect(document.querySelector('[data-testid="notebook-tab-runs"]')!.textContent).toBe("My runs");
+    expect(document.querySelector('[data-testid="notebook-tab-runs"]')!.textContent).toBe("My Runs");
+    expect([...document.querySelectorAll('[data-testid="notebook-tabs"] > [role="tab"]')].map((t) => t.textContent)).toEqual(["My Questions", "My Claims", "My Runs"]);
     const expand = document.querySelector<HTMLButtonElement>('[data-testid="notebook-expand"]')!;
     expect(expand.textContent).toBe("");
     expect(expand.getAttribute("aria-label")).toBe("Open the notebook wide"); // was "Open the notebook wide [draft]"
@@ -176,14 +185,22 @@ describe("with the switch: the column re-homed", () => {
     expect([claims.hidden, runs.hidden, claimsTab.getAttribute("aria-selected"), runsTab.tabIndex]).toEqual([false, true, "true", -1]);
     runsTab.click();
     expect([nb.tab(), claims.hidden, runs.hidden, runsTab.getAttribute("aria-selected"), runsTab.tabIndex]).toEqual(["runs", true, false, "true", 0]);
+    // Plan 031 unit N (named edit): three tabs in the order My Questions, My Claims, My Runs; the arrows wrap through
+    // all three; Home is My Questions. Was: two tabs (ArrowRight from Runs gave Claims; Home gave Claims).
+    const questionsTab = document.querySelector<HTMLButtonElement>('[data-testid="notebook-tab-questions"]')!;
     expect(key(runsTab, "ArrowRight").defaultPrevented).toBe(true);
+    expect(nb.tab()).toBe("questions");
+    expect(document.activeElement).toBe(questionsTab);
+    key(questionsTab, "ArrowRight");
     expect(nb.tab()).toBe("claims");
     expect(document.activeElement).toBe(claimsTab);
     key(claimsTab, "ArrowLeft");
+    expect(nb.tab()).toBe("questions");
+    key(questionsTab, "ArrowLeft");
     expect(nb.tab()).toBe("runs");
     key(runsTab, "Home");
-    expect(nb.tab()).toBe("claims");
-    key(claimsTab, "End");
+    expect(nb.tab()).toBe("questions");
+    key(questionsTab, "End");
     expect(nb.tab()).toBe("runs");
     expect((p.debug.notebook as { status(): unknown }).status()).toEqual({ tab: "runs", wide: false });
   });

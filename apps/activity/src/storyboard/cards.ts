@@ -622,6 +622,12 @@ export const renderDrawerItem: RenderDrawerItem = (item: DrawerItem, sources: St
     tile.append(el(doc, "span", { class: "sbc-tile-label" }, run.label));
     return tile;
   }
+  // Plan 031 unit N (N2): a question's tile: its words.
+  if (item.kind === "question") {
+    const tile = el(doc, "div", { class: "sbc-tile sbc-tile-claim sbc-tile-question", "data-tile": "question", title: item.text ?? "", "data-testid": "sbc-tile" });
+    tile.append(el(doc, "p", { class: "sbc-tile-text" }, item.text ?? ""));
+    return tile;
+  }
   const claim = sources.claim(item.ref);
   if (!claim) return el(doc, "div", { class: "sbc-tile sbc-tile-gone", "data-tile": "claim", "data-gone": "true" }, wordOf(word, "W-SB-claim-gone"));
   const tile = el(doc, "div", { class: "sbc-tile sbc-tile-claim", "data-tile": "claim", "data-state": claim.state, title: claim.text, "data-testid": "sbc-tile" });

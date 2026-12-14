@@ -57,7 +57,10 @@ export const ARC_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:test-this": { by: "css", selector: '[data-testid="statement-test"]' },
   // Plan 030 WA (the owner's round-10 R10-wf-arc = here): wildfire's words box too (features/wildfire-claims.ts, the same
   // words-box component with the name "wildfire-words"; one box per page, so the list finds the page's). Was flood's only.
-  "page:words": { by: "css", selector: '[data-testid="flood-words"], [data-testid="wildfire-words"]' },
+  // Plan 031 unit N (N9; docs/completion/031-N.md): with pinned claims filling My Claims, the claim-making section is
+  // collapsed (hidden) and the ring goes on its link "Make another claim" (claim-cards' `claim-make-another`); opening
+  // the section is NOT done for the student. Only the one of the two that is not hidden matches. Was: the box alone.
+  "page:words": { by: "css", selector: '[data-testid="claim-make-another"]:not([hidden]), [data-testid="flood-words"]:not([hidden]), [data-testid="wildfire-words"]:not([hidden])' },
 };
 
 // The vocabulary with the page anchors added; refused when an id is already one of its anchors.

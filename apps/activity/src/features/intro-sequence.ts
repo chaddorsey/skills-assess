@@ -135,6 +135,9 @@ export function createIntroPresenter(o: {
   let standing: readonly string[] | null = null;
   const unsubscribe = o.record.subscribe((e) => {
     if (e.kind === "rung" || e.kind === "session") standing = null;
+    // Plan 031 unit N (N8): a pick of the showing's sign sends its siblings away at once (features/statement-family.ts
+    // createTriadPoser), so they no longer stand to be sent away at the next Start.
+    if (e.kind === "sign-pick" && standing !== null && o.poser.showing()?.shownSeq === e.shownSeq) standing = null;
     if (open === null) return leaveAtStart(e);
     if (e.kind === "rung") return uptake("superseded");
     if (e.kind === "statement") {

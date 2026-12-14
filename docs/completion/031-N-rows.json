@@ -1,0 +1,135 @@
+{
+ "sections": [
+  {
+   "id": "031-N",
+   "title": "Plan 031 unit N: pinned claims at the centre (the notebook's three tabs, the claim section, statement cards, triads)",
+   "what": "Built on branch ux031-notebook (docs/completion/031-N.md) from your plan-031 direction, for flood, the Lab, Evolution Readiness and wildfire through the shared notebook, claim cards, statement card and triad code. Every student-facing word is yours (plan 031's list) or was already approved; no new wording was invented. Each row is a choice the build made where your direction left room, or a gap where a family lacks a piece. NOTHING here is approved.",
+   "rows": [
+    {
+     "id": "N-run-link",
+     "text": "\"Add a run that shows it\" (in place of the run pulldown): as built, the link opens a small list of the page's finished runs as buttons (\"Run 1: ...\", the same labels the pulldown had); a press chooses that run and shows it as a chip beside the link. On a pinned card the same link adds the run to the card at once. OK?",
+     "context": "On wildfire (whose words box never had a run slot) the link on a pinned card opens the card's \"Attach saved runs\" control instead, because a wildfire card's evidence is a saved run.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: the link shows the runs as buttons; a press chooses one" },
+      { "id": "saved-only", "label": "the link opens the saved-runs picker (\"Attach saved runs\") on every family instead" },
+      { "id": "other", "label": "other: say how" }
+     ]
+    },
+    {
+     "id": "N-posted-open",
+     "text": "\"My Posted Claims\" is a collapsed accordion until opened; as built, it opens by itself right after \"Post My Claim\" so the student sees where the claim went, and stays as the student leaves it after that. OK?",
+     "context": "Your words: \"Posted claims should move to a third accordion section at the bottom called My Posted Claims\". Collapsed by default on a page load.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: collapsed on load; opened by a post" },
+      { "id": "always-closed", "label": "always collapsed until the student opens it" },
+      { "id": "always-open", "label": "always open when it has a claim" }
+     ]
+    },
+    {
+     "id": "N-disagree-pin",
+     "text": "A statement the student DISAGREED with becomes a pinned claim headed \"I think\", with the statement's words and a small \"Disagree\" chip (the card's own button word) under them. OK, or should a Disagree not be pinned, or read differently?",
+     "context": "Your words: \"When a statement card is offered and The student agrees or disagrees, the statement should automatically become another pinned claim under investigation.\" No new wording was added, so the card cannot say \"I don't think\"; the stance chip carries it (\"Agree\" on an agreed one). A later answer to the same statement changes the chip.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: \"I think\", the statement, and a Disagree chip" },
+      { "id": "agree-only", "label": "pin only an Agree (and Wonder); a Disagree is not pinned" },
+      { "id": "new-words", "label": "give a disagreed card its own heading (I will word it)" }
+     ]
+    },
+    {
+     "id": "N-cited-run-carry",
+     "text": "When the student agrees or disagrees citing a run, the pinned card does NOT carry that run; the student adds it with \"Add a run that shows it\" before \"Post My Claim\" appears. OK?",
+     "context": "Why: a run on a card is read by the reporting as \"cited a run in the thinking box\" (an act of the student's); copying the card answer's run onto the card would put an act there the student did not make. Carrying it would also need a change to the record's rules.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: the student adds the run on the card" },
+      { "id": "carry", "label": "carry the answer's runs onto the pinned card (the reporting would read them as cited on the card)" }
+     ]
+    },
+    {
+     "id": "N-no-central-question",
+     "text": "The Lab's and wildfire's pages show no central question (question=1 is not in their profiles, and wildfire's curriculum has none), so on them My Questions is empty, there is no sub-question control, and \"Post My Claim\" posts the claim without attaching it to a question. Keep that, or change it?",
+     "context": "Your N2 reading: \"the page's central question where the family has one\". Evolution Readiness and flood have one. Turning on sub-questions without a central question, or adding question=1 to the Lab's profile, would each be a new mechanism or a profile change, so neither was built.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: no questions there; posting attaches nothing" },
+      { "id": "subq-anyway", "label": "let students write their own questions (sub-questions) on those pages too" },
+      { "id": "lab-question", "label": "add question=1 to the Lab's profile (its curriculum's questions are flood's)" }
+     ]
+    },
+    {
+     "id": "N-pins-per-activity",
+     "text": "Pinned claims follow the student from page to page within an ACTIVITY (claims are grouped by activity, as before); on a page of another activity the earlier ones are in the collapsed \"Past activities\" (read only, as before). Questions, by contrast, are listed from every page and activity. OK?",
+     "context": "Plan 020's grouping of cards by activity is kept; your direction asked questions (not claims) to persist across activities.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: pins per activity; questions from everywhere" },
+      { "id": "pins-everywhere", "label": "keep every unposted pin pinned on every page of every activity" }
+     ]
+    },
+    {
+     "id": "N-note-disputes",
+     "text": "The floating note \"Whom do you agree or disagree with? Pick a sign.\" shows over ANY two or more pickable signs: every triad (intro, ordinary, the Lab's) and also flood's resource disputes (the family holding two risk claims). OK?",
+     "context": "The note lives in the family's sign-pick layer, shared by everything that holds signs. A resource dispute's pick opens nothing; the note would still invite it.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: over every pickable group of two or more signs" },
+      { "id": "triads-only", "label": "triads only" }
+     ]
+    },
+    {
+     "id": "N-leave-after-pick",
+     "text": "After a pick all three siblings leave at once, including the one whose sign was picked, while the statement's card opens in the claim dock. OK?",
+     "context": "Your words: \"as soon as the student has chosen a sign, the triad should pack up and leave the screen.\" This replaces the other signs being lowered, and the intro triad's leave at the next Start (EP-signs-clear). An ordinary card that waited for the intro triad's signs to clear no longer waits for a Start.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: all three leave at the pick" },
+      { "id": "picked-stays", "label": "the picked sibling stays until the card is answered" }
+     ]
+    },
+    {
+     "id": "N-engine-reads-pins",
+     "text": "Wildfire's engine (its card-by-card reading, cards=1) reads a pinned statement as a new card the student stated. OK, or should the engine leave pinned statements out?",
+     "context": "A pin follows the student's own Agree, Disagree, Wonder or pick, so it is their stance; but they wrote no words. Leaving pins out would be a change to the engine's reading (WE-1..WE-6).",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built: a pin is a card the engine reads" },
+      { "id": "leave-out", "label": "the engine leaves pinned statements out until the student edits or posts one" }
+     ]
+    },
+    {
+     "id": "N-reused-words",
+     "text": "Approved words used in new places (no new wording): \"Agree\" / \"Disagree\" (the statement card's buttons) as the stance chip on a pinned statement; \"I think\" (W-CL-think) on a pinned statement; \"No run chosen yet\" (the words box's) when \"Add a run that shows it\" has no finished run to offer; \"Add to storyboard\" on each question in My Questions. Confirm these places?",
+     "context": "Plan 031's rule: any other new student-facing wording is not approved; the build reused existing approved words instead and lists their new places here.",
+     "recommend": "confirm",
+     "choices": [
+      { "id": "confirm", "label": "confirm all four places" },
+      { "id": "other", "label": "other: name the one to change" }
+     ]
+    },
+    {
+     "id": "N-wonder-colour",
+     "text": "Colours: an \"I think\" card is now the notebook's Post-it yellow (#fff3a6, the run cards' yellow; it was a pale cream); an \"I wonder\" card is a pastel blue (#dcebfb), the one colour token this unit adds (--nb-wonder). OK?",
+     "context": "Ink #2f2a24 on either is about 13:1 and 12:1. The notebook keeps its fixed paper and ink in dark mode, so the contrast holds in both.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built" },
+      { "id": "other", "label": "other: name the colour" }
+     ]
+    },
+    {
+     "id": "N-revised-after-run",
+     "text": "Reporting: adding a run to a pinned card is read, like any card edit that cites new evidence after a run, as \"revised a claim after new evidence\". A \"Remove\" is read as no move at all. OK?",
+     "context": "The card-move definition is unchanged (contracts CARD_REVISION); only the Remove version is left out by both readers (the activity's and the reporting package's) and by the inquiry dashboard.",
+     "recommend": "as-built",
+     "choices": [
+      { "id": "as-built", "label": "as built" },
+      { "id": "not-revision", "label": "a run added to a card that has no words of the student's is not a revision" }
+     ]
+    }
+   ]
+  }
+ ]
+}

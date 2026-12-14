@@ -48,7 +48,10 @@ export type CardBlock = ClaimBlock | RunBlock | ArtifactBlock;
 export type Block = TextBlock | CardBlock;
 
 export interface StoryPage { readonly id: string; readonly title: string; readonly blocks: readonly Block[] }
-export interface DrawerItem { readonly kind: "run" | "claim"; readonly ref: string }
+// Plan 031 unit N (N2; docs/completion/031-N.md): a question too ("question": the central question of an activity or a
+// sub-question, `ref` its key, `text` its words as My Questions shows them; dragged onto the paper it becomes a text
+// block with those words). `text` only on a question. A run or claim item is exactly as before.
+export interface DrawerItem { readonly kind: "run" | "claim" | "question"; readonly ref: string; readonly text?: string }
 export interface Storyboard { readonly version: 1; readonly pages: readonly StoryPage[]; readonly active: string; readonly drawer: readonly DrawerItem[] }
 
 // ---- Sources: what the student has collected (SB-D implements; SB-A and SB-B consume) ------------------------------

@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createRecord, type EvidenceRecord } from "./record";
 import { createMemoryStore } from "./store";
 import { questionBoundAt, questionInForceAt, questionKey } from "./question";
-import { QUESTION_TARGET, attachedTo, earlierQuestionOf, planClaimAttach, questionHistory } from "./claims";
+import { QUESTION_TARGET, attachedTo, earlierQuestionOf, planClaimAttach, planMakeClaim, questionHistory } from "./claims";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { createSurface } from "../surface";
 import { SIMS } from "../sims/index";
@@ -46,12 +46,22 @@ const q = (sel: string, root: ParentNode = app): HTMLElement => root.querySelect
 const qa = (sel: string, root: ParentNode = app): HTMLElement[] => [...root.querySelectorAll<HTMLElement>(sel)];
 const tid = (id: string, root: ParentNode = app) => q(`[data-testid="${id}"]`, root);
 const card = (claim: string) => q(`[data-testid="claim-card"][data-claim="${claim}"]`);
+// Plan 031 unit N (named edit): the words box's "Investigate my claim" now pins a new statement in the think form; this
+// file's records are about claims ON the question, so each statement written here is then made a claim at the record
+// (planMakeClaim, the form change "Post My Claim" starts with), as the box's Save made one before. Was: the box's Save
+// alone, which wrote the claim form.
+let cur: EvidenceRecord | null = null;
 const write = (text: string, runNo = ""): void => {
   (tid("flood-words-text") as HTMLTextAreaElement).value = text;
   (tid("flood-words-run") as HTMLSelectElement).value = runNo;
   tid("flood-words-save").click();
+  const r = cur!;
+  const id = [...r.entries()].reverse().find((e) => e.kind === "thinking" && typeof e.claim === "string")!;
+  const d = planMakeClaim(r.entries(), (id as { claim: string }).claim);
+  if (d) r.append(d);
 };
 const mount = (r: EvidenceRecord, search: string, page: string) => {
+  cur = r;
   const ctx = ctxFor();
   const w = mountFloodWords(ctx, r, page, search)!;
   const band = document.createElement("section");

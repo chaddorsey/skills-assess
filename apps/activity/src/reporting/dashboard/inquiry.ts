@@ -296,7 +296,8 @@ export function inquiryView(entries: readonly EvidenceEntry[], ctx: InquiryConte
   const itemsBetween = (claim: string, a: number, b: number): number =>
     entries.filter((x) => x.kind === "attachment" && x.op === "attach" && x.seq > a && x.seq < b && (versionSeqs.get(claim)?.has(x.thinkingSeq) ?? false)).length;
   for (const e of entries) {
-    if (e.kind === "thinking" && typeof e.claim === "string" && e.form !== undefined && e.previousSeq !== null) {
+    // Plan 031 unit N: a "Remove" version (`removed`, on a pinned "I wonder" card) is not a revision.
+    if (e.kind === "thinking" && typeof e.claim === "string" && e.form !== undefined && e.previousSeq !== null && e.removed !== true) {
       const prev = bySeq.get(e.previousSeq);
       if (prev === undefined || prev.kind !== "thinking" || prev.claim !== e.claim || prev.form === undefined) continue;
       const v = e as Version;

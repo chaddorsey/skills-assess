@@ -142,7 +142,8 @@ describe("flood: TR-F-03 on A2P1 (ST-F-008 target, ST-F-005 and ST-F-006 rivals)
     expect({ ...posing, seq: 0, at: 0 }).toEqual({ seq: 0, at: 0, rung: PAGE, kind: "statement", statementId: "ST-F-005", presenter: "sibling", sibling: "crocodile", words: row("ST-F-005").words, response: null, supportSeq: support.seq, shownSeq });
     expect(statementProblem(posing)).toBeNull();
     expect(statementLinkProblem(posing, r.entries().filter((e) => e.seq < posing.seq))).toBeNull();
-    expect(g.requests.at(-1)).toEqual({ source: "rules", action: { type: "lowerSigns", siblings: ["chick", "rabbit"] } });
+    // Plan 031 unit N (N8; named edit): the pick sends every sibling of the showing away at once (ONE familyLeave of all three); was: lowerSigns of the other two.
+    expect(g.requests.at(-1)).toEqual({ source: "rules", action: { type: "familyLeave", siblings: ["chick", "crocodile", "rabbit"] } });
     const card = ctx.surface.thinking.querySelector<HTMLElement>('[data-testid="statement-card"]')!;
     expect(card.querySelector('[data-testid="statement-card-text"]')!.textContent).toBe(row("ST-F-005").words);
 

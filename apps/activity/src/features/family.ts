@@ -15,7 +15,7 @@
 //
 // `family=1` means the three built characters.
 import { FamilyCharacter, SIGN_DEFAULTS, posedVertices, setUpTable, type FamilyAssetUrls, type Hand, type TableSetup } from "@hazbot/stage";
-import { type ActionRequest, type IdeaId, type TableEntrance, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
+import { NOTEBOOK_WORDS, type ActionRequest, type IdeaId, type TableEntrance, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
 import type { FamilyOps, SignOrigin, SignPick } from "../actions/dispatcher";
 import { approvedSignWords } from "../actions/sign-words";
 import type { FeatureContext } from "../main";
@@ -73,6 +73,24 @@ export function slotsBetween(sim: { x: number; y: number; width: number; height:
   const y = sim.y + sim.height * ground;
   if (n <= 1) return [{ x: (x0 + x1) / 2, y }];
   return Array.from({ length: n }, (_, i) => ({ x: x0 + ((x1 - x0) * i) / (n - 1), y }));
+}
+
+// Plan 031 unit N (N8): where the floating note "Whom do you agree or disagree with? Pick a sign." stands: its anchor (the
+// centre of its bottom edge; the note is drawn above it) over the middle of the boards shown, 14 px above the highest,
+// kept on screen; null (no note) unless two or more signs are up and nothing is picked yet. Pure.
+export function pickNotePlace(
+  rects: readonly ({ x: number; y: number; w: number; h: number } | null)[],
+  texts: readonly (string | null | undefined)[],
+  picked: number | null,
+  view: { readonly width: number; readonly noteWidth: number; readonly noteHeight: number },
+): { x: number; y: number } | null {
+  const up = rects.filter((r, k): r is { x: number; y: number; w: number; h: number } => r !== null && texts[k] != null);
+  if (up.length < 2 || picked !== null) return null;
+  const left = Math.min(...up.map((r) => r.x));
+  const right = Math.max(...up.map((r) => r.x + r.w));
+  const top = Math.min(...up.map((r) => r.y));
+  const half = Math.min(180, view.noteWidth / 2);
+  return { x: Math.max(half + 8, Math.min(view.width - half - 8, (left + right) / 2)), y: Math.max(8 + view.noteHeight, top - 14) };
 }
 
 // Plan 008, unit A2: the family also offers the operations the dispatcher's
@@ -340,6 +358,13 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   // `picks()`; the stream event `family.signPicked` of FR-D2-proposal.md is
   // the engine plan's to add.
   const PICK_PAD = 6;
+  // Plan 031 unit N (N8; docs/completion/031-N.md): the floating note beside a triad, the owner's words (row
+  // W-NB-pick-sign, approved), shown above the signs while two or more pickable signs are up and nothing is picked yet
+  // (every triad kind: intro, ordinary and the Lab's; a resource dispute's signs too, being the same pick). Null (no
+  // note) were the row not approved.
+  const noteRow = NOTEBOOK_WORDS.find((r) => r.id === "W-NB-pick-sign");
+  const PICK_NOTE = noteRow && noteRow.status === "approved" && noteRow.text !== null ? noteRow.text : null;
+  let pickNote: HTMLParagraphElement | null = null;
   let pickLayer: HTMLDivElement | null = null;
   let pickRaf = 0;
   let picked: number | null = null;
@@ -351,6 +376,10 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       border-radius: 6px; cursor: pointer; }
     .family-pick button:hover, .family-pick button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 0; }
     .family-pick button[aria-pressed="true"] { outline: 3px solid #1a7f37; }
+    .family-pick-note { position: fixed; margin: 0; padding: 5px 12px; max-width: 360px; transform: translate(-50%, -100%);
+      border-radius: 10px; background: #fffdf5; color: #2f2a24; box-shadow: 0 0 0 1px rgba(52, 44, 34, 0.25), 0 4px 12px rgba(52, 44, 34, 0.25);
+      font: 400 19px/1.25 "Notebook Hand", "Patrick Hand", "Comic Sans MS", cursive; text-align: center; pointer-events: none; }
+    .family-pick-note[hidden] { display: none; }
   `;
   document.head.append(pickStyle);
 
@@ -384,6 +413,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     const text = shown?.texts[i];
     if (text == null || !members[i]?.sign) return;
     picked = i;
+    if (pickNote) pickNote.hidden = true;
     pickHistory.push({ sibling: ids[i]!, slot: i, text });
     pickLayer?.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
     window.dispatchEvent(new CustomEvent("family:signpicked", { detail: { sibling: ids[i], slot: i, text } }));
@@ -409,6 +439,15 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   const placeHitAreas = () => {
     if (!pickLayer) return;
     const rects = boardRects();
+    // Plan 031 unit N (N8): the note sits centred above the signs shown (their union), kept on screen.
+    if (pickNote) {
+      const at = pickNotePlace(rects, shown?.texts ?? [], picked, { width: window.innerWidth, noteWidth: pickNote.offsetWidth || 0, noteHeight: pickNote.offsetHeight || 0 });
+      pickNote.hidden = at === null;
+      if (at) {
+        pickNote.style.left = `${at.x}px`;
+        pickNote.style.top = `${at.y}px`;
+      }
+    }
     pickLayer.querySelectorAll("button").forEach((b, k) => {
       const r = rects[k];
       b.hidden = !r;
@@ -445,6 +484,15 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       b.addEventListener("blur", () => hover(k, false));
       pickLayer!.append(b);
     });
+    if (PICK_NOTE !== null) {
+      pickNote = document.createElement("p");
+      pickNote.className = "family-pick-note";
+      pickNote.dataset.testid = "family-pick-note";
+      pickNote.setAttribute("aria-live", "polite");
+      pickNote.textContent = PICK_NOTE;
+      pickNote.hidden = true;
+      pickLayer.append(pickNote);
+    }
     document.body.append(pickLayer);
     placeHitAreas();
     return pickLayer.querySelectorAll("button:not([hidden])").length;
@@ -454,6 +502,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     cancelAnimationFrame(pickRaf);
     pickLayer?.remove();
     pickLayer = null;
+    pickNote = null;
     hovered = null;
     for (const c of members) {
       c.holdStill(false);

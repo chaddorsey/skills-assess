@@ -15,7 +15,7 @@ import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import type { DrawerItem } from "../storyboard/types";
 import type { TitleContext } from "./attach-control";
-import { claimCardsState, mountClaimCards, type ClaimCards, type ClaimWord } from "./claim-cards";
+import { claimCardsState, mountClaimCards, pinWordText, pinWords, type ClaimCards, type ClaimWord } from "./claim-cards";
 import { mountWordsBox, type StarterOffer, type WordsBox, type WordsBoxWords } from "./words-box";
 
 export interface ClaimWordsOptions {
@@ -39,6 +39,8 @@ export interface ClaimWordsOptions {
   // Plan 030, Part C, unit C-U2: the statements "Test this" may take up (claim-cards.ts `testFromIds`); absent:
   // TEST_FROM_IDS, as before. (Merge of main: main lifted the cards' mount here from flood-words.ts.)
   readonly testFromIds?: ReadonlySet<string>;
+  // Plan 031 unit N (N2): a page's central question, for My Questions (claim-cards' `activityQuestion`); absent: none.
+  readonly activityQuestion?: (page: string) => { readonly key: string; readonly text: string } | null;
 }
 
 export interface ClaimWordsMount {
@@ -67,7 +69,9 @@ export function mountClaimWords(
     starter: o.starter,
     vocabulary: o.vocabulary,
     attach: o.attach,
-    cards: "words" in cardState ? { save: (c) => cardsRef?.save(c) ?? false } : null,
+    // Plan 031 unit N (N3, N5): in card mode, the claim-making section's words (the owner's: "Make a claim", "Add a run
+    // that shows it", "Investigate my claim"); each falls back to the box's own word were its row not shown here.
+    cards: "words" in cardState ? { save: (c) => cardsRef?.save(c) ?? false, words: claimMakingWords(search, o.words) } : null,
     ...(o.runSlot === false ? { runSlot: false } : {}),
   });
   if ("words" in cardState) {
@@ -92,10 +96,21 @@ export function mountClaimWords(
         ...(o.addToStoryboard ? { addToStoryboard: o.addToStoryboard } : {}),
         ...(o.runSlot === false ? { runSlot: false } : {}),
         ...(o.testFromIds !== undefined ? { testFromIds: o.testFromIds } : {}),
+        ...(o.activityQuestion ? { activityQuestion: o.activityQuestion } : {}),
       });
     }
   }
   return { box, cards: cardsRef };
+}
+
+// Plan 031 unit N: the claim-making section's words on a page with this search.
+export function claimMakingWords(search: string, box: WordsBoxWords): { readonly legend: string; readonly addRun: string; readonly investigate: string } {
+  const P = pinWords(search);
+  return {
+    legend: P["W-NB-make-claim"] ? pinWordText(P["W-NB-make-claim"]) : box.legend,
+    addRun: P["W-NB-add-run"] ? pinWordText(P["W-NB-add-run"]) : box.runSlot,
+    investigate: P["W-NB-investigate"] ? pinWordText(P["W-NB-investigate"]) : box.save,
+  };
 }
 
 // Plan 019, unit G3b (lifted from features/flood-words.ts by WF3, unchanged): how the attach control names an item: its

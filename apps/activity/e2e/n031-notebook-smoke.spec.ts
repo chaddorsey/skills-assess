@@ -1,0 +1,199 @@
+// Plan 031, unit N (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Testing mode"; docs/completion/
+// 031-N.md): ONE short smoke spec that boots one page of each family with its defaults profile (`defaults=on`) and
+// takes pictures of the new notebook at 1280x800, for the owner to iterate from. Not a regression spec: it asserts only
+// what it needs to reach each picture, and a picture it cannot reach is noted (console) and skipped, never failed.
+//   - the three tabs and My Claims with no claim ("Make a claim"); My Questions;
+//   - after "Investigate my claim" (pinned; the claim-making section collapsed to "Make another claim");
+//   - "Make another claim" open (the pins collapsed to "View my claims");
+//   - a posted claim under "My Posted Claims" (flood: a completed run is seeded so "Add a run that shows it" offers it);
+//   - an "I wonder" card (a statement posed through the debug handle, answered Wonder);
+//   - a triad with the floating note, then after a pick (posed through the debug handle where the page has triads).
+// Each test is held to 3 minutes; every wait is bounded. Pictures to docs/completion/031-N-shots/.
+import { mkdirSync, readFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import { EVO_PROPOSED_STATEMENTS, FLOOD_STATEMENTS, WILDFIRE_STATEMENTS } from "@hazbot/contracts";
+import { expect, test } from "../../../tools/e2e/fixtures";
+
+const TEST_MS = 180_000;
+const LOAD_MS = 60_000;
+const STEP_MS = 15_000;
+const SHOTS = new URL("../../../docs/completion/031-N-shots/", import.meta.url);
+const SIM = '[data-testid="sim-frame"]';
+const FLOOD_PREFIX = "hazbot.evidence.flooding-model.v1.";
+const STREAM = readFileSync(new URL("../../../fixtures/flooding-model/runs-start-end.jsonl", import.meta.url), "utf8")
+  .trim()
+  .split("\n")
+  .map((l) => JSON.parse(l) as { name: string; data: unknown });
+const RUN = ["SimulationStarted", "SimulationEnded"].map((n) => STREAM.find((e) => e.name === n)!);
+
+const note = (label: string, v: unknown) => console.log(`N031 ${label} ${JSON.stringify(v)}`);
+const shot = async (page: Page, name: string) => {
+  mkdirSync(SHOTS, { recursive: true });
+  await page.screenshot({ path: new URL(name, SHOTS).pathname });
+};
+const visible = async (page: Page, sel: string): Promise<boolean> => (await page.locator(sel).count()) > 0 && (await page.locator(sel).first().isVisible());
+
+interface Family {
+  readonly key: string;
+  readonly url: string;
+  readonly page: string;
+  readonly box: string;
+  readonly statements: readonly string[];
+  readonly seedRun?: boolean;
+}
+const onPage = (rows: readonly { id: string; pages: readonly string[] }[], page: string): string[] => rows.filter((r) => r.pages.includes(page)).map((r) => r.id);
+const FAMILIES: readonly Family[] = [
+  { key: "flood", page: "a1p7", url: "/?sim=flooding-model&page=a1p7&defaults=on&opening=0&context=0&tour=0&intro=0", box: "flood-words", statements: onPage(FLOOD_STATEMENTS as never, "a1p7"), seedRun: true },
+  { key: "evo", page: "a1p3", url: "/?sim=evolution-readiness&page=a1p3&defaults=on&opening=0&context=0&tour=0&intro=0", box: "flood-words", statements: onPage(EVO_PROPOSED_STATEMENTS as never, "a1p3") },
+  { key: "lab", page: "a2p5", url: "/?sim=lab&page=a2p5&defaults=on&opening=0&intro=0", box: "flood-words", statements: onPage(FLOOD_STATEMENTS as never, "a2p5") },
+  { key: "wildfire", page: "a2p3", url: "/?page=a2p3&defaults=on&opening=0&intro=0", box: "wildfire-words", statements: onPage(WILDFIRE_STATEMENTS as never, "a2p3") },
+];
+
+async function boot(page: Page, f: Family): Promise<void> {
+  if (f.seedRun) {
+    await page.addInitScript(
+      ([prefix, run, pg]) => {
+        if (window !== window.top) return;
+        for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i)?.startsWith(prefix)) return;
+        const at = Date.now() - 60_000;
+        const put = (e: Record<string, unknown>) => localStorage.setItem(prefix + String(e.seq).padStart(10, "0"), JSON.stringify(e));
+        put({ seq: 1, at, rung: null, kind: "session", sessionId: "n031-seed", persisted: true, sim: "flooding-model" });
+        put({ seq: 2, at, rung: pg, kind: "rung", enteredRung: pg });
+        (run as { name: string; data: unknown }[]).forEach((e, i) =>
+          put({ seq: 3 + i, at: at + 1000 * (i + 1), rung: pg, kind: "student-event", name: e.name, data: e.data, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null }),
+        );
+      },
+      [FLOOD_PREFIX, RUN, f.page] as const,
+    );
+  }
+  await page.goto(f.url, { waitUntil: "commit" });
+  await expect(page.locator(SIM)).toBeVisible({ timeout: LOAD_MS });
+  await expect(page.getByTestId("notebook-tabs")).toBeVisible({ timeout: LOAD_MS });
+  await expect(page.getByTestId(`${f.box}-text`)).toBeAttached({ timeout: LOAD_MS });
+  await page.waitForTimeout(1_500);
+  // After the second (last allowed) run: flood's and Evolution Readiness's context deck (context=1 in their profiles)
+  // still opened as a modal with opening=0 and blocked every click (pictures flood-01 and evo-01). context=0 is now in
+  // their URLs, and a deck still up is closed with its own "Start Exploring". NOT yet run with these two changes.
+  const startExploring = page.getByRole("button", { name: "Start Exploring" });
+  if (await startExploring.isVisible().catch(() => false)) await startExploring.click();
+}
+
+// One step of the walk: its failure is noted (console) and the walk goes on, so every picture that can be reached is.
+async function step(label: string, fn: () => Promise<void>): Promise<boolean> {
+  try {
+    await fn();
+    return true;
+  } catch (e) {
+    note(`${label} FAILED`, String(e).split("\n")[0]);
+    return false;
+  }
+}
+
+// A blocked control fails its step in 15 s instead of holding the whole test to its 3 minutes (the second run's flood
+// test spent its whole budget on one click under the context deck).
+test.use({ actionTimeout: 15_000 });
+
+for (const f of FAMILIES) {
+  test(`${f.key}: the notebook's three tabs, the claim section, an I wonder card, a triad`, async ({ page }) => {
+    test.setTimeout(TEST_MS);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, f);
+    // The one hard check: the three tabs in the owner's words and order.
+    const tabs = await page.locator('[data-testid="notebook-tabs"] [role="tab"]').allTextContents();
+    expect(tabs).toEqual(["My Questions", "My Claims", "My Runs"]);
+    note(`${f.key} tabs`, tabs);
+
+    // 1. My Claims with no claim: "Make a claim". My Questions.
+    await step(`${f.key} make-a-claim`, async () => {
+      note(`${f.key} legend`, await page.locator(`[data-testid="${f.box}"] > legend`).textContent());
+      await shot(page, `${f.key}-01-tabs-make-a-claim.png`);
+      await page.getByTestId("notebook-tab-questions").click();
+      await shot(page, `${f.key}-02-my-questions.png`);
+      await page.getByTestId("notebook-tab-claims").click();
+    });
+
+    // 2. Investigate my claim (with the seeded run where there is one): pinned, the section collapsed.
+    await step(`${f.key} investigate`, async () => {
+      await page.getByTestId(`${f.box}-text`).fill("More rain makes a bigger flood.");
+      if (await visible(page, `[data-testid="${f.box}-add-run"]`)) {
+        await page.getByTestId(`${f.box}-add-run`).click();
+        const choice = page.locator(`[data-testid="${f.box}-run-choice"]`).first();
+        if ((await choice.count()) > 0) await choice.click();
+        else note(`${f.key} no run to choose`, null);
+      }
+      await page.getByTestId(`${f.box}-save`).click();
+      await page.getByTestId("claim-make-another").waitFor({ state: "visible", timeout: STEP_MS });
+      await shot(page, `${f.key}-03-investigating-pinned.png`);
+    });
+
+    // 3. Make another claim open.
+    await step(`${f.key} make-another`, async () => {
+      await page.getByTestId("claim-make-another").click();
+      await page.getByTestId("claim-view-claims").waitFor({ state: "visible", timeout: STEP_MS });
+      await shot(page, `${f.key}-04-make-another-open.png`);
+      await page.getByTestId("claim-view-claims").click();
+    });
+
+    // 4. Post My Claim (needs a run on the card).
+    await step(`${f.key} post`, async () => {
+      const post = page.locator('[data-testid="claim-pinned"] [data-testid="claim-make"]:visible').first();
+      if ((await post.count()) === 0) {
+        note(`${f.key} no Post My Claim (no run on the card)`, null);
+        return;
+      }
+      await post.click();
+      await page.getByTestId("claim-posted-toggle").waitFor({ state: "visible", timeout: STEP_MS });
+      await shot(page, `${f.key}-05-posted.png`);
+    });
+
+    // 5. An "I wonder" card: a statement of the page posed through the debug handle, answered Wonder.
+    await step(`${f.key} wonder`, async () => {
+      let posed: string | null = null;
+      for (const id of f.statements) {
+        const r = await page.evaluate((x) => (window as any).__hazbot.statement?.pose?.(x) ?? null, id).catch(() => null);
+        if (r) {
+          posed = id;
+          break;
+        }
+      }
+      note(`${f.key} posed`, posed);
+      if (!posed) return;
+      const card = page.locator('[data-testid="statement-card"]').first();
+      await card.waitFor({ state: "visible", timeout: STEP_MS });
+      await card.getByTestId("statement-wonder").click();
+      for (const k of ["if", "then", "will", "because"]) await card.getByTestId(`statement-frame-${k}`).fill("more rain");
+      await card.getByTestId("statement-save-prediction").click();
+      const skip = card.getByTestId("statement-why-skip");
+      if (await skip.isVisible().catch(() => false)) await skip.click();
+      await page.locator('[data-testid="claim-card"][data-wonder="true"]').first().waitFor({ state: "visible", timeout: STEP_MS });
+      await shot(page, `${f.key}-06-i-wonder.png`);
+    });
+
+    // 6. A triad: the floating note, then a pick.
+    await step(`${f.key} triad`, async () => {
+      const triad = await page.evaluate(() => {
+        const t = (window as any).__hazbot.triads;
+        if (!t) return null;
+        for (const id of t.list() as string[]) if (t.fits(id) === null && t.whyNot(id) === null) return id;
+        return null;
+      });
+      note(`${f.key} triad`, triad);
+      if (!triad) return;
+      await page.evaluate((id) => (window as any).__hazbot.triads.pose(id), triad);
+      const noteEl = page.getByTestId("family-pick-note");
+      const shown = await noteEl.waitFor({ state: "visible", timeout: 45_000 }).then(() => true, () => false);
+      note(`${f.key} note shown`, shown);
+      await page.waitForTimeout(1_000);
+      await shot(page, `${f.key}-07-triad-note.png`);
+      const pick = page.locator('[data-testid="family-pick"] button:not([hidden])').first();
+      if (!shown || (await pick.count()) === 0) return;
+      await pick.click();
+      await page.waitForTimeout(2_500);
+      await shot(page, `${f.key}-08-triad-picked.png`);
+      note(`${f.key} pinned after pick`, await page.evaluate(() => (window as any).__hazbot.claims?.status?.().pinned ?? null));
+    });
+    note(`${f.key} page errors`, errors);
+  });
+}

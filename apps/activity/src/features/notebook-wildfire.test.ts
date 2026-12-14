@@ -109,7 +109,7 @@ describe("WF2: wildfire with notebook=1", () => {
     expect(tid("notebook-footer")!.contains(tid("saved-runs-save"))).toBe(true);
     expect(tid("notebook-footer")!.contains(tid("saved-runs-status"))).toBe(true);
     // The tabs' approved words; the style is injected; the debug handle.
-    expect([tid("notebook-tab-claims")!.textContent, tid("notebook-tab-runs")!.textContent]).toEqual(["My claims", "My runs"]);
+    expect([tid("notebook-tab-claims")!.textContent, tid("notebook-tab-runs")!.textContent]).toEqual(["My Claims", "My Runs"]); // plan 031 N1: was "My claims", "My runs"
     expect(document.getElementById(NOTEBOOK_STYLE_ID)).not.toBeNull();
     expect((p.debug.notebook as { status(): unknown }).status()).toEqual({ tab: "claims", wide: false });
   });

@@ -14,6 +14,7 @@ import { createSurface } from "../surface";
 import { SIMS } from "../sims/index";
 import { mountFloodWords } from "./flood-words";
 import { CLAIM_CARDS_CSS, CLAIM_CARDS_STYLE_ID, CLAIM_WORD_IDS, claimCardWords, claimCardsState } from "./claim-cards";
+import { planNewClaim } from "../evidence/claims";
 
 const PAGE = "a2p1";
 const BASE = "?sim=flooding-model&page=a2p1&facts=1&attach=1";
@@ -130,7 +131,9 @@ describe("cards (notebook=1)", () => {
     return { ctx, w };
   };
 
-  it("Save makes a card and the box clears for the next one; leaving the box does not save; ids are unique", () => {
+  // Plan 031 unit N (named edit, N5): the box's button is "Investigate my claim" and a new statement is PINNED (the think
+  // form), newest first in the pinned strip; was "Save" making an "I claim" card under the box.
+  it("Investigate my claim makes a pinned card and the box clears for the next one; leaving the box does not save; ids are unique", () => {
     const r = newRecord();
     const { w } = mount(r);
     expect(w.cards).not.toBeNull();
@@ -144,12 +147,13 @@ describe("cards (notebook=1)", () => {
     write("A longer storm floods more.");
     const v = kinds(r, "thinking") as ThinkingEntry[];
     expect(v.map((e) => [e.claim, e.form, e.version, e.text])).toEqual([
-      ["claim-1", "claim", 1, "More rain makes a bigger flood."],
-      ["claim-2", "claim", 1, "A longer storm floods more."],
+      ["claim-1", "think", 1, "More rain makes a bigger flood."],
+      ["claim-2", "think", 1, "A longer storm floods more."],
     ]);
-    // Newest first, under the box; the form label and the words.
-    expect(qa('[data-testid="claim-list"] > [data-testid="claim-card"]').map((x) => x.dataset.claim)).toEqual(["claim-2", "claim-1"]);
-    expect(tid("claim-form", card("claim-1")).textContent).toBe("I claim");
+    expect(tid("flood-words-save").textContent).toBe("Investigate my claim");
+    // Newest first, pinned above the box; the form label and the words.
+    expect(qa('[data-testid="claim-pinned"] > [data-testid="claim-card"]').map((x) => x.dataset.claim)).toEqual(["claim-2", "claim-1"]);
+    expect(tid("claim-form", card("claim-1")).textContent).toBe("I think");
     expect(tid("claim-text", card("claim-1")).textContent).toBe("More rain makes a bigger flood.");
     const region = tid("flood-words").parentElement!;
     const order = [...region.children].map((c) => (c as HTMLElement).dataset.testid);
@@ -192,12 +196,14 @@ describe("cards (notebook=1)", () => {
     expect(kinds(r, "thinking")).toHaveLength(2);
   });
 
+  // Plan 031 unit N (named edit): a new statement is pinned already, so the "I claim" cards here are written at the record
+  // (planNewClaim's default form, as an old record's or a posted claim edited down to no evidence). Was: the box's Save.
   it("Still investigating -> I think, pinned at the top with a pin and tilted", () => {
     const r = newRecord();
     run(r);
     mount(r);
-    write("A run shows it.", "1");
-    write("No run yet.");
+    r.append(planNewClaim(r.entries(), { text: "A run shows it.", evidence: [{ kind: "run", run: 1 }] })!);
+    r.append(planNewClaim(r.entries(), { text: "No run yet.", evidence: [] })!);
     expect(tid("claim-still", card("claim-1")).hidden).toBe(true);
     expect(tid("claim-still", card("claim-2")).hidden).toBe(false);
     expect(tid("claim-still", card("claim-2")).textContent).toBe("Still investigating");
@@ -211,12 +217,14 @@ describe("cards (notebook=1)", () => {
     expect((kinds(r, "thinking") as ThinkingEntry[]).filter((e) => e.claim === "claim-2").map((e) => e.form)).toEqual(["claim", "think"]);
   });
 
-  it("Make this a Claim appears only once there is evidence, and only the press converts", () => {
+  // Plan 031 unit N (named edit, N6): the control is "Post My Claim" (was "Make this a Claim"); the new statement is pinned
+  // at once (was: written "I claim", then "Still investigating"); the press also attaches it to the question (question=1)
+  // and the posted claim is under "My Posted Claims".
+  it("Post My Claim appears only once there is evidence, and only the press converts", () => {
     const r = newRecord();
     const item = savedRun(r);
     mount(r);
     write("Still checking.");
-    tid("claim-still", card("claim-1")).click();
     expect(tid("claim-make", card("claim-1")).hidden).toBe(true);
     // Attach the saved run with the card's attach control.
     tid("claim-1-attach-open", card("claim-1")).click();
@@ -231,12 +239,14 @@ describe("cards (notebook=1)", () => {
     // Attaching alone does not convert.
     expect(card("claim-1").dataset.form).toBe("think");
     expect(tid("claim-make", card("claim-1")).hidden).toBe(false);
-    expect(tid("claim-make", card("claim-1")).textContent).toBe("Make this a Claim");
+    expect(tid("claim-make", card("claim-1")).textContent).toBe("Post My Claim");
     expect(qa('[data-testid="claim-chip"]', card("claim-1")).map((x) => x.dataset.item)).toEqual([item.item]);
     tid("claim-make", card("claim-1")).click();
     expect(card("claim-1").dataset.form).toBe("claim");
     expect(card("claim-1").parentElement!.dataset.testid).toBe("claim-list");
-    expect((kinds(r, "thinking") as ThinkingEntry[]).map((e) => e.form)).toEqual(["claim", "think", "claim"]);
+    expect((kinds(r, "thinking") as ThinkingEntry[]).map((e) => e.form)).toEqual(["think", "claim"]);
+    expect(kinds(r, "claim-attached")).toEqual([expect.objectContaining({ claim: "claim-1", target: "question" })]);
+    expect(tid("claim-posted-toggle").getAttribute("aria-expanded")).toBe("true");
     // The attachment stays with it.
     expect(qa('[data-testid="claim-chip"]', card("claim-1")).map((x) => x.dataset.item)).toEqual([item.item]);
   });
@@ -251,8 +261,9 @@ describe("cards (notebook=1)", () => {
     band.append(slot);
     document.body.append(band);
     w.cards!.bindQuestion(band);
-    write("No evidence.");
-    write("Run 1 shows it.", "1");
+    // Plan 031 unit N (named edit): "I claim" cards written at the record (planNewClaim's default form); was the box.
+    r.append(planNewClaim(r.entries(), { text: "No evidence.", evidence: [] })!);
+    r.append(planNewClaim(r.entries(), { text: "Run 1 shows it.", evidence: [{ kind: "run", run: 1 }] })!);
     const btn1 = tid("claim-attach-question", card("claim-1")) as HTMLButtonElement;
     expect(btn1.disabled).toBe(true);
     expect(tid("claim-need", card("claim-1")).hidden).toBe(false);
@@ -286,7 +297,8 @@ describe("cards (notebook=1)", () => {
     document.body.append(band);
     w.cards!.bindQuestion(band);
     write("Run 1 shows it.", "1");
-    tid("claim-attach-question", card("claim-1")).click();
+    // Plan 031 unit N (named edit): "Post My Claim" makes the claim and attaches it (was: Save, then Attach).
+    tid("claim-make", card("claim-1")).click();
     expect(kinds(r, "claim-attached")).toHaveLength(1);
     tid("claim-edit", card("claim-1")).click();
     (tid("claim-edit-run", card("claim-1")) as HTMLSelectElement).value = "";
@@ -310,7 +322,8 @@ describe("cards (notebook=1)", () => {
     slot.dataset.testid = "cq-attached";
     band.append(slot);
     w.cards!.bindQuestion(band);
-    write("Run 1 shows it.", "1");
+    // Plan 031 unit N (named edit): an "I claim" card written at the record (planNewClaim's default form); was the box.
+    r.append(planNewClaim(r.entries(), { text: "Run 1 shows it.", evidence: [{ kind: "run", run: 1 }] })!);
     tid("claim-subq-add").click();
     (tid("claim-subq-input") as HTMLInputElement).value = "Does a longer storm matter?";
     tid("claim-subq-form").dispatchEvent(new Event("submit", { cancelable: true }));
@@ -347,7 +360,9 @@ describe("cards (notebook=1)", () => {
     mount(r, ON, "a2p1");
     write("Rain shows it.", "1");
     write("Not sure yet.");
-    tid("claim-still", card("claim-2")).click();
+    // Plan 031 unit N (named edit): both are pinned when written; claim-1 (with its run) is posted. Was: claim-2 marked
+    // "Still investigating".
+    tid("claim-make", card("claim-1")).click();
     // Activity 2's other page: the same activity, so the same cards.
     r.setRung("a2p6");
     document.body.replaceChildren();
@@ -373,7 +388,8 @@ describe("cards (notebook=1)", () => {
     expect(qa('[data-testid="claim-pinned"] > *')).toEqual([]);
     // A new statement here belongs to Activity 3.
     write("Pavement floods faster.");
-    expect(a3.w.cards!.status()).toMatchObject({ claims: ["claim-3"], past: ["claim-2", "claim-1"] });
+    // Plan 031 unit N (named edit): pinned (was: claims ["claim-3"]).
+    expect(a3.w.cards!.status()).toMatchObject({ pinned: ["claim-3"], claims: [], past: ["claim-2", "claim-1"] });
   });
 
   it("an idea written without cards (no claim) is not a card and is left as it is", () => {
@@ -403,7 +419,7 @@ describe("plan 025 SB-D: Add to storyboard", () => {
     r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "More rain, more flood", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, claim: "claim-2", form: "think" } as never);
     return r;
   };
-  const render = (add?: (item: { kind: "run" | "claim"; ref: string }) => void): string => {
+  const render = (add?: (item: { kind: "run" | "claim" | "question"; ref: string; text?: string }) => void): string => {
     document.head.replaceChildren();
     document.body.replaceChildren();
     app = document.createElement("div");
@@ -416,13 +432,14 @@ describe("plan 025 SB-D: Add to storyboard", () => {
     expect(without).not.toMatch(/story-add/);
     const add = vi.fn();
     render(add);
-    const buttons = qa('[data-testid="story-add"]');
+    // Plan 031 unit N (named edit): My Questions' questions have the button too; the cards' are the claim ones.
+    const buttons = qa('[data-testid="story-add"][data-story-kind="claim"]');
     // One on this activity's card and one on the past activity's card.
     expect(buttons.map((b) => [b.dataset.storyKind, b.dataset.storyRef])).toEqual([
       ["claim", "claim-2"],
       ["claim", "claim-1"],
     ]);
-    for (const b of buttons) b.remove();
+    for (const b of qa('[data-testid="story-add"]')) b.remove();
     for (const li of qa("[data-story-add]")) li.removeAttribute("data-story-add");
     document.getElementById("story-add-style")!.remove();
     expect(document.documentElement.outerHTML).toBe(without);

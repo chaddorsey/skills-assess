@@ -142,8 +142,14 @@ export function blockProblem(b: unknown): string | null {
   }
 }
 
+// Plan 031 unit N: or a question, {kind: "question", ref, text} (its words, one trimmed line of at most 200 characters).
 const itemProblem = (x: unknown): string | null =>
-  isRecord(x) && exactly(x, ["kind", "ref"]) === null && (x.kind === "run" || x.kind === "claim") && isId(x.ref) ? null : "item is not {kind: run | claim, ref}";
+  isRecord(x) &&
+  ((exactly(x, ["kind", "ref"]) === null && (x.kind === "run" || x.kind === "claim")) ||
+    (exactly(x, ["kind", "ref", "text"]) === null && x.kind === "question" && typeof x.text === "string" && x.text.trim() !== "" && x.text.length <= ID_MAX)) &&
+  isId(x.ref)
+    ? null
+    : "item is not {kind: run | claim, ref} or {kind: question, ref, text}";
 
 export function docProblem(d: unknown): string | null {
   if (!isRecord(d)) return "doc is not an object";

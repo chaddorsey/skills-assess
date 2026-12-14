@@ -395,8 +395,13 @@ export function createTriadPoser(o: {
         decisionKey: `${sh.triad}:${sh.shownSeq}`,
       }).seq;
     o.record.append({ kind: "statement", statementId: row.id, presenter: "sibling", sibling: sign.sibling, words: sign.text, response: null, supportSeq, shownSeq: sh.shownSeq });
-    const others = sh.signs.map((s) => s.sibling).filter((s) => s !== sign.sibling);
-    if (others.length > 0) o.dispatch({ source: "rules", action: { type: "lowerSigns", siblings: others } });
+    // Plan 031 unit N (N8; docs/completion/031-N.md; the owner 2026-12-14: "as soon as the student has chosen a sign, the
+    // triad should pack up and leave the screen"): every sibling of the showing leaves at once (ONE familyLeave, the
+    // leave "Change my mind" uses), for every triad kind this poser puts up (ordinary, intro through
+    // createIntroTriadPoser, the Lab's). The pick has pinned the statement (features/claim-cards.ts, from the posing
+    // above). Supersedes plan 018 FT1's `lowerSigns` of the other signs and plan 030 EP's leave at the next Start
+    // (EP-signs-clear). Was: `lowerSigns` for the others (they rested on screen until the intro presenter's leave).
+    o.dispatch({ source: "rules", action: { type: "familyLeave", siblings: sh.signs.map((s) => s.sibling) } });
   });
 
   return {

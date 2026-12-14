@@ -97,7 +97,9 @@ export function adaptationsOf(entries: readonly EvidenceEntry[]): Adaptation[] {
     else if (e.kind === "action-dispatched" && e.action.type === "pointAt" && (e.action as { target?: { id?: unknown } }).target?.id === ARC_ADAPT_ANCHOR) points.push(e.seq);
     else if (e.kind === "thinking") {
       const x = e as unknown as { version?: number; from?: unknown; supportSeq?: number | null };
-      if (x.version !== 1 || typeof x.from !== "string" || CLAIM_ID.test(x.from)) continue;
+      // Plan 031 unit N: a PINNED statement (no words: Agree, Disagree, Wonder or a triad's pick pinned it) is not an
+      // adaptation; "Test this" always carries the student's own words.
+      if (x.version !== 1 || typeof x.from !== "string" || CLAIM_ID.test(x.from) || (e as { text?: unknown }).text === "") continue;
       const since = lastPosing.get(x.from) ?? -1;
       const pointed = points.some((s) => s > since && s < e.seq);
       out.push({ seq: e.seq, from: x.from, page: e.rung, unprompted: (x.supportSeq ?? null) === null && !pointed });
@@ -113,7 +115,8 @@ export const adaptedFrom = (entries: readonly EvidenceEntry[], id: string): bool
 
 // Whether the student has written anything of their own on `page`: a `thinking` entry of the think box there (a words
 // box save, a claim card, an adaptation). R-author's "the student has no claim on the page" (Part C C3).
-export const wroteOn = (entries: readonly EvidenceEntry[], page: string): boolean => entries.some((e) => e.kind === "thinking" && e.rung === page);
+// Plan 031 unit N: a version with no words (a pinned statement, plan 031 N7/N8) is not something the student wrote.
+export const wroteOn = (entries: readonly EvidenceEntry[], page: string): boolean => entries.some((e) => e.kind === "thinking" && e.rung === page && e.text !== "");
 
 // The statements the student HOLDS (Part C C3, R-author: "a run that showed enough of NO statement the student holds"):
 // every statement the student answered Agree or Disagree, and every statement they adapted.

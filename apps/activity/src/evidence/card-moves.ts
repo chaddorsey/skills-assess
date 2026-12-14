@@ -34,7 +34,9 @@ type CardVersion = ThinkingEntry & { readonly claim: string; readonly form: Clai
 const isCardVersion = (e: EvidenceEntry): e is CardVersion => e.kind === "thinking" && typeof e.claim === "string" && (e.form === "think" || e.form === "claim");
 
 // The kind of move, by the contracts' table; null when the previous it names is not a version of the same card.
+// Plan 031 unit N: a "Remove" version (contracts ThinkingEntry `removed`, on a pinned "I wonder" card) is no move: left out.
 function kindOf(e: CardVersion, prev: EvidenceEntry | undefined): CardMoveKind | null {
+  if (e.removed === true) return null;
   if (e.previousSeq === null) return "new-card";
   if (prev === undefined || !isCardVersion(prev) || prev.claim !== e.claim) return null;
   return CARD_FORM_MOVES.find((m) => m.from === prev.form && m.to === e.form)?.kind ?? CARD_REVISION.kind;

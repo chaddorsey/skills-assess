@@ -2729,15 +2729,15 @@
       "section": "W-NB",
       "where": "The notebook (apps/activity/src/features/notebook.ts, plan 020 unit NB1), behind notebook=1: the left column of flood and the Lab becomes a lined notebook with two tabs at its top. The first tab: today's words box (\"What I think\") and the statement card.",
       "a": "\"Claims\"",
-      "b": "\"My claims\"",
+      "b": "\"My Claims\"",
       "source": "The owner, 2026-12-08, verbatim (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, \"The owner's request\"): \"When it's shown as a sidebar, the notebook will have a tab for claims (the current interface for now) and a tab for run post-it notes. The notebook will be expandable from the right to appear as a drawer extending across the screen.\"",
       "flag": "label",
-      "text": "My claims",
+      "text": "My Claims",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice b"
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"Let's simplify this into three tabs: My Questions, My Claims, and My Runs\" (plan 031 unit N; was \"My claims\", approved 2026-12-08: \"go with my claims and runs and the draft for the other two and merge now\")"
       }
     },
     {
@@ -2745,15 +2745,15 @@
       "section": "W-NB",
       "where": "The notebook (apps/activity/src/features/notebook.ts, plan 020 unit NB1), behind notebook=1: the left column of flood and the Lab becomes a lined notebook with two tabs at its top. The second tab: the saved runs, each card a Post-it note.",
       "a": "\"Runs\"",
-      "b": "\"My runs\"",
+      "b": "\"My Runs\"",
       "source": "The owner, 2026-12-08, verbatim (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, \"The owner's request\"): \"When it's shown as a sidebar, the notebook will have a tab for claims (the current interface for now) and a tab for run post-it notes. The notebook will be expandable from the right to appear as a drawer extending across the screen.\"",
       "flag": "label",
-      "text": "My runs",
+      "text": "My Runs",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice b"
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"Let's simplify this into three tabs: My Questions, My Claims, and My Runs\" (plan 031 unit N; was \"My runs\", approved 2026-12-08: \"go with my claims and runs and the draft for the other two and merge now\")"
       }
     },
     {
@@ -2786,6 +2786,171 @@
       "approvedBy": {
         "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
         "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice a"
+      }
+    },
+    {
+      "id": "W-NB-tab-questions",
+      "section": "W-NB",
+      "where": "The notebook's first tab (plan 031 N1, N2): the student's questions, the central question and sub-questions, from every page.",
+      "a": "\"My Questions\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "My Questions",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"Let's simplify this into three tabs: My Questions, My Claims, and My Runs\""
+      }
+    },
+    {
+      "id": "W-NB-make-claim",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 N3): the claim-making section's label (the words box), in place of \"What I think\".",
+      "a": "\"Make a claim\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Make a claim",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"with the What I think section shown as the default when no claim is yet made and a \"Make a claim\" label instead of What I think\""
+      }
+    },
+    {
+      "id": "W-NB-make-another",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 N4): the link that opens the collapsed claim-making section when pinned claims fill the tab.",
+      "a": "\"Make another claim\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Make another claim",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"with a link labeled \"Make another claim\" at the bottom that reveals the What I think instead\""
+      }
+    },
+    {
+      "id": "W-NB-view-claims",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 N4): the link that re-opens the pinned claims collapsed into a top accordion while the claim-making section is open.",
+      "a": "\"View my claims\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "View my claims",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"collapses the pinned claims into a top accordion with a View my claims link that re-reveals it\""
+      }
+    },
+    {
+      "id": "W-NB-add-run",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 N5): the link, in place of the run pulldown, that shows the runs to choose from.",
+      "a": "\"Add a run that shows it\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Add a run that shows it",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"the UI should simply have Add a run that shows it as a link rather than a pulldown\""
+      }
+    },
+    {
+      "id": "W-NB-investigate",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 N5): the claim-making section's button: pins the claim as a claim under investigation.",
+      "a": "\"Investigate my claim\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Investigate my claim",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"and Investigate my claim as a button\""
+      }
+    },
+    {
+      "id": "W-NB-post",
+      "section": "W-NB",
+      "where": "A pinned claim card (plan 031 N6), in place of \"Make this a Claim\": attaches the claim to the page's central question and posts it.",
+      "a": "\"Post My Claim\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Post My Claim",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"The Make this a Claim button should instead be a Post My Claim\""
+      }
+    },
+    {
+      "id": "W-NB-posted",
+      "section": "W-NB",
+      "where": "My Claims (plan 031 N6): the third accordion, at the bottom, holding the posted claims.",
+      "a": "\"My Posted Claims\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "My Posted Claims",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"Posted claims should move to a third accordion section at the bottom called My Posted Claims\""
+      }
+    },
+    {
+      "id": "W-NB-wonder",
+      "section": "W-NB",
+      "where": "A pinned card made by Wonder on a statement card (plan 031 N7): its top line, in place of \"I think\".",
+      "a": "\"I wonder\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "I wonder",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"with a pastel blue card backgrond and \"I wonder\" instead of \"I think\" at the top\""
+      }
+    },
+    {
+      "id": "W-NB-remove",
+      "section": "W-NB",
+      "where": "A pinned \"I wonder\" card (plan 031 N7): the link that takes it off the pinned claims.",
+      "a": "\"Remove\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Remove",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"It should have a Remove link\""
+      }
+    },
+    {
+      "id": "W-NB-pick-sign",
+      "section": "W-NB",
+      "where": "Beside a triad on the stage (plan 031 N8): the floating note while the signs are up.",
+      "a": "\"Whom do you agree or disagree with? Pick a sign.\"",
+      "source": "The owner, 2026-12-14, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's direction\")",
+      "flag": "label",
+      "text": "Whom do you agree or disagree with? Pick a sign.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"When triads come out, there should be a floating note \"Whom do you agree or disagree with? Pick a sign.\"\""
       }
     },
     {
