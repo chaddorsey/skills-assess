@@ -1,6 +1,6 @@
 // Plan 031, unit T (T2, T3; docs/completion/031-T.md): the page tours as tour=1 plays them, for every family. The
 // simulations' own scripts are unchanged; the page shapes them (features/tour-stops.ts): each ends on its family's
-// Play/Start control (`playControl`; wildfire has none) and Hazbot moves to each anchor he points at, the ring first.
+// Play/Start control (`playControl`; wildfire has none) and Hazbot moves to each anchor he points at, then the ring comes on.
 import { describe, expect, it } from "vitest";
 import { EVO_PAGE_TOURS, LAB_PAGE_TOURS } from "@hazbot/contracts";
 import { SIMS } from "../sims/index";
@@ -33,13 +33,13 @@ describe("T2: every page tour ends on Play (tour=1)", () => {
     expect(how("wildfire-model")).toEqual({ "tour-a2p3": "no-play-control", "tour-a2p4": "no-play-control", "tour-a2p5": "no-play-control" });
   });
 
-  it("the last anchor rung is Play, and the last stop is look, ring, move, point at Play, wait, clear; then goHome", () => {
+  it("the last anchor rung is Play, and the last stop is look, move, point at Play, ring it, wait, clear; then goHome", () => {
     for (const key of ["flooding-model", "evolution-readiness", "lab"]) {
       const play = playControlOf(SIMS[key]!.layout)!;
       for (const [name, text] of Object.entries(shapeTours(tours(key), play).scripts)) {
         expect(rung(text).at(-1), `${key} ${name}`).toBe(play);
         const s = steps(text);
-        expect(s.slice(-7, -2), `${key} ${name}`).toEqual([`lookAt anchor:${play}`, `pulse ${play}`, `moveTo anchor:${play}`, `pointAt anchor:${play}`, s.at(-3)!]);
+        expect(s.slice(-7, -2), `${key} ${name}`).toEqual([`lookAt anchor:${play}`, `moveTo anchor:${play}`, `pointAt anchor:${play}`, `pulse ${play}`, s.at(-3)!]);
         expect(s.at(-3), `${key} ${name}`).toMatch(/^wait \d/);
         expect(s.slice(-2), `${key} ${name}`).toEqual(["clearPulse", "goHome"]);
         // Each still parses with its simulation's vocabulary (but flood's open-page tour, which names page anchors and
@@ -80,9 +80,9 @@ describe("T2: every page tour ends on Play (tour=1)", () => {
   });
 });
 
-describe("T3: Hazbot moves to each anchor he points at, the ring first", () => {
-  it("a moveTo is put before each pointAt at an anchor that has none; a later pulse of it moves up before the moveTo", () => {
-    expect(steps(withMoves("lookAt anchor:x\npointAt anchor:x\npulse x\nwait 2s\nclearPulse\ngoHome"))).toEqual(["lookAt anchor:x", "pulse x", "moveTo anchor:x", "pointAt anchor:x", "wait 2s", "clearPulse", "goHome"]);
+describe("T3: Hazbot moves to each anchor he points at, then the ring comes on", () => {
+  it("a moveTo is put before each pointAt at an anchor that has none; nothing else moves", () => {
+    expect(steps(withMoves("lookAt anchor:x\npointAt anchor:x\npulse x\nwait 2s\nclearPulse\ngoHome"))).toEqual(["lookAt anchor:x", "moveTo anchor:x", "pointAt anchor:x", "pulse x", "wait 2s", "clearPulse", "goHome"]);
     // Already moving: unchanged.
     const moving = "pulse x\nmoveTo anchor:x\npointAt anchor:x\nwait 2s\nclearPulse\ngoHome";
     expect(withMoves(moving)).toBe(moving);
@@ -93,7 +93,7 @@ describe("T3: Hazbot moves to each anchor he points at, the ring first", () => {
     expect(withMoves(region)).toBe(region);
   });
 
-  it("every family's shaped tours: each pointAt at an anchor is just after a moveTo to it, and every pulse of a stop precedes its moveTo", () => {
+  it("every family's shaped tours: each pointAt at an anchor is just after a moveTo to it, and every ring of an anchor he moves to comes after the move", () => {
     for (const key of ["flooding-model", "evolution-readiness", "lab", "wildfire-model"]) {
       for (const [name, text] of Object.entries(shapeTours(tours(key), playControlOf(SIMS[key]!.layout)).scripts)) {
         const s = steps(text);
@@ -101,7 +101,7 @@ describe("T3: Hazbot moves to each anchor he points at, the ring first", () => {
           const m = /^pointAt (anchor:\S+)$/.exec(l);
           if (m) expect(s[i - 1], `${key} ${name} line ${i}`).toBe(`moveTo ${m[1]}`);
           const p = /^pulse (\S+)$/.exec(l);
-          if (p && s.includes(`moveTo anchor:${p[1]}`)) expect(s.indexOf(`moveTo anchor:${p[1]}`, i), `${key} ${name} ${l}`).toBeGreaterThan(i);
+          if (p && s.includes(`moveTo anchor:${p[1]}`)) expect(s.lastIndexOf(`moveTo anchor:${p[1]}`, i), `${key} ${name} ${l}`).toBeGreaterThan(-1);
         });
         // Only order and moves change: the shaped tour's lines are the simulation's, plus moveTo lines and T2's.
         const extra = s.filter((l) => !steps(tours(key)[name]!).includes(l));
@@ -110,12 +110,12 @@ describe("T3: Hazbot moves to each anchor he points at, the ring first", () => {
     }
   });
 
-  it("wildfire a2p3: Hazbot moves to Setup and to the Spark (ringed first); the zones and Start are as before", () => {
+  it("wildfire a2p3: Hazbot moves to Setup and to the Spark (then rings it); the zones and Start are as before", () => {
     const s = steps(shapeTour(tours("wildfire-model")["tour-a2p3"]!, null).text);
     expect(s).toEqual([
       "lookAt anchor:terrain-button", "moveTo anchor:terrain-button", "pointAt anchor:terrain-button", "wait 1500ms",
       "lookAt region:zone:0", "pointAt region:zone:0", "wait 1s", "lookAt region:zone:1", "pointAt region:zone:1", "wait 1500ms",
-      "lookAt anchor:spark-button", "pulse spark-button", "moveTo anchor:spark-button", "pointAt anchor:spark-button", "wait 1500ms",
+      "lookAt anchor:spark-button", "moveTo anchor:spark-button", "pointAt anchor:spark-button", "pulse spark-button", "wait 1500ms",
       "lookAt anchor:start-button", "wait 3s", "clearPulse", "goHome",
     ]);
   });

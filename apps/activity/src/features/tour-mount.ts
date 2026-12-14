@@ -13,7 +13,7 @@
 // resolved, so the opening comes first and the tour after it (the owner's Q7).
 // Without it (the opening's switch off) the wait is exactly as before.
 import type { Bridge } from "@hazbot/sim-host";
-import type { SimVocabulary, Target } from "@hazbot/contracts";
+import type { Rect, SimVocabulary, Target } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import { parseScript } from "../sources/script/language";
 import type { Actions } from "./actions";
@@ -30,7 +30,7 @@ export function mountTour(
   ctx: FeatureContext,
   // Plan 031, unit T: and `keepClear` when given (features/actions.ts; main.ts gives it): Hazbot stands clear of the
   // ringed control, its gloss and its caption. Absent (tests' fakes): he stands as before.
-  actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox"> & Partial<Pick<Actions, "keepClear" | "anchorRect">>,
+  actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox"> & Partial<Pick<Actions, "keepClear" | "anchorRect" | "hazbotBox">>,
   // Plan 020, unit FR2: `anchorRect`, when given (main.ts gives the page's bridge), places a tour caption
   // (features/tour-captions.ts); without it no caption is drawn. Was Pick<Bridge, "ready">.
   bridge: Pick<Bridge, "ready"> & Partial<Pick<Bridge, "anchorRect">>,
@@ -64,11 +64,17 @@ export function mountTour(
   // alone, not glosses=1), from the curriculum's `glosses` member. The two boxes keep off each other.
   let glossBox: TourGlossBox | null = null;
   let captionBox: CaptionBox | null = null;
+  // Plan 031, unit T (T3): Hazbot stands first (the stop's moveTo and pointAt come before its ring), then the gloss and
+  // the caption are placed beside him, clear of his body and his pointing reach.
+  const hazbotAt = (): Rect[] => {
+    const b = actions.hazbotBox?.() ?? null;
+    return b ? [b] : [];
+  };
   const captionRect = () => {
     const c = captionBox?.showing();
     return c ? [c.rect] : [];
   };
-  glossBox = anchorRect !== undefined ? createTourGlossBox(ctx, { anchorRect }, curriculum?.glosses as readonly GlossSpec[] | undefined, { search, avoid: captionRect, ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}) }) : null;
+  glossBox = anchorRect !== undefined ? createTourGlossBox(ctx, { anchorRect }, curriculum?.glosses as readonly GlossSpec[] | undefined, { search, avoid: captionRect, placeAvoid: hazbotAt, ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}) }) : null;
   captionBox =
     member?.framing !== undefined && anchorRect !== undefined
       ? createCaptionBox(ctx, { anchorRect }, member.wording, {
@@ -76,11 +82,13 @@ export function mountTour(
             const g = glossBox?.rect();
             return g ? [g] : [];
           },
+          placeAvoid: hazbotAt,
         })
       : null;
   // No caption box (no caption table, or no way to place one): the shaped scripts without captions.
   const scripts = captionBox ? captioned.scripts : shaped.scripts;
-  // Plan 031, unit T (T3): Hazbot keeps off the ringed control and its ring, its gloss and its caption while they show.
+  // Plan 031, unit T (T3): and when a move comes while a ring, gloss or caption shows (a tour whose ring comes before the
+  // move, such as flood's `tour`), Hazbot keeps off the ringed control and its ring, its gloss and its caption.
   actions.keepClear?.(() => [...(glossBox?.keepClear() ?? []), ...captionRect()]);
   // How each wait ended (for the debug handle): the script, the verdict, and
   // how long it waited.

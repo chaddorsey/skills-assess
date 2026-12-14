@@ -18,12 +18,18 @@
 //     stop before it does not end with one, so no earlier ring stays on. No words are added (a caption for the Play stop
 //     comes only from the page's approved caption table, features/tour-captions.ts).
 //  2. T3, `withMoves(text)`: Hazbot floats to each stop he points at. In a stop about `anchor:X` that has a
-//     `pointAt anchor:X` and no `moveTo`/`stepTo` before it, a `moveTo anchor:X` is put just before the `pointAt`; if
-//     the stop rings X (`pulse X`) after that `pointAt`, the `pulse` is moved up to just before the new `moveTo`, so the
-//     ring (and its gloss, features/tour-glosses.ts) is on screen BEFORE Hazbot chooses where to stand and he can stand
-//     clear of both (features/actions.ts `keepClear`). That is the order flood's own first tour already used ("pulse,
-//     moveTo, pointAt", sims/flooding-model/scripts.ts `tour`). Region targets are not moved to (a region is a place in
-//     the model, and standing beside its centre would cover it); `lookAt`-only stops are unchanged.
+//     `pointAt anchor:X` and no `moveTo`/`stepTo` before it, a `moveTo anchor:X` is put just before the `pointAt`.
+//     Nothing else moves: in every approved page tour the ring (`pulse X`) comes after the point, so Hazbot stands at
+//     the spot the page's standing rules choose for the control (features/actions.ts `standingSpot`: his pointing hand
+//     just short of it) and points, THEN the ring and its gloss come on, and the gloss and caption are placed beside him,
+//     clear of his body and reach (features/tour-mount.ts `placeAvoid`). A stop whose ring comes before its move (flood's
+//     own `tour`, "pulse, moveTo, pointAt") is left so; there Hazbot's spot keeps clear of the ring, gloss and caption
+//     instead (features/actions.ts `keepClear`). Region targets are not moved to (a region is a place in the model, and
+//     standing beside its centre would cover it); `lookAt`-only stops are unchanged.
+//     Measured, and why not "ring first": the first smoke run (docs/completion/031-T.md, run 1) moved each ring up
+//     before the move so Hazbot would stand clear of the gloss; on flood and wildfire the gloss sits just above the
+//     control, where his spot is, so the stand-aside rule lifted him above the gloss and his (horizontal) point no longer
+//     aimed at the control (pictures 031-T-shots/run1-*).
 // Rejected: rewriting the approved tours in their authored tables (affordances-*.json and the generators): the owner
 // approved those tours' stops; the shaping changes only order and movement on the page, and is one family-neutral rule.
 
@@ -132,25 +138,19 @@ export function endOnPlay(text: string, play: string | null): { readonly text: s
   return { text: joinParts({ stops, tail: parts.tail }), how };
 }
 
-// T3: Hazbot moves to each anchor he points at; a ring after the point is moved up before the move.
+// T3: Hazbot moves to each anchor he points at (a moveTo just before the pointAt).
 export function withMoves(text: string): string {
   const parts = tourParts(text);
   const stops = parts.stops.map((s): TourStop => {
     if (s.target === null || !s.target.startsWith("anchor:")) return s;
-    const anchor = s.target.slice("anchor:".length);
     const trimmed = s.lines.map((l) => l.trim());
     const point = trimmed.indexOf(`pointAt ${s.target}`);
     if (point === -1) return s;
     const moved = trimmed.slice(0, point).some((l) => l === `moveTo ${s.target}` || l === `stepTo ${s.target}`);
     if (moved) return s;
-    const pulse = trimmed.findIndex((l, i) => i > point && l === `pulse ${anchor}`);
     const out: string[] = [];
     s.lines.forEach((l, i) => {
-      if (i === pulse) return;
-      if (i === point) {
-        if (pulse !== -1) out.push(`pulse ${anchor}`);
-        out.push(`moveTo ${s.target}`);
-      }
+      if (i === point) out.push(`moveTo ${s.target}`);
       out.push(l);
     });
     return { target: s.target, lines: out };

@@ -24,7 +24,8 @@
 // The box. GLOSS_BOX_STYLE (the same box as features/glosses.ts), class "gloss tour-gloss", data-testid "tour-gloss",
 // role "note", pointer-events none; it writes nothing into the record and dispatches nothing. Placed by `placeGloss`
 // beside the anchor and never over any anchor, the simulation's bands, the tour's caption box (features/tour-captions.ts)
-// or anything the caller names in `avoid`; followed by polling as a gloss is; it ends at the tour's `clearPulse`, the
+// or anything the caller names in `avoid` (and, when it is placed, in `placeAvoid`: Hazbot's box at the stop, so the
+// gloss goes beside him); followed by polling as a gloss is; it ends at the tour's `clearPulse`, the
 // next ring, the tour's end, or when its anchor is gone. No free place: not shown (logged).
 import type { AnchorLookup, Rect } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
@@ -103,7 +104,7 @@ export function createTourGlossBox(
   table: readonly GlossSpec[] | undefined,
   // `ringRect`: where a ringed anchor is, for `keepClear` (the actions' lookup, which also finds page and companion
   // anchors; absent: `bridge.anchorRect`).
-  opts: { readonly search?: string; readonly avoid?: () => readonly Rect[]; readonly pollMs?: number; readonly host?: HTMLElement; readonly ringRect?: (anchor: string) => AnchorLookup } = {},
+  opts: { readonly search?: string; readonly avoid?: () => readonly Rect[]; readonly placeAvoid?: () => readonly Rect[]; readonly pollMs?: number; readonly host?: HTMLElement; readonly ringRect?: (anchor: string) => AnchorLookup } = {},
 ): TourGlossBox {
   const log: TourGlossLogLine[] = [];
   const anchors = Object.keys(ctx.sim.vocabulary.anchors);
@@ -113,13 +114,13 @@ export function createTourGlossBox(
     const r = ctx.frame.getBoundingClientRect();
     return { x: r.left, y: r.top, width: r.width, height: r.height };
   };
-  const obstacles = (): Rect[] => {
+  const obstacles = (placing = false): Rect[] => {
     const found = anchors.flatMap((id) => {
       const a = bridge.anchorRect(id);
       return a.found && a.rect.width > 0 && a.rect.height > 0 ? [{ id, rect: a.rect }] : [];
     });
     const bands = simBands(frameBox(), found.filter((f) => barIds.has(f.id)).map((f) => f.rect), found.find((f) => f.id === panelId)?.rect ?? null);
-    return [...found.map((f) => f.rect), ...bands, ...(opts.avoid?.() ?? [])];
+    return [...found.map((f) => f.rect), ...bands, ...(opts.avoid?.() ?? []), ...(placing ? (opts.placeAvoid?.() ?? []) : [])];
   };
   const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
   const grow = (r: Rect, d: number): Rect => ({ x: r.x - d, y: r.y - d, width: r.width + 2 * d, height: r.height + 2 * d });
@@ -156,7 +157,7 @@ export function createTourGlossBox(
     }
     (opts.host ?? document.body).appendChild(element);
     const box = element.getBoundingClientRect();
-    const at = placeGloss(grow(target.rect, RING_OUTSET_PX), { width: box.width, height: box.height }, obstacles(), frameBox());
+    const at = placeGloss(grow(target.rect, RING_OUTSET_PX), { width: box.width, height: box.height }, obstacles(true), frameBox());
     if (at === null) {
       element.remove();
       return void log.push({ anchor, shown: false, why: `no free place beside ${anchor}` });

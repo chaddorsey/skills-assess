@@ -113,6 +113,9 @@ export interface CaptionBoxOptions {
   // Plan 031, unit T (T1): more rectangles the box is never placed over (the tour's gloss box, features/tour-glosses.ts).
   // Absent: none, as before.
   readonly avoid?: () => readonly Rect[];
+  // Plan 031, unit T (T3): rectangles kept clear only when the box is PLACED (shown), not when it follows its anchor
+  // (Hazbot's box at the stop: he stands first, the box goes beside him; when he floats on, the box stays put).
+  readonly placeAvoid?: () => readonly Rect[];
 }
 
 // The box that draws a caption row's words beside its anchor (the realiser). `rows` gives the words (approved rows only).
@@ -130,13 +133,13 @@ export function createCaptionBox(
     const r = ctx.frame.getBoundingClientRect();
     return { x: r.left, y: r.top, width: r.width, height: r.height };
   };
-  const obstacles = (): Rect[] => {
+  const obstacles = (placing = false): Rect[] => {
     const found = anchors.flatMap((id) => {
       const a = bridge.anchorRect(id);
       return a.found && a.rect.width > 0 && a.rect.height > 0 ? [{ id, rect: a.rect }] : [];
     });
     const bands = simBands(frameBox(), found.filter((f) => barIds.has(f.id)).map((f) => f.rect), found.find((f) => f.id === panelId)?.rect ?? null);
-    return [...found.map((f) => f.rect), ...bands, ...(opts.avoid?.() ?? [])];
+    return [...found.map((f) => f.rect), ...bands, ...(opts.avoid?.() ?? []), ...(placing ? (opts.placeAvoid?.() ?? []) : [])];
   };
   const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
   const grow = (r: Rect, d: number): Rect => ({ x: r.x - d, y: r.y - d, width: r.width + 2 * d, height: r.height + 2 * d });
@@ -163,7 +166,7 @@ export function createCaptionBox(
       p.dataset.row = row;
       s.element.appendChild(p);
       const box = s.element.getBoundingClientRect();
-      const at = placeGloss(s.anchorRect, { width: box.width, height: box.height }, obstacles(), frameBox());
+      const at = placeGloss(s.anchorRect, { width: box.width, height: box.height }, obstacles(true), frameBox());
       if (at === null) {
         p.remove();
         return void log.push({ row, anchor, shown: false, why: `no free place beside ${anchor} for a second line` });
@@ -210,7 +213,7 @@ export function createCaptionBox(
     element.appendChild(p);
     (opts.host ?? document.body).appendChild(element);
     const box = element.getBoundingClientRect();
-    const at = placeGloss(target.rect, { width: box.width, height: box.height }, obstacles(), frameBox());
+    const at = placeGloss(target.rect, { width: box.width, height: box.height }, obstacles(true), frameBox());
     if (at === null) {
       element.remove();
       return void log.push({ row, anchor, shown: false, why: `no free place beside ${anchor}` });

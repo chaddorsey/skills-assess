@@ -52,7 +52,7 @@ import { openRecordStore } from "../users/seam";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import { placeRingWhenPresent } from "./ring";
-import { placeAside, type Box, type Extent, type Placement } from "./stand-aside";
+import { boxAt, placeAside, type Box, type Extent, type Placement } from "./stand-aside";
 import { aboveBarSpot } from "./bar-spot";
 
 // How far Hazbot stands from what it attends to, so it is never on top of it
@@ -303,6 +303,9 @@ export interface Actions {
   keepClear(provider: (() => readonly Rect[]) | null): void;
   // Plan 031, unit T: where an anchor is now, exactly as its ring finds it (a companion's or a page anchor included).
   anchorRect(id: string): AnchorLookup;
+  // Plan 031, unit T (T3): Hazbot's box on screen now (his posed body and pointing reach about his feet, as the
+  // stand-aside rule measures it), or null before he is on the stage. The tour's gloss and caption are placed clear of it.
+  hazbotBox(): Rect | null;
 }
 
 export const PAGE_CHANGE_ABSENT = "this page has no page change (it needs engine=causal on a wildfire page)";
@@ -1024,6 +1027,14 @@ export function mountActions(
       keepClearOf = provider;
     },
     anchorRect: (id) => anchorRectOf(id),
+    hazbotBox() {
+      if (!hazbot) return null;
+      try {
+        return boxAt(hazbot.character.footPoint(), hazbotExtent());
+      } catch {
+        return null;
+      }
+    },
     bindAssist(hook) {
       assistHook = hook;
     },
