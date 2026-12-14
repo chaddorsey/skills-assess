@@ -1,0 +1,531 @@
+{
+ "i2-flood-a1p7-maps": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 708,
+    "y": 185.5
+   },
+   "head": {
+    "x": 710.8858632021393,
+    "y": 120.30724370920198
+   },
+   "handL": {
+    "x": 770.9646389451312,
+    "y": 117.5396616492899
+   },
+   "handR": {
+    "x": 681.4809635774777,
+    "y": 161.21444136860015
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 777,
+    "y": 104,
+    "width": 74,
+    "height": 43
+   }
+  ],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 456,
+     "y": 687,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "rain-intensity",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "rain-duration",
+    "shown": true,
+    "rows": [
+     "W4-storm-duration"
+    ],
+    "rect": {
+     "x": 424,
+     "y": 539,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "rain-duration",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "starting-water-level",
+    "shown": true,
+    "rows": [
+     "W4-starting-water-level"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 538,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "starting-water-level",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "graph-tab",
+    "shown": true,
+    "rows": [
+     "W4-flood-size"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 194,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "graph-tab",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "maps-tab",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "i2-flood-a1p7-start": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 787.15625,
+    "y": 672
+   },
+   "head": {
+    "x": 790.0406241546603,
+    "y": 607.5883899697019
+   },
+   "handL": {
+    "x": 850.1200723304272,
+    "y": 604.8208695205793
+   },
+   "handR": {
+    "x": 760.6063625966449,
+    "y": 648.4955705200194
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 823,
+    "y": 739,
+    "width": 72,
+    "height": 84
+   }
+  ],
+  "gloss": [],
+  "caption": [
+   {
+    "x": 508,
+    "y": 686,
+    "width": 260,
+    "height": 49,
+    "text": "To look again, drag the time slider to any moment of the flood."
+   }
+  ],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 456,
+     "y": 687,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "rain-intensity",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "rain-duration",
+    "shown": true,
+    "rows": [
+     "W4-storm-duration"
+    ],
+    "rect": {
+     "x": 424,
+     "y": 539,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "rain-duration",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "starting-water-level",
+    "shown": true,
+    "rows": [
+     "W4-starting-water-level"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 538,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "starting-water-level",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "graph-tab",
+    "shown": true,
+    "rows": [
+     "W4-flood-size"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 194,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "graph-tab",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "maps-tab",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "time-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-stop-button",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "i2-flood-a1p7-start-caption": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 787.15625,
+    "y": 672
+   },
+   "head": {
+    "x": 790.0432312849147,
+    "y": 610.2691638745994
+   },
+   "handL": {
+    "x": 850.1214925785598,
+    "y": 607.5015792012128
+   },
+   "handR": {
+    "x": 760.6595196075575,
+    "y": 651.1763622596079
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 823,
+    "y": 738,
+    "width": 73,
+    "height": 85
+   }
+  ],
+  "gloss": [],
+  "caption": [
+   {
+    "x": 507,
+    "y": 689,
+    "width": 260,
+    "height": 49,
+    "text": "Start the storm and watch the map as the water spreads."
+   }
+  ],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 456,
+     "y": 687,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "rain-intensity",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "rain-duration",
+    "shown": true,
+    "rows": [
+     "W4-storm-duration"
+    ],
+    "rect": {
+     "x": 424,
+     "y": 539,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "rain-duration",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "starting-water-level",
+    "shown": true,
+    "rows": [
+     "W4-starting-water-level"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 538,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "starting-water-level",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "graph-tab",
+    "shown": true,
+    "rows": [
+     "W4-flood-size"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 194,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "graph-tab",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "maps-tab",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "time-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-stop-button",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "startRings": [
+  {
+   "seq": 45,
+   "source": "script"
+  }
+ ],
+ "tourWindow": {
+  "startSeq": 6,
+  "endSeq": 47
+ },
+ "rulesDuringTour": [],
+ "nextMounted": true,
+ "nextStatus": {
+  "pointed": false,
+  "why": "the gauge is not met",
+  "visit": {
+   "rungSeq": 2,
+   "enteredAt": 1797289896944,
+   "runs": 0,
+   "claimWithRun": false
+  }
+ },
+ "next": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 84,
+    "y": 790
+   },
+   "head": {
+    "x": 80.7267462264383,
+    "y": 725.4576211533824
+   },
+   "handL": {
+    "x": 37.48351400789722,
+    "y": 722.6900379755609
+   },
+   "handR": {
+    "x": 80.03393574747932,
+    "y": 766.364819551094
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 4,
+    "y": 838,
+    "width": 110,
+    "height": 41
+   }
+  ],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "rain-intensity",
+    "shown": true,
+    "rows": [
+     "W4-amount-of-rain"
+    ],
+    "rect": {
+     "x": 456,
+     "y": 687,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "rain-intensity",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "rain-duration",
+    "shown": true,
+    "rows": [
+     "W4-storm-duration"
+    ],
+    "rect": {
+     "x": 424,
+     "y": 539,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "rain-duration",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "starting-water-level",
+    "shown": true,
+    "rows": [
+     "W4-starting-water-level"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 538,
+     "width": 260,
+     "height": 67
+    }
+   },
+   {
+    "anchor": "starting-water-level",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "graph-tab",
+    "shown": true,
+    "rows": [
+     "W4-flood-size"
+    ],
+    "rect": {
+     "x": 508,
+     "y": 194,
+     "width": 260,
+     "height": 50
+    }
+   },
+   {
+    "anchor": "graph-tab",
+    "ended": "the tour cleared its ring"
+   },
+   {
+    "anchor": "maps-tab",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "time-slider",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "start-stop-button",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p7": "added",
+   "tour-a2p6": "added",
+   "tour-a4p5": "added",
+   "tour-a5p5": "added",
+   "tour-open": "added"
+  }
+ },
+ "rejected": []
+}

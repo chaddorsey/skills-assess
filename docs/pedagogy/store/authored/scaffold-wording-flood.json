@@ -5242,17 +5242,17 @@
     {
       "id": "W-FR-a1p7-aff-1",
       "section": "W-FR",
-      "where": "Not shown (plan 020 unit FR2): no tour step rings its control: the a1p7 tour rings no Start button, and its map stop points at two river places without ringing an anchor. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "where": "A caption beside Start (anchor start-stop-button) on the a1p7 page tour's last step, which rings it (plan 031 unit T: the tour ends on Start with tour=1; docs/completion/031-T.md). Was (plan 020 unit FR2): not shown, no tour step rang its control. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
       "a": "\"To find out, start the storm and watch the map as the water spreads.\"",
       "b": "",
       "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
       "flag": "fact",
-      "text": "To find out, start the storm and watch the map as the water spreads.",
+      "text": "Start the storm and watch the map as the water spreads.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback (2026-12-14, in chat, verbatim) — iteration 2\", I2-T1): \"Remove the \"To find out,\" and \"To look closer,\" from glosses and always start the sentence with the verb that follows those.\" Now: \"Start the storm and watch the map as the water spreads.\". The lead-in is dropped and the words that followed start the sentence, capitalised; nothing else changed. Was: \"To find out, start the storm and watch the map as the water spreads.\", approved as: {\"sheet\": \"docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md\", \"answer\": \"The owner, 2026-12-09, verbatim: \\\"Decisions review: answers (untouched items = best guess)\\\" (plan 020, \\\"Owner's decisions review, round 3 (2026-12-09, verbatim)\\\"). W-FR-a1p7-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve.\"}"
       }
     },
     {
@@ -5279,12 +5279,12 @@
       "b": "",
       "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
       "flag": "fact",
-      "text": "To look closer, the Maps tab shows the land in other ways.",
+      "text": "The Maps tab shows the land in other ways.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-3 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback (2026-12-14, in chat, verbatim) — iteration 2\", I2-T1): \"Remove the \"To find out,\" and \"To look closer,\" from glosses and always start the sentence with the verb that follows those.\" Now: \"The Maps tab shows the land in other ways.\". The lead-in is dropped and the words that followed start the sentence, capitalised; nothing else changed. Was: \"To look closer, the Maps tab shows the land in other ways.\", approved as: {\"sheet\": \"docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md\", \"answer\": \"The owner, 2026-12-09, verbatim: \\\"Decisions review: answers (untouched items = best guess)\\\" (plan 020, \\\"Owner's decisions review, round 3 (2026-12-09, verbatim)\\\"). W-FR-a1p7-aff-3 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve.\"}"
       }
     },
     {
@@ -5327,12 +5327,12 @@
       "b": "",
       "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
       "flag": "fact",
-      "text": "To find out, you can change how hard it rains and how long the storm lasts.",
+      "text": "You can change how hard it rains and how long the storm lasts.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p1-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback (2026-12-14, in chat, verbatim) — iteration 2\", I2-T1): \"Remove the \"To find out,\" and \"To look closer,\" from glosses and always start the sentence with the verb that follows those.\" Now: \"You can change how hard it rains and how long the storm lasts.\". The lead-in is dropped and the words that followed start the sentence, capitalised; nothing else changed. Was: \"To find out, you can change how hard it rains and how long the storm lasts.\", approved as: {\"sheet\": \"docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md\", \"answer\": \"The owner, 2026-12-09, verbatim: \\\"Decisions review: answers (untouched items = best guess)\\\" (plan 020, \\\"Owner's decisions review, round 3 (2026-12-09, verbatim)\\\"). W-FR-a2p1-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve.\"}"
       }
     },
     {
@@ -5375,12 +5375,12 @@
       "b": "\"Before the rain starts, the ground and river can already hold water.\"",
       "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
       "flag": "fact",
-      "text": "To find out, you can change how full of water the ground and river are before the storm.",
+      "text": "You can change how full of water the ground and river are before the storm.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p6-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve, as drafted (not the softer line)."
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback (2026-12-14, in chat, verbatim) — iteration 2\", I2-T1): \"Remove the \"To find out,\" and \"To look closer,\" from glosses and always start the sentence with the verb that follows those.\" Now: \"You can change how full of water the ground and river are before the storm.\". The lead-in is dropped and the words that followed start the sentence, capitalised; nothing else changed. Was: \"To find out, you can change how full of water the ground and river are before the storm.\", approved as: {\"sheet\": \"docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md\", \"answer\": \"The owner, 2026-12-09, verbatim: \\\"Decisions review: answers (untouched items = best guess)\\\" (plan 020, \\\"Owner's decisions review, round 3 (2026-12-09, verbatim)\\\"). W-FR-a2p6-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve, as drafted (not the softer line).\"}"
       }
     },
     {
@@ -5567,12 +5567,12 @@
       "b": "",
       "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
       "flag": "fact",
-      "text": "To find out, try the new Extreme rain and Very Long storm settings.",
+      "text": "Try the new Extreme rain and Very Long storm settings.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p2-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's first-look feedback (2026-12-14, in chat, verbatim) — iteration 2\", I2-T1): \"Remove the \"To find out,\" and \"To look closer,\" from glosses and always start the sentence with the verb that follows those.\" Now: \"Try the new Extreme rain and Very Long storm settings.\". The lead-in is dropped and the words that followed start the sentence, capitalised; nothing else changed. Was: \"To find out, try the new Extreme rain and Very Long storm settings.\", approved as: {\"sheet\": \"docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md\", \"answer\": \"The owner, 2026-12-09, verbatim: \\\"Decisions review: answers (untouched items = best guess)\\\" (plan 020, \\\"Owner's decisions review, round 3 (2026-12-09, verbatim)\\\"). W-FR-a5p2-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve.\"}"
       }
     },
     {

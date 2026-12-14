@@ -64,7 +64,8 @@ describe("plan 028 AP2: Evolution Readiness's defaults profile", () => {
   it("is flood's switches for evo's released members, in flood's order; no drafts, storyboard, opening, cmm, ladder, fade or companion", () => {
     expect(DEFAULTS_PROFILE[SIM]!.map(([k, v]) => `${k}=${v}`)).toEqual([
       "claims=1", "statements=1", "situations=1", "glosses=1", "resources=1", "triads=1", "family=1", "starters=1", "nextpage=1",
-      "attach=1", "question=1", "context=1", "notebook=1", "tour=1", "intro=1",
+      // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending "intro=1".
+      "attach=1", "question=1", "context=1", "notebook=1", "tour=1", "intro=1", "next=1",
     ]);
     const flood = DEFAULTS_PROFILE["flooding-model"]!.map(([k]) => k);
     const keys = DEFAULTS_PROFILE[SIM]!.map(([k]) => k);

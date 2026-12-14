@@ -44,7 +44,8 @@
 // Pure: no DOM, clock, timer or network (actions/import-graph.test.ts, the engine/external rule).
 import { CMM_MOVES, type CmmMove, type EvidenceEntry, type EvidenceRef, type FloodSeenEnough } from "@hazbot/contracts";
 import { deriveRunCores } from "../../evidence/runs";
-import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
+import { deriveFloodSeenEnough } from "../../sims/flooding-model/facts/snapshot";
+import { claimMapWithIntroHolds } from "../../sims/flooding-model/facts/intro-reader";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { floodCounterpart } from "./flood-situations";
 
@@ -181,8 +182,23 @@ export function recordedCmmResponder(
 
 // ---- Reading the record (the page builds the snapshot with these) --------------------------------------------------
 
-// The seen-enough facts of `page` (the flood snapshot with tiers, as flood-triggers.ts reads them).
-const seenEnoughOf = (entries: readonly EvidenceEntry[], page: string): FloodSeenEnough => buildFloodSnapshot(entries, page, undefined, { tiers: true }).seenEnough!;
+// Plan 031 iteration 2, I2-C1 (docs/completion/031-T.md; the owner, 2026-12-14, verbatim: "The Change My Mind character
+// that says only one place will flood does not go away when I show it a run that has multiple places on the run
+// flooded."): in a session, a run is read with the holds below lifted. ST-F-002 ("Only the spot I picked will flood")
+// is shown by its counterpart ST-F-001's reading (reveal-flood.json: seeCounterpart), whose reveal holds the prescribed
+// storm (rain heavy, storm long, starting water medium), so ANY other run, however many places it flooded, read
+// "not-yet" and the sibling never went (measured: cmm-responder-i2c1.test.ts). Here ST-F-001's reading holds no setting:
+// a run past its peak and still flooded (its seen-enough B) shows it, whatever the storm, as plan 030's approved
+// intro-only holds do for the intro signs (contracts intro-triads.ts `introHolds: { ... : [] }`; the same mechanism,
+// facts/intro-reader.ts claimMapWithIntroHolds). The record holds acres, not places: "past the peak and still flooded"
+// is the reading of "more than one place flooded" (row T-cmm-one-place in 031-T-rows.json). Only Change my mind reads
+// this map; every other reader is unchanged.
+export const CMM_HOLDS_LIFTED: Readonly<Record<string, readonly []>> = { "ST-F-001": [] };
+const CMM_MAP = claimMapWithIntroHolds(CMM_HOLDS_LIFTED);
+
+// The seen-enough facts of `page` as a session reads them (was: the flood snapshot with tiers, as flood-triggers.ts
+// reads them; now the same seen-enough part over CMM_MAP).
+const seenEnoughOf = (entries: readonly EvidenceEntry[], page: string): FloodSeenEnough => deriveFloodSeenEnough(entries, page, CMM_MAP);
 
 // Each cited reference read: its run, page, set-up and moments. `factsPage(runPage)` gives the entries and page the
 // seen-enough facts are read on for a run of `runPage` (the open view maps the host page to its view page).

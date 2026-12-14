@@ -4,6 +4,9 @@
 // Hazbot at the stop pointing), and the last stop (Play/Start, on the three families with a `playControl`), with the
 // geometry beside them (Hazbot's foot, head and hands, the ring, the gloss, the caption) in a JSON file. It asserts only
 // that the tour played and finished; what the pictures show is judged by eye (031-T.md). Bounded: 3 minutes a test.
+// Plan 031 iteration 2 (I2-T1, I2-T2, I2-P1): one more flood a1p7 test with the defaults profile on (opening=0): Start is
+// rung once, at the tour's end, with the caption in its new words; then Hazbot's Next page point (made through the debug
+// handle, since the gauge needs three runs and six minutes; next-point.test.ts tests the gauge).
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -72,6 +75,53 @@ test.describe("1280 x 800", () => {
   test("wildfire a2p3: the Spark stop (ring, gloss, Hazbot pointing); no Play stop (wildfire has no playControl)", async ({ page, networkGuard }) => {
     test.setTimeout(TEST_MS);
     await tourOf(page, "/?sim=wildfire-model&page=a2p3&tour=1", "spark-button", null, "wildfire-a2p3");
+    expect(networkGuard.violations).toEqual([]);
+  });
+});
+
+test.describe("iteration 2, flood a1p7 with the defaults profile", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test("Start rung once, at the end, with the new caption words; then the Next page point", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    mkdirSync(SHOTS, { recursive: true });
+    const notes: Record<string, unknown> = {};
+    await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0", { waitUntil: "commit" });
+    await page.waitForFunction(() => !!(window as any).__hazbot?.tour && !!(window as any).__hazbot?.record, undefined, { timeout: 120_000 });
+    // The profile's context deck (context=1) opens in the modal even with opening=0 (run 3 found the tour waiting on it):
+    // dismiss it as a student does; the tour waits for that, as the owner saw it.
+    const explore = page.getByRole("button", { name: "Start Exploring" });
+    await explore.waitFor({ state: "visible", timeout: 60_000 });
+    await explore.click();
+    await expect.poll(async () => (await tourStatus(page)).visits[0]?.startSeq ?? null, { timeout: 120_000, intervals: [500] }).not.toBeNull();
+    await shootAt(page, "maps-tab", "i2-flood-a1p7-maps", notes);
+    await shootAt(page, "start-stop-button", "i2-flood-a1p7-start", notes);
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: new URL("i2-flood-a1p7-start-caption.png", SHOTS).pathname });
+    notes["i2-flood-a1p7-start-caption"] = await geometry(page);
+    await expect.poll(async () => (await tourStatus(page)).visits[0]?.end ?? null, { timeout: 60_000, intervals: [250] }).toBe("finished");
+    const v = (await tourStatus(page)).visits[0];
+    const rec = await record(page);
+    const startRings = rec.filter((e) => e.kind === "action-dispatched" && e.action.type === "pulse" && e.action.anchor === "start-stop-button" && e.seq > v.startSeq && e.seq <= v.endSeq + 2);
+    notes.startRings = startRings.map((e) => ({ seq: e.seq, source: e.source }));
+    notes.tourWindow = { startSeq: v.startSeq, endSeq: v.endSeq };
+    notes.rulesDuringTour = rec.filter((e) => e.kind === "action-dispatched" && e.source === "rules" && e.seq > v.startSeq && e.seq <= v.endSeq).map((e) => `${e.seq} ${e.action.type} ${e.action.anchor ?? e.action.target?.id ?? ""}`);
+    expect(startRings.map((e) => e.source)).toEqual(["script"]);
+    await page.waitForTimeout(1500);
+    const hasNext = await page.evaluate(() => !!(window as any).__hazbot.next);
+    notes.nextMounted = hasNext;
+    if (hasNext) {
+      notes.nextStatus = await page.evaluate(() => (window as any).__hazbot.next.status());
+      await page.evaluate(() => (window as any).__hazbot.next.point());
+      await expect
+        .poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.action.type === "pulse" && e.action.anchor === "page:next"), { timeout: 30_000, intervals: [200] })
+        .toBe(true);
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: new URL("i2-flood-a1p7-next.png", SHOTS).pathname });
+      notes.next = await geometry(page);
+    }
+    notes.rejected = (await record(page)).filter((e) => e.kind === "action-rejected").map((e) => ({ type: e.action?.type, reason: e.reason }));
+    writeFileSync(new URL("i2-flood-a1p7.json", SHOTS).pathname, `${JSON.stringify(notes, null, 1)}\n`);
+    expect(hasNext).toBe(true);
     expect(networkGuard.violations).toEqual([]);
   });
 });

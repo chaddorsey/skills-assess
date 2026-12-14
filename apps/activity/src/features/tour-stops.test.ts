@@ -38,6 +38,8 @@ describe("T2: every page tour ends on Play (tour=1)", () => {
       const play = playControlOf(SIMS[key]!.layout)!;
       for (const [name, text] of Object.entries(shapeTours(tours(key), play).scripts)) {
         expect(rung(text).at(-1), `${key} ${name}`).toBe(play);
+        // Plan 031 iteration 2, I2-T2: Play is rung once, at the end, in every shaped tour (no earlier Play stop).
+        expect(rung(text).filter((a) => a === play), `${key} ${name}`).toEqual([play]);
         const s = steps(text);
         expect(s.slice(-7, -2), `${key} ${name}`).toEqual([`lookAt anchor:${play}`, `moveTo anchor:${play}`, `pointAt anchor:${play}`, `pulse ${play}`, s.at(-3)!]);
         expect(s.at(-3), `${key} ${name}`).toMatch(/^wait \d/);

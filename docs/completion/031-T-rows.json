@@ -166,6 +166,97 @@
           ]
         }
       ]
+    },
+    {
+      "id": "T-I2",
+      "title": "Plan 031 iteration 2 (tour, glosses, Change my mind, Next page): what was built on your first-look feedback",
+      "what": "Built on branch ux031-tours (docs/completion/031-T.md, section \"Iteration 2\"): the five captions without \"To find out,\" / \"To look closer,\" (your edit, recorded as approved); Start rung once, at the end of the a1p7 tour (no situation acts while a tour plays); Change my mind on \"Only the spot I picked will flood\" concedes to any run that flooded past its peak; and Hazbot's Next page point with a default gauge. NOTHING here is approved; each row is a choice the build made.",
+      "rows": [
+        {
+          "id": "T-next-gauge",
+          "text": "Next page: Hazbot points at the Next page button (and its ring glows) once per page visit when: the student has done 2 runs on this page AND has a claim with a run (a statement answered Agree/Disagree citing a run, a claim card with a run attached, or a claim posted to the question) AND 3 minutes have passed; OR 3 runs AND 6 minutes. OK?",
+          "context": "Read from the record with each family's own run lifecycle, so it works the same on flood, Evolution Readiness and wildfire (the Lab's own pages have no Next page button, so nothing shows there). Not used: flood's seen-enough moments (flood only), the arc's stage (intro only), the pinned-claim state (not one kind in the record). Wordless; never on the last page, during a run, while a tour, the opening, a triad's signs or a Change my mind table is up, or within 12 s of another Hazbot move; it does not repeat if the student stays. The point holds 10 s, then Hazbot goes home.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built: 2 runs + a claim with a run + 3 min, or 3 runs + 6 min"
+            },
+            {
+              "id": "other",
+              "label": "other: say the numbers or the signals"
+            }
+          ]
+        },
+        {
+          "id": "T-next-repeat",
+          "text": "Next page: the point comes once per page visit and never again in that visit (also not after a reload of the same visit). Should it come back after a while if the student stays?",
+          "context": "Your words: it should not nag a student who stays. As built it never repeats.",
+          "recommend": "once",
+          "choices": [
+            {
+              "id": "once",
+              "label": "once: never again in the visit (as built)"
+            },
+            {
+              "id": "again",
+              "label": "again: once more after N minutes (say N)"
+            }
+          ]
+        },
+        {
+          "id": "T-cmm-one-place",
+          "text": "Change my mind, \"Only the spot I picked will flood\": the sibling now gives in to ANY run that is past its flood peak and still flooded, whatever the storm. Before, only the prescribed storm (heavy rain, long, medium water) counted, so other runs that flooded many places got \"not yet\". OK?",
+          "context": "The record holds the flooded acres over time, not which places flooded, so \"past the peak and still flooded\" stands for \"more than one place flooded\". The sibling still asks for a reason (your words in the chat) before it concedes, as before. Only Change my mind reads it this way; the cards and the other readers keep the prescribed storm.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes: any run past its peak and still flooded (as built)"
+            },
+            {
+              "id": "no-reason",
+              "label": "no-reason: and concede without asking for a reason"
+            },
+            {
+              "id": "prescribed",
+              "label": "prescribed: keep the prescribed storm only"
+            }
+          ]
+        },
+        {
+          "id": "T-first-run-after-tour",
+          "text": "Flood: the first-run nudge (Hazbot points at Start when the student has acted but not yet run) no longer comes during a tour; it now waits until the tour ends. On a1p7 the tour's last stop is Start, so a nudge that was due comes right after the tour, at Start again. Drop that nudge when the tour has just ended on Start?",
+          "context": "Measured cause of the early Start ring: the opening's answers count as the student's first act, so the nudge fell due while the tour (which waits for the opening) was playing. Now nothing the situations raise is delivered while a tour, the opening or a re-opened deck is up.",
+          "recommend": "drop",
+          "choices": [
+            {
+              "id": "drop",
+              "label": "drop: no first-run nudge right after a tour that ended on Start"
+            },
+            {
+              "id": "keep",
+              "label": "keep: as built (it comes after the tour)"
+            }
+          ]
+        },
+        {
+          "id": "T-lead-in-verbs",
+          "text": "Your edit (drop \"To find out,\" and \"To look closer,\"): three of the five captions do not start with a verb once the lead-in goes: \"The Maps tab shows the land in other ways.\", \"You can change how hard it rains and how long the storm lasts.\", \"You can change how full of water the ground and river are before the storm.\" Built as the words that followed, capitalised, nothing else changed. OK, or rewrite them to start with a verb?",
+          "context": "The other two start with a verb: \"Start the storm and watch the map as the water spreads.\", \"Try the new Extreme rain and Very Long storm settings.\" A rewrite would be new wording, for your approval.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built"
+            },
+            {
+              "id": "rewrite",
+              "label": "rewrite: give the words"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -141,6 +141,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // wildfire's profile (no intro rows: features/engine.ts refuses intro there)"): wildfire's profile has it too (WP-default = on). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
     // profile"): the Lab's profile gains intro=1 for the arc's points only (the owner's LB-default; see the `lab` entry).
     ["intro", "1"],
+    // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
+    ["next", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
@@ -184,6 +186,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // (evidence/intro-sequence.ts introOn). Appended last, so the earlier order is kept; its own commit, so it can be
     // reverted alone. Was: intro=1 not in wildfire's profile (reachable with intro=1 in the address only).
     ["intro", "1"],
+    // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
+    ["next", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
@@ -220,6 +224,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // wildfire's profile (no intro rows: features/engine.ts refuses intro there)"): wildfire's profile has it too (WP-default = on). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
     // profile"): the Lab's profile gains intro=1 for the arc's points only (the owner's LB-default; see the `lab` entry).
     ["intro", "1"],
+    // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
+    ["next", "1"],
   ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
   // of after L9, internal testing"; "yes after L9; the owner may say no"). Each switch is in flood's profile and its
@@ -257,6 +263,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // no intro triads (R2-Q4), and none are added: `__hazbot.introRefused` states that nothing of the intro sequence is
     // mounted. Appended last, so the earlier order is kept; `intro=0` turns it off. Was: intro in no Lab profile.
     ["intro", "1"],
+    // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
+    ["next", "1"],
   ],
 };
 

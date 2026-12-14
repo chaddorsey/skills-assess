@@ -31,6 +31,7 @@ import { createIntroRaiser, type IntroClose, type IntroRowsOptions } from "./int
 import { createArcRaiser, type ArcRowsOptions } from "./arc-situations";
 import type { FloodTriggerFired } from "./flood-triggers";
 import { recordable } from "./propose";
+import { BUSY_RETRY_MS } from "./flood-situations-source";
 
 // The ask rung, where a statement is posed (flood's FLOOD_POSING_RUNG, wildfire's WILDFIRE_POSING_RUNG).
 export const ROWS_POSING_RUNG = 6;
@@ -113,6 +114,10 @@ export interface RowsSituationsOptions {
   readonly intro?: RowsIntro;
   // Plan 030 EA: the arc (intro on). Absent, or a reader with no run closes: exactly as before.
   readonly arc?: RowsArc;
+  // Plan 031 iteration 2, I2-T2 (docs/completion/031-T.md): whether the page is busy now (a page tour waits or plays, the
+  // opening or a re-opened deck is up: main.ts `busyOf`). While it is, nothing due is delivered: the delivery waits,
+  // checked again every BUSY_RETRY_MS, so no situation (as on flood's path, flood-situations-source.ts) acts during a tour. Absent: never busy, as before.
+  readonly busy?: () => boolean;
 }
 
 export type RowsCarryResult = { readonly ok: true; readonly form: "card" | "actions"; readonly supportSeq: number | null } | { readonly ok: false; readonly code: string; readonly reason: string };
@@ -302,6 +307,10 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
     const t = scheduler.nextDue();
     if (t === null) return;
     if (t > opts.now()) return reschedule();
+    if (opts.busy?.() === true) {
+      cancel = opts.schedule(fire, BUSY_RETRY_MS);
+      return;
+    }
     carrying = true;
     try {
       for (const d of scheduler.deliver(t, carry)) log.push(logged(d));
