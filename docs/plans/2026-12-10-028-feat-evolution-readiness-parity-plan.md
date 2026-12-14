@@ -597,3 +597,27 @@ The owner answered all 18 round-8 rows (`docs/pedagogy/review/answers-2026-12-11
   `fc61cf33-b078-4fe3-8ac7-612b342b8a76`, collection `answers`), sources in
   `docs/pedagogy/review/intro-round-10-2026-12-12/`; seven `WP-*` rows and `R10-wf-arc`.
 - Not built: wildfire's adapt point (a2p4) and write point (a2p5); the scoped proposal is in `030-WP.md`.
+
+## 21. Round-10 answers applied (2026-12-14); round 11 open
+
+- Section 20's merged-tree browser run (queue label `mainwp`): wp1-wildfire-intro 3, ft2-triads 2, statement 1,
+  defaults-on 7, sim-boots 1; all passed.
+- The owner answered all 8 round-10 rows with the recommended choices
+  (`docs/pedagogy/review/answers-2026-12-14-intro-round-10/responses.json`, commit `7db29794`): `WP-default` = on
+  (intro on by default for wildfire), `R10-wf-arc` = here, `WP-IW-5` = withdraw, `WP-LP` = confirm, the rest as built.
+- **Plan 030 unit WA** (`docs/completion/030-WA.md`, which ends with the arc's state per family; merge `5347ca68`):
+  `intro=1` in wildfire's defaults profile (commit `aa66bda1`, revertible alone); "Test this" on wildfire's statement
+  card; the adapt point on a2p4 at run end (wildfire's engine never poses a statement twice); the write-your-own point
+  on a2p5; Hazbot points from home on wildfire. The agent was cut off once by a network error and resumed from the
+  worktree's state.
+- Checked on the merged tree: tsc clean ×5; `test:scripts` 507 pass; pedagogy-check 33; vitest activity 449 files,
+  6031 passed and 1 failed on two full runs: `src/reporting/dashboard/user-record.test.ts` (plan 029 DU4, flooding-model
+  case) times out at 5000 ms in the full suite while a browser run was also going; alone it passed 3 of 3 runs. A load
+  timeout in another unit's test, not a logic failure of this merge; not fixed. Pins and the 16-spec browser batch were
+  the unit's, on its branch; a merged-tree browser run is queue label `mainwa`.
+- **Round 11** is open: page https://claude.ai/artifact/Y7Zk82mqcA1R1N1DGSn6fN (slug
+  `fbf5f0a1-3097-49de-a2f4-bf9499f91e5d`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-11-2026-12-14/`; nine `WA-*` rows.
+- Known limits: on a2p4 the adapt point needs a return visit (the engine's first card there is ST-W-010, which has no
+  reader; row `WA-a2p4-reach`); saving a "Test this" adaptation of an intro-only statement (ST-WI-*, ST-FI-*) does
+  nothing (ids not in `TEST_FROM_IDS`; found by reading, not tested in a browser).
