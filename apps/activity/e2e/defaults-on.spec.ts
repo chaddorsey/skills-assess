@@ -58,7 +58,8 @@ const FLOOD_ADDED = [
 // approve 1&2.": notebook=1 and storyboard=1 appended to wildfire's profile.
 // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was ending "storyboard=1".
 // Plan 020, unit WF5 (named edit; plan 020 "The owner approves building WF4's recommended package (2026-12-11, verbatim)": "Please do, yes."): cards=1 appended after pictures=1. Was ending "pictures=1".
-const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1"];
+// Plan 030 WA (named edit; the owner's round-10 WP-default = on): intro=1 appended last. Was ending "cards=1".
+const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1", "intro=1"];
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -191,7 +192,7 @@ test("the URL's family wins over the profile's, and the family is mounted once",
   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
   await page.waitForTimeout(SETTLE_MS);
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1"] }); // PA2 named edit: was ending "drafts=1". SB-I named edit (plan 025, "Owner's answers after round 6"): was ending "starters=1". AM1 named edit (plan 019's amendment of 2026-12-11): was ending "storyboard=1". WF5 named edit (plan 020, "The owner approves building WF4's recommended package"): was ending "pictures=1"
+  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1", "intro=1"] }); // WA named edit (plan 030, the owner's round-10 WP-default = on): was ending "cards=1". PA2 named edit: was ending "drafts=1". SB-I named edit (plan 025, "Owner's answers after round 6"): was ending "starters=1". AM1 named edit (plan 019's amendment of 2026-12-11): was ending "storyboard=1". WF5 named edit (plan 020, "The owner approves building WF4's recommended package"): was ending "pictures=1"
   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);

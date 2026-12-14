@@ -71,6 +71,11 @@ export function createArcPresenter(o: {
   // Plan 030 EP (R4-adapt-why): whether a run is open now (the simulation's facts member). A point held behind "Why?" is
   // dropped, not made, if a run is open when "Why?" closes (the arc's points never come during a run). Absent: never.
   readonly runOpen?: () => boolean;
+  // Plan 030 WA (WP's "seen, not decided": on wildfire's engine page Hazbot pointed from wherever the engine's last episode
+  // had left him, docs/completion/030-WP.md picture w01): true sends him home first (goHome, awaited) so the point is made
+  // from home, as on flood and Evolution Readiness, where nothing leaves him elsewhere. Position only; no word. Absent:
+  // exactly as before (flood, Evolution Readiness, the Lab).
+  readonly fromHome?: boolean;
 }): ArcPresenter {
   const doc = o.doc ?? document;
   const timers = o.timers ?? { set: (fn: () => void, ms: number) => setTimeout(fn, ms) };
@@ -106,6 +111,7 @@ export function createArcPresenter(o: {
   function point(anchor: string): void {
     const target = { kind: "anchor", id: anchor } as const;
     enqueue(async () => {
+      if (o.fromHome === true) await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
       const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
       if (!look.ok) return;
       await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;

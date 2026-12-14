@@ -41,14 +41,26 @@ test('WP: ST-WI-001 dropped (WR2-D1 = drop): in neither file as a statement, its
   assert.ok(checkIntroDrafts(d).errors.some((e) => e.includes("ST-WI-001: a dropped draft's id is retired")), checkIntroDrafts(d).errors.join('\n'));
 });
 
-test('WP: rows: IW-6 APPROVED (WR2-rows, note "IW-6"), IW-4 and IW-7 WITHDRAWN (they hold ST-WI-001), IW-5 a PROPOSED draft', () => {
+test('WP: rows: IW-6 APPROVED (WR2-rows, note "IW-6"), IW-4 and IW-7 WITHDRAWN (they hold ST-WI-001); WA: IW-5 WITHDRAWN (WP-IW-5 = withdraw)', () => {
   const doc = readIntroFile();
-  assert.deepEqual(doc.curricula[W].rows.map((r) => [r.id, r.status]), [['IW-1', 'WITHDRAWN'], ['IW-2', 'WITHDRAWN'], ['IW-3', 'WITHDRAWN'], ['IW-4', 'WITHDRAWN'], ['IW-6', 'APPROVED'], ['IW-7', 'WITHDRAWN']]);
+  // Plan 030 WA (named edit; was: IW-5 a PROPOSED draft in intro-drafts.json, not in this list): the owner's round-10
+  // WP-IW-5 = withdraw moved IW-5 here as WITHDRAWN, after IW-4.
+  assert.deepEqual(doc.curricula[W].rows.map((r) => [r.id, r.status]), [['IW-1', 'WITHDRAWN'], ['IW-2', 'WITHDRAWN'], ['IW-3', 'WITHDRAWN'], ['IW-4', 'WITHDRAWN'], ['IW-5', 'WITHDRAWN'], ['IW-6', 'APPROVED'], ['IW-7', 'WITHDRAWN']]);
   const by = Object.fromEntries(doc.curricula[W].rows.map((r) => [r.id, r]));
   assert.deepEqual(by['IW-6'].signs, ['ST-W-001', 'ST-WI-005', 'ST-WI-006']);
   assert.ok(by['IW-6'].approval.how.includes('note "IW-6"') && by['IW-6'].approval.how.includes(RESPONSES));
   for (const id of ['IW-4', 'IW-7']) assert.ok(by[id].signs.includes('ST-WI-001') && by[id].withdrawn.reason.includes('WR2-D1 = drop'), id);
-  assert.deepEqual(readDraftsFile().curricula[W].rows.map((r) => [r.id, r.status]), [['IW-5', 'PROPOSED']]);
+  // Plan 030 WA (named edit; was [['IW-5', 'PROPOSED']]): no draft row is left.
+  assert.deepEqual(readDraftsFile().curricula[W].rows.map((r) => [r.id, r.status]), []);
+  assert.deepEqual(by['IW-5'].signs, ['ST-W-001', 'ST-WI-002', 'ST-WI-005']);
+  assert.ok(by['IW-5'].withdrawn.reason.includes('WP-IW-5 = withdraw') && by['IW-5'].withdrawn.reason.includes('answers-2026-12-14-intro-round-10/responses.json'));
+});
+
+test('WA: the five intro-only statements\' learning-point links are CONFIRMED (WP-LP = confirm)', () => {
+  const doc = readIntroFile();
+  const links = Object.fromEntries(doc.curricula[W].statements.map((s) => [s.id, s.learningPoints]));
+  assert.deepEqual(links, { 'ST-WI-002': ['LP-W-P2'], 'ST-WI-003': ['LP-W-C4'], 'ST-WI-004': ['LP-W-P2'], 'ST-WI-005': ['LP-W-C4'], 'ST-WI-006': ['LP-W-C4'] });
+  for (const s of doc.curricula[W].statements) assert.ok(s.learningPointFlag.includes('CONFIRMED by the owner 2026-12-14: WP-LP = confirm') && !s.learningPointFlag.startsWith('NOT confirmed'), s.id);
 });
 
 test('WP: IW-6 is generated on a2p3 only (WR2-a2p4 = a2p3-only, `onlyPages`); without the limit the check would pose it on a2p3 and a2p4', () => {

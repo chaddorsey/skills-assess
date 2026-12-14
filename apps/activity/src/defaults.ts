@@ -137,8 +137,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
     // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
     // turning it off): the intro sequence and the arc (evidence/intro-sequence.ts introOn). Appended last, so the earlier
-    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's profile (no intro
-    // rows: features/engine.ts refuses intro there). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
+    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Plan 030 WA (named edit; was "Not in
+    // wildfire's profile (no intro rows: features/engine.ts refuses intro there)"): wildfire's profile has it too (WP-default = on). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
     // profile"): the Lab's profile gains intro=1 for the arc's points only (the owner's LB-default; see the `lab` entry).
     ["intro", "1"],
   ],
@@ -176,6 +176,14 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // kept. Was: in no profile (the engine read a page's cards as one standing claim, 020-WF3). Not in flood's (flood's
     // engine has no rows that read "returning to the claim" and already reads card by card, FD1) or the Lab's.
     ["cards", "1"],
+    // Plan 030 WA (the owner's round-10 answer WP-default = on, label "on: intro=1 in wildfire's defaults profile; intro=0
+    // turns it off (as flood and Evolution Readiness)"; docs/pedagogy/review/answers-2026-12-14-intro-round-10/
+    // responses.json, rows as seen in docs/pedagogy/review/intro-round-10-2026-12-12/extra-sections.json): wildfire's intro
+    // sequence on a2p3 (plan 030 WP: the runs point, the save point, IW-6 chosen by the saved run) and the arc's points
+    // (plan 030 WA: "Test this" on the card, the adapt point on a2p4, the write-your-own point on a2p5)
+    // (evidence/intro-sequence.ts introOn). Appended last, so the earlier order is kept; its own commit, so it can be
+    // reverted alone. Was: intro=1 not in wildfire's profile (reachable with intro=1 in the address only).
+    ["intro", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
@@ -208,8 +216,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
     // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
     // turning it off): the intro sequence and the arc (evidence/intro-sequence.ts introOn). Appended last, so the earlier
-    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Not in wildfire's profile (no intro
-    // rows: features/engine.ts refuses intro there). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
+    // order is kept. Was: intro=1 in no profile ("never in a profile", plan 030). Plan 030 WA (named edit; was "Not in
+    // wildfire's profile (no intro rows: features/engine.ts refuses intro there)"): wildfire's profile has it too (WP-default = on). Plan 030 LB2 (named edit; was "Not in wildfire's or the Lab's
     // profile"): the Lab's profile gains intro=1 for the arc's points only (the owner's LB-default; see the `lab` entry).
     ["intro", "1"],
   ],

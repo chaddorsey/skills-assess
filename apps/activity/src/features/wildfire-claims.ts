@@ -30,6 +30,11 @@ import { mountClaimWords, titlesOf } from "./claim-words";
 import { FLOOD_WORDS } from "./flood-words";
 import { runChoices } from "./thinking";
 import { starterOffer, type WordsBox } from "./words-box";
+// Plan 030 WA: "Test this" on wildfire's statement card, only with intro on.
+import { introOn } from "../evidence/intro-sequence";
+import { mountClaimTest, type ClaimTest } from "./claim-test";
+import type { Notebook } from "./notebook";
+import type { StatementCard } from "./statement";
 
 // The words box's name on wildfire (its ids and test ids: wildfire-words-text, wildfire-words-save, ...).
 export const WILDFIRE_WORDS_NAME = "wildfire-words";
@@ -93,4 +98,25 @@ export function mountWildfireClaims(
     ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
   });
   return mounted;
+}
+
+// Plan 030 WA (docs/completion/030-WA.md; the owner's round-10 answer R10-wf-arc = here, and C-adapt = test-this:
+// "adapting means rewriting the statement in one's own words through 'Test this'"): "Test this" on wildfire's statement
+// card (the engine's card, in the claim dock), the SAME control and words as flood's and the Lab's (features/claim-test.ts
+// mountClaimTest, the W-CT rows, all approved and naming no simulation: "Test this", "Put this idea in your own words",
+// "The card said:", "Save", "Cancel"); its press opens a new "I think" card in wildfire's claim cards (WF3) with
+// `from: <statement id>` (wildfire's approved statements are in evidence/claims.ts TEST_FROM_IDS). It is the control the
+// arc's adapt point on a2p4 rings (features/engine.ts mountEngineArc). ONLY with intro on (in wildfire's defaults profile
+// since plan 030 WA, the owner's WP-default = on; intro=0 turns it off) and the claim cards mounted (notebook=1): without
+// either, nothing is offered and the card is exactly as before this plan (row WA-test-this-switch asks the owner whether
+// "Test this" should also show on wildfire with intro off, as it does on flood). Null when not mounted.
+export function mountWildfireClaimTest(o: {
+  readonly search: string;
+  readonly card: StatementCard | null;
+  readonly claims: WildfireClaims | null;
+  readonly notebook: Pick<Notebook, "show"> | null;
+  readonly debug?: Record<string, unknown>;
+}): ClaimTest | null {
+  if (!introOn(o.search) || o.card === null || o.claims?.cards == null) return null;
+  return mountClaimTest({ search: o.search, card: o.card, cards: o.claims.cards, notebook: o.notebook, ...(o.debug !== undefined ? { debug: o.debug } : {}) });
 }

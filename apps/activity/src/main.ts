@@ -21,7 +21,7 @@ import { mountActions, surfaceTables, type PageFamily } from "./features/actions
 import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
-import { mountWildfireClaims } from "./features/wildfire-claims";
+import { mountWildfireClaimTest, mountWildfireClaims, type WildfireClaims } from "./features/wildfire-claims";
 import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
@@ -234,6 +234,8 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // Plan 007, unit T6: with the family on the page, a sibling poses them
   // instead, holding a sign with the words, through the dispatcher.
   let statementPoser: StatementPoser | null = null;
+  // Plan 030 WA: wildfire's claim cards when mounted (features/wildfire-claims.ts), for "Test this".
+  let wildfireClaims: WildfireClaims | null = null;
   // Plan 009, unit M2: the page's wordless tour, only when the URL carries
   // tour=1 (features/tour.ts). It plays at each page entry, for a page whose
   // simulation has a `tour-<page>` script; while it waits or plays the engine
@@ -276,7 +278,9 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     thinking: () => {
       // Plan 020, unit WF3 (plan 025 round 6, WF-claims): with notebook=1, the claim cards (the same component as
       // flood's) take the place of wildfire's own thinking box (features/wildfire-claims.ts); otherwise its box, as before.
-      if (!mountWildfireClaims(ctx, actions.record, page.id, search, claimOpts)) mountThinking(ctx, actions.record);
+      // Plan 030 WA: the mounted cards are kept for "Test this" (mountWildfireClaimTest below; was: the result unused).
+      wildfireClaims = mountWildfireClaims(ctx, actions.record, page.id, search, claimOpts);
+      if (!wildfireClaims) mountThinking(ctx, actions.record);
       statementPoser = mountStatement(
         ctx,
         actions.record,
@@ -314,6 +318,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     // Plan 020, unit CC1: the same dock as flood's (below) for the engine's statement card, when the notebook is mounted.
     const wildfireCard = (statementPoser as StatementPoser | null)?.card ?? null;
     if (nbColumn && wildfireCard) mountClaimDock({ search, notebook: wildfireNotebook, column: nbColumn, root: surface.root, simSlot: surface.simSlot, card: wildfireCard, debug });
+    // Plan 030 WA (the owner's round-10 R10-wf-arc = here; C-adapt = test-this): "Test this" on wildfire's answered
+    // statement card, the same control and words as flood's, only with intro on and the claim cards mounted
+    // (features/wildfire-claims.ts mountWildfireClaimTest); otherwise nothing changes. Debug: __hazbot.claimTest.
+    mountWildfireClaimTest({ search, card: wildfireCard, claims: wildfireClaims, notebook: wildfireNotebook, debug });
     // Plan 016, unit L6c: a companion frame's runs join the shelf (features/companion.ts).
     if (savedRuns) companion?.attachShelf(savedRuns);
     const pageChange = mountPageChange(

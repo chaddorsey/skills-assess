@@ -81,6 +81,11 @@ export function createIntroPresenter(o: {
   readonly startAnchor: string;
   readonly doc?: Document;
   readonly timers?: { set(fn: () => void, ms: number): unknown };
+  // Plan 030 WA (WP's "seen, not decided", docs/completion/030-WP.md picture w01: on wildfire's engine page Hazbot pointed
+  // at Start from the graph panel, where the engine's last episode had left him): true sends him home first (goHome,
+  // awaited) before each wordless point, so it is made from home, as on flood and Evolution Readiness. Position only; no
+  // word. Absent: exactly as before (flood, Evolution Readiness).
+  readonly fromHome?: boolean;
 }): IntroPresenter {
   const doc = o.doc ?? document;
   const timers = o.timers ?? { set: (fn: () => void, ms: number) => setTimeout(fn, ms) };
@@ -92,6 +97,7 @@ export function createIntroPresenter(o: {
   const point = (anchor: string): void => {
     const target = { kind: "anchor", id: anchor } as const;
     enqueue(async () => {
+      if (o.fromHome === true) await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
       const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
       if (!look.ok) return;
       await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;

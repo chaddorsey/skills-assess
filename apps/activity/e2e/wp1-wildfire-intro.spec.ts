@@ -10,7 +10,9 @@
 //         put up, its support keyed by the saved run; no ordinary statement card meanwhile; the three signs measured
 //         (text fit, no board over another, no board over a control of the model's frame) and pictured; the pick of
 //         the target's sign opens its card; the answer cites the saved run; the next Start sends the family away.
-//   WP-b  a2p3 WITHOUT intro=1 (the defaults profile has none): the same runs and save: nothing of the sequence.
+//   WP-b  a2p3 with intro=0 (plan 030 WA, named edit; was "WITHOUT intro=1 (the defaults profile has none)": the
+//         owner's round-10 WP-default = on put intro=1 in wildfire's profile, so the intro-off case names intro=0): the
+//         same runs and save: nothing of the sequence.
 //   WP-c  a2p4 with intro=1 (IW-6 is a2p3 only, the owner's WR2-a2p4): two runs and a save: no intro row, no point.
 // Pictures to docs/completion/030-WP-shots/. Every test is held to 5 minutes; every wait is bounded.
 import { mkdirSync } from "node:fs";
@@ -366,18 +368,22 @@ test("WP-a a2p3 (intro=1): runs point, save point, IW-6 chosen by the saved run,
   expect(errors).toEqual([]);
 });
 
-test("WP-b a2p3 WITHOUT intro=1 (wildfire's defaults profile has none): the same runs and save, nothing of the sequence", async ({ page }) => {
+// Plan 030 WA (named edit; was "WP-b a2p3 WITHOUT intro=1 (wildfire's defaults profile has none)", booted with no intro
+// switch, and the merged parameters holding no intro): the owner's round-10 WP-default = on put intro=1 last in
+// wildfire's profile, so the intro-off case names intro=0 (the address wins over the profile).
+test("WP-b a2p3 with intro=0 (wildfire's defaults profile has intro=1 since WA; intro=0 turns it off): the same runs and save, nothing of the sequence", async ({ page }) => {
   test.setTimeout(TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  const sim = await boot(page, "a2p3", "");
+  const sim = await boot(page, "a2p3", "&intro=0");
   expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
-  // The merged parameters (the profile on): no intro.
+  // The merged parameters (the profile on): the address's intro=0, not the profile's intro=1.
   const merged = await page.evaluate(() => (window as any).__hazbot.defaults);
   note("defaults (intro off)", merged);
   expect(merged.on).toBe(true);
-  expect(new URLSearchParams(merged.search).get("intro")).toBeNull();
+  expect(new URLSearchParams(merged.search).getAll("intro")).toEqual(["0"]);
+  expect(merged.added).not.toContain("intro=1");
   await droughtZone2(page, sim, "Medium Drought");
   await openGraph(page, sim);
   await runToEnd(page, sim);
