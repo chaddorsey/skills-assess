@@ -87,6 +87,11 @@ test.describe("iteration 2, flood a1p7 with the defaults profile", () => {
     const notes: Record<string, unknown> = {};
     await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&opening=0", { waitUntil: "commit" });
     await page.waitForFunction(() => !!(window as any).__hazbot?.tour && !!(window as any).__hazbot?.record, undefined, { timeout: 120_000 });
+    // The profile's context deck (context=1) opens in the modal even with opening=0 (run 3 found the tour waiting on it):
+    // dismiss it as a student does; the tour waits for that, as the owner saw it.
+    const explore = page.getByRole("button", { name: "Start Exploring" });
+    await explore.waitFor({ state: "visible", timeout: 60_000 });
+    await explore.click();
     await expect.poll(async () => (await tourStatus(page)).visits[0]?.startSeq ?? null, { timeout: 120_000, intervals: [500] }).not.toBeNull();
     await shootAt(page, "maps-tab", "i2-flood-a1p7-maps", notes);
     await shootAt(page, "start-stop-button", "i2-flood-a1p7-start", notes);
