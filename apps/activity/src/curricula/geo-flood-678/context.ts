@@ -176,7 +176,7 @@ export const FLOOD_FRAMING: ContextFraming = {
   },
   tourCaptions: {
     // Plan 031, unit T (T2; docs/completion/031-T.md): the a1p7 tour now ends on Start (features/tour-stops.ts
-    // `endOnPlay`, tour=1 only), so W-FR-a1p7-aff-1 ("To find out, start the storm and watch the map as the water
+    // `endOnPlay`, tour=1 only), so W-FR-a1p7-aff-1 ("Start the storm and watch the map as the water
     // spreads."), approved and until now "not shown: no tour step rings Start" (docs/completion/020-FR2.md), is shown on
     // that step. Listed for the owner (031-T-rows.json, T-a1p7-start-caption). Was: maps-tab and time-slider only.
     a1p7: [
