@@ -410,6 +410,10 @@ describe("the same layout on wildfire's claim cards (no run slot, no central que
     (tid("wildfire-words-text") as HTMLTextAreaElement).value = "Wind spreads fire.";
     tid("wildfire-words-save").click();
     expect(wf.cards!.status()).toMatchObject({ pinned: ["claim-1"], section: "pins", questions: [] });
+    // The new card's attach control is drawn at once: collapsed, no hint (the smoke run's picture wildfire-06 showed the
+    // open heading and "Save what you think first" on a new card before this fix).
+    expect(tid("claim-1-attached", card("claim-1")).hasAttribute("data-collapsed")).toBe(true);
+    expect(tid("claim-1-attach-hint", card("claim-1")).hidden).toBe(true);
     tid("claim-add-run", card("claim-1")).click();
     expect(tid("claim-1-attach-open", card("claim-1")).getAttribute("aria-expanded")).toBe("true");
   });

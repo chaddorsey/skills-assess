@@ -379,6 +379,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   // The accordions' presses. Focus goes where the student's eye goes: into the section just opened.
   makeAnother.addEventListener("click", () => {
     composing = true;
+    // The box's last status ("Saved.") belongs to the claim already pinned (seen in the smoke picture wildfire-04).
+    const st = o.box.querySelector<HTMLElement>('[role="status"]');
+    if (st) st.textContent = "";
     refresh();
     o.box.querySelector<HTMLElement>("textarea")?.focus();
   });
@@ -651,6 +654,10 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     li.append(pin, form, text, stance, editForm, chipsSlot, marks, actions, runChoices);
     if (subqOn) li.append(attachRow);
     if (control) li.append(control.ask, control.group);
+    // Plan 031 unit N (seen in the smoke run's picture wildfire-06): a card made while its first version is being
+    // delivered never had its attach control drawn (the control subscribes to the record after that entry), so it showed
+    // its open-state heading and hint until the next entry. Drawn once now.
+    control?.refresh();
     addStory(li, claim);
 
     const update = (entries: readonly EvidenceEntry[]): void => {
