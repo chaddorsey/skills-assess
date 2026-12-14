@@ -383,7 +383,8 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     counterclaimFrame(search) === "cmm"
       ? mountChangeMyMind(ctx, actions.record, page.id, search, { ...(family ? { family } : {}), dispatch: (request) => actions.dispatcher.dispatch(request), ...(openView !== null ? { view: openView } : {}) })
       : mountProve(ctx, actions.record, page.id, search, { ...(openView !== null ? { view: openView } : {}), ...viewSaved });
-  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
+  // Plan 031 iteration 2, I2-T2: and the page's busy, so no situation acts while a tour plays (the a1p7 tour's early Start).
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove, busy);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read

@@ -121,9 +121,17 @@ export interface FloodSituationsSourceOptions {
   readonly intro?: FloodIntroPresenter;
   // Plan 030 Part C: the arc (intro=1): the situations' arc option and the page's presenter (features/arc.ts). Absent: none.
   readonly arc?: FloodArcPresenter;
+  // Plan 031 iteration 2, I2-T2 (docs/completion/031-T.md): whether the page is busy now (a page tour waits or plays, the
+  // opening or a re-opened deck is up: main.ts `busyOf`). While it is, nothing due is delivered: the delivery waits,
+  // checked again every BUSY_RETRY_MS, so no situation (flood's R-first-run point at Start, raised by the opening's
+  // answers, was measured ringing Start in the middle of the a1p7 tour) acts during a tour. Absent: never busy, as before.
+  readonly busy?: () => boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
+
+// Plan 031 iteration 2, I2-T2: how often a delivery held by a busy page is tried again.
+export const BUSY_RETRY_MS = 500;
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts), scheduled here.
 export interface FloodResourcePresenter extends FloodResourceOffers {
@@ -323,6 +331,10 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     const t = scaffold.nextDue();
     if (t === null) return;
     if (t > opts.now()) return reschedule();
+    if (opts.busy?.() === true) {
+      cancel = opts.schedule(fire, BUSY_RETRY_MS);
+      return;
+    }
     carrying = true;
     try {
       for (const d of scaffold.deliver(t, carry)) log.push(logged(d));

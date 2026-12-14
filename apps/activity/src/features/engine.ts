@@ -873,6 +873,9 @@ export function mountSituations(
   // Plan 020, unit PW1: the "Prove me wrong" card (features/prove.ts, prove=1 only), read by the situations table's
   // chooser; ignored by every other path. Absent: exactly as before.
   prove: FloodProvePresenter | null = null,
+  // Plan 031 iteration 2, I2-T2: the page's busy (main.ts `busyOf`: a tour, the opening, a re-opened deck). The situations
+  // deliver nothing while it is true (flood-situations-source.ts, rows-situations.ts `busy`). Absent: never busy.
+  pageBusy?: () => boolean,
 ): FloodChooser | null {
   // Plan 019, unit F2b: the facts member on a simulation whose curriculum names no engine (curricula/parts.ts
   // `engineFreeFacts`): wildfire's engine is its chooser (mountEngine), though it has a facts member.
@@ -918,9 +921,9 @@ export function mountSituations(
       console.warn(reason);
       return null;
     }
-    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page);
+    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page, pageBusy);
   }
-  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView, prove);
+  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView, prove, pageBusy);
   if (!claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
@@ -1024,6 +1027,8 @@ function mountRowsSituations(
   reader: SituationsReader,
   // Plan 030 EP: the page, for the intro presenter (intro=1 only).
   page: string = "",
+  // Plan 031 iteration 2, I2-T2: the page's busy (mountSituations).
+  pageBusy?: () => boolean,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -1063,6 +1068,8 @@ function mountRowsSituations(
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),
     ...(rowsArc !== null ? { arc: rowsArc } : {}),
+    // Plan 031 iteration 2, I2-T2: nothing is delivered while the page is busy (a tour plays).
+    ...(pageBusy ? { busy: pageBusy } : {}),
     record: actions.record,
     reader,
     defaults: decisions,
@@ -1103,6 +1110,8 @@ function mountFloodSituations(
   openView: OpenView | null = null,
   // Plan 020, unit PW1: the "Prove me wrong" card (prove=1 only).
   prove: FloodProvePresenter | null = null,
+  // Plan 031 iteration 2, I2-T2: the page's busy (mountSituations).
+  pageBusy?: () => boolean,
 ): FloodChooser | null {
   const raw = actions.record;
   if (openView !== null) actions = { ...actions, record: openView.record(raw) };
@@ -1170,6 +1179,8 @@ function mountFloodSituations(
       return () => window.clearTimeout(t);
     },
     now: Date.now,
+    // Plan 031 iteration 2, I2-T2: nothing is delivered while the page is busy (a tour plays).
+    ...(pageBusy ? { busy: pageBusy } : {}),
     // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
     ...(ladder ? { ladder: true } : {}),
     // Plan 018, RC1: resource offers as candidates (only with resources=1).
