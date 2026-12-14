@@ -53,8 +53,10 @@ describe("the runs' readings (the reveal record, through the seen-enough facts)"
     const got = cmmRunReadings(r.entries(), [{ kind: "run", run: 1 }, { kind: "run", run: 2 }, { kind: "run", run: 3 }, { kind: "run", run: 9 }]);
     expect(got.map((x) => [x.run, x.page, x.moments])).toEqual([
       [1, "a2p1", ["ST-F-001", "ST-F-002", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-042"]],
-      [2, "a2p1", ["ST-F-005", "ST-F-008", "ST-F-009", "ST-F-032", "ST-F-042"]],
-      [3, "a2p1", ["ST-F-004", "ST-F-006", "ST-F-008", "ST-F-042"]],
+      // Plan 031 iteration 2, I2-C1 (named edit; was without ST-F-001 and ST-F-002): a session reads ST-F-001 with no hold
+      // (CMM_HOLDS_LIFTED), so runs 2 and 3, past their peak and still flooded, show it and its counterpart ST-F-002.
+      [2, "a2p1", ["ST-F-001", "ST-F-002", "ST-F-005", "ST-F-008", "ST-F-009", "ST-F-032", "ST-F-042"]],
+      [3, "a2p1", ["ST-F-001", "ST-F-002", "ST-F-004", "ST-F-006", "ST-F-008", "ST-F-042"]],
       [null, null, []],
     ]);
     expect(got[1]!.setup).toMatchObject({ rainIntensity: "heavy", stormDuration: 1 });
