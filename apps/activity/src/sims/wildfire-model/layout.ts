@@ -48,6 +48,9 @@ export const wildfireLayout: WildfireLayout = {
   // it030wp4, the rabbit's board at x 1010-1197 stood over the open graph, ST-W-001's evidence, and a control under it)
   // and above the bottom bar. Every other page, and intro off, keep slotsOver as before.
   introFamilySlots: { left: 0.16, right: 0.61, hand: "R" },
+  // Plan 031, unit T (T2): NO `playControl`, so wildfire's page tours are not made to end on Start: Start is disabled
+  // until a spark is placed (upstream simulation.ts startEnabled), which is why tour-a2p3 looks at Start and does not
+  // ring it (scripts/tour-a2p3.hazbot). Listed for the owner in docs/completion/031-T-rows.json.
 };
 
 // The surface capabilities wildfire has (K7: a member present is a capability

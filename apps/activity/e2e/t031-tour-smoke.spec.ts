@@ -1,0 +1,91 @@
+// Plan 031, unit T (testing mode: ONE new smoke spec, at most two short runs; docs/completion/031-T.md): a page tour on
+// flood a1p7, Evolution Readiness a1p3, the Lab a2p5 and wildfire a2p3, each with tour=1 alone. For each it saves
+// pictures to docs/completion/031-T-shots/: a ringed stop (its ring, its gloss where the control has an approved one,
+// Hazbot at the stop pointing), and the last stop (Play/Start, on the three families with a `playControl`), with the
+// geometry beside them (Hazbot's foot, head and hands, the ring, the gloss, the caption) in a JSON file. It asserts only
+// that the tour played and finished; what the pictures show is judged by eye (031-T.md). Bounded: 3 minutes a test.
+import { mkdirSync, writeFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "../../../tools/e2e/fixtures";
+
+const SHOTS = new URL("../../../docs/completion/031-T-shots/", import.meta.url);
+const TEST_MS = 180_000;
+
+const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
+const tourStatus = (page: Page): Promise<any> => page.evaluate(() => (window as any).__hazbot.tour.status());
+
+// Where everything is now: Hazbot, the rings, the tour's gloss and caption boxes.
+async function geometry(page: Page): Promise<unknown> {
+  return page.evaluate(() => {
+    const h = (window as any).__hazbot;
+    const box = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) };
+    };
+    return {
+      hazbot: h.hazbot?.() ?? null,
+      rings: [...document.querySelectorAll(".pulse-ring")].map(box),
+      gloss: [...document.querySelectorAll('[data-testid="tour-gloss"]')].map((e) => ({ ...box(e), text: e.textContent })),
+      caption: [...document.querySelectorAll('[data-testid="tour-caption"]')].map((e) => ({ ...box(e), text: e.textContent })),
+      glossLog: h.tour?.glosses?.() ?? null,
+      endOnPlay: h.tour?.endOnPlay?.() ?? null,
+    };
+  });
+}
+
+// Waits until the tour has dispatched `pointAt anchor:<anchor>` (after its pulse and moveTo), then a moment for Hazbot's
+// point pose, and saves the picture and the geometry.
+async function shootAt(page: Page, anchor: string, name: string, notes: Record<string, unknown>): Promise<void> {
+  await expect
+    .poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.source === "script" && e.action.type === "pointAt" && e.action.target?.id === anchor), { timeout: 120_000, intervals: [200] })
+    .toBe(true);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: new URL(`${name}.png`, SHOTS).pathname });
+  notes[name] = await geometry(page);
+}
+
+async function tourOf(page: Page, url: string, stop: string, play: string | null, prefix: string): Promise<void> {
+  mkdirSync(SHOTS, { recursive: true });
+  const notes: Record<string, unknown> = { url };
+  await page.goto(url, { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.tour && !!(window as any).__hazbot?.record, undefined, { timeout: 120_000 });
+  await expect.poll(async () => (await tourStatus(page)).visits[0]?.startSeq ?? null, { timeout: 120_000, intervals: [500] }).not.toBeNull();
+  await shootAt(page, stop, `${prefix}-stop`, notes);
+  if (play !== null) await shootAt(page, play, `${prefix}-play`, notes);
+  await expect.poll(async () => (await tourStatus(page)).visits[0]?.end ?? null, { timeout: 60_000, intervals: [250] }).toBe("finished");
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: new URL(`${prefix}-home.png`, SHOTS).pathname });
+  notes.home = await geometry(page);
+  const rec = await record(page);
+  notes.rejected = rec.filter((e) => e.kind === "action-rejected").map((e) => ({ type: e.action?.type, reason: e.reason }));
+  notes.dispatched = rec.filter((e) => e.kind === "action-dispatched" && e.source === "script").map((e) => `${e.action.type} ${e.action.anchor ?? e.action.target?.id ?? JSON.stringify(e.action.target?.region ?? "")}`);
+  writeFileSync(new URL(`${prefix}.json`, SHOTS).pathname, `${JSON.stringify(notes, null, 1)}\n`);
+}
+
+test.describe("1280 x 800", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test("flood a1p7: the rain stop (ring, gloss, Hazbot pointing) and the closing Start stop", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    await tourOf(page, "/?sim=flooding-model&page=a1p7&tour=1", "rain-intensity", "start-stop-button", "flood-a1p7");
+    expect(networkGuard.violations).toEqual([]);
+  });
+  test("wildfire a2p3: the Spark stop (ring, gloss, Hazbot pointing); no Play stop (wildfire has no playControl)", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    await tourOf(page, "/?sim=wildfire-model&page=a2p3&tour=1", "spark-button", null, "wildfire-a2p3");
+    expect(networkGuard.violations).toEqual([]);
+  });
+});
+
+test.describe("1440 x 900", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test("Evolution Readiness a1p3: the seed stop (ring, no gloss, Hazbot pointing) and the closing Play stop", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    await tourOf(page, "/?sim=evolution-readiness&page=a1p3&tour=1", "add-seeds", "play", "evo-a1p3");
+    expect(networkGuard.violations).toEqual([]);
+  });
+  test("the Lab a2p5: the template stop (ring, no gloss, Hazbot pointing) and the closing Start stop", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    await tourOf(page, "/?sim=lab&page=a2p5&tour=1", "template-pulldown", "start-pause", "lab-a2p5");
+    expect(networkGuard.violations).toEqual([]);
+  });
+});

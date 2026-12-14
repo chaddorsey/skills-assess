@@ -1,0 +1,171 @@
+{
+  "sections": [
+    {
+      "id": "T",
+      "title": "Plan 031 T: tour refinements (glosses with each ring, tours end on Play, Hazbot floats to each stop)",
+      "what": "Built in plan 031 unit T (docs/completion/031-T.md, branch ux031-tours) on your 2026-12-14 direction: \"when a tour happens, the appropriate glosses should show up along with each ring/highlight\"; \"the intro page tour on a1p7 of flood at least (and maybe other places) doesn't end with play highlighted, but should\"; \"can we have Hazbot float around the screen during the tour and point directly at the things that are being highlighted and gloss-signed? Leave enough margin that the glosses will show.\" Every page tour (tour=1) on flood, Evolution Readiness, the Lab and wildfire. No new wording anywhere. NOTHING here is approved; each row is a choice the build made or could not make.",
+      "rows": [
+        {
+          "id": "T-gloss-default",
+          "text": "Tour glosses show WITH THE TOUR, by default: whenever a page tour plays (tour=1, which the defaults profile turns on), each ringed control's approved gloss shows beside it while the ring is on. They do not need glosses=1. OK?",
+          "context": "glosses=1 still governs only the first-use glosses (the gloss the first time a student uses a control) and Evolution Readiness's term glosses in text, exactly as before. The tour gloss is the same yellow gloss box, beside the control and its ring, never over a control; it goes when the ring goes.",
+          "recommend": "with-tour",
+          "choices": [
+            {
+              "id": "with-tour",
+              "label": "with-tour: shown whenever the tour plays (as built)"
+            },
+            {
+              "id": "glosses-switch",
+              "label": "glosses-switch: only when glosses=1 is also on"
+            }
+          ]
+        },
+        {
+          "id": "T-no-gloss-stops",
+          "text": "These tour stops ring a control that has NO approved gloss, so they show none. Commission glosses for them?",
+          "context": "Flood: the Maps tab and the time slider (a1p7; their stops carry your approved captions W-FR-a1p7-aff-3 and W-FR-a1p7-aff-2), Start (the new last stop of every flood page tour; on a1p7 it carries the approved caption W-FR-a1p7-aff-1), and the open page's question field, notebook and Lab tabs (tour-open). Flood's glosses for the Maps tab exist only per map layer (topographic, permeability, the map titles) and are not shown for the tab itself. Wildfire: the Graph tab on a2p4 (right-panel-tab; see T-wf-graph-tab). Evolution Readiness: every control its 21 tours ring (add-seeds, add-seeds-1, add-seeds-x, add-grass, add-grass-a, add-rabbits, add-foxes, remove-foxes, remove-hawks, remove-button, build-button, make-graph, info, carry, mountains1, chart-visibility, up, hunger-slider, water-level-select, rain-ok, play): its twelve approved glosses are science words in text (inherited trait, variation ...), none of them a control, and its control-gloss table is empty. The Lab: template-pulldown, rain-slider, start-pause (the Lab face has no glosses, your OL11).",
+          "recommend": "commission",
+          "choices": [
+            {
+              "id": "commission",
+              "label": "commission: draft control glosses for these for your review"
+            },
+            {
+              "id": "some",
+              "label": "some: say which"
+            },
+            {
+              "id": "leave",
+              "label": "leave: no gloss on these stops"
+            }
+          ]
+        },
+        {
+          "id": "T-wf-graph-tab",
+          "text": "Wildfire a2p4: the tour rings the Graph TAB (right-panel-tab), but wildfire's approved graph gloss W4-W-graph is attached to the graph PANEL (right-panel), so the ring shows no gloss. Show W4-W-graph at the tab's ring?",
+          "context": "As built, a control's tour gloss is only a gloss attached to that very control (a checkable rule, no guessing). Attaching W4-W-graph to the tab would be a one-line change to the wildfire gloss table (docs/pedagogy/store/authored/glosses-wildfire.json) or to the tour gloss rule.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes: show W4-W-graph when the tour rings the Graph tab"
+            },
+            {
+              "id": "no",
+              "label": "no: leave the tab with no gloss"
+            }
+          ]
+        },
+        {
+          "id": "T-end-on-play",
+          "text": "Every page tour now ENDS on Play/Start, highlighted, with Hazbot pointing at it: flood's five page tours (a1p7, a2p6, a4p5, a5p5 and the open page) gain a closing Start stop; every Evolution Readiness tour (21) and both Lab tours have their existing Play stop moved from before the \"place to watch\" to the end. OK for all, or only some?",
+          "context": "Flood's Start stop is the five steps the page tours use where no approved step exists (look, point, ring, wait 3 s, clear); flood's approved affordance tours have no Start step. Evolution Readiness and the Lab: their approved tours went controls, Play, then the field (or the Lab's banks and river, a3p2's droplet button, farm and pavement); now the controls, the place to watch, then Play. Only the order changed; no stop was added or dropped there. The simulations' own scripts are unchanged (script=tour-<page> plays them as before); the change is on the page with tour=1. The open page's tour (question field, Maps tab, notebook, Lab tabs) is the least plainly a 'controls of a model to run' tour.",
+          "recommend": "all",
+          "choices": [
+            {
+              "id": "all",
+              "label": "all: every flood, Evolution Readiness and Lab page tour ends on Play (as built)"
+            },
+            {
+              "id": "not-open",
+              "label": "not-open: all but flood's open-page tour"
+            },
+            {
+              "id": "flood-only",
+              "label": "flood-only: only flood's tours; Evolution Readiness and the Lab keep Play before the place to watch"
+            },
+            {
+              "id": "a1p7-only",
+              "label": "a1p7-only: only flood a1p7"
+            }
+          ]
+        },
+        {
+          "id": "T-a1p7-start-caption",
+          "text": "Flood a1p7: the new Start stop carries your approved caption W-FR-a1p7-aff-1 (\"To find out, start the storm and watch the map as the water spreads.\"), which plan 020 FR2 listed as approved but not shown because no tour step rang Start. OK?",
+          "context": "No new words: the row was approved in plan 020 and placed in the caption table for Start (curricula/geo-flood-678/context.ts tourCaptions.a1p7). The other flood tours' Start stops have no approved caption and show none (W-FR-a2p6-aff-1 is about Starting Water Level, not Start).",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes: show it on a1p7's Start stop (as built)"
+            },
+            {
+              "id": "no",
+              "label": "no: no caption on the Start stop"
+            }
+          ]
+        },
+        {
+          "id": "T-wildfire-play",
+          "text": "Wildfire's three page tours were NOT made to end on Start. Leave them?",
+          "context": "Wildfire's Start is disabled until a spark is placed, which is why its a2p3 tour already ends by looking at Start without ringing it (recorded 2026-12-02: a ring on Start would draw the eye to a button that does nothing yet). a2p4 ends on the Graph tab, a2p5 on the Spark. To end them on Start would ring a disabled button; ending on the Spark (the step that enables Start) is the alternative.",
+          "recommend": "leave",
+          "choices": [
+            {
+              "id": "leave",
+              "label": "leave: as they are (as built)"
+            },
+            {
+              "id": "ring-start",
+              "label": "ring-start: end each on Start, ringed, though it is disabled until a spark is placed"
+            },
+            {
+              "id": "spark-last",
+              "label": "spark-last: end each on the Spark"
+            }
+          ]
+        },
+        {
+          "id": "T-play-ring-after",
+          "text": "At the end of a tour the Play ring goes, with Hazbot going home, after its 2-3 s stop like every other stop. Should the Play ring instead STAY on after the tour, until the student presses Play?",
+          "context": "As built, \"ends with Play highlighted\" is read as: the last stop is Play, ringed, glossed where a gloss exists, Hazbot pointing at it; then the tour ends (ring cleared, Hazbot home). A ring that stays would need a rule for what ends it (the press, a page change, another ring).",
+          "recommend": "clear",
+          "choices": [
+            {
+              "id": "clear",
+              "label": "clear: the ring goes when the tour ends (as built)"
+            },
+            {
+              "id": "stay",
+              "label": "stay: the Play ring stays until Play is pressed"
+            }
+          ]
+        },
+        {
+          "id": "T-point-first",
+          "text": "At each stop Hazbot floats to the control and points, THEN the ring comes on and the gloss (and any caption) is placed beside him, clear of his body, his pointing hand, the control and its ring. OK?",
+          "context": "He stands where the page's standing rules already put him for that control (his hand just short of it: flood's and wildfire's spot above the bottom bar, Evolution Readiness's and the Lab's beside the control). The first smoke run tried the ring and gloss first with Hazbot then standing clear of them; on flood and wildfire the gloss took his spot above the bar, he was lifted above it and his point no longer aimed at the control (docs/completion/031-T-shots/run1-flood-a1p7-stop.png). Region stops (the field, zones, banks) are pointed at from where he stands; a stop he cannot reach is pointed at from home.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes: point first, then ring and gloss beside him (as built)"
+            },
+            {
+              "id": "ring-first",
+              "label": "ring-first: ring and gloss first, then he stands clear of them (seen in run 1: he can end up far from the control)"
+            }
+          ]
+        },
+        {
+          "id": "T-neighbour-controls",
+          "text": "The Lab a2p5's Start stop: Hazbot points at Start with his body over the reset button just left of it (the ring and Start are clear). Keep him off neighbouring controls too?",
+          "context": "Picture docs/completion/031-T-shots/lab-a2p5-play.png. As built he keeps clear of the ringed control, its ring, its gloss and its caption only (your words: \"leave enough margin that the glosses will show\"); his spot beside a control is the Lab's existing rule. Keeping every control clear would move him further from the control he points at on crowded toolbars.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes: keep him off every control during a tour"
+            },
+            {
+              "id": "leave",
+              "label": "leave: as built"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

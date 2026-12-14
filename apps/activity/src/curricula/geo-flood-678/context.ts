@@ -156,7 +156,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
 //  - tourCaptions (G-2 B, the owner's change): each affordance line at the step of the page's tour that rings its
 //    control. Only the four pages with a tour (a1p7, a2p6, a4p5, a5p5) can have one, and only lines whose control a step
 //    rings. Approved but NOT shown, for want of such a step (listed in docs/completion/020-FR2.md): W-FR-a1p7-aff-1 (no
-//    step rings Start), W-FR-a2p6-aff-1 (Starting Water Level is not new on a2p6), W-FR-a4p5-aff-2 (the a4p5 tour rings
+//    step rings Start; shown since plan 031 unit T, below), W-FR-a2p6-aff-1 (Starting Water Level is not new on a2p6), W-FR-a4p5-aff-2 (the a4p5 tour rings
 //    only Levees), and every affordance line of a2p1, a3p4 and a5p2 (no tour) but a3p4's invitation line, which is on
 //    the card.
 //  - Plan 024, round 4, FR-a4p7 (unit AP4; the owner, 2026-12-09, verbatim: "FR-a4p7: CHANGED to \"Put it on the Levees
@@ -175,9 +175,14 @@ export const FLOOD_FRAMING: ContextFraming = {
     a5p5: ["W-FR-a5p4-frame", "W-FR-a5p4-aff-1", "W-FR-a5p5-frame"],
   },
   tourCaptions: {
+    // Plan 031, unit T (T2; docs/completion/031-T.md): the a1p7 tour now ends on Start (features/tour-stops.ts
+    // `endOnPlay`, tour=1 only), so W-FR-a1p7-aff-1 ("To find out, start the storm and watch the map as the water
+    // spreads."), approved and until now "not shown: no tour step rings Start" (docs/completion/020-FR2.md), is shown on
+    // that step. Listed for the owner (031-T-rows.json, T-a1p7-start-caption). Was: maps-tab and time-slider only.
     a1p7: [
       { anchor: "maps-tab", row: "W-FR-a1p7-aff-3" },
       { anchor: "time-slider", row: "W-FR-a1p7-aff-2" },
+      { anchor: "start-stop-button", row: "W-FR-a1p7-aff-1" },
     ],
     a2p6: [{ anchor: "gauge-1-tab", row: "W-FR-a2p6-aff-2" }],
     // Plan 024, round 4, FR-a4p7 (unit AP4; was [W-FR-a4p5-aff-1 alone]): a4p7's line second, on the same Levees step.

@@ -56,6 +56,9 @@ export interface FloodLayout extends SimLayout {
   // whole set-up (sibling, table, sign) is kept left of the frame's middle, where flood's side panel (the graph) begins
   // (the panel is a fixed right half, FLOOD section 5). A constant: the owner may change it (CM-Q4).
   readonly familyTable: { readonly centre: number; readonly right: number };
+  // Plan 031, unit T (T2; features/tour-stops.ts `endOnPlay`): the Play/Start control a page tour ends on (tour=1 only;
+  // the simulation's scripts are unchanged).
+  readonly playControl: string;
 }
 
 export const floodLayout: FloodLayout = {
@@ -65,6 +68,7 @@ export const floodLayout: FloodLayout = {
   reachControls: true,
   standAboveBar: true,
   familyTable: { centre: 0.25, right: 0.5 },
+  playControl: "start-stop-button",
 };
 
 export interface FloodSurface {

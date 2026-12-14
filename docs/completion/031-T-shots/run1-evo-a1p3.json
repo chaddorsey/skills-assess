@@ -1,0 +1,228 @@
+{
+ "url": "/?sim=evolution-readiness&page=a1p3&tour=1",
+ "evo-a1p3-stop": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 375.9378256970838,
+    "y": 675.0157556887236
+   },
+   "head": {
+    "x": 378.82220277781295,
+    "y": 610.972246469574
+   },
+   "handL": {
+    "x": 438.90164974287825,
+    "y": 608.2047260251057
+   },
+   "handR": {
+    "x": 349.38799625349975,
+    "y": 651.8794270185983
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 560,
+    "y": 581,
+    "width": 60,
+    "height": 58
+   }
+  ],
+  "gloss": [],
+  "caption": [
+   {
+    "x": 460,
+    "y": 510,
+    "width": 260,
+    "height": 67,
+    "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes."
+   }
+  ],
+  "glossLog": [
+   {
+    "anchor": "add-seeds",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p3": "moved",
+   "tour-a1p4": "moved",
+   "tour-a2p2": "moved",
+   "tour-a2p7": "moved",
+   "tour-a3p2": "moved",
+   "tour-a3p5": "moved",
+   "tour-a4p2": "moved",
+   "tour-a4p3": "moved",
+   "tour-a5p2": "moved",
+   "tour-a5p4": "moved",
+   "tour-a6p2": "moved",
+   "tour-a6p4": "moved",
+   "tour-a7p3": "moved",
+   "tour-a7p5": "moved",
+   "tour-a8p4": "moved",
+   "tour-a8p6": "moved",
+   "tour-a9p4": "moved",
+   "tour-a9p5": "moved",
+   "tour-a10p5": "moved",
+   "tour-a10p8": "moved",
+   "tour-a10p9": "moved"
+  }
+ },
+ "evo-a1p3-play": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 317.4844264185183,
+    "y": 677.6714971758306
+   },
+   "head": {
+    "x": 320.3678280921405,
+    "y": 613.3106319039632
+   },
+   "handL": {
+    "x": 380.4476804923279,
+    "y": 610.5431351925606
+   },
+   "handR": {
+    "x": 290.9147684137934,
+    "y": 654.2178058624463
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [
+   {
+    "x": 503,
+    "y": 580,
+    "width": 61,
+    "height": 59
+   }
+  ],
+  "gloss": [],
+  "caption": [
+   {
+    "x": 404,
+    "y": 527,
+    "width": 260,
+    "height": 49,
+    "text": "Click the Play button to start growing the plants."
+   }
+  ],
+  "glossLog": [
+   {
+    "anchor": "add-seeds",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "play",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p3": "moved",
+   "tour-a1p4": "moved",
+   "tour-a2p2": "moved",
+   "tour-a2p7": "moved",
+   "tour-a3p2": "moved",
+   "tour-a3p5": "moved",
+   "tour-a4p2": "moved",
+   "tour-a4p3": "moved",
+   "tour-a5p2": "moved",
+   "tour-a5p4": "moved",
+   "tour-a6p2": "moved",
+   "tour-a6p4": "moved",
+   "tour-a7p3": "moved",
+   "tour-a7p5": "moved",
+   "tour-a8p4": "moved",
+   "tour-a8p6": "moved",
+   "tour-a9p4": "moved",
+   "tour-a9p5": "moved",
+   "tour-a10p5": "moved",
+   "tour-a10p8": "moved",
+   "tour-a10p9": "moved"
+  }
+ },
+ "home": {
+  "hazbot": {
+   "ready": true,
+   "foot": {
+    "x": 84,
+    "y": 790
+   },
+   "head": {
+    "x": 83.99999991497322,
+    "y": 723.8506270169507
+   },
+   "handL": {
+    "x": 123.98983421952394,
+    "y": 767.3656395803279
+   },
+   "handR": {
+    "x": 44.010169312722965,
+    "y": 767.3656416053725
+   },
+   "degraded": false,
+   "reason": null
+  },
+  "rings": [],
+  "gloss": [],
+  "caption": [],
+  "glossLog": [
+   {
+    "anchor": "add-seeds",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   },
+   {
+    "anchor": "play",
+    "shown": false,
+    "why": "no approved gloss for this control"
+   }
+  ],
+  "endOnPlay": {
+   "tour-a1p3": "moved",
+   "tour-a1p4": "moved",
+   "tour-a2p2": "moved",
+   "tour-a2p7": "moved",
+   "tour-a3p2": "moved",
+   "tour-a3p5": "moved",
+   "tour-a4p2": "moved",
+   "tour-a4p3": "moved",
+   "tour-a5p2": "moved",
+   "tour-a5p4": "moved",
+   "tour-a6p2": "moved",
+   "tour-a6p4": "moved",
+   "tour-a7p3": "moved",
+   "tour-a7p5": "moved",
+   "tour-a8p4": "moved",
+   "tour-a8p6": "moved",
+   "tour-a9p4": "moved",
+   "tour-a9p5": "moved",
+   "tour-a10p5": "moved",
+   "tour-a10p8": "moved",
+   "tour-a10p9": "moved"
+  }
+ },
+ "rejected": [],
+ "dispatched": [
+  "lookAt add-seeds",
+  "pulse add-seeds",
+  "moveTo add-seeds",
+  "pointAt add-seeds",
+  "clearPulse \"\"",
+  "lookAt {\"name\":\"field\",\"index\":0}",
+  "pointAt {\"name\":\"field\",\"index\":0}",
+  "clearPulse \"\"",
+  "lookAt play",
+  "pulse play",
+  "moveTo play",
+  "pointAt play",
+  "clearPulse \"\"",
+  "goHome \"\""
+ ]
+}

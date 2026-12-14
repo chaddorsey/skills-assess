@@ -95,6 +95,14 @@ export interface TourCaptions {
 }
 const DONE: DispatchHandleLike = { accepted: Promise.resolve(), completed: Promise.resolve() };
 
+// Plan 031, unit T (T1, T3; docs/completion/031-T.md): what the tour tells the page about its rings. `ring` when the tour
+// rings an anchor (`pulse`), after the pulse is dispatched (the page shows the control's gloss, features/tour-glosses.ts);
+// `unring` at the tour's `clearPulse` and when the tour ends, however it ends. Absent: nothing is told, as before.
+export interface TourRings {
+  ring(anchor: string): void;
+  unring(why: string): void;
+}
+
 export type TourEnd = "finished" | "stopped" | "left" | "failed";
 export interface TourVisit {
   readonly page: string;
@@ -138,6 +146,8 @@ export interface TourOptions {
   readonly defer?: (fn: () => void) => void;
   // Plan 020, unit FR2: the page's tour captions (tour-captions.ts). Absent: no caption is admitted.
   readonly captions?: TourCaptions;
+  // Plan 031, unit T: the page's tour rings (TourRings). Absent: nothing is told.
+  readonly rings?: TourRings;
 }
 
 export interface Tour {
@@ -178,6 +188,8 @@ export function createTour(o: TourOptions): Tour {
     state = "idle";
     // Plan 020, unit FR2: a caption ends with its tour, however it ends.
     o.captions?.clear(`the tour ${how}`);
+    // Plan 031, unit T: and so does a ring's gloss.
+    o.rings?.unring(`the tour ${how}`);
     patch(c.index, { end: how, stoppedBy: by, endSeq: visits[c.index]!.startSeq === null ? null : lastSeq() });
     if (notify) o.onIdle?.();
   };
@@ -205,14 +217,36 @@ export function createTour(o: TourOptions): Tour {
         patch(index, { startSeq: lastSeq() });
         state = "playing";
         // Plan 020, unit FR2: a caption is drawn here, never dispatched (no record entry); every other action as before.
+        // Plan 031, unit T: a `pulse` and a `clearPulse` are told to the page's rings (after the pulse is dispatched); a
+        // `moveTo` that Hazbot could not make (refused: its target is not on screen) sends him home, so a stop he cannot
+        // be placed for is pointed at from home (T3's fall-back) and the tour goes on.
         const captions = o.captions;
-        const dispatch = captions
-          ? (request: ScriptRequest): DispatchHandleLike => {
-              if (request.action.type !== "caption") return o.dispatch(request);
-              if (current?.token === mine) captions.show(request.action.anchor, request.action.row);
-              return DONE;
-            }
-          : o.dispatch;
+        const rings = o.rings;
+        const dispatch =
+          captions || rings
+            ? (request: ScriptRequest): DispatchHandleLike => {
+                const a = request.action;
+                if (a.type === "caption" && captions) {
+                  if (current?.token === mine) captions.show(a.anchor, a.row);
+                  return DONE;
+                }
+                const handle = o.dispatch(request);
+                if (rings && current?.token === mine) {
+                  if (a.type === "pulse") rings.ring(a.anchor);
+                  else if (a.type === "clearPulse") rings.unring("the tour cleared its ring");
+                  else if (a.type === "moveTo") return withHomeFallback(handle, request.owner);
+                }
+                return handle;
+              }
+            : o.dispatch;
+        const withHomeFallback = (handle: DispatchHandleLike, owner: string): DispatchHandleLike => ({
+          accepted: handle.accepted,
+          completed: Promise.resolve(handle.completed).then(async (r) => {
+            const ok = (r as { readonly ok?: unknown } | null | undefined)?.ok;
+            if (ok === false && current?.token === mine) await o.dispatch({ source: "script", action: { type: "goHome" }, owner }).completed;
+            return r;
+          }),
+        });
         const run = runScript(parsed.script, { dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner, ...(o.timers ? { timers: o.timers } : {}) });
         current.run = run;
         void run.done.then((r) => {

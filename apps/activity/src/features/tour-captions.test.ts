@@ -11,6 +11,12 @@ import { parseScript } from "../sources/script/language";
 import type { ScriptRequest } from "../sources/script/runner";
 import { approvedCaptions, captionPlacement, captionedTours, withCaptions } from "./tour-captions";
 import { createTour, wordlessOnly, type TourCaptions } from "./tour";
+import { shapeTours } from "./tour-stops";
+import { floodLayout } from "../sims/flooding-model/layout";
+
+// Plan 031, unit T (T2): the page tours as tour=1 plays them (features/tour-mount.ts): shaped first (they end on Start,
+// and Hazbot moves to each control he points at; features/tour-stops.ts), then captioned.
+const SHAPED_PAGE_TOURS = shapeTours(FLOOD_PAGE_TOURS, floodLayout.playControl).scripts;
 
 const text = (id: string): string => FLOOD_FRAMING_WORDS.find((r) => r.id === id)!.text!;
 
@@ -20,13 +26,15 @@ describe("the caption table (G-2 B)", () => {
     expect(Object.keys(FLOOD_PAGE_TOURS)).toEqual(["tour-a1p7", "tour-a2p6", "tour-a4p5", "tour-a5p5"]);
     const placed: Record<string, readonly string[]> = {};
     for (const [page, caps] of Object.entries(FLOOD_FRAMING.tourCaptions)) {
-      const p = captionPlacement(FLOOD_PAGE_TOURS[`tour-${page}`]!, caps);
+      // Plan 031, unit T (named edit; was FLOOD_PAGE_TOURS): the shaped tour, which rings Start last.
+      const p = captionPlacement(SHAPED_PAGE_TOURS[`tour-${page}`]!, caps);
       expect(p.notRung, page).toEqual([]);
       placed[page] = p.placed;
       for (const c of caps) expect(FLOOD_FRAMING_WORDS.find((r) => r.id === c.row)!.status, c.row).toBe("approved");
     }
     expect(placed).toEqual({
-      a1p7: ["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2"],
+      // Plan 031, unit T (named edit; was without W-FR-a1p7-aff-1): the Start line on the tour's new last stop.
+      a1p7: ["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2", "W-FR-a1p7-aff-1"],
       a2p6: ["W-FR-a2p6-aff-2"],
       // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was ["W-FR-a4p5-aff-1"]): a4p7's line second on the Levees step.
       a4p5: ["W-FR-a4p5-aff-1", "W-FR-a4p7-aff-1"],
@@ -40,7 +48,8 @@ describe("the caption table (G-2 B)", () => {
     const notShown = FLOOD_FRAMING_WORDS.filter((r) => r.status === "approved" && /-aff-\d$/.test(r.id) && !r.id.startsWith("W-FR-open-") && !inTable.has(r.id) && !onCards.has(r.id)).map((r) => r.id);
     // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was with "W-FR-a4p7-aff-1" after "W-FR-a4p5-aff-2"): it is now a
     // caption on a4p5's Levees step. FR-unshown (round 4: "leave"): the rest stay unshown.
-    expect(notShown).toEqual(["W-FR-a1p7-aff-1", "W-FR-a2p1-aff-1", "W-FR-a2p1-aff-2", "W-FR-a2p6-aff-1", "W-FR-a3p4-aff-3", "W-FR-a4p5-aff-2", "W-FR-a5p2-aff-1"]);
+    // Plan 031, unit T (named edit; was with "W-FR-a1p7-aff-1" first): it is now the caption on a1p7's Start stop.
+    expect(notShown).toEqual(["W-FR-a2p1-aff-1", "W-FR-a2p1-aff-2", "W-FR-a2p6-aff-1", "W-FR-a3p4-aff-3", "W-FR-a4p5-aff-2", "W-FR-a5p2-aff-1"]);
     // Pages without a tour get no caption.
     for (const page of ["a2p1", "a3p4", "a5p2", "open"]) expect(FLOOD_FRAMING.tourCaptions[page], page).toBeUndefined();
   });
@@ -66,7 +75,11 @@ describe("the tour text with captions (tour=1 only)", () => {
     expect(scripts["tour-a1p7"]).toContain("pulse time-slider\ncaption activity time-slider W-FR-a1p7-aff-2\n");
     expect(scripts["tour-a2p6"]!.match(/caption/g)).toHaveLength(1);
     expect(scripts["tour-open"]).toBe(floodScripts["tour-open"]);
-    expect([...rows("a1p7")]).toEqual(["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2"]);
+    // Plan 031, unit T (named edit; was without W-FR-a1p7-aff-1): the table's third a1p7 row. On the simulation's own
+    // (unshaped) tour no step rings Start, so its line is not placed there; on the shaped tour it is (below).
+    expect([...rows("a1p7")]).toEqual(["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2", "W-FR-a1p7-aff-1"]);
+    expect(scripts["tour-a1p7"]).not.toContain("W-FR-a1p7-aff-1");
+    expect(captionedTours(SHAPED_PAGE_TOURS, FLOOD_CONTEXT).scripts["tour-a1p7"]).toContain("pulse start-stop-button\ncaption activity start-stop-button W-FR-a1p7-aff-1\n");
     expect([...rows("a2p1")]).toEqual([]);
     // Each parses with flood's vocabulary and passes the tour's check with its page's rows only.
     for (const page of ["a1p7", "a2p6", "a4p5", "a5p5"]) {
