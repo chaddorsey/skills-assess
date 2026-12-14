@@ -55,7 +55,9 @@ export const INTRO_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
 //  - page:words: the words box, the claim composer (features/words-box.ts, `flood-words`): the wordless point of R-author.
 export const ARC_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:test-this": { by: "css", selector: '[data-testid="statement-test"]' },
-  "page:words": { by: "css", selector: '[data-testid="flood-words"]' },
+  // Plan 030 WA (the owner's round-10 R10-wf-arc = here): wildfire's words box too (features/wildfire-claims.ts, the same
+  // words-box component with the name "wildfire-words"; one box per page, so the list finds the page's). Was flood's only.
+  "page:words": { by: "css", selector: '[data-testid="flood-words"], [data-testid="wildfire-words"]' },
 };
 
 // The vocabulary with the page anchors added; refused when an id is already one of its anchors.

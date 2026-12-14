@@ -49,6 +49,9 @@ import { testFromIdsOf } from "../evidence/claims";
 import { createIntroPresenter, INTRO_POINT_HOLD_MS, introPortOf, introEligibleRows, introFaded, introOn, introRowsOn, introRowsOnFor, introSignsUp, introTriadAnswered } from "./intro-sequence";
 // Plan 030 WP: the intro sequence on a page whose causal engine chooses the moves (wildfire), only with intro=1.
 import { createEngineIntroSource, type EngineIntroSource } from "../engine/external/engine-intro";
+// Plan 030 WA: the arc on the engine's page (wildfire).
+import { createEngineArcSource, type EngineArcSource } from "../engine/external/engine-arc";
+import { createArcRaiser } from "../engine/external/arc-situations";
 import { currentPage } from "./statement";
 import { draftsOn } from "./scaffold-words";
 import { deriveRunCores } from "../evidence/runs";
@@ -289,6 +292,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   // Plan 030 WP: the page's intro sequence (mountEngineIntro below), only with intro=1; bound after the engine exists.
   // While one of its points is held the engine is busy; while it holds the statement row the row poses nothing.
   let intro: EngineIntro | null = null;
+  // Plan 030 WA: the page's arc (mountEngineArc below), only with intro on; bound after the engine exists. While one of
+  // its points is held the engine is busy; while an adapt point is pending or held the statement row poses nothing.
+  let arc: EngineArcSource | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
   });
@@ -330,9 +336,11 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     ...(cardsOn(pageSearch()) ? { claimReading: "cards" as const } : {}),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     // Plan 030 WP: and, with intro=1 only, an intro point held (mountEngineIntro); without it `intro` is null, as before.
-    busy: () => paused.open() || busy?.() === true || intro?.source.holding() === true,
+    // Plan 030 WA: and, with intro on only, an arc point held (mountEngineArc); without it `arc` is null, as before.
+    busy: () => paused.open() || busy?.() === true || intro?.source.holding() === true || arc?.holding() === true,
     // Plan 030 WP: with intro=1 only, the intro sequence's hold on the statement row (mountEngineIntro).
-    ...(introOn(pageSearch()) ? { statementHold: () => intro?.statementHold() ?? null } : {}),
+    // Plan 030 WA: then the arc's (an adapt point pending or held on the page: EA-adapt-card-hold = wait).
+    ...(introOn(pageSearch()) ? { statementHold: () => intro?.statementHold() ?? arc?.statementHold(currentPage(actions.record.entries())) ?? null } : {}),
   });
   // When the viewer closes, the engine reads the record again (as when the
   // tour ends), on its own clock: a debounce later.
@@ -399,6 +407,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   if (situationsHere) ENGINE_SITUATION_PORTS.set(ctx.debug, { external });
   // Plan 030 WP: the intro sequence, only with intro=1 and what it needs (mountEngineIntro states its refusals).
   intro = mountEngineIntro(ctx, actions, statements, e, pageSearch(), () => paused.open() || busy?.() === true);
+  // Plan 030 WA: the arc's two points, only with intro on and what they need (mountEngineArc states its refusals).
+  arc = mountEngineArc(ctx, actions, e, pageSearch(), () => paused.open() || busy?.() === true, () => intro?.source.holding() === true);
   return engine;
 }
 
@@ -472,6 +482,9 @@ export function mountEngineIntro(
     pausedPastPeak: false,
     runOpen: runOpenNow,
     startAnchor: port.startAnchor,
+    // Plan 030 WA (WP's "seen, not decided", picture w01): each point made from home, not from wherever the engine's last
+    // episode left Hazbot (position only).
+    fromHome: true,
   });
   // How long after the engine's last episode ended an intro point waits (Hazbot settles first). NOT the engine's own quiet
   // interval (ENGINE_BUDGET.minQuietIntervalMs, 20 s): measured in the browser (attempts it030wp5 to it030wp7), the
@@ -490,15 +503,7 @@ export function mountEngineIntro(
     startAnchor: port.startAnchor,
     record: actions.record,
     lifecycle,
-    engineIdle: () => {
-      if (pageBusy()) return { why: "the page is busy (a tour, the opening or the replay viewer)" };
-      const ls = engine.ladder();
-      if (ls.open !== null) return { why: "an engine episode is open" };
-      if (engine.status().openQuestion !== null) return { why: "the engine's question card is open" };
-      const ended = ls.budget.lastEndedAt;
-      if (ended !== null && ended + quietMs > Date.now()) return { why: "the engine's last episode has just ended (settling)", until: ended + quietMs };
-      return null;
-    },
+    engineIdle: engineIdleOf(engine, pageBusy, quietMs),
     runOpen: runOpenNow,
     present: (row, key, point) => {
       const ok = presenter.present(row, key, point);
@@ -542,6 +547,106 @@ export function mountEngineIntro(
     hold: () => statementHold(),
   };
   return { source, statementHold };
+}
+
+// Plan 030 WP, shared since WA: whether the causal engine is idle now for a point of the page (the intro's, the arc's),
+// or why not and, when known, until when (INTRO_ENGINE_SETTLE_MS after its last episode ended; the owner's round-10
+// WP-engine-turns = as-built).
+function engineIdleOf(engine: Pick<Engine, "ladder" | "status">, pageBusy: () => boolean, quietMs: number): () => { readonly why: string; readonly until?: number } | null {
+  return () => {
+    if (pageBusy()) return { why: "the page is busy (a tour, the opening or the replay viewer)" };
+    const ls = engine.ladder();
+    if (ls.open !== null) return { why: "an engine episode is open" };
+    if (engine.status().openQuestion !== null) return { why: "the engine's question card is open" };
+    const ended = ls.budget.lastEndedAt;
+    if (ended !== null && ended + quietMs > Date.now()) return { why: "the engine's last episode has just ended (settling)", until: ended + quietMs };
+    return null;
+  };
+}
+
+// ---- Plan 030 WA: the arc's two points on a page whose causal engine chooses the moves (wildfire) ----
+//
+// docs/completion/030-WA.md; the owner's round-10 answer R10-wf-arc = here (docs/pedagogy/review/answers-2026-12-14-intro-
+// round-10/responses.json), with the owner's arc answers (plan 030, "Owner's answers on the arc": C-stages yes, C-adapt
+// test-this, C-point yes, C-author-trigger both, C-wildfire one-each: intro a2p3, adapt a2p4, write a2p5; "Owner's answers
+// on Part C's seven choices": C-early-stage1 pages-3-4, C-unprompted and C-author-held as-built; round 6: EA-adapt-moment
+// = run-end, EA-adapt-card-hold = wait, EA-author-cantell = keep). The SAME raiser as the rows path
+// (engine/external/arc-situations.ts createArcRaiser, scheduled by engine/external/engine-arc.ts), the SAME presenter and
+// refusals (mountArcPresenter: features/arc.ts, the point at "Test this" only on the named statement's card, held behind
+// "Why?"), the curriculum's stages (wildfire-830 `arcStages` { introPages 1, adaptUntilPage 2 }) and the simulation's arc
+// reader (sims/intro-ports.ts `arcReader`: sims/wildfire-model/facts/arc-reader.ts). R-adapt at the CLOSE of the run that
+// shows again a statement answered before it (EA-adapt-moment = run-end, as Evolution Readiness and the Lab): wildfire's
+// engine never poses a statement twice (engine/policy/causal.ts: "it has been posed before in this record"), so flood's
+// second-answer moment (C-adapt-when) cannot come on its page; row WA-adapt-moment asks the owner to confirm. No word.
+// It needs: intro on; an arc reader; the simulation's run lifecycle; a page list (mountArcPresenter). Otherwise the
+// reason is on `__hazbot.arcRefused` and nothing of it exists. Debug: __hazbot.arc = { stages, carried(), decisions(),
+// pending(), hold() }.
+export function mountEngineArc(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  engine: Pick<Engine, "ladder" | "status" | "evaluate">,
+  search: string,
+  pageBusy: () => boolean,
+  otherHolding: () => boolean,
+  o: { readonly quietMs?: number; readonly pollMs?: number } = {},
+): EngineArcSource | null {
+  if (!introOn(search)) return null;
+  const adapter = resolveSim(ctx.sim);
+  const reader = introPortOf(adapter)?.arcReader;
+  if (reader === undefined) {
+    ctx.debug.arcRefused = `the arc (intro=1) is refused: the simulation "${adapter?.key ?? "(none)"}" has no arc reader (sims/intro-ports.ts)`;
+    return null;
+  }
+  if (adapter?.runLifecycle === undefined) {
+    ctx.debug.arcRefused = "the arc (intro=1) is refused: this simulation has no run lifecycle";
+    return null;
+  }
+  const lifecycle = adapter.runLifecycle;
+  const runOpenNow = (entries: readonly EvidenceEntry[]): boolean => {
+    const t = lifecycle.create();
+    for (const e of entries) if (e.kind === "student-event" && (e as { frame?: unknown }).frame === undefined) t.observe(e.name, e.data, e.seq);
+    return t.openSeq !== null;
+  };
+  const arcP = mountArcPresenter(ctx, actions, search, null, { fromHome: true, runOpen: () => runOpenNow(actions.record.entries()) });
+  if (arcP === null) return null;
+  const evaluateLater = (ms: number) => window.setTimeout(() => engine.evaluate(), ms);
+  const source = createEngineArcSource({
+    raiser: createArcRaiser({ ...arcP.situations, reader }),
+    record: actions.record,
+    lifecycle,
+    engineIdle: engineIdleOf(engine, pageBusy, o.quietMs ?? INTRO_ENGINE_SETTLE_MS),
+    otherHolding,
+    runOpen: runOpenNow,
+    present: (row, key, anchor, statement) => {
+      const ok = arcP.present(row, key, anchor, statement);
+      // The engine was busy while the point was held; it evaluates again after (its own moves are not starved).
+      if (ok) evaluateLater(ARC_POINT_HOLD_MS + 50);
+      return ok;
+    },
+    holdMs: ARC_POINT_HOLD_MS,
+    now: Date.now,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    ...(o.pollMs !== undefined ? { pollMs: o.pollMs } : {}),
+  });
+  // When the statement row's hold ends, the engine reads the record again.
+  let wasHeld = false;
+  const recheck = () => {
+    const held = source.statementHold(currentPage(actions.record.entries())) !== null;
+    if (wasHeld && !held) evaluateLater(0);
+    wasHeld = held;
+  };
+  actions.record.subscribe(recheck);
+  const arcDebug = ctx.debug.arc as Record<string, unknown> | undefined;
+  ctx.debug.arc = {
+    ...(arcDebug ?? {}),
+    decisions: () => source.decisions(),
+    pending: () => source.pending(),
+    hold: () => source.statementHold(currentPage(actions.record.entries())),
+  };
+  return source;
 }
 
 // ---- Plan 019, unit F4: the situations table on a simulation whose engine poses its statements (wildfire) ----
@@ -1179,6 +1284,9 @@ function mountArcPresenter(
   actions: Pick<Actions, "dispatcher" | "record">,
   search: string,
   openView: OpenView | null,
+  // Plan 030 WA (the engine's page): the presenter's `fromHome` and the run-open reader (the facts member's otherwise;
+  // a simulation with an engine has none). Absent: exactly as before.
+  po: { readonly fromHome?: boolean; readonly runOpen?: () => boolean } = {},
 ): FloodArcPresenter | null {
   if (!introOn(search)) return null;
   const refuse = (reason: string): null => {
@@ -1192,7 +1300,7 @@ function mountArcPresenter(
   const stages = arcStagesOf(curriculum);
   // Plan 030 EP (R4-adapt-why = retry): a point held behind "Why?" is dropped if a run is open when "Why?" closes.
   const facts = engineFreeFacts(resolveSim(ctx.sim)).facts;
-  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never), runOpen: () => facts?.runOpen(actions.record.entries()) ?? false });
+  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never), runOpen: po.runOpen ?? (() => facts?.runOpen(actions.record.entries()) ?? false), ...(po.fromHome === true ? { fromHome: true } : {}) });
   ctx.debug.arc = { stages, carried: () => presenter.carried() };
   return { situations: { pageOrder, stages, testFromIds: testFromIdsOf(curriculum.statements) }, present: (row, key, anchor, statement) => presenter.present(row, key, anchor, statement) };
 }
