@@ -385,6 +385,145 @@
      ]
     }
    ]
+  },
+  {
+   "id": "031-N-I3",
+   "title": "Plan 031 unit N, iteration 3: your second-look feedback applied (the intro-claim bug, the answered card's Attach a run, the check badge, pencils, run titles, the run-sorting opener, the flow's anchors)",
+   "what": "Built on ux031-notebook after merging ux031 (docs/completion/031-N.md, \"Iteration 3\"). Your new words \"Add a sub-question\", \"Attach to subquestion\", \"Attach a run\", \"Cancel\" and \"Attach\" are used as given. NOTHING here is approved.",
+   "rows": [
+    {
+     "id": "N3-capitals",
+     "text": "You wrote \"Test this Claim\", \"Attach a Run\" and \"Post this Claim\" with capitals. As built the buttons keep the already-approved \"Test this claim\" and \"Post My Claim\", and the new link reads \"Attach a run\". Keep these, or change the capitals or words?",
+     "context": "The plan's note on capitalisation (iteration 3).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: \"Test this claim\", \"Attach a run\", \"Post My Claim\""
+      },
+      {
+       "id": "capitals",
+       "label": "\"Test this Claim\", \"Attach a Run\", \"Post this Claim\""
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    },
+    {
+     "id": "N3-no-saved-run",
+     "text": "\"Attach a run\" when no run is saved yet: as built the link still shows; its view says \"Nothing saved yet.\" (the shelf's approved words) with Attach disabled and Cancel to go back. Or hide the link until a run is saved?",
+     "context": "Only SAVED runs can be attached (\"Attach saved runs\" is the one way since iteration 2).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: shown; the view says Nothing saved yet."
+      },
+      {
+       "id": "hide",
+       "label": "hide the link until a run is saved"
+      }
+     ]
+    },
+    {
+     "id": "N3-cite-step",
+     "text": "Agree and Disagree on a card still ask \"Which run is your evidence?\" (the card's own run picker, part of the answer itself) before \"Test this claim\" / \"Attach a run\" appear. Is that the \"full run-choosing UI on the card\" you want gone (Agree/Disagree recorded at once, the run only through \"Attach a run\"), or keep it?",
+     "context": "Removing it changes what an answer records (an Agree with no run is recorded with a reason today); not done without your word. The run the answer cites is still not copied onto the pin (row N-cited-run-carry).",
+     "recommend": "ask",
+     "choices": [
+      {
+       "id": "keep",
+       "label": "keep the answer's run picker"
+      },
+      {
+       "id": "remove",
+       "label": "Agree/Disagree record at once; runs only through Attach a run"
+      }
+     ]
+    },
+    {
+     "id": "N3-attach-stance",
+     "text": "\"Attach\" on the answered card attaches the chosen run as SUPPORTING the claim, or as going AGAINST it when you disagreed (the card shows the statement with a Disagree stamp). OK?",
+     "context": "The pin is the statement; a run you cite for your Disagree goes against the statement.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "always-supports",
+       "label": "always supporting"
+      }
+     ]
+    },
+    {
+     "id": "N3-run-title-record",
+     "text": "An edited run title is recorded as a note entry with field \"title\" (the run note's rules: one line, at most 140 characters; emptying it, or typing the generated title back, returns to the generated title). Everything that names a run shows the edited title; the generated one shows in italics after the page on the run's card. OK?",
+     "context": "One optional field added to the record (contracts NoteEntry.field); old records read as before.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    },
+    {
+     "id": "N3-sorter-opener",
+     "text": "The run-sorting screen was not lost: its opener (the round chevron at the end of the notebook's tab row, named \"Open the notebook wide\") had been pushed out of sight by the third tab. The tab row is now tighter so the chevron shows, and My Runs has a visible button reading \"Open the notebook wide\" (\"Put the notebook back at the side\" when wide), the control's own approved words. OK?",
+     "context": "The sorting and filtering tools show only while the notebook is wide (plan 020 RN1).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "other",
+       "label": "other: say how"
+      }
+     ]
+    },
+    {
+     "id": "N3-check-badge",
+     "text": "The already-in-storyboard icon: the same notebook-with-plus icon, a little larger, with a solid green badge and a white check over its lower right; its name is \"Added to storyboard\". Clear enough?",
+     "context": "Green #1e7b34 with a white check and rim: the same on a light or dark page.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    },
+    {
+     "id": "N3-anchors",
+     "text": "Anchors for the first-time flow (unit F): claim:attach-open, claim:runs-box, claim:run-choose (moves to the checked run's pulldown), claim:attach, claim:post, claim:posted-pill (the newest pill), runs:save, storyboard:open; with several pinned claims the top one's controls are found first. OK?",
+     "context": "Registered as page anchors with intro=1 (features/page-anchors.ts FLOW_PAGE_ANCHORS).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "other",
+       "label": "other"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

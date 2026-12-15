@@ -30,7 +30,9 @@ export function noteText(raw: string): string | null {
 
 export function noteProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "note") return null;
-  const extra = Object.keys(x).find((k) => !(KEYS as readonly string[]).includes(k) && !STAMPS.includes(k));
+  // Plan 031 iteration 3 (I3-N7): the optional `field`, only "title" (the item's title, not its note).
+  if ("field" in x && x.field !== "title") return 'field is "title" or absent';
+  const extra = Object.keys(x).find((k) => !(KEYS as readonly string[]).includes(k) && k !== "field" && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a note entry`;
   const missing = KEYS.find((k) => !(k in x));
   if (missing !== undefined) return `field "${missing}" is missing`;
@@ -45,14 +47,15 @@ export function noteProblem(x: unknown): string | null {
 export function noteLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "note") return null;
   if (!earlier.some((e) => e.kind === "saved" && e.item === x.item)) return `item ${String(x.item)} was never saved`;
-  const now = noteOf(earlier, x.item as string);
-  if (x.text === now) return x.text === null ? `item ${String(x.item)} has no note to remove` : "the note is unchanged";
+  const title = x.field === "title";
+  const now = title ? titleOf(earlier, x.item as string) : noteOf(earlier, x.item as string);
+  if (x.text === now) return x.text === null ? `item ${String(x.item)} has no ${title ? "title" : "note"} to remove` : `the ${title ? "title" : "note"} is unchanged`;
   return null;
 }
 
 // A checked draft rebuilt in its fixed key order (evidence.ts), so the exported bytes do not depend on the draft.
 export function orderedNote(x: NoteDraft): object {
-  return { kind: x.kind, item: x.item, text: x.text };
+  return x.field === "title" ? { kind: x.kind, item: x.item, text: x.text, field: x.field } : { kind: x.kind, item: x.item, text: x.text };
 }
 
 // ---- The fold ---------------------------------------------------------------------------------------------------
@@ -60,7 +63,15 @@ export function orderedNote(x: NoteDraft): object {
 // The item's note: the text of its latest `note` entry; null when it has none (never written, or emptied).
 export function noteOf(entries: readonly EvidenceEntry[], item: string): string | null {
   let text: string | null = null;
-  for (const e of entries) if (e.kind === "note" && e.item === item) text = e.text;
+  for (const e of entries) if (e.kind === "note" && e.item === item && e.field === undefined) text = e.text;
+  return text;
+}
+
+// Plan 031 iteration 3 (I3-N7): the title the student gave the item (its latest `field: "title"` entry), or null (none,
+// or set back to the generated title).
+export function titleOf(entries: readonly EvidenceEntry[], item: string): string | null {
+  let text: string | null = null;
+  for (const e of entries) if (e.kind === "note" && e.item === item && e.field === "title") text = e.text;
   return text;
 }
 
@@ -68,7 +79,7 @@ export function noteOf(entries: readonly EvidenceEntry[], item: string): string 
 export function notesOf(entries: readonly EvidenceEntry[]): ReadonlyMap<string, string> {
   const out = new Map<string, string>();
   for (const e of entries) {
-    if (e.kind !== "note") continue;
+    if (e.kind !== "note" || e.field !== undefined) continue;
     if (e.text === null) out.delete(e.item);
     else out.set(e.item, e.text);
   }

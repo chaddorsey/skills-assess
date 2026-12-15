@@ -156,7 +156,13 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
 
   // Move, never re-create: the same elements with their listeners and test ids.
   claimsPage.append(o.claims);
-  runsPage.append(tools, shelf);
+  // Plan 031 iteration 3 (I3-N8; the owner: "Did we lose our method for opening up the left sidebar to show the
+  // run-sorting screen? If we didn't, it's not obvious how to open it."): the opener survived (the chevron at the tab
+  // row's right end, `notebook-expand`), but with plan 031's third tab the row no longer fit the column and pushed it
+  // out of sight. The row is tightened so it shows again, and My Runs gets a visible button with the control's own
+  // approved words ("Open the notebook wide" / "Put the notebook back at the side", W-NB-expand / W-NB-collapse).
+  const openWide = make("button", { type: "button", class: "notebook-open-wide", "data-testid": "notebook-open-wide", "aria-controls": "notebook" });
+  runsPage.append(openWide, tools, shelf);
   // Plan 031 unit N (N2): My Questions holds the claim cards' questions section (features/claim-cards.ts
   // `claim-questions`: the central questions, the sub-questions and their control), moved, never re-created. A page
   // whose claim cards are not mounted has an empty My Questions.
@@ -185,6 +191,8 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     root.dataset.wide = String(on);
     tools.hidden = !on;
     const w = on ? W["W-NB-collapse"] : W["W-NB-expand"];
+    openWide.textContent = shown(w);
+    openWide.setAttribute("aria-expanded", String(on));
     expand.setAttribute("aria-expanded", String(on));
     expand.setAttribute("aria-label", shown(w));
     expand.title = shown(w);
@@ -214,6 +222,7 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     tabOf[next].focus();
   });
   expand.addEventListener("click", () => setWide(!wide));
+  openWide.addEventListener("click", () => setWide(!wide));
   // Esc puts the drawer back, unless a modal dialog (the replay viewer, the resource view) is open: Esc is its.
   doc.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape" || !wide || ev.defaultPrevented) return;
@@ -361,21 +370,22 @@ export function notebookCss(fontUrl: string): string {
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  padding: 6px 6px 0 30px;
+  padding: 6px 4px 0 22px;
   border-bottom: 1px solid rgba(52, 44, 34, 0.18);
   border-radius: 10px 10px 0 0;
   background: #f1ebdf;
 }
-/* Plan 031 unit N (N1): three tabs share the row (was two at 14px side padding and 19px type). */
+/* Plan 031 unit N (N1): three tabs share the row (was two at 14px side padding and 19px type). Plan 031 iteration 3
+   (I3-N8): tighter still (15px type, 6px sides), so the expand chevron fits at the row's end again. */
 .notebook-tab {
   margin: 0 0 -1px;
-  padding: 3px 9px 2px;
+  padding: 3px 6px 2px;
   border: 1px solid rgba(52, 44, 34, 0.18);
   border-bottom-color: transparent;
   border-radius: 8px 8px 0 0;
   background: #e8e0d1;
   color: #5a5147;
-  font: 400 17px/1.15 var(--nb-hand);
+  font: 400 15px/1.15 var(--nb-hand);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -397,7 +407,7 @@ export function notebookCss(fontUrl: string): string {
 .notebook-expand {
   align-self: center;
   margin: 0 0 4px auto;
-  width: 30px;
+  width: 26px; flex: none;
   height: 26px;
   padding: 0;
   border: 1px solid rgba(52, 44, 34, 0.3);
@@ -474,6 +484,23 @@ export function notebookCss(fontUrl: string): string {
 .notebook .thinking-box > textarea {
   background: rgba(255, 255, 255, 0.7);
   font: 400 18px/1.3 var(--nb-hand);
+}
+/* Plan 031 iteration 3 (I3-N8): My Runs' visible way into the wide notebook (the run-sorting screen). */
+.notebook-open-wide {
+  flex: none;
+  align-self: flex-start;
+  margin: 6px 8px 0 28px;
+  padding: 2px 10px;
+  border: 1px solid rgba(52, 44, 34, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  color: #2f2a24;
+  font: 400 15px/1.3 var(--nb-hand);
+  cursor: pointer;
+}
+.notebook-open-wide:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 1px;
 }
 /* Plan 031 unit N (N2): the My Questions page: the claim cards' questions section, on the paper as the claims are. */
 .notebook-page > .claim-questions {

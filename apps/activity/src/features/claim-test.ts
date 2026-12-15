@@ -18,6 +18,7 @@ import { CLAIM_TEST_WORDS, NOTEBOOK_WORDS, type ScaffoldWordRow } from "@hazbot/
 import type { ClaimCards, ClaimTestWordId, ClaimTestWords, ClaimWord } from "./claim-cards";
 import type { Notebook } from "./notebook";
 import { shownAs } from "./scaffold-words";
+import { SAVED_RUNS_WORDS } from "./saved-runs";
 import type { StatementCard } from "./statement";
 
 export const CLAIM_TEST_WORD_IDS: readonly ClaimTestWordId[] = ["W-CT-test", "W-CT-prompt", "W-CT-from", "W-CT-save", "W-CT-cancel"];
@@ -71,6 +72,9 @@ export function mountClaimTest(o: ClaimTestOptions): ClaimTest | null {
   };
   const testLabel = row("W-NB-test-claim") ?? words["W-CT-test"];
   const dismissLabel = row("W-NB-dismiss");
+  const attachLabel = row("W-NB-attach-run");
+  const attachWord = row("W-NB-attach");
+  const cancelWord = row("W-NB-cancel");
   o.card.offerTest({
     label: testLabel,
     onTest: (t) => {
@@ -78,6 +82,24 @@ export function mountClaimTest(o: ClaimTestOptions): ClaimTest | null {
       o.cards.test({ statementId: t.statementId, words: t.words }, words);
     },
     ...(dismissLabel ? { dismiss: { label: dismissLabel, onDismiss: (t: { readonly statementId: string }) => void o.cards.dismiss(t.statementId) } } : {}),
+    // Plan 031 iteration 3 (I3-N2): the small "Attach a run" link (W-NB-attach-run) and its view's "Attach" and "Cancel"
+    // (W-NB-attach, W-NB-cancel, the owner's words); with no saved run the view says the shelf's "Nothing saved yet."
+    ...(attachLabel && attachWord && cancelWord
+      ? {
+          attachRun: {
+            label: attachLabel,
+            attach: attachWord,
+            cancel: cancelWord,
+            empty: SAVED_RUNS_WORDS.empty,
+            choices: () => o.cards.savedChoices(),
+            onAttach: (t: { readonly statementId: string }, item: string) => {
+              const ok = o.cards.attachRun(t.statementId, item);
+              if (ok) o.notebook?.show("claims");
+              return ok;
+            },
+          },
+        }
+      : {}),
   });
   const handle: ClaimTest = { status: () => ({ offered: true, testing: o.cards.testing() }) };
   if (o.debug) o.debug.claimTest = handle;

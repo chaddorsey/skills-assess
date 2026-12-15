@@ -159,7 +159,9 @@ describe("plan 030 R4 Part 2: the intro-only statements are in no ordinary table
       .sort();
     // Plan 030 WP (named edit; was flood's two only): wildfire's card and intro poser (features/statement.ts
     // introOnlyRowsOf, read only with intro=1) and its intro-only statements' readers.
-    expect(users).toEqual(["features/flood-statement.ts", "features/statement.ts", "sims/flooding-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
+    // Plan 031 iteration 3 (I3-N1; named edit): and the record's check of a pinned statement's `from` (evidence/claims.ts
+    // STATEMENT_FROM_IDS), so a claim picked from an intro triad can be pinned; it reads the ids only.
+    expect(users).toEqual(["evidence/claims.ts", "features/flood-statement.ts", "features/statement.ts", "sims/flooding-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
   });
 });
 

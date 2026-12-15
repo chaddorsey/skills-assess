@@ -84,7 +84,7 @@
 //
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
-import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimAdapter, type SimRunLifecycle, type SimRunPhase, type SimRunPhaseTracker, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
+import { CLAIM_CARD_WORDS, NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimAdapter, type SimRunLifecycle, type SimRunPhase, type SimRunPhaseTracker, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
 import { saveItem, type ContentStore } from "../evidence/content";
@@ -103,7 +103,7 @@ import {
   type Reproducibility,
   type StatePosition,
 } from "../evidence/saved";
-import { noteOf, noteText } from "../evidence/note";
+import { noteOf, noteText, titleOf } from "../evidence/note";
 import { itemView, setupsOf } from "../evidence/frames";
 import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
@@ -257,11 +257,35 @@ export function runEndOf(entries: readonly EvidenceEntry[], startedSeq: number, 
   return seen ? { kind: "open" } : null;
 }
 
+// Plan 031 iteration 3 (I3-N7): the pencil's name, the approved "Edit" (W-CL-edit), and the drawn pencil.
+const EDIT_WORD = CLAIM_CARD_WORDS.find((r) => r.id === "W-CL-edit")?.text ?? "";
+const PENCIL_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10.8 2.7l2.5 2.5-7.6 7.6-3.1.6.6-3.1zM9.4 4.1l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+export const SAVED_CARD_TITLE_CSS = `
+.saved-card { position: relative; }
+.saved-card-title-edit {
+  position: absolute; top: 5px; right: 28px; z-index: 2;
+  display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 4px; background: transparent; color: #6b6157; opacity: 0.75; cursor: pointer;
+}
+.saved-card[data-story-add] > .saved-card-title-edit { right: 52px; }
+.saved-card-title-edit:hover, .saved-card-title-edit:focus-visible { opacity: 1; color: #2f2a24; background: rgba(255, 255, 255, 0.85); }
+.saved-card-title-edit:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 1px; }
+.saved-card-title-editor { position: absolute; top: 2px; left: 4px; right: 4px; z-index: 3; }
+.saved-card-title-input { box-sizing: border-box; width: 100%; padding: 2px 6px; font: 400 15px/1.3 "Notebook Hand", "Patrick Hand", system-ui, sans-serif; }
+.saved-card-original { font-style: italic; color: #6b6157; margin-left: 4px; }
+`;
+
 export interface CardModel {
   readonly item: string;
   readonly itemKind: "run" | "moment";
   readonly status: CardStatus;
   readonly title: string;
+  // Plan 031 iteration 3 (I3-N7): the generated title (what `title` was before the student renamed the item), and
+  // whether `title` is the student's. Every reader of `title` (the card, the attach control's names, the storyboard's
+  // run label, the replay viewer, the summary) shows the student's title.
+  readonly generatedTitle: string;
+  readonly titled: boolean;
   readonly kindLabel: string;
   readonly page: string | null;
   readonly pageLabel: string;
@@ -293,6 +317,12 @@ export function cardSimOf(saved: SavedEntry, host: RunsSim | undefined): RunsSim
 }
 
 export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
+  const m = generatedCardModel(all, saved, state, c);
+  const given = titleOf(all, saved.item);
+  return given === null ? { ...m, generatedTitle: m.title, titled: false } : { ...m, title: given, generatedTitle: m.title, titled: true };
+}
+
+function generatedCardModel(all: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): Omit<CardModel, "generatedTitle" | "titled"> {
   const sim = cardSimOf(saved, c.sim);
   // Plan 019, unit G2b: a companion item over its setup's view (evidence/frames.ts `itemView`).
   const entries = saved.frame ? itemView(all, saved) : all;
@@ -542,6 +572,13 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const member = runRecordOf(ctx.sim);
   if (!member) return null;
   const lifecycle = ctx.sim.runLifecycle ?? null;
+  // Plan 031 iteration 3 (I3-N7): the title pencil's and editor's style, once.
+  if (!document.getElementById("saved-card-title-style")) {
+    const st = document.createElement("style");
+    st.id = "saved-card-title-style";
+    st.textContent = SAVED_CARD_TITLE_CSS;
+    document.head.append(st);
+  }
   const content = o.content ?? openUserContent(ctx.sim.key);
   const host = o.host ?? ctx.surface.root;
   const search = o.search ?? pageSearch();
@@ -639,6 +676,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const heading = el("h2", { id: "saved-runs-heading", class: "saved-runs-heading" }, W.heading);
   const saveRow = el("div", { class: "saved-runs-save", "data-testid": "saved-runs-save" });
   const saveRun = el("button", { type: "button", class: "saved-runs-button", "data-testid": "saved-runs-save-run" }, W.saveRun);
+  saveRun.dataset.anchor = "runs:save"; // plan 031 iteration 3 (I3-N9): the first-time flow's anchor
   const saveMoment = el("button", { type: "button", class: "saved-runs-button", "data-testid": "saved-runs-save-moment" }, W.saveMoment);
   saveRow.append(saveRun, saveMoment);
   const status = el("p", { class: "saved-runs-status", role: "status", "aria-live": "polite", "data-testid": "saved-runs-status" });
@@ -733,6 +771,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       el("span", { class: "saved-card-kind", "data-testid": "saved-card-kind" }, model.kindLabel),
       el("span", { class: "saved-card-page", "data-testid": "saved-card-page" }, model.pageLabel),
     );
+    // Plan 031 iteration 3 (I3-N7; the owner: "the current metadata should appear in italics next to the activity
+    // metadata if the run title is edited"): the generated title, in italics, after the page.
+    if (model.titled) words.append(el("em", { class: "saved-card-original", "data-testid": "saved-card-original" }, model.generatedTitle));
     // V8 (K11): the most recent check on the save's engine differs.
     if (replay.label === "differs") words.append(el("span", { class: "saved-card-differs", "data-testid": "saved-card-differs" }, REPLAY_WORDS.differs));
     // Plan 020, RN1: the rich face (title line, then graph | map at the peak, then chips); the picture keeps its test id.
@@ -785,6 +826,51 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     details.append(summary, body);
     if (rich && face) rich.bind(details, saved.item, face.facts);
     li.append(details);
+    // Plan 031 iteration 3 (I3-N7): the pencil ("Edit", W-CL-edit, approved), left of the storyboard button: the item's
+    // title edited in place (a field over the card's top; Enter or leaving it keeps the words, empty going back to the
+    // generated title; Escape keeps the title as it was). One `note` entry with `field: "title"` (evidence/note.ts).
+    const pencil = el("button", { type: "button", class: "saved-card-title-edit", "data-testid": "saved-card-title-edit", "aria-label": EDIT_WORD, title: EDIT_WORD });
+    pencil.innerHTML = PENCIL_ICON;
+    pencil.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const card = pencil.closest<HTMLElement>('[data-testid="saved-card"]') ?? li;
+      if (card.querySelector('[data-testid="saved-card-title-input"]')) return;
+      const input = el("input", { type: "text", class: "saved-card-title-input", "data-testid": "saved-card-title-input", maxlength: String(NOTE_MAX_CHARS), autocomplete: "off", "aria-label": EDIT_WORD });
+      const current = cardModel(record.entries(), saved, null, cardContext(saved));
+      input.value = current.title;
+      const box = el("div", { class: "saved-card-title-editor", "data-testid": "saved-card-title-editor" });
+      box.append(input);
+      card.prepend(box);
+      let done = false;
+      const finish = (keep: boolean): void => {
+        if (done) return;
+        done = true;
+        box.remove();
+        if (keep) {
+          const now = titleOf(record.entries(), saved.item);
+          const raw = noteText(input.value);
+          const next = raw === null || raw === current.generatedTitle ? null : raw;
+          if (next !== now) record.append({ kind: "note", item: saved.item, text: next, field: "title" });
+        }
+        later();
+        (card.querySelector<HTMLElement>('[data-testid="saved-card-title-edit"]') ?? null)?.focus();
+      };
+      input.addEventListener("keydown", (e) => {
+        e.stopPropagation();
+        if (e.key === "Enter") {
+          e.preventDefault();
+          finish(true);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          finish(false);
+        }
+      });
+      input.addEventListener("blur", () => finish(true));
+      input.focus();
+      input.select();
+    });
+    li.append(pencil);
     // Plan 025, unit SB-D: "Add to storyboard", only with the option.
     if (o.addToStoryboard) {
       li.dataset.storyAdd = "true";

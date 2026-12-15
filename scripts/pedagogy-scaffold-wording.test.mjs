@@ -430,6 +430,12 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
     ['W-NB-test-claim', 'approved', 'W-NB', 'Test this claim'],
     ['W-NB-dismiss', 'approved', 'W-NB', 'Dismiss'],
     ['W-NB-discarded', 'approved', 'W-NB', 'Discarded'],
+    // Plan 031 iteration 3 (named edit): the owner's second-look words.
+    ['W-NB-add-subq', 'approved', 'W-NB', 'Add a sub-question'],
+    ['W-NB-attach-subq', 'approved', 'W-NB', 'Attach to subquestion'],
+    ['W-NB-attach-run', 'approved', 'W-NB', 'Attach a run'],
+    ['W-NB-cancel', 'approved', 'W-NB', 'Cancel'],
+    ['W-NB-attach', 'approved', 'W-NB', 'Attach'],
   ]);
   for (const r of d.notebook.filter((r) => ['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
   // Plan 031 unit N: the tabs and the new rows cite the owner's plan-031 direction.

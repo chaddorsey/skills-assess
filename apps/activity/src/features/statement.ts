@@ -421,6 +421,20 @@ export interface TestOffer {
   // the answer buttons, the note and Close are hidden; either press puts the card away (after its callback). Absent:
   // the OX9 card, exactly as before.
   readonly dismiss?: { readonly label: { readonly text: string; readonly draft: boolean }; onDismiss(t: { readonly statementId: string; readonly posedSeq: number }): void };
+  // Plan 031 iteration 3 (I3-N2; the owner: "a Test this Claim button and a smaller Attach a Run link below it -- only
+  // clicking the link exposes the full run-addition UI on the card ... only one run pulldown and an Attach button
+  // presented and a Cancel link to go back"): with `attachRun` (and `dismiss`), the settled card also shows the small
+  // link; its press makes the card show ONLY one pulldown of `choices()`, the Attach button and the Cancel link (or
+  // `empty` and a disabled Attach when there is no choice). Attach calls `onAttach` with the chosen value and puts the
+  // card away; Cancel goes back. Absent: as iteration 2.
+  readonly attachRun?: {
+    readonly label: { readonly text: string; readonly draft: boolean };
+    readonly attach: { readonly text: string; readonly draft: boolean };
+    readonly cancel: { readonly text: string; readonly draft: boolean };
+    readonly empty: string;
+    choices(): readonly { readonly value: string; readonly label: string }[];
+    onAttach(t: { readonly statementId: string; readonly posedSeq: number }, value: string): boolean;
+  };
 }
 
 // Plan 018, unit I4: what a brought-back card shows beside the statement. The caller (features/flood-statement.ts)
@@ -787,12 +801,30 @@ export function createStatementCard(
     // Plan 021, unit OX9: "Test this", made only while offered (so a card never offered it has exactly its old DOM).
     let testButton: HTMLButtonElement | null = null;
     let dismissLink: HTMLButtonElement | null = null;
+    // Plan 031 iteration 3 (I3-N2): the small "Attach a run" link and the view it opens.
+    let attachLink: HTMLButtonElement | null = null;
+    let attachView: { root: HTMLElement; select: HTMLSelectElement; attach: HTMLButtonElement; empty: HTMLElement } | null = null;
+    let attaching = false;
+    const fillAttach = (): void => {
+      const a = testOffer?.attachRun;
+      if (!a || !attachView) return;
+      const choices = a.choices();
+      attachView.select.replaceChildren(...choices.map((c) => el("option", { value: c.value }, c.label)));
+      attachView.select.hidden = choices.length === 0;
+      attachView.empty.hidden = choices.length > 0;
+      attachView.attach.disabled = choices.length === 0;
+    };
     const syncTest = (answered: boolean): void => {
       if (testOffer === null) {
         testButton?.remove();
         testButton = null;
         dismissLink?.remove();
         dismissLink = null;
+        attachLink?.remove();
+        attachLink = null;
+        attachView?.root.remove();
+        attachView = null;
+        attaching = false;
         delete root.dataset.settled;
         return;
       }
@@ -817,9 +849,43 @@ export function createStatementCard(
         close.before(d);
         dismissLink = d;
       }
+      if (testOffer.dismiss && testOffer.attachRun && attachLink === null) {
+        const a = testOffer.attachRun;
+        const link = el("button", { type: "button", class: "statement-card-attach-run", "data-testid": "statement-attach-run" });
+        setWords(link, a.label);
+        const view = el("div", { class: "statement-card-attach-view", "data-testid": "statement-attach-run-view", role: "group", "aria-label": a.label.text });
+        const select = el("select", { class: "statement-card-attach-select", "data-testid": "statement-attach-run-select", "aria-label": a.label.text });
+        const empty = el("p", { class: "statement-card-note", "data-testid": "statement-attach-run-empty" }, a.empty);
+        const attachB = el("button", { type: "button", class: "statement-card-test statement-card-attach", "data-testid": "statement-attach-run-attach" });
+        setWords(attachB, a.attach);
+        const cancelL = el("button", { type: "button", class: "statement-card-dismiss", "data-testid": "statement-attach-run-cancel" });
+        setWords(cancelL, a.cancel);
+        view.append(select, empty, attachB, cancelL);
+        link.addEventListener("click", () => {
+          attaching = true;
+          fillAttach();
+          state.update();
+          (select.hidden ? cancelL : select).focus();
+        });
+        cancelL.addEventListener("click", () => {
+          attaching = false;
+          state.update();
+          link.focus();
+        });
+        attachB.addEventListener("click", () => {
+          if (select.value === "") return;
+          if (testOffer?.attachRun?.onAttach({ statementId: posing.statementId, posedSeq: posing.seq }, select.value)) remove();
+        });
+        close.before(link, view);
+        attachLink = link;
+        attachView = { root: view, select, attach: attachB, empty };
+      }
       const settled = answered && state.mode === "ask";
-      testButton.hidden = !settled;
-      if (dismissLink) dismissLink.hidden = !settled || !testOffer.dismiss;
+      const viewing = settled && attaching && attachView !== null;
+      testButton.hidden = !settled || viewing;
+      if (dismissLink) dismissLink.hidden = !settled || !testOffer.dismiss || viewing;
+      if (attachLink) attachLink.hidden = !settled || viewing;
+      if (attachView) attachView.root.hidden = !viewing;
       // Plan 031 iteration 2 (I2-N1): settled with a dismiss, only the two controls show.
       if (testOffer.dismiss && settled) {
         buttons.hidden = true;

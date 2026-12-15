@@ -148,6 +148,97 @@ for (const f of FAMILIES) {
       await shot(page, `${f.key}-05-posted.png`);
     });
 
+    // Iteration 3 (flood only): a run made and saved; its title edited (pencil); its storyboard check; the run-sorting
+    // screen's opener; the answered card's two paths ("Test this claim"; "Attach a run" -> Attach).
+    if (f.key === "flood") {
+      await step(`${f.key} run-and-save`, async () => {
+        const start = page.frameLocator(SIM).locator('[data-testid="start-stop-button"]');
+        await start.click({ timeout: STEP_MS });
+        await page.waitForFunction(() => ((window as any).__hazbot.events() as any[]).filter((e) => e.name === "SimulationEnded").length >= 1, undefined, { timeout: 120_000 });
+        await page.getByTestId("saved-runs-save-run").click({ timeout: STEP_MS });
+        await page.waitForTimeout(1_500);
+        const noteInput = page.getByTestId("saved-card-note-input").first();
+        if (await noteInput.isVisible().catch(() => false)) await noteInput.press("Escape");
+        await page.getByTestId("notebook-tab-runs").click();
+        await shot(page, `${f.key}-13-my-runs-pencil.png`);
+      });
+      await step(`${f.key} run-title`, async () => {
+        await page.getByTestId("saved-card-title-edit").first().click();
+        const input = page.getByTestId("saved-card-title-input").first();
+        await input.fill("My heavy rain run");
+        await input.press("Enter");
+        await page.waitForTimeout(800);
+        await shot(page, `${f.key}-14-run-title-edited.png`);
+      });
+      await step(`${f.key} storyboard-check`, async () => {
+        const add = page.locator('[data-testid="saved-card"] [data-testid="story-add"]').first();
+        await add.click();
+        await page.waitForTimeout(1_800);
+        note(`${f.key} in storyboard`, await add.getAttribute("data-in-storyboard"));
+        await shot(page, `${f.key}-15-storyboard-check.png`);
+      });
+      await step(`${f.key} sorting-opener`, async () => {
+        await page.getByTestId("notebook-open-wide").click();
+        await page.waitForTimeout(800);
+        await shot(page, `${f.key}-16-run-sorting-wide.png`);
+        await page.getByTestId("notebook-open-wide").click();
+        await page.getByTestId("notebook-tab-claims").click();
+      });
+      const agreeCite = async (id: string): Promise<boolean> => {
+        const r = await page.evaluate((x) => (window as any).__hazbot.statement?.pose?.(x) ?? null, id).catch(() => null);
+        if (!r) return false;
+        const card = page.locator('[data-testid="statement-card"]').first();
+        await card.waitFor({ state: "visible", timeout: STEP_MS });
+        await card.getByTestId("statement-agree").click();
+        const sel = card.getByTestId("statement-run");
+        const value = await sel.evaluate((s: HTMLSelectElement) => [...s.options].find((o) => o.value !== "")?.value ?? "");
+        if (value !== "") {
+          await sel.selectOption(value);
+          await card.getByTestId("statement-use-run").click();
+        } else await card.getByTestId("statement-not-seen").click();
+        const skip = card.getByTestId("statement-why-skip");
+        if (await skip.isVisible().catch(() => false)) await skip.click();
+        await card.getByTestId("statement-test").waitFor({ state: "visible", timeout: STEP_MS });
+        return true;
+      };
+      const ids = f.statements.slice(1);
+      await step(`${f.key} card-test-this-claim`, async () => {
+        let done = false;
+        for (const id of ids.splice(0)) if (!done && (await agreeCite(id))) {
+          done = true;
+          ids.length = 0;
+          ids.push(...f.statements.slice(1).filter((x) => x !== id));
+        }
+        if (!done) return note(`${f.key} no statement posed for the card paths`, null);
+        await shot(page, `${f.key}-17-card-answered.png`);
+        await page.getByTestId("statement-test").click();
+        await page.waitForTimeout(800);
+        await shot(page, `${f.key}-18-after-test-this-claim.png`);
+      });
+      // Answered with Wonder here (run n031e: the second Agree's run pulldown never became choosable within 15 s).
+      const wonderAnswer = async (id: string): Promise<boolean> => {
+        const r = await page.evaluate((x) => (window as any).__hazbot.statement?.pose?.(x) ?? null, id).catch(() => null);
+        if (!r) return false;
+        const card = page.locator('[data-testid="statement-card"]').first();
+        await card.waitFor({ state: "visible", timeout: STEP_MS });
+        await card.getByTestId("statement-wonder").click();
+        for (const k of ["if", "then", "will", "because"]) await card.getByTestId(`statement-frame-${k}`).fill("more rain");
+        await card.getByTestId("statement-save-prediction").click();
+        await card.getByTestId("statement-attach-run").waitFor({ state: "visible", timeout: STEP_MS });
+        return true;
+      };
+      await step(`${f.key} card-attach-a-run`, async () => {
+        let done = false;
+        for (const id of ids) if (!done && (await wonderAnswer(id))) done = true;
+        if (!done) return note(`${f.key} no second statement posed`, null);
+        await page.getByTestId("statement-attach-run").click();
+        await shot(page, `${f.key}-19-attach-a-run-view.png`);
+        await page.getByTestId("statement-attach-run-attach").click();
+        await page.waitForTimeout(800);
+        await shot(page, `${f.key}-20-after-attach.png`);
+      });
+    }
+
     // 5. An "I wonder" card: a statement of the page posed through the debug handle, answered Wonder.
     await step(`${f.key} wonder`, async () => {
       let posed: string | null = null;

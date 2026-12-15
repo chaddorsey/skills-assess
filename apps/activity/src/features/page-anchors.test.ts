@@ -32,7 +32,8 @@ describe("page anchors: the table and the vocabulary", () => {
   });
 
   it("our page's prefixes are the page anchors' and the companion's model tabs' (kept equal to features/companion.ts)", () => {
-    expect(OUR_PAGE_PREFIXES).toEqual(["page:", MODEL_TAB_PREFIX]);
+    // Plan 031 iteration 3 (I3-N9; named edit): and the first-time flow's anchor prefixes (was ["page:", MODEL_TAB_PREFIX]).
+    expect(OUR_PAGE_PREFIXES).toEqual(["page:", MODEL_TAB_PREFIX, "claim:", "runs:", "storyboard:"]);
     expect(onOurPage("model-tab:lab:a2p5")).toBe(true);
     expect(onOurPage("page:notebook")).toBe(true);
     expect(onOurPage("lab:rain-slider")).toBe(false);
