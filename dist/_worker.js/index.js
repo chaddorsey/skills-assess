@@ -1,946 +1,15 @@
 var __defProp = Object.defineProperty;
-var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
-
-// ../../../node_modules/unenv/dist/runtime/_internal/utils.mjs
-// @__NO_SIDE_EFFECTS__
-function createNotImplementedError(name) {
-  return new Error(`[unenv] ${name} is not implemented yet!`);
-}
-__name(createNotImplementedError, "createNotImplementedError");
-// @__NO_SIDE_EFFECTS__
-function notImplemented(name) {
-  const fn = /* @__PURE__ */ __name(() => {
-    throw /* @__PURE__ */ createNotImplementedError(name);
-  }, "fn");
-  return Object.assign(fn, { __unenv__: true });
-}
-__name(notImplemented, "notImplemented");
-// @__NO_SIDE_EFFECTS__
-function notImplementedClass(name) {
-  return class {
-    __unenv__ = true;
-    constructor() {
-      throw new Error(`[unenv] ${name} is not implemented yet!`);
-    }
-  };
-}
-__name(notImplementedClass, "notImplementedClass");
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs
-var _timeOrigin = globalThis.performance?.timeOrigin ?? Date.now();
-var _performanceNow = globalThis.performance?.now ? globalThis.performance.now.bind(globalThis.performance) : () => Date.now() - _timeOrigin;
-var nodeTiming = {
-  name: "node",
-  entryType: "node",
-  startTime: 0,
-  duration: 0,
-  nodeStart: 0,
-  v8Start: 0,
-  bootstrapComplete: 0,
-  environment: 0,
-  loopStart: 0,
-  loopExit: 0,
-  idleTime: 0,
-  uvMetricsInfo: {
-    loopCount: 0,
-    events: 0,
-    eventsWaiting: 0
-  },
-  detail: void 0,
-  toJSON() {
-    return this;
-  }
-};
-var PerformanceEntry = class {
-  static {
-    __name(this, "PerformanceEntry");
-  }
-  __unenv__ = true;
-  detail;
-  entryType = "event";
-  name;
-  startTime;
-  constructor(name, options) {
-    this.name = name;
-    this.startTime = options?.startTime || _performanceNow();
-    this.detail = options?.detail;
-  }
-  get duration() {
-    return _performanceNow() - this.startTime;
-  }
-  toJSON() {
-    return {
-      name: this.name,
-      entryType: this.entryType,
-      startTime: this.startTime,
-      duration: this.duration,
-      detail: this.detail
-    };
-  }
-};
-var PerformanceMark = class PerformanceMark2 extends PerformanceEntry {
-  static {
-    __name(this, "PerformanceMark");
-  }
-  entryType = "mark";
-  constructor() {
-    super(...arguments);
-  }
-  get duration() {
-    return 0;
-  }
-};
-var PerformanceMeasure = class extends PerformanceEntry {
-  static {
-    __name(this, "PerformanceMeasure");
-  }
-  entryType = "measure";
-};
-var PerformanceResourceTiming = class extends PerformanceEntry {
-  static {
-    __name(this, "PerformanceResourceTiming");
-  }
-  entryType = "resource";
-  serverTiming = [];
-  connectEnd = 0;
-  connectStart = 0;
-  decodedBodySize = 0;
-  domainLookupEnd = 0;
-  domainLookupStart = 0;
-  encodedBodySize = 0;
-  fetchStart = 0;
-  initiatorType = "";
-  name = "";
-  nextHopProtocol = "";
-  redirectEnd = 0;
-  redirectStart = 0;
-  requestStart = 0;
-  responseEnd = 0;
-  responseStart = 0;
-  secureConnectionStart = 0;
-  startTime = 0;
-  transferSize = 0;
-  workerStart = 0;
-  responseStatus = 0;
-};
-var PerformanceObserverEntryList = class {
-  static {
-    __name(this, "PerformanceObserverEntryList");
-  }
-  __unenv__ = true;
-  getEntries() {
-    return [];
-  }
-  getEntriesByName(_name, _type) {
-    return [];
-  }
-  getEntriesByType(type) {
-    return [];
-  }
-};
-var Performance = class {
-  static {
-    __name(this, "Performance");
-  }
-  __unenv__ = true;
-  timeOrigin = _timeOrigin;
-  eventCounts = /* @__PURE__ */ new Map();
-  _entries = [];
-  _resourceTimingBufferSize = 0;
-  navigation = void 0;
-  timing = void 0;
-  timerify(_fn, _options) {
-    throw createNotImplementedError("Performance.timerify");
-  }
-  get nodeTiming() {
-    return nodeTiming;
-  }
-  eventLoopUtilization() {
-    return {};
-  }
-  markResourceTiming() {
-    return new PerformanceResourceTiming("");
-  }
-  onresourcetimingbufferfull = null;
-  now() {
-    if (this.timeOrigin === _timeOrigin) {
-      return _performanceNow();
-    }
-    return Date.now() - this.timeOrigin;
-  }
-  clearMarks(markName) {
-    this._entries = markName ? this._entries.filter((e) => e.name !== markName) : this._entries.filter((e) => e.entryType !== "mark");
-  }
-  clearMeasures(measureName) {
-    this._entries = measureName ? this._entries.filter((e) => e.name !== measureName) : this._entries.filter((e) => e.entryType !== "measure");
-  }
-  clearResourceTimings() {
-    this._entries = this._entries.filter((e) => e.entryType !== "resource" || e.entryType !== "navigation");
-  }
-  getEntries() {
-    return this._entries;
-  }
-  getEntriesByName(name, type) {
-    return this._entries.filter((e) => e.name === name && (!type || e.entryType === type));
-  }
-  getEntriesByType(type) {
-    return this._entries.filter((e) => e.entryType === type);
-  }
-  mark(name, options) {
-    const entry = new PerformanceMark(name, options);
-    this._entries.push(entry);
-    return entry;
-  }
-  measure(measureName, startOrMeasureOptions, endMark) {
-    let start;
-    let end;
-    if (typeof startOrMeasureOptions === "string") {
-      start = this.getEntriesByName(startOrMeasureOptions, "mark")[0]?.startTime;
-      end = this.getEntriesByName(endMark, "mark")[0]?.startTime;
-    } else {
-      start = Number.parseFloat(startOrMeasureOptions?.start) || this.now();
-      end = Number.parseFloat(startOrMeasureOptions?.end) || this.now();
-    }
-    const entry = new PerformanceMeasure(measureName, {
-      startTime: start,
-      detail: {
-        start,
-        end
-      }
-    });
-    this._entries.push(entry);
-    return entry;
-  }
-  setResourceTimingBufferSize(maxSize) {
-    this._resourceTimingBufferSize = maxSize;
-  }
-  addEventListener(type, listener, options) {
-    throw createNotImplementedError("Performance.addEventListener");
-  }
-  removeEventListener(type, listener, options) {
-    throw createNotImplementedError("Performance.removeEventListener");
-  }
-  dispatchEvent(event) {
-    throw createNotImplementedError("Performance.dispatchEvent");
-  }
-  toJSON() {
-    return this;
-  }
-};
-var PerformanceObserver = class {
-  static {
-    __name(this, "PerformanceObserver");
-  }
-  __unenv__ = true;
-  static supportedEntryTypes = [];
-  _callback = null;
-  constructor(callback) {
-    this._callback = callback;
-  }
-  takeRecords() {
-    return [];
-  }
-  disconnect() {
-    throw createNotImplementedError("PerformanceObserver.disconnect");
-  }
-  observe(options) {
-    throw createNotImplementedError("PerformanceObserver.observe");
-  }
-  bind(fn) {
-    return fn;
-  }
-  runInAsyncScope(fn, thisArg, ...args) {
-    return fn.call(thisArg, ...args);
-  }
-  asyncId() {
-    return 0;
-  }
-  triggerAsyncId() {
-    return 0;
-  }
-  emitDestroy() {
-    return this;
-  }
-};
-var performance = globalThis.performance && "addEventListener" in globalThis.performance ? globalThis.performance : new Performance();
-
-// ../../../node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs
-if (!("__unenv__" in performance)) {
-  const proto = Performance.prototype;
-  for (const key of Object.getOwnPropertyNames(proto)) {
-    if (key !== "constructor" && !(key in performance)) {
-      const desc = Object.getOwnPropertyDescriptor(proto, key);
-      if (desc) {
-        Object.defineProperty(performance, key, desc);
-      }
-    }
-  }
-}
-globalThis.performance = performance;
-globalThis.Performance = Performance;
-globalThis.PerformanceEntry = PerformanceEntry;
-globalThis.PerformanceMark = PerformanceMark;
-globalThis.PerformanceMeasure = PerformanceMeasure;
-globalThis.PerformanceObserver = PerformanceObserver;
-globalThis.PerformanceObserverEntryList = PerformanceObserverEntryList;
-globalThis.PerformanceResourceTiming = PerformanceResourceTiming;
-
-// ../../../node_modules/unenv/dist/runtime/node/console.mjs
-import { Writable } from "node:stream";
-
-// ../../../node_modules/unenv/dist/runtime/mock/noop.mjs
-var noop_default = Object.assign(() => {
-}, { __unenv__: true });
-
-// ../../../node_modules/unenv/dist/runtime/node/console.mjs
-var _console = globalThis.console;
-var _ignoreErrors = true;
-var _stderr = new Writable();
-var _stdout = new Writable();
-var log = _console?.log ?? noop_default;
-var info = _console?.info ?? log;
-var trace = _console?.trace ?? info;
-var debug = _console?.debug ?? log;
-var table = _console?.table ?? log;
-var error = _console?.error ?? log;
-var warn = _console?.warn ?? error;
-var createTask = _console?.createTask ?? /* @__PURE__ */ notImplemented("console.createTask");
-var clear = _console?.clear ?? noop_default;
-var count = _console?.count ?? noop_default;
-var countReset = _console?.countReset ?? noop_default;
-var dir = _console?.dir ?? noop_default;
-var dirxml = _console?.dirxml ?? noop_default;
-var group = _console?.group ?? noop_default;
-var groupEnd = _console?.groupEnd ?? noop_default;
-var groupCollapsed = _console?.groupCollapsed ?? noop_default;
-var profile = _console?.profile ?? noop_default;
-var profileEnd = _console?.profileEnd ?? noop_default;
-var time = _console?.time ?? noop_default;
-var timeEnd = _console?.timeEnd ?? noop_default;
-var timeLog = _console?.timeLog ?? noop_default;
-var timeStamp = _console?.timeStamp ?? noop_default;
-var Console = _console?.Console ?? /* @__PURE__ */ notImplementedClass("console.Console");
-var _times = /* @__PURE__ */ new Map();
-var _stdoutErrorHandler = noop_default;
-var _stderrErrorHandler = noop_default;
-
-// ../../../node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs
-var workerdConsole = globalThis["console"];
-var {
-  assert,
-  clear: clear2,
-  // @ts-expect-error undocumented public API
-  context,
-  count: count2,
-  countReset: countReset2,
-  // @ts-expect-error undocumented public API
-  createTask: createTask2,
-  debug: debug2,
-  dir: dir2,
-  dirxml: dirxml2,
-  error: error2,
-  group: group2,
-  groupCollapsed: groupCollapsed2,
-  groupEnd: groupEnd2,
-  info: info2,
-  log: log2,
-  profile: profile2,
-  profileEnd: profileEnd2,
-  table: table2,
-  time: time2,
-  timeEnd: timeEnd2,
-  timeLog: timeLog2,
-  timeStamp: timeStamp2,
-  trace: trace2,
-  warn: warn2
-} = workerdConsole;
-Object.assign(workerdConsole, {
-  Console,
-  _ignoreErrors,
-  _stderr,
-  _stderrErrorHandler,
-  _stdout,
-  _stdoutErrorHandler,
-  _times
-});
-var console_default = workerdConsole;
-
-// ../../../node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console
-globalThis.console = console_default;
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs
-var hrtime = /* @__PURE__ */ Object.assign(/* @__PURE__ */ __name(function hrtime2(startTime) {
-  const now = Date.now();
-  const seconds = Math.trunc(now / 1e3);
-  const nanos = now % 1e3 * 1e6;
-  if (startTime) {
-    let diffSeconds = seconds - startTime[0];
-    let diffNanos = nanos - startTime[0];
-    if (diffNanos < 0) {
-      diffSeconds = diffSeconds - 1;
-      diffNanos = 1e9 + diffNanos;
-    }
-    return [diffSeconds, diffNanos];
-  }
-  return [seconds, nanos];
-}, "hrtime"), { bigint: /* @__PURE__ */ __name(function bigint() {
-  return BigInt(Date.now() * 1e6);
-}, "bigint") });
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/process/process.mjs
-import { EventEmitter } from "node:events";
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs
-var ReadStream = class {
-  static {
-    __name(this, "ReadStream");
-  }
-  fd;
-  isRaw = false;
-  isTTY = false;
-  constructor(fd) {
-    this.fd = fd;
-  }
-  setRawMode(mode) {
-    this.isRaw = mode;
-    return this;
-  }
-};
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs
-var WriteStream = class {
-  static {
-    __name(this, "WriteStream");
-  }
-  fd;
-  columns = 80;
-  rows = 24;
-  isTTY = false;
-  constructor(fd) {
-    this.fd = fd;
-  }
-  clearLine(dir3, callback) {
-    callback && callback();
-    return false;
-  }
-  clearScreenDown(callback) {
-    callback && callback();
-    return false;
-  }
-  cursorTo(x, y, callback) {
-    callback && typeof callback === "function" && callback();
-    return false;
-  }
-  moveCursor(dx, dy, callback) {
-    callback && callback();
-    return false;
-  }
-  getColorDepth(env2) {
-    return 1;
-  }
-  hasColors(count3, env2) {
-    return false;
-  }
-  getWindowSize() {
-    return [this.columns, this.rows];
-  }
-  write(str, encoding, cb) {
-    if (str instanceof Uint8Array) {
-      str = new TextDecoder().decode(str);
-    }
-    try {
-      console.log(str);
-    } catch {
-    }
-    cb && typeof cb === "function" && cb();
-    return false;
-  }
-};
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/process/node-version.mjs
-var NODE_VERSION = "22.14.0";
-
-// ../../../node_modules/unenv/dist/runtime/node/internal/process/process.mjs
-var Process = class _Process extends EventEmitter {
-  static {
-    __name(this, "Process");
-  }
-  env;
-  hrtime;
-  nextTick;
-  constructor(impl) {
-    super();
-    this.env = impl.env;
-    this.hrtime = impl.hrtime;
-    this.nextTick = impl.nextTick;
-    for (const prop of [...Object.getOwnPropertyNames(_Process.prototype), ...Object.getOwnPropertyNames(EventEmitter.prototype)]) {
-      const value = this[prop];
-      if (typeof value === "function") {
-        this[prop] = value.bind(this);
-      }
-    }
-  }
-  // --- event emitter ---
-  emitWarning(warning, type, code) {
-    console.warn(`${code ? `[${code}] ` : ""}${type ? `${type}: ` : ""}${warning}`);
-  }
-  emit(...args) {
-    return super.emit(...args);
-  }
-  listeners(eventName) {
-    return super.listeners(eventName);
-  }
-  // --- stdio (lazy initializers) ---
-  #stdin;
-  #stdout;
-  #stderr;
-  get stdin() {
-    return this.#stdin ??= new ReadStream(0);
-  }
-  get stdout() {
-    return this.#stdout ??= new WriteStream(1);
-  }
-  get stderr() {
-    return this.#stderr ??= new WriteStream(2);
-  }
-  // --- cwd ---
-  #cwd = "/";
-  chdir(cwd2) {
-    this.#cwd = cwd2;
-  }
-  cwd() {
-    return this.#cwd;
-  }
-  // --- dummy props and getters ---
-  arch = "";
-  platform = "";
-  argv = [];
-  argv0 = "";
-  execArgv = [];
-  execPath = "";
-  title = "";
-  pid = 200;
-  ppid = 100;
-  get version() {
-    return `v${NODE_VERSION}`;
-  }
-  get versions() {
-    return { node: NODE_VERSION };
-  }
-  get allowedNodeEnvironmentFlags() {
-    return /* @__PURE__ */ new Set();
-  }
-  get sourceMapsEnabled() {
-    return false;
-  }
-  get debugPort() {
-    return 0;
-  }
-  get throwDeprecation() {
-    return false;
-  }
-  get traceDeprecation() {
-    return false;
-  }
-  get features() {
-    return {};
-  }
-  get release() {
-    return {};
-  }
-  get connected() {
-    return false;
-  }
-  get config() {
-    return {};
-  }
-  get moduleLoadList() {
-    return [];
-  }
-  constrainedMemory() {
-    return 0;
-  }
-  availableMemory() {
-    return 0;
-  }
-  uptime() {
-    return 0;
-  }
-  resourceUsage() {
-    return {};
-  }
-  // --- noop methods ---
-  ref() {
-  }
-  unref() {
-  }
-  // --- unimplemented methods ---
-  umask() {
-    throw createNotImplementedError("process.umask");
-  }
-  getBuiltinModule() {
-    return void 0;
-  }
-  getActiveResourcesInfo() {
-    throw createNotImplementedError("process.getActiveResourcesInfo");
-  }
-  exit() {
-    throw createNotImplementedError("process.exit");
-  }
-  reallyExit() {
-    throw createNotImplementedError("process.reallyExit");
-  }
-  kill() {
-    throw createNotImplementedError("process.kill");
-  }
-  abort() {
-    throw createNotImplementedError("process.abort");
-  }
-  dlopen() {
-    throw createNotImplementedError("process.dlopen");
-  }
-  setSourceMapsEnabled() {
-    throw createNotImplementedError("process.setSourceMapsEnabled");
-  }
-  loadEnvFile() {
-    throw createNotImplementedError("process.loadEnvFile");
-  }
-  disconnect() {
-    throw createNotImplementedError("process.disconnect");
-  }
-  cpuUsage() {
-    throw createNotImplementedError("process.cpuUsage");
-  }
-  setUncaughtExceptionCaptureCallback() {
-    throw createNotImplementedError("process.setUncaughtExceptionCaptureCallback");
-  }
-  hasUncaughtExceptionCaptureCallback() {
-    throw createNotImplementedError("process.hasUncaughtExceptionCaptureCallback");
-  }
-  initgroups() {
-    throw createNotImplementedError("process.initgroups");
-  }
-  openStdin() {
-    throw createNotImplementedError("process.openStdin");
-  }
-  assert() {
-    throw createNotImplementedError("process.assert");
-  }
-  binding() {
-    throw createNotImplementedError("process.binding");
-  }
-  // --- attached interfaces ---
-  permission = { has: /* @__PURE__ */ notImplemented("process.permission.has") };
-  report = {
-    directory: "",
-    filename: "",
-    signal: "SIGUSR2",
-    compact: false,
-    reportOnFatalError: false,
-    reportOnSignal: false,
-    reportOnUncaughtException: false,
-    getReport: /* @__PURE__ */ notImplemented("process.report.getReport"),
-    writeReport: /* @__PURE__ */ notImplemented("process.report.writeReport")
-  };
-  finalization = {
-    register: /* @__PURE__ */ notImplemented("process.finalization.register"),
-    unregister: /* @__PURE__ */ notImplemented("process.finalization.unregister"),
-    registerBeforeExit: /* @__PURE__ */ notImplemented("process.finalization.registerBeforeExit")
-  };
-  memoryUsage = Object.assign(() => ({
-    arrayBuffers: 0,
-    rss: 0,
-    external: 0,
-    heapTotal: 0,
-    heapUsed: 0
-  }), { rss: /* @__PURE__ */ __name(() => 0, "rss") });
-  // --- undefined props ---
-  mainModule = void 0;
-  domain = void 0;
-  // optional
-  send = void 0;
-  exitCode = void 0;
-  channel = void 0;
-  getegid = void 0;
-  geteuid = void 0;
-  getgid = void 0;
-  getgroups = void 0;
-  getuid = void 0;
-  setegid = void 0;
-  seteuid = void 0;
-  setgid = void 0;
-  setgroups = void 0;
-  setuid = void 0;
-  // internals
-  _events = void 0;
-  _eventsCount = void 0;
-  _exiting = void 0;
-  _maxListeners = void 0;
-  _debugEnd = void 0;
-  _debugProcess = void 0;
-  _fatalException = void 0;
-  _getActiveHandles = void 0;
-  _getActiveRequests = void 0;
-  _kill = void 0;
-  _preload_modules = void 0;
-  _rawDebug = void 0;
-  _startProfilerIdleNotifier = void 0;
-  _stopProfilerIdleNotifier = void 0;
-  _tickCallback = void 0;
-  _disconnect = void 0;
-  _handleQueue = void 0;
-  _pendingMessage = void 0;
-  _channel = void 0;
-  _send = void 0;
-  _linkedBinding = void 0;
-};
-
-// ../../../node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs
-var globalProcess = globalThis["process"];
-var getBuiltinModule = globalProcess.getBuiltinModule;
-var workerdProcess = getBuiltinModule("node:process");
-var unenvProcess = new Process({
-  env: globalProcess.env,
-  hrtime,
-  // `nextTick` is available from workerd process v1
-  nextTick: workerdProcess.nextTick
-});
-var { exit, features, platform } = workerdProcess;
-var {
-  _channel,
-  _debugEnd,
-  _debugProcess,
-  _disconnect,
-  _events,
-  _eventsCount,
-  _exiting,
-  _fatalException,
-  _getActiveHandles,
-  _getActiveRequests,
-  _handleQueue,
-  _kill,
-  _linkedBinding,
-  _maxListeners,
-  _pendingMessage,
-  _preload_modules,
-  _rawDebug,
-  _send,
-  _startProfilerIdleNotifier,
-  _stopProfilerIdleNotifier,
-  _tickCallback,
-  abort,
-  addListener,
-  allowedNodeEnvironmentFlags,
-  arch,
-  argv,
-  argv0,
-  assert: assert2,
-  availableMemory,
-  binding,
-  channel,
-  chdir,
-  config,
-  connected,
-  constrainedMemory,
-  cpuUsage,
-  cwd,
-  debugPort,
-  disconnect,
-  dlopen,
-  domain,
-  emit,
-  emitWarning,
-  env,
-  eventNames,
-  execArgv,
-  execPath,
-  exitCode,
-  finalization,
-  getActiveResourcesInfo,
-  getegid,
-  geteuid,
-  getgid,
-  getgroups,
-  getMaxListeners,
-  getuid,
-  hasUncaughtExceptionCaptureCallback,
-  hrtime: hrtime3,
-  initgroups,
-  kill,
-  listenerCount,
-  listeners,
-  loadEnvFile,
-  mainModule,
-  memoryUsage,
-  moduleLoadList,
-  nextTick,
-  off,
-  on,
-  once,
-  openStdin,
-  permission,
-  pid,
-  ppid,
-  prependListener,
-  prependOnceListener,
-  rawListeners,
-  reallyExit,
-  ref,
-  release,
-  removeAllListeners,
-  removeListener,
-  report,
-  resourceUsage,
-  send,
-  setegid,
-  seteuid,
-  setgid,
-  setgroups,
-  setMaxListeners,
-  setSourceMapsEnabled,
-  setuid,
-  setUncaughtExceptionCaptureCallback,
-  sourceMapsEnabled,
-  stderr,
-  stdin,
-  stdout,
-  throwDeprecation,
-  title,
-  traceDeprecation,
-  umask,
-  unref,
-  uptime,
-  version,
-  versions
-} = unenvProcess;
-var _process = {
-  abort,
-  addListener,
-  allowedNodeEnvironmentFlags,
-  hasUncaughtExceptionCaptureCallback,
-  setUncaughtExceptionCaptureCallback,
-  loadEnvFile,
-  sourceMapsEnabled,
-  arch,
-  argv,
-  argv0,
-  chdir,
-  config,
-  connected,
-  constrainedMemory,
-  availableMemory,
-  cpuUsage,
-  cwd,
-  debugPort,
-  dlopen,
-  disconnect,
-  emit,
-  emitWarning,
-  env,
-  eventNames,
-  execArgv,
-  execPath,
-  exit,
-  finalization,
-  features,
-  getBuiltinModule,
-  getActiveResourcesInfo,
-  getMaxListeners,
-  hrtime: hrtime3,
-  kill,
-  listeners,
-  listenerCount,
-  memoryUsage,
-  nextTick,
-  on,
-  off,
-  once,
-  pid,
-  platform,
-  ppid,
-  prependListener,
-  prependOnceListener,
-  rawListeners,
-  release,
-  removeAllListeners,
-  removeListener,
-  report,
-  resourceUsage,
-  setMaxListeners,
-  setSourceMapsEnabled,
-  stderr,
-  stdin,
-  stdout,
-  title,
-  throwDeprecation,
-  traceDeprecation,
-  umask,
-  uptime,
-  version,
-  versions,
-  // @ts-expect-error old API
-  domain,
-  initgroups,
-  moduleLoadList,
-  reallyExit,
-  openStdin,
-  assert: assert2,
-  binding,
-  send,
-  exitCode,
-  channel,
-  getegid,
-  geteuid,
-  getgid,
-  getgroups,
-  getuid,
-  setegid,
-  seteuid,
-  setgid,
-  setgroups,
-  setuid,
-  permission,
-  mainModule,
-  _events,
-  _eventsCount,
-  _exiting,
-  _maxListeners,
-  _debugEnd,
-  _debugProcess,
-  _fatalException,
-  _getActiveHandles,
-  _getActiveRequests,
-  _kill,
-  _preload_modules,
-  _rawDebug,
-  _startProfilerIdleNotifier,
-  _stopProfilerIdleNotifier,
-  _tickCallback,
-  _disconnect,
-  _handleQueue,
-  _pendingMessage,
-  _channel,
-  _send,
-  _linkedBinding
-};
-var process_default = _process;
-
-// ../../../node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process
-globalThis.process = process_default;
-
-// ../src/users/api-shape.ts
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+var _a;
+var __defProp2 = Object.defineProperty;
+var __name = (target, value) => __defProp2(target, "name", { value, configurable: true });
 var DEMO_USERS_API = "hazbot-demo-users";
 var DEMO_USERS_API_VERSION = 1;
 var API_BASE = "/api/users";
-
-// ../src/users/id.ts
 var USER_ID_SHAPE = /^[a-z]{2,12}-[a-z]{2,12}-[a-z]{2,12}-[0-9]{2}$/;
 var isUserId = /* @__PURE__ */ __name((s) => typeof s === "string" && USER_ID_SHAPE.test(s), "isUserId");
-
-// ../../../packages/contracts/src/family.ts
 var SIBLINGS = ["chick", "crocodile", "rabbit"];
-
-// ../../../packages/contracts/src/sims/wildfire-model.ts
 var ANCHOR_IDS = [
   "restart-button",
   "clear-all-button",
@@ -955,11 +24,7 @@ var ANCHOR_IDS = [
 ];
 var EXTRA_ANCHOR_IDS = ["right-panel-tab", "right-panel", "vegetation-key-switch"];
 var ANY_ANCHOR_IDS = [...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS];
-
-// ../../../packages/contracts/src/actions.ts
 var PRESENTERS = ["hazbot", "activity", "sibling"];
-
-// ../../../packages/contracts/src/evidence.ts
 var MODEL_SHOWN_EVENT = "ModelShown";
 var CLAIM_FORMS = ["think", "claim"];
 var NO_EVIDENCE_REASONS = ["not-seen-yet", "none-of-these", "cannot-show", "attach-later"];
@@ -997,16 +62,10 @@ var NOTE_MAX_CHARS = 140;
 var QUESTION_SOURCES = ["activity", "chosen", "written"];
 var QUESTION_MAX_CHARS = 140;
 var QUESTION_MAX_VARIABLES = 16;
-
-// ../../../packages/contracts/src/opening.ts
 var OPENING_FORMS = ["modal", "beside"];
 var OPENING_IDS = ["wildfire-opening", "flood-opening", "evo-opening"];
 var OPENING_QUESTION_IDS = ["know", "wonder", "connect"];
-
-// ../../../packages/contracts/src/context.ts
 var CONTEXT_TRIGGERS = ["entry", "reopen"];
-
-// ../../../packages/contracts/src/statements/flood.ts
 var FLOOD_STATEMENTS = [
   {
     id: "ST-F-001",
@@ -1392,8 +451,6 @@ var FLOOD_PROPOSAL_STATEMENTS = [
   }
 ];
 var FLOOD_TRIAD_STATEMENTS = [...FLOOD_STATEMENTS, ...FLOOD_PROPOSAL_STATEMENTS];
-
-// ../../../packages/contracts/src/statements/wildfire.ts
 var WILDFIRE_STATEMENTS = [
   {
     id: "ST-W-001",
@@ -1820,8 +877,6 @@ var WILDFIRE_STATEMENTS = [
     responses: ["agree", "disagree", "wonder"]
   }
 ];
-
-// ../../../packages/contracts/src/engine.ts
 var ASSISTANCE_STATES = [
   "unaided",
   "cued",
@@ -1853,8 +908,6 @@ var EVIDENCE_REF_KINDS = ["run", "runPoint", "graph", "snapshot", "item"];
 var STATEMENT_RESPONSES = ["agree", "disagree", "wonder", "opinion"];
 var CERTAINTIES = ["not-sure", "a-little-sure", "fairly-sure", "very-sure"];
 var NOTICING_TARGET_IDS = [...ENGINE_TARGET_IDS, "vegetation-key"];
-
-// ../../../packages/contracts/src/sims/flooding-model.ts
 var FLOOD_BAR_ANCHORS = {
   "rain-intensity": { by: "testId", testId: "rain-intensity" },
   "rain-duration": { by: "testId", testId: "rain-duration" },
@@ -1877,8 +930,6 @@ var FLOOD_ANCHORS = {
   "reset-camera": { by: "testId", testId: "reset-camera" },
   ...FLOOD_BAR_ANCHORS
 };
-
-// ../../../packages/contracts/src/sims/flood-page-table.ts
 var PAGES = "docs/pedagogy/flooding-model/PAGES.md";
 var FLOOD_PAGE_TABLE = [
   {
@@ -2164,8 +1215,6 @@ var FLOOD_PAGE_TABLE = [
     ]
   }
 ];
-
-// ../../../packages/contracts/src/sims/flood-facts.ts
 var FLOOD_TIME_COURSE_NOT_IN_RECORD = {
   inRecord: false,
   reason: "The record holds a run's set-up at Start and its state at the end (day 14) only; flood logs no flooded area or gauge depth between them, so no peak, day of peak or time course is known (plan 011, finding 4; tier 2, units F6 and F7)."
@@ -2193,8 +1242,6 @@ var FLOOD_FACTS_NOT_OBSERVABLE = [
     reason: "Statement answers are not in these facts (the flood snapshot reads them from their own entries, F4). Nor are the student's words: `thinking` holds only the seqs and version numbers of the versions written (F8)."
   }
 ];
-
-// ../../../packages/contracts/src/sims/flood-time-course.ts
 var FLOOD_TIME_COURSE_FORMAT = {
   sim: "flooding-model",
   areaUnit: "acres",
@@ -2219,8 +1266,6 @@ var FLOOD_TIME_COURSE_FORMAT = {
   // Measured on F6's two real runs: see apps/activity/src/evidence/time-course.test.ts.
   maxEntryBytes: 16e3
 };
-
-// ../../../packages/contracts/src/sims/lab-facts.ts
 var LAB_READ_POINTS = ["pause", "cut", "moment"];
 var LAB_TIME_COURSE_FORMAT = {
   sim: "lab",
@@ -2234,8 +1279,6 @@ var LAB_TIME_COURSE_FORMAT = {
   maxEntryBytes: 1e3
 };
 var LAB_READ_KEYS = ["ticks", "template", "bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY", "farmStanding", "pavementStanding", "bankRainInRiver"];
-
-// ../../../packages/contracts/src/sims/wildfire-page-table.ts
 var PAGES2 = "docs/pedagogy/wildfire-model/PAGES.md";
 var PRESETS = "docs/research/pedagogy/12-presets.md";
 var SPARK_NOTE = {
@@ -2738,8 +1781,6 @@ var WILDFIRE_PAGE_TABLE = [
     ]
   }
 ];
-
-// ../../../packages/contracts/src/statements/intro-triads.ts
 var INTRO_STATEMENTS = [
   { id: "ST-FI-001", curriculum: "geo-flood-678", words: "Even in a big storm, most of the land on the map stays dry.", trueInModel: true, reader: { "kind": "peak-below-fraction", "fraction": 0.25, "mapAcres": 15815 }, hold: [{ item: "setting", id: "rain-amount", values: ["heavy"] }] },
   { id: "ST-FI-002", curriculum: "geo-flood-678", words: "In this storm, the water covers only a small part of the map.", trueInModel: true, reader: { "kind": "peak-below-fraction", "fraction": 0.25, "mapAcres": 15815 }, hold: [] },
@@ -2752,8 +1793,6 @@ var INTRO_STATEMENTS = [
   { id: "ST-WI-005", curriculum: "wildfire-830", words: "A fire keeps spreading until all the land in its zone has burned.", trueInModel: false, reader: { "kind": "most-unburned" }, hold: [] },
   { id: "ST-WI-006", curriculum: "wildfire-830", words: "A fire never stops on its own; people have to put it out.", trueInModel: false, reader: { "kind": "burns-out" }, hold: [] }
 ];
-
-// ../../../packages/contracts/src/claims/claim-affordances.ts
 var FLOOD_AFFORDANCES = [
   { "id": "rain-amount", "kind": "setting", "targets": [{ "kind": "anchor", "id": "rain-intensity" }], "pages": ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"], "tour": "lookAt anchor:rain-intensity\npointAt anchor:rain-intensity\npulse rain-intensity\nwait 3s\nclearPulse\ngoHome\n", "use": { "kind": "student-event", "event": "RainIntensityUpdated", "dataKey": null } },
   { "id": "storm-length", "kind": "setting", "targets": [{ "kind": "anchor", "id": "rain-duration" }], "pages": ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"], "tour": "lookAt anchor:rain-duration\npointAt anchor:rain-duration\npulse rain-duration\nwait 3s\nclearPulse\ngoHome\n", "use": { "kind": "student-event", "event": "StormDurationUpdated", "dataKey": null } },
@@ -2768,15 +1807,11 @@ var FLOOD_AFFORDANCES = [
   { "id": "map", "kind": "display", "targets": [{ "kind": "region", "name": "river-at-gauge-1" }, { "kind": "region", "name": "river-at-gauge-2" }, { "kind": "region", "name": "river-at-gauge-3" }, { "kind": "region", "name": "poi-general-store" }, { "kind": "region", "name": "poi-brookside-university" }, { "kind": "region", "name": "poi-retirement-village" }, { "kind": "region", "name": "poi-bend-elementary" }, { "kind": "region", "name": "poi-grocery-store" }, { "kind": "region", "name": "poi-hospital" }, { "kind": "region", "name": "poi-airport" }, { "kind": "region", "name": "poi-3d-movie-theater" }, { "kind": "region", "name": "poi-silver-high-school" }, { "kind": "region", "name": "poi-riverdale-mall" }, { "kind": "region", "name": "poi-amusement-park" }], "pages": ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"], "tour": "lookAt region:river-at-gauge-1:0\npointAt region:river-at-gauge-1:0\nwait 1500ms\nlookAt region:river-at-gauge-2:0\npointAt region:river-at-gauge-2:0\nwait 1500ms\nclearPulse\ngoHome\n", "use": { "kind": "not-observable" } },
   { "id": "time-slider", "kind": "display", "targets": [{ "kind": "anchor", "id": "time-slider" }], "pages": ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"], "tour": "lookAt anchor:time-slider\npointAt anchor:time-slider\npulse time-slider\nwait 3s\nclearPulse\ngoHome\n", "use": { "kind": "flood-consulted", "consulted": "time-slider", "which": null } }
 ];
-
-// ../../../packages/contracts/src/claims/claim-affordances-lab.ts
 var LAB_AFFORDANCES = [
   { "id": "starting-water-level", "kind": "setting", "targets": [{ "kind": "anchor", "id": "template-pulldown" }], "pages": ["a2p5"], "tour": "lookAt anchor:template-pulldown\npointAt anchor:template-pulldown\npulse template-pulldown\nwait 3s\nclearPulse\ngoHome\n", "use": { "kind": "student-event", "event": "PulldownChanged", "dataKey": null } },
   { "id": "rain", "kind": "setting", "targets": [{ "kind": "anchor", "id": "rain-slider" }], "pages": ["a2p5", "a3p2"], "tour": "lookAt anchor:rain-slider\npointAt anchor:rain-slider\npulse rain-slider\nwait 3s\nclearPulse\ngoHome\n", "use": { "kind": "student-event", "event": "SliderChanged", "dataKey": null } },
   { "id": "model-view", "kind": "display", "targets": [{ "kind": "anchor", "id": "model-view" }, { "kind": "region", "name": "river" }, { "kind": "region", "name": "left-bank" }, { "kind": "region", "name": "right-bank" }, { "kind": "region", "name": "farm" }, { "kind": "region", "name": "pavement" }], "pages": ["a2p5", "a3p2"], "tour": "lookAt anchor:model-view\npointAt anchor:model-view\nwait 3s\nclearPulse\ngoHome\n", "use": { "kind": "not-observable" } }
 ];
-
-// ../../../packages/contracts/src/claims/claim-moves.ts
 var ALL_WILDFIRE = { sim: "wildfire-model", pages: "every" };
 var ALL_FLOOD = { sim: "flooding-model", pages: "every" };
 var CAUSAL = { sim: "wildfire-model", pages: ["a2p3", "a2p5"] };
@@ -4206,8 +3241,6 @@ var ASK_LINK_MOVE = {
   ]
 };
 var LAB_PICK_MOVES = [LAB_CARD_MOVE, LAB_TOUR_MOVE, ...LAB_LADDER_MOVES];
-
-// ../../../packages/contracts/src/sims/evolution-readiness-page-table.ts
 var ER_PAGE_TABLE = [
   { id: "a1p3", incarnation: "five-sunlight-one-plant", sourceActivity: 1, activityTitle: "Evolution: Variation in Plants", pageTitle: "Growing healthy plants", open: false, provisional: true, confidence: "high" },
   { id: "a1p4", incarnation: "five-sunlight-three-plants-graph", sourceActivity: 1, activityTitle: "Evolution: Variation in Plants", pageTitle: "Flower box challenge", open: false, provisional: true, confidence: "high" },
@@ -4240,8 +3273,6 @@ var ER_PAGE_TABLE = [
 var ER_CURRICULUM_PAGE_IDS = ER_PAGE_TABLE.map((r) => r.id);
 var ER_PAGE_ORDER = ER_PAGE_TABLE.filter((r) => !r.open).map((r) => r.id);
 var ER_OPEN_PAGE_IDS = ER_PAGE_TABLE.filter((r) => r.open).map((r) => r.id);
-
-// ../../../packages/contracts/src/statements/evolution.ts
 var EVO_PROPOSED_STATEMENTS = [
   {
     id: "ST-E-001",
@@ -4644,8 +3675,6 @@ var EVO_PROPOSED_STATEMENTS = [
     responses: ["agree", "disagree", "wonder"]
   }
 ];
-
-// ../src/evidence/opening.ts
 var SHOWN_KEYS = ["kind", "openingId", "phase", "form"];
 var ANSWER_KEYS = ["kind", "openingId", "phase", "shownSeq", "questionId", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
 var DISMISSED_KEYS = ["kind", "openingId", "phase", "shownSeq"];
@@ -4690,8 +3719,6 @@ function openingLinkProblem(x, earlier) {
   return null;
 }
 __name(openingLinkProblem, "openingLinkProblem");
-
-// ../src/evidence/context.ts
 var SHOWN_KEYS2 = ["kind", "deckId", "phase", "form", "trigger"];
 var DISMISSED_KEYS2 = ["kind", "deckId", "phase", "shownSeq", "reached", "of"];
 var STAMPS2 = ["seq", "at", "rung"];
@@ -4726,8 +3753,6 @@ function contextLinkProblem(x, earlier) {
   return null;
 }
 __name(contextLinkProblem, "contextLinkProblem");
-
-// ../src/evidence/prove.ts
 var PROVE_KEY_PREFIX = "R-prove:";
 var isProveSupport = /* @__PURE__ */ __name((e) => e !== void 0 && e.kind === "support" && typeof e.decisionKey === "string" && e.decisionKey.startsWith(PROVE_KEY_PREFIX), "isProveSupport");
 function isProvePosing(entries, p) {
@@ -4736,8 +3761,6 @@ function isProvePosing(entries, p) {
   return isProveSupport(entries.find((x) => x.seq === s));
 }
 __name(isProvePosing, "isProvePosing");
-
-// ../src/evidence/cmm.ts
 var KEYS = ["kind", "posedSeq", "statementId", "who", "move", "text", "cited"];
 var OPTIONAL = ["said"];
 var STAMPS3 = ["seq", "at", "rung"];
@@ -4800,8 +3823,6 @@ function cmmTurnLinkProblem(x, earlier) {
   return null;
 }
 __name(cmmTurnLinkProblem, "cmmTurnLinkProblem");
-
-// ../src/evidence/storyboard.ts
 var CURRICULUM = /^[A-Za-z0-9._:-]{1,64}$/;
 var ID_MAX = 200;
 var TITLE_MAX = 200;
@@ -5000,8 +4021,6 @@ function storyboardLinkProblem(x, earlier) {
   return created ? null : `no storyboard of ${String(x.curriculum)} was created in the record before this ${String(x.op)}`;
 }
 __name(storyboardLinkProblem, "storyboardLinkProblem");
-
-// ../src/evidence/note.ts
 var KEYS3 = ["kind", "item", "text"];
 var STAMPS5 = ["seq", "at", "rung"];
 var isRecord5 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
@@ -5031,9 +4050,9 @@ __name(noteProblem, "noteProblem");
 function noteLinkProblem(x, earlier) {
   if (!isRecord5(x) || x.kind !== "note") return null;
   if (!earlier.some((e) => e.kind === "saved" && e.item === x.item)) return `item ${String(x.item)} was never saved`;
-  const title2 = x.field === "title";
-  const now = title2 ? titleOf(earlier, x.item) : noteOf(earlier, x.item);
-  if (x.text === now) return x.text === null ? `item ${String(x.item)} has no ${title2 ? "title" : "note"} to remove` : `the ${title2 ? "title" : "note"} is unchanged`;
+  const title = x.field === "title";
+  const now = title ? titleOf(earlier, x.item) : noteOf(earlier, x.item);
+  if (x.text === now) return x.text === null ? `item ${String(x.item)} has no ${title ? "title" : "note"} to remove` : `the ${title ? "title" : "note"} is unchanged`;
   return null;
 }
 __name(noteLinkProblem, "noteLinkProblem");
@@ -5049,8 +4068,6 @@ function titleOf(entries, item) {
   return text;
 }
 __name(titleOf, "titleOf");
-
-// ../src/evidence/question.ts
 var KEYS4 = ["kind", "source", "activity", "text"];
 var OPTIONAL3 = ["variables"];
 var VARIABLE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -5091,8 +4108,6 @@ function questionProblem(x) {
   return null;
 }
 __name(questionProblem, "questionProblem");
-
-// ../src/evidence/frames.ts
 var FRAMED_KINDS = /* @__PURE__ */ new Set(["student-event", "saved"]);
 var carriesFrame = /* @__PURE__ */ __name((kind) => FRAMED_KINDS.has(kind), "carriesFrame");
 function ownFrame(e) {
@@ -5159,8 +4174,6 @@ function itemView(entries, saved) {
   return setupView(entries, saved.frame, setupsOf(entries).get(saved.seq) ?? null);
 }
 __name(itemView, "itemView");
-
-// ../src/evidence/saved.ts
 function itemIdOf(x) {
   return x.pausedSeq === null ? `run:${x.sessionId}:${x.startedSeq}` : `moment:${x.sessionId}:${x.startedSeq}:${x.pausedSeq}`;
 }
@@ -5297,8 +4310,6 @@ function attachmentsOf(entries, thinkingSeq) {
   return [...current.values()];
 }
 __name(attachmentsOf, "attachmentsOf");
-
-// ../src/evidence/claims.ts
 var CLAIM_ID = /^claim-[1-9]\d*$/;
 var SUB_QUESTION_ID = /^subq-[1-9]\d*$/;
 var QUESTION_TARGET = "question";
@@ -5321,14 +4332,14 @@ function claimEvidence(entries, claim) {
 __name(claimEvidence, "claimEvidence");
 var evidenceCount = /* @__PURE__ */ __name((ev) => ev.runs.length + ev.items.length, "evidenceCount");
 function attachedTargets(entries, claim) {
-  const on2 = [];
+  const on = [];
   for (const e of entries) {
     if (e.kind !== "claim-attached" && e.kind !== "claim-detached" || e.claim !== claim) continue;
-    const i = on2.indexOf(e.target);
-    if (i >= 0) on2.splice(i, 1);
-    if (e.kind === "claim-attached") on2.push(e.target);
+    const i = on.indexOf(e.target);
+    if (i >= 0) on.splice(i, 1);
+    if (e.kind === "claim-attached") on.push(e.target);
   }
-  return on2;
+  return on;
 }
 __name(attachedTargets, "attachedTargets");
 function subQuestionsOf(entries) {
@@ -5451,8 +4462,6 @@ function claimEntryLinkProblem(x, earlier) {
   return attachedTargets(earlier, e.claim).includes(e.target) ? null : `${e.claim} is not attached to ${e.target}`;
 }
 __name(claimEntryLinkProblem, "claimEntryLinkProblem");
-
-// ../src/evidence/rationale.ts
 var KEYS6 = ["kind", "stanceSeq", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
 var STAMPS9 = ["seq", "at", "rung"];
 var isRecord9 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
@@ -5488,8 +4497,6 @@ function rationaleLinkProblem(x, earlier) {
   return null;
 }
 __name(rationaleLinkProblem, "rationaleLinkProblem");
-
-// ../src/evidence/runs.ts
 function deriveRunCores(entries, lifecycle) {
   if (!lifecycle) return [];
   const tracker = lifecycle.create();
@@ -5519,8 +4526,6 @@ function deriveRunCores(entries, lifecycle) {
   return runs;
 }
 __name(deriveRunCores, "deriveRunCores");
-
-// ../src/evidence/statement.ts
 var POSED_KEYS = ["kind", "statementId", "presenter", "words", "response", "supportSeq"];
 var SIBLING_POSED_KEYS = ["kind", "statementId", "presenter", "sibling", "words", "response", "supportSeq", "shownSeq"];
 var SIGN_WORD_ACTIONS = ["showSigns", "changeSign", "familyDeliberate"];
@@ -5533,13 +4538,13 @@ var isRecord10 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "objec
 var isSeq7 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText5 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf5 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
-function refProblem(ref2, i) {
-  if (!isRecord10(ref2) || !oneOf5(EVIDENCE_REF_KINDS, ref2.kind)) return `evidence[${i}] is not an evidence reference`;
-  if (ref2.kind === "run" && !isSeq7(ref2.run)) return `evidence[${i}] is a run reference without a run number`;
-  if (ref2.kind === "item" && !isText5(ref2.item)) return `evidence[${i}] is an item reference without an item id`;
-  if (ref2.kind === "runPoint") {
-    if (!isSeq7(ref2.startedSeq) || !isSeq7(ref2.atSeq)) return `evidence[${i}] is a run point without startedSeq and atSeq`;
-    if (ref2.atSeq < ref2.startedSeq) return `evidence[${i}] is a run point whose atSeq comes before its startedSeq`;
+function refProblem(ref, i) {
+  if (!isRecord10(ref) || !oneOf5(EVIDENCE_REF_KINDS, ref.kind)) return `evidence[${i}] is not an evidence reference`;
+  if (ref.kind === "run" && !isSeq7(ref.run)) return `evidence[${i}] is a run reference without a run number`;
+  if (ref.kind === "item" && !isText5(ref.item)) return `evidence[${i}] is an item reference without an item id`;
+  if (ref.kind === "runPoint") {
+    if (!isSeq7(ref.startedSeq) || !isSeq7(ref.atSeq)) return `evidence[${i}] is a run point without startedSeq and atSeq`;
+    if (ref.atSeq < ref.startedSeq) return `evidence[${i}] is a run point whose atSeq comes before its startedSeq`;
   }
   return null;
 }
@@ -5680,8 +4685,6 @@ function signLinkProblem(x, earlier) {
   return null;
 }
 __name(signLinkProblem, "signLinkProblem");
-
-// ../src/evidence/time-course.ts
 var KEYS7 = ["kind", "sim", "actor", "endedSeq", "points", "holes", "nonFinite", "areaUnit", "areaFactor", "gaugeUnit", "gaugeFactor", "decimals", "area", "gauges"];
 var OPTIONAL5 = ["readAt"];
 var STAMPS11 = ["seq", "at", "rung"];
@@ -5779,9 +4782,9 @@ function labTimeCourseProblem(x) {
     if (x[k] !== null && !isCount(x[k])) return `${k} is neither null nor a whole number from 0`;
   }
   if (x.riverTopY !== null && !Number.isInteger(x.riverTopY)) return "riverTopY is neither null nor a whole number";
-  for (const group3 of [LAB_BANK, LAB_SURFACE]) {
-    const nulls = group3.filter((k) => x[k] === null).length;
-    if (nulls !== 0 && nulls !== group3.length) return `${group3.join(", ")} are not all null or all present`;
+  for (const group of [LAB_BANK, LAB_SURFACE]) {
+    const nulls = group.filter((k) => x[k] === null).length;
+    if (nulls !== 0 && nulls !== group.length) return `${group.join(", ")} are not all null or all present`;
   }
   if ("bankRainInRiver" in x) {
     if (x.bankRainInRiver !== null && !isCount(x.bankRainInRiver)) return "bankRainInRiver is neither null nor a whole number from 0";
@@ -5804,8 +4807,6 @@ function labTimeCourseLinkProblem(x, earlier) {
   return null;
 }
 __name(labTimeCourseLinkProblem, "labTimeCourseLinkProblem");
-
-// ../src/evidence/upgrade.ts
 function upgradeEntry(entry) {
   if (entry === null || typeof entry !== "object") return entry;
   if (entry.kind === "thinking") {
@@ -5825,8 +4826,6 @@ function upgradeEntry(entry) {
   };
 }
 __name(upgradeEntry, "upgradeEntry");
-
-// ../src/evidence/export.ts
 var isRecord12 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isContentLine = /* @__PURE__ */ __name((x) => isRecord12(x) && typeof x.content === "string" && !("kind" in x), "isContentLine");
 function contentProblem(x) {
@@ -5858,8 +4857,8 @@ function parseExport(text) {
     if (problem !== null) throw new Error(`line ${i + 1}: statement entry refused: ${problem}`);
     const opening = openingProblem(entry) ?? openingLinkProblem(entry, out);
     if (opening !== null) throw new Error(`line ${i + 1}: opening entry refused: ${opening}`);
-    const context2 = contextProblem(entry) ?? contextLinkProblem(entry, out);
-    if (context2 !== null) throw new Error(`line ${i + 1}: context entry refused: ${context2}`);
+    const context = contextProblem(entry) ?? contextLinkProblem(entry, out);
+    if (context !== null) throw new Error(`line ${i + 1}: context entry refused: ${context}`);
     const timeCourse = timeCourseProblem(entry) ?? timeCourseLinkProblem(entry, out);
     if (timeCourse !== null) throw new Error(`line ${i + 1}: time-course entry refused: ${timeCourse}`);
     const story = storyboardProblem(entry) ?? storyboardLinkProblem(entry, out);
@@ -5887,8 +4886,6 @@ function parseExport(text) {
   return { entries: out, content };
 }
 __name(parseExport, "parseExport");
-
-// ../src/users/server/checks.ts
 function entryProblem(priorText, line) {
   try {
     const { entries, content } = parseExport(`${priorText}${line}
@@ -5901,8 +4898,6 @@ function entryProblem(priorText, line) {
   }
 }
 __name(entryProblem, "entryProblem");
-
-// ../src/users/server/rules.ts
 var DEMO_USER_SIMS = ["wildfire-model", "flooding-model", "connected-bio-spaces", "evolution-readiness", "lab"];
 var DEMO_USER_PIECES = ["picture", "state", "replay"];
 var SERVER_MAX_BACKUPS = 3;
@@ -5948,23 +4943,18 @@ function entryShapeProblem(body) {
 }
 __name(entryShapeProblem, "entryShapeProblem");
 var isDotSegment = /* @__PURE__ */ __name((seg) => /^(\.|%2e){1,2}$/i.test(seg), "isDotSegment");
-
-// ../src/users/server/edge.ts
 var MARK_INLINE_MAX = 1e6;
-var HttpError = class extends Error {
+var HttpError = (_a = class extends Error {
   constructor(status, message, body = {}) {
     super(message);
+    __publicField(this, "status");
+    __publicField(this, "body");
     this.status = status;
     this.body = body;
   }
-  status;
-  body;
-  static {
-    __name(this, "HttpError");
-  }
-};
+}, __name(_a, "HttpError"), _a);
 var JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
-var send2 = /* @__PURE__ */ __name((status, body) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS }), "send");
+var send = /* @__PURE__ */ __name((status, body) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS }), "send");
 var sendRaw = /* @__PURE__ */ __name((status, body) => new Response(body, { status, headers: JSON_HEADERS }), "sendRaw");
 var utf8 = new TextEncoder();
 var byteLength = /* @__PURE__ */ __name((s) => utf8.encode(s).byteLength, "byteLength");
@@ -6027,23 +5017,23 @@ function createEdgeUsersApi(o = {}) {
       return null;
     }
   }, "placeOf");
-  const dropUnreferenced = /* @__PURE__ */ __name(async (env2, keys) => {
+  const dropUnreferenced = /* @__PURE__ */ __name(async (env, keys) => {
     const unique = [...new Set(keys)];
     if (unique.length === 0) return;
     const list = JSON.stringify(unique);
-    const still = await env2.DB.prepare(
+    const still = await env.DB.prepare(
       "SELECT object FROM pieces WHERE object IN (SELECT value FROM json_each(?1)) UNION SELECT object FROM marks WHERE object IN (SELECT value FROM json_each(?1))"
     ).bind(list).all();
     const kept = new Set(still.results.map((r) => r.object));
     const gone = unique.filter((k) => !kept.has(k));
-    for (let i = 0; i < gone.length; i += 1e3) await env2.PIECES.delete(gone.slice(i, i + 1e3));
+    for (let i = 0; i < gone.length; i += 1e3) await env.PIECES.delete(gone.slice(i, i + 1e3));
   }, "dropUnreferenced");
-  const getUser = /* @__PURE__ */ __name(async (env2, id) => {
-    const [u, entries, marks, pieces] = await env2.DB.batch([
-      userRow(env2.DB, id),
-      env2.DB.prepare("SELECT sim, line FROM entries WHERE slot = ? ORDER BY sim, seq").bind(id),
-      env2.DB.prepare("SELECT mkey, value, object FROM marks WHERE slot = ? ORDER BY mkey").bind(id),
-      env2.DB.prepare("SELECT sim, item, piece FROM pieces WHERE slot = ? ORDER BY sim, item, piece").bind(id)
+  const getUser = /* @__PURE__ */ __name(async (env, id) => {
+    const [u, entries, marks, pieces] = await env.DB.batch([
+      userRow(env.DB, id),
+      env.DB.prepare("SELECT sim, line FROM entries WHERE slot = ? ORDER BY sim, seq").bind(id),
+      env.DB.prepare("SELECT mkey, value, object FROM marks WHERE slot = ? ORDER BY mkey").bind(id),
+      env.DB.prepare("SELECT sim, item, piece FROM pieces WHERE slot = ? ORDER BY sim, item, piece").bind(id)
     ]);
     const row = u.results[0];
     if (!row) throw unknownUser();
@@ -6058,7 +5048,7 @@ function createEdgeUsersApi(o = {}) {
     for (const m of marks.results) {
       if (m.value !== null) markOut[m.mkey] = m.value;
       else if (m.object !== null) {
-        const obj = await env2.PIECES.get(m.object);
+        const obj = await env.PIECES.get(m.object);
         if (obj) markOut[m.mkey] = await obj.text();
       }
     }
@@ -6067,23 +5057,23 @@ function createEdgeUsersApi(o = {}) {
     const text = `{"id":${JSON.stringify(id)},"place":${JSON.stringify(placeOf(row.place))},"records":{${records}},"marks":${JSON.stringify(markOut)},"content":${JSON.stringify(content)}}`;
     return sendRaw(200, text);
   }, "getUser");
-  const createUser = /* @__PURE__ */ __name(async (env2, id) => {
-    const r = await env2.DB.prepare("INSERT INTO users (slot, made, place) VALUES (?, ?, NULL) ON CONFLICT (slot) DO NOTHING").bind(id, now()).run();
+  const createUser = /* @__PURE__ */ __name(async (env, id) => {
+    const r = await env.DB.prepare("INSERT INTO users (slot, made, place) VALUES (?, ?, NULL) ON CONFLICT (slot) DO NOTHING").bind(id, now()).run();
     return (r.meta.changes ?? 0) > 0;
   }, "createUser");
-  const append = /* @__PURE__ */ __name(async (env2, id, sim, body) => {
+  const append = /* @__PURE__ */ __name(async (env, id, sim, body) => {
     const shape = entryShapeProblem(body);
     if (shape !== null) throw new HttpError(400, shape);
     const e = body;
     const line = JSON.stringify(e);
-    const [u, stored] = await env2.DB.batch([
-      userRow(env2.DB, id),
-      env2.DB.prepare("SELECT seq, line FROM entries WHERE slot = ? AND sim = ? ORDER BY seq").bind(id, sim)
+    const [u, stored] = await env.DB.batch([
+      userRow(env.DB, id),
+      env.DB.prepare("SELECT seq, line FROM entries WHERE slot = ? AND sim = ? ORDER BY seq").bind(id, sim)
     ]);
     if (!u.results[0]) throw unknownUser();
     const rows = stored.results;
     const last = rows.length > 0 ? rows[rows.length - 1].seq : 0;
-    const refuse = /* @__PURE__ */ __name((held2, lastNow) => e.seq <= lastNow && held2.some((r) => r.line === line) ? send2(200, { last: lastNow, already: true }) : send2(409, { error: "seq", last: lastNow }), "refuse");
+    const refuse = /* @__PURE__ */ __name((held2, lastNow) => e.seq <= lastNow && held2.some((r) => r.line === line) ? send(200, { last: lastNow, already: true }) : send(409, { error: "seq", last: lastNow }), "refuse");
     if (e.seq !== last + 1) return refuse(rows, last);
     const lines = rows.map((r) => r.line);
     const prior = lines.length > 0 ? `${lines.join("\n")}
@@ -6091,11 +5081,11 @@ function createEdgeUsersApi(o = {}) {
     const problem = checks.entryProblem(prior, line);
     if (problem !== null) throw new HttpError(400, `entry refused: ${problem}`);
     const place = { sim, page: pageOfLines([...lines, line]), at: now() };
-    const [ins] = await env2.DB.batch([
-      env2.DB.prepare(
+    const [ins] = await env.DB.batch([
+      env.DB.prepare(
         "INSERT INTO entries (slot, sim, seq, line) SELECT ?1, ?2, ?3, ?4 WHERE (SELECT COALESCE(MAX(seq), 0) FROM entries WHERE slot = ?1 AND sim = ?2) = ?3 - 1 AND EXISTS (SELECT 1 FROM users WHERE slot = ?1)"
       ).bind(id, sim, e.seq, line),
-      env2.DB.prepare("UPDATE users SET place = ?1 WHERE slot = ?2 AND EXISTS (SELECT 1 FROM entries WHERE slot = ?2 AND sim = ?3 AND seq = ?4 AND line = ?5)").bind(
+      env.DB.prepare("UPDATE users SET place = ?1 WHERE slot = ?2 AND EXISTS (SELECT 1 FROM entries WHERE slot = ?2 AND sim = ?3 AND seq = ?4 AND line = ?5)").bind(
         JSON.stringify(place),
         id,
         sim,
@@ -6103,109 +5093,109 @@ function createEdgeUsersApi(o = {}) {
         line
       )
     ]);
-    if ((ins.meta.changes ?? 0) > 0) return send2(200, { last: e.seq });
-    const now2 = await env2.DB.prepare("SELECT seq, line FROM entries WHERE slot = ? AND sim = ? ORDER BY seq").bind(id, sim).all();
-    if (!await userRow(env2.DB, id).first()) throw unknownUser();
+    if ((ins.meta.changes ?? 0) > 0) return send(200, { last: e.seq });
+    const now2 = await env.DB.prepare("SELECT seq, line FROM entries WHERE slot = ? AND sim = ? ORDER BY seq").bind(id, sim).all();
+    if (!await userRow(env.DB, id).first()) throw unknownUser();
     const held = now2.results;
     return refuse(held, held.length > 0 ? held[held.length - 1].seq : 0);
   }, "append");
-  const backupsOf = /* @__PURE__ */ __name(async (env2, id) => {
-    const r = await env2.DB.prepare("SELECT slot FROM users WHERE slot > ? AND slot < ?").bind(`${id}.`, `${id}/`).all();
+  const backupsOf = /* @__PURE__ */ __name(async (env, id) => {
+    const r = await env.DB.prepare("SELECT slot FROM users WHERE slot > ? AND slot < ?").bind(`${id}.`, `${id}/`).all();
     const prefix = `${id}.`;
     return r.results.map((x) => x.slot.slice(prefix.length)).filter((n) => /^[0-9]+$/.test(n)).map(Number).sort((a, b) => a - b);
   }, "backupsOf");
-  const reset = /* @__PURE__ */ __name(async (env2, id) => {
-    await needUser(env2.DB, id);
-    const backups = await backupsOf(env2, id);
+  const reset = /* @__PURE__ */ __name(async (env, id) => {
+    await needUser(env.DB, id);
+    const backups = await backupsOf(env, id);
     const n = (backups.length ? Math.max(...backups) : 0) + 1;
     const kept = [...backups, n];
     const dropped = [];
     while (kept.length > SERVER_MAX_BACKUPS) dropped.push(kept.shift());
     const droppedSlots = dropped.map((d) => `${id}.${d}`);
-    const objects = droppedSlots.length === 0 ? [] : (await env2.DB.prepare(
+    const objects = droppedSlots.length === 0 ? [] : (await env.DB.prepare(
       "SELECT object FROM pieces WHERE slot IN (SELECT value FROM json_each(?1)) UNION SELECT object FROM marks WHERE object IS NOT NULL AND slot IN (SELECT value FROM json_each(?1))"
     ).bind(JSON.stringify(droppedSlots)).all()).results.map((r) => r.object);
     try {
-      await env2.DB.batch([
+      await env.DB.batch([
         // The live user becomes `<id>.<n>` (its rows follow: ON UPDATE CASCADE).
-        env2.DB.prepare("UPDATE users SET slot = ? WHERE slot = ?").bind(`${id}.${n}`, id),
-        env2.DB.prepare("INSERT INTO users (slot, made, place) VALUES (?, ?, NULL)").bind(id, now()),
-        env2.DB.prepare("DELETE FROM users WHERE slot IN (SELECT value FROM json_each(?))").bind(JSON.stringify(droppedSlots))
+        env.DB.prepare("UPDATE users SET slot = ? WHERE slot = ?").bind(`${id}.${n}`, id),
+        env.DB.prepare("INSERT INTO users (slot, made, place) VALUES (?, ?, NULL)").bind(id, now()),
+        env.DB.prepare("DELETE FROM users WHERE slot IN (SELECT value FROM json_each(?))").bind(JSON.stringify(droppedSlots))
       ]);
     } catch (err) {
       throw new HttpError(409, `the user is being reset elsewhere (${String(err?.message ?? err)})`, { error: "busy" });
     }
-    await dropUnreferenced(env2, objects);
+    await dropUnreferenced(env, objects);
     return n;
   }, "reset");
-  const copy = /* @__PURE__ */ __name(async (env2, id, to) => {
-    await needUser(env2.DB, id);
-    if (await userRow(env2.DB, to).first()) throw new HttpError(409, "that id is taken", { error: "exists" });
+  const copy = /* @__PURE__ */ __name(async (env, id, to) => {
+    await needUser(env.DB, id);
+    if (await userRow(env.DB, to).first()) throw new HttpError(409, "that id is taken", { error: "exists" });
     try {
-      await env2.DB.batch([
-        env2.DB.prepare("INSERT INTO users (slot, made, place) SELECT ?1, ?2, place FROM users WHERE slot = ?3").bind(to, now(), id),
-        env2.DB.prepare("INSERT INTO entries (slot, sim, seq, line) SELECT ?1, sim, seq, line FROM entries WHERE slot = ?2").bind(to, id),
-        env2.DB.prepare("INSERT INTO marks (slot, mkey, value, object) SELECT ?1, mkey, value, object FROM marks WHERE slot = ?2").bind(to, id),
-        env2.DB.prepare("INSERT INTO pieces (slot, sim, item, piece, object) SELECT ?1, sim, item, piece, object FROM pieces WHERE slot = ?2").bind(to, id)
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO users (slot, made, place) SELECT ?1, ?2, place FROM users WHERE slot = ?3").bind(to, now(), id),
+        env.DB.prepare("INSERT INTO entries (slot, sim, seq, line) SELECT ?1, sim, seq, line FROM entries WHERE slot = ?2").bind(to, id),
+        env.DB.prepare("INSERT INTO marks (slot, mkey, value, object) SELECT ?1, mkey, value, object FROM marks WHERE slot = ?2").bind(to, id),
+        env.DB.prepare("INSERT INTO pieces (slot, sim, item, piece, object) SELECT ?1, sim, item, piece, object FROM pieces WHERE slot = ?2").bind(to, id)
       ]);
     } catch {
       throw new HttpError(409, "that id is taken", { error: "exists" });
     }
   }, "copy");
-  const putPiece = /* @__PURE__ */ __name(async (env2, id, sim, item, piece, text) => {
-    const old = await env2.DB.prepare("SELECT object FROM pieces WHERE slot = ? AND sim = ? AND item = ? AND piece = ?").bind(id, sim, item, piece).first();
+  const putPiece = /* @__PURE__ */ __name(async (env, id, sim, item, piece, text) => {
+    const old = await env.DB.prepare("SELECT object FROM pieces WHERE slot = ? AND sim = ? AND item = ? AND piece = ?").bind(id, sim, item, piece).first();
     const key = `p/${newKey()}`;
-    await env2.PIECES.put(key, text, { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+    await env.PIECES.put(key, text, { httpMetadata: { contentType: "application/json; charset=utf-8" } });
     let changes = 0;
     try {
-      const r = await env2.DB.prepare(
+      const r = await env.DB.prepare(
         "INSERT INTO pieces (slot, sim, item, piece, object) SELECT ?1, ?2, ?3, ?4, ?5 WHERE EXISTS (SELECT 1 FROM users WHERE slot = ?1) ON CONFLICT (slot, sim, item, piece) DO UPDATE SET object = excluded.object"
       ).bind(id, sim, item, piece, key).run();
       changes = r.meta.changes ?? 0;
     } catch (err) {
-      await env2.PIECES.delete(key);
+      await env.PIECES.delete(key);
       throw err;
     }
     if (changes === 0) {
-      await env2.PIECES.delete(key);
+      await env.PIECES.delete(key);
       throw unknownUser();
     }
-    if (old) await dropUnreferenced(env2, [old.object]);
+    if (old) await dropUnreferenced(env, [old.object]);
   }, "putPiece");
-  const deletePieces = /* @__PURE__ */ __name(async (env2, id, sim, item) => {
+  const deletePieces = /* @__PURE__ */ __name(async (env, id, sim, item) => {
     const where = item === null ? "slot = ?1 AND sim = ?2" : "slot = ?1 AND sim = ?2 AND item = ?3";
     const binds = item === null ? [id, sim] : [id, sim, item];
-    const [had] = await env2.DB.batch([
-      env2.DB.prepare(`SELECT object FROM pieces WHERE ${where}`).bind(...binds),
-      env2.DB.prepare(`DELETE FROM pieces WHERE ${where}`).bind(...binds)
+    const [had] = await env.DB.batch([
+      env.DB.prepare(`SELECT object FROM pieces WHERE ${where}`).bind(...binds),
+      env.DB.prepare(`DELETE FROM pieces WHERE ${where}`).bind(...binds)
     ]);
     const objects = had.results.map((r) => r.object);
-    await dropUnreferenced(env2, objects);
+    await dropUnreferenced(env, objects);
     return objects.length;
   }, "deletePieces");
-  const putMark = /* @__PURE__ */ __name(async (env2, id, k, value) => {
-    const old = await env2.DB.prepare("SELECT object FROM marks WHERE slot = ? AND mkey = ?").bind(id, k).first();
+  const putMark = /* @__PURE__ */ __name(async (env, id, k, value) => {
+    const old = await env.DB.prepare("SELECT object FROM marks WHERE slot = ? AND mkey = ?").bind(id, k).first();
     if (value === null) {
-      await env2.DB.prepare("DELETE FROM marks WHERE slot = ? AND mkey = ?").bind(id, k).run();
+      await env.DB.prepare("DELETE FROM marks WHERE slot = ? AND mkey = ?").bind(id, k).run();
     } else {
       let inline = value;
       let object = null;
       if (byteLength(value) > MARK_INLINE_MAX) {
         object = `m/${newKey()}`;
         inline = null;
-        await env2.PIECES.put(object, value, { httpMetadata: { contentType: "text/plain; charset=utf-8" } });
+        await env.PIECES.put(object, value, { httpMetadata: { contentType: "text/plain; charset=utf-8" } });
       }
-      const r = await env2.DB.prepare(
+      const r = await env.DB.prepare(
         "INSERT INTO marks (slot, mkey, value, object) SELECT ?1, ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM users WHERE slot = ?1) ON CONFLICT (slot, mkey) DO UPDATE SET value = excluded.value, object = excluded.object"
       ).bind(id, k, inline, object).run();
       if ((r.meta.changes ?? 0) === 0) {
-        if (object) await env2.PIECES.delete(object);
+        if (object) await env.PIECES.delete(object);
         throw unknownUser();
       }
     }
-    if (old?.object) await dropUnreferenced(env2, [old.object]);
+    if (old?.object) await dropUnreferenced(env, [old.object]);
   }, "putMark");
-  const route = /* @__PURE__ */ __name(async (req, env2) => {
+  const route = /* @__PURE__ */ __name(async (req, env) => {
     const url = new URL(req.url);
     if (url.pathname.split("/").some(isDotSegment)) throw new HttpError(400, "a bad path");
     if (url.pathname !== API_BASE && !url.pathname.startsWith(`${API_BASE}/`)) throw new HttpError(404, "not an API route");
@@ -6218,17 +5208,17 @@ function createEdgeUsersApi(o = {}) {
     const method = req.method;
     if (parts.length === 0) {
       if (method !== "GET") throw new HttpError(405, "method not allowed");
-      return send2(200, { api: DEMO_USERS_API, version: DEMO_USERS_API_VERSION });
+      return send(200, { api: DEMO_USERS_API, version: DEMO_USERS_API_VERSION });
     }
     const id = parts[0];
     if (!isUserId(id)) throw new HttpError(400, "not a user id", { error: "bad-id" });
     const rest = parts.slice(1);
     const key = `${method} ${rest.map((p, i) => i === 0 ? p : "*").join("/")}`;
     if (rest.length === 0) {
-      if (method === "GET") return getUser(env2, id);
+      if (method === "GET") return getUser(env, id);
       if (method === "PUT") {
-        const made = await createUser(env2, id);
-        return send2(made ? 201 : 200, { id, made });
+        const made = await createUser(env, id);
+        return send(made ? 201 : 200, { id, made });
       }
       throw new HttpError(405, "method not allowed");
     }
@@ -6246,7 +5236,7 @@ function createEdgeUsersApi(o = {}) {
         if (rest.length !== 3 || rest[2] !== "entries") break;
         const s = checkSim();
         const body = await readJson(req, CAPS.entry);
-        return append(env2, id, s, body);
+        return append(env, id, s, body);
       }
       case "GET content/*/*/*":
       case "PUT content/*/*/*": {
@@ -6255,10 +5245,10 @@ function createEdgeUsersApi(o = {}) {
         const item = checkItem(rest[2]);
         const piece = rest[3];
         if (!isPiece(piece)) throw new HttpError(400, "not a content piece", { error: "bad-piece" });
-        await needUser(env2.DB, id);
+        await needUser(env.DB, id);
         if (method === "GET") {
-          const row = await env2.DB.prepare("SELECT object FROM pieces WHERE slot = ? AND sim = ? AND item = ? AND piece = ?").bind(id, s, item, piece).first();
-          const obj = row ? await env2.PIECES.get(row.object) : null;
+          const row = await env.DB.prepare("SELECT object FROM pieces WHERE slot = ? AND sim = ? AND item = ? AND piece = ?").bind(id, s, item, piece).first();
+          const obj = row ? await env.PIECES.get(row.object) : null;
           if (!obj) throw new HttpError(404, "no such piece", { error: "no-piece" });
           return sendRaw(200, obj.body);
         }
@@ -6268,17 +5258,17 @@ function createEdgeUsersApi(o = {}) {
         } catch {
           throw new HttpError(400, "the body is not JSON");
         }
-        await putPiece(env2, id, s, item, piece, text);
-        return send2(200, { ok: true });
+        await putPiece(env, id, s, item, piece, text);
+        return send(200, { ok: true });
       }
       case "DELETE content/*/*":
       case "DELETE content/*": {
         if (rest.length > 3) break;
         const s = checkSim();
         const item = rest.length === 3 ? checkItem(rest[2]) : null;
-        await needUser(env2.DB, id);
-        const removed = await deletePieces(env2, id, s, item);
-        return send2(200, item === null ? { removed } : { ok: true });
+        await needUser(env.DB, id);
+        const removed = await deletePieces(env, id, s, item);
+        return send(200, item === null ? { removed } : { ok: true });
       }
       case "PUT marks/*":
       case "DELETE marks/*": {
@@ -6289,61 +5279,55 @@ function createEdgeUsersApi(o = {}) {
         if (method === "PUT" && (typeof body !== "object" || body === null || typeof body.value !== "string")) {
           throw new HttpError(400, "a mark is { value: <string> }");
         }
-        await needUser(env2.DB, id);
-        await putMark(env2, id, k, method === "PUT" ? body.value : null);
-        return send2(200, { ok: true });
+        await needUser(env.DB, id);
+        await putMark(env, id, k, method === "PUT" ? body.value : null);
+        return send(200, { ok: true });
       }
       case "GET place":
       case "PUT place": {
         if (rest.length !== 1) break;
-        if (method === "GET") return send2(200, { place: placeOf((await needUser(env2.DB, id)).place) });
+        if (method === "GET") return send(200, { place: placeOf((await needUser(env.DB, id)).place) });
         const body = await readJson(req, CAPS.small);
         if (!isPlace(body)) throw new HttpError(400, "a place is { sim, page, at }");
-        const r = await env2.DB.prepare("UPDATE users SET place = ? WHERE slot = ?").bind(JSON.stringify({ sim: body.sim, page: body.page, at: body.at }), id).run();
+        const r = await env.DB.prepare("UPDATE users SET place = ? WHERE slot = ?").bind(JSON.stringify({ sim: body.sim, page: body.page, at: body.at }), id).run();
         if ((r.meta.changes ?? 0) === 0) throw unknownUser();
-        return send2(200, { ok: true });
+        return send(200, { ok: true });
       }
       case "POST reset":
         if (rest.length !== 1) break;
-        return send2(200, { backup: await reset(env2, id) });
+        return send(200, { backup: await reset(env, id) });
       case "POST copy": {
         if (rest.length !== 1) break;
         const body = await readJson(req, CAPS.small);
         const to = body && typeof body === "object" ? body.to : void 0;
         if (!isUserId(to) || to === id) throw new HttpError(400, "not a new user id", { error: "bad-id" });
-        await copy(env2, id, to);
-        return send2(201, { id: to });
+        await copy(env, id, to);
+        return send(201, { id: to });
       }
       default:
         break;
     }
     throw new HttpError(404, "no such route");
   }, "route");
-  return /* @__PURE__ */ __name(async function edgeUsersApi(req, env2) {
+  return /* @__PURE__ */ __name(async function edgeUsersApi(req, env) {
     const pathname = new URL(req.url).pathname;
-    if (pathname !== API_BASE && !pathname.startsWith(`${API_BASE}/`)) return send2(404, { error: "not-found" });
+    if (pathname !== API_BASE && !pathname.startsWith(`${API_BASE}/`)) return send(404, { error: "not-found" });
     try {
-      return await route(req, env2);
+      return await route(req, env);
     } catch (e) {
-      if (e instanceof HttpError) return send2(e.status, { error: e.message, message: e.message, ...e.body });
-      return send2(500, { error: String(e?.message ?? e) });
+      if (e instanceof HttpError) return send(e.status, { error: e.message, message: e.message, ...e.body });
+      return send(500, { error: String(e?.message ?? e) });
     }
   }, "edgeUsersApi");
 }
 __name(createEdgeUsersApi, "createEdgeUsersApi");
-
-// api/[[route]].ts
 var api = createEdgeUsersApi();
-var onRequest = /* @__PURE__ */ __name((context2) => api(context2.request, context2.env), "onRequest");
-
-// index.ts
-var onRequest2 = /* @__PURE__ */ __name((context2) => {
-  const url = new URL(context2.request.url);
+var onRequest = /* @__PURE__ */ __name((context) => api(context.request, context.env), "onRequest");
+var onRequest2 = /* @__PURE__ */ __name((context) => {
+  const url = new URL(context.request.url);
   if (url.search === "") return new Response(null, { status: 302, headers: { Location: "/alpha/sims/", "Cache-Control": "no-store" } });
-  return context2.next();
+  return context.next();
 }, "onRequest");
-
-// ../.wrangler/tmp/pages/functionsRoutes.mjs
 var routes = [
   {
     routePath: "/api/:route*",
@@ -6360,8 +5344,6 @@ var routes = [
     modules: [onRequest2]
   }
 ];
-
-// ../../../node_modules/path-to-regexp/dist.es2015/index.js
 function lexer(str) {
   var tokens = [];
   var i = 0;
@@ -6407,7 +5389,7 @@ function lexer(str) {
       continue;
     }
     if (char === "(") {
-      var count3 = 1;
+      var count = 1;
       var pattern = "";
       var j = i + 1;
       if (str[j] === "?") {
@@ -6419,20 +5401,20 @@ function lexer(str) {
           continue;
         }
         if (str[j] === ")") {
-          count3--;
-          if (count3 === 0) {
+          count--;
+          if (count === 0) {
             j++;
             break;
           }
         } else if (str[j] === "(") {
-          count3++;
+          count++;
           if (str[j + 1] !== "?") {
             throw new TypeError("Capturing groups are not allowed at ".concat(j));
           }
         }
         pattern += str[j++];
       }
-      if (count3)
+      if (count)
         throw new TypeError("Unbalanced pattern at ".concat(i));
       if (!pattern)
         throw new TypeError("Missing pattern at ".concat(i));
@@ -6451,7 +5433,7 @@ function parse(str, options) {
     options = {};
   }
   var tokens = lexer(str);
-  var _a = options.prefixes, prefixes = _a === void 0 ? "./" : _a, _b = options.delimiter, delimiter = _b === void 0 ? "/#?" : _b;
+  var _a2 = options.prefixes, prefixes = _a2 === void 0 ? "./" : _a2, _b = options.delimiter, delimiter = _b === void 0 ? "/#?" : _b;
   var result = [];
   var key = 0;
   var i = 0;
@@ -6464,7 +5446,7 @@ function parse(str, options) {
     var value2 = tryConsume(type);
     if (value2 !== void 0)
       return value2;
-    var _a2 = tokens[i], nextType = _a2.type, index = _a2.index;
+    var _a22 = tokens[i], nextType = _a22.type, index = _a22.index;
     throw new TypeError("Unexpected ".concat(nextType, " at ").concat(index, ", expected ").concat(type));
   }, "mustConsume");
   var consumeText = /* @__PURE__ */ __name(function() {
@@ -6556,9 +5538,9 @@ function regexpToFunction(re, keys, options) {
   if (options === void 0) {
     options = {};
   }
-  var _a = options.decode, decode = _a === void 0 ? function(x) {
+  var _a2 = options.decode, decode = _a2 === void 0 ? function(x) {
     return x;
-  } : _a;
+  } : _a2;
   return function(pathname) {
     var m = re.exec(pathname);
     if (!m)
@@ -6627,7 +5609,7 @@ function tokensToRegexp(tokens, keys, options) {
   if (options === void 0) {
     options = {};
   }
-  var _a = options.strict, strict = _a === void 0 ? false : _a, _b = options.start, start = _b === void 0 ? true : _b, _c = options.end, end = _c === void 0 ? true : _c, _d = options.encode, encode = _d === void 0 ? function(x) {
+  var _a2 = options.strict, strict = _a2 === void 0 ? false : _a2, _b = options.start, start = _b === void 0 ? true : _b, _c = options.end, end = _c === void 0 ? true : _c, _d = options.encode, encode = _d === void 0 ? function(x) {
     return x;
   } : _d, _e = options.delimiter, delimiter = _e === void 0 ? "/#?" : _e, _f = options.endsWith, endsWith = _f === void 0 ? "" : _f;
   var endsWithRe = "[".concat(escapeString(endsWith), "]|$");
@@ -6686,8 +5668,6 @@ function pathToRegexp(path, keys, options) {
   return stringToRegexp(path, keys, options);
 }
 __name(pathToRegexp, "pathToRegexp");
-
-// ../../../node_modules/wrangler/templates/pages-template-worker.ts
 var escapeRegex = /[.+?^${}()|[\]\\]/g;
 function getOriginalPathPrefix(requestPath, normalizedPrefix) {
   let end = 0;
@@ -6755,7 +5735,7 @@ function* executeRequest(request) {
 }
 __name(executeRequest, "executeRequest");
 var pages_template_worker_default = {
-  async fetch(originalRequest, env2, workerContext) {
+  async fetch(originalRequest, env, workerContext) {
     let request = originalRequest;
     const handlerIterator = executeRequest(request);
     let data = {};
@@ -6771,7 +5751,7 @@ var pages_template_worker_default = {
       const result = handlerIterator.next();
       if (result.done === false) {
         const { handler, params, path } = result.value;
-        const context2 = {
+        const context = {
           request: new Request(request.clone()),
           functionPath: path,
           next,
@@ -6785,19 +5765,19 @@ var pages_template_worker_default = {
             }
             data = value;
           },
-          env: env2,
+          env,
           waitUntil: workerContext.waitUntil.bind(workerContext),
           passThroughOnException: /* @__PURE__ */ __name(() => {
             isFailOpen = true;
           }, "passThroughOnException")
         };
-        const response = await handler(context2);
+        const response = await handler(context);
         if (!(response instanceof Response)) {
           throw new Error("Your Pages function should return a Response");
         }
         return cloneResponse(response);
       } else if ("ASSETS") {
-        const response = await env2["ASSETS"].fetch(request);
+        const response = await env["ASSETS"].fetch(request);
         return cloneResponse(response);
       } else {
         const response = await fetch(request);
@@ -6806,12 +5786,12 @@ var pages_template_worker_default = {
     }, "next");
     try {
       return await next();
-    } catch (error3) {
+    } catch (error) {
       if (isFailOpen) {
-        const response = await env2["ASSETS"].fetch(request);
+        const response = await env["ASSETS"].fetch(request);
         return cloneResponse(response);
       }
-      throw error3;
+      throw error;
     }
   }
 };
