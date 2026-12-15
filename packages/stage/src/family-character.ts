@@ -124,7 +124,8 @@ export class FamilyContractError extends Error {
   }
 }
 
-const bust = (url: string): string => `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`;
+// Not for a data: or blob: URL (a production build inlines small assets; see character.ts withCacheBust).
+const bust = (url: string): string => (/^(data|blob):/i.test(url) ? url : `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`);
 
 async function fetchOk(url: string): Promise<Response> {
   const res = await fetch(bust(url));

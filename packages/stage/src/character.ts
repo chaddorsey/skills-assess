@@ -189,6 +189,9 @@ function springStep(x: number, v: number, target: number, omega: number, dt: num
 function withCacheBust(url: string): string {
   // stale cached GLBs after asset rebuilds have repeatedly masqueraded as
   // animation bugs (Dot)
+  // A production build inlines a small asset (clips.json, 789 bytes) as a data: URL, and a query string on a data: URL
+  // is not a valid URL: the fetch failed and Hazbot never reached the stage on the deployed site (plan 032, 2026-12-15).
+  if (/^(data|blob):/i.test(url)) return url;
   return `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`;
 }
 
