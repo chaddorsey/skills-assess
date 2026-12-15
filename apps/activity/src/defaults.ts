@@ -188,6 +188,18 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["intro", "1"],
     // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
     ["next", "1"],
+    // Plan 031, unit W3 (the owner, 2026-12-14, verbatim: "Turn on wildfire tour by default."; docs/completion/031-W.md):
+    // the wordless page tours of a2p3, a2p4 and a2p5 (features/tour.ts, tour-mount.ts; sims/wildfire-model/scripts.ts)
+    // play on entering the page, after the opening. The owner thereby lifts, for wildfire, plan 024 AP4's FR-tour ruling
+    // that tour=1 was flood's only ("it stays out of wildfire's and the Lab's", above). Appended last; tour=0 turns it off.
+    ["tour", "1"],
+    // Plan 031, unit W1 (the owner, 2026-12-14, verbatim: "Add questions and slides to wildfire and use for pills."): the
+    // central question band (features/question.ts; CQ-W-a2, curricula/wildfire-830) with posted claims as pills under it,
+    // and the Activity 2 context deck on a2p3 (features/context.ts). Both are PROPOSED wording: with these switches on
+    // and no drafts=1 nothing of either shows (the question place is "none"; no slide may be shown), so by default the page
+    // is as before until the owner approves the words. Appended last; question=0 / context=0 turn them off.
+    ["question", "1"],
+    ["context", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
@@ -216,6 +228,12 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["context", "1"],
     ["notebook", "1"],
     ["tour", "1"],
+    // Plan 031, unit W5 (the owner, 2026-12-14, verbatim: "Put storyboards and replay on for evo by default."): the
+    // storyboard (storyboard/switch.ts; evo's views provider features/er-story-views.ts, plan 028 unit SB) on every evo
+    // page. Was left out above as "C-storyboard: after evo is out of draft, a later unit". Placed right after tour=1, not
+    // appended, so the profile stays in flood's order (curricula/evolution-readiness/defaults-profile.test.ts asserts it);
+    // the other entries keep their order. Replay was already on by default (no switch). storyboard=0 turns it off.
+    ["storyboard", "1"],
     // Plan 030 EA (the owner's round-5 R5-merge = other, note verbatim: "Merge and leave intro=1 on for testing";
     // docs/pedagogy/review/answers-2026-12-11-intro-round-5/responses.json; the orchestrator's reading, recorded there:
     // intro ON by default in the profile of each family that has intro rows, flood and Evolution Readiness, `intro=0`
@@ -265,6 +283,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["intro", "1"],
     // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
     ["next", "1"],
+    // Plan 031, unit W2 (the owner, 2026-12-14, verbatim: "Fine with pointing Lab at the approved questions."): the central
+    // question band (features/question.ts) with flood's approved CQ-F-a2 / CQ-F-a3 (the Lab face's questions member, by
+    // reference); posted claims show as pills under it. Appended; question=0 turns it off.
+    ["question", "1"],
+    // Plan 031, unit W6 (the owner: "From a Lab page, there should be a Back to the Activity page -- Next Page happens from
+    // there."): the "Back to the Activity" control (features/lab-back.ts). Appended last; back=0 turns it off.
+    ["back", "1"],
   ],
 };
 

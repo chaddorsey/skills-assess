@@ -1,0 +1,506 @@
+{
+ "sections": [
+  {
+   "id": "W1",
+   "title": "Plan 031 W1: wildfire's central question (PROPOSED)",
+   "what": "Built in plan 031 unit W (docs/completion/031-W.md, branch ux031-content) on your 2026-12-14 words: \"Add questions and slides to wildfire and use for pills.\" One question for Activity 2 (a2p3, a2p4, a2p5 are all Activity 2). The recommended wording is built as a DRAFT: shown only with drafts=1, marked [draft]. Sheet: docs/pedagogy/review/central-questions-wildfire-2026-12-14.md.",
+   "rows": [
+    {
+     "id": "W1-question",
+     "text": "Wildfire's Activity 2 question. Which wording?",
+     "context": "Recommended (built as the draft): \"How do environmental factors affect how and where wildfires spread?\" (PAGES.md:397, the activity's own aim: \"In this activity, you will investigate how environmental factors affect how and where wildfires spread.\"). Alternative 1: \"Why don't all wildfires behave the same way?\" (PAGES.md:479, A2P3's title). Alternative 2: \"What environmental factors change how a wildfire spreads?\" (PAGES.md:485, \"Wildfire behaviors depend on several environmental factors.\"). Once approved, the band, the deck's question card and the claim pills show without drafts=1.",
+     "recommend": "recommended",
+     "choices": [
+      {
+       "id": "recommended",
+       "label": "How do environmental factors affect how and where wildfires spread?"
+      },
+      {
+       "id": "alt-1",
+       "label": "Why don't all wildfires behave the same way?"
+      },
+      {
+       "id": "alt-2",
+       "label": "What environmental factors change how a wildfire spreads?"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop (no question on wildfire)"
+      }
+     ]
+    },
+    {
+     "id": "W1-pills-before-approval",
+     "text": "Until a question is approved, wildfire shows no question band, so a posted claim has no pill at the top (it still goes to My Posted Claims and the storyboard drawer). OK, or should the band show by default while the question is still a draft?",
+     "context": "As built, a PROPOSED question (and the band and pills with it) shows only with drafts=1, as the repo's rule for unapproved words.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: drafts=1 only until approved"
+      },
+      {
+       "id": "show-now",
+       "label": "show it by default now (approve the recommended wording)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W1-deck",
+   "title": "Plan 031 W1: wildfire's Activity 2 context deck (drafts)",
+   "what": "Three slides on a2p3, in the opening's modal, then the question card (\"Our question\" + CQ-W-a2). Every word is a draft: shown only with drafts=1 (context=1 is in wildfire's profile). Sheet: docs/pedagogy/review/activity-context-wildfire-2026-12-14.md. Pictures only from files already in the repo.",
+   "rows": [
+    {
+     "id": "W1-deck-1",
+     "text": "Slide 1, \"Fire season\": \"Fire season is when most wildfires happen. In the United States, it usually lasts from June to December.\" Picture wildfire/Witch_Creek_Fire_at_night.jpg, alt \"Wildfires burning on hills at night, close to the lights of a town.\"",
+     "context": "Rows W-CX-W-a2p3-1-title/-body/-alt. Source PAGES.md:373 and :379 (\"fire season, the time of the year when most wildfires occur. Fire season in the United States typically starts in June and continues through December.\"). Picture: resource-media/SOURCES.md line 53 (CI-a4p3-369484, the module's own picture, from its a4p3 page: A2P1's own pictures are not held).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W1-deck-2",
+     "text": "Slide 2, \"The Fire Triangle\": \"A fire needs three things: heat, fuel and oxygen. Fuel is anything that can burn, like dry grass, leaves and trees.\" Picture wildfire/FireTriangle.png, alt \"A triangle with the words oxygen, heat and fuel on its sides and a flame in the middle.\"",
+     "context": "Rows W-CX-W-a2p3-2-*. The body is the APPROVED card W5-W-fire-triangle's words in a new place. Source PAGES.md:411, :431, :441. Picture: SOURCES.md line 48 (CI-a2p2-369406, the module's A2P2 picture).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W1-deck-3",
+     "text": "Slide 3, \"The Wildfire Explorer\": \"The Wildfire Explorer is a model of how wildfires spread. It has two zones, so you can compare two fires.\" Picture wildfire/model-fire-spreading.jpg with the APPROVED alt W6-W-picture-alt.",
+     "context": "Rows W-CX-W-a2p3-3-title/-body. Source PAGES.md:495-497. Picture: SOURCES.md line 70 (our own capture, the About this model picture).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W1-deck-place",
+     "text": "The deck opens in the opening's modal on a2p3 (with the opening's own steps, as flood's a1p7 deck does), and the \"Introduction\" control beside the question re-opens it on a2p3, a2p4 and a2p5. OK?",
+     "context": "The same place flood's a1p7 deck has (plan 020 CX1, your \"slides before know/wonder for a1p7\").",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "other",
+       "label": "other: say where"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W3",
+   "title": "Plan 031 W3: wildfire's tour on by default; captions and glosses drafted",
+   "what": "tour=1 is now in wildfire's defaults profile (your \"Turn on wildfire tour by default.\"; this lifts plan 024 AP4's flood-only FR-tour ruling for wildfire). Captions (what to do at a stop) for wildfire's three tours and glosses (what a control's word means) for every ringed stop that had none, on every family, are drafted below. NONE shows yet, even with drafts=1: the tour shows approved captions and glosses only (unit T's code; docs/completion/031-W.md says what showing drafts would take). Sheets: docs/pedagogy/review/activity-context-wildfire-2026-12-14.md (captions), docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md (glosses).",
+   "rows": [
+    {
+     "id": "W3-tour-default",
+     "text": "Wildfire's page tours now play by default on a2p3, a2p4 and a2p5 (after the opening). OK?",
+     "context": "tour=0 in the address turns them off. Wildfire's tours do not end on Start (unit T's row T-wildfire-play).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "off",
+       "label": "take it back out of the profile"
+      }
+     ]
+    },
+    {
+     "id": "W3-show-drafts",
+     "text": "Should draft captions and glosses show with the tour under drafts=1 (marked [draft]) so you can see them in place before approving?",
+     "context": "As built (unit T), a tour shows approved lines only, even with drafts=1. Showing drafts needs a small change in features/tour-captions.ts approvedCaptions and features/tour-glosses.ts (admit a draft row when drafts=1, marked), which is unit T's code and was not changed by unit W.",
+     "recommend": "yes",
+     "choices": [
+      {
+       "id": "yes",
+       "label": "yes: show drafts with drafts=1, marked"
+      },
+      {
+       "id": "no",
+       "label": "no: approved lines only"
+      }
+     ]
+    },
+    {
+     "id": "W3-caption-a2p3",
+     "text": "a2p3 tour, Spark stop: \"Place one spark in each zone. Then start the model and watch the fire spread.\"",
+     "context": "Row W-FR-W-a2p3-cap-spark. Source PAGES.md:505-515 (A2P3 instructions 5 and 6).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-caption-a2p4",
+     "text": "a2p4 tour, Graph tab stop: \"Open the Graph while the fire is burning to watch its progress.\"",
+     "context": "Row W-FR-W-a2p4-cap-graph. Source PAGES.md:620, verbatim.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-caption-a2p5",
+     "text": "a2p5 tour, Spark stop: \"In Zone 1, place a spark at the bottom of a mountain. In Zone 2, place one at the top.\"",
+     "context": "Row W-FR-W-a2p5-cap-spark. Source PAGES.md:690-694 (A2P5 instructions).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-wildfire",
+     "text": "Wildfire a2p4 Graph tab: \"Graph: shows the number of acres burned in each zone.\"",
+     "context": "Source PAGES.md:610 (\"the Graph tab ... shows you the number of acres burned in each zone\"). Alternative: unit T's row T-wf-graph-tab (show the approved W4-W-graph at the tab instead).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-flood-maps",
+     "text": "Flood Maps tab: \"Maps: the same land shown in other ways, such as how high it is.\"",
+     "context": "Sources: approved W-FR-a1p7-aff-3, W4-topographic.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-flood-time",
+     "text": "Flood time slider: \"Time slider: drag it to see any moment of the flood again.\"",
+     "context": "Source: approved W-FR-a1p7-aff-2 without its \"To look again\" clause (your iteration-3 change).",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-flood-start",
+     "text": "Flood Start (the last stop of every flood page tour): \"Start: begins the storm. Press it again to stop.\"",
+     "context": "Source: approved W-FR-a1p7-aff-1.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-flood-question",
+     "text": "Flood open page, the question field: \"Your question: write the question you want to explore, or choose one.\"",
+     "context": "Sources: approved W-CQ-write, W-CQ-choose-link.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-flood-notebook",
+     "text": "Flood open page, the notebook: \"Notebook: where your questions, claims and runs are kept.\"",
+     "context": "Sources: approved W-FR-open-aff-2; your tab words My Questions, My Claims, My Runs.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-flood-lab-tabs",
+     "text": "Flood open page, the two Lab tabs: \"Water close-up: a closer look at how water moves under the ground.\"",
+     "context": "Sources: approved W-FR-open-aff-3; the tabs' approved labels W-CO-tab-lab-a2p5/-a3p2.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-lab",
+     "text": "The Lab's three ringed controls: \"Starting Water Level: how much water is in the ground when the model starts.\" / \"Rain amount: how much rain falls. Slide toward the umbrella for more.\" / \"Start: runs the model. Press it again to pause.\"",
+     "context": "Sources: docs/sims/lab/INVENTORY.md lines 65-67; approved flood W4-starting-water-level. Your plan 016 ruling OL11 gave the Lab face no glosses: approving these reverses it for these three controls.",
+     "recommend": "approve",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve as written"
+      },
+      {
+       "id": "edit",
+       "label": "edit: give the words"
+      },
+      {
+       "id": "drop",
+       "label": "drop"
+      }
+     ]
+    },
+    {
+     "id": "W3-gloss-evo",
+     "text": "Evolution Readiness's ringed controls (21 anchors in 17 lines; see the gloss sheet for each line and its source), e.g. \"Seeds: click a seed packet, then click a flower box to plant.\", \"Play: starts the model. Press it again to pause.\"",
+     "context": "Every evo stop already shows your approved caption (W-FR-E-*). One line, \"White, Sandy, Brown: the colour of the ground.\", describes radios the inventory says are wired to nothing (K13): recommend dropping that one.",
+     "recommend": "approve-but-mountains",
+     "choices": [
+      {
+       "id": "approve",
+       "label": "approve all as written"
+      },
+      {
+       "id": "approve-but-mountains",
+       "label": "approve all but the White/Sandy/Brown line"
+      },
+      {
+       "id": "edit",
+       "label": "edit: name the lines"
+      },
+      {
+       "id": "drop",
+       "label": "drop all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W4",
+   "title": "Plan 031 W4: predictions behind predict=1, off by default",
+   "what": "Your \"Let's put predictions behind a switch and off by default.\" The wildfire engine's row 1 (the invitation to write a prediction after placing a spark before the first run, and its engine card) runs only with predict=1, in no profile. This lifts the earlier \"do not change row 1 without the owner\" rule.",
+   "rows": [
+    {
+     "id": "W4-what-else",
+     "text": "What else changes by default: (1) a procedure statement that needs \"a wish to test\" (a Wonder on this page, or a framed prediction saved this visit) unlocks only when the student does one of those unprompted; (2) the record's \"predicted-before-run\" fact and the \"prediction-not-made\" gap read the student's own saved idea, unchanged, but with no invitation they are met less often. OK?",
+     "context": "No reader was changed: engine/facts/statements.ts and engine/state/process.ts read the student's own entries as before. The offline replay and its pins give the engine no predict option and are unchanged (row 1 as before).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "also-gap",
+       "label": "also drop the prediction-not-made gap when predictions are off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W5",
+   "title": "Plan 031 W5: Evolution Readiness's storyboard on by default",
+   "what": "Your \"Put storyboards and replay on for evo by default.\" storyboard=1 is in evo's profile (placed after tour=1, keeping the profile in flood's order). Replay was already on (no switch); smoke run pictures show Replay on a saved evo card.",
+   "rows": [
+    {
+     "id": "W5-storyboard",
+     "text": "The storyboard button (upper right) on every evo page. OK?",
+     "context": "Picture docs/completion/031-W-shots/evo-01-storyboard-button.png: the button sits above \"About this model\", clear of the model.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "off",
+       "label": "take it back out"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W6",
+   "title": "Plan 031 W2 and W6: the Lab's questions and its way back",
+   "what": "W2: the Lab's pages use flood's approved questions by reference (a2p5: \"What causes floods to be different sizes?\", a3p2: \"What makes floods change as a town grows into a city?\"); a claim posted on a Lab page is a pill under it. W6: \"Back to the Activity\" (your words) where Next page stands on other pages.",
+   "rows": [
+    {
+     "id": "W6-target",
+     "text": "\"Back to the Activity\" opens flood's a2p6 from Lab a2p5, and flood's a3p4 from Lab a3p2 (the flood page that follows each Lab page in Concord's order, where Next page goes on). OK, or the page before (a2p1 for a2p5)?",
+     "context": "No flood page links to a Lab page today: a student reaches a Lab page by its own address, or as the Lab tab on flood's open page (where the control is not shown). So there is no page to go 'back' to; the following page is where the activity continues. The same pairs are what plan 030 already counted the Lab pages with (arcStages.places).",
+     "recommend": "following",
+     "choices": [
+      {
+       "id": "following",
+       "label": "as built: a2p5 -> a2p6, a3p2 -> a3p4"
+      },
+      {
+       "id": "before",
+       "label": "the page before: a2p5 -> a2p1, a3p2 -> a2p6"
+      }
+     ]
+    },
+    {
+     "id": "W6-while-running",
+     "text": "\"Back to the Activity\" is always pressable, even during a Lab run (the run is simply left). OK, or disable it while a run is open (as Next page is)?",
+     "context": "A disabled control would need words saying why (none approved for it), so as built it is always on.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: always pressable"
+      },
+      {
+       "id": "disable",
+       "label": "disable during a run (give the words)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

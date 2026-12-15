@@ -112,7 +112,8 @@ export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curric
   if (deck.question !== null) {
     // The activity's approved central question, from the curriculum's questions member (CQ1), shown as it is.
     const row = curriculum.questions?.rows.find((r) => r.activity === deck.question) ?? null;
-    const q: Words | null = row !== null && row.status === "approved" ? { text: row.text, draft: false } : null;
+    // Plan 031, unit W1: a PROPOSED question (wildfire's drafted CQ-W-a2) only with drafts=1, as a draft (marked).
+    const q: Words | null = row === null ? null : row.status === "approved" ? { text: row.text, draft: false } : draftsOn(search) ? { text: row.text, draft: true } : null;
     // Plan 020, unit FR2 (G-1 A): the page's framing lines under the question, each marked with its row.
     const frames = (member.framing?.cards[page] ?? []).flatMap((id) => {
       const f = w(id);

@@ -52,6 +52,7 @@ import { mountProve } from "./features/prove";
 import { counterclaimFrame, mountChangeMyMind } from "./features/change-my-mind";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
+import { mountLabBack } from "./features/lab-back";
 import { withPageTargets } from "./features/page-anchors";
 // Plan 030, unit U7: the intro switch (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off).
 import { introOn, introRowsOn, introScopePages } from "./evidence/intro-sequence";
@@ -136,7 +137,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const surface = createSurface(app);
   // Plan 020, unit CQ1: with question=1 on a page that shows a central question, the band at the top of the page is
   // reserved now, before the simulation's frame lays out (features/question-switch.ts); without the switch, nothing.
-  if (questionOn(search) && questionPlace(adapter.curriculum?.questions, adapter.curriculum?.id ?? null, page.id).kind !== "none") reserveQuestionBand(surface.root);
+  if (questionOn(search) && questionPlace(adapter.curriculum?.questions, adapter.curriculum?.id ?? null, page.id, search).kind !== "none") reserveQuestionBand(surface.root);
   // The surface opens on the URL's page, by default the adapter's first (for
   // wildfire, rung 1: Concord's Activity 2 page 3; plan K5, OD1).
   const frame = createSimFrame(surface.simSlot, params, key, adapter.title);
@@ -477,6 +478,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
     pageChangeControl = pageChange;
   }
+  // Plan 031, unit W6 (the owner: "From a Lab page, there should be a Back to the Activity page -- Next Page happens from
+  // there."): on a page with no Next page whose curriculum face names the activity page it belongs to (the Lab's a2p5 and
+  // a3p2), "Back to the Activity" in Next page's place, with back=1 (the Lab's profile). Debug: __hazbot.labBack.
+  if (!pageChangeControl) mountLabBack({ search, curriculum: adapter.curriculum, page: page.id, host: surface.root, debug });
   if (familyParam) {
     // Plan 021, unit T2: the gate, for the debug handle's changeMyMind (dispatched as source script).
     // Plan 030 EA (R5-covered = fix): with intro on, on a page of the intro scope, where the layout says the family stands
@@ -511,6 +516,8 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const questionView = loadQuestion(search, () => import("./features/question"))?.then((m) => {
     const view = m.mountQuestion({ root: surface.root, curriculum: adapter.curriculum, record: actions.record, page: page.id, search, debug });
     if (view && floodWords?.cards) floodWords.cards.bindQuestion(view.el);
+    // Plan 031, unit W1: and wildfire's claim cards (features/wildfire-claims.ts), so a posted claim is a pill there too.
+    else if (view && wildfireClaims?.cards) wildfireClaims.cards.bindQuestion(view.el);
     return view;
   });
   // Plan 025, unit SB-A (docs/plans/2026-12-10-025-feat-storyboard-plan.md, SB-D1..D7): the storyboard, a full-page

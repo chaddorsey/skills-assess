@@ -226,12 +226,13 @@ export function questionWords(entry: Pick<EvidenceEntry & { kind: "question-set"
   return curriculum?.questions?.rows.find((r) => r.activity === entry.activity)?.text ?? null;
 }
 
-export function placeOf(curriculum: Curriculum | undefined, page: string): QuestionPlace {
-  return questionPlace(curriculum?.questions, curriculum?.id ?? null, page);
+// Plan 031, unit W1: `search` (the page's merged parameters): a proposed question shows only with drafts=1.
+export function placeOf(curriculum: Curriculum | undefined, page: string, search = ""): QuestionPlace {
+  return questionPlace(curriculum?.questions, curriculum?.id ?? null, page, search);
 }
 
 export function mountQuestion(c: QuestionContext): QuestionView | null {
-  const place = placeOf(c.curriculum, c.page);
+  const place = placeOf(c.curriculum, c.page, c.search);
   if (place.kind === "none") {
     c.debug.questionRefused = `question=1 is refused: ${place.why}`;
     return null;
@@ -262,8 +263,11 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
   let chipsNow: () => readonly string[] | null = () => null;
 
   if (place.kind === "activity") {
-    text.textContent = place.text;
+    // Plan 031, unit W1: a proposed question (drafts=1 only) is marked as every draft word is: "[draft]" and
+    // data-wording="draft" (features/scaffold-words.ts's convention). An approved question is shown as before.
+    text.textContent = place.draft === true ? label({ text: place.text, draft: true }) : place.text;
     text.title = place.text;
+    if (place.draft === true) band.dataset.wording = "draft";
     band.dataset.activity = place.activity;
     // Recorded once per page: a reload of a page whose question is already in force writes nothing.
     const draft = { kind: "question-set", source: "activity", activity: place.activity, text: null } as const;

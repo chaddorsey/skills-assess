@@ -44,6 +44,25 @@
 // activity, in the table's order; a row has no teacherText, or its basis is not verbatim or its source or locator is
 // missing; open.pages is not the table's open pages (or, with no rows, empty); a forbidden word is in a question. The
 // reading bar (plan 023 D9) is checked by scripts/pedagogy-check.mjs's E2 line (with its one owner exception).
+//
+// Plan 031, unit W1 (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, last section; the owner,
+// 2026-12-14: "Add questions and slides to wildfire and use for pills."): wildfire's central question, ONE for its
+// Activity 2 (all three wildfire pages, a2p3, a2p4, a2p5, are Activity 2), PROPOSED: drafted by unit W, never approved by
+// an agent; shown only with drafts=1 until the owner approves it on the sheet.
+// Input: docs/pedagogy/store/authored/questions-wildfire.json (rows {id: CQ-W-a<n>, activity, pages, text (the
+// recommended draft), status "proposed" (or "approved" with approvedBy naming the sheet and the answer), teacherText (the
+// source sentence, verbatim) with basis "verbatim", source and locator, textBasis and paraphraseOf, and `alternatives`
+// (the other candidate wordings, each with its source)}; open.pages); the wildfire page table
+// packages/contracts/src/sims/wildfire-page-table.ts (WILDFIRE_PAGE_TABLE). Output:
+// packages/contracts/src/statements/questions-wildfire.ts (WILDFIRE_QUESTIONS, WILDFIRE_QUESTION_PAGES,
+// WILDFIRE_QUESTION_OPEN_PAGES).
+// Fails if: the file's status is not PROPOSED; a row is neither proposed (with no approvedBy) nor approved with an
+// approvedBy naming the sheet and the answer; an id is not CQ-W-<activity> or is repeated; an activity has two rows; a
+// page is not a<n>p<m> of its own activity, or is in two activities; a row names a page the table does not have, or a page of the table in an activity that has a question is not in its pages
+// (the table's later activities, a3 to a5, have pages the app does not serve and no question); teacherText is not found verbatim in its source file; a paraphrase names no
+// paraphraseOf that is part of teacherText; the text or an alternative is over the reading bar (one sentence ending in
+// "?", at most 15 words: the flood sheet's criterion 3) or holds a forbidden word; the sheet is not under
+// docs/pedagogy/review/.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -70,6 +89,14 @@ const { ER_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/c
 export const ER_PAGE_TABLE_FOR_TESTS = ER_PAGE_TABLE;
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+
+// Plan 031, unit W1: wildfire.
+export const WILDFIRE_AUTHORED = 'docs/pedagogy/store/authored/questions-wildfire.json';
+export const WILDFIRE_TS_OUT = 'packages/contracts/src/statements/questions-wildfire.ts';
+export const WILDFIRE_ID = /^CQ-W-a\d+$/;
+export const WILDFIRE_READING_BAR = { maxWords: 15 };
+const { WILDFIRE_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-page-table.ts')).href);
+export const WILDFIRE_PAGE_IDS_FOR_TESTS = WILDFIRE_PAGE_TABLE.map((r) => r.id);
 
 export function checkQuestions(doc, readFile = readRoot, pageIds = FLOOD_PAGE_IDS) {
   const errs = [];
@@ -376,6 +403,109 @@ export function renderEvoVariablesTs(doc) {
   return L.join('\n');
 }
 
+// ---- Plan 031, unit W1: wildfire's central question (see the header) ------------------------------------------------
+export const wordCount = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+function wildfireReading(t, where, e) {
+  if (typeof t !== 'string' || !t.trim()) return e(`${where}: no text`);
+  if (!/\?$/.test(t) || /[.?!]\s+\S/.test(t)) e(`${where}: "${t}" is not one question sentence ending in "?"`);
+  if (wordCount(t) > WILDFIRE_READING_BAR.maxWords) e(`${where}: "${t}" has ${wordCount(t)} words (at most ${WILDFIRE_READING_BAR.maxWords})`);
+  for (const f of FORBIDDEN) if (new RegExp(`\\b${f}\\b`, 'i').test(t)) e(`${where}: forbidden word "${f}"`);
+}
+export function checkWildfireQuestions(doc, readFile = readRoot, pageIds = WILDFIRE_PAGE_TABLE.map((r) => r.id)) {
+  const errs = [];
+  const e = (m) => errs.push(`CQ-W: ${m}`);
+  if (doc.status !== 'PROPOSED') e(`status is "${doc.status}", not PROPOSED (an agent drafts; only the owner approves, row by row)`);
+  if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/')) e(`sheet "${doc.sheet}" is not under docs/pedagogy/review/`);
+  const rows = doc.questions ?? [];
+  if (!Array.isArray(rows)) { e('questions is not a list'); return errs; }
+  const ids = new Set();
+  const acts = new Set();
+  const pageOf = new Map();
+  for (const q of rows) {
+    if (!WILDFIRE_ID.test(q.id ?? '')) e(`id "${q.id}" is not CQ-W-a<n>`);
+    if (ids.has(q.id)) e(`id ${q.id} appears twice`);
+    ids.add(q.id);
+    if (!ACTIVITY.test(q.activity ?? '')) e(`${q.id}: activity "${q.activity}" is not a<n>`);
+    if (acts.has(q.activity)) e(`${q.id}: activity ${q.activity} has a second question (one per activity)`);
+    acts.add(q.activity);
+    if (q.id !== `CQ-W-${q.activity}`) e(`${q.id}: id is not CQ-W-${q.activity}`);
+    if (q.status === 'approved') {
+      const by = q.approvedBy;
+      if (!by || by.sheet !== doc.sheet || typeof by.answer !== 'string' || !by.answer) e(`${q.id}: approved with no approvedBy naming the sheet and the answer`);
+    } else if (q.status !== 'proposed') e(`${q.id}: status "${q.status}" is neither proposed nor approved`);
+    else if ('approvedBy' in q) e(`${q.id}: has approvedBy (only the owner approves)`);
+    wildfireReading(q.text, q.id, e);
+    for (const [i, a] of (q.alternatives ?? []).entries()) {
+      wildfireReading(a.text, `${q.id} alternative ${i + 1}`, e);
+      if (typeof a.source !== 'string' || !a.source) e(`${q.id} alternative ${i + 1}: no source`);
+    }
+    if (typeof q.teacherText !== 'string' || !q.teacherText.trim()) e(`${q.id}: no teacherText (the source sentence)`);
+    if (q.basis !== 'verbatim' || typeof q.source !== 'string' || !q.source || typeof q.locator !== 'string' || !q.locator) e(`${q.id}: teacherText needs basis "verbatim", a source and a locator`);
+    else {
+      let src = '';
+      try { src = readFile(q.source); } catch { e(`${q.id}: source ${q.source} cannot be read`); }
+      if (src && typeof q.teacherText === 'string' && !src.includes(q.teacherText)) e(`${q.id}: teacherText is not in ${q.source} verbatim`);
+    }
+    if (q.textBasis === 'verbatim') { if (typeof q.teacherText === 'string' && !q.teacherText.includes(q.text)) e(`${q.id}: text is "verbatim" but is not a part of teacherText`); }
+    else if (q.textBasis === 'paraphrase') { if (typeof q.paraphraseOf !== 'string' || !String(q.teacherText).includes(q.paraphraseOf)) e(`${q.id}: a paraphrase names no paraphraseOf that is a part of teacherText`); }
+    else e(`${q.id}: textBasis "${q.textBasis}" is neither verbatim nor paraphrase`);
+    if (!Array.isArray(q.pages) || !q.pages.length) e(`${q.id}: no pages`);
+    for (const p of q.pages ?? []) {
+      if (!new RegExp(`^${q.activity}p\\d+$`).test(p)) e(`${q.id}: page "${p}" is not a page of activity ${q.activity}`);
+      if (pageOf.has(p)) e(`page ${p} is in two activities (${pageOf.get(p)}, ${q.activity})`);
+      pageOf.set(p, q.activity);
+      if (!pageIds.includes(p)) e(`${q.id}: page ${p} is not a page of the wildfire page table`);
+    }
+  }
+  // Every page of the table in an activity that has a question is in that question's pages (the table also lists pages
+  // of later activities, a3 to a5, that the app does not serve yet and that have no question).
+  for (const p of pageIds) {
+    const act = /^(a\d+)p\d+$/.exec(p)?.[1];
+    if (act !== undefined && acts.has(act) && pageOf.get(p) !== act) e(`wildfire page ${p} of activity ${act} is not in ${act}'s question's pages`);
+  }
+  if (!Array.isArray(doc.open?.pages)) e('open.pages is not a list');
+  else for (const p of doc.open.pages) if (pageOf.has(p)) e(`open page ${p} is also an activity page`);
+  return errs;
+}
+
+export function renderWildfireTs(doc) {
+  const rows = doc.questions ?? [];
+  const pages = rows.flatMap((q) => q.pages.map((p) => [p, q.activity]));
+  return [
+    '// GENERATED by `node scripts/pedagogy-questions.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 031, unit W1 (the owner, 2026-12-14: "Add questions and slides to wildfire and use for pills."): wildfire\'s',
+    '// central question, one for its Activity 2 (pages a2p3, a2p4, a2p5). A "proposed" row is a draft by unit W, NOT',
+    '// APPROVED: the question feature shows it only with drafts=1, marked (apps/activity/src/features/question-switch.ts',
+    `// \`questionPlace\`). The owner's sheet is ${doc.sheet}; the alternatives and sources`,
+    '// stay in the authored table.',
+    '',
+    'import type { CentralQuestionRow } from "./questions-flood";',
+    'import type { ProposedCentralQuestionRow } from "./questions-evo";',
+    '',
+    'export const WILDFIRE_QUESTIONS: readonly (CentralQuestionRow | ProposedCentralQuestionRow)[] = [',
+    ...rows.map((q) => `  ${JSON.stringify({ id: q.id, activity: q.activity, text: q.text, status: q.status, pages: q.pages })},`),
+    '];',
+    '',
+    '// Every wildfire page -> its activity (each in exactly one).',
+    'export const WILDFIRE_QUESTION_PAGES: Readonly<Record<string, string>> = {',
+    ...pages.map(([p, a]) => `  ${JSON.stringify(p)}: ${JSON.stringify(a)},`),
+    '};',
+    '',
+    '// The pages with no fixed question (none on wildfire).',
+    `export const WILDFIRE_QUESTION_OPEN_PAGES: readonly string[] = ${JSON.stringify(doc.open?.pages ?? [])};`,
+    '',
+  ].join('\n');
+}
+
+export function buildWildfire(readFile = readRoot) {
+  const doc = JSON.parse(readFile(WILDFIRE_AUTHORED));
+  const errs = checkWildfireQuestions(doc, readFile);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return { doc, ts: renderWildfireTs(doc) };
+}
+
 export function buildEvo(readFile = readRoot) {
   const doc = JSON.parse(readFile(EVO_AUTHORED));
   const errs = checkEvoQuestions(doc);
@@ -400,11 +530,13 @@ export function run(readFile = readRoot, root = ROOT) {
   // Plan 023, unit EC2: and questions-evo.ts (was the two flood files only).
   const evo = buildEvo(readFile);
   // Plan 023, unit EC8: and question-variables-evo.ts (was the three files without it).
-  for (const [f, t] of [[TS_OUT, ts], [VARIABLES_TS_OUT, varsTs], [EVO_TS_OUT, evo.ts], [EVO_VARIABLES_TS_OUT, evo.varsTs]]) {
+  // Plan 031, unit W1: and questions-wildfire.ts (was the four files without it).
+  const wildfire = buildWildfire(readFile);
+  for (const [f, t] of [[TS_OUT, ts], [VARIABLES_TS_OUT, varsTs], [EVO_TS_OUT, evo.ts], [EVO_VARIABLES_TS_OUT, evo.varsTs], [WILDFIRE_TS_OUT, wildfire.ts]]) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, VARIABLES_TS_OUT, EVO_TS_OUT, EVO_VARIABLES_TS_OUT];
+  return [TS_OUT, VARIABLES_TS_OUT, EVO_TS_OUT, EVO_VARIABLES_TS_OUT, WILDFIRE_TS_OUT];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -434,6 +566,16 @@ export function checkCommitted(readFile = readRoot) {
   let haveVars = null;
   try { haveVars = readFile(EVO_VARIABLES_TS_OUT); } catch { /* missing */ }
   if (haveVars !== evo.varsTs) errs.push(`EC8: ${EVO_VARIABLES_TS_OUT} differs from what the generator writes (rerun node scripts/pedagogy-questions.mjs)`);
+  // Plan 031, unit W1: questions-wildfire.ts.
+  let wildfire;
+  try {
+    wildfire = buildWildfire(readFile);
+  } catch (err) {
+    return [...errs, ...String(err.message).split('\n')];
+  }
+  let haveWildfire = null;
+  try { haveWildfire = readFile(WILDFIRE_TS_OUT); } catch { /* missing */ }
+  if (haveWildfire !== wildfire.ts) errs.push(`CQ-W: ${WILDFIRE_TS_OUT} differs from what the generator writes (rerun node scripts/pedagogy-questions.mjs)`);
   return errs;
 }
 

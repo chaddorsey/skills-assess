@@ -1278,7 +1278,13 @@ export function run(readFile = readRoot, root = ROOT) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, FRAMING_TS_OUT, CHANGE_MY_MIND_TS_OUT, STORYBOARD_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f), ...evoOut.map(([f]) => f)];
+  // Plan 031, unit W1: and wildfire's context words and member (was: the list below without `...wfContextOut`).
+  const wfContextOut = wildfireContextOutputs(readFile);
+  for (const [f, t] of wfContextOut) {
+    mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+    writeFileSync(path.join(root, f), t);
+  }
+  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, FRAMING_TS_OUT, CHANGE_MY_MIND_TS_OUT, STORYBOARD_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f), ...evoOut.map(([f]) => f), ...wfContextOut.map(([f]) => f)];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -1295,7 +1301,8 @@ export function checkCommitted(readFile = readRoot) {
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
   }
   // Plan 023, unit EC8: Evolution Readiness's outputs (was: `return errs;` here).
-  return [...errs, ...checkEvoCommitted(readFile)];
+  // Plan 031, unit W1: and wildfire's context outputs (was: `return [...errs, ...checkEvoCommitted(readFile)];`).
+  return [...errs, ...checkEvoCommitted(readFile), ...checkWildfireContextCommitted(readFile)];
 }
 
 // ---- Plan 023, unit EC8: the Evolution Readiness wording -----------------------------------------------------------
@@ -1784,6 +1791,194 @@ export function checkEvoCommitted(readFile = readRoot) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`EC8: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
+  }
+  return errs;
+}
+
+// ---- Plan 031, unit W1: wildfire's context slides and its tours' captions ------------------------------------------
+//
+// docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, last section (the owner, 2026-12-14: "Add
+// questions and slides to wildfire and use for pills."; "By captions, do you mean glosses? Can we add those?").
+// Input (read, never written): docs/pedagogy/store/authored/scaffold-wording-wildfire.json, its lists `context` (rows
+// W-CX-W-*, section W-CX-W: the deck's titles, sentences and alt texts), `framing` (rows W-FR-W-*, section W-FR-W: the
+// captions of wildfire's page tours), `contextDecks` (which rows each slide shows) and `framingPlaces` ({cards,
+// tourCaptions}: which caption goes on which tour stop); docs/pedagogy/store/authored/questions-wildfire.json (the
+// activities that have a question); apps/activity/public/resource-media/SOURCES.md (every picture must be listed there).
+// Outputs: packages/contracts/src/statements/scaffold-wording-wildfire-context.ts (WILDFIRE_CONTEXT_WORDS,
+// WILDFIRE_FRAMING_WORDS, each row written by rowLine) and apps/activity/src/curricula/wildfire-830/context.ts
+// (WILDFIRE_CONTEXT_DECKS, WILDFIRE_FRAMING, WILDFIRE_CONTEXT: the curriculum's `context` member, K17; the deck's
+// controls are flood's approved W-CX-back/next/dot/reopen/question-title rows, by reference).
+// Every row unit W writes is a DRAFT (shown only with drafts=1, marked; a tour caption only once approved, as
+// apps/activity/src/features/tour-captions.ts admits approved rows only). Only the owner's marks change a status.
+// Fails (every problem named) if: a row fails W0's row rules (id form, section, draft text = its A cell, approvedBy on an
+// approved row, a forbidden word); a string is over the reading bar of plan 023 D9 (25 words, 118 characters; the
+// statement tables' measured maximum); a deck's page is not a wildfire page (a2p3, a2p4, a2p5) or its question is not
+// an activity of questions-wildfire.json; a slide names a row that is neither a context row nor an approved row of the
+// wildfire table's `rows` (an approved word reused by id); a picture's source is not "module" or "model", or its file
+// is not under /resource-media/wildfire/, not on disk, or not listed in SOURCES.md; a context row is shown by no slide;
+// a caption's page is not a wildfire page or its row is not a framing row; a framing row is placed on no tour stop.
+export const WILDFIRE_CONTEXT_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire-context.ts';
+export const WILDFIRE_CONTEXT_MEMBER_OUT = 'apps/activity/src/curricula/wildfire-830/context.ts';
+export const WILDFIRE_CONTEXT_SECTION = 'W-CX-W';
+export const WILDFIRE_FRAMING_SECTION = 'W-FR-W';
+export const WILDFIRE_CONTEXT_PAGES = ['a2p3', 'a2p4', 'a2p5'];
+export const WILDFIRE_PICTURE_PATH = /^\/resource-media\/wildfire\/[A-Za-z0-9_.-]+\.(jpg|png)$/;
+const WILDFIRE_QUESTIONS_AUTHORED = 'docs/pedagogy/store/authored/questions-wildfire.json';
+const RESOURCE_SOURCES_MD = 'apps/activity/public/resource-media/SOURCES.md';
+export const WILDFIRE_CONTEXT_CONTROLS = { back: 'W-CX-back', next: 'W-CX-next', dot: 'W-CX-dot', reopen: 'W-CX-reopen', questionTitle: 'W-CX-question-title' };
+
+export function checkWildfireContext(doc, readFile = readRoot) {
+  const errs = [];
+  const e = (m) => errs.push(`CX-W: ${m}`);
+  if (doc.context === undefined) return errs;
+  if (!Array.isArray(doc.context) || !Array.isArray(doc.framing ?? []) || !Array.isArray(doc.contextDecks)) { e('context, framing and contextDecks must be lists'); return errs; }
+  const seen = new Set();
+  checkRows(doc.context, { idRe: /^W-CX-W-[a-z0-9-]+$/, idShape: 'W-CX-W-<name>', sections: new Set([WILDFIRE_CONTEXT_SECTION]), seen, statementWords: () => new Map(), readFile, e });
+  checkRows(doc.framing ?? [], { idRe: /^W-FR-W-[a-z0-9-]+$/, idShape: 'W-FR-W-<name>', sections: new Set([WILDFIRE_FRAMING_SECTION]), seen, statementWords: () => new Map(), readFile, e });
+  for (const r of [...doc.context, ...(doc.framing ?? [])]) if (!['draft', 'approved'].includes(r.status)) e(`${r.id}: status "${r.status}" is neither draft nor approved`);
+  const strings = [...doc.context, ...(doc.framing ?? [])].flatMap((r) => [r.text, ...(r.parts ?? [])]).filter((x) => typeof x === 'string');
+  for (const x of evoReading(strings, EVO_READING_BAR).errs) e(`reading bar (plan 023 D9): ${x}`);
+  let activities = [];
+  try { activities = (JSON.parse(readFile(WILDFIRE_QUESTIONS_AUTHORED)).questions ?? []).map((q) => q.activity); } catch { e(`${WILDFIRE_QUESTIONS_AUTHORED} cannot be read`); }
+  let sources = '';
+  try { sources = readFile(RESOURCE_SOURCES_MD); } catch { e(`${RESOURCE_SOURCES_MD} cannot be read`); }
+  const contextIds = new Set(doc.context.map((r) => r.id));
+  const approvedRows = new Set((doc.rows ?? []).filter((r) => r.status === 'approved' && typeof r.text === 'string').map((r) => r.id));
+  const used = new Set();
+  const deckIds = new Set();
+  for (const d of doc.contextDecks) {
+    if (deckIds.has(d.id)) e(`deck ${d.id} appears twice`);
+    deckIds.add(d.id);
+    if (!/^wildfire-[a-z0-9-]+$/.test(d.id ?? '')) e(`deck id "${d.id}" is not wildfire-<name>`);
+    if (d.kind !== 'activity') e(`${d.id}: kind "${d.kind}" is not activity`);
+    if (!WILDFIRE_CONTEXT_PAGES.includes(d.page)) e(`${d.id}: page "${d.page}" is not a wildfire page`);
+    if (!activities.includes(d.question)) e(`${d.id}: question "${d.question}" is not an activity of ${WILDFIRE_QUESTIONS_AUTHORED}`);
+    for (const p of d.reopenOn ?? []) if (!WILDFIRE_CONTEXT_PAGES.includes(p)) e(`${d.id}: reopen page "${p}" is not a wildfire page`);
+    for (const sl of d.slides ?? []) {
+      for (const id of [sl.title, ...(sl.sentences ?? []), ...(sl.alt !== undefined ? [sl.alt] : [])]) {
+        if (contextIds.has(id)) used.add(id);
+        else if (!approvedRows.has(id)) e(`${d.id}/${sl.id}: "${id}" is neither a context row nor an approved row of the wildfire table`);
+      }
+      if (sl.picture === null) continue;
+      if (!['module', 'model'].includes(sl.picture?.source)) e(`${d.id}/${sl.id}: picture source "${sl.picture?.source}" is not module or model`);
+      if (sl.alt === undefined) e(`${d.id}/${sl.id}: a picture with no alt row`);
+      for (const img of sl.picture?.images ?? []) {
+        if (!WILDFIRE_PICTURE_PATH.test(img)) e(`${d.id}/${sl.id}: picture "${img}" is not under /resource-media/wildfire/`);
+        else if (!existsSync(path.join(ROOT, 'apps/activity/public', img))) e(`${d.id}/${sl.id}: picture "${img}" is not on disk`);
+        else if (sources && !sources.includes(`\`${img.replace(/^\/resource-media\//, '')}\``)) e(`${d.id}/${sl.id}: picture "${img}" is not listed in ${RESOURCE_SOURCES_MD}`);
+      }
+    }
+  }
+  for (const id of contextIds) if (!used.has(id)) e(`${id}: shown by no slide`);
+  const framingIds = new Set((doc.framing ?? []).map((r) => r.id));
+  const placed = new Set();
+  const fp = doc.framingPlaces ?? { cards: {}, tourCaptions: {} };
+  for (const [page, ids] of Object.entries(fp.cards ?? {})) {
+    if (!WILDFIRE_CONTEXT_PAGES.includes(page)) e(`framing card page "${page}" is not a wildfire page`);
+    for (const id of ids) { if (!framingIds.has(id)) e(`framing card ${id} is not a framing row`); placed.add(id); }
+  }
+  for (const [page, list] of Object.entries(fp.tourCaptions ?? {})) {
+    if (!WILDFIRE_CONTEXT_PAGES.includes(page)) e(`tour caption page "${page}" is not a wildfire page`);
+    for (const c of list) {
+      if (typeof c.anchor !== 'string' || !c.anchor) e(`tour caption on ${page} names no anchor`);
+      if (!framingIds.has(c.row)) e(`tour caption ${c.row} is not a framing row`);
+      placed.add(c.row);
+    }
+  }
+  for (const id of framingIds) if (!placed.has(id)) e(`${id}: placed on no tour stop or card`);
+  return errs;
+}
+
+export function renderWildfireContextWordsTs(doc) {
+  return [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\` (its \`context\` and \`framing\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 031, unit W1: the words of wildfire\'s activity context slides (rows W-CX-W-*) and of its page tours\' captions',
+    '// (rows W-FR-W-*), each with its status. Drafted by unit W: every "draft" row is shown only with drafts=1, marked',
+    '// (features/scaffold-words.ts); a caption only once approved (features/tour-captions.ts). The wildfire curriculum\'s',
+    '// context member (apps/activity/src/curricula/wildfire-830/context.ts) names these tables.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const WILDFIRE_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [',
+    ...doc.context.map(rowLine),
+    '];',
+    '',
+    'export const WILDFIRE_FRAMING_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.framing ?? []).map(rowLine),
+    '];',
+    '',
+  ].join('\n');
+}
+
+export function renderWildfireContextMemberTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\` (its \`contextDecks\` and \`framingPlaces\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 031, unit W1 (the owner, 2026-12-14: "Add questions and slides to wildfire and use for pills."): the wildfire',
+    '// curriculum\'s context member (K17; contracts context.ts), read by features/context.ts only with context=1. One deck,',
+    '// on Activity 2\'s first page (a2p3), re-openable on its three pages, ending on Activity 2\'s central question (the',
+    '// questions member, CQ-W-a2). Its words are WILDFIRE_CONTEXT_WORDS (drafts by unit W: no slide shows without',
+    '// drafts=1) or an approved row of the wildfire table reused by id (W6-W-picture-alt). The pictures are the module\'s',
+    '// own (source "module") or our capture of the model (source "model"), served from apps/activity/public/resource-media/',
+    '// wildfire/ and listed in apps/activity/public/resource-media/SOURCES.md. WILDFIRE_FRAMING: the captions of the page',
+    '// tours\' ringed stops, drafts (shown only once approved: features/tour-captions.ts). The deck\'s controls are flood\'s',
+    '// approved rows (FLOOD_CONTEXT_WORDS), by reference. Data only: this file imports contracts and nothing else.',
+    'import { FLOOD_CONTEXT_WORDS, WILDFIRE_CONTEXT_WORDS, WILDFIRE_FRAMING_WORDS, type ContextDeck, type ContextFraming, type CurriculumContext } from "@hazbot/contracts";',
+    '',
+    `const CONTROLS = ${JSON.stringify(WILDFIRE_CONTEXT_CONTROLS)};`,
+    '',
+    'export const WILDFIRE_CONTEXT_DECKS: readonly ContextDeck[] = [',
+  ];
+  for (const d of doc.contextDecks) {
+    L.push('  {', `    id: ${JSON.stringify(d.id)},`, `    kind: ${JSON.stringify(d.kind)},`, `    page: ${JSON.stringify(d.page)},`, '    slides: [');
+    for (const sl of d.slides) {
+      const slide = sl.picture === null
+        ? { id: sl.id, title: sl.title, sentences: sl.sentences, picture: null }
+        : { id: sl.id, title: sl.title, alt: sl.alt, sentences: sl.sentences, picture: { source: sl.picture.source, images: sl.picture.images, ...(sl.picture.credit ? { credit: sl.picture.credit } : {}) } };
+      L.push(`      ${JSON.stringify(slide)},`);
+    }
+    L.push('    ],', `    question: ${JSON.stringify(d.question)},`, `    reopenOn: ${JSON.stringify(d.reopenOn ?? [])},`, '  },');
+  }
+  const fp = doc.framingPlaces ?? { cards: {}, tourCaptions: {} };
+  L.push('];', '', 'export const WILDFIRE_FRAMING: ContextFraming = {', '  cards: {');
+  for (const [page, ids] of Object.entries(fp.cards ?? {})) L.push(`    ${page}: ${JSON.stringify(ids)},`);
+  L.push('  },', '  tourCaptions: {');
+  for (const [page, list] of Object.entries(fp.tourCaptions ?? {})) L.push(`    ${page}: [${list.map((c) => `{ anchor: ${JSON.stringify(c.anchor)}, row: ${JSON.stringify(c.row)} }`).join(', ')}],`);
+  L.push(
+    '  },',
+    '};',
+    '',
+    'export const WILDFIRE_CONTEXT: CurriculumContext = {',
+    '  decks: WILDFIRE_CONTEXT_DECKS,',
+    '  wording: [...WILDFIRE_CONTEXT_WORDS, ...WILDFIRE_FRAMING_WORDS, ...FLOOD_CONTEXT_WORDS.filter((r) => Object.values(CONTROLS).includes(r.id))],',
+    '  framing: WILDFIRE_FRAMING,',
+    '  controls: CONTROLS,',
+    '};',
+    '',
+  );
+  return L.join('\n');
+}
+
+// The two outputs, or none when the wildfire table has no `context`. Throws (every problem named) when a check fails.
+export function wildfireContextOutputs(readFile = readRoot) {
+  const doc = JSON.parse(readFile(WILDFIRE_AUTHORED));
+  if (doc.context === undefined) return [];
+  const errs = checkWildfireContext(doc, readFile);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return [[WILDFIRE_CONTEXT_TS_OUT, renderWildfireContextWordsTs(doc)], [WILDFIRE_CONTEXT_MEMBER_OUT, renderWildfireContextMemberTs(doc)]];
+}
+
+export function checkWildfireContextCommitted(readFile = readRoot) {
+  let outs;
+  try { outs = wildfireContextOutputs(readFile); } catch (err) { return String(err.message).split('\n'); }
+  const errs = [];
+  for (const [f, t] of outs) {
+    let have = null;
+    try { have = readFile(f); } catch { /* missing */ }
+    if (have !== t) errs.push(`CX-W: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
   }
   return errs;
 }

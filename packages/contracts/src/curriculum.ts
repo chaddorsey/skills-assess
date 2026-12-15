@@ -22,6 +22,7 @@ import type { IntroTriadRow } from "./statements/intro-triads";
 import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
 import type { StatementResponse } from "./engine";
 import type { CentralQuestionRow } from "./statements/questions-flood";
+import type { ProposedCentralQuestionRow } from "./statements/questions-evo";
 import type { QuestionVariablesTable } from "./statements/question-variables-flood";
 
 // K4: the claims map and everything the claims machinery reads with it (apps/activity/src/claims/).
@@ -106,8 +107,13 @@ export interface CurriculumCompanions {
 // writes one (the default; the owner, 2026-12-08) or chooses one of `rows`. `wording`: the words of those controls, as
 // K15 carries its tab row's (`<prefix>write`, `<prefix>choose-link`, `<prefix>save`, `<prefix>change`). Read by the one
 // common feature apps/activity/src/features/question.ts (question=1). A curriculum without it shows no question.
+// Plan 031, unit W1 (docs/completion/031-W.md): a row may be PROPOSED (wildfire's drafted question, contracts
+// questions-wildfire.ts): the question feature shows a proposed row only with drafts=1, marked as a draft
+// (apps/activity/src/features/question-switch.ts `questionPlace`), and a context deck's question card likewise
+// (features/context.ts). Was `readonly CentralQuestionRow[]` (approved rows only).
+export type CurriculumQuestionRow = CentralQuestionRow | ProposedCentralQuestionRow;
 export interface CurriculumQuestions {
-  readonly rows: readonly CentralQuestionRow[];
+  readonly rows: readonly CurriculumQuestionRow[];
   readonly pages: { readonly [pageId: string]: string };
   readonly open: readonly string[];
   readonly wording: StarterWording;

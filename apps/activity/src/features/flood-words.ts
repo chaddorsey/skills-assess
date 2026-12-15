@@ -114,7 +114,7 @@ export function mountFloodWords(
     // on every family (the Lab's profile has no attach=1). Without the cards, attach=1 decides, as before.
     attach: attachOn(search) || "words" in claimCardsState(search) ? { titles: titlesOf(ctx.sim) } : null,
     activityOf: (p) => member?.pages[p] ?? p,
-    question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page).kind !== "none",
+    question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page, search).kind !== "none",
     // Plan 021, unit OX2: a question-set entry's words (the student's own, or the curriculum's approved question;
     // as features/question.ts `questionWords`, not imported so the question module stays loaded on demand), and
     // the "Earlier questions" words (row W-CQ-earlier, approved: plan 020 unit AP2).
@@ -137,7 +137,7 @@ export function mountFloodWords(
     ...(questionOn(search)
       ? {
           activityQuestion: (p: string) => {
-            const place = questionPlace(member, curriculum?.id ?? null, p);
+            const place = questionPlace(member, curriculum?.id ?? null, p, search);
             return place.kind === "activity" ? { key: `activity:${place.activity}`, text: place.text } : null;
           },
         }

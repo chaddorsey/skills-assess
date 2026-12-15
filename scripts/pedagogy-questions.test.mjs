@@ -173,3 +173,35 @@ test('EC8: the keyword table\'s check refuses an APPROVED status, a missing vari
   // Plan 028, unit AP: a variable approved without the owner's mark is refused.
   assert.match(bad((d) => { delete d.variables[2].approvedBy; }), /hawks: status "approved" without the owner's mark/);
 });
+
+// Plan 031, unit W1: wildfire's central question, PROPOSED.
+import { WILDFIRE_AUTHORED, WILDFIRE_TS_OUT, buildWildfire, checkWildfireQuestions, renderWildfireTs } from './pedagogy-questions.mjs';
+const wdoc = () => JSON.parse(read(WILDFIRE_AUTHORED));
+
+test('CQ-W (plan 031 W1): the authored question passes its checks, is PROPOSED, and the committed output is current', () => {
+  assert.deepEqual(checkWildfireQuestions(wdoc()), []);
+  assert.equal(wdoc().status, 'PROPOSED');
+  assert.equal(read(WILDFIRE_TS_OUT), renderWildfireTs(wdoc()));
+  assert.equal(buildWildfire().ts, buildWildfire().ts);
+  assert.deepEqual(wdoc().questions.map((q) => [q.id, q.status, q.pages, q.text, q.alternatives.map((a) => a.text)]), [[
+    'CQ-W-a2', 'proposed', ['a2p3', 'a2p4', 'a2p5'],
+    'How do environmental factors affect how and where wildfires spread?',
+    ["Why don't all wildfires behave the same way?", 'What environmental factors change how a wildfire spreads?'],
+  ]]);
+});
+
+test('CQ-W (plan 031 W1): the check refuses an agent-approved row, a long or non-question text, a missing page, a teacherText not in its source', () => {
+  const mut = (fn, re) => {
+    const x = wdoc();
+    fn(x);
+    const errs = checkWildfireQuestions(x);
+    assert.ok(errs.some((e) => re.test(e)), `${re}: ${errs.join(' | ')}`);
+  };
+  mut((x) => { x.questions[0].status = 'approved'; }, /approved with no approvedBy/);
+  mut((x) => { x.status = 'APPROVED'; }, /not PROPOSED/);
+  mut((x) => { x.questions[0].text = 'How do the many different environmental factors of a place affect how and where wildfires spread?'; }, /words \(at most 15\)/);
+  mut((x) => { x.questions[0].text = 'Environmental factors affect wildfires.'; }, /not one question sentence/);
+  mut((x) => { x.questions[0].pages = ['a2p3', 'a2p4']; }, /a2p5 of activity a2 is not in/);
+  mut((x) => { x.questions[0].teacherText = 'In this activity you will investigate.'; }, /not in docs\/pedagogy\/wildfire-model\/PAGES.md verbatim/);
+  mut((x) => { x.questions[0].alternatives[0].source = ''; }, /alternative 1: no source/);
+});

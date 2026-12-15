@@ -228,6 +228,17 @@ describe("the M2 story at the level of the record", () => {
     expect(w.requests.every((r) => r.source === "rules")).toBe(true);
   });
 
+  // Plan 031, unit W4 (added; docs/completion/031-W.md): with predict: false (the live page without predict=1) the same
+  // spark brings no invitation: no `support`, no action, nothing on the card, as if row 1 had been spent.
+  it("plan 031 W4: predict false -> a spark with the box empty brings no invitation (row 1 off)", async () => {
+    const w = load("a2p3", undefined, { predict: false });
+    sparks(w);
+    await w.clock.advance(DEBOUNCE + LADDER_WAIT_MS[1]);
+    expect(w.supports()).toEqual([]);
+    expect(w.actions()).toEqual([]);
+    expect(w.card).toEqual([]);
+  });
+
   it("defaults run -> the question is asked before any nameGap; the answer 'find-out' -> nameGap, asked by the page", async () => {
     const w = load();
     sparks(w);

@@ -175,6 +175,10 @@ export interface PolicyContext {
   readonly elicitTimeoutMs?: number;
   // Plan 020, unit AP2: absent (every caller before AP2), the rows are exactly as before.
   readonly acrossRunWords?: AcrossRunWords;
+  // Plan 031, unit W4 (the owner: "Let's put predictions behind a switch and off by default."): false turns row 1 off,
+  // as if it had already been spent (features/predict-switch.ts; the live engine is given predictOn(search)). Absent
+  // (every caller before W4: the tests, the offline replay and its pins) or true: row 1 exactly as before.
+  readonly predict?: boolean;
 }
 
 interface View {
@@ -187,6 +191,8 @@ interface View {
   readonly latest: RunFacts | null;
   // Plan 020, unit AP2: PolicyContext.acrossRunWords, or {}.
   readonly acrossRunWords: AcrossRunWords;
+  // Plan 031, unit W4: PolicyContext.predict !== false.
+  readonly predict: boolean;
 }
 
 export interface PolicyRow {
@@ -266,6 +272,8 @@ export const ROWS: readonly PolicyRow[] = [
     name: "spark placed before the first completed run, thinking box empty, not yet invited",
     source: "REQ §2 decision 6, §7.2; 1-upstream-hazbot-code.md §6.2 N6",
     when(v) {
+      // Plan 031, unit W4: off unless predictions are on (predict=1); then exactly as before.
+      if (!v.predict) return [];
       const spark = v.signals.sparkPlacedSeq;
       if (spark === null || v.facts.inProgress !== null || ideaWritten(v) !== null) return [];
       // Plan amendment 49: only before the first completed run, and never repeated.
@@ -517,6 +525,7 @@ const viewOf = (facts: Facts, state: LearnerState, ctx: PolicyContext): View => 
   timeoutMs: ctx.elicitTimeoutMs ?? ENGINE_TIMING.elicitTimeoutMs,
   latest: facts.inProgress === null ? (facts.runs.at(-1) ?? null) : null,
   acrossRunWords: ctx.acrossRunWords ?? {},
+  predict: ctx.predict !== false,
 });
 
 // Every decision the rows produce now, in row order, whether or not acted on.
@@ -620,6 +629,7 @@ const questionWhy = (v: View, text: string, run: RunFacts): string | null => {
 
 const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
   1(v) {
+    if (!v.predict) return "predictions are off: row 1 runs only with predict=1 (plan 031 W4)";
     if (v.signals.sparkPlacedSeq === null) return "no spark placed since the last run started, ended, restarted or reloaded";
     if (v.facts.inProgress !== null) return "a run is in progress";
     const think = ideaWritten(v);
