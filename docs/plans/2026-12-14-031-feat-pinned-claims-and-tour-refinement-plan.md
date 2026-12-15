@@ -532,3 +532,11 @@ also read 'I disagree' for a Disagree?". "The two alt text wordings" are rows W-
 **Questions the owner asked** (answered in chat; recorded here): the first triad is posed after the student's first
 SAVED run on an activity's anchor page (evidence/intro-sequence.ts, step 3), inside the intro scope's first pages. What
 makes "Change My Mind" appear is being investigated in unit H (report the rule and why it did not appear on wildfire).
+
+**State after unit K (2026-12-15).** Merged into `ux031` (merge `ff2a6776`); tsc clean x5, activity vitest 6,160 passed,
+stage 364 passed (one stage failure in a first run under load did not repeat). Note: `docs/completion/031-K.md` on
+`ux031`. Open for the owner: three approved glosses on page anchors (question field, notebook, Lab tabs) have no
+first-use moment and are unshown; the Lab's tour has no approved captions, so it is rings and pointing with no words;
+the downward point at Next page (arm turned toward the target, head tilt 12 degrees) is subtle in the smoke picture
+and may need a point-down clip; the evo info-card fix is in `shell.css`/`shell.js`, copied into `ux031`'s git-ignored
+bundle, and the main checkout's bundle needs `npm run build:sim -- evolution-readiness` at merge. Unit H still running.

@@ -83,3 +83,15 @@ and any other secrets should be gitignored." Done on `main` the same day: `.giti
 has a secret-file name; a search of the tree and of every commit's diff for common key patterns (Anthropic, GitHub,
 AWS, Google, Slack keys; private-key blocks) found nothing. The pack is 461 MiB with no blob over 50 MB. Every commit's
 author address is the owner's personal address, which a public push exposes. Nothing has been pushed.
+
+## State after unit CF (2026-12-15)
+
+Unit CF is merged into `ux031` (merge `2dbf6222`); on the merged tree tsc is clean for the five packages and activity
+vitest is 469 files, 6,192 passed and 1 failed in the full run (`src/users/shared.test.ts`, "the unsent tail survives a
+reload"), which passed alone (11 of 11) and is treated as a load failure while another agent's tests ran. `main` and
+`ux031` were pushed to `origin` earlier the same day (before units K and CF merged; `main` first merged the GitHub
+repo's initial LICENSE commit, no force push). Chosen mechanism: an orphan `deploy` branch of the built site made by
+`node scripts/build-deploy.mjs --commit` (never pushes), Cloudflare git integration with no build command, output
+`dist`, bindings `DB` (D1 `skills-assess`) and `PIECES` (R2 `skills-assess-pieces`) set in the dashboard. Owner steps:
+`docs/DEPLOY-CLOUDFLARE.md` on `ux031`; completion note and open questions CF-Q1..Q5: `docs/completion/032-CF.md`.
+NOTHING is verified on Cloudflare itself. No `deploy` branch exists yet.
