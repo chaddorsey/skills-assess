@@ -251,12 +251,6 @@ export function buildOpening(
     if (steps.toSlides.draft) toQuestions.dataset.wording = "draft";
   }
   clip.append(video, toQuestions);
-  // Plan 018, I3: the scenario caption under the clip, only when its words may be shown (TD5); a draft is marked.
-  if (caption) {
-    const p = el("p", { class: "opening-caption", "data-testid": "opening-caption" }, caption.draft ? `${caption.text} [draft]` : caption.text);
-    if (caption.draft) p.dataset.wording = "draft";
-    clip.insertBefore(p, toQuestions);
-  }
 
   const questions = el("div", { class: "opening-questions", "data-testid": "opening-questions" });
   questions.hidden = true;
@@ -272,6 +266,17 @@ export function buildOpening(
   }
   const watchAgain = el("button", { type: "button", class: "opening-link", "data-testid": "opening-watch-again" }, OPENING_WORDS.watchAgain);
   questions.appendChild(watchAgain);
+  // Plan 018, I3: the scenario caption, only when its words may be shown (TD5); a draft is marked.
+  // Plan 031 iteration 3, I3-T2 (the owner, 2026-12-14: "During the intro video in floods, the \"This is Silverton\" text
+  // is visible."): it is no longer drawn under the clip, where it showed beside the video's own burned-in captions while
+  // it played. It heads the questions, shown after the clip (its end, or "to questions"). With the context deck
+  // (`steps`) it is not drawn at all: the deck's own slide says it (W-CX-a1p7-3-body, "This is Silverton, a small town
+  // on a river, long ago. ..."). Was: under the clip, before the "to questions" link.
+  if (caption && !steps) {
+    const p = el("p", { class: "opening-caption", "data-testid": "opening-caption" }, caption.draft ? `${caption.text} [draft]` : caption.text);
+    if (caption.draft) p.dataset.wording = "draft";
+    questions.insertBefore(p, questions.firstChild);
+  }
 
   // Never disabled: it dismisses the opening at any moment.
   const start = el("button", { type: "button", class: "opening-start", "data-testid": "opening-start" }, OPENING_WORDS.startExploring);
