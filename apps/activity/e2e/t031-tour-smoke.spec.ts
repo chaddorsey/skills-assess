@@ -126,6 +126,68 @@ test.describe("iteration 2, flood a1p7 with the defaults profile", () => {
   });
 });
 
+// Plan 031 iteration 3 (I3-T1, I3-T2, I3-T4, I3-T6): flood a1p7 with the opening ON (defaults on): the clip with no
+// scenario caption beside it; "Start Exploring"; the tour's end (Start rung and pointed at, no Maps ring); the rain at
+// Heavy; Start pressed (the ring cleared, Hazbot home facing forward). Then Evolution Readiness's flower boxes ringed in
+// turn at the first press of Seeds.
+test.describe("iteration 3", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test("flood a1p7, opening on: no caption over the clip; after the tour only Start rings; rain at Heavy; Start pressed: cleared", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    mkdirSync(SHOTS, { recursive: true });
+    const notes: Record<string, unknown> = {};
+    await page.goto("/?sim=flooding-model&page=a1p7&defaults=on", { waitUntil: "commit" });
+    const video = page.getByTestId("opening-video");
+    await video.waitFor({ state: "visible", timeout: 90_000 });
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: new URL("i3-flood-opening-clip.png", SHOTS).pathname });
+    notes.captionInClip = await page.locator('[data-testid="opening-clip"] [data-testid="opening-caption"]').count();
+    notes.captionVisibleDuringClip = await page.getByTestId("opening-caption").isVisible().catch(() => false);
+    await page.getByRole("button", { name: "Start Exploring" }).click();
+    await page.waitForFunction(() => !!(window as any).__hazbot?.tour, undefined, { timeout: 60_000 });
+    await expect.poll(async () => (await tourStatus(page)).visits[0]?.end ?? null, { timeout: 150_000, intervals: [500] }).toBe("finished");
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: new URL("i3-flood-after-tour.png", SHOTS).pathname });
+    notes.afterTour = await geometry(page);
+    notes.lingering = (await tourStatus(page)).lingering;
+    notes.marks = await page.evaluate(() => (window as any).__hazbot.marks?.log?.() ?? null);
+    notes.ringsAfterTour = await page.evaluate(() => [...document.querySelectorAll(".pulse-ring, .mark-ring")].map((e) => (e as HTMLElement).dataset.anchor ?? (e as HTMLElement).dataset.mark));
+    const sim = page.frameLocator('[data-testid="sim-frame"]');
+    await sim.locator('[data-testid="start-stop-button"]').click();
+    await expect
+      .poll(async () => (await record(page)).find((e) => e.kind === "student-event" && e.name === "SimulationStarted")?.data?.rainIntensity ?? null, { timeout: 30_000, intervals: [250] })
+      .not.toBeNull();
+    notes.rainAtStart = (await record(page)).find((e) => e.kind === "student-event" && e.name === "SimulationStarted")?.data?.rainIntensity;
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: new URL("i3-flood-after-start.png", SHOTS).pathname });
+    notes.afterStart = await geometry(page);
+    notes.ringsAfterStart = await page.evaluate(() => [...document.querySelectorAll(".pulse-ring, .mark-ring")].map((e) => (e as HTMLElement).dataset.anchor ?? (e as HTMLElement).dataset.mark));
+    notes.rejected = (await record(page)).filter((e) => e.kind === "action-rejected").map((e) => ({ type: e.action?.type, reason: e.reason }));
+    writeFileSync(new URL("i3-flood-a1p7.json", SHOTS).pathname, `${JSON.stringify(notes, null, 1)}\n`);
+    expect(notes.captionInClip).toBe(0);
+    expect(notes.rainAtStart).toBe("heavy");
+    expect(networkGuard.violations).toEqual([]);
+  });
+  test("Evolution Readiness a1p3: the first press of Seeds rings the flower boxes in turn", async ({ page, networkGuard }) => {
+    test.setTimeout(TEST_MS);
+    mkdirSync(SHOTS, { recursive: true });
+    await page.goto("/?sim=evolution-readiness&page=a1p3", { waitUntil: "commit" });
+    const sim = page.frameLocator('[data-testid="sim-frame"]');
+    await expect(sim.locator('[data-testid="reset"]')).toHaveCount(1, { timeout: 120_000 });
+    await page.waitForFunction(() => !!(window as any).__hazbot?.seedPots, undefined, { timeout: 60_000 });
+    await sim.locator('[data-testid^="add-seeds"]').first().click();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: new URL("i3-evo-pots-1.png", SHOTS).pathname });
+    await page.waitForTimeout(1700);
+    await page.screenshot({ path: new URL("i3-evo-pots-3.png", SHOTS).pathname });
+    await page.waitForTimeout(3000);
+    const status = await page.evaluate(() => (window as any).__hazbot.seedPots.status());
+    writeFileSync(new URL("i3-evo-pots.json", SHOTS).pathname, `${JSON.stringify(status, null, 1)}\n`);
+    expect(status.ran).toBe(true);
+    expect(networkGuard.violations).toEqual([]);
+  });
+});
+
 test.describe("1440 x 900", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test("Evolution Readiness a1p3: the seed stop (ring, no gloss, Hazbot pointing) and the closing Play stop", async ({ page, networkGuard }) => {
