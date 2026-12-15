@@ -1,6 +1,6 @@
 // Plan 030 ER2 (docs/completion/030-ER2.md; the owner's round-6 answer EA-E-inspect = fund, "readers over the information
 // tool's records for 013, 016, 017"): readers of what the information tool showed about ONE plant over time, for three
-// a2 statements. Used only by the arc (R-adapt, R-author) with intro on, through ./arc-reader.ts; NOT added to
+// a2 statements. Used only by the arc (R-author; R-adapt retired, plan 031 M2) and "Change my mind" (plan 031 M1) with intro on, through ./arc-reader.ts; NOT added to
 // facts/shown.ts ER_SHOWN_RULES (the ordinary nudges' list), so nothing else changes. Pure: entries in, plain data out.
 //
 // What they read. `AgentInspected {species, properties, at}`: the shell logs the organism's own properties at the click

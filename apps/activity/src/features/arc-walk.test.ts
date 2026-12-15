@@ -128,7 +128,9 @@ const showSigns = (g: ReturnType<typeof gate>) => g.requests.filter((q) => q.act
 const after = (es: readonly EvidenceEntry[], seq: number) => es.filter((e) => e.seq > seq);
 
 describe("plan 030 Part C: the arc, one student across five model pages (intro=1)", () => {
-  it("page 1 intro triad; page 3 nothing intro but the adapt point; page 4 the early author point after two unprompted adaptations; page 5 the author point", async () => {
+  // Plan 031 unit M (M2, named edit; the owner, 2026-12-15: "Retire the nudge"): page 3 no longer raises the adapt point
+  // (was: R-adapt delivered, a point at page:test-this); the student's adaptation there is therefore unprompted too.
+  it("page 1 intro triad; page 3 nothing (R-adapt retired); page 4 the early author point after unprompted adaptations; page 5 the author point", async () => {
     const s = student();
     // ---- Page 1, a1p7 (stage 1): the intro triad.
     expect(s.debug().arc.stages).toEqual({ introPages: 2, adaptUntilPage: 4 });
@@ -156,14 +158,14 @@ describe("plan 030 Part C: the arc, one student across five model pages (intro=1
     await s.quiet(30_000);
     const answer = cited(s.r, "ST-F-001", "agree", [s.ordinal()]);
     await s.quiet(30_000);
-    expect(s.decisions()).toContain(`R-adapt:${answer.seq} delivered`);
-    expect(pointsAt(after(s.r.entries(), enter3))).toEqual(["page:test-this"]);
+    expect(s.decisions().some((d) => d.startsWith(`R-adapt:${answer.seq}`))).toBe(false);
+    expect(pointsAt(after(s.r.entries(), enter3))).toEqual([]);
     // Nothing intro on page 3: no intro decision, no intro support, no second showSigns.
     // (Decisions on earlier pages are replayed in this page's log: only those raised on page 3 count.)
     expect(s.decisions().filter((d) => d.startsWith("R-intro") && Number(/^[^:]+:(\d+)/.exec(d)![1]) > enter3)).toEqual([]);
     expect(after(s.r.entries(), enter3).some((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))).toBe(false);
     expect(showSigns(s.g)).toEqual([IF5]);
-    // The student adapts it (PROMPTED: right after the point), then two more statements answered with no point (unprompted).
+    // The student adapts it, then two more statements answered (all unprompted: no point since plan 031 M2).
     s.adapt("ST-F-001");
     stance(s.r, "ST-F-009", "disagree");
     s.adapt("ST-F-009");
@@ -193,7 +195,9 @@ describe("plan 030 Part C: the arc, one student across five model pages (intro=1
     s.dispose();
   });
 
-  it("the early trigger counts only UNPROMPTED adaptations: with only the prompted one, page 4 raises no author point", async () => {
+  // Plan 031 M2 (named edit): no point is made on a2p6 now, so the one adaptation is unprompted; one is below the two the
+  // early trigger needs. (The prompted reading of an older record is pinned in engine/external/flood-arc.test.ts.)
+  it("the early trigger needs two adaptations: with only one, page 4 raises no author point", async () => {
     const s = student();
     s.go("a2p6");
     s.run();

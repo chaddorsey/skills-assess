@@ -159,8 +159,8 @@ export interface FloodQuestionPresenter {
 export interface FloodArcPresenter {
   readonly situations: FloodArcSituations;
   // Carries a delivered arc point out (a wordless look and point at `anchor`); false when its control is not shown now.
-  // Plan 030 EA: `statement` (the rows path's R-adapt): the point only on that statement's card. Flood passes none.
-  present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string, statement?: string | null): boolean;
+  // Plan 031 M2: R-adapt is retired; R-author is the arc's only point (was: also R-adapt, with its `statement`).
+  present(row: "R-author", decisionKey: string, anchor: string): boolean;
 }
 
 // Plan 030, unit U8: the intro sequence as the scaffold reads it (features/intro-sequence.ts createIntroPresenter).
@@ -281,7 +281,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     // Plan 030, U8: the intro rows are the page's intro presenter's to carry.
     if (isIntroRow(c.row)) return opts.intro !== undefined && opts.intro.present(c.row as "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey, c.points[0]);
     // Plan 030 Part C: the arc's points are the page's arc presenter's to carry.
-    if (isArcRow(c.row)) return opts.arc !== undefined && c.points[0] !== undefined && opts.arc.present(c.row as "R-adapt" | "R-author", decisionKey, c.points[0]);
+    if (isArcRow(c.row)) return opts.arc !== undefined && c.points[0] !== undefined && opts.arc.present("R-author", decisionKey, c.points[0]);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;

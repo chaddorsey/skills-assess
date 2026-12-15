@@ -82,10 +82,12 @@ describe("plan 030 BR2: what brings a card, and the adapt point, on a2p6", () =>
     });
   }
 
-  it("Heavy/Long runs alternating Low and High water: run 2 brings ST-F-010's card; answered after runs 2-4, the adapt point is raised after run 4's answer (intro=1)", async () => {
+  // Plan 031 unit M (M2, named edit; the owner's "Retire the nudge"): was '... the adapt point is raised after run 4's
+  // answer'. R-adapt is retired: the same walk raises none.
+  it("Heavy/Long runs alternating Low and High water: run 2 brings ST-F-010's card; answered after runs 2-4; no adapt point (R-adapt retired) (intro=1)", async () => {
     const w = await walk(["low", "high", "low", "high"], true);
     expect(w.decisions).toContain("R-card delivered");
     expect(w.answered).toEqual([null, "ST-F-010", "ST-F-010", "ST-F-010"]);
-    expect(w.decisions.some((x) => x.startsWith("R-adapt "))).toBe(true);
+    expect(w.decisions.some((x) => x.startsWith("R-adapt"))).toBe(false);
   });
 });

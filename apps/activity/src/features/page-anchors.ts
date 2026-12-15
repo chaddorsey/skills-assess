@@ -53,11 +53,10 @@ export const INTRO_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
 
 // Plan 030, Part C (units C-U3, C-U5; docs/plans/2026-12-10-030-intro-triads-investigation.md C3): the arc's page anchors,
 // only with intro=1, beside INTRO_PAGE_ANCHORS (and for the same reason a table of their own):
-//  - page:test-this: the statement card's "Test this" (features/statement.ts `statement-test`, shown on an answered card
-//    when features/claim-test.ts offers it): the wordless point of R-adapt;
 //  - page:words: the words box, the claim composer (features/words-box.ts, `flood-words`): the wordless point of R-author.
+// Plan 031 unit M (M2; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): `page:test-this` (the card's
+// "Test this", the point of the retired R-adapt) is removed.
 export const ARC_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
-  "page:test-this": { by: "css", selector: '[data-testid="statement-test"]' },
   // Plan 030 WA (the owner's round-10 R10-wf-arc = here): wildfire's words box too (features/wildfire-claims.ts, the same
   // words-box component with the name "wildfire-words"; one box per page, so the list finds the page's). Was flood's only.
   // Plan 031 unit N (N9; docs/completion/031-N.md): with pinned claims filling My Claims, the claim-making section is

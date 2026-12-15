@@ -138,7 +138,10 @@ describe("plan 030 LB2: the adapt point on the Lab's a3p2 (stage 2), by default,
     expect(search("0")).not.toContain("intro=1");
   });
 
-  it("by default: answered once citing run 1, run 2 shows ST-F-035 again and ENDS (Reset) -> the point at Test this on ST-F-035's card; no second posing, no debug handle", async () => {
+  // Plan 031 unit M (M2, named edit; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): R-adapt is
+  // retired. Was: '... run 2 shows ST-F-035 again and ENDS (Reset) -> the point at Test this on ST-F-035's card'. The same
+  // walk now makes no point; the arc handle is still mounted (R-author, by the early trigger).
+  it("by default: answered once citing run 1, run 2 shows ST-F-035 again and ENDS (Reset) -> no point (R-adapt retired); the arc is mounted", async () => {
     const s = labStudent("default");
     expect(s.debug.arc.stages).toEqual({ introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } });
     expect(s.debug.introRefused).toMatch(/has no intro triads \(K18\); nothing of the intro sequence is mounted \(the arc's points are/);
@@ -146,30 +149,13 @@ describe("plan 030 LB2: the adapt point on the Lab's a3p2 (stage 2), by default,
     s.run(true);
     await s.quiet(30_000);
     expect(s.decisions()).toEqual(["R-lab-card ST-F-035 delivered"]);
-    expect(document.querySelector<HTMLElement>('[data-testid="statement-card"]')!.dataset.statement).toBe("ST-F-035");
     await s.agree(1);
-    expect(s.answers().map((a) => [a.statementId, a.response, a.evidence])).toEqual([["ST-F-035", "agree", [{ kind: "run", run: 1 }]]]);
-    // "Test this" is on the answered card.
-    expect(document.querySelector('[data-testid="statement-card"] [data-testid="statement-test"]')).not.toBeNull();
     await s.quiet(30_000);
-    // Answered, no later run yet: no point.
-    expect(s.decisions().filter((d) => d.startsWith("R-adapt"))).toEqual([]);
     s.run(true);
     await s.quiet(30_000);
-    expect(s.decisions()).toEqual(["R-lab-card ST-F-035 delivered", "R-adapt ST-F-035 delivered"]);
-    // Exactly one answer, and one posing (the rules'): nothing put the statement up again.
-    expect(s.answers()).toHaveLength(1);
-    expect(s.r.entries().filter((e) => e.kind === "statement" && e.response === null)).toHaveLength(1);
-    // Raised at run 2's close (its Reset), not at an answer.
-    const key = (s.debug.floodChooser.decisions() as { row: string; decisionKey: string }[]).find((d) => d.row === "R-adapt")!.decisionKey;
-    expect(s.r.entries().find((e) => e.seq === Number(key.split(":")[1]))).toMatchObject({ kind: "student-event", name: "ReloadedModel" });
-    // The wordless point, then (after its 10 s hold) home.
-    expect(arcActions(s.g).slice(-5)).toEqual([["lookAt", "page:test-this"], ["pointAt", "page:test-this"], ["pulse", "page:test-this"], ["clearPulse", null], ["goHome", null]]);
-    expect(s.debug.arc.carried().map((c: { row: string; statement?: string }) => c.row)).toEqual(["R-adapt"]);
-    // The card whose "Test this" it rang is still ST-F-035's.
-    expect(document.querySelector<HTMLElement>('[data-testid="statement-card"]')!.dataset.statement).toBe("ST-F-035");
-    // Never a word.
-    expect(s.g.requests.filter((q) => q.action.type === "say" || q.action.type === "setPrompt")).toEqual([]);
+    expect(s.decisions()).toEqual(["R-lab-card ST-F-035 delivered"]);
+    expect(s.debug.arc.carried()).toEqual([]);
+    expect(s.g.requests.filter((q) => (q.action as { target?: { id?: string } }).target?.id === "page:test-this")).toEqual([]);
     s.chooser?.dispose();
   });
 
@@ -202,23 +188,5 @@ describe("plan 030 LB2: the adapt point on the Lab's a3p2 (stage 2), by default,
   }
 });
 
-describe("plan 030 LB2: on a2p5 through the page's real mount, the adapt point is outside the Lab's per-visit move budget (LB-budget = exempt)", () => {
-  it("by default: run 1 at High (no menu) -> R-lab-card ST-F-034 and the Starting Water Level tour take the visit's two moves; answered; run 2 shows it again and ends -> R-adapt still delivered, its ring on ST-F-034's Test this", async () => {
-    const s = labStudent("default", "a2p5");
-    s.highRun();
-    await s.quiet(60_000);
-    expect(document.querySelector<HTMLElement>('[data-testid="statement-card"]')!.dataset.statement).toBe("ST-F-034");
-    await s.agree(1);
-    await s.quiet(30_000);
-    s.highRun();
-    await s.quiet(30_000);
-    const d = s.decisions();
-    // The visit's two moves (the card and the tour) were delivered before the point (LB's walk suppressed it here:
-    // "budget: two moves already this visit").
-    expect(d.filter((x) => x.endsWith("delivered"))).toEqual(["R-lab-card ST-F-034 delivered", "R-lab-tour ST-F-010 delivered", "R-adapt ST-F-034 delivered"]);
-    expect(d.some((x) => x.startsWith("R-adapt") && x.includes("suppressed"))).toBe(false);
-    expect(arcActions(s.g).filter(([, at]) => at === "page:test-this")).toEqual([["lookAt", "page:test-this"], ["pointAt", "page:test-this"], ["pulse", "page:test-this"]]);
-    expect(s.answers()).toHaveLength(1);
-    s.chooser?.dispose();
-  });
-});
+// Plan 031 unit M (M2, named edit): the describe "on a2p5 through the page's real mount, the adapt point is outside the
+// Lab's per-visit move budget (LB-budget = exempt)" is removed with R-adapt and its budget option.

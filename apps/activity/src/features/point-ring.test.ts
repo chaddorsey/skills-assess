@@ -9,7 +9,9 @@ import { createArcPresenter } from "./arc";
 
 describe("plan 030 BR2: the arc's point rings its control", () => {
   it("lookAt, pointAt, pulse on the anchor; after the hold, clearPulse then goHome", async () => {
-    document.body.innerHTML = '<button data-testid="statement-test">x</button>';
+    // Plan 031 M2 (named edit): R-adapt and its anchor page:test-this are retired; the same presenter and ring, for
+    // R-author at the words box. Was: R-adapt at '<button data-testid="statement-test">'.
+    document.body.innerHTML = '<textarea data-testid="flood-words"></textarea>';
     const sent: string[] = [];
     const later: (() => void)[] = [];
     const dispatch = (q: ActionRequest) => {
@@ -19,9 +21,9 @@ describe("plan 030 BR2: the arc's point rings its control", () => {
       return { accepted: done, completed: done };
     };
     const p = createArcPresenter({ dispatch: dispatch as never, timers: { set: (fn) => later.push(fn) } });
-    expect(p.present("R-adapt", "R-adapt:1", "page:test-this")).toBe(true);
+    expect(p.present("R-author", "R-author:1", "page:words")).toBe(true);
     await p.idle();
-    expect(sent).toEqual(["lookAt page:test-this", "pointAt page:test-this", "pulse page:test-this"]);
+    expect(sent).toEqual(["lookAt page:words", "pointAt page:words", "pulse page:words"]);
     for (const f of later) f();
     await p.idle();
     expect(sent.slice(3)).toEqual(["clearPulse", "goHome"]);

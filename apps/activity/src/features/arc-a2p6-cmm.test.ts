@@ -9,6 +9,9 @@
 // R-adapt. The real card, "Change my mind" (mounted as main.ts mounts it) and situations chooser; a SYNTHETIC record.
 // jsdom mounts no notebook, so the card has no "Test this" and R-adapt is refused here (as in arc-a2p6-reach.test.ts);
 // the browser spec e2e/arc-walk.spec.ts sees it delivered.
+// Plan 031 unit M (M2, named edits; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): R-adapt is
+// retired, so the BR4 rule it served is gone. The walk is kept: it still pins the session's answer and the revisit it
+// brings; the R-adapt expectations now read "none".
 import { describe, expect, it, vi } from "vitest";
 import type { ActionRequest, SavedEntry } from "@hazbot/contracts";
 import { HEAVY_LONG, LiveRecord, curveSeries } from "../engine/external/flood-situations.testkit";
@@ -101,7 +104,7 @@ async function walk(waters: readonly string[], intro: boolean, citeInSession = t
 }
 
 describe("plan 030 BR4: a \"Change my mind\" answer counts toward the adapt point (BR3-adapt-cmm count)", () => {
-  it("a2p6, Low/High water: run 2 poses ST-F-010 in a session (answered citing run 2); run 4 brings its card back (R-revisit); that answer raises R-adapt", async () => {
+  it("a2p6, Low/High water: run 2 poses ST-F-010 in a session (answered citing run 2); run 4 brings its card back (R-revisit); no R-adapt (retired, plan 031 M2)", async () => {
     const w = await walk(["low", "high", "low", "high"], true);
     expect(w.refused).toBeUndefined();
     expect(w.log).toEqual(["run 1: nothing", "run 2: cmm ST-F-010", "run 3: nothing", "run 4: card ST-F-010"]);
@@ -111,7 +114,7 @@ describe("plan 030 BR4: a \"Change my mind\" answer counts toward the adapt poin
       { response: "disagree", cited: 1, prove: true },
       { response: "agree", cited: 1, prove: false },
     ]);
-    expect(w.decisions.filter((d) => d.startsWith("R-adapt"))).toEqual([`R-adapt:${w.lastAnswerSeq} refused`]);
+    expect(w.decisions.filter((d) => d.startsWith("R-adapt"))).toEqual([]);
   });
 
   it("without the session's answer (Close with no run cited writes none) the card never comes back on this visit, and no R-adapt", async () => {

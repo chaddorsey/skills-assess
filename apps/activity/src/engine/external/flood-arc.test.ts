@@ -4,24 +4,29 @@
 //  C-U5 "scheduler test on a4p5: a run with no held statement shown and no claim -> point at the words box".
 // SYNTHETIC flood records (flood-situations.testkit.ts: unit F2's LiveRecord curves, not captured runs), the real
 // situations and scheduler (replayFloodScaffold) with the arc option as features/engine.ts passes it with intro=1.
+// Plan 031 unit M (M2, named edits; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): R-adapt is
+// retired. The C-U3 cases that pinned it (raised at a re-answer on a2p6, none on a1p7/a4p5, not on a first answer or
+// after an adaptation, dropped by an adaptation, the BR4 "Change my mind" answer counting) are replaced by ONE case: the
+// record that raised it raises nothing now. The rows case reads R-author's row alone. The "PROMPTED adaptation" case
+// stays: records made before M2 hold points at page:test-this, and they still read as prompted.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { floodCurriculum } from "../../curricula/geo-flood-678";
 import { arcStagesOf } from "../../evidence/arc-stages";
-import { planTestClaim, testFromIdsOf } from "../../evidence/claims";
+import { planTestClaim } from "../../evidence/claims";
 import { replayFloodScaffold, type FloodScaffoldDriverOptions } from "./flood-scheduler";
-import { FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW, FLOOD_SITUATION_ROWS, type FloodCandidate } from "./flood-situations";
+import { FLOOD_AUTHOR_ROW, FLOOD_SITUATION_ROWS, type FloodCandidate } from "./flood-situations";
 import { HEAVY_LONG, LiveRecord, cited, curveSeries, idle, stance } from "./flood-situations.testkit";
 
 const LONG = curveSeries(HEAVY_LONG, 337);
 const DRY = curveSeries({ from: 0, peakHour: 1, until: 2, peak: 0 }, 337);
 const ORDER = floodCurriculum.pageOrder!;
-const ARC: FloodScaffoldDriverOptions = { arc: { pageOrder: ORDER, stages: arcStagesOf(floodCurriculum), testFromIds: testFromIdsOf(floodCurriculum.statements) } };
+const ARC: FloodScaffoldDriverOptions = { arc: { pageOrder: ORDER, stages: arcStagesOf(floodCurriculum) } };
 const cand = (c: FloodCandidate) => `${c.row}${c.claim ? `(${c.claim})` : ""} @${c.triggerSeq} ${c.points.join(",")}`;
-const arcCands = (es: readonly EvidenceEntry[], o: FloodScaffoldDriverOptions = ARC) => replayFloodScaffold(es, o).candidates.filter((c) => c.row === "R-adapt" || c.row === "R-author").map(cand);
+const arcCands = (es: readonly EvidenceEntry[], o: FloodScaffoldDriverOptions = ARC) => replayFloodScaffold(es, o).candidates.filter((c) => (c.row as string) === "R-adapt" || c.row === "R-author").map(cand);
 const arcDecisions = (es: readonly EvidenceEntry[], o: FloodScaffoldDriverOptions = ARC) =>
   replayFloodScaffold(es, o)
-    .decisions.filter((d) => d.candidate.row === "R-adapt" || d.candidate.row === "R-author")
+    .decisions.filter((d) => (d.candidate.row as string) === "R-adapt" || d.candidate.row === "R-author")
     .map((d) => `${d.decisionKey} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
 // A run the student watches (an attention signal, so no display point takes its moves) and its natural end.
 const run = (r: LiveRecord, series = LONG) => {
@@ -42,76 +47,22 @@ const adaptMoment = (page: string) => {
   return { r, answer };
 };
 
-describe("plan 030 Part C: the arc's rows are data apart from the table", () => {
-  it("two rows, neither in FLOOD_SITUATION_ROWS; wordless points (moves, not cards), priority 6, each with its own drop", () => {
-    expect(FLOOD_SITUATION_ROWS.some((r) => r.id === "R-adapt" || r.id === "R-author")).toBe(false);
-    expect([FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW].map((r) => [r.id, r.card, r.priority, r.dropWhen, r.move])).toEqual([
-      ["R-adapt", false, 6, "adapted", "point:test-this"],
-      ["R-author", false, 6, "authored", "point:words"],
-    ]);
+describe("plan 030 Part C: the arc's row is data apart from the table", () => {
+  it("R-author, not in FLOOD_SITUATION_ROWS; a wordless point (a move, not a card), priority 6, with its own drop; no R-adapt row (plan 031 M2)", () => {
+    expect(FLOOD_SITUATION_ROWS.some((r) => (r.id as string) === "R-adapt" || r.id === "R-author")).toBe(false);
+    expect([FLOOD_AUTHOR_ROW].map((r) => [r.id, r.card, r.priority, r.dropWhen, r.move])).toEqual([["R-author", false, 6, "authored", "point:words"]]);
   });
 });
 
-describe("plan 030 C-U3: R-adapt (stage 2)", () => {
-  it("answered + a later seen-enough on a2p6 -> a point at page:test-this, raised at the re-answer, delivered at the quiet moment", () => {
-    const { r, answer } = adaptMoment("a2p6");
-    expect(arcCands(r.entries())).toEqual([`R-adapt(ST-F-001) @${answer.seq} page:test-this`]);
-    idle(r, 30_000).tab("graph");
-    expect(arcDecisions(r.entries())).toEqual([`R-adapt:${answer.seq} delivered`]);
-  });
-
-  it("none on a1p7 (stage 1) or a4p5 (stage 3), the same record (a4p5 raises R-author at its first run instead: C-U5)", () => {
-    for (const p of ["a1p7", "a4p5"]) expect(arcCands(adaptMoment(p).r.entries()).filter((c) => c.startsWith("R-adapt")), p).toEqual([]);
-    expect(arcCands(adaptMoment("a1p7").r.entries())).toEqual([]);
-  });
-
-  it("not on the first answer (no later run has shown it yet), and not once the statement is adapted", () => {
-    const r = new LiveRecord("a2p6", "arc");
-    run(r);
-    cited(r, "ST-F-001", "agree", [1]);
-    expect(arcCands(r.entries())).toEqual([]);
-    const { r: r2 } = adaptMoment("a3p4");
-    expect(arcCands(r2.entries())).toHaveLength(1);
-    const r3 = new LiveRecord("a2p6", "arc");
-    run(r3);
-    cited(r3, "ST-F-001", "agree", [1]);
-    adapt(r3, "ST-F-001");
-    run(r3);
-    cited(r3, "ST-F-001", "agree", [2]);
-    expect(arcCands(r3.entries())).toEqual([]);
-  });
-
-  it("dropped when the student adapts the statement first (unaided); never delivered while a run is open", () => {
-    const { r, answer } = adaptMoment("a2p6");
-    adapt(r, "ST-F-001");
-    expect(arcDecisions(r.entries())).toEqual([`R-adapt:${answer.seq} suppressed: did it unaided first (adapted)`]);
-    // A run started at once after the answer: the point waits for its close.
-    const { r: r2, answer: a2 } = adaptMoment("a2p6");
-    r2.restart().start({ storm: 3 });
-    idle(r2, 60_000).ev("TimeSliderChanged", { value: 20 });
-    expect(arcDecisions(r2.entries())).toEqual([]);
-    r2.end(LONG);
-    idle(r2, 30_000).tab("graph");
-    expect(arcDecisions(r2.entries())).toEqual([`R-adapt:${a2.seq} delivered`]);
-  });
-
-  // Plan 030 BR4 (the owner's BR3-adapt-cmm "count"; docs/completion/030-BR4.md): the first answer may be a "Change my
-  // mind" session's, recorded in PW1's shape (the counterclaim's support "R-prove:...", its posing, then ONE disagree
-  // citing the session's runs). The jsdom walk on a2p6 is features/arc-a2p6-cmm.test.ts.
-  it("BR4: a \"Change my mind\" answer (a disagree citing a run on a counterclaim's posing) counts as the first answer", () => {
-    const r = new LiveRecord("a2p6", "arc");
-    run(r);
-    const s = r.record.append({ kind: "support", decisionKey: "R-prove:9:ST-F-001", target: "ST-F-001", intent: "rival", ladderRung: 6, source: "rules", presenter: "activity" } as never);
-    const p = r.record.append({ kind: "statement", statementId: "ST-F-001", presenter: "activity", words: "w", response: null, supportSeq: s.seq } as never);
-    r.record.append({ kind: "statement", statementId: "ST-F-001", posedSeq: p.seq, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: s.seq } as never);
-    run(r);
-    const answer = cited(r, "ST-F-001", "agree", [runOrdinal(r)]);
-    expect(arcCands(r.entries())).toEqual([`R-adapt(ST-F-001) @${answer.seq} page:test-this`]);
-  });
-
-  it("without the arc option (intro off), nothing of it, and the whole output is unchanged by the option on a stage-1 page", () => {
+describe("plan 031 M2: R-adapt retired (was plan 030 C-U3, stage 2)", () => {
+  it("answered + a later seen-enough + answered again on a2p6 (the record that raised R-adapt before M2) -> nothing raised or decided", () => {
     const { r } = adaptMoment("a2p6");
-    expect(arcCands(r.entries(), {})).toEqual([]);
+    expect(arcCands(r.entries())).toEqual([]);
+    idle(r, 30_000).tab("graph");
+    expect(arcDecisions(r.entries())).toEqual([]);
+  });
+
+  it("without the arc option (intro off) the whole output on a stage-1 page is unchanged by the option", () => {
     const one = adaptMoment("a1p7").r;
     idle(one, 30_000).tab("graph");
     expect(JSON.stringify(replayFloodScaffold(one.entries(), ARC))).toBe(JSON.stringify(replayFloodScaffold(one.entries(), {})));

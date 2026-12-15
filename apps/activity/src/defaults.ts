@@ -272,12 +272,14 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // Lab's profile gains the notebook"): appended after the existing entries, as wildfire's was (plan 025 SB-I). With it
     // the Lab's column becomes the notebook (Claims and Runs tabs: features/notebook.ts), its statement card goes into the
     // claim dock (plan 020 CC1), and an answered card shows "Test this" (plan 021 OX9), the control the arc's adapt point
-    // (plan 030 Part C, R-adapt) points at. Was: notebook in no Lab profile.
+    // (plan 030 Part C, R-adapt) pointed at until plan 031 M2 retired it. Was: notebook in no Lab profile.
     ["notebook", "1"],
     // Plan 030 LB2 (the owner's round-8 LB-default = after-bring-back, "add intro=1 to the Lab's profile together with the
     // answer to LB-bring-back"; LB-bring-back = run-end; docs/pedagogy/review/answers-2026-12-11-intro-round-8/
     // responses.json; docs/completion/030-LB2.md): the arc's points on the Lab's pages (the adapt point when a run that
-    // shows an answered statement again ends; the write-your-own point after two unprompted adaptations). The Lab has
+    // shows an answered statement again ends; the write-your-own point after two unprompted adaptations). Plan 031 unit M
+    // (M2; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): the adapt point is retired; intro=1 here
+    // now carries the write-your-own point only (R-author, after two unprompted adaptations: the Lab's pages are stage 2). The Lab has
     // no intro triads (R2-Q4), and none are added: `__hazbot.introRefused` states that nothing of the intro sequence is
     // mounted. Appended last, so the earlier order is kept; `intro=0` turns it off. Was: intro in no Lab profile.
     ["intro", "1"],
