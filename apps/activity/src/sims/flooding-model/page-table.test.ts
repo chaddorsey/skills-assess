@@ -123,7 +123,13 @@ describe("what each page offers agrees with its parameters", () => {
       // Plan 020, unit PA3 (named edit; was a3p4 and a5p4): a5p4 is retired into a5p5, whose URL now carries a5p4's
       // timePeriodButtons=true; its row's offered flag cites PA3 (with PA2's fix 3).
       const pa2Added = p.id === "a3p4" || p.id === "a5p5" ? ["timePeriodButtons"] : [];
-      for (const k of pa2Added) {
+      // Plan 031 iteration 3, I3-T4 (named edit; was the two PA2 keys only): a1p7's rainIntensity=heavy, the owner's
+      // "start ... with the rain amount set to Heavy", not in Concord's embed URL; checked apart.
+      if (p.id === "a1p7") {
+        expect((p.params as unknown as Record<string, string>).rainIntensity, "a1p7 rainIntensity (I3-T4)").toBe("heavy");
+        pa2Added.push("rainIntensity");
+      }
+      for (const k of pa2Added.filter((x) => x !== "rainIntensity")) {
         expect((p.params as unknown as Record<string, string>)[k], `${p.id} ${k} (PA2)`).toBe("true");
         expect(rowOf(p.id).flags.some((f) => f.field === "offered" && (f.text.includes("Plan 020 unit PA2") || f.text.includes("Plan 020 unit PA3"))), p.id).toBe(true);
       }
