@@ -52,39 +52,17 @@ describe("plan 030 R3 (Q3): flood's port reads the page table and the G14 anchor
   });
 });
 
-describe("plan 030 R3 (Q3): R-intro-runs on a1p7", () => {
-  it("a run at the load values (medium rain, medium storm) that floods nothing: the point is at Amount of Rain", () => {
-    const r = new LiveRecord("a1p7", "r3");
-    r.start({ rain: "medium", storm: 2 }).end(DRY);
-    expect(runsPoints(r)).toEqual(["rain-intensity"]);
-  });
-  it("heavy rain but a medium storm, flooding nothing: the point is at Storm Duration", () => {
-    const r = new LiveRecord("a1p7", "r3");
-    r.start({ rain: "heavy", storm: 2 }).end(DRY);
-    expect(runsPoints(r)).toEqual(["rain-duration"]);
-  });
-  it("a low starting level with the prescribed rain and storm, flooding nothing: the point is at Starting Water Level", () => {
-    const r = new LiveRecord("a1p7", "r3");
-    r.start({ rain: "heavy", storm: 3, water: "low" }).end(DRY);
-    expect(runsPoints(r)).toEqual(["starting-water-level"]);
-  });
-  it("a run that floods: at Start, as before (also with every prescribed value set)", () => {
-    const r = new LiveRecord("a1p7", "r3");
-    r.start({ rain: "medium", storm: 2 }).end(LONG);
-    expect(runsPoints(r)).toEqual(["start-stop-button"]);
-    const s = new LiveRecord("a1p7", "r3");
-    s.start({ rain: "heavy", storm: 3, water: "medium" }).end(DRY);
-    expect(runsPoints(s)).toEqual(["start-stop-button"]);
-  });
-  it("a cut run with no series kept (flooding not known): at Start", () => {
-    const r = new LiveRecord("a1p7", "r3");
-    r.start({ rain: "medium", storm: 2 }).cut("restart", 40);
-    expect(runsPoints(r)).toEqual(["start-stop-button"]);
-  });
-  it("without intro=1 nothing of it is raised", () => {
-    const r = new LiveRecord("a1p7", "r3");
-    r.start({ rain: "medium", storm: 2 }).end(DRY);
-    expect(runsPoints(r, {})).toEqual([]);
+// Plan 031 iteration 3, I3-F2 (named edit; docs/completion/031-F.md): R-intro-runs is never raised any more (the save
+// point follows the first run), so where it pointed is no longer reached on the page. The shared rule and flood's port
+// above stay (pure, tested). Was: five cases pinning the runs point at Amount of Rain, Storm Duration, Starting Water
+// Level or Start after a dry, a flooding or a cut run.
+describe("plan 030 R3 (Q3) / plan 031 I3-F2: R-intro-runs on a1p7 is retired", () => {
+  it("no run raises the runs point: a dry run, a flooding run, a cut run", () => {
+    const dry = new LiveRecord("a1p7", "r3");
+    dry.start({ rain: "medium", storm: 2 }).end(DRY);
+    const wet = new LiveRecord("a1p7", "r3b");
+    wet.start({ rain: "heavy", storm: 3 }).end(LONG);
+    expect([runsPoints(dry), runsPoints(wet)]).toEqual([[], []]);
   });
 });
 

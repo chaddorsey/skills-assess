@@ -23,7 +23,7 @@ import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountWildfireClaimTest, mountWildfireClaims, type WildfireClaims } from "./features/wildfire-claims";
 import { mountStatement, type StatementPoser } from "./features/statement";
-import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
+import { chooseEngine, introFlowPending, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
 import { createNextPresenter, nextOn } from "./features/next-point";
@@ -563,7 +563,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
         const s = control.status();
         return { next: s.next, enabled: s.enabled && s.shown };
       },
-      busy: () => busy?.() === true,
+      // Plan 031 iteration 3, I3-F7: the point also waits while the first-time flow is pending on the page (a save point
+      // held or owed, the intro triad owed, the attach guide active, the celebration playing: features/engine.ts
+      // introFlowPending). Given through this page-side `busy`, so features/next-point.ts (unit T's) is unchanged.
+      busy: () => busy?.() === true || introFlowPending(debug),
       dispatch: (request) => actions.dispatcher.dispatch(request as never),
     });
     debug.next = { status: () => JSON.parse(JSON.stringify(next.status())) as unknown, check: () => next.check(), point: () => next.point() };

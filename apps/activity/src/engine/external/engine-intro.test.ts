@@ -83,11 +83,13 @@ function world(o: { idle?: () => { why: string; until?: number } | null; present
 }
 
 describe("plan 030 WP: the intro schedule on an engine's page", () => {
-  it("delivers the runs point at a close at once when the engine is idle, with the Start anchor; holds the engine for the hold", () => {
+  // Plan 031 iteration 3, I3-F2 (named edits in this block): the nudge at run 1's close is the save point (never the runs
+  // point at Start). Was: R-intro-runs at "start-button" after run 1, the save point after a supporting run 2.
+  it("I3-F2: delivers the save point at run 1's close at once when the engine is idle; holds the engine for the hold", () => {
     const w = world();
     w.run();
     w.advance(0);
-    expect(w.presented).toEqual([{ row: "R-intro-runs", key: expect.stringMatching(/^R-intro-runs:\d+$/), point: "start-button" }]);
+    expect(w.presented).toMatchObject([{ row: "R-intro-save", key: expect.stringMatching(/^R-intro-save:\d+$/) }]);
     expect(w.source.holding()).toBe(true);
     w.advance(10_000);
     expect(w.source.holding()).toBe(false);
@@ -104,7 +106,7 @@ describe("plan 030 WP: the intro schedule on an engine's page", () => {
     expect(w.presented).toEqual([]);
     state = null;
     w.advance(2_000);
-    expect(w.presented.map((p) => p.row)).toEqual(["R-intro-runs"]);
+    expect(w.presented.map((p) => p.row)).toEqual(["R-intro-save"]);
   });
 
   it("run 2 supports ST-W-001 (a true sign of IW-6): the save point; dropped by a Start; dropped by a save", () => {
@@ -116,7 +118,7 @@ describe("plan 030 WP: the intro schedule on an engine's page", () => {
     w.ev("SimulationRestarted");
     w.ev("SimulationStarted", START());
     expect(w.source.pending()).toEqual([]);
-    expect(w.source.decisions().map((d) => `${d.row} ${d.outcome}: ${d.why}`)).toEqual(["R-intro-runs dropped: the student started a run", "R-intro-save dropped: the student started a run"]);
+    expect(w.source.decisions().map((d) => `${d.row} ${d.outcome}: ${d.why}`)).toEqual(["R-intro-save dropped: the student started a run", "R-intro-save dropped: the student started a run"]);
     const v = world({ idle: () => ({ why: "busy" }) });
     v.run();
     const s2 = v.run();
@@ -136,17 +138,17 @@ describe("plan 030 WP: the intro schedule on an engine's page", () => {
     w.ev("SimulationStarted", START());
     w.save(s2);
     w.advance(5_000);
-    expect(w.presented.map((p) => p.row)).toEqual(["R-intro-runs", "R-intro-save"]);
+    expect(w.presented.map((p) => p.row)).toEqual(["R-intro-save", "R-intro-save"]);
     expect(w.source.pending().map((p) => p.row)).toEqual(["R-intro-triad"]);
     w.ev("SimulationEnded", END);
     w.advance(1_000);
-    expect(w.presented.map((p) => p.row)).toEqual(["R-intro-runs", "R-intro-save", "R-intro-triad"]);
+    expect(w.presented.map((p) => p.row)).toEqual(["R-intro-save", "R-intro-save", "R-intro-triad"]);
     // A page change drops a pending row.
     const v = world({ idle: () => ({ why: "busy" }) });
     v.run();
     v.record.setRung("a2p4");
     expect(v.source.pending()).toEqual([]);
-    expect(v.source.decisions().at(-1)).toMatchObject({ row: "R-intro-runs", outcome: "dropped", why: "the page changed" });
+    expect(v.source.decisions().at(-1)).toMatchObject({ row: "R-intro-save", outcome: "dropped", why: "the page changed" });
   });
 
   it("nothing on a page with no intro row (a2p4)", () => {

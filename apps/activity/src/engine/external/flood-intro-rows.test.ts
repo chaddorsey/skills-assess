@@ -39,31 +39,30 @@ describe("plan 030 U7: the rows are data apart from the table", () => {
   });
 });
 
-describe("plan 030 U7: R-intro-runs", () => {
-  it("after run 1 closes with no save it is raised (a point at Start) and dropped by a Start", () => {
+// Plan 031 iteration 3, I3-F2 (named edits in this block; docs/completion/031-F.md): R-intro-runs is never raised; the
+// save point is raised at the FIRST close (whatever the run shows), at the stable anchor runs:save. Was: R-intro-runs
+// after run 1 at Start; the save from run 2 only when the run showed a true sign; the run-4 fallback; page:save-run.
+describe("plan 030 U7 / plan 031 I3-F2: no runs point; the save point from run 1", () => {
+  it("I3-F2: after run 1 closes with no save, the save point (not the runs point) is raised at runs:save, and a Start drops it", () => {
     const r = new LiveRecord("a1p7", "u7");
     run1(r);
     const close = seqOf(r, "SimulationEnded");
-    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-runs @${close} start-stop-button`]);
-    // The student starts run 2 inside the quiet interval: dropped.
+    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-save @${close} runs:save`]);
     r.restart().start({ storm: 1 });
-    expect(decisions(r.entries())).toEqual([`R-intro-runs:${close} suppressed: did it unaided first (a run started)`]);
+    expect(decisions(r.entries())).toEqual([`R-intro-save:${close} suppressed: did it unaided first (a run started)`]);
   });
 });
 
 describe("plan 030 U7: R-intro-save", () => {
-  it("after run 2 closes showing ST-F-032, nothing saved: raised, pointing at page:save-run; delivered at the quiet moment when the budget allows", () => {
+  it("I3-F2: run 1 and run 2 each raise the save point (nothing saved); run 2's is delivered at the quiet moment", () => {
     const r = new LiveRecord("a1p7", "u7");
     run1(r);
     run2(r);
+    const close1 = seqOf(r, "SimulationEnded");
     const close2 = seqOf(r, "SimulationEnded", 1);
-    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-runs @${seqOf(r, "SimulationEnded")} start-stop-button`, `R-intro-save @${close2} page:save-run`]);
+    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-save @${close1} runs:save`, `R-intro-save @${close2} runs:save`]);
     idle(r, 30_000).tab("graph");
-    // Plan 030 BR2 (named edit; was "this run's card and display point take its two moves, so the point is suppressed",
-    // expecting `R-intro-save:<close2> suppressed: budget: two moves already this run`): the ordinary card is held while
-    // the intro sequence is live (INTRO_LIVE_HOLDS), so the save point gets a move and is delivered.
-    expect(decisions(r.entries())).toEqual([`R-intro-runs:${seqOf(r, "SimulationEnded")} suppressed: did it unaided first (a run started)`, `R-intro-save:${close2} delivered`]);
-    // With the other answer to Q5b (the nudges outside the move budget), it is delivered at the quiet moment.
+    expect(decisions(r.entries())).toEqual([`R-intro-save:${close1} suppressed: did it unaided first (a run started)`, `R-intro-save:${close2} delivered`]);
     expect(decisions(r.entries(), { ...INTRO, introNudgesUseMoves: false })).toContain(`R-intro-save:${close2} delivered`);
   });
 
@@ -76,34 +75,31 @@ describe("plan 030 U7: R-intro-save", () => {
     expect(decisions(r.entries())).toContain(`R-intro-save:${close2} suppressed: did it unaided first (a save)`);
   });
 
-  it("not raised once the page has a save; nothing at all once an intro row was put up", () => {
+  it("I3-F2: not raised once the page has a save (the triad is offered instead)", () => {
     const r = new LiveRecord("a1p7", "u7");
     run1(r);
     save(r, seqOf(r, "SimulationStarted"));
     run2(r);
-    // Only run 1's close (before the save) raised a point.
-    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates).filter((c) => !c.startsWith("R-intro-triad"))).toEqual([`R-intro-runs @${seqOf(r, "SimulationEnded")} start-stop-button`]);
-    const shown = new LiveRecord("a1p7", "u7b");
-    shown.record.append({ kind: "action-dispatched", source: "rules", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: IF1.signs.map((idea, i) => ({ sibling: ["chick", "crocodile", "rabbit"][i], idea, text: "t" })) } } as never);
-    run1(shown);
-    run2(shown);
-    expect(intro(replayFloodScaffold(shown.entries(), INTRO).candidates)).toEqual([]);
+    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates).filter((c) => !c.startsWith("R-intro-triad"))).toEqual([`R-intro-save @${seqOf(r, "SimulationEnded")} runs:save`]);
   });
 
-  it("N = 3: no supporting run by run 3 gives one more runs point at run 3, then the save point anyway after run 4", () => {
-    // Two-day storms: they show ST-F-012, ST-F-013 and ST-F-042, no sign of IF-1.
+  it("I3-F2: runs that show no sign of the row raise the save point all the same (no true-sign wait, no run-4 fallback)", () => {
     const r = new LiveRecord("a1p7", "u7");
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 2; i++) {
       if (i > 0) r.restart();
       r.start({ storm: 2 }).end(LONG);
     }
     const closes = r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationEnded").map((e) => e.seq);
-    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([
-      `R-intro-runs @${closes[0]} start-stop-button`,
-      `R-intro-runs @${closes[1]} start-stop-button`,
-      `R-intro-runs @${closes[2]} start-stop-button`,
-      `R-intro-save @${closes[3]} page:save-run`,
-    ]);
+    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([`R-intro-save @${closes[0]} runs:save`, `R-intro-save @${closes[1]} runs:save`]);
+  });
+
+  it("I3-F2: at most two save points are delivered on a page (counted from the record's points at runs:save, and at the old page:save-run)", () => {
+    const r = new LiveRecord("a1p7", "u7");
+    const point = (id: string) => r.record.append({ kind: "action-dispatched", source: "rules", action: { type: "pointAt", target: { kind: "anchor", id } } } as never);
+    point("runs:save");
+    point("page:save-run");
+    run1(r);
+    expect(intro(replayFloodScaffold(r.entries(), INTRO).candidates)).toEqual([]);
   });
 });
 

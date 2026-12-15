@@ -53,10 +53,12 @@ describe("plan 030 round 2, Part 1: IF-budget exempt (the owner: \"Let the intro
   // before the intro triad: two moves (the two nudges) are used, the visit's cap is not reached, and the intro triad is
   // delivered under either answer. The exemption itself stays the owner's constant (above); this record no longer
   // reaches it.
+  // Plan 031 iteration 3, I3-F2 (named edit): the nudge after each run is now the save point (R-intro-save), never the
+  // runs point; was R-intro-runs at the runs before the save. The budget reading is unchanged.
   it("BR2: with ordinary cards held while the intro sequence is live, only the two nudges take moves before the save; the intro triad is delivered under either answer", () => {
     const r = ownersCase();
     const on = outcomes(r.entries(), INTRO);
-    expect(on.filter((d) => / delivered$/.test(d) && !d.startsWith("R-intro-triad"))).toEqual(["R-intro-runs delivered", "R-intro-save delivered"]);
+    expect(on.filter((d) => / delivered$/.test(d) && !d.startsWith("R-intro-triad"))).toEqual(["R-intro-save delivered", "R-intro-save delivered"]);
     expect(on.filter((d) => d.startsWith("R-card") || d.startsWith("R-prove") || d.startsWith("R-revisit") || d.startsWith("R-triad"))).toEqual([]);
     expect(on.filter((d) => d.startsWith("R-intro-triad"))).toEqual(["R-intro-triad delivered"]);
     const off = outcomes(r.entries(), { ...INTRO, introTriadOverBudget: false });
