@@ -12,7 +12,7 @@ import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 export const FLOOD_FRAMING_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-FR-a1p7-frame","status":"approved","text":"Look closely at the places that flood and the places that stay dry. How are they different?","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a1p7-aff-1","status":"approved","text":"Start the storm and watch the map as the water spreads.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-FR-a1p7-aff-2","status":"approved","text":"To look again, drag the time slider to any moment of the flood.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-FR-a1p7-aff-2","status":"approved","text":"Drag the time slider to any moment of the flood.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a1p7-aff-3","status":"approved","text":"The Maps tab shows the land in other ways.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a1p7-aff-4","status":"withdrawn","text":"To try another storm, change the Amount of Rain or the Storm Duration.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a2p1-frame","status":"approved","text":"Every storm is different. What changes how big the flood gets?","parts":[],"statement":null,"placeConfirmed":false},

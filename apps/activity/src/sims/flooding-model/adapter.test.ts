@@ -66,7 +66,10 @@ describe("the flood pages", () => {
   // deliberate departure from CURRICULUM.md's URLs; those keys are checked apart, every other key as before.
   // Plan 020, unit PA3 (named edit; was a3p4 and a5p4): a5p4 is retired into a5p5, whose URL carries a5p4's
   // timePeriodButtons=true (the combined page keeps fix 3's Present button).
-  const PA2_ADDED: Readonly<Record<string, Readonly<Record<string, string>>>> = { a3p4: { timePeriodButtons: "true" }, a5p5: { timePeriodButtons: "true" } };
+  // Plan 031 iteration 3, I3-T4 (named edit; was a3p4 and a5p5 only): the owner's "start the user's first activity/run
+  // with the rain amount set to Heavy" adds rainIntensity=heavy to a1p7, the simulation's own initial-slider parameter
+  // (upstream config.ts `rainIntensity`), a deliberate departure from CURRICULUM.md's URL, checked apart.
+  const PA2_ADDED: Readonly<Record<string, Readonly<Record<string, string>>>> = { a1p7: { rainIntensity: "heavy" }, a3p4: { timePeriodButtons: "true" }, a5p5: { timePeriodButtons: "true" } };
   it("each page id yields exactly CURRICULUM.md's key and value pairs", () => {
     for (const p of list) {
       const raw = exactUrls.get(p.id)!;

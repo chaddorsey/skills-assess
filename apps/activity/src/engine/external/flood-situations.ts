@@ -591,6 +591,9 @@ const POINTER: ReadonlySet<string> = new Set(["SimulationMouseEnter", "Simulatio
 // A student act, for the quiet interval and P0 (E2's harness: every simulation event but a pointer
 // move, and every answer saved): a student's student-event other than a pointer move; a statement
 // answer; a thinking save; a "Why?" reply; an opening answer.
+// Plan 031 iteration 3, I3-T1: the anchor R-first-run points at (was the literal in its raise).
+export const FLOOD_FIRST_RUN_ANCHOR = "start-stop-button";
+
 export function isFloodStudentAct(e: EvidenceEntry): boolean {
   if (e.kind === "student-event") return e.actor === "student" && !POINTER.has(e.name);
   if (e.kind === "statement") return e.response !== null;
@@ -676,6 +679,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   let visitStartSeq = 0;
   let tab: string | null = null;
   let actedThisVisit = false;
+  // Plan 031 iteration 3, I3-T1: whether the page tour rang Start in this visit (a `pulse start-stop-button` of source
+  // script): the tour's last stop already points at Start, so R-first-run is not raised after it (one Start point).
+  let tourRangStart = false;
   let once = new Set<string>();
   const runEver = new Set<string>(); // pages with a run started
   const openRun = new Map<string, number>(); // page -> startedSeq of its open run
@@ -947,6 +953,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         visitStartSeq = f.seq;
         tab = null;
         actedThisVisit = false;
+        tourRangStart = false;
         once = new Set();
         // Plan 021 OX4: the question point is once per HOST visit (a map switch continues it).
         if (!continuesVisit(e)) questionPointed = false;
@@ -957,11 +964,12 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
     const p = e.rung ?? page;
     if (p !== null && page !== null) {
       // The student's first act on the visit: P0 (D9).
+      if (e.kind === "action-dispatched" && e.source === "script" && e.action.type === "pulse" && (e.action as { readonly anchor?: string }).anchor === FLOOD_FIRST_RUN_ANCHOR) tourRangStart = true;
       if (!actedThisVisit && isFloodStudentAct(e)) {
         actedThisVisit = true;
         const startsHere = fired.some((f) => f.trigger === "run-started");
         const allowed = dec.d9 === "first-act" || visitNo >= 2;
-        if (!runEver.has(p) && !startsHere && allowed) add(out, make(rowOf("R-first-run"), null, e, p, { points: ["start-stop-button"] }));
+        if (!runEver.has(p) && !startsHere && allowed && !tourRangStart) add(out, make(rowOf("R-first-run"), null, e, p, { points: [FLOOD_FIRST_RUN_ANCHOR] }));
       }
       if (e.kind === "student-event") {
         const value = (e.data as { value?: unknown } | null | undefined)?.value;

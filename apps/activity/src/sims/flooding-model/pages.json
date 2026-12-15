@@ -14,7 +14,8 @@
       "extremeRain": "false",
       "preset": "past",
       "view3d": "true",
-      "veryLongStorm": "false"
+      "veryLongStorm": "false",
+      "rainIntensity": "heavy"
     }
   },
   {

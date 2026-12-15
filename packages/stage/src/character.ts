@@ -450,6 +450,15 @@ export class Character implements Updatable {
     if (this.oneShot) this.endOneShot(fade);
   }
 
+  /** Plan 031 iteration 3, I3-T1: back to the neutral pose, facing the viewer: a held point is released, the gaze
+   *  cleared and the yaw eased back to 0. Motion in flight is not touched (a move faces its way and settles facing
+   *  forward, as before). */
+  faceForward(fade = 0.35): void {
+    this.release(fade);
+    this.clearGaze();
+    if (!this.motion && !this.facingOverride) this.targetFacing = 0;
+  }
+
   /** Cancel any in-flight motion / one-shot / hold / gaze / emote and return
    *  to the idle base. Pending moveTo promises resolve `false`. */
   stop(fade = 0.2): void {

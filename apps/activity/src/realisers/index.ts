@@ -59,6 +59,9 @@ const toward = (verb: "moveTo" | "stepTo" | "lookAt" | "pointAt") =>
   (action: ActionOf<"moveTo" | "stepTo" | "lookAt" | "pointAt">, context: RealiserContext): RealiserResult => {
     const character = context.character;
     if (!character) return refuse(NO_CHARACTER);
+    // Plan 031 iteration 3, I3-T5 (the owner: "the Start button blinked ... at a point where it wasn't even activated"):
+    // Hazbot does not point at, or move to, a disabled control. Looking stays allowed.
+    if (verb !== "lookAt" && action.target.kind === "anchor" && context.anchorDisabled?.(action.target.id) === true) return refuse(`${describeTarget(action.target)} is disabled`);
     const where = locate(action.target, context);
     if ("reason" in where) return refuse(where.reason);
     return accept(character[verb](where.point));
@@ -90,8 +93,21 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     emote: (action, context) =>
       context.character ? accept(context.character.play(action.name)) : refuse(NO_CHARACTER),
     goHome: (_action, context) => (context.character ? accept(context.character.goHome()) : refuse(NO_CHARACTER)),
-    pulse: (action, context) => (context.surface ? accept(context.surface.pulse(action.anchor)) : refuse(NO_SURFACE)),
-    clearPulse: (_action, context) => (context.surface ? accept(context.surface.clearPulse()) : refuse(NO_SURFACE)),
+    // Plan 031 iteration 3, I3-T5: no ring on a disabled control.
+    pulse: (action, context) => {
+      if (!context.surface) return refuse(NO_SURFACE);
+      if (context.anchorDisabled?.(action.anchor) === true) return refuse(`anchor ${action.anchor} is disabled`);
+      return accept(context.surface.pulse(action.anchor));
+    },
+    // Plan 031 iteration 3, I3-T1 (the owner: "The robot stays pointing right after the tour"): a point's hold ends with
+    // its ring, so clearing the rings also puts Hazbot back in his neutral pose facing forward (every point path: the
+    // tour's stops, the arc's, the intro's, the first-run nudge's, the next-page point's). He is never left pointing.
+    clearPulse: (_action, context) => {
+      if (!context.surface) return refuse(NO_SURFACE);
+      const r = accept(context.surface.clearPulse());
+      context.character?.faceForward?.();
+      return r;
+    },
     say: words,
     setPrompt: words,
     clearPrompt: (_action, context) => {

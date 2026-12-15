@@ -37,7 +37,13 @@ describe("the scenario caption", () => {
     const p = built.root.querySelector<HTMLElement>('[data-testid="opening-caption"]')!;
     expect(p.textContent).toBe("This is Silverton, a small town on a river. A big rain storm is on the way.");
     expect(p.dataset.wording).toBeUndefined();
-    expect(p.parentElement?.dataset.testid).toBe("opening-clip");
+    // Plan 031 iteration 3, I3-T2 (named edit; was "opening-clip"): the caption heads the questions, shown after the clip,
+    // not under the playing video; with the context deck it is not drawn (the deck's slide says it).
+    expect(p.parentElement?.dataset.testid).toBe("opening-questions");
+    expect(p.parentElement?.firstElementChild).toBe(p);
+    expect(built.root.querySelector('[data-testid="opening-clip"] [data-testid="opening-caption"]')).toBeNull();
+    const steps = { root: document.createElement("div"), adopt: () => {}, enter: () => {}, leave: () => {} };
+    expect(buildOpening(FLOOD_OPENING, "beside", on, {}, caption("?opening=beside"), steps as never).root.querySelector('[data-testid="opening-caption"]')).toBeNull();
   });
 
   it("no Why? at the opening (D16): nothing labelled Why and no rationale control", () => {

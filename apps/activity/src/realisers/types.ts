@@ -53,6 +53,9 @@ export interface CharacterPort {
   pointAt(point: Point): PortResult;
   play(emote: Emote): PortResult;
   goHome(): PortResult;
+  // Plan 031 iteration 3, I3-T1: back to the neutral pose facing forward (a held point released). Optional: a port
+  // without it leaves the pose as it was.
+  faceForward?(): void;
   // A bubble at Hazbot's head. May throw or reject to refuse (e.g. quieted).
   say(text: string): PortResult;
 }
@@ -307,6 +310,8 @@ export interface RealiserPorts {
   // Where a target is right now, in viewport pixels; null when it does not
   // currently exist (no burned region yet, an anchor not on screen).
   readonly resolveTarget?: (target: Target) => Point | null;
+  // Plan 031 iteration 3, I3-T5: whether an anchor's control is disabled now. Absent: never.
+  readonly anchorDisabled?: (anchor: string) => boolean;
 
   // Unit 10.
   // A named region now (cells, boundary, bounds), or null when it does not exist.
