@@ -37,10 +37,11 @@ export const AUTHORED = 'docs/pedagogy/store/authored/glosses-wildfire.json';
 export const TS_OUT = 'apps/activity/src/curricula/wildfire-830/glosses.ts';
 export const GLOSS_ROW = /^W4-W-[a-z0-9-]+$/;
 
-const { WILDFIRE_ANCHORS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-model.ts')).href);
+const { WILDFIRE_ANCHORS, WILDFIRE_STUDENT_ACTS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-model.ts')).href);
 const { WILDFIRE_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-page-table.ts')).href);
 export const ANCHORS = Object.keys(WILDFIRE_ANCHORS);
 export const PAGES = WILDFIRE_PAGE_TABLE.map((r) => r.id);
+export const STUDENT_ACTS = [...WILDFIRE_STUDENT_ACTS];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -51,12 +52,20 @@ export function load(readFile = readRoot) {
   return { doc, wording, affordances };
 }
 
-// Plan 031, unit G (G1; docs/completion/031-G.md): a file's `tourGlosses`, tour-only CONTROL glosses (the owner's
-// round-12 answers, 2026-12-15). Each entry: {id, rows, anchors, owner}. Every row is of the file's row form, in the
-// wording table's `glosses`, APPROVED (only the owner's words are ever shown by a tour), and used once across the file;
-// every anchor is the simulation's. Rendered one GlossSpec per anchor, `when: {tour: true}` (shown only by a page tour
-// beside the ringed control; never a first-use gloss: features/glosses.ts's reader ignores `tour`).
-export function checkTourGlosses(list, { rows, rowRe, rowShape, anchors, used, e, ids }) {
+// Plan 031, unit G (G1; docs/completion/031-G.md): a file's `tourGlosses`, the owner's round-12 CONTROL glosses
+// (2026-12-15). Each entry: {id, rows, anchors, when, anchorByValue?, owner}. Every row is of the file's row form, in
+// the wording table's `glosses`, APPROVED (only the owner's words are shown), and used once across the file; every
+// anchor is the simulation's.
+// Plan 031, unit K (K1; the owner, 2026-12-15, verbatim in the plan's "Iteration 4": "Are they intended to be first-use
+// notes? If so, let's return that functionality and not show them on tours."; docs/completion/031-K.md): these are
+// FIRST-USE glosses now, like every other gloss (features/glosses.ts, glosses=1), not tour glosses (tours show captions
+// only). The key keeps its name (the rows were first drafted for the tours). Each entry now names `when`: the student
+// act (one of the simulation's student acts, `events`) that is the control's first use, with `field` / `values` read
+// as everywhere else; with `anchorByValue` (keys exactly `when.values`, each value one of `anchors`) the box stands
+// beside the control the act's value names (flood's gauge-tab form). Without it the box stands beside the first of
+// `anchors` that is on screen (`orAt`: one control with a different id on different incarnations, Evolution
+// Readiness's seed and grass buttons). Was: `when: {tour: true}`, shown only by a page tour beside the ringed control.
+export function checkTourGlosses(list, { rows, rowRe, rowShape, anchors, events, used, e, ids }) {
   if (list === undefined) return;
   if (!Array.isArray(list)) return void e('tourGlosses is not a list');
   for (const g of list) {
@@ -68,18 +77,39 @@ export function checkTourGlosses(list, { rows, rowRe, rowShape, anchors, used, e
     for (const r of g.rows || []) {
       if (!rowRe.test(r)) e(`${id}: row ${r} is not ${rowShape}`);
       else if (!rows.has(r)) e(`${id}: row ${r} is not in the wording table's glosses`);
-      else if (rows.get(r).status !== 'approved') e(`${id}: row ${r} is ${rows.get(r).status}, not approved (a tour shows approved words only)`);
+      else if (rows.get(r).status !== 'approved') e(`${id}: row ${r} is ${rows.get(r).status}, not approved (only the owner's words are shown)`);
       if (used.has(r)) e(`${id}: row ${r} is used by two glosses`);
       used.add(r);
     }
     if (!Array.isArray(g.anchors) || g.anchors.length === 0) e(`${id}: no anchors`);
     for (const a of g.anchors || []) if (!anchors.includes(a)) e(`${id}: anchor ${a} is not the simulation's`);
+    // Unit K (K1): the first-use trigger.
+    const w = g.when;
+    if (typeof w !== 'object' || w === null || Array.isArray(w)) e(`${id}: no when (the first use's student act)`);
+    else {
+      if (typeof w.event !== 'string' || !events.includes(w.event)) e(`${id}: when.event "${w.event}" is not one of the simulation's student acts`);
+      for (const k of Object.keys(w)) if (!['event', 'field', 'values'].includes(k)) e(`${id}: when.${k} is not read`);
+      if (w.field !== undefined && (typeof w.field !== 'string' || !w.field)) e(`${id}: when.field is not a data key`);
+      if (w.values !== undefined && (!Array.isArray(w.values) || w.values.length === 0 || w.values.some((v) => typeof v !== 'string' || !v))) e(`${id}: when.values is not a list of values`);
+    }
+    if (g.anchorByValue !== undefined) {
+      const m = g.anchorByValue;
+      const keys = typeof m === 'object' && m !== null ? Object.keys(m) : [];
+      if (JSON.stringify([...keys].sort()) !== JSON.stringify([...(w?.values ?? [])].sort())) e(`${id}: anchorByValue's keys are not exactly when.values`);
+      for (const k of keys) if (!(g.anchors || []).includes(m[k])) e(`${id}: anchorByValue.${k} (${m[k]}) is not one of its anchors`);
+    }
     if (typeof g.owner !== 'string' || !g.owner) e(`${id}: no owner mark`);
   }
 }
-export const tourGlossSpecs = (list) => (list ?? []).flatMap((g) => g.anchors.map((anchor) => ({ id: g.anchors.length === 1 ? g.id : `${g.id}-${anchor}`, lines: g.rows.map((row) => ({ row })), anchor, when: { tour: true } })));
+// Unit K (K1): one first-use GlossSpec per entry (was: one per anchor, `when: {tour: true}`).
+export const tourGlossSpecs = (list) =>
+  (list ?? []).map((g) =>
+    g.anchorByValue !== undefined
+      ? { id: g.id, lines: g.rows.map((row) => ({ row })), anchor: g.anchorByValue, when: g.when }
+      : { id: g.id, lines: g.rows.map((row) => ({ row })), anchor: g.anchors[0], ...(g.anchors.length > 1 ? { orAt: g.anchors.slice(1) } : {}), when: g.when },
+  );
 
-export function checkGlosses({ doc, wording, affordances }, { anchors = ANCHORS, pages = PAGES } = {}) {
+export function checkGlosses({ doc, wording, affordances }, { anchors = ANCHORS, pages = PAGES, acts = STUDENT_ACTS } = {}) {
   const errs = [];
   const e = (m) => errs.push(`F3: ${m}`);
   if (doc.sim !== 'wildfire-model') e(`sim "${doc.sim}" is not wildfire-model`);
@@ -122,8 +152,8 @@ export function checkGlosses({ doc, wording, affordances }, { anchors = ANCHORS,
     if (!(a.pages || []).some((p) => pages.includes(p))) e(`${id}: affordance ${a.id} is on none of the curriculum's pages`);
     if (typeof g.bestGuess !== 'string' || !g.bestGuess) e(`${id}: no best guess`);
   }
-  // Plan 031, unit G: the tour-only glosses.
-  checkTourGlosses(doc.tourGlosses, { rows, rowRe: GLOSS_ROW, rowShape: 'W4-W-<name>', anchors, used, e, ids });
+  // Plan 031, unit G: the round-12 control glosses (unit K: first-use).
+  checkTourGlosses(doc.tourGlosses, { rows, rowRe: GLOSS_ROW, rowShape: 'W4-W-<name>', anchors, events: acts, used, e, ids });
   for (const r of rows.keys()) if (!used.has(r)) e(`row ${r} is used by no gloss`);
   // Unit M1: the owner's marks.
   for (const g of doc.glosses || []) {
@@ -155,7 +185,7 @@ export function renderTs({ doc }) {
     '',
     'export const WILDFIRE_GLOSSES: readonly GlossSpec[] = [',
     ...doc.glosses.map(line),
-    // Plan 031, unit G: the tour-only glosses (`tourGlosses`).
+    // Plan 031, unit G: the round-12 control glosses (`tourGlosses`); unit K: first-use.
     ...tourGlossSpecs(doc.tourGlosses).map((g) => `  ${JSON.stringify(g)},`),
     '];',
     '',
@@ -276,7 +306,7 @@ export const EVO_AUTHORED = 'docs/pedagogy/store/authored/glosses-evo.json';
 export const EVO_TS_OUT = 'apps/activity/src/curricula/evolution-readiness/glosses.ts';
 export const EVO_GLOSS_ROW = /^W4-E-[a-z0-9-]+$/;
 export const EVO_GLOSS_WORDS_LIST = ['species', 'offspring', 'extinct', 'environment', 'population', 'trait', 'predator', 'prey'];
-const { ER_ANCHORS, ER_EVENTS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
+const { ER_ANCHORS, ER_EVENTS, ER_STUDENT_ACTS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
 // The lists of the wording table whose rows a student could read, the gloss rows left out (they hold the word by design).
 const EVO_COUNTED_LISTS = ['rows', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context'];
 
@@ -304,7 +334,7 @@ export function evoOccurrences(word, { wording, statements, questions }) {
   return out;
 }
 
-export function checkEvoGlosses(input, { anchors = Object.keys(ER_ANCHORS), events = ER_EVENTS } = {}) {
+export function checkEvoGlosses(input, { anchors = Object.keys(ER_ANCHORS), events = ER_EVENTS, acts = ER_STUDENT_ACTS } = {}) {
   const { doc, wording } = input;
   const errs = [];
   const e = (m) => errs.push(`EC8: ${m}`);
@@ -342,8 +372,8 @@ export function checkEvoGlosses(input, { anchors = Object.keys(ER_ANCHORS), even
     if (typeof g.bestGuess !== 'string' || !g.bestGuess) e(`${id}: no best guess`);
     if (g.owner !== undefined) e(`${id}: an owner mark on a PROPOSED file`);
   }
-  // Plan 031, unit G: the tour-only control glosses (not scientist's words: the rule below does not apply to them).
-  checkTourGlosses(doc.tourGlosses, { rows, rowRe: EVO_GLOSS_ROW, rowShape: 'W4-E-<name>', anchors, used, e, ids });
+  // Plan 031, unit G: the round-12 control glosses (unit K: first-use; not scientist's words: the rule below does not apply to them).
+  checkTourGlosses(doc.tourGlosses, { rows, rowRe: EVO_GLOSS_ROW, rowShape: 'W4-E-<name>', anchors, events: acts, used, e, ids });
   for (const r of rows.keys()) if (!used.has(r)) e(`row ${r} is used by no gloss`);
   // The rule: a gloss if and only if the word occurs.
   for (const word of EVO_GLOSS_WORDS_LIST) {
@@ -366,15 +396,16 @@ export function renderEvoTs({ doc }) {
     '// present if and only if the word occurs in a statement, a central question or a wording row. The statements and',
     `// rows use the plain word, so the table holds ${doc.glosses.length} gloss(es). Each line would name a wording row W4-E-* of`,
     '// contracts EVO_GLOSS_WORDS.',
-    `// Plan 031, unit G: and ${tourGlossSpecs(doc.tourGlosses).length} tour-only control gloss entries (\`when: {tour: true}\`), the owner\'s round-12`,
-    '// words (rows W4-E-tour-*, approved): shown only by a page tour beside the ringed control, never as first-use glosses.',
+    `// Plan 031, unit G: and ${tourGlossSpecs(doc.tourGlosses).length} control gloss entries (\`tourGlosses\`), the owner\'s round-12 words (rows`,
+    '// W4-E-tour-*, approved). Plan 031, unit K (K1): FIRST-USE glosses (glosses=1), each at its control\'s student act;',
+    '// tours show captions only. Was: tour-only entries (`when: {tour: true}`), one per anchor.',
     '// Data only: this file imports a type and nothing else.',
     '',
     'import type { GlossSpec } from "../geo-flood-678/glosses";',
     '',
     'export const ER_GLOSSES: readonly GlossSpec[] = [',
     ...doc.glosses.map(line),
-    // Plan 031, unit G: the tour-only control glosses (`tourGlosses`).
+    // Plan 031, unit G: the control glosses (`tourGlosses`); unit K: first-use.
     ...tourGlossSpecs(doc.tourGlosses).map((g) => `  ${JSON.stringify(g)},`),
     '];',
     '',

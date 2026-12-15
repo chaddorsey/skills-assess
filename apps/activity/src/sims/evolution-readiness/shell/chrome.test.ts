@@ -292,3 +292,81 @@ describe("shell.js: fitFrame", () => {
     shell.fit();
   });
 });
+
+// Plan 031, unit K (K4; docs/completion/031-K.md): the info popup (the library's ui/info-view: div.bubble appended to
+// #environment, title bar and content inside) is styled by its own rules only. Before K4 the speed strip's rule
+// (`#environment > div > div:not(.toolbar):not(.message-box)`, with a "Speed" ::before) also matched the popup's title
+// bar and content: "Speed Plant", "Speed" over the properties, and the content cut to the strip's 22px.
+describe("shell.css and shell.js: the info popup (plan 031 K4)", () => {
+  afterEach(freshBody);
+
+  const rules = (): string[] => {
+    const css = readFileSync(join(HERE, "shell.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const out: string[] = [];
+    for (const m of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) for (const sel of m[1]!.split(",")) out.push(sel.trim());
+    return out.filter((s) => s.length > 0 && !s.startsWith("@") && !/^(from|to|\d+%)$/.test(s));
+  };
+
+  it("no rule that does not name the popup reaches inside it; the speed strip still matches its holder", () => {
+    document.body.innerHTML = `<div id="environment"><div class="pane"><canvas></canvas><div class="speed"></div><div class="toolbar"></div></div><div class="bubble left top"><div class="title-bar"><span class="title">Plant</span><span class="close"></span></div><div class="content"><div class="agent"><canvas></canvas></div><div class="details"><div><div class="agent-property">Leaf Size: </div><div class="agent-property-value">5</div></div></div></div></div></div>`;
+    const inside = [...document.querySelectorAll(".bubble *")];
+    const hits: string[] = [];
+    for (const sel of rules()) {
+      if (sel.includes("bubble")) continue;
+      const plain = sel.replace(/::?(before|after|hover|active|focus|focus-visible|placeholder|-webkit-[a-z-]+|-moz-[a-z-]+)(\([^)]*\))?/g, "");
+      if (!plain) continue;
+      let matched: Element[] = [];
+      try {
+        matched = inside.filter((el) => el.matches(plain));
+      } catch {
+        continue;
+      }
+      for (const el of matched) hits.push(`${sel} -> ${el.className || el.tagName}`);
+    }
+    expect(hits).toEqual([]);
+    const strip = rules().find((s) => s.includes(":not(.toolbar):not(.message-box)") && !s.includes("::before"))!;
+    expect(strip).toBe("#environment > div:not(.bubble) > div:not(.toolbar):not(.message-box)");
+    expect(document.querySelector(".speed")!.matches(strip)).toBe(true);
+  });
+
+  it("infoAgentPosition centres the drawn organism in the canvas from its bounds and scale; no size: no change", () => {
+    const { shell } = runShell("five-water-three-plants", { w: 1280, h: 800 });
+    const pos = (shell as unknown as { infoAgentPosition: (b: unknown, s: unknown, w: number, h: number) => unknown }).infoAgentPosition;
+    // A plant as varied-plants.js draws it at scale 0.4 inside the popup: leaves 232 x 177 anchored at their foot,
+    // roots 214 x 120 hanging from y -2: local bounds x -46.4..46.4, y -70.8..46.
+    const plant = { x: -46.4, y: -70.8, width: 92.8, height: 116.8 };
+    expect(pos(plant, 1.25, 125, 160)).toEqual({ x: 63, y: 96 });
+    // the library's own place, (52, 70), put the plant's middle at y 55 and its leaf tips at y -18.5 (cut off)
+    expect(Math.round(70 + 1.25 * (plant.y + plant.height / 2))).toBe(55);
+    expect(pos({ x: 0, y: 0, width: 1, height: 1 }, 1.25, 125, 160)).toBeNull();
+    expect(pos(null, 1.25, 125, 160)).toBeNull();
+  });
+
+  it("centreInfoAgents wraps the library's _rescaleAgent once: after it, the container is centred", () => {
+    function FakeInfoView(this: Record<string, unknown>) {}
+    const calls: string[] = [];
+    FakeInfoView.prototype._rescaleAgent = function (this: { _container: { scale: { x: number } } }) {
+      calls.push("rescale");
+      this._container.scale.x = 1.25;
+    };
+    const { shell, win } = runShell("five-water-three-plants", { w: 1280, h: 800 });
+    win.require = (name: string) => {
+      if (name !== "ui/info-view") throw new Error("no module " + name);
+      return FakeInfoView;
+    };
+    const centre = (shell as unknown as { centreInfoAgents: () => boolean }).centreInfoAgents;
+    expect(centre()).toBe(true);
+    expect(centre()).toBe(false); // once
+    const view = {
+      _container: { scale: { x: 1 }, position: { x: 52, y: 70 }, getLocalBounds: () => ({ x: -46.4, y: -70.8, width: 92.8, height: 116.8 }) },
+      _renderer: { width: 125, height: 160 },
+    };
+    FakeInfoView.prototype._rescaleAgent.call(view);
+    expect(calls).toEqual(["rescale"]);
+    expect(view._container.position).toEqual({ x: 63, y: 96 });
+    // pictures not loaded yet (no size): the library's place stays
+    const early = { ...view, _container: { ...view._container, position: { x: 52, y: 70 }, getLocalBounds: () => ({ x: 0, y: 0, width: 1, height: 1 }) } };
+    FakeInfoView.prototype._rescaleAgent.call(early);
+    expect(early._container.position).toEqual({ x: 52, y: 70 });
+  });
+});

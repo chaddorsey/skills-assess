@@ -64,7 +64,8 @@ describe("plan 031 W1: CQ-W-a2, APPROVED by the owner (plan 031 unit G)", () => 
 });
 
 describe("plan 031 W1: the Activity 2 context deck on a2p3 (set B, approved; plan 031 unit G)", () => {
-  it("shown by default: set B's three slides, unmarked, then the question card; the two new alt texts are drafts (alt=\"\")", () => {
+  // Plan 031, unit K (K2; named edit of the title; was "... the two new alt texts are drafts (alt=\"\")").
+  it("shown by default: set B's three slides, unmarked, then the question card; every alt text approved", () => {
     expect(contextChoice("wildfire-model", "a2p4", [], "?context=1")).toEqual({ refused: 'context=1: no context deck on page "a2p4" of "wildfire-model"' });
     const choice = contextChoice("wildfire-model", "a2p3", [], "?context=1");
     expect(choice && "deck" in choice ? choice.deck.id : choice).toBe("wildfire-a2");
@@ -82,14 +83,19 @@ describe("plan 031 W1: the Activity 2 context deck on a2p3 (set B, approved; pla
       "The Wildfire Explorer has two zones. You can set them up differently and start a fire in each. Which fire do you think will spread faster?",
     ]);
     expect(slides[3]!.sentences[0]).toEqual({ text: TEXT, draft: false });
-    // Slides B1 and B2: their alt rows are drafts, so without drafts=1 the picture shows with no alt text; B3's is the
-    // approved W6-W-picture-alt (reused by id). With drafts=1 the two drafts show, marked.
-    expect(slides.slice(0, 3).map((s) => s.alt?.draft ?? null)).toEqual([null, null, false]);
+    // Plan 031, unit K (K2; named edit; was B1's and B2's alt rows drafts, alt="" without drafts=1, marked with it): the
+    // owner, 2026-12-15, "And approve the two alt text wordings." All three slides' alt texts show by default, unmarked.
+    expect(slides.slice(0, 3).map((s) => [s.alt?.text ?? null, s.alt?.draft ?? null])).toEqual([
+      ["Wildfires burning on hills at night, close to the lights of a town.", false],
+      ["Left photo shows dried vegetation on hills. Right photo shows green vegetation on hills.", false],
+      [slides[2]!.alt!.text, false],
+    ]);
     const withDrafts = resolveDeck(ctx.decks[0]!, ctx, wildfireCurriculum, "?context=1&drafts=1", false);
-    expect(withDrafts.slice(0, 2).map((s) => s.alt?.draft)).toEqual([true, true]);
+    expect(withDrafts.slice(0, 2).map((s) => s.alt?.draft)).toEqual([false, false]);
     expect(slides[1]!.picture?.images).toEqual(["/resource-media/wildfire/DryandRainySeasons2.jpg"]);
     for (const s of slides) for (const img of s.picture?.images ?? []) expect([img, existsSync(resolve(process.cwd(), "public", `.${img}`))]).toEqual([img, true]);
-    expect(WILDFIRE_CONTEXT_WORDS.filter((r) => r.status === "draft").map((r) => r.id)).toEqual(["W-CX-W-a2p3-b1-alt", "W-CX-W-a2p3-b2-alt"]);
+    // Plan 031, unit K (K2; named edit; was the two alt rows): no row is a draft.
+    expect(WILDFIRE_CONTEXT_WORDS.filter((r) => r.status === "draft").map((r) => r.id)).toEqual([]);
   });
   it("the tour captions are approved, so the tours show them (a2p5 in the owner's own words)", () => {
     for (const r of WILDFIRE_FRAMING_WORDS) expect([r.id, r.status]).toEqual([r.id, "approved"]);

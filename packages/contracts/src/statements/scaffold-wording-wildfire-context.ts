@@ -11,10 +11,10 @@ import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 export const WILDFIRE_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-W-a2p3-b1-title","status":"approved","text":"Not all wildfires are alike","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-W-a2p3-b1-body","status":"approved","text":"Some wildfires spread fast. Some spread slowly. It depends on the land, the plants and the weather.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-b1-alt","status":"draft","text":"Wildfires burning on hills at night, close to the lights of a town.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b1-alt","status":"approved","text":"Wildfires burning on hills at night, close to the lights of a town.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-W-a2p3-b2-title","status":"approved","text":"Dry hills, green hills","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-W-a2p3-b2-body","status":"approved","text":"In a drought, plants dry out. Dry plants catch fire much more easily than green ones.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-b2-alt","status":"draft","text":"Left photo shows dried vegetation on hills. Right photo shows green vegetation on hills.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b2-alt","status":"approved","text":"Left photo shows dried vegetation on hills. Right photo shows green vegetation on hills.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-W-a2p3-b3-title","status":"approved","text":"Two zones, two fires","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-W-a2p3-b3-body","status":"approved","text":"The Wildfire Explorer has two zones. You can set them up differently and start a fire in each.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-W-a2p3-b3-ask","status":"approved","text":"Which fire do you think will spread faster?","parts":[],"statement":null,"placeConfirmed":false},

@@ -98,15 +98,21 @@ body {
   height: auto !important; /* the library's inline height is the field's alone */
 }
 
-#environment canvas {
+/* Plan 031, unit K (K4): the pane's canvas only (`:not(.bubble)`), not the info popup's picture. Was `#environment canvas`. */
+#environment > div:not(.bubble) canvas {
   display: block;
   order: 1;
   flex: none;
   border-radius: 4px 4px 0 0;
 }
 
-/* The speed slider's holder: the pane's only child that is neither the toolbar nor a message. */
-#environment > div > div:not(.toolbar):not(.message-box) {
+/* The speed slider's holder: the pane's only child that is neither the toolbar nor a message.
+   Plan 031, unit K (K4; docs/completion/031-K.md): `:not(.bubble)` on the pane. The library appends the info popup
+   (div.bubble, below) to #environment too, so `#environment > div > div` also matched the popup's title bar and its
+   content: each became a 22px "speed strip" (the content's 160px height lost, so the card was too short for its picture
+   and text) and got the "Speed" word below as a ::before ("Speed Plant", "Speed" over the properties). Was
+   `#environment > div > div:not(.toolbar):not(.message-box)` here and in the ::before rule. */
+#environment > div:not(.bubble) > div:not(.toolbar):not(.message-box) {
   order: 2;
   display: flex;
   align-items: center;
@@ -117,7 +123,7 @@ body {
   background: var(--er-header);
 }
 
-#environment > div > div:not(.toolbar):not(.message-box)::before {
+#environment > div:not(.bubble) > div:not(.toolbar):not(.message-box)::before {
   content: "Speed";
   color: var(--er-label);
   font-size: 11px;

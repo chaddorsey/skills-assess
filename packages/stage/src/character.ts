@@ -155,6 +155,22 @@ const HEAD_MAX_PITCH_DOWN = THREE.MathUtils.degToRad(6);
 // an extra on-screen roll of the head toward the target, which in the three-quarter view works against the pitch (the
 // pitch already moves the top of the head away from the target) and cancelled most of the upward read.
 export const HEAD_POINT_UP_PITCH = THREE.MathUtils.degToRad(20);
+// Plan 031, unit K (K3; docs/completion/031-K.md; the owner, 2026-12-15, verbatim: "When Hazbot is trying to point to
+// Next Page while standing at home, he points to the left instead of down. Can we have him tilt his head down slightly
+// and move his hand inward to point down?"): while Hazbot holds a point (pointAt) at a target well BELOW his pointing
+// shoulder (more than POINT_DOWN_MIN_ANGLE under the horizontal, on screen), two procedural offsets on top of the point
+// clip, no new art:
+//  - the arm: the pointing arm's upper bone (the ancestor of hand_L that hangs from the head's parent, arm_upper_L on
+//    Hazbot's rig) turns about the camera's axis, so the hand swings in the picture plane from the clip's level point
+//    toward the target: down and in toward the body. The turn is the angle, on screen, between shoulder->hand and
+//    shoulder->target, capped at ARM_AIM_MAX, eased like the head;
+//  - the head: its downward pitch cap is HEAD_POINT_DOWN_PITCH (12 degrees) instead of 6 ("tilt his head down slightly").
+// Both end with the point (release, faceForward, clearGaze, stop), easing back. A level or upward point is unchanged
+// (G4's upward look included). A rig with no such arm bone (or whose hand hangs from the head's parent directly) gets
+// the head's tilt only.
+export const POINT_DOWN_MIN_ANGLE = THREE.MathUtils.degToRad(25);
+export const ARM_AIM_MAX = THREE.MathUtils.degToRad(80);
+export const HEAD_POINT_DOWN_PITCH = THREE.MathUtils.degToRad(12);
 // Critically damped springs (rad/s): the eyes settle (95%) in ~0.14 s, the head in ~0.43 s.
 const EYE_OMEGA = 34;
 const HEAD_OMEGA = 11;
@@ -216,6 +232,13 @@ export class Character implements Updatable {
   private gaze: ScreenPoint | null = null;
   // Plan 031, unit G (G4): the screen side of a held point's target above the head (+1 right, -1 left), or 0 (none).
   private pointUpSide: -1 | 0 | 1 = 0;
+  // Plan 031, unit K (K3): the held point's target when it is well below the pointing shoulder (null: none), the arm's
+  // eased aim turn (radians about the camera axis) and its bookkeeping (undone before each mixer update, as the head's).
+  private pointDownAt: ScreenPoint | null = null;
+  private readonly armAim = { a: 0, v: 0 };
+  private aimBone: THREE.Object3D | null = null;
+  private readonly armBase = new THREE.Quaternion();
+  private armApplied = false;
   // eased gaze, in units of the caps: e* = eyes, h* = head; x right, y up
   private readonly gazeState = { ex: 0, vex: 0, ey: 0, vey: 0, hx: 0, vhx: 0, hy: 0, vhy: 0 };
   private eyeSlide = { right: new THREE.Vector3(), up: new THREE.Vector3(), front: new THREE.Vector3() };
@@ -316,6 +339,14 @@ export class Character implements Updatable {
       bones[n] = b;
     }
     this.bones = bones as Record<(typeof REQUIRED_NODES)[number], THREE.Object3D>;
+    // Plan 031, unit K (K3): the pointing arm's upper bone, the ancestor of hand_L whose parent is the head's parent
+    // (arm_upper_L under torso on Hazbot's rig). None when hand_L itself hangs there (no arm to turn) or no such ancestor.
+    {
+      const torso = this.bones.head.parent;
+      let n: THREE.Object3D | null = this.bones.hand_L;
+      while (n && n.parent && n.parent !== torso) n = n.parent;
+      this.aimBone = n && n.parent === torso && n !== this.bones.hand_L ? n : null;
+    }
     // bind-pose bookkeeping for the gaze pass: each eye's rest position, and
     // the slide directions (screen-right, up, front at rest) as vectors in the
     // eyes' parent frame, each as long as the distance between the eyes
@@ -458,6 +489,7 @@ export class Character implements Updatable {
 
   release(fade = 0.35): void {
     this.pointUpSide = 0;
+    this.pointDownAt = null;
     if (this.oneShot) this.endOneShot(fade);
   }
 
@@ -570,6 +602,8 @@ export class Character implements Updatable {
     // Plan 031, unit G (G4): a target above the head gets the upward, sideways-up look (gazePass), until the point is
     // released or the gaze cleared.
     this.pointUpSide = py < this.headPoint().y ? (right ? 1 : -1) : 0;
+    // Plan 031, unit K (K3): a target well below the pointing shoulder gets the downward point (aimPass, gazePass).
+    this.pointDownAt = this.pointsDown(px, py) ? { x: px, y: py } : null;
     return this.play("point", { hold: true });
   }
 
@@ -638,6 +672,67 @@ export class Character implements Updatable {
   clearGaze(): void {
     this.gaze = null;
     this.pointUpSide = 0;
+    this.pointDownAt = null;
+  }
+
+  // Plan 031, unit K (K3): the pointing shoulder on screen (the aim bone's origin; no aim bone: the head's).
+  private shoulderPoint(): ScreenPoint {
+    this.root.updateMatrixWorld(true);
+    const b = this.aimBone ?? this.bones.head;
+    return this.stage.screenFromWorld(b.getWorldPosition(new THREE.Vector3()));
+  }
+
+  /** Plan 031, unit K (K3): whether a point at (px, py) is a downward point: the target is more than
+   *  POINT_DOWN_MIN_ANGLE below the horizontal through the pointing shoulder, on screen. */
+  pointsDown(px: number, py: number): boolean {
+    const s = this.shoulderPoint();
+    const dy = py - s.y;
+    return dy > 0 && Math.atan2(dy, Math.abs(px - s.x)) > POINT_DOWN_MIN_ANGLE;
+  }
+
+  /** Plan 031, unit K (K3): undo last frame's arm turn before the mixer runs (the head's rule, unGazeHead). */
+  private unAimArm(): void {
+    if (this.armApplied && this.aimBone) this.aimBone.quaternion.copy(this.armBase);
+    this.armApplied = false;
+  }
+
+  /** Plan 031, unit K (K3): turn the pointing arm, about the camera's axis, from where the clip put the hand toward a
+   *  downward point's target (capped), eased; eases back to 0 when no downward point is held. */
+  private aimPass(dt: number): void {
+    const bone = this.aimBone;
+    if (!bone) return;
+    let want = 0;
+    this.root.updateMatrixWorld(true);
+    if (this.pointDownAt) {
+      const s = this.stage.screenFromWorld(bone.getWorldPosition(new THREE.Vector3()));
+      const h = this.handPoint("L");
+      const t = this.pointDownAt;
+      const hx = h.x - s.x;
+      const hy = h.y - s.y;
+      const tx = t.x - s.x;
+      const ty = t.y - s.y;
+      if (Math.hypot(hx, hy) > 1e-3 && Math.hypot(tx, ty) > 1e-3) {
+        // the turn, on screen (x right, y down), from shoulder->hand to shoulder->target, in (-pi, pi]
+        let d = Math.atan2(ty, tx) - Math.atan2(hy, hx);
+        while (d > Math.PI) d -= 2 * Math.PI;
+        while (d <= -Math.PI) d += 2 * Math.PI;
+        // The hand is measured where the clip alone put it (last frame's turn was undone before the mixer ran). A turn by
+        // +a about world +X (toward the camera) is a turn by -a on screen (y down): the stage's mapping, screen right =
+        // world -Z, screen down = world -Y.
+        want = Math.max(-ARM_AIM_MAX, Math.min(ARM_AIM_MAX, -d));
+      } else want = this.armAim.a;
+    }
+    if (this.reducedMotion) {
+      this.armAim.a = want;
+      this.armAim.v = 0;
+    } else [this.armAim.a, this.armAim.v] = springStep(this.armAim.a, this.armAim.v, want, HEAD_OMEGA, dt);
+    if (Math.abs(this.armAim.a) < 1e-6) return;
+    const parentWorld = bone.parent ? bone.parent.getWorldQuaternion(new THREE.Quaternion()) : new THREE.Quaternion();
+    const aroundCamera = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.armAim.a);
+    const local = parentWorld.clone().invert().multiply(aroundCamera).multiply(parentWorld);
+    this.armBase.copy(bone.quaternion);
+    bone.quaternion.premultiply(local);
+    this.armApplied = true;
   }
 
   /** Undo last frame's head turn, so the mixer (or nothing, when no playing
@@ -706,7 +801,9 @@ export class Character implements Updatable {
     const yaw = g.hx * HEAD_MAX_YAW;
     // Plan 031, unit G (G4): during a point at a target above, the larger upward pitch.
     const upLook = this.pointUpSide !== 0 && g.hy > 0;
-    const pitch = g.hy * (g.hy >= 0 ? (upLook ? HEAD_POINT_UP_PITCH : HEAD_MAX_PITCH_UP) : HEAD_MAX_PITCH_DOWN);
+    // Plan 031, unit K (K3): during a downward point, the larger downward pitch ("tilt his head down slightly").
+    const downLook = this.pointDownAt !== null && g.hy < 0;
+    const pitch = g.hy * (g.hy >= 0 ? (upLook ? HEAD_POINT_UP_PITCH : HEAD_MAX_PITCH_UP) : downLook ? HEAD_POINT_DOWN_PITCH : HEAD_MAX_PITCH_DOWN);
     if (Math.abs(yaw) > 1e-6 || Math.abs(pitch) > 1e-6) {
       // model-frame axes, expressed in the head's parent frame
       const toParent = head.parent ? head.parent.getWorldQuaternion(new THREE.Quaternion()).invert() : new THREE.Quaternion();
@@ -741,6 +838,7 @@ export class Character implements Updatable {
     if (this.disposed) return;
     this.clock += dt;
     this.unGazeHead();
+    this.unAimArm();
     this.mixer.update(dt);
 
     const m = this.motion;
@@ -837,6 +935,8 @@ export class Character implements Updatable {
 
     this.emotes.update(dt, this.facing);
     this.gazePass(dt);
+    // Plan 031, unit K (K3): after the clip and the gaze, the downward point's arm turn.
+    this.aimPass(dt);
   }
 
   dispose(): void {

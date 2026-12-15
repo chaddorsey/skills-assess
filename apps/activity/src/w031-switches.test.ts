@@ -19,8 +19,11 @@ describe("plan 031 W3: wildfire's page tours on by default", () => {
     const scripts = (SIMS["wildfire-model"] as { scripts?: Record<string, unknown> }).scripts ?? {};
     for (const p of ["a2p3", "a2p4", "a2p5"]) expect([p, `tour-${p}` in scripts]).toEqual([p, true]);
   });
-  it("the Lab's profile still has no tour", () => {
-    expect(tourOn(mergeDefaults("?sim=lab&page=a2p5", "lab", ON).search)).toBe(false);
+  // Plan 031, unit K (K1; named edit; was "the Lab's profile still has no tour", false): the owner's "1) Yes" puts
+  // tour=1 in the Lab's profile; tour=0 in the address still turns it off.
+  it("the Lab's profile has the tour too (plan 031 K1); tour=0 turns it off", () => {
+    expect(tourOn(mergeDefaults("?sim=lab&page=a2p5", "lab", ON).search)).toBe(true);
+    expect(tourOn(mergeDefaults("?sim=lab&page=a2p5&tour=0", "lab", ON).search)).toBe(false);
   });
 });
 

@@ -138,7 +138,7 @@
       "why": "Not drafted here: wildfire's facts are not on adapter.facts (plan 019 F2, amended 2026-12-07), and every gloss above is brought by a logged student-event, so none needs them."
     }
   ],
-  "_aboutTourGlosses": "Plan 031, unit G (G1; docs/completion/031-G.md): tour-only CONTROL glosses (`when: {tour: true}` in the generated table): shown only by a page tour beside the ringed control, never as a first-use gloss under glosses=1. One: the Graph tab at the a2p4 tour's stop, row W4-W-tour-graph-tab, the owner's words (round-12 page W3-gloss-wf-graph: approve; then changed in chat 2026-12-15 to \"Shows the number of acres burned in each zone.\").",
+  "_aboutTourGlosses": "Plan 031, unit G (G1; docs/completion/031-G.md): tour-only CONTROL glosses (`when: {tour: true}` in the generated table): shown only by a page tour beside the ringed control, never as a first-use gloss under glosses=1. One: the Graph tab at the a2p4 tour's stop, row W4-W-tour-graph-tab, the owner's words (round-12 page W3-gloss-wf-graph: approve; then changed in chat 2026-12-15 to \"Shows the number of acres burned in each zone.\"). Plan 031, unit K (K1; the owner, 2026-12-15: glosses are first-use notes, tours show captions only; docs/completion/031-K.md): a FIRST-USE gloss now (glosses=1), at the student's ChartTabShown (the graph tab's press, the event the `graph` gloss above uses). Was: tour-only.",
   "tourGlosses": [
     {
       "id": "tour-graph-tab",
@@ -148,6 +148,9 @@
       "anchors": [
         "right-panel-tab"
       ],
+      "when": {
+        "event": "ChartTabShown"
+      },
       "owner": "W3-gloss-wf-graph: approve, then changed by the owner in chat 2026-12-15"
     }
   ]

@@ -148,13 +148,58 @@
     });
   }
 
+  // Plan 031, unit K (K4; docs/completion/031-K.md; the owner, 2026-12-15: the info card's "plant image ... is 20% too high
+  // in its white rectangle"): the library's info popup (ui/info-view in vendor.js, never patched) draws the inspected
+  // organism into a 125 x 160 canvas at a FIXED place, (52, 70), scaled 1.25 (`_repositionAgent`, then `_rescaleAgent`).
+  // A plant's leaves hang above that point (anchor at their foot) and its roots below, so the plant sat about 25 px high
+  // and 10 px left, its leaf tips cut off at the top. After the library's rescale the shell centres what was drawn in the
+  // canvas from its bounds (PIXI's getLocalBounds). Nothing is centred while the pictures have no size yet (bounds of 4 px
+  // or less): the library's place stays. The wrapper is installed once, on the prototype, as log.js wraps
+  // Environment.prototype.reset.
+  function infoAgentPosition(bounds, scale, width, height) {
+    if (!bounds || !(bounds.width > 4 && bounds.height > 4) || !(scale > 0) || !(width > 0 && height > 0)) return null;
+    return {
+      x: Math.round(width / 2 - scale * (bounds.x + bounds.width / 2)),
+      y: Math.round(height / 2 - scale * (bounds.y + bounds.height / 2))
+    };
+  }
+
+  function centreInfoAgents() {
+    var InfoView = null;
+    try {
+      InfoView = typeof window.require === "function" ? window.require("ui/info-view") : null;
+    } catch (e) {
+      InfoView = null;
+    }
+    var proto = InfoView && InfoView.prototype;
+    if (!proto || typeof proto._rescaleAgent !== "function" || proto._erCentred) return false;
+    var rescale = proto._rescaleAgent;
+    proto._rescaleAgent = function () {
+      var out = rescale.apply(this, arguments);
+      try {
+        var c = this._container;
+        var r = this._renderer;
+        if (c && r && typeof c.getLocalBounds === "function") {
+          var at = infoAgentPosition(c.getLocalBounds(), c.scale && c.scale.x, r.width, r.height);
+          if (at) c.position = at;
+        }
+      } catch (e) {
+        // the library's place stays
+      }
+      return out;
+    };
+    proto._erCentred = true;
+    return true;
+  }
+
   function writeBody() {
     document.write(page.body);
     if (!page.ok) return;
     watchToolbar();
     watchFullscreen();
     watchSize();
+    centreInfoAgents();
   }
 
-  window.ErShell = { model: page.id, ok: page.ok, seed: seed, replayMode: replayMode, writeBody: writeBody, fit: fitFrame };
+  window.ErShell = { model: page.id, ok: page.ok, seed: seed, replayMode: replayMode, writeBody: writeBody, fit: fitFrame, infoAgentPosition: infoAgentPosition, centreInfoAgents: centreInfoAgents };
 })(window, document);

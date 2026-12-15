@@ -290,6 +290,14 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // Plan 031, unit W6 (the owner: "From a Lab page, there should be a Back to the Activity page -- Next Page happens from
     // there."): the "Back to the Activity" control (features/lab-back.ts). Appended last; back=0 turns it off.
     ["back", "1"],
+    // Plan 031, unit K (K1; the owner, 2026-12-15, verbatim in the plan's "Iteration 4": "1) Yes", answering "Turn the
+    // Lab's tour on by default so its three glosses show?", and the ruling that glosses are first-use notes and tours show
+    // captions only; docs/completion/031-K.md): the Lab's page tours (a2p5, a3p2; sims/lab/scripts.ts) play on entering
+    // the page, and its three approved glosses (curricula/geo-flood-678/glosses.ts LAB_GLOSSES) show as first-use notes.
+    // This lifts plan 024 AP4's "tour=1 stays out of the Lab's profile" for the Lab. Appended last; tour=0 / glosses=0 turn
+    // them off. Was: neither in the Lab's profile.
+    ["tour", "1"],
+    ["glosses", "1"],
   ],
 };
 

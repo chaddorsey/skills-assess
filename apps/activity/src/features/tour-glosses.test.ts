@@ -13,6 +13,7 @@ import type { ScriptRequest } from "../sources/script/runner";
 import { createTour } from "./tour";
 import { createCaptionBox } from "./tour-captions";
 import { controlGlossLines, createTourGlossBox, RING_OUTSET_PX, tourGlossStops } from "./tour-glosses";
+import { NO_TOUR_GLOSSES } from "./tour-mount";
 import { playControlOf, shapeTours } from "./tour-stops";
 
 const rowText = (id: string): string | null => [...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS].find((r) => r.id === id)!.text;
@@ -26,22 +27,22 @@ describe("which gloss a ringed control shows (the curriculum's control glosses, 
     expect(rows("graph-tab")).toEqual(["W4-flood-size"]);
     expect(rows("levees-button")).toEqual(["W4-levee-word", "W4-levee-tool"]);
     expect(rows("gauge-2-tab")).toEqual(["W4-river-stage", "W4-cross-section", "W4-cross-section", "W4-cross-section"]);
-    // Plan 031, unit G (named edit; was: maps-tab, time-slider, start-stop-button and page:notebook among the "none"):
-    // the owner's round-12 tour-only glosses.
-    expect(rows("maps-tab")).toEqual(["W4-tour-maps"]);
+    // Plan 031, unit K (K1; named edit; was unit G's tour-only rows at maps-tab, time-slider, start-stop-button, page:question,
+    // page:notebook and the Lab tabs): the round-12 glosses are first-use glosses now. This reader is no longer used by
+    // the tours (features/tour-mount.ts NO_TOUR_GLOSSES); it reads event glosses with no `values`: the time slider's and
+    // Start's qualify, the Maps tab's (for the "maps" value) does not, the page anchors have no entry.
+    expect(rows("maps-tab")).toEqual([]);
     expect(rows("time-slider")).toEqual(["W4-tour-time-slider"]);
     expect(rows("start-stop-button")).toEqual(["W4-tour-start"]);
-    expect(rows("page:question")).toEqual(["W4-tour-question"]);
-    expect(rows("page:notebook")).toEqual(["W4-tour-notebook"]);
-    expect(rows("model-tab:lab:a2p5")).toEqual(["W4-tour-lab-tabs"]);
-    expect(rows("model-tab:lab:a3p2")).toEqual(["W4-tour-lab-tabs"]);
+    for (const a of ["page:question", "page:notebook", "model-tab:lab:a2p5", "model-tab:lab:a3p2"]) expect(rows(a), a).toEqual([]);
     expect(controlGlossLines(FLOOD_GLOSSES, "start-stop-button")[0]!.text).toBe("Press the button to start the storm and pause it again.");
     for (const none of ["side-panel"]) expect(rows(none), none).toEqual([]);
     expect(controlGlossLines(FLOOD_GLOSSES, "rain-intensity")).toEqual([{ gloss: "amount-of-rain", row: "W4-amount-of-rain", text: rowText("W4-amount-of-rain") }]);
   });
 
   // Plan 031, unit G (named edit; was "the graph tab has none"): the graph tab has the owner's tour-only gloss.
-  it("wildfire: the Spark has one; the graph tab has the owner's tour-only gloss", () => {
+  // Plan 031, unit K (K1; named edit): that gloss is a first-use gloss (ChartTabShown) now; the reader still finds it.
+  it("wildfire: the Spark has one; the graph tab has the owner's gloss", () => {
     expect(controlGlossLines(WILDFIRE_GLOSSES, "spark-button").map((l) => [l.row, l.text])).toEqual([["W4-W-spark", rowText("W4-W-spark")]]);
     expect(controlGlossLines(WILDFIRE_GLOSSES, "right-panel-tab")).toEqual([{ gloss: "tour-graph-tab", row: "W4-W-tour-graph-tab", text: "Shows the number of acres burned in each zone." }]);
   });
@@ -57,34 +58,37 @@ describe("which gloss a ringed control shows (the curriculum's control glosses, 
     expect(controlGlossLines(undefined, "rain-intensity")).toEqual([]);
   });
 
-  it("per family, the ringed stops of every shaped page tour and the gloss rows each shows (docs/completion/031-T.md)", () => {
+  // Plan 031, unit K (K1; named edit; was unit T's and unit G's per-family lists of the gloss rows each stop showed): the owner, 2026-12-15,
+  // "Are they intended to be first-use notes? If so, let's return that functionality and not show them on tours." The
+  // page tour's box is given NO_TOUR_GLOSSES (features/tour-mount.ts), so no stop of any family's shaped page tour shows
+  // a gloss; the stops themselves are unchanged (21 Evolution Readiness tours).
+  it("plan 031 K1: no stop of any family's page tour shows a gloss (tours show captions only)", () => {
+    expect(NO_TOUR_GLOSSES).toEqual([]);
     const report = (key: string) => {
       const sim = SIMS[key]!;
       const t = Object.fromEntries(Object.entries(sim.scripts ?? {}).filter(([n]) => n.startsWith("tour-")));
       const shaped = shapeTours(t, playControlOf(sim.layout)).scripts;
-      return Object.fromEntries(Object.entries(shaped).map(([n, s]) => [n, tourGlossStops(s, curriculumFor(sim)?.glosses as never).map((x) => `${x.anchor}${x.rows.length ? ` ${x.rows.join("+")}` : ""}`)]));
+      return Object.fromEntries(Object.entries(shaped).map(([n, s]) => [n, tourGlossStops(s, NO_TOUR_GLOSSES)]));
     };
-    expect(report("flooding-model")).toEqual({
-      // Plan 031, unit G (named edit; was the same lists with no row at maps-tab, time-slider, start-stop-button,
-      // page:question, page:notebook and the Lab tabs): every flood stop now has a gloss.
-      "tour-a1p7": ["rain-intensity W4-amount-of-rain", "rain-duration W4-storm-duration", "starting-water-level W4-starting-water-level", "graph-tab W4-flood-size", "maps-tab W4-tour-maps", "time-slider W4-tour-time-slider", "start-stop-button W4-tour-start"],
-      "tour-a2p6": ["gauge-1-tab W4-river-stage+W4-cross-section", "gauge-2-tab W4-river-stage+W4-cross-section", "gauge-3-tab W4-river-stage+W4-cross-section", "start-stop-button W4-tour-start"],
-      "tour-a4p5": ["levees-button W4-levee-word+W4-levee-tool", "start-stop-button W4-tour-start"],
-      "tour-a5p5": ["levees-button W4-levee-word+W4-levee-tool", "start-stop-button W4-tour-start"],
-      "tour-open": ["page:question W4-tour-question", "maps-tab W4-tour-maps", "page:notebook W4-tour-notebook", "model-tab:lab:a2p5 W4-tour-lab-tabs", "model-tab:lab:a3p2 W4-tour-lab-tabs", "start-stop-button W4-tour-start"],
-    });
-    expect(report("wildfire-model")).toEqual({ "tour-a2p3": ["spark-button W4-W-spark"], "tour-a2p4": ["right-panel-tab W4-W-tour-graph-tab"], "tour-a2p5": ["spark-button W4-W-spark"] });
-    // Plan 031, unit G (named edit; was: no Evolution Readiness or Lab stop has a gloss): every stop has one but
-    // Evolution Readiness's White/Sandy/Brown radios (mountains1; the owner rejected its gloss).
-    for (const key of ["evolution-readiness", "lab"])
-      for (const [n, stops] of Object.entries(report(key)))
-        for (const s of stops) {
-          if (s === "mountains1") continue;
-          expect(s, `${key} ${n}`).toMatch(/ W4-(E-)?tour-[a-z-]+$/);
+    let stops = 0;
+    for (const key of ["flooding-model", "wildfire-model", "evolution-readiness", "lab"])
+      for (const [n, list] of Object.entries(report(key))) {
+        expect(list.length, `${key} ${n}`).toBeGreaterThan(0);
+        for (const x of list) {
+          stops++;
+          expect(x.rows, `${key} ${n} ${x.anchor}`).toEqual([]);
         }
-    expect(Object.values(report("evolution-readiness")).flat()).toContain("mountains1");
-    expect(Object.values(report("lab")).flat().filter((s) => / W4-tour-lab-/.test(s)).length).toBeGreaterThan(0);
+      }
+    expect(stops).toBeGreaterThan(30);
     expect(Object.keys(report("evolution-readiness"))).toHaveLength(21);
+    expect(Object.keys(report("lab")).sort()).toEqual(["tour-a2p5", "tour-a3p2"]);
+    // and the box given that table shows nothing at a ring, but still keeps the ringed control clear (Hazbot's stand-aside)
+    document.body.innerHTML = "";
+    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, NO_TOUR_GLOSSES);
+    box.ring("rain-intensity");
+    expect(document.querySelectorAll("[data-testid=tour-gloss]")).toHaveLength(0);
+    expect(box.keepClear()).toEqual([{ x: 100 - RING_OUTSET_PX, y: 743 - RING_OUTSET_PX, width: 120 + 2 * RING_OUTSET_PX, height: 60 + 2 * RING_OUTSET_PX }]);
+    expect(box.log().at(-1)).toEqual({ anchor: "rain-intensity", shown: false, why: "no approved gloss for this control" });
   });
 });
 
@@ -145,7 +149,8 @@ describe("the tour gloss box", () => {
 
   it("a control with no approved gloss shows none, but its ring is still kept clear; an absent anchor shows none", () => {
     // Plan 031, unit G (named edit; was flood's FLOOD_GLOSSES, whose Start now has a gloss): a table with no gloss for Start.
-    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES.filter((g) => !("tour" in g.when)));
+    // Plan 031, unit K (K1; named edit; was FLOOD_GLOSSES without its tour-only entries): Start's gloss is a first-use gloss now; filtered by id.
+    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES.filter((g) => g.id !== "tour-start"));
     box.ring("start-stop-button");
     expect(glosses()).toHaveLength(0);
     expect(box.keepClear()).toEqual([{ x: 552, y: 735, width: 76, height: 76 }]);
@@ -153,22 +158,8 @@ describe("the tour gloss box", () => {
     expect(box.log().at(-1)).toEqual({ anchor: "rain-duration", shown: false, why: "anchor rain-duration is not on screen" });
   });
 
-  // Plan 031, unit G (G1): a page anchor (the open page's notebook) is found through the tour's own lookup (ringRect),
-  // which the bridge does not know, and its gloss is placed in the page's viewport (the control is outside the frame).
-  it("plan 031 G1: a page anchor's gloss is found by the tour's lookup and shown; without that lookup it is not on screen", () => {
-    const notebook: Rect = { x: 880, y: 300, width: 120, height: 40 }; // inside jsdom's 1024 x 768 viewport
-    const ringRect = (id: string): AnchorLookup => (id === "page:notebook" ? { found: true, testId: id, rect: notebook } : lookup(id));
-    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES, { ringRect });
-    box.ring("page:notebook");
-    expect(glosses()).toHaveLength(1);
-    expect(glosses()[0]!.textContent).toBe("Find your questions, claims and runs in the notebook.");
-    const grown = { x: notebook.x - RING_OUTSET_PX, y: notebook.y - RING_OUTSET_PX, width: notebook.width + 2 * RING_OUTSET_PX, height: notebook.height + 2 * RING_OUTSET_PX };
-    expect(overlaps(box.showing()!.rect, grown)).toBe(false);
-    const bare = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES);
-    bare.ring("page:notebook");
-    expect(bare.log().at(-1)).toEqual({ anchor: "page:notebook", shown: false, why: "anchor page:notebook is not on screen" });
-  });
-
+  // Plan 031, unit K (K1; named edit): unit G's test "a page anchor's gloss is found by the tour's lookup and shown" is removed: no gloss
+  // stands on a page anchor any more (curricula/geo-flood-678/glosses.ts) and tours show no gloss.
   it("the gloss and the tour's caption keep off each other", () => {
     let gloss: ReturnType<typeof createTourGlossBox> | null = null;
     const caption = createCaptionBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_FRAMING_WORDS, { avoid: () => (gloss?.rect() ? [gloss.rect()!] : []) });

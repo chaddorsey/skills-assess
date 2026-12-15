@@ -1035,14 +1035,18 @@
     {
       "id": "W-CX-W-a2p3-b1-alt",
       "section": "W-CX-W",
-      "where": "Context slide 1 of wildfire's Activity 2 deck (features/context.ts), on a2p3, in the opening's modal (context=1, in wildfire's profile). The picture's alt text (Witch_Creek_Fire_at_night.jpg). A DRAFT (no owner answer covers alt texts): without drafts=1 the picture shows with alt=\"\"; the slide still shows.",
+      "where": "Context slide 1 of wildfire's Activity 2 deck (features/context.ts), on a2p3, in the opening's modal (context=1, in wildfire's profile). The picture's alt text (Witch_Creek_Fire_at_night.jpg). Plan 031 unit K (K2): APPROVED (the owner, 2026-12-15); was a DRAFT shown only with drafts=1 (alt=\"\" without it).",
       "a": "\"Wildfires burning on hills at night, close to the lights of a town.\"",
       "b": "",
       "source": "Unit W's description of the picture (was row W-CX-W-a2p3-1-alt of the rejected set A; its words kept, re-placed by unit G). The picture: wildfire/Witch_Creek_Fire_at_night.jpg (SOURCES.md, CI-a4p3-369484), as the round-12 page named for set B slide 1.",
       "flag": "fact",
       "text": "Wildfires burning on hills at night, close to the lights of a town.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, in chat, 2026-12-15, verbatim: \"And approve the two alt text wordings.\" (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 4\": \"The two alt text wordings\" are rows W-CX-W-a2p3-b1-alt and W-CX-W-a2p3-b2-alt; plan 031 unit K, K2, docs/completion/031-K.md). The wording approved is the row's A cell, unchanged."
+      }
     },
     {
       "id": "W-CX-W-a2p3-b2-title",
@@ -1079,14 +1083,18 @@
     {
       "id": "W-CX-W-a2p3-b2-alt",
       "section": "W-CX-W",
-      "where": "Context slide 2 of wildfire's Activity 2 deck (features/context.ts), on a2p3, in the opening's modal (context=1, in wildfire's profile). The picture's alt text (DryandRainySeasons2.jpg, the activity's Photo 1 and Photo 2). A DRAFT: without drafts=1 the picture shows with alt=\"\"; the slide still shows.",
+      "where": "Context slide 2 of wildfire's Activity 2 deck (features/context.ts), on a2p3, in the opening's modal (context=1, in wildfire's profile). The picture's alt text (DryandRainySeasons2.jpg, the activity's Photo 1 and Photo 2). Plan 031 unit K (K2): APPROVED (the owner, 2026-12-15); was a DRAFT shown only with drafts=1 (alt=\"\" without it).",
       "a": "\"Left photo shows dried vegetation on hills. Right photo shows green vegetation on hills.\"",
       "b": "",
       "source": "The activity's own alt text for the picture, verbatim: docs/inputs/concord-sequence-830.json, a2p3's Image Interactive 372290, authored_state.altText. Written by the activity's authors, never approved by the owner for this app.",
       "flag": "fact",
       "text": "Left photo shows dried vegetation on hills. Right photo shows green vegetation on hills.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, in chat, 2026-12-15, verbatim: \"And approve the two alt text wordings.\" (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 4\": \"The two alt text wordings\" are rows W-CX-W-a2p3-b1-alt and W-CX-W-a2p3-b2-alt; plan 031 unit K, K2, docs/completion/031-K.md). The wording approved is the row's A cell, unchanged."
+      }
     },
     {
       "id": "W-CX-W-a2p3-b3-title",

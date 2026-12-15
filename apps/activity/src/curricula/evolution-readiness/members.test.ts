@@ -16,12 +16,12 @@
 // (curricula/capabilities.ts FEATURES), so capabilities.test.ts (Node) pins them unchanged.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { EVO_QUESTIONS, ER_OPEN_PAGE_IDS, ER_PAGE_TABLE, type EvidenceEntry } from "@hazbot/contracts";
+import { ER_STUDENT_ACTS, EVO_QUESTIONS, ER_OPEN_PAGE_IDS, ER_PAGE_TABLE, type EvidenceEntry } from "@hazbot/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRecord, type EvidenceRecord } from "../../evidence/record";
 import type { EvidenceStore } from "../../evidence/store";
 import { resolveDeck, slideCount, stepperWords } from "../../features/context";
-import { glossesReadFacts } from "../../features/glosses";
+import { glossesDue, glossesReadFacts, type GlossSpec } from "../../features/glosses";
 import { mountQuestion, placeOf } from "../../features/question";
 import { draftMembersRefusal, scaffoldWording, scaffoldWordingVariant, unfinishedRunLabel } from "../../features/scaffold-words";
 import { starterOffer, starterSentence } from "../../features/words-box";
@@ -304,9 +304,40 @@ describe("K17 context: the decks as they may be shown", () => {
 describe("K7 glosses and K5 wording", () => {
   // Plan 031, unit G (named edit; was "the gloss table is empty ..." and toEqual([])): the table holds only tour-only
   // glosses (the owner's round-12 words), which never fall due, so glosses=1 still has nothing to show.
-  it("the gloss table holds only tour-only glosses and reads no facts, so glosses=1 has nothing to show", () => {
-    expect((erCurriculum.glosses as readonly { when: object }[]).every((g) => "tour" in g.when)).toBe(true);
-    expect(glossesReadFacts(erCurriculum.glosses as never)).toBe(false);
+  // Plan 031, unit K (K1; named edit; was "holds only tour-only glosses ... glosses=1 has nothing to show"): the owner,
+  // 2026-12-15, glosses are first-use notes; the sixteen round-12 glosses are first-use glosses, each at its control's
+  // student act (contracts ER_STUDENT_ACTS), so glosses=1 (in evo's profile) shows them. Reads no facts.
+  it("plan 031 K1: the gloss table holds the sixteen round-12 glosses as first-use glosses at student acts; reads no facts", () => {
+    const table = erCurriculum.glosses as readonly GlossSpec[];
+    expect(table).toHaveLength(16);
+    for (const g of table) expect("event" in g.when && (ER_STUDENT_ACTS as readonly string[]).includes(g.when.event), g.id).toBe(true);
+    expect(glossesReadFacts(table)).toBe(false);
+    let seq = 0;
+    const entries: EvidenceEntry[] = [{ seq: ++seq, at: 0, rung: null, kind: "rung", enteredRung: "a1p3" } as unknown as EvidenceEntry];
+    const ev = (name: string, data: unknown): number => {
+      entries.push({ seq: ++seq, at: seq, rung: "a1p3", kind: "student-event", name, data, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null } as unknown as EvidenceEntry);
+      return seq;
+    };
+    const seeds = ev("OrganismsAdded", { species: "varied plants", count: 1, button: "add-1" });
+    ev("OrganismsAdded", { species: "varied plants", count: 1, button: "add-1" });
+    const info = ev("ToolSelected", { tool: "info" });
+    const hawks = ev("OrganismsRemoved", { species: "hawks" });
+    const dam = ev("ControlChanged", { id: "build-button", value: "Build Dam" });
+    ev("ControlChanged", { id: "speed-slider", value: 3 });
+    const left = ev("ControlChanged", { id: "left", value: "left" });
+    const play = ev("ModelStarted", {});
+    expect(glossesDue(entries, "a1p3", table, () => []).map((d) => [d.gloss, d.seq, d.anchor])).toEqual([
+      ["tour-seeds", seeds, "add-seeds"],
+      ["tour-info", info, "info"],
+      ["tour-remove", hawks, "remove-hawks"],
+      ["tour-build-dam", dam, "build-button"],
+      ["tour-arrows", left, "up"],
+      ["tour-play", play, "play"],
+    ]);
+    // the seed packets carry other ids on other incarnations: the box tries them in order (features/glosses.ts)
+    expect(table.find((g) => g.id === "tour-seeds")!.orAt).toEqual(["add-seeds-1", "add-seeds-x"]);
+    // the rejected White/Sandy/Brown gloss is not in the table
+    expect(table.some((g) => JSON.stringify(g.anchor).includes("mountains"))).toBe(false);
   });
   // Plan 028, unit AP (named edit; was "... only with drafts=1", W15 rows drafts): W15-stopped and W15-ended-early are
   // approved, so they are read with and without drafts=1, unmarked.
