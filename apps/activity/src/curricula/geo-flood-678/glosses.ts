@@ -20,9 +20,17 @@ export type GlossLine =
 // (`SimulationEnded`, reason `ByItself`) on the map `period` (the end's `outcome.activeTimePeriod`), on one of `pages`,
 // when the record holds no run (`SimulationStarted` with `activeTimePeriod`) on the map `unlessRunOn` on that page. Once
 // per page visit, as every gloss; never during a run (a run has just ended); it ends at the student's next act.
+// Plan 031, unit G (G1; docs/completion/031-G.md): `tour`, a TOUR-ONLY control gloss. It is shown only by a page tour,
+// beside the control the tour rings (features/tour-glosses.ts), and never falls due as a first-use gloss
+// (features/glosses.ts `createGlossReader` reads only `event`, `seenFlooded` and `runEnded`), so glosses=1 is unchanged
+// by it. Used for the owner's round-12 glosses (2026-12-15), answered as tour glosses; several of their controls log no
+// student event at all (the question field, the notebook, the Lab tabs). Rejected: giving each an event trigger, which
+// would also show it as a first-use gloss under glosses=1 (in flood's, wildfire's and Evolution Readiness's profiles),
+// a change the owner did not ask for.
 export type GlossWhen =
   | { readonly event: string; readonly values?: readonly string[]; readonly reason?: string; readonly field?: string }
   | { readonly seenFlooded: true }
+  | { readonly tour: true }
   | { readonly runEnded: { readonly period: string; readonly unlessRunOn: string; readonly pages: readonly string[] } };
 
 export interface GlossSpec {
@@ -64,4 +72,24 @@ export const FLOOD_GLOSSES: readonly GlossSpec[] = [
   // line. I-a5p4: a5p4 is retired into a5p5 (plan 020 PA3), so on a5p5, after a future-map run, the Present line.
   { id: "invite-past", lines: [{ row: "W-FR-a3p4-aff-1" }], anchor: "maps-tab", when: { runEnded: { period: "present", unlessRunOn: "past", pages: ["a3p4"] } } },
   { id: "invite-present", lines: [{ row: "W-FR-a5p4-aff-1" }], anchor: "maps-tab", when: { runEnded: { period: "future", unlessRunOn: "present", pages: ["a5p5"] } } },
+  // Plan 031, unit G (G1; the owner's round-12 answers, 2026-12-15, docs/pedagogy/review/answers-2026-12-15-round-12/
+  // responses.json, rows W3-gloss-flood-*): tour-only glosses (`when: { tour: true }`, above) for the flood page tours'
+  // stops that had none. Each line is an approved W4-tour-* row (the owner's edit, exactly). The question field, the
+  // notebook and the Lab tabs are page / companion anchors, found by the tour's own lookup (features/tour-glosses.ts).
+  { id: "tour-maps", lines: [{ row: "W4-tour-maps" }], anchor: "maps-tab", when: { tour: true } },
+  { id: "tour-time-slider", lines: [{ row: "W4-tour-time-slider" }], anchor: "time-slider", when: { tour: true } },
+  { id: "tour-start", lines: [{ row: "W4-tour-start" }], anchor: "start-stop-button", when: { tour: true } },
+  { id: "tour-question", lines: [{ row: "W4-tour-question" }], anchor: "page:question", when: { tour: true } },
+  { id: "tour-notebook", lines: [{ row: "W4-tour-notebook" }], anchor: "page:notebook", when: { tour: true } },
+  { id: "tour-lab-tab-a2p5", lines: [{ row: "W4-tour-lab-tabs" }], anchor: "model-tab:lab:a2p5", when: { tour: true } },
+  { id: "tour-lab-tab-a3p2", lines: [{ row: "W4-tour-lab-tabs" }], anchor: "model-tab:lab:a3p2", when: { tour: true } },
+];
+
+// Plan 031, unit G (G1; the owner's round-12 answer W3-gloss-lab: c1, "Yes, the Lab gets glosses for these three
+// controls (reverses plan 016 OL11 for them)"): the Lab face's `glosses` member, for its three tour-stop controls only,
+// tour-only. Rows W4-tour-lab-* (flood's wording table: the Lab face's wording is flood's), the owner's edits exactly.
+export const LAB_GLOSSES: readonly GlossSpec[] = [
+  { id: "tour-lab-water", lines: [{ row: "W4-tour-lab-water" }], anchor: "template-pulldown", when: { tour: true } },
+  { id: "tour-lab-rain", lines: [{ row: "W4-tour-lab-rain" }], anchor: "rain-slider", when: { tour: true } },
+  { id: "tour-lab-start", lines: [{ row: "W4-tour-lab-start" }], anchor: "start-pause", when: { tour: true } },
 ];

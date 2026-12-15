@@ -56,5 +56,172 @@
    "what": "Glosses for the model's own messages (\"extinct\", \"evolve\")",
    "why": "The messages are the model's, kept verbatim (plan 023 section 4); the plan's rule counts statements, questions and wording rows only."
   }
+ ],
+ "_aboutTourGlosses": "Plan 031, unit G (G1; docs/completion/031-G.md): tour-only CONTROL glosses, one entry per line the owner approved on the round-12 page (2026-12-15; docs/pedagogy/review/answers-2026-12-15-round-12/responses.json, rows W3-gloss-evo-*), each with the anchors of the tour stops it serves. Not scientist's-word glosses: the rule above (a gloss iff its word occurs) does not apply to them, and the file's PROPOSED status (plan 023 D3) is about those. Each row is approved with the owner's mark. scripts/pedagogy-glosses.mjs writes one GlossSpec per anchor, `when: {tour: true}`: shown only by a page tour beside the ringed control, never as a first-use gloss. White/Sandy/Brown (anchor mountains1) was rejected: no entry.",
+ "tourGlosses": [
+  {
+   "id": "tour-seeds",
+   "rows": [
+    "W4-E-tour-seeds"
+   ],
+   "anchors": [
+    "add-seeds",
+    "add-seeds-1",
+    "add-seeds-x"
+   ],
+   "owner": "W3-gloss-evo-seeds: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-grass",
+   "rows": [
+    "W4-E-tour-grass"
+   ],
+   "anchors": [
+    "add-grass",
+    "add-grass-a"
+   ],
+   "owner": "W3-gloss-evo-grass: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-rabbits",
+   "rows": [
+    "W4-E-tour-rabbits"
+   ],
+   "anchors": [
+    "add-rabbits"
+   ],
+   "owner": "W3-gloss-evo-rabbits: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-foxes",
+   "rows": [
+    "W4-E-tour-foxes"
+   ],
+   "anchors": [
+    "add-foxes"
+   ],
+   "owner": "W3-gloss-evo-foxes: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-remove",
+   "rows": [
+    "W4-E-tour-remove"
+   ],
+   "anchors": [
+    "remove-foxes",
+    "remove-hawks"
+   ],
+   "owner": "W3-gloss-evo-remove: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-build-dam",
+   "rows": [
+    "W4-E-tour-build-dam"
+   ],
+   "anchors": [
+    "build-button"
+   ],
+   "owner": "W3-gloss-evo-build-dam: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-remove-dam",
+   "rows": [
+    "W4-E-tour-remove-dam"
+   ],
+   "anchors": [
+    "remove-button"
+   ],
+   "owner": "W3-gloss-evo-remove-dam: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-graph",
+   "rows": [
+    "W4-E-tour-graph"
+   ],
+   "anchors": [
+    "make-graph"
+   ],
+   "owner": "W3-gloss-evo-graph: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-info",
+   "rows": [
+    "W4-E-tour-info"
+   ],
+   "anchors": [
+    "info"
+   ],
+   "owner": "W3-gloss-evo-info: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-carry",
+   "rows": [
+    "W4-E-tour-carry"
+   ],
+   "anchors": [
+    "carry"
+   ],
+   "owner": "W3-gloss-evo-carry: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-show-graph",
+   "rows": [
+    "W4-E-tour-show-graph"
+   ],
+   "anchors": [
+    "chart-visibility"
+   ],
+   "owner": "W3-gloss-evo-show-graph: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-arrows",
+   "rows": [
+    "W4-E-tour-arrows"
+   ],
+   "anchors": [
+    "up"
+   ],
+   "owner": "W3-gloss-evo-arrows: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-hunger",
+   "rows": [
+    "W4-E-tour-hunger"
+   ],
+   "anchors": [
+    "hunger-slider"
+   ],
+   "owner": "W3-gloss-evo-hunger: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-rainfall",
+   "rows": [
+    "W4-E-tour-rainfall"
+   ],
+   "anchors": [
+    "water-level-select"
+   ],
+   "owner": "W3-gloss-evo-rainfall: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-ok",
+   "rows": [
+    "W4-E-tour-ok"
+   ],
+   "anchors": [
+    "rain-ok"
+   ],
+   "owner": "W3-gloss-evo-ok: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  },
+  {
+   "id": "tour-play",
+   "rows": [
+    "W4-E-tour-play"
+   ],
+   "anchors": [
+    "play"
+   ],
+   "owner": "W3-gloss-evo-play: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+  }
  ]
 }

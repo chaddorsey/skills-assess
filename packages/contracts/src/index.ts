@@ -37,6 +37,8 @@ export * from "./statements/scaffold-wording-lab-starters";
 export * from "./statements/scaffold-wording-lab-run-card";
 export * from "./statements/scaffold-wording-lab-choices";
 export * from "./statements/scaffold-wording-lab-link";
+// Plan 031, unit G (G1): the words of flood's and the Lab's tour-only glosses (W4-tour-*).
+export * from "./statements/scaffold-wording-flood-tour-glosses";
 export * from "./statements/scaffold-wording-flood-context";
 export * from "./statements/scaffold-wording-flood-prove";
 // Plan 020, unit CQ1: the central question's control words (rows W-CQ-*) and flood's five questions (generated).

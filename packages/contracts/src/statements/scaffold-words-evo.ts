@@ -293,6 +293,22 @@ export const EVO_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
 
 // The authored document's `glosses`.
 export const EVO_GLOSS_WORDS: readonly ScaffoldWordRow[] = [
+  {"id":"W4-E-tour-seeds","status":"approved","text":"To plant a seed, click a seed packet, then click a flower box to plant.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-grass","status":"approved","text":"To plant grass, click the grass button, then click in the field to plant.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-rabbits","status":"approved","text":"Add rabbits to the model.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-foxes","status":"approved","text":"Add foxes to the model.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-remove","status":"approved","text":"Take animals out of the model.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-build-dam","status":"approved","text":"Add a dam in the model.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-remove-dam","status":"approved","text":"Remove the dam from the model.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-graph","status":"approved","text":"Shows how many plants there are.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-info","status":"approved","text":"Click a plant to learn more about it.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-carry","status":"approved","text":"Pick up a plant so you can move it.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-show-graph","status":"approved","text":"Show or hide the graph.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-arrows","status":"approved","text":"Move your rabbit up, down, left and right.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-hunger","status":"approved","text":"Shows how hungry your rabbit is.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-rainfall","status":"approved","text":"Choose how much rain falls.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-ok","status":"approved","text":"Start the model with the rainfall you chose.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-E-tour-play","status":"approved","text":"Start the model, then press again to pause.","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
 // The authored document's `framing` (plan 028 unit LO: the real pages' prompts, W-FR-E-*).

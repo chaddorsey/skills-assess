@@ -302,8 +302,10 @@ describe("K17 context: the decks as they may be shown", () => {
 });
 
 describe("K7 glosses and K5 wording", () => {
-  it("the gloss table is empty and reads no facts, so glosses=1 has nothing to show", () => {
-    expect(erCurriculum.glosses).toEqual([]);
+  // Plan 031, unit G (named edit; was "the gloss table is empty ..." and toEqual([])): the table holds only tour-only
+  // glosses (the owner's round-12 words), which never fall due, so glosses=1 still has nothing to show.
+  it("the gloss table holds only tour-only glosses and reads no facts, so glosses=1 has nothing to show", () => {
+    expect((erCurriculum.glosses as readonly { when: object }[]).every((g) => "tour" in g.when)).toBe(true);
     expect(glossesReadFacts(erCurriculum.glosses as never)).toBe(false);
   });
   // Plan 028, unit AP (named edit; was "... only with drafts=1", W15 rows drafts): W15-stopped and W15-ended-early are

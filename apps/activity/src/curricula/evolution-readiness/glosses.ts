@@ -6,9 +6,31 @@
 // present if and only if the word occurs in a statement, a central question or a wording row. The statements and
 // rows use the plain word, so the table holds 0 gloss(es). Each line would name a wording row W4-E-* of
 // contracts EVO_GLOSS_WORDS.
+// Plan 031, unit G: and 20 tour-only control gloss entries (`when: {tour: true}`), the owner's round-12
+// words (rows W4-E-tour-*, approved): shown only by a page tour beside the ringed control, never as first-use glosses.
 // Data only: this file imports a type and nothing else.
 
 import type { GlossSpec } from "../geo-flood-678/glosses";
 
 export const ER_GLOSSES: readonly GlossSpec[] = [
+  {"id":"tour-seeds-add-seeds","lines":[{"row":"W4-E-tour-seeds"}],"anchor":"add-seeds","when":{"tour":true}},
+  {"id":"tour-seeds-add-seeds-1","lines":[{"row":"W4-E-tour-seeds"}],"anchor":"add-seeds-1","when":{"tour":true}},
+  {"id":"tour-seeds-add-seeds-x","lines":[{"row":"W4-E-tour-seeds"}],"anchor":"add-seeds-x","when":{"tour":true}},
+  {"id":"tour-grass-add-grass","lines":[{"row":"W4-E-tour-grass"}],"anchor":"add-grass","when":{"tour":true}},
+  {"id":"tour-grass-add-grass-a","lines":[{"row":"W4-E-tour-grass"}],"anchor":"add-grass-a","when":{"tour":true}},
+  {"id":"tour-rabbits","lines":[{"row":"W4-E-tour-rabbits"}],"anchor":"add-rabbits","when":{"tour":true}},
+  {"id":"tour-foxes","lines":[{"row":"W4-E-tour-foxes"}],"anchor":"add-foxes","when":{"tour":true}},
+  {"id":"tour-remove-remove-foxes","lines":[{"row":"W4-E-tour-remove"}],"anchor":"remove-foxes","when":{"tour":true}},
+  {"id":"tour-remove-remove-hawks","lines":[{"row":"W4-E-tour-remove"}],"anchor":"remove-hawks","when":{"tour":true}},
+  {"id":"tour-build-dam","lines":[{"row":"W4-E-tour-build-dam"}],"anchor":"build-button","when":{"tour":true}},
+  {"id":"tour-remove-dam","lines":[{"row":"W4-E-tour-remove-dam"}],"anchor":"remove-button","when":{"tour":true}},
+  {"id":"tour-graph","lines":[{"row":"W4-E-tour-graph"}],"anchor":"make-graph","when":{"tour":true}},
+  {"id":"tour-info","lines":[{"row":"W4-E-tour-info"}],"anchor":"info","when":{"tour":true}},
+  {"id":"tour-carry","lines":[{"row":"W4-E-tour-carry"}],"anchor":"carry","when":{"tour":true}},
+  {"id":"tour-show-graph","lines":[{"row":"W4-E-tour-show-graph"}],"anchor":"chart-visibility","when":{"tour":true}},
+  {"id":"tour-arrows","lines":[{"row":"W4-E-tour-arrows"}],"anchor":"up","when":{"tour":true}},
+  {"id":"tour-hunger","lines":[{"row":"W4-E-tour-hunger"}],"anchor":"hunger-slider","when":{"tour":true}},
+  {"id":"tour-rainfall","lines":[{"row":"W4-E-tour-rainfall"}],"anchor":"water-level-select","when":{"tour":true}},
+  {"id":"tour-ok","lines":[{"row":"W4-E-tour-ok"}],"anchor":"rain-ok","when":{"tour":true}},
+  {"id":"tour-play","lines":[{"row":"W4-E-tour-play"}],"anchor":"play","when":{"tour":true}},
 ];

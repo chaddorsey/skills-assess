@@ -86,7 +86,22 @@ test('EC8: as counted, none of the eight words occurs in the 50 statements, our 
   assert.equal(input.questions.questions.length, 10);
   for (const w of evoG.EVO_GLOSS_WORDS_LIST) assert.deepEqual(evoG.evoOccurrences(w, input), [], w);
   assert.deepEqual(input.doc.glosses, []);
-  assert.match(evoG.renderEvoTs(input), /export const ER_GLOSSES: readonly GlossSpec\[\] = \[\n\];/);
+  // Plan 031, unit G (named edit; was: the table renders empty): no WORD gloss is rendered; the table holds only the
+  // tour-only control glosses (`tourGlosses`, the owner's round-12 words), one entry per anchor, `when: {tour: true}`.
+  const ts = evoG.renderEvoTs(input);
+  const entries = [...ts.matchAll(/^  (\{.*\}),$/gm)].map((m) => JSON.parse(m[1]));
+  assert.equal(entries.length, 20);
+  assert.ok(entries.every((g) => g.id.startsWith('tour-') && JSON.stringify(g.when) === '{"tour":true}'));
+  assert.ok(!entries.some((g) => g.anchor === 'mountains1'));
+});
+
+// Plan 031, unit G (G1): tourGlosses are checked: approved rows of the file's form, used once, anchors the simulation's.
+test('G1 (plan 031): a tour gloss with a draft row, an unknown anchor or a reused row is refused', () => {
+  const mut = (f) => { const x = structuredClone(evoG.loadEvo()); f(x); return evoG.checkEvoGlosses(x).join('\n'); };
+  assert.equal(mut(() => {}), '');
+  assert.match(mut((x) => { x.wording.glosses[0].status = 'draft'; }), /is draft, not approved/);
+  assert.match(mut((x) => { x.doc.tourGlosses[0].anchors.push('no-such-anchor'); }), /anchor no-such-anchor is not the simulation's/);
+  assert.match(mut((x) => { x.doc.tourGlosses[1].rows = [x.doc.tourGlosses[0].rows[0]]; }), /used by two glosses/);
 });
 
 test('EC8: a gloss if and only if its word occurs: a word used with no gloss fails, a gloss for an unused word fails, and a gloss for a used word passes', () => {

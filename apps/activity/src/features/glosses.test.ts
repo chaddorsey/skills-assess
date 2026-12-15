@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Plan 018, unit P3 (docs/completion/018-P3.md): glosses and keys at first use (answers c1, d2, d3, d4), behind
 // glosses=1, words only through the wording table (TD5).
-import { FLOOD_ANCHORS, FLOOD_FRAMING_WORDS, FLOOD_SCAFFOLD_WORDS, type AnchorLookup, type EvidenceEntry, type FloodSeenEnoughMoment, type Rect } from "@hazbot/contracts";
+import { FLOOD_ANCHORS, FLOOD_FRAMING_WORDS, FLOOD_SCAFFOLD_WORDS, FLOOD_TOUR_GLOSS_WORDS, type AnchorLookup, type EvidenceEntry, type FloodSeenEnoughMoment, type Rect } from "@hazbot/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { curveSeries, HEAVY_LONG, LiveRecord, prefixOf, type Curve } from "../sims/flooding-model/seen-enough.testkit";
@@ -9,7 +9,9 @@ import {
   FLOOD_GLOSSES,
   GLOSS_CLEARANCE_PX,
   GLOSS_GAP_PX,
+  glossActEvents,
   glossesDue,
+  GLOSS_MOMENT_HOLD_MS,
   glossLines,
   mountGlosses,
   placeGloss,
@@ -175,12 +177,14 @@ describe("what: words only through the wording table (TD5)", () => {
   it("every row used is approved; with drafts=1 each line is the row's own words, not marked", () => {
     // Named edit (plan 020, unit FR2): the invitations' rows are flood's framing rows (FLOOD_FRAMING_WORDS), read with
     // the flood table's. Was new Map(FLOOD_SCAFFOLD_WORDS.map(...)).
-    const byId = new Map([...FLOOD_SCAFFOLD_WORDS, ...FLOOD_FRAMING_WORDS].map((r) => [r.id, r]));
+    // Plan 031, unit G (named edit; was without FLOOD_TOUR_GLOSS_WORDS): and the tour-only glosses' rows.
+    const byId = new Map([...FLOOD_SCAFFOLD_WORDS, ...FLOOD_FRAMING_WORDS, ...FLOOD_TOUR_GLOSS_WORDS].map((r) => [r.id, r]));
     const rows = [...new Set(FLOOD_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)))];
     // Unit W1m (owner's W1 marks; was … "W4-levee-tool", "W4-read-graph", "W4-flood-size", …): W4-read-graph is the key
     // under the graph now (features/marks.ts), not a line of the graph gloss.
     // Named edit (plan 020, unit FR2): the two invitations' rows, last (was the list ending "W10-floodplain").
-    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain", "W-FR-a3p4-aff-1", "W-FR-a5p4-aff-1"]);
+    // Plan 031, unit G (named edit; was the list ending "W-FR-a5p4-aff-1"): the six tour-only glosses' rows, last.
+    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain", "W-FR-a3p4-aff-1", "W-FR-a5p4-aff-1", "W4-tour-maps", "W4-tour-time-slider", "W4-tour-start", "W4-tour-question", "W4-tour-notebook", "W4-tour-lab-tabs"]);
     for (const id of rows) expect(byId.get(id)!.status).toBe("approved");
     for (const g of FLOOD_GLOSSES) {
       const lines = glossLines(g, g.id === "map-title" ? "future" : null, "?glosses=1&drafts=1");
@@ -211,8 +215,30 @@ describe("what: words only through the wording table (TD5)", () => {
     expect(floodplain.map((g) => g.when)).toEqual([{ seenFlooded: true }]);
   });
 
-  it("every anchor the table names is in the flood vocabulary", () => {
-    for (const g of FLOOD_GLOSSES) for (const a of typeof g.anchor === "string" ? [g.anchor] : Object.values(g.anchor)) expect(Object.keys(FLOOD_ANCHORS)).toContain(a);
+  // Plan 031, unit G (named edit; was every anchor in the flood vocabulary): or, for a tour-only gloss, a page anchor
+  // (page:question, page:notebook) or a companion model tab (model-tab:lab:*) that the open page's tour rings.
+  it("every anchor the table names is in the flood vocabulary (a tour-only gloss: or a page / companion anchor)", () => {
+    for (const g of FLOOD_GLOSSES)
+      for (const a of typeof g.anchor === "string" ? [g.anchor] : Object.values(g.anchor)) {
+        if ("tour" in g.when && /^(page:[a-z-]+|model-tab:lab:a\dp\d)$/.test(a)) continue;
+        expect(Object.keys(FLOOD_ANCHORS)).toContain(a);
+      }
+  });
+
+  // Plan 031, unit G (G1): the tour-only glosses never fall due as first-use glosses (glosses=1 is unchanged by them).
+  it("plan 031 G1: a tour-only gloss is never due, whatever the record", () => {
+    const tourIds = new Set(FLOOD_GLOSSES.filter((g) => "tour" in g.when).map((g) => g.id));
+    expect(tourIds.size).toBe(7);
+    const r = new LiveRecord("a1p7", "g031-tour-never-due");
+    allActs(r);
+    r.start();
+    r.ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    r.ev("SimulationStopped");
+    const due = glossesDue(r.entries(), "a1p7", FLOOD_GLOSSES, none);
+    expect(due.length).toBeGreaterThan(0);
+    expect(due.filter((d) => tourIds.has(d.gloss))).toEqual([]);
+    // and they add no event that ends a showing gloss
+    expect(glossActEvents(FLOOD_GLOSSES)).toEqual(glossActEvents(FLOOD_GLOSSES.filter((g) => !("tour" in g.when))));
   });
 });
 
@@ -409,6 +435,36 @@ describe("the page: mountGlosses", () => {
     expect(boxes()).toHaveLength(0);
     expect(h!.log().at(-1)).toEqual({ glosses: ["starting-water-level"], ended: "anchor starting-water-level is gone" });
     rects["starting-water-level"] = saved;
+  });
+
+  // Plan 031, unit G (G2; the owner, 2026-12-15: "Make floodplain gloss disappear after a standard display period."):
+  // the floodplain gloss falls due during a run (no act ends it); it goes by itself after GLOSS_MOMENT_HOLD_MS, the
+  // app's standard 10 s hold (the same value as MARK_POINT_HOLD_MS). Event glosses are unchanged: no period.
+  it("plan 031 G2: the floodplain gloss goes by itself after the standard display period; an event gloss does not", async () => {
+    const { MARK_POINT_HOLD_MS } = await import("./marks");
+    expect(GLOSS_MOMENT_HOLD_MS).toBe(MARK_POINT_HOLD_MS);
+    expect(GLOSS_MOMENT_HOLD_MS).toBe(10_000);
+    const r = new LiveRecord("a2p1", "g031-floodplain-hold");
+    const lastCourse = (entries: readonly EvidenceEntry[]) => entries.filter((e) => e.kind === "time-course").at(-1)?.seq;
+    const stub: MomentsOf = (entries) => {
+      const c = lastCourse(entries);
+      return c === undefined ? [] : [{ claim: "ST-F-001", condition: "A", startedSeq: 2, run: null, seq: c - 1, courseSeq: c, hour: 100, how: "pause", staleHours: null, with: [] } as FloodSeenEnoughMoment];
+    };
+    const debug: Record<string, unknown> = {};
+    const h = mountGlosses({ sim: flood, debug: debug as never, frame }, { anchorRect: lookup }, r.record, "a2p1", "?glosses=1", { momentsOf: stub })!;
+    r.start({ storm: 3 }).pause(101, curveSeries(HEAVY_LONG, 337));
+    expect(h.showing()?.glosses).toEqual(["floodplain"]);
+    vi.advanceTimersByTime(GLOSS_MOMENT_HOLD_MS - 500);
+    expect(h.showing()?.glosses).toEqual(["floodplain"]);
+    vi.advanceTimersByTime(600);
+    expect(h.showing()).toBeNull();
+    expect(boxes()).toHaveLength(0);
+    expect(h.log().at(-1)).toEqual({ glosses: ["floodplain"], ended: `the display period (${GLOSS_MOMENT_HOLD_MS} ms)` });
+    // an event gloss (Amount of Rain) stays past the period, until the student's next act of another kind
+    r.ev("RainIntensityUpdated", { value: "Heavy" });
+    expect(h.showing()?.glosses).toEqual(["amount-of-rain"]);
+    vi.advanceTimersByTime(GLOSS_MOMENT_HOLD_MS * 3);
+    expect(h.showing()?.glosses).toEqual(["amount-of-rain"]);
   });
 
   it("an anchor not on screen: not shown, logged", () => {

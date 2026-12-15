@@ -16,4 +16,5 @@ export const WILDFIRE_GLOSS_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W4-W-wind-direction","status":"approved","text":"Rotate the arrow in the compass to set the wind direction.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W4-W-spark","status":"approved","text":"Each spark you place starts a fire there.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W4-W-graph","status":"approved","text":"The graph shows the acres burned in each zone as the hours go by.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W4-W-tour-graph-tab","status":"approved","text":"Shows the number of acres burned in each zone.","parts":[],"statement":null,"placeConfirmed":false},
 ];

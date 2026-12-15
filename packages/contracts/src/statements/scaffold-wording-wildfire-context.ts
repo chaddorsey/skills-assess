@@ -9,18 +9,19 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const WILDFIRE_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-CX-W-a2p3-1-title","status":"draft","text":"Fire season","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-1-body","status":"draft","text":"Fire season is when most wildfires happen. In the United States, it usually lasts from June to December.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-1-alt","status":"draft","text":"Wildfires burning on hills at night, close to the lights of a town.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-2-title","status":"draft","text":"The Fire Triangle","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-2-body","status":"draft","text":"A fire needs three things: heat, fuel and oxygen. Fuel is anything that can burn, like dry grass, leaves and trees.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-2-alt","status":"draft","text":"A triangle with the words oxygen, heat and fuel on its sides and a flame in the middle.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-3-title","status":"draft","text":"The Wildfire Explorer","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-W-a2p3-3-body","status":"draft","text":"The Wildfire Explorer is a model of how wildfires spread. It has two zones, so you can compare two fires.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b1-title","status":"approved","text":"Not all wildfires are alike","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b1-body","status":"approved","text":"Some wildfires spread fast. Some spread slowly. It depends on the land, the plants and the weather.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b1-alt","status":"draft","text":"Wildfires burning on hills at night, close to the lights of a town.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b2-title","status":"approved","text":"Dry hills, green hills","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b2-body","status":"approved","text":"In a drought, plants dry out. Dry plants catch fire much more easily than green ones.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b2-alt","status":"draft","text":"Left photo shows dried vegetation on hills. Right photo shows green vegetation on hills.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b3-title","status":"approved","text":"Two zones, two fires","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b3-body","status":"approved","text":"The Wildfire Explorer has two zones. You can set them up differently and start a fire in each.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-W-a2p3-b3-ask","status":"approved","text":"Which fire do you think will spread faster?","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
 export const WILDFIRE_FRAMING_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-FR-W-a2p3-cap-spark","status":"draft","text":"Place one spark in each zone. Then start the model and watch the fire spread.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-FR-W-a2p4-cap-graph","status":"draft","text":"Open the Graph while the fire is burning to watch its progress.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-FR-W-a2p5-cap-spark","status":"draft","text":"In Zone 1, place a spark at the bottom of a mountain. In Zone 2, place one at the top.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-FR-W-a2p3-cap-spark","status":"approved","text":"Place one spark in each zone. Then start the model and watch the fire spread.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-FR-W-a2p4-cap-graph","status":"approved","text":"Open the Graph while the fire is burning to watch its progress.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-FR-W-a2p5-cap-spark","status":"approved","text":"Try placing sparks at different places on the mountains.","parts":[],"statement":null,"placeConfirmed":false},
 ];

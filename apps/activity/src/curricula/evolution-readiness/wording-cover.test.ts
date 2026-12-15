@@ -103,7 +103,10 @@ const AP2_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process
 // one alt row, so every row is approved.
 const AP3_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP3-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string; store?: string }[] }).rows
   .filter((r) => r.apply === true && r.store === "wording").map((r) => r.storeRow!);
-const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED, ...AP3_APPROVED])];
+// Plan 031, unit G (named edit; was the set without G031_APPROVED): + the sixteen tour-gloss rows W4-E-tour-*, the
+// owner's round-12 edits of 2026-12-15 (each marked in docs/completion/031-G.md, as evoOwnerApproval reads).
+const G031_APPROVED: readonly string[] = EVO_GLOSS_WORDS.filter((r) => r.id.startsWith("W4-E-tour-")).map((r) => r.id);
+const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED, ...AP3_APPROVED, ...G031_APPROVED])];
 describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
   it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
@@ -112,6 +115,7 @@ describe("every row is a draft (plan 023 D3), but those the owner has approved",
     // Was (AP2): toHaveLength(ALL_ROWS.length - 1) and the one draft row ["W-CX-a3-1-alt"]; now none is a draft.
     expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length);
     expect(AP3_APPROVED).toEqual(["W-CX-a3-1-alt"]);
+    expect(G031_APPROVED).toHaveLength(16);
     expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual([]);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
@@ -241,16 +245,23 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
     // Plan 028, unit LO (named edit; was `- REAL_ROW_IDS.size`): the real rows of EVO_TABLES only (the framing rows are not in it).
     expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - stringsOf(ALL_ROWS.filter((r) => REAL_ROW_IDS.has(r.id))).length);
   });
+  // Plan 031, unit G (named edits of the next two tests): the table also holds tour-only CONTROL glosses (`when:
+  // { tour: true }`, the owner's round-12 words), which are not scientist's-word glosses; the rule reads the others.
+  const wordGlosses = ER_GLOSSES.filter((g) => !("tour" in g.when));
   it("a gloss is present if and only if its word occurs", () => {
-    const glossed = (word: string): boolean => ER_GLOSSES.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));
+    const glossed = (word: string): boolean => wordGlosses.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));
     for (const w of SCIENTISTS_WORDS) expect([w, glossed(w)]).toEqual([w, occurs(w)]);
     // Every gloss is for a word of the list, and every gloss row belongs to a gloss.
-    expect(ER_GLOSSES.length).toBe(SCIENTISTS_WORDS.filter(occurs).length);
-    expect(ids(EVO_GLOSS_WORDS).sort()).toEqual(ER_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)).sort());
+    expect(wordGlosses.length).toBe(SCIENTISTS_WORDS.filter(occurs).length);
+    expect([...new Set(ids(EVO_GLOSS_WORDS))].sort()).toEqual([...new Set(ER_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)))].sort());
+    // and no tour gloss's words hold a scientist's word
+    for (const g of ER_GLOSSES) for (const l of g.lines) for (const w of SCIENTISTS_WORDS) expect(EVO_GLOSS_WORDS.find((r) => r.id === l.row)!.text!).not.toMatch(new RegExp(`\\b${w}`, "i"));
   });
-  it("as counted today: none of the eight words occurs in our words, so there is no gloss", () => {
+  it("as counted today: none of the eight words occurs in our words, so there is no word gloss (only the tour glosses)", () => {
     expect(SCIENTISTS_WORDS.filter(occurs)).toEqual([]);
-    expect(ER_GLOSSES).toEqual([]);
+    expect(wordGlosses).toEqual([]);
+    expect(ER_GLOSSES.every((g) => "tour" in g.when)).toBe(true);
+    expect(ER_GLOSSES.map((g) => g.anchor)).not.toContain("mountains1");
   });
   // Plan 028, unit SQ: measured, so the owner sees it: the real words that hold a scientist's word (no gloss shows them).
   it("the real words that hold one of the eight words are named (unglossed; listed in docs/completion/028-SQ.md)", () => {

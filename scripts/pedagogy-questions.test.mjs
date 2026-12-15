@@ -184,7 +184,8 @@ test('CQ-W (plan 031 W1): the authored question passes its checks, is PROPOSED, 
   assert.equal(read(WILDFIRE_TS_OUT), renderWildfireTs(wdoc()));
   assert.equal(buildWildfire().ts, buildWildfire().ts);
   assert.deepEqual(wdoc().questions.map((q) => [q.id, q.status, q.pages, q.text, q.alternatives.map((a) => a.text)]), [[
-    'CQ-W-a2', 'proposed', ['a2p3', 'a2p4', 'a2p5'],
+    // Plan 031, unit G (named edit; was 'proposed'): the owner approved the recommended question, 2026-12-15.
+    'CQ-W-a2', 'approved', ['a2p3', 'a2p4', 'a2p5'],
     'How do environmental factors affect how and where wildfires spread?',
     ["Why don't all wildfires behave the same way?", 'What environmental factors change how a wildfire spreads?'],
   ]]);
@@ -197,7 +198,10 @@ test('CQ-W (plan 031 W1): the check refuses an agent-approved row, a long or non
     const errs = checkWildfireQuestions(x);
     assert.ok(errs.some((e) => re.test(e)), `${re}: ${errs.join(' | ')}`);
   };
-  mut((x) => { x.questions[0].status = 'approved'; }, /approved with no approvedBy/);
+  // Plan 031, unit G (named edit; was status set to approved on a proposed row): the row is approved now, so the
+  // mutation removes its approvedBy.
+  mut((x) => { delete x.questions[0].approvedBy; }, /approved with no approvedBy/);
+  mut((x) => { x.questions[0].approvedBy.sheet = 'docs/elsewhere.md'; }, /approved with no approvedBy/);
   mut((x) => { x.status = 'APPROVED'; }, /not PROPOSED/);
   mut((x) => { x.questions[0].text = 'How do the many different environmental factors of a place affect how and where wildfires spread?'; }, /words \(at most 15\)/);
   mut((x) => { x.questions[0].text = 'Environmental factors affect wildfires.'; }, /not one question sentence/);

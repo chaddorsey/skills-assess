@@ -423,6 +423,8 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
     ['W-NB-investigate', 'approved', 'W-NB', 'Investigate my claim'],
     ['W-NB-post', 'approved', 'W-NB', 'Post My Claim'],
     ['W-NB-posted', 'approved', 'W-NB', 'My Posted Claims'],
+    // Plan 031, unit G (named edit, G3): the owner's "I disagree:" (round 12, 2026-12-15).
+    ['W-NB-pill-disagree', 'approved', 'W-NB', 'I disagree:'],
     ['W-NB-wonder', 'approved', 'W-NB', 'I wonder'],
     ['W-NB-remove', 'approved', 'W-NB', 'Remove'],
     ['W-NB-pick-sign', 'approved', 'W-NB', 'Whom do you agree or disagree with? Pick a sign.'],
@@ -439,7 +441,7 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
   ]);
   for (const r of d.notebook.filter((r) => ['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
   // Plan 031 unit N: the tabs and the new rows cite the owner's plan-031 direction.
-  for (const r of d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-') && !['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /The owner, 2026-12-14, verbatim \(plan 031/);
+  for (const r of d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-') && !['W-NB-expand', 'W-NB-collapse'].includes(r.id))) assert.match(r.approvedBy.answer, /The owner, 2026-12-1[45], verbatim \(plan 031/); // Plan 031, unit G (named edit; was 2026-12-14 only): W-NB-pill-disagree cites round 12 (2026-12-15).
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-NB-')));
   const ts = read(NOTEBOOK_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.notebook.map(rowLine));
@@ -556,13 +558,15 @@ import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffol
 // neither cell's words.
 test('F3: the gloss rows are 7 approved W4-W-* (M1), outside the resource rows; their table is rowLine of each; the check refuses a withdrawn row, words in neither cell, a bad id and a repeated id', () => {
   const d = wdoc();
-  assert.deepEqual(d.glosses.map((r) => [r.id, r.status, r.section]), ['drought', 'vegetation', 'terrain', 'wind-speed', 'wind-direction', 'spark', 'graph'].map((n) => [`W4-W-${n}`, 'approved', 'W4-W']));
+  // Plan 031, unit G (named edit; was the seven only): + W4-W-tour-graph-tab, the owner's tour-only Graph-tab gloss.
+  assert.deepEqual(d.glosses.map((r) => [r.id, r.status, r.section]), ['drought', 'vegetation', 'terrain', 'wind-speed', 'wind-direction', 'spark', 'graph', 'tour-graph-tab'].map((n) => [`W4-W-${n}`, 'approved', 'W4-W']));
   assert.deepEqual(d.glosses.filter((r) => ['W4-W-wind-direction', 'W4-W-spark', 'W4-W-graph'].includes(r.id)).map((r) => r.text), [
     'Rotate the arrow in the compass to set the wind direction.',
     'Each spark you place starts a fire there.',
     'The graph shows the acres burned in each zone as the hours go by.',
   ]);
-  for (const r of d.glosses) assert.match(r.approvedBy.answer, /019-G2-review\.md/);
+  for (const r of d.glosses.filter((x) => x.id !== 'W4-W-tour-graph-tab')) assert.match(r.approvedBy.answer, /019-G2-review\.md/);
+  assert.match(d.glosses.at(-1).approvedBy.answer, /W3-gloss-wf-graph/);
   assert.ok(d.rows.every((r) => !r.id.startsWith('W4-W-')));
   const ts = read(WILDFIRE_GLOSS_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.glosses.map(rowLine));
@@ -756,7 +760,10 @@ const EVO_APPROVED_WORDING = (() => {
   // Plan 028, unit AP2-approve (named edit; was rounds 1 and 2): + round 3, the owner's chat approval of 2026-12-11
   // (docs/completion/028-AP3-approved.json: W-CX-a3-1-alt).
   const ap3 = JSON.parse(read('docs/completion/028-AP3-approved.json'));
-  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap3.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow)])];
+  // Plan 031, unit G (named edit; was rounds 1 to 3): + the sixteen tour-gloss rows W4-E-tour-* marked in
+  // docs/completion/031-G.md (the owner's round-12 edits, 2026-12-15).
+  const g031 = [...read('docs/completion/031-G.md').matchAll(/^- row (W4-E-tour-[a-z-]+): /gm)].map((m) => m[1]).filter((id) => ids.has(id));
+  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap3.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...g031])];
 })();
 
 test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with every row a draft, and its four outputs are what the generator writes (twice, identical bytes)', () => {
@@ -1149,11 +1156,14 @@ test('WF7: wildfire\'s starter rows are 16 W-ST-W-*, all approved by "build it";
 
 // Plan 031, unit W1: wildfire's context slides and tour captions (drafts).
 import { checkWildfireContext, checkWildfireContextCommitted, renderWildfireContextMemberTs, WILDFIRE_CONTEXT_MEMBER_OUT, WILDFIRE_AUTHORED as W1_WILDFIRE } from './pedagogy-scaffold-wording.mjs';
-test('CX-W (plan 031 W1): the wildfire deck and captions pass their checks; every row a draft; the committed outputs are current', () => {
+// Plan 031, unit G (named edit; was "every row a draft"): set B and the captions are approved (the owner's round-12
+// answers); the two new alt texts stay drafts.
+test('CX-W (plan 031 W1): the wildfire deck and captions pass their checks; set B and the captions approved, the two new alt texts drafts; the committed outputs are current', () => {
   const d = JSON.parse(readFileSync(path.join(ROOT, W1_WILDFIRE), 'utf8'));
   assert.deepEqual(checkWildfireContext(d), []);
   assert.deepEqual(checkWildfireContextCommitted(), []);
-  assert.deepEqual([...d.context, ...d.framing].filter((r) => r.status !== 'draft').map((r) => r.id), []);
+  assert.deepEqual([...d.context, ...d.framing].filter((r) => r.status === 'draft').map((r) => r.id), ['W-CX-W-a2p3-b1-alt', 'W-CX-W-a2p3-b2-alt']);
+  assert.ok([...d.context, ...d.framing].every((r) => r.status === 'draft' || r.approvedBy.sheet === 'docs/pedagogy/review/answers-2026-12-15-round-12/responses.json'));
   assert.equal(readFileSync(path.join(ROOT, WILDFIRE_CONTEXT_MEMBER_OUT), 'utf8'), renderWildfireContextMemberTs(d));
   assert.deepEqual(d.contextDecks.map((x) => [x.id, x.page, x.question, x.slides.length]), [['wildfire-a2', 'a2p3', 'a2', 3]]);
 });
@@ -1162,7 +1172,8 @@ test('CX-W (plan 031 W1): the check refuses a picture not in SOURCES.md, an unus
   const mut = (fn, re) => { const x = doc(); fn(x); const errs = checkWildfireContext(x); assert.ok(errs.some((e) => re.test(e)), `${re}: ${errs.join(' | ')}`); };
   mut((x) => { x.contextDecks[0].slides[0].picture.images = ['/resource-media/wildfire/nope.jpg']; }, /not on disk/);
   mut((x) => { x.contextDecks[0].slides.pop(); }, /shown by no slide/);
-  mut((x) => { x.context[0].status = 'approved'; }, /approved with no approvedBy/);
+  // Plan 031, unit G (named edit; was context[0], now approved): a draft alt row marked approved with no record.
+  mut((x) => { x.context.find((r) => r.id === 'W-CX-W-a2p3-b1-alt').status = 'approved'; }, /approved with no approvedBy/);
   mut((x) => { x.contextDecks[0].slides[0].sentences = ['W-CX-W-nope']; }, /neither a context row nor an approved row/);
   mut((x) => { x.framingPlaces.tourCaptions.a2p4 = []; }, /placed on no tour stop/);
 });

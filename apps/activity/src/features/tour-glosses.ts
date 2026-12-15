@@ -8,7 +8,7 @@
 //
 // Which gloss. Family-neutral: the curriculum's `glosses` member (contracts K7; flood's FLOOD_GLOSSES, wildfire's
 // WILDFIRE_GLOSSES; the same table features/glosses.ts reads), and only its CONTROL glosses for the ringed anchor: a
-// gloss whose `when` is a student event with no `reason` (not a moment such as flood's floodplain, not an invitation
+// gloss whose `when` is a student event with no `reason` (or, plan 031 unit G, a tour-only gloss, `when: { tour: true }`) (not a moment such as flood's floodplain, not an invitation
 // after a run, not the after-a-natural-end graph line), and whose anchor is
 //  - the ringed anchor itself, with no `values` restriction (a gloss for one setting of the control, such as flood's
 //    "extreme" or the Maps tab's per-layer glosses, is about that setting, not the control); or
@@ -44,10 +44,13 @@ export function controlGlossLines(table: readonly GlossSpec[] | undefined, ancho
   const out: TourGlossLine[] = [];
   const seen = new Set<string>();
   for (const g of table ?? []) {
-    if (!("event" in g.when) || g.when.reason !== undefined) continue;
+    // Plan 031, unit G (G1): a tour-only gloss (`when: { tour: true }`, curricula/geo-flood-678/glosses.ts) is a control
+    // gloss too. Was: event glosses only.
+    const tourOnly = "tour" in g.when;
+    if (!tourOnly && (!("event" in g.when) || g.when.reason !== undefined)) continue;
     let value: string | null = null;
     if (typeof g.anchor === "string") {
-      if (g.anchor !== anchor || g.when.values !== undefined) continue;
+      if (g.anchor !== anchor || ("values" in g.when && g.when.values !== undefined)) continue;
     } else {
       const v = Object.keys(g.anchor).find((k) => (g.anchor as Record<string, string>)[k] === anchor);
       if (v === undefined) continue;
@@ -134,12 +137,25 @@ export function createTourGlossBox(
     log.push({ anchor: showing.anchor, ended: why });
     showing = null;
   };
+  // Plan 031, unit G (G1): where the ringed control is. The simulation's own anchors through the bridge, as before; a
+  // page or companion anchor (flood's open page: page:question, page:notebook, model-tab:lab:*), which the bridge does
+  // not know, through the tour's own lookup (`ringRect`, the actions' lookup that rings it). Such a gloss is placed in the
+  // page's viewport, not the simulation's frame (the control is outside the frame). Was: the bridge only, so those stops
+  // logged "not on screen" (none of them had a gloss before unit G).
+  const simAnchors = new Set(anchors);
+  const lookup = (anchor: string): AnchorLookup => {
+    const a = bridge.anchorRect(anchor);
+    if (a.found || simAnchors.has(anchor) || opts.ringRect === undefined) return a;
+    return opts.ringRect(anchor) ?? a;
+  };
+  const viewport = (): Rect => ({ x: 0, y: 0, width: window.innerWidth, height: window.innerHeight });
+  const boundsFor = (anchor: string): Rect => (simAnchors.has(anchor) ? frameBox() : viewport());
   const ring = (anchor: string): void => {
     end("the next ring");
     ringed = anchor;
     const lines = controlGlossLines(table, anchor, opts.search ?? "");
     if (lines.length === 0) return void log.push({ anchor, shown: false, why: "no approved gloss for this control" });
-    const target = bridge.anchorRect(anchor);
+    const target = lookup(anchor);
     if (!target.found) return void log.push({ anchor, shown: false, why: `anchor ${anchor} is not on screen` });
     const element = document.createElement("div");
     element.className = "gloss tour-gloss";
@@ -157,7 +173,7 @@ export function createTourGlossBox(
     }
     (opts.host ?? document.body).appendChild(element);
     const box = element.getBoundingClientRect();
-    const at = placeGloss(grow(target.rect, RING_OUTSET_PX), { width: box.width, height: box.height }, obstacles(true), frameBox());
+    const at = placeGloss(grow(target.rect, RING_OUTSET_PX), { width: box.width, height: box.height }, obstacles(true), boundsFor(anchor));
     if (at === null) {
       element.remove();
       return void log.push({ anchor, shown: false, why: `no free place beside ${anchor}` });
@@ -169,13 +185,13 @@ export function createTourGlossBox(
     log.push({ anchor, shown: true, rows, rect: at });
     s.timer = window.setInterval(() => {
       if (showing !== s) return;
-      const now = bridge.anchorRect(anchor);
+      const now = lookup(anchor);
       if (!now.found || now.rect.width === 0) return end(`anchor ${anchor} is gone`);
       const obs = obstacles();
       const moved = Math.abs(now.rect.x - s.anchorRect.x) > 1 || Math.abs(now.rect.y - s.anchorRect.y) > 1;
       const hit = obs.some((o) => overlaps(s.rect, grow(o, GLOSS_CLEARANCE_PX)));
       if (!moved && !hit) return;
-      const again = placeGloss(grow(now.rect, RING_OUTSET_PX), { width: s.rect.width, height: s.rect.height }, obs, frameBox());
+      const again = placeGloss(grow(now.rect, RING_OUTSET_PX), { width: s.rect.width, height: s.rect.height }, obs, boundsFor(anchor));
       if (again === null) return end(`no free place beside ${anchor}`);
       s.rect = again;
       s.anchorRect = now.rect;

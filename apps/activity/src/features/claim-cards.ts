@@ -145,7 +145,8 @@ const shown = (w: ClaimWord): string => (w.draft ? `${w.text} [draft]` : w.text)
 // the owner's own words for the tabs' claim section, statement cards and triads, rows of the notebook's table
 // (NOTEBOOK_WORDS, W-NB-*), every one approved by being the owner's. Read like the W-CL rows; a row not shown here (never,
 // while all are approved) falls back to no label: the control is then left out (`pinWords` gives null for it).
-export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign", "W-NB-add-subq", "W-NB-attach-subq"] as const;
+// Plan 031, unit G (G3): and "W-NB-pill-disagree" ("I disagree:", the owner's words, 2026-12-15).
+export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-pill-disagree", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign", "W-NB-add-subq", "W-NB-attach-subq"] as const;
 export type PinWordId = (typeof PIN_WORD_IDS)[number];
 export type PinWords = Readonly<Record<PinWordId, ClaimWord | null>>;
 export function pinWords(search: string, rows: readonly ScaffoldWordRow[] = NOTEBOOK_WORDS): PinWords {
@@ -1010,9 +1011,14 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const MAX = 3;
     const chips = under.slice(0, MAX).map((c, i) => {
       // Plan 031 iteration 2 (I2-N4 b): a posted pinned statement shows its words (was "I claim " alone).
-      const t = `${W["W-CL-claim"].text} ${cardWords(entries, c)}`;
+      // Plan 031, unit G (G3; the owner, 2026-12-15: "Change disagree pills to I disagree: XXXXX."): a claim made from a
+      // statement the student DISAGREED with (evidence/claims.ts pinStance) reads "I disagree: <statement>" (row
+      // W-NB-pill-disagree); every other pill, Agree's included, is unchanged ("I claim <words>"). Without the row shown
+      // (never, while it is approved) the pill keeps "I claim".
+      const disagree = P["W-NB-pill-disagree"] !== null && pinStance(entries, c.claim) === "disagree";
+      const t = disagree ? `${pinWordText(P["W-NB-pill-disagree"])} ${cardWords(entries, c)}` : `${W["W-CL-claim"].text} ${cardWords(entries, c)}`;
       // Plan 031 iteration 3 (I3-N9): the newest posted claim's pill (the first) carries the flow's anchor.
-      return el("span", { class: "cq-claim", "data-testid": "cq-claim", "data-claim": c.claim, title: t, ...(i === 0 ? { "data-anchor": "claim:posted-pill" } : {}) }, t);
+      return el("span", { class: "cq-claim", "data-testid": "cq-claim", "data-claim": c.claim, ...(disagree ? { "data-stance": "disagree" } : {}), title: t, ...(i === 0 ? { "data-anchor": "claim:posted-pill" } : {}) }, t);
     });
     if (under.length > MAX) {
       const rest = under.slice(MAX);
