@@ -552,3 +552,31 @@ answer cites a run, so it no longer fires from a card in any family (options: co
 it, or leave it); "Why?" still comes before "Test this claim" on `ask=1` pages; filters exist only for flood's run
 cards; evo's opened run card keeps its counts line beside the new bars; the cause of the pinboard scroll bug was not
 measured (the chooser scrolls Attach into view); "Test this claim" keeps its approved lower-case c.
+
+## Iteration 5 (2026-12-15): the owner's decisions after unit H; unit M
+
+**The owner's words (chat, 2026-12-15, verbatim):** "1) Yes -- build for wildfire and evo, but not for Lab; 2) Retire
+the nudge; 3) Keep the Why? for now; 4) Test this claim; 5) Yes." The questions were: 1) Should Change My Mind be built
+for wildfire (and evo and the Lab)? 2) For the "Test this" nudge (plan 030's adapt point, R-adapt): count a run
+attached to a pinned claim as the trigger, retire the nudge, or leave it dormant? 3) Should "Why?" stay before "Test
+this claim", or go? 4) "Test this claim" or "Test this Claim"? 5) Build the `deploy` branch and push it with the
+updated integration branch now?
+
+Done by the orchestrator the same day: `deploy` built from `ux031` at `7c4f181d` (`node scripts/build-deploy.mjs
+--commit`, 744 files, 119.7 MiB, commit `62f39859`) and pushed; `ux031` and `main` pushed. Nothing exists at Cloudflare
+until the owner does the one-time steps in `docs/DEPLOY-CLOUDFLARE.md`.
+
+**Unit M (branch `ux031-m`, cut from `ux031`).**
+
+- M1. "Change my mind" for wildfire and Evolution Readiness (NOT the Lab). Today it is flood's only: `cmm=1` is in
+  flood's defaults profile alone and `change-my-mind.ts` refuses any other family's statements; wildfire and evo have
+  no counterclaim tables. Build it family-neutral where flood's code allows, with the same rule as flood's (a run
+  reaches a moment that bears on a claim whose counterclaim the student has not answered or been shown; the
+  scheduler's limits unchanged), and put it in wildfire's and evo's defaults profiles. This REVERSES evo's earlier
+  "D-change-my-mind = no" by the owner's word above. Any counterclaim or other student-facing wording wildfire or evo
+  needs that is not already approved is a DRAFT, shown only with `drafts=1`, listed for the owner with its source.
+- M2. Retire R-adapt (plan 030's point at "Test this" after a run that shows again a statement the student answered
+  citing a run): remove the rule and its dead paths in every family, and update the tests that pin it. Record what was
+  removed.
+- Unchanged by decision: "Why?" stays before "Test this claim"; "Test this claim" keeps its lower-case c (row
+  `N3-capitals` is closed for that label).

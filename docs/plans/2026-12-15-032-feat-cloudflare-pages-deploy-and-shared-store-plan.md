@@ -95,3 +95,6 @@ repo's initial LICENSE commit, no force push). Chosen mechanism: an orphan `depl
 `dist`, bindings `DB` (D1 `skills-assess`) and `PIECES` (R2 `skills-assess-pieces`) set in the dashboard. Owner steps:
 `docs/DEPLOY-CLOUDFLARE.md` on `ux031`; completion note and open questions CF-Q1..Q5: `docs/completion/032-CF.md`.
 NOTHING is verified on Cloudflare itself. No `deploy` branch exists yet.
+
+**Pushed (2026-12-15, on the owner's "5) Yes"):** `deploy` (`62f39859`, built from `ux031` at `7c4f181d`), `ux031` and
+`main` are on `origin`. No Pages project, database or bucket exists yet; those are the owner's one-time steps.
