@@ -657,3 +657,41 @@ sim-host 243, stage 364, activity 477 files / 6,236 passed / 23 skipped; pedagog
 - Browser specs expected to break (not fixed): `fr2-framing`, `k031-smoke`, possibly `t031-tour-smoke`,
   `g031-round12-smoke`, `p032-captions`, and evo specs asserting first-use glosses (`ie1`, `ea1`, `it1`, `er-*`).
   `test:scripts` SB-G still expects "Draw" (the Annotate rename, `9abb30b1`).
+
+## Iteration 7 (2026-12-15): unit Q's answers; the family leaving at a paused run
+
+### The owner's words (chat, 2026-12-15, verbatim)
+
+"1) approve; 2) Keep; 3) OK; 4) OK.
+
+Family still leaves very quickly, before I have a chance to click a sign. How can we diagnose that?"
+
+The four numbers answer the orchestrator's four questions, in this order: (1) evo a4p3 mountain-height draft
+`W-Q-E-tour-mountains`, "Click a height to make the mountains taller or shorter.": APPROVED; (2) flood question field,
+notebook and Lab tabs use the round-12 rows at first encounter (`Q-tour-only-glosses`): keep; (3) Gauges 2 and 3 ring
+without words after Gauge 1's caption (`Q-gauge-once`): OK; (4) the Graph tab's caption is "Flood size here is shown as
+the area under water, in acres." (the Graph part of `Q-which-gloss`): OK. NOT asked, so not answered: `Q-caption-counts`
+and the rest of `Q-which-gloss`.
+
+### The family leaving: cause found and fixed (`ux031` `05a883a7`, live in `deploy` `b0256cd2`)
+
+- How it was diagnosed: with users on, every visit's record is in the D1 table `entries`. The owner's latest record
+  (user `cabin-clam-snow-28`, read with `wrangler d1 execute skills-assess --remote`) shows: seq 70 SimulationStarted,
+  73 SimulationStopped at day 5.75 of 14 (a PAUSE, not the end), 76 saved, 80 `showSigns`, and 2.9 s later seq 81
+  `SimulationMouseEnter`, seq 82 `uptake` "superseded" and seq 83 `familyLeave`, the last two at the same millisecond.
+- Cause: flood allows a triad at a run paused past its peak (plan 018 SC1). The poser keeps the signs up while that
+  pause lasts (`features/statement-family.ts` `blocked`), but the intro presenter (`features/intro-sequence.ts`) took
+  ANY student-event with a run open as a Start, and a pointer move over the simulation is a student-event. Unit P did
+  not reproduce it because its walks let the run play to its end and never moved the pointer.
+- Fix: the presenter has the same allowance (`pausedNow`, flood's `floodPausedPastPeak`, given in
+  `features/engine.ts`); a resume still takes the family away. Test in `features/intro-sequence-walk.test.ts` (fails
+  without the fix: checked). Gates on the tree: activity tsc clean; activity vitest 477 files / 6,237 passed.
+- Wildfire is not affected (its triad waits for the run's end, `pausedPastPeak: false`). Evo: not checked.
+- Not verified in a browser; the owner's next visit is the check.
+
+### Unit R (branch `ux031-q` reset to `ux031`): apply answer 1
+
+Move `W-Q-E-tour-mountains` out of `features/tour-words-drafts.ts` into evo's wording store with the owner's words as
+`approvedBy` ("1) approve", chat 2026-12-15, in answer to the question quoted above), read from there, shown without
+`drafts=1`. Mark answers 2 to 4 as the owner's in `docs/completion/031-Q-rows.json`. Check whether evo's intro
+presenter can lose a triad to a pointer move as flood's did; fix with a test if so. Gates as unit Q.
