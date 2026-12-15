@@ -37,7 +37,7 @@ h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; margin: 8px 0 28px; le
 
 /* The gallery. */
 .gallery { max-width: 1040px; padding-top: 110px; padding-bottom: 130px; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; margin-top: 12px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 12px; }
 .card { display: block; background: #fff; padding: 12px 12px 0; border-radius: 6px; text-decoration: none;
   box-shadow: 0 2px 4px rgba(40, 30, 10, 0.16), 0 12px 26px rgba(40, 30, 10, 0.18); transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .card:nth-child(odd) { transform: rotate(-0.7deg); }
@@ -47,5 +47,6 @@ h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; margin: 8px 0 28px; le
 .card span { display: block; padding: 14px 6px 16px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; }
 .gallery > .stamp { position: absolute; top: 34px; right: 18px; transform: rotate(-8deg); font-size: clamp(26px, 4.6vw, 46px); }
 .gallery > .sticker { position: absolute; left: 14px; bottom: 46px; transform: rotate(6deg); font-size: clamp(20px, 3vw, 30px); }
-@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .shot .sticker { left: -8px; bottom: -14px; } }
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; } }
+@media (max-width: 640px) { .shot .sticker { left: -8px; bottom: -14px; } }
 @media (prefers-reduced-motion: reduce) { .card, .explore { transition: none; } }
