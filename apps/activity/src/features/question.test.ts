@@ -57,12 +57,13 @@ describe("question=1: parsing; absent without the switch", () => {
   // Plan 020, unit PA2 (named edit; was "...and in no defaults profile", every profile without `question`): the owner's
   // fix 5 puts question=1 in flood's profile; wildfire's and the Lab's still do not list it.
   // Plan 028, unit AP2 (named edit; was "in flood's defaults profile only"): and Evolution Readiness's.
-  it("on only for exactly question=1, and in flood's and Evolution Readiness's defaults profiles only", () => {
+  // Plan 031, unit W2 (named edit; was "in flood's and Evolution Readiness's defaults profiles only"): and the Lab's.
+  it("on only for exactly question=1, and in flood's, Evolution Readiness's and the Lab's defaults profiles only", () => {
     expect(QUESTION_PARAM).toBe("question");
     expect(questionOn("?question=1")).toBe(true);
     for (const s of ["", "?", "?question=0", "?question=", "?questions=1"]) expect(questionOn(s)).toBe(false);
     for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
-      if (sim === "flooding-model" || sim === "evolution-readiness") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
+      if (sim === "flooding-model" || sim === "evolution-readiness" || sim === "lab") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
       else expect(rows.map(([k]) => k), sim).not.toContain("question");
     }
   });
@@ -110,12 +111,15 @@ describe("the curriculum member (K16): page -> activity", () => {
     expect(placeOf(floodCurriculum, "a2p1")).toEqual({ kind: "activity", activity: "a2", id: "CQ-F-a2", text: APPROVED.a2 });
     expect(placeOf(floodCurriculum, "a5p4")).toMatchObject({ activity: "a5", text: APPROVED.a5 });
   });
-  it("a curriculum without the member shows nothing, with a stated reason (wildfire, the Lab, Connected Bio)", () => {
-    for (const c of [wildfireCurriculum, labFace, cbioCurriculum]) expect(c.questions).toBeUndefined();
+  // Plan 031, unit W2 (named edit; was "(wildfire, the Lab, Connected Bio)" with labFace and "lab" in both lists): the Lab
+  // face has flood's approved questions for activities 2 and 3 by reference (curricula/geo-flood-678/lab.ts LAB_QUESTIONS).
+  it("a curriculum without the member shows nothing, with a stated reason (wildfire, Connected Bio)", () => {
+    for (const c of [wildfireCurriculum, cbioCurriculum]) expect(c.questions).toBeUndefined();
+    expect(labFace.questions!.rows.every((r) => floodCurriculum.questions!.rows.includes(r))).toBe(true);
     expect(questionPlace(undefined, "wildfire-830", "a2p5")).toEqual({ kind: "none", why: 'the curriculum "wildfire-830" has no questions member' });
     expect(questionPlace(undefined, null, "a2p5")).toMatchObject({ kind: "none" });
     expect(placeOf(floodCurriculum, "a9p1")).toMatchObject({ kind: "none", why: 'page a9p1 is in no activity of the curriculum "geo-flood-678"' });
-    for (const key of ["wildfire-model", "lab", "connected-bio-spaces"]) expect(SIMS[key]!.curriculum?.questions).toBeUndefined();
+    for (const key of ["wildfire-model", "connected-bio-spaces"]) expect(SIMS[key]!.curriculum?.questions).toBeUndefined();
     expect(SIMS["flooding-model"]!.curriculum?.questions).toBe(floodCurriculum.questions);
   });
 });

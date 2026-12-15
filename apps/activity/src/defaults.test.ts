@@ -280,8 +280,10 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 030 LB2 (named edit; was ending at "notebook=1"): the owner's LB-default = after-bring-back, with LB-bring-back
     // = run-end: intro=1 appended last (the arc's points only; the Lab has no intro triads).
     // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending at "intro=1".
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1", "intro=1", "next=1"]);
-    for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
+    // Plan 031, unit W2 and W6 (named edit; was ending at "next=1"): question=1 (the owner, "Fine with pointing Lab at the
+    // approved questions.") and back=1 (the "Back to the Activity" control, the Lab's own: not in flood's profile) appended.
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1", "intro=1", "next=1", "question=1", "back=1"]);
+    for (const k of keys("lab").filter((x) => x !== "back")) expect(keys("flooding-model")).toContain(k);
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
     for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
       expect(keys("lab")).not.toContain(k);
@@ -309,7 +311,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       // Plan 028, unit AP2 (named edit; was the flood-only list for every other profile): evo's profile holds tour,
       // question and context (and notebook), as flood's does; it holds no companion, cmm or fade.
       // Plan 031, unit W3 (named edit; was wildfire with the Lab's list, "tour" included): wildfire's profile holds tour=1.
-      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : sim === "wildfire-model" ? ["question", "context", "companion", "cmm", "fade"] : ["tour", "question", "context", "companion", "cmm", "fade"];
+      // Plan 031, unit W2 (named edit; was the Lab with "question" in its list): the Lab's profile holds question=1.
+      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : sim === "wildfire-model" ? ["question", "context", "companion", "cmm", "fade"] : ["tour", "context", "companion", "cmm", "fade"];
       // Plan 030 BR (named edit; was `...(sim === "lab" ? ["notebook"] : [])` at the end): the owner put notebook=1 in the
       // Lab's profile, so "notebook" is checked for no profile here.
       for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike]) {
@@ -352,7 +355,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 030 BR (named edit; was ending at "&situations=1"): + "&notebook=1" (the owner, 2026-12-11).
     // Plan 030 LB2 (named edit; was ending at "&notebook=1"): + "&intro=1" (the owner's LB-default, round 8).
     // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending "&intro=1".
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1&intro=1&next=1");
+    // Plan 031, unit W2 and W6 (named edit): question=1 and back=1 appended last. Was ending "&next=1".
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1&intro=1&next=1&question=1&back=1");
     // Plan 030 LB2 (added): intro reads as on from the profile, and intro=0 in the address turns it off.
     expect(introOn(s)).toBe(true);
     const introOff = mergeDefaults("?sim=lab&page=a2p5&intro=0", "lab", ON);

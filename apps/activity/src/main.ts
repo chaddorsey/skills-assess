@@ -51,6 +51,7 @@ import { mountProve } from "./features/prove";
 import { counterclaimFrame, mountChangeMyMind } from "./features/change-my-mind";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
+import { mountLabBack } from "./features/lab-back";
 import { withPageTargets } from "./features/page-anchors";
 // Plan 030, unit U7: the intro switch (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off).
 import { introOn, introRowsOn, introScopePages } from "./evidence/intro-sequence";
@@ -476,6 +477,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
     pageChangeControl = pageChange;
   }
+  // Plan 031, unit W6 (the owner: "From a Lab page, there should be a Back to the Activity page -- Next Page happens from
+  // there."): on a page with no Next page whose curriculum face names the activity page it belongs to (the Lab's a2p5 and
+  // a3p2), "Back to the Activity" in Next page's place, with back=1 (the Lab's profile). Debug: __hazbot.labBack.
+  if (!pageChangeControl) mountLabBack({ search, curriculum: adapter.curriculum, page: page.id, host: surface.root, debug });
   if (familyParam) {
     // Plan 021, unit T2: the gate, for the debug handle's changeMyMind (dispatched as source script).
     // Plan 030 EA (R5-covered = fix): with intro on, on a page of the intro scope, where the layout says the family stands

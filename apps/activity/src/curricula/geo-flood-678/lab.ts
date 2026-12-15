@@ -65,6 +65,8 @@
 import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
+  FLOOD_QUESTION_WORDS,
+  FLOOD_QUESTIONS,
   FLOOD_SIGN_WORDINGS,
   FLOOD_STATEMENTS,
   LAB_AFFORDANCES,
@@ -75,6 +77,7 @@ import {
   LAB_STARTER_WORDS,
   LAB_TRIADS,
   type Curriculum,
+  type CurriculumQuestions,
   type CurriculumStatement,
 } from "@hazbot/contracts";
 import { LAB_LADDER_CEILING, LAB_LADDER_TARGET_TABLE } from "../../engine/ladder/lab-targets";
@@ -98,6 +101,32 @@ export const LAB_STATEMENTS: readonly CurriculumStatement[] = FLOOD_STATEMENTS.f
   ...s,
   pages: labPagesOf(s.id),
 }));
+
+// Plan 031, unit W6 (the owner, 2026-12-14, verbatim: "From a Lab page, there should be a Back to the Activity page --
+// Next Page happens from there."): the flood page each Lab page belongs to, by its place in flood's sequence (Concord's
+// order a2p1, a2p5 (Lab), a2p6, a3p2 (Lab), a3p4): each Lab page is counted with the flood page that follows it in its own
+// activity, the page from which the student goes on with Next page. One object, read twice: plan 030 BR's arc stages
+// (`arcStages.places`, below; was the same pairs written inline) and the "Back to the Activity" control
+// (features/lab-back.ts), which returns the student to that flood page. Rejected for the control: the flood page before
+// the Lab page (a2p1 for a2p5): no flood page links to a Lab page today (the Lab is reached by its own address, or as
+// a tab on flood's open page, where no control is shown), so there is no page to go back to; the following page is
+// where the activity goes on. Row W6-target asks the owner.
+export const LAB_ACTIVITY_PAGES: Readonly<Record<string, string>> = { a2p5: "a2p6", a3p2: "a3p4" };
+
+// Plan 031, unit W2 (the owner, 2026-12-14, verbatim: "Fine with pointing Lab at the approved questions."): the Lab's
+// central questions are flood's approved CQ-F-a2 and CQ-F-a3, BY REFERENCE (the same row objects of contracts'
+// generated FLOOD_QUESTIONS; no word is copied), each Lab page mapped to its Concord activity (a2p5 is Activity 2's
+// page 5, a3p2 Activity 3's page 2). No open page; the controls' words are flood's (FLOOD_QUESTION_WORDS, the same array).
+// Read only with question=1 (in the Lab's defaults profile since W2; features/question.ts). A claim the student posts on
+// a Lab page is attached to that question and shows as a pill under it (features/claim-cards.ts `bindQuestion`, bound by
+// main.ts for every page whose words box mounts the claim cards, the Lab's included).
+export const LAB_QUESTION_PAGES: Readonly<Record<string, string>> = { a2p5: "a2", a3p2: "a3" };
+export const LAB_QUESTIONS: CurriculumQuestions = {
+  rows: FLOOD_QUESTIONS.filter((r) => Object.values(LAB_QUESTION_PAGES).includes(r.activity)),
+  pages: LAB_QUESTION_PAGES,
+  open: [],
+  wording: { prefix: "W-CQ-", rows: FLOOD_QUESTION_WORDS },
+};
 
 export const labFace: Curriculum<LabFaceParts> = {
   id: FLOOD_CURRICULUM_ID,
@@ -136,7 +165,10 @@ export const labFace: Curriculum<LabFaceParts> = {
   // no notebook, so "Test this" does not exist there; unchanged. Plan 030 LB2 (named edit of that last sentence, now
   // out of date): the Lab's profile has held notebook=1 since plan 030 BR and intro=1 since LB2, so by default "Test
   // this" is on an answered Lab card and the arc's adapt point rings it (sims/intro-ports.ts, docs/completion/030-LB2.md).
-  arcStages: { introPages: 2, adaptUntilPage: 4, places: { a2p5: "a2p6", a3p2: "a3p4" } },
+  // Plan 031, unit W6 (was `places: { a2p5: "a2p6", a3p2: "a3p4" }` inline): the same pairs, LAB_ACTIVITY_PAGES.
+  arcStages: { introPages: 2, adaptUntilPage: 4, places: LAB_ACTIVITY_PAGES },
+  // K16 (plan 031, unit W2): flood's approved questions for activities 2 and 3, by reference (LAB_QUESTIONS, above).
+  questions: LAB_QUESTIONS,
 };
 
 // Plan 016, unit L5 (section 2.2): what claims/linked.ts `linkedPieces` reads for the open flood page with the Lab as

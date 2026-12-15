@@ -276,6 +276,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["intro", "1"],
     // Plan 031 iteration 2, I2-P1: Hazbot's next-page point (features/next-point.ts); next=0 turns it off.
     ["next", "1"],
+    // Plan 031, unit W2 (the owner, 2026-12-14, verbatim: "Fine with pointing Lab at the approved questions."): the central
+    // question band (features/question.ts) with flood's approved CQ-F-a2 / CQ-F-a3 (the Lab face's questions member, by
+    // reference); posted claims show as pills under it. Appended; question=0 turns it off.
+    ["question", "1"],
+    // Plan 031, unit W6 (the owner: "From a Lab page, there should be a Back to the Activity page -- Next Page happens from
+    // there."): the "Back to the Activity" control (features/lab-back.ts). Appended last; back=0 turns it off.
+    ["back", "1"],
   ],
 };
 
