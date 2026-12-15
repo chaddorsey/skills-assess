@@ -194,7 +194,7 @@ function extract(record: RecordRead): EvidenceItem[] {
   for (const e of entries) {
     if (e.rung !== page) continue;
     if (e.kind === "thinking" && e.frame !== null) framed(e.seq, e.frame);
-    if (e.kind === "statement" && e.response === "wonder" && e.prediction.frame !== null) framed(e.seq, e.prediction.frame);
+    if (e.kind === "statement" && e.response === "wonder" && e.prediction !== null && e.prediction.frame !== null) framed(e.seq, e.prediction.frame);
   }
 
   // Statements and the thinking box (shared helpers).

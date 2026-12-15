@@ -105,6 +105,10 @@ describe("I3-N2: the answered card: Test this claim, the smaller Attach a run, D
     link.click();
     sel.value = item.item;
     sel.dispatchEvent(new Event("change"));
+    // Plan 031 unit H (H1, named edit): then the supports / goes-against pulldown before Attach is enabled.
+    const stance = tid<HTMLSelectElement>("statement-attach-run-stance")!;
+    stance.value = "supports";
+    stance.dispatchEvent(new Event("change"));
     tid<HTMLButtonElement>("statement-attach-run-attach")!.click();
     await flush();
     expect(tid("statement-card")).toBeNull();
@@ -202,16 +206,20 @@ describe("I3-N7: a saved run's title can be edited; the generated title shows in
 });
 
 describe("I3-N8: the run-sorting screen's way in", () => {
-  it("My Runs shows a visible button with the control's approved words; it opens the notebook wide and back", async () => {
+  // Plan 031 unit H (H6, named edit; the owner, 2026-12-15: "The Open the notebook wide button is unnecessary -- the
+  // arrows buttons are visible now"): My Runs' button is gone; the chevron in the tab row, named with the same approved
+  // words, opens the notebook wide and back. Was: "My Runs shows a visible button with the control's approved words".
+  it("no Open the notebook wide button; the chevron, with the control's approved words, opens the notebook wide and back", async () => {
     const { mountNotebook } = await import("./notebook");
     document.body.innerHTML = `<div class="surface-left"><div class="surface-thinking"></div><section class="saved-runs"></section></div>`;
     const column = document.querySelector<HTMLElement>(".surface-left")!;
     const nb = mountNotebook({ column, claims: column.querySelector<HTMLElement>(".surface-thinking")!, shelf: column.querySelector<HTMLElement>(".saved-runs")!, search: "?notebook=1" })!;
-    const b = tid<HTMLButtonElement>("notebook-open-wide")!;
-    expect(b.closest('[data-testid="notebook-runs"]')).not.toBeNull();
-    expect(b.textContent).toBe("Open the notebook wide");
+    expect(tid("notebook-open-wide")).toBeNull();
+    const b = tid<HTMLButtonElement>("notebook-expand")!;
+    expect(b.closest('[data-testid="notebook-tabs"]')).not.toBeNull();
+    expect(b.getAttribute("aria-label")).toBe("Open the notebook wide");
     b.click();
-    expect([nb.wide(), b.textContent, b.getAttribute("aria-expanded")]).toEqual([true, "Put the notebook back at the side", "true"]);
+    expect([nb.wide(), b.getAttribute("aria-label"), b.getAttribute("aria-expanded")]).toEqual([true, "Put the notebook back at the side", "true"]);
     b.click();
     expect(nb.wide()).toBe(false);
   });

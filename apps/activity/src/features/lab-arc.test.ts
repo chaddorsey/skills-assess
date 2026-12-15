@@ -30,6 +30,7 @@ import { mountClaimTest } from "./claim-test";
 import { mountFloodChooser } from "./engine";
 import { mountFloodStatement } from "./flood-statement";
 import { mountFloodWords } from "./flood-words";
+import { citedDraft } from "./statement";
 import { mergeDefaults } from "../defaults";
 
 const PERM = "state/low-res/permeability.json";
@@ -109,14 +110,15 @@ function labStudent(intro: Intro, page = "a3p2") {
     r.appendStreamEvent(ev("ReloadedModel", HIGH_SETUP));
   };
   // The student's Agree on the card, citing run `n` (the card's own controls).
+  // Plan 031 unit H (H1, named edit): in the notebook's card flow the card's own Agree cites no run, and R-adapt reads only
+  // an answer citing a run (evidence/arc-close.ts; flood-situations.ts adaptAt), so the cited Agree is written to the
+  // record as a Change my mind session or an older record writes one (statement.ts citedDraft). Was: the card's picker
+  // and "Use this run". The card-flow Agree itself raises no adapt point (docs/completion/031-H.md, an open decision).
   const agree = async (n: number) => {
     const root = document.querySelector<HTMLElement>('[data-testid="statement-card"]')!;
-    root.querySelector<HTMLButtonElement>('[data-testid="statement-agree"]')!.click();
-    const select = root.querySelector<HTMLSelectElement>('[data-testid="statement-run"]')!;
-    const option = [...select.options].find((o) => o.value !== "" && o.textContent?.includes(String(n)));
-    select.value = option!.value;
-    select.dispatchEvent(new Event("change"));
-    root.querySelector<HTMLButtonElement>('[data-testid="statement-use-run"]')!.click();
+    const shown = card.card!.shown()!;
+    expect(shown.runs).toContain(n);
+    r.append(citedDraft(r.entries().find((e) => e.seq === shown.posedSeq)! as never, "agree", n));
     await flush();
     // Plan 030 LB2: with the Lab's profile (ask=1) "Why?" opens after the answer; the student skips it, as the browser
     // spec does (the point is held while "Why?" is open: features/arc.ts).

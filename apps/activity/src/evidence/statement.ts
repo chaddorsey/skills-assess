@@ -40,7 +40,8 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //  - an answer: `posedSeq` a seq; `response` agree, disagree or wonder;
 //    `evidence` a list of evidence references; agree and disagree cite at
 //    least one and carry `prediction: null`; wonder carries a prediction
-//    whose `text` is not blank and whose `frame` is null or a fill-in frame;
+//    whose `text` is not blank and whose `frame` is null or a fill-in frame
+//    (plan 031 unit H, H1: or `prediction: null`, a card-flow Wonder, which then cites nothing);
 //    `assistance` one of the seven states; `supportSeq` null or a seq;
 //  - plan 012, unit G15: an `opinion` answer ("Can't test -- this statement
 //    is an opinion.") has NO `evidence` and NO `prediction` field (it cites
@@ -225,6 +226,8 @@ export function statementProblem(x: unknown): string | null {
   }
   if (x.response === "wonder") {
     const p = x.prediction;
+    // Plan 031 unit H (H1): a card-flow Wonder carries no prediction, and then cites nothing.
+    if (p === null) return x.evidence.length === 0 ? null : "a wonder with no prediction cites nothing";
     if (!isRecord(p)) return "wonder needs a prediction";
     if (!isText(p.text)) return "wonder needs a prediction with text";
     if (Object.keys(p).some((k) => k !== "text" && k !== "frame") || !("frame" in p)) return "prediction is not {text, frame}";

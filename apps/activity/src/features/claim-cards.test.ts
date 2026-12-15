@@ -238,10 +238,11 @@ describe("cards (notebook=1)", () => {
     expect(tid("claim-make", card("claim-1")).hidden).toBe(true);
     // Attach the saved run with the card's attach control.
     tid("claim-1-attach-open", card("claim-1")).click();
-    const box = q<HTMLInputElement>(`[data-testid="claim-1-picker-check"][data-item="${item.item}"]`, card("claim-1"));
-    box.checked = true;
+    const box = q<HTMLSelectElement>(`[data-testid="claim-1-picker-run"]`, card("claim-1"));
+    // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+    box.value = item.item;
     box.dispatchEvent(new Event("change"));
-    const stance = q<HTMLSelectElement>(`[data-testid="claim-1-picker-stance"][data-item="${item.item}"]`, card("claim-1"));
+    const stance = q<HTMLSelectElement>(`[data-testid="claim-1-picker-stance"]`, card("claim-1"));
     stance.value = "supports";
     stance.dispatchEvent(new Event("change"));
     tid("claim-1-picker-attach", card("claim-1")).click();

@@ -46,12 +46,14 @@ describe("I3-N9: the flow's anchors", () => {
     (document.querySelector('[data-testid="flood-words-save"]') as HTMLButtonElement).click();
     expect(at("claim:attach-open")).toBe(document.querySelector('[data-testid="claim-1-attach-open"]'));
     (at("claim:attach-open") as HTMLButtonElement).click();
-    expect(at("claim:runs-box")).toBe(document.querySelector('[data-testid="claim-1-picker-list"]'));
+    // Plan 031 unit H (H2, named edit): the runs box is the chooser's run pulldown (was: the picker's list of runs).
+    expect(at("claim:runs-box")).toBe(document.querySelector('[data-testid="claim-1-picker-run"]'));
     expect(at("claim:run-choose")).toBeNull();
-    const box = document.querySelector<HTMLInputElement>(`[data-testid="claim-1-picker-check"][data-item="${saved.item}"]`)!;
-    box.checked = true;
+    const box = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-run"]`)!;
+    // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+    box.value = saved.item;
     box.dispatchEvent(new Event("change"));
-    expect(at("claim:run-choose")).toBe(document.querySelector(`[data-testid="claim-1-picker-stance"][data-item="${saved.item}"]`));
+    expect(at("claim:run-choose")).toBe(document.querySelector(`[data-testid="claim-1-picker-stance"]`));
     expect(at("claim:attach")).toBe(document.querySelector('[data-testid="claim-1-picker-attach"]'));
     const stance = at("claim:run-choose") as HTMLSelectElement;
     stance.value = "supports";

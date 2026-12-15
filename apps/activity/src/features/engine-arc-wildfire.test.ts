@@ -18,7 +18,7 @@ import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { createSurface } from "../surface";
 import type { Actions } from "./actions";
 import { mountEngine } from "./engine";
-import { mountStatement, type StatementFamily } from "./statement";
+import { citedDraft, mountStatement, type StatementCard, type StatementFamily } from "./statement";
 import { mountWildfireClaimTest, mountWildfireClaims } from "./wildfire-claims";
 
 type Zone = readonly [string, string, string];
@@ -110,13 +110,15 @@ const pulses = (es: readonly EvidenceEntry[]) => es.filter((e) => e.kind === "ac
 const posings = (es: readonly EvidenceEntry[]) => es.filter((e) => e.kind === "statement" && e.response === null).map((e) => (e as { statementId: string }).statementId);
 const cardEl = () => document.querySelector<HTMLElement>('[data-testid="statement-card"]');
 // Answer the card on screen (Agree or Disagree), citing the first run the picker offers.
-const answerCiting = (response: "agree" | "disagree") => {
-  const card = cardEl()!;
-  card.querySelector<HTMLButtonElement>(`[data-testid="statement-${response}"]`)!.click();
-  const select = card.querySelector<HTMLSelectElement>('[data-testid="statement-run"]')!;
-  select.value = [...select.options].map((o) => o.value).find((v) => v !== "")!;
-  select.dispatchEvent(new Event("change"));
-  card.querySelector<HTMLButtonElement>('[data-testid="statement-use-run"]')!.click();
+// Plan 031 unit H (H1, named edit): in the notebook's card flow the card itself no longer writes an answer citing a run
+// (Agree/Disagree is written at once with `noEvidence: "attach-later"`), and R-adapt reads only an answer citing a run
+// (evidence/arc-close.ts adaptAtRunClose). So the cited answer R-adapt needs is written to the record as a Change my
+// mind session or an older record writes one (features/statement.ts citedDraft); the card then reads it as answered.
+// The card-flow answer itself raises no R-adapt: the "Why?" case below, rewritten. Was: the card's picker, "Use this run".
+const answerCiting = (p: { readonly record: EvidenceRecord; readonly statements: { readonly card: StatementCard } | null }, response: "agree" | "disagree") => {
+  const shown = p.statements!.card.shown()!;
+  const posing = p.record.entries().find((e) => e.seq === shown.posedSeq)! as never;
+  p.record.append(citedDraft(posing, response, shown.runs[0]!));
 };
 // The card's "Why?" box (ask=1) opens after an answer; the student skips it ("Test this" shows in the ask mode only).
 const skipWhy = () => document.querySelector<HTMLButtonElement>('[data-testid="statement-why-skip"]')?.click();
@@ -131,7 +133,7 @@ async function a2p4ToSt006(search: string, o: { readonly skipWhy?: boolean } = {
   await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.CALM, 0);
   await p.quiet(90_000);
   expect(cardEl()!.dataset.statement).toBe("ST-W-010");
-  answerCiting("disagree");
+  answerCiting(p, "disagree");
   skipWhy();
   await p.quiet(5_000);
   p.record.setRung("a2p4");
@@ -144,10 +146,11 @@ async function a2p4ToSt006(search: string, o: { readonly skipWhy?: boolean } = {
   recordSignPick(p.record, { sibling: "chick", slot: 0, idea: "ST-W-006", text: show!.signs[0]!.text, shownSeq });
   await flush();
   expect(cardEl()!.dataset.statement).toBe("ST-W-006");
-  answerCiting("agree");
+  answerCiting(p, "agree");
   if (o.skipWhy !== false) skipWhy();
-  // "Test this" shows on the answered card only with intro on (features/wildfire-claims.ts mountWildfireClaimTest).
-  expect(document.querySelector('[data-testid="statement-test"]') !== null).toBe(!search.includes("intro=0") && search.includes("intro=1"));
+  // Plan 031 unit H (H1, named edit): "Test this claim" is offered whenever the claim cards are mounted, intro or not
+  // (features/wildfire-claims.ts mountWildfireClaimTest). Was: only with intro on.
+  expect(document.querySelector('[data-testid="statement-test"]') !== null).toBe(true);
   await p.quiet(2_000);
   return p;
 }
@@ -179,17 +182,23 @@ describe("plan 030 WA: the adapt point on a2p4 (R-adapt at the run's close, EA-a
     expect(p.debug.arc.hold()).toBeNull();
   });
 
-  it("\"Why?\" left open over the run: the point is held, and made when the student skips \"Why?\" (R4-adapt-why = retry)", async () => {
-    const p = await a2p4ToSt006(`${BASE}&intro=1`, { skipWhy: false });
+  // Plan 031 unit H (H1, named edit): was '"Why?" left open over the run: the point is held, and made when the student
+  // skips "Why?" (R4-adapt-why = retry)'. In the card flow the card's own Agree cites no run, so R-adapt is never raised
+  // from it (an open decision for the owner, docs/completion/031-H.md); the held-then-fired path is kept in the pure and
+  // flood tests (features/arc-why-retry.test.ts).
+  it("plan 031 H1: ST-W-006 answered Agree on the card itself (card flow: no run cited); a 20 mph run ends -> no R-adapt", async () => {
+    const p = page("a2p4", `${BASE}&intro=1`);
+    await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.CALM, 0);
+    await p.quiet(90_000);
+    const card = cardEl()!;
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-disagree"]')!.click();
+    skipWhy();
+    const answers = p.record.entries().filter((e) => e.kind === "statement" && e.response !== null);
+    expect(answers.at(-1)).toMatchObject({ response: "disagree", evidence: [], noEvidence: "attach-later" });
     await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.WINDY, 20);
     await p.quiet(30_000);
-    const close = p.closes().at(-1)!;
-    expect(p.debug.arc.carried()).toEqual([{ row: "R-adapt", decisionKey: `R-adapt:${close}:ST-W-006`, at: "page:test-this", held: "held" }]);
+    expect(p.decisions().filter((d) => d.startsWith("R-adapt"))).toEqual([]);
     expect(pulses(p.record.entries())).not.toContain("page:test-this");
-    skipWhy();
-    await p.quiet(1_000);
-    expect(p.debug.arc.carried()[0].held).toBe("fired");
-    expect(pulses(p.record.entries())).toContain("page:test-this");
   });
 
   it("no point when the run does not show it again (the same speed), when it was adapted first, or with the card gone", async () => {
@@ -344,12 +353,13 @@ describe("plan 030 WA: nothing of it with intro=0 (wildfire as before this plan)
     return { ...p, moves, testShown };
   }
   for (const pageId of ["a2p4", "a2p5"]) {
-    it(`${pageId}: intro=0 -> no "Test this", no arc, no ring; the same moves as with no intro switch at all`, async () => {
+    // Plan 031 unit H (H1, named edit): with intro=0 the card is still in the notebook's card flow ("Test this claim" is
+    // offered whenever the claim cards are mounted); no arc and no ring, as before. Was: 'intro=0 -> no "Test this"'.
+    it(`${pageId}: intro=0 -> "Test this claim" (the card flow), but no arc, no ring; the same moves as with no intro switch at all`, async () => {
       const zero = await walk(pageId, `${BASE}&intro=0`);
       expect(zero.debug.arc).toBeUndefined();
       expect(zero.debug.arcRefused).toBeUndefined();
-      expect(zero.test).toBeNull();
-      expect(zero.testShown).toBe(false);
+      expect(zero.test).not.toBeNull();
       expect(pulses(zero.record.entries()).filter((a) => a.startsWith("page:"))).toEqual([]);
       expect(pointsAt(zero.record.entries()).filter((a) => a === "page:test-this" || a === "page:words")).toEqual([]);
       const none = await walk(pageId, BASE);

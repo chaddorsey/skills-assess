@@ -4576,6 +4576,7 @@
             "not-seen-yet",
             "none-of-these",
             "cannot-show",
+            "attach-later",
             null
           ]
         },
@@ -5023,7 +5024,8 @@
                 "enum": [
                   "not-seen-yet",
                   "none-of-these",
-                  "cannot-show"
+                  "cannot-show",
+                  "attach-later"
                 ]
               }
             }

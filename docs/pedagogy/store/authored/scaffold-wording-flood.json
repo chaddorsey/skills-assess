@@ -3080,6 +3080,21 @@
       }
     },
     {
+      "id": "W-NB-card-disagree",
+      "section": "W-NB",
+      "where": "The top line of a POSTED claim's card (My Posted Claims, and a past activity's posted card; features/claim-cards.ts; plan 031 unit H, H3) when the claim was made from a statement the student DISAGREED with: in place of W-CL-claim \"I claim\". Every family (the cards read flood's notebook rows).",
+      "a": "\"I disagree\"",
+      "source": "The owner, 2026-12-15, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (section \"Iteration 4\")",
+      "flag": "label",
+      "text": "I disagree",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-15, verbatim (plan 031, \"Iteration 4\"): \"2) Yes, card should read \"I disagree\" too.\" (answering \"Should the posted card also read 'I disagree' for a Disagree?\")"
+      }
+    },
+    {
       "id": "W-NB-wonder",
       "section": "W-NB",
       "where": "A pinned card made by Wonder on a statement card (plan 031 N7): its top line, in place of \"I think\".",

@@ -274,6 +274,14 @@ export const SAVED_CARD_TITLE_CSS = `
 .saved-card-title-editor { position: absolute; top: 2px; left: 4px; right: 4px; z-index: 3; }
 .saved-card-title-input { box-sizing: border-box; width: 100%; padding: 2px 6px; font: 400 15px/1.3 "Notebook Hand", "Patrick Hand", system-ui, sans-serif; }
 .saved-card-original { font-style: italic; color: #6b6157; margin-left: 4px; }
+/* Plan 031 unit H (H4; the owner, 2026-12-15: "On saved runs in wildfire at least, the edit and storyboard icon buttons
+   are shown on top of the screenshot and not visible. Let's add a margin above the screenshot for these icons."): a card
+   whose face starts with the picture (every face but flood's rich one, whose title line comes first and already keeps
+   the icons clear) has a band above the picture that holds the pencil, the storyboard button and the open/close mark. */
+.saved-card:not([data-face="rich"]) > .saved-card-details > .saved-card-summary { padding-top: 30px; }
+/* Plan 031 unit H (H5): a simulation's own graphs in the opened card (Evolution Readiness). */
+.saved-card-figures { display: grid; gap: 6px; margin: 2px 0 6px; }
+.saved-card-figure { border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(52, 44, 34, 0.15); }
 `;
 
 export interface CardModel {
@@ -487,6 +495,10 @@ export interface MountSavedRunsOptions {
   // Plan 029, "Owner's answers (2026-12-11)" (unit NB3; DU4's VIEW-saved, "the same treatment"): given by main.ts only
   // while a demo user is only viewed, it replaces "Saved." after a save. Absent, exactly as before (byte-identical).
   readonly savedWord?: string;
+  // Plan 031 unit H (H5): the simulation's own drawing of a saved item's graphs from its end entry's data (Evolution
+  // Readiness's `erCardFigure`, features/er-story-views.ts), shown in the opened card before its outcome line; null
+  // (or absent) draws nothing, exactly as before.
+  readonly cardFigure?: (endData: unknown, doc: Document) => HTMLElement | null;
 }
 
 // The page's simulation parameters as the frame was given them: its `src`
@@ -572,6 +584,17 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const member = runRecordOf(ctx.sim);
   if (!member) return null;
   const lifecycle = ctx.sim.runLifecycle ?? null;
+  // Plan 031 unit H (H5): the data of an item's end entry (a run's end by the lifecycle; a moment's pause), as the
+  // storyboard's sources read it (storyboard/sources.ts `cardData`).
+  const endDataOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): unknown => {
+    const dataAt = (seq: number | null | undefined): unknown => {
+      const e = seq == null ? undefined : entries.find((x) => x.seq === seq);
+      return e?.kind === "student-event" ? e.data : null;
+    };
+    if (saved.itemKind === "moment") return dataAt(saved.pausedSeq);
+    const end = runEndOf(entries, saved.startedSeq, lifecycle);
+    return end && end.kind !== "open" ? end.endData : null;
+  };
   // Plan 031 iteration 3 (I3-N7): the title pencil's and editor's style, once.
   if (!document.getElementById("saved-card-title-style")) {
     const st = document.createElement("style");
@@ -786,6 +809,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // outcome and graph come before the setup, so they show first in the
     // panel's small box; the setup and "Remove from shelf" follow.
     const body = el("div", { class: "saved-card-body" });
+    // Plan 031 unit H (H5): the simulation's own graphs, drawn (option `cardFigure`), for the page's own items.
+    const figure = o.cardFigure && saved.frame === undefined ? o.cardFigure(endDataOf(record.entries(), saved), li.ownerDocument) : null;
+    if (figure) body.append(figure);
     if (model.burned) body.append(el("p", { class: "saved-card-burned", "data-testid": "saved-card-burned" }, model.burned));
     if (model.graph) body.append(graphSvg(model.graph));
     // V8 (R11, R13, K12): Replay, or why not.

@@ -95,10 +95,11 @@ const write = (text: string): void => {
 };
 const attach = (claim: string, item: string): void => {
   tid(`${claim}-attach-open`, card(claim)).click();
-  const box = q<HTMLInputElement>(`[data-testid="${claim}-picker-check"][data-item="${item}"]`, card(claim));
-  box.checked = true;
+  const box = q<HTMLSelectElement>(`[data-testid="${claim}-picker-run"]`, card(claim));
+  // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+  box.value = item;
   box.dispatchEvent(new Event("change"));
-  const stance = q<HTMLSelectElement>(`[data-testid="${claim}-picker-stance"][data-item="${item}"]`, card(claim));
+  const stance = q<HTMLSelectElement>(`[data-testid="${claim}-picker-stance"]`, card(claim));
   stance.value = "supports";
   stance.dispatchEvent(new Event("change"));
   tid(`${claim}-picker-attach`, card(claim)).click();

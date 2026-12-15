@@ -81,10 +81,10 @@ describe('"Test this" on the statement card', () => {
     card.pose("ST-F-026");
     const b = tid<HTMLButtonElement>("statement-test")!;
     expect(b.hidden).toBe(true);
+    // Plan 031 unit H (H1, named edit): in the notebook's card flow Wonder is written at once, with no frame (was: the
+    // frame opened, the button hidden while it was open, then the frame filled in).
     tid<HTMLButtonElement>("statement-wonder")!.click();
-    expect(b.hidden).toBe(true);
-    tid<HTMLButtonElement>("statement-frame-back")!.click();
-    wonder();
+    expect(tid("statement-frame")!.hidden).toBe(true);
     expect(b.hidden).toBe(false);
     // Plan 031 iteration 2 (I2-N1; named edit): "Test this claim" (the owner's words), then the small "Dismiss"; Close
     // is hidden. Was "Test this", beside Close.

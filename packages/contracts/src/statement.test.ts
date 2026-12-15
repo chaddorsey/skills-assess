@@ -90,7 +90,8 @@ const _agreeDraft: EvidenceDraft = {
 const _agreeNoEvidence: StatementEntry = { ..._agree, evidence: [] };
 // @ts-expect-error disagree must cite at least one piece of evidence
 const _disagreeNoEvidence: StatementEntry = { ..._agree, response: "disagree", evidence: [] };
-// @ts-expect-error wonder must carry a prediction
+// Plan 031 unit H (H1, named edit): a card-flow Wonder may carry `prediction: null` (was: "@ts-expect-error wonder must
+// carry a prediction"); the record's checker allows it only with no evidence (evidence/statement.ts).
 const _wonderNoPrediction: StatementEntry = { ..._wonder, prediction: null };
 // @ts-expect-error agree and disagree carry no prediction
 const _agreeWithPrediction: StatementEntry = { ..._agree, prediction: { text: "x", frame: null } };
