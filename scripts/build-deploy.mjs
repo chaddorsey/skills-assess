@@ -168,6 +168,13 @@ function main() {
     "--compatibility-date",
     COMPATIBILITY_DATE,
   ], { ...env, WRANGLER_SEND_METRICS: "false" });
+  // Wrangler's bundle names its random temporary folder in one source comment; fixed, so that the same source builds
+  // the same bytes (else every rebuild changes _worker.js/index.js).
+  const workerPath = path.join(dist, "_worker.js", "index.js");
+  if (existsSync(workerPath)) {
+    const w = readFileSync(workerPath, "utf8").replace(/^\/\/ (\S*?)\.wrangler\/tmp\/pages-[A-Za-z0-9]+\/functionsRoutes-[0-9.]+\.mjs$/gm, "// $1.wrangler/tmp/pages/functionsRoutes.mjs");
+    writeFileSync(workerPath, w);
+  }
   for (const need of ["index.html", "dashboard.html", "summary.html", "_redirects", "_routes.json", "_worker.js/index.js", "alpha/sims/index.html"]) {
     if (!existsSync(path.join(dist, need))) fail(`the build has no dist/${need}`);
   }
