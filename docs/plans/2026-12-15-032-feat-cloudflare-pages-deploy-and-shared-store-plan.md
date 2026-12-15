@@ -98,3 +98,27 @@ NOTHING is verified on Cloudflare itself. No `deploy` branch exists yet.
 
 **Pushed (2026-12-15, on the owner's "5) Yes"):** `deploy` (`62f39859`, built from `ux031` at `7c4f181d`), `ux031` and
 `main` are on `origin`. No Pages project, database or bucket exists yet; those are the owner's one-time steps.
+
+## Live (2026-12-15)
+
+`https://skills-assess.pages.dev` is deployed and verified. What happened, in order:
+
+- The owner enabled R2 and asked the orchestrator to run the terminal steps. Created with Wrangler (already logged in
+  on this machine): D1 `skills-assess` (region ENAM) and R2 `skills-assess-pieces`; the database id is in
+  `apps/activity/wrangler.remote.toml` in the `ux031` worktree (git-ignored, checked with `git check-ignore`);
+  migration `0001_users.sql` applied remotely (tables `users`, `entries`, `marks`, `pieces` confirmed by query).
+- The owner created the Pages project (Connect to Git, production branch `deploy`, no build command, output `dist`)
+  and added the bindings `DB` and `PIECES`.
+- The FIRST build (`62f39859`) uploaded the assets and then failed at "Failed to publish your Function ... Uncaught
+  TypeError: Object.defineProperty called on non-object ... in __name ... <static_initializer>", after warnings that
+  `node:stream` and `node:events` were not found. Cause: Cloudflare re-bundles `dist/_worker.js` with its own Wrangler
+  (3.114.17); our bundle, built by Wrangler 4 for compatibility date 2026-12-01, carried Node polyfills importing
+  `node:*` and class static blocks. Fix (`ux031` commit `73499420`, `scripts/build-deploy.mjs`): the Function is built
+  with `--compatibility-date 2024-09-01` (no polyfills; our code uses no Node API) and passed through esbuild with
+  target es2021 (no static blocks); the script fails if either reappears.
+- The second build (`deploy` `23fef4b2`) published. Verified against the live site: `/` 302 to `/alpha/sims/`; the five
+  `/alpha/...` pages, `/?sim=flooding-model` and `/sim/flooding-model/` 200; `GET /api/users` answers; and for the
+  throwaway user `check-deploy-store-11`: create 201, a content piece written to R2 and read back, reset 200
+  (`{"backup":1}`). So both bindings work.
+- NOT checked on the live site: a real browser session saving a long record (D1 rows-read growth), a large replay
+  piece against the free CPU limit, whether Preview branches is set to None.
