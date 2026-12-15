@@ -1,0 +1,69 @@
+# Plan 032: hazbot on Cloudflare Pages, with a persistent shared store (D1 + R2)
+
+Written 2026-12-15 by the orchestrating session. This doc governs unit CF. Branch `cf-deploy` (worktree
+`/Users/chaddorsey/.hazbot-worktrees/cf-deploy`), cut from the integration branch `ux031`.
+
+## The owner's words (chat, 2026-12-15, verbatim)
+
+> We're getting close to putting this up on the web for folks to test.
+
+> We'll be using a Cloudflare host, yes. Can you look at the codebase for /Users/chaddorsey/Dropbox/dev/codap-spirit-animal and see where and how that's deployed? We want to use a standalone page or pages similar to those for these simulations, but will need a persistent backend store as well.
+
+> 1) D1 plus R2; 2) Yes, start the port -- in this case, we want to be able to update from GitHub pushes to a deploy branch; 3) skills-assess is the project On the web, we want to have various pages, ideally at skill-assess.pages.dev/alpha/[flood/wildfire/evolution/connectedbio/sims] where the sims page will have thumbnails to all and the others will have a landing page for each individual sim.
+
+## Facts established (2026-12-15)
+
+- `codap-spirit-animal` deploys as a Cloudflare Pages DIRECT UPLOAD project (`meet-dot`), by hand
+  (`npx wrangler pages deploy dist --project-name=meet-dot --branch=main`, run from `web/` so `web/functions/` is picked
+  up), with one Pages Function (a CODAP proxy) and NO storage. Its `docs/DEPLOY.md` records that a push deploys nothing.
+- hazbot's activity app (`apps/activity`) builds three pages (index.html, dashboard.html, summary.html;
+  `vite.config.ts` rollup inputs). `apps/activity/public` is about 114 MB in about 700 files, none over 20 MB.
+- The simulation bundles under `apps/activity/public/sim/` are GIT-IGNORED (about 92 MB) and Evolution Readiness's is
+  built only in the main checkout from an `upstream/` clone. So a Cloudflare build from the source branch CANNOT
+  produce the site: whatever branch Cloudflare reads must already hold the built output, or a different mechanism
+  must upload it.
+- The shared user store (plan 029 DU2) is `apps/activity/src/users/server/api.ts` (516 lines, Node only, mounted on the
+  vite dev server by `users/server/plugin.ts`), files under `~/hazbot-data/demo-users/`. Routes under `/api/users`
+  (`users/api-shape.ts`); the client is `users/shared.ts`; `users/choose.ts` probes `GET /api/users` and falls back to
+  the browser when there is no API. Appends are accepted only when the entry's seq is the stored last + 1 (else 409);
+  a byte-identical resend is 200 `already: true`. Body caps: entry 512 KB, content piece 16 MB, mark 2 MB.
+- Users are on only with `users=1` or `user=<id>` in the address; in no defaults profile. Ids are not secret.
+
+## Decisions (the owner's)
+
+- Store: D1 for records and small state; R2 for content pieces (pictures, end states, replays).
+- Deploys update from GitHub pushes to a deploy branch (not hand upload).
+- Pages at `/alpha/flood`, `/alpha/wildfire`, `/alpha/evolution`, `/alpha/connectedbio`, `/alpha/sims`. `sims` shows
+  thumbnails linking to all; each of the others is a landing page for one simulation.
+- OPEN (asked of the owner): the project name. The owner wrote both "skills-assess" (the project) and
+  "skill-assess.pages.dev" (the address). Until answered, the name is ONE constant/config value, set to
+  `skills-assess`, and nothing depends on its spelling.
+
+## Unit CF: what to build (no deploy, no push, no Cloudflare account action)
+
+- CF1. The API as a Pages Function at the same `/api/users` routes, same request/response shapes and status codes as
+  `users/server/api.ts`, so the page code is unchanged. D1 schema (migrations) for users' state, marks, places, record
+  entries (primary key user+sim+seq, so the seq rule is enforced by the database), backups/resets (DU-D9); R2 for
+  content pieces and for any value too large for a D1 row (D1's row limit against the 2 MB mark cap: check the current
+  limit in Cloudflare's docs and decide; record the decision). Keep every input check the Node server makes. The Node
+  dev-server API stays as it is for local work.
+- CF2. Tests: the existing `users/server/api.test.ts` behaviours run against the new implementation locally (wrangler's
+  local emulation / miniflare, no network, no account). Shared logic is factored rather than copied where practical.
+- CF3. The deploy-from-a-branch mechanism, given the git-ignored bundles. Evaluate and build ONE, recording the
+  rejected options and why: (a) a `deploy` branch holding the BUILT site + functions + wrangler config, produced by a
+  local script, with Cloudflare's git integration set to no build command; (b) a GitHub Action that builds/uploads
+  with wrangler (needs the bundles from somewhere and an API token secret); (c) committing the bundles to the source.
+  The script must never push (the owner pushes); it must stage by explicit path; it must say what it would commit.
+- CF4. The `/alpha/...` pages: `sims` (thumbnails from pictures already in the repo) and one landing page per
+  simulation, linking to that simulation's entry page(s) with `defaults=on` and users on. All wording on these pages is
+  DRAFT for the owner (list it); Connected Bio is on hold in the app, so its landing page says only what is true.
+  `/` and `/alpha` redirect sensibly (`_redirects`).
+- CF5. `docs/DEPLOY-CLOUDFLARE.md`: the exact steps the OWNER runs once (create the Pages project, connect the repo
+  and deploy branch, create the D1 database and R2 bucket, bind them, apply migrations) and per deploy, plus the
+  verification curls. Written to survive a context clear.
+
+Boundaries: no push, no `wrangler login`, no account or resource creation, no deploy, no spending, no secrets printed,
+no downloads beyond `npm ci`/`npm install` of wrangler and its local emulator as dev dependencies. No student-facing
+wording approved by the build. Stage by explicit path. Gates: tsc for the five packages and vitest (contracts,
+reporting `--testTimeout=60000`, sim-host, stage, activity `--testTimeout=30000`) stay green; the new API's tests pass.
+Completion note: `docs/completion/032-CF.md` on the branch.
