@@ -472,3 +472,63 @@ side-by-side picture, `wildfire/DryandRainySeasons2.jpg`). Open for the owner: t
 still reads "I claim" above its DISAGREE stamp (only pills changed); the Lab's three glosses show only with `tour=1`,
 which the Lab's profile lacks; Hazbot's upward look (head pitch cap 8 -> 20 degrees when pointing above his head) is
 unit-tested but unseen in a browser; alt texts for slides B1 and B2 are still drafts (the pictures show with empty alt).
+
+## Iteration 4 (2026-12-15): the owner's feedback on the round-12 build; units H and K
+
+**The owner's words (chat, 2026-12-15, verbatim).**
+
+> 1) Yes; 2) Yes, card should read "I disagree" too. And approve the two alt text wordings.
+>
+> * So I don't think I understand what glosses are or are intended to be. Tell me the difference between glosses and tour captions? Right now I'm seeing both on some/all tours and it's confusing. Tour captions generally look good already, so I think I'm missing something or we have redundancies baked in. Are they intended to be first-use notes? If so, let's return that functionality and not show them on tours.
+>
+> Other various things:
+> In evo, When a triad card is selected, it appears as a glinting presented card. When I agree with it, it presents me with the choose a run UI. Instead, no matter whether I click agree, disagree or wonder, it should next present me with a "Test this Claim" button and a small text link to "Attach a run". Pressing Test this Claim should move the card to pinned -- it does. Clicking the link to Attach a run should present the pulldown UI and allow me to select a run and use an Attach button. That should be the only button in the UI along with a Cancel text link (which should go back to the prior screen with the Test this Claim button). If I select a run and attach it with the Attach button, the card should move to the notebook as a claim with an attached run, ready to post, and the card should disappear. This behavior should be consistent across all simulations.
+>
+> Note: This worked just this way just now with a regular card presented in evo a2p2. But then not with another card in a2p2 ("The plant with the biggest leaves grows best in every place"), which presented the dual-pulldown UI.
+>
+> Bugs: In evo, when I use the info tool, I see the text data on a card that's too wide and not tall enough to display it, and the card says "Speed Plant Leaf Sizespeed" (Speed is superimposed at least twice on the card and the card is partially blocked by the plant image, which is 20% too high in its white rectangle. Evo cards in the notebook show numbers on the graphs, not visual bars. On saved runs in wildfire at least, the edit and storyboard icon buttons are shown on top of the screenshot and not visible. Let's add a margin above the screenshot for these icons. When Hazbot is trying to point to Next Page while standing at home, he points to the left instead of down. Can we have him tilt his head down slightly and move his hand inward to point down? When there are many runs available and you try to attach runs to a card, the pinboard vertical scrolling doesn't work to show the bottom of the card you're trying to attach the run to. Let's fix that, but also make the run chooser a pulldown-add function instead of laying out all the runs vertically. (The user should choose a run from the pulldown, then be presented with a second pulldown for designating supporting or going against before the Attach button is enabled.) The Open the notebook wide button is unnecessary -- the arrows buttons are visible now -- but when the notebook is open wide, the filters are no longer visible, at least in the view I'm looking at now. They should be available by default any time the notebook is open wide. And when a card is expanded in the wide notebook view it takes up the full horizontal extent -- it should expand to a set width to make things visible but not take up the whole width -- perhaps double the width of an unexpanded run note?
+>
+> Also, what determines when the Change My Mind appears? I have played a long time in wildfire and feel as if it should have come out by now. And what triggers the initial triad? The user's first saved run? If not, that should be our trigger for the first triad.
+
+("1) Yes" answers "Turn the Lab's tour on by default so its three glosses show?"; "2)" answers "Should the posted card
+also read 'I disagree' for a Disagree?". "The two alt text wordings" are rows W-CX-W-a2p3-b1-alt and W-CX-W-a2p3-b2-alt.)
+
+**The orchestrator's reading.**
+
+- Glosses vs captions. A CAPTION is what Hazbot says at a tour stop (what to do). A GLOSS was, before plan 031, a
+  first-use note: a yellow box that shows once, the first time the student meets a control (`glosses=1`). Plan 031
+  unit T made tours also show the control's gloss beside each ring, which is the redundancy the owner sees. RULING
+  (the owner's, above): glosses go back to being first-use notes only; tours show captions only. All approved glosses,
+  including round 12's, are first-use notes (the round-12 `when: {tour: true}` trigger is replaced by the family's
+  ordinary first-use trigger). The Lab: tour on by default (owner's yes) and its three glosses as first-use notes.
+
+**Unit H (branch `ux031-h`, cut from `ux031`): claim cards, notebook, run cards.**
+
+- H1. One card flow on EVERY presented statement card (triad card, ordinary card, every family): after Agree, Disagree
+  or Wonder the card shows the button "Test this Claim" and a small text link "Attach a run". "Test this Claim" pins
+  the card (as now). "Attach a run" shows the attach UI: a run pulldown, then (once a run is chosen) a second pulldown
+  for supports / goes against, then the Attach button enabled; the only other control is a "Cancel" text link back to
+  the Test this Claim screen. Attach moves the claim to the notebook with its run attached, ready to post, and the
+  presented card disappears. No card may show the old dual-pulldown UI (found on evo a2p2, "The plant with the biggest
+  leaves grows best in every place").
+- H2. The same pulldown-add chooser replaces the vertical list of runs wherever a run is attached to a pinned or
+  notebook card; and the pinboard must scroll to show the bottom of a card being attached to when there are many runs.
+- H3. A posted Disagree's card in My Posted Claims reads "I disagree" where it now reads "I claim".
+- H4. Saved-run cards: a margin above the screenshot holds the edit and storyboard icon buttons (they sit on top of the
+  screenshot and cannot be seen, wildfire at least).
+- H5. Evolution Readiness cards in the notebook show their graphs as visual bars, not numbers.
+- H6. Wide notebook: remove the "Open the notebook wide" button (the arrows do it); the filters show whenever the
+  notebook is wide; an expanded card takes a set width, about twice an unexpanded run note, not the full width.
+
+**Unit K (branch `ux031-k`, cut from `ux031`): glosses, Hazbot, evo's info tool.**
+
+- K1. Glosses off tours and back to first-use notes, as ruled above; the Lab's tour on by default.
+- K2. The two alt texts approved (owner's word above).
+- K3. Hazbot pointing at Next Page from home points left; he should tilt his head down slightly and bring his hand
+  inward to point down (procedural pose if the rig allows; report if it needs art).
+- K4. Evolution Readiness's info tool card: too wide and not tall enough for its text, "Speed" drawn more than once
+  ("Speed Plant Leaf Sizespeed"), partly covered by the plant image, which sits about 20% too high in its white box.
+
+**Questions the owner asked** (answered in chat; recorded here): the first triad is posed after the student's first
+SAVED run on an activity's anchor page (evidence/intro-sequence.ts, step 3), inside the intro scope's first pages. What
+makes "Change My Mind" appear is being investigated in unit H (report the rule and why it did not appear on wildfire).
