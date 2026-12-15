@@ -95,7 +95,7 @@ export const ER_ANCHORS_BY_MODEL: { readonly [M in ErIncarnationId]: readonly st
   Object.entries(own).map(([m, ids]) => [m, [...TOOLBAR, ...ER_TOOLBAR_BY_MODEL[m as ErIncarnationId], ...ids]]),
 ) as unknown as { readonly [M in ErIncarnationId]: readonly string[] };
 
-export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string; readonly introFamilySlots: { readonly left: number; readonly right: number; readonly hand: "R" | "L" }; readonly playControl: string } = {
+export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true; readonly dockContent: string; readonly introFamilySlots: { readonly left: number; readonly right: number; readonly hand: "R" | "L" }; readonly playControl: string; readonly seedPots: { readonly buttons: string; readonly places: readonly string[] } } = {
   barControls: [],
   panel: null,
   anchorsByModel: ER_ANCHORS_BY_MODEL,
@@ -116,6 +116,10 @@ export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_
   // Plan 031, unit T (T2; features/tour-stops.ts `endOnPlay`): the Play/Start control a page tour ends on (tour=1 only;
   // the simulation's scripts are unchanged). Every incarnation's toolbar has it (TOOLBAR above).
   playControl: "play",
+  // Plan 031 iteration 3, I3-T6 (features/seed-pots.ts): on the first press of a seed button in a page visit, the
+  // flower boxes are ringed once each, in order (top to bottom; the water model's run left to right). A model without
+  // flowerbox regions (the field models) rings nothing.
+  seedPots: { buttons: '[data-testid^="add-seeds"]', places: ["flowerbox-1", "flowerbox-2", "flowerbox-3", "flowerbox-4", "flowerbox-5"] },
 };
 
 export interface ErSurface {

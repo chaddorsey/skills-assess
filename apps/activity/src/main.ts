@@ -27,6 +27,7 @@ import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./fea
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
 import { createNextPresenter, nextOn } from "./features/next-point";
+import { mountSeedPots } from "./features/seed-pots";
 import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
@@ -551,6 +552,9 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
       });
     });
   }
+  // Plan 031 iteration 3, I3-T6 (features/seed-pots.ts): the flower boxes ringed in turn at the first press of a seed
+  // button, on a simulation whose layout declares `seedPots` (Evolution Readiness); pots=0 turns it off.
+  mountSeedPots({ frame, layout: adapter.layout, bridge, search, debug });
   // Plan 031 iteration 2, I2-P1 (features/next-point.ts): with next=1 (in every family's defaults profile) and the page's
   // Next page control, Hazbot points at the control once a visit when the page's gauge is met. Debug: __hazbot.next.
   if (nextOn(search) && pageChangeControl) {
