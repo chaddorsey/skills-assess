@@ -102,6 +102,7 @@ import {
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
   WILDFIRE_TRIADS,
+  type AttachmentStance,
   type Certainty,
   type EvidenceDraft,
   type EvidenceRef,
@@ -115,6 +116,7 @@ import {
   type StatementRow,
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
+import { createRunChooser, type RunChooser } from "./run-chooser";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, createIntroTriadPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type IntroTriadPoser, type SignWordings, type TriadPoser } from "./statement-family";
 // Plan 030 WP: the intro switch.
@@ -433,7 +435,35 @@ export interface TestOffer {
     readonly cancel: { readonly text: string; readonly draft: boolean };
     readonly empty: string;
     choices(): readonly { readonly value: string; readonly label: string }[];
-    onAttach(t: { readonly statementId: string; readonly posedSeq: number }, value: string): boolean;
+    // Plan 031 unit H (H1): with the stance the student chose in the second pulldown (features/run-chooser.ts).
+    onAttach(t: { readonly statementId: string; readonly posedSeq: number }, value: string, stance: AttachmentStance): boolean;
+  };
+}
+
+// Plan 031 unit H (H1; the owner, 2026-12-15: "no matter whether I click agree, disagree or wonder, it should next present
+// me with a "Test this Claim" button and a small text link to "Attach a run""): the card is in the notebook's CARD FLOW
+// when its offer has both `dismiss` and `attachRun` (features/claim-test.ts gives both whenever the notebook's claim cards
+// are mounted, every family). In the card flow an answer asks for nothing more on the card: Agree and Disagree are
+// written at once with no run (`noEvidence: "attach-later"`: the run is attached to the pinned claim, on the card's
+// "Attach a run" or from the notebook) and Wonder at once with no prediction (`prediction: null`); the picker ("Which run
+// is your evidence?", with its second pulldown once two runs are finished) and the If/then frame are never shown. "Why?"
+// still follows where the page asks it (ask=1). This is the root of the owner's evo a2p2 report: the card's own picker
+// opened on Agree/Disagree whenever a run could bear on the statement and a run was finished, with a SECOND pulldown
+// once two runs were (`updateSecond`), on every family's card; only a card answered without the picker settled straight
+// to "Test this claim".
+export const inCardFlow = (offer: TestOffer | null): boolean => offer !== null && offer.dismiss !== undefined && offer.attachRun !== undefined;
+
+// Plan 031 unit H (H1): a card-flow Wonder: no prediction, no evidence (contracts StatementWonderEntry).
+export function wonderNoPredictionDraft(posing: PosingRef): StatementDraft {
+  return {
+    kind: "statement",
+    statementId: posing.statementId,
+    posedSeq: posing.seq,
+    response: "wonder",
+    evidence: [],
+    prediction: null,
+    assistance: "prompted-content",
+    supportSeq: posing.supportSeq ?? null,
   };
 }
 
@@ -803,16 +833,18 @@ export function createStatementCard(
     let dismissLink: HTMLButtonElement | null = null;
     // Plan 031 iteration 3 (I3-N2): the small "Attach a run" link and the view it opens.
     let attachLink: HTMLButtonElement | null = null;
-    let attachView: { root: HTMLElement; select: HTMLSelectElement; attach: HTMLButtonElement; empty: HTMLElement } | null = null;
+    let attachView: { root: HTMLElement; chooser: RunChooser; attach: HTMLButtonElement; empty: HTMLElement } | null = null;
     let attaching = false;
+    // Plan 031 unit H (H1): the run pulldown, then the supports / goes-against pulldown (features/run-chooser.ts, the same
+    // chooser as a pinned card's "Attach saved runs"); Attach is enabled only once both are chosen.
     const fillAttach = (): void => {
       const a = testOffer?.attachRun;
       if (!a || !attachView) return;
       const choices = a.choices();
-      attachView.select.replaceChildren(...choices.map((c) => el("option", { value: c.value }, c.label)));
-      attachView.select.hidden = choices.length === 0;
+      attachView.chooser.setChoices(choices);
+      attachView.chooser.root.hidden = choices.length === 0;
       attachView.empty.hidden = choices.length > 0;
-      attachView.attach.disabled = choices.length === 0;
+      attachView.attach.disabled = attachView.chooser.value() === null;
     };
     const syncTest = (answered: boolean): void => {
       if (testOffer === null) {
@@ -854,31 +886,36 @@ export function createStatementCard(
         const link = el("button", { type: "button", class: "statement-card-attach-run", "data-testid": "statement-attach-run" });
         setWords(link, a.label);
         const view = el("div", { class: "statement-card-attach-view", "data-testid": "statement-attach-run-view", role: "group", "aria-label": a.label.text });
-        const select = el("select", { class: "statement-card-attach-select", "data-testid": "statement-attach-run-select", "aria-label": a.label.text });
         const empty = el("p", { class: "statement-card-note", "data-testid": "statement-attach-run-empty" }, a.empty);
         const attachB = el("button", { type: "button", class: "statement-card-test statement-card-attach", "data-testid": "statement-attach-run-attach" });
         setWords(attachB, a.attach);
+        const chooser = createRunChooser({ doc: root.ownerDocument, testPrefix: "statement-attach-run", runLabel: a.label.text, onChange: () => (attachB.disabled = chooser.value() === null) });
+        // The run pulldown keeps the test id it had as the view's one select.
+        chooser.run.dataset.testid = "statement-attach-run-select";
         const cancelL = el("button", { type: "button", class: "statement-card-dismiss", "data-testid": "statement-attach-run-cancel" });
         setWords(cancelL, a.cancel);
-        view.append(select, empty, attachB, cancelL);
+        view.append(chooser.root, empty, attachB, cancelL);
         link.addEventListener("click", () => {
           attaching = true;
+          chooser.reset();
           fillAttach();
           state.update();
-          (select.hidden ? cancelL : select).focus();
+          (chooser.root.hidden ? cancelL : chooser.run).focus();
         });
         cancelL.addEventListener("click", () => {
           attaching = false;
+          chooser.reset();
           state.update();
           link.focus();
         });
         attachB.addEventListener("click", () => {
-          if (select.value === "") return;
-          if (testOffer?.attachRun?.onAttach({ statementId: posing.statementId, posedSeq: posing.seq }, select.value)) remove();
+          const v = chooser.value();
+          if (v === null) return;
+          if (testOffer?.attachRun?.onAttach({ statementId: posing.statementId, posedSeq: posing.seq }, v.item, v.stance)) remove();
         });
         close.before(link, view);
         attachLink = link;
-        attachView = { root: view, select, attach: attachB, empty };
+        attachView = { root: view, chooser, attach: attachB, empty };
       }
       const settled = answered && state.mode === "ask";
       const viewing = settled && attaching && attachView !== null;
@@ -978,10 +1015,13 @@ export function createStatementCard(
         root.dataset.mode = state.mode;
         // Plan 018, I2: with no run, Agree and Disagree are on when the student can still answer them: "I haven't
         // seen it yet" is drawn, or no run can bear on the statement (D6). Otherwise as before.
-        const canStanceWithoutRun = notSeen !== null || noPicker;
+        // Plan 031 unit H (H1): in the card flow no run is asked for on the card, so Agree and Disagree are always on and
+        // the "no run yet" note is not shown.
+        const flow = inCardFlow(testOffer);
+        const canStanceWithoutRun = notSeen !== null || noPicker || flow;
         agree.disabled = none && !canStanceWithoutRun;
         disagree.disabled = none && !canStanceWithoutRun;
-        noRun.hidden = !none;
+        noRun.hidden = !none || flow;
         buttons.hidden = state.mode !== "ask";
         if (rv?.question) rv.question.hidden = state.mode !== "ask";
         cite.hidden = state.mode !== "cite";
@@ -1067,6 +1107,12 @@ export function createStatementCard(
     notSeen?.addEventListener("click", () => saveUncited("not-seen-yet"));
 
     const openCite = (response: "agree" | "disagree"): void => {
+      // Plan 031 unit H (H1): in the card flow the stance is written at once, with no run (see `inCardFlow`).
+      if (inCardFlow(testOffer)) {
+        const e = record.append(uncitedDraft(posing, response, "attach-later"));
+        afterAnswer(e, response);
+        return;
+      }
       // Plan 018, I2 (M3, D6): no picker for a statement no run can bear on; the stance is recorded as it is.
       if (noPicker) {
         const e = record.append(uncitedDraft(posing, response, "cannot-show"));
@@ -1110,6 +1156,12 @@ export function createStatementCard(
       (was === "disagree" ? disagree : agree).focus();
     });
     wonder.addEventListener("click", () => {
+      // Plan 031 unit H (H1): in the card flow a Wonder is written at once, with no prediction (see `inCardFlow`).
+      if (inCardFlow(testOffer)) {
+        const e = record.append(wonderNoPredictionDraft(posing));
+        afterAnswer(e, "wonder");
+        return;
+      }
       state.mode = "wonder";
       state.citing = null;
       state.note = null;

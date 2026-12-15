@@ -128,10 +128,11 @@ describe("plan 031 W1: wildfire's claim cards post to the question as pills", ()
     (document.querySelector(`[data-testid="${WILDFIRE_WORDS_NAME}-text"]`) as HTMLTextAreaElement).value = "Strong wind makes the fire spread farther.";
     (document.querySelector(`[data-testid="${WILDFIRE_WORDS_NAME}-save"]`) as HTMLButtonElement).click();
     (document.querySelector('[data-testid="claim-1-attach-open"]') as HTMLButtonElement).click();
-    const box = document.querySelector<HTMLInputElement>(`[data-testid="claim-1-picker-check"][data-item="${saved.item}"]`)!;
-    box.checked = true;
+    const box = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-run"]`)!;
+    // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+    box.value = saved.item;
     box.dispatchEvent(new Event("change"));
-    const stance = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-stance"][data-item="${saved.item}"]`)!;
+    const stance = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-stance"]`)!;
     stance.value = "supports";
     stance.dispatchEvent(new Event("change"));
     (document.querySelector('[data-testid="claim-1-picker-attach"]') as HTMLButtonElement).click();

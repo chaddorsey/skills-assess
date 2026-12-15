@@ -35,6 +35,7 @@ import { itemView } from "../evidence/frames";
 import { currentAttachments, shelf, type Attachment } from "../evidence/saved";
 import { SAVED_RUNS_WORDS, cardModel } from "./saved-runs";
 import { runLifecycleOf, runRecordOf, type RunsSim } from "./run-record";
+import { createRunChooser } from "./run-chooser";
 import {
   ATTACH_WORDS,
   STANCE_WORDS,
@@ -146,17 +147,22 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
   const picker = el("div", { id: id("picker"), class: "thinking-picker", role: "group", "aria-label": A.picker, "data-testid": id("picker") });
   picker.hidden = true;
   const pickerEmpty = el("p", { class: "thinking-picker-empty", "data-testid": id("picker-empty") });
-  const pickerList = el("ul", { class: "thinking-picker-list", "data-testid": id("picker-list") });
+  // Plan 031 unit H (H2; the owner, 2026-12-15: "make the run chooser a pulldown-add function instead of laying out all
+  // the runs vertically"): the picker is the shared chooser (features/run-chooser.ts): a run pulldown, then (once a run
+  // is chosen) the supports / goes-against pulldown; Attach is enabled once both are chosen and attaches that one run.
+  // Was: a vertical list of every saved run, each a checkbox with its own "choose…" stance pulldown. The first-time
+  // flow's anchors moved with it: `claim:runs-box` is the run pulldown, `claim:run-choose` the stance pulldown while a
+  // run is chosen (features/first-flow.ts `firstAttachStep` reads the same steps).
+  const chooser = createRunChooser({ doc: group.ownerDocument, testPrefix: id("picker"), runLabel: A.picker, anchors: opts.anchors === true, onChange: () => refreshConfirm() });
   const pickerAttach = el("button", { type: "button", class: "thinking-primary", "data-testid": id("picker-attach") }, A.attach);
   if (opts.anchors) {
     openPicker.dataset.anchor = "claim:attach-open";
-    pickerList.dataset.anchor = "claim:runs-box";
     pickerAttach.dataset.anchor = "claim:attach";
   }
   const pickerCancel = el("button", { type: "button", class: "thinking-secondary", "data-testid": id("picker-cancel") }, A.cancel);
   const pickerRow = el("div", { class: "thinking-picker-actions" });
   pickerRow.append(pickerAttach, pickerCancel);
-  picker.append(pickerEmpty, pickerList, pickerRow);
+  picker.append(pickerEmpty, chooser.root, pickerRow);
   group.append(heading, none, attachedList, openPicker, needIdea, picker);
 
   const ask = el("div", { class: "thinking-ask", role: "group", "aria-labelledby": id("ask-question"), "data-testid": id("ask") });
@@ -171,21 +177,19 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
   showAsk(false);
 
   const titleOf = (entries: readonly EvidenceEntry[], item: string): string => itemTitle(entries, item, opts.titles);
-  const stanceSelect = (testid: string, item: string, value: AttachmentStance | ""): HTMLSelectElement => {
+  const stanceSelect = (testid: string, item: string, value: AttachmentStance): HTMLSelectElement => {
     const sel = el("select", { "aria-label": stanceLabel(""), "data-testid": testid, "data-item": item, class: "thinking-stance" });
-    const options: [string, string][] = [["", CHOOSE], ...ATTACHMENT_STANCES.map((st): [string, string] => [st, STANCE_WORDS[st]])];
-    // The picker's select starts at "choose…"; an attached item's always has a stance.
-    sel.append(...options.filter(([v]) => v !== "" || value === "").map(([v, text]) => el("option", { value: v }, text)));
+    // An attached item's always has a stance.
+    sel.append(...ATTACHMENT_STANCES.map((st) => el("option", { value: st }, STANCE_WORDS[st])));
     sel.value = value;
     return sel;
   };
 
-  // The picker's choices survive a redraw (a save on the shelf while it is open).
-  const picks = new Map<string, { checked: boolean; stance: AttachmentStance | null }>();
-  const currentPicks = (): AttachPick[] =>
-    pickable(opts.view())
-      .filter((s) => picks.get(s.item)?.checked)
-      .map((s) => ({ item: s.item, stance: picks.get(s.item)?.stance ?? null }));
+  // The chooser's choice survives a redraw (a save on the shelf while it is open): `setChoices` keeps it while offered.
+  const currentPicks = (): AttachPick[] => {
+    const v = chooser.value();
+    return v === null ? [] : [{ item: v.item, stance: v.stance }];
+  };
 
   // Lists keyed by item, updated in place, so the control a student is on is not replaced; before a row holding focus
   // goes, focus moves to the open button (else the box's fallback), so it never leaves the box (leaving saves it).
@@ -217,8 +221,6 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
     }
   };
   const attachedRows = new Map<string, { li: HTMLLIElement; title: HTMLSpanElement; sel: HTMLSelectElement; off: HTMLButtonElement }>();
-  const pickerRows = new Map<string, { li: HTMLLIElement; box: HTMLInputElement; label: HTMLLabelElement; sel: HTMLSelectElement }>();
-  let pickIds = 0;
 
   // Unit G5: false until the student opens the group (or the idea has attachments); then true for this mount.
   let opened = false;
@@ -270,50 +272,12 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
     openPicker.disabled = opened && target === null;
     needIdea.hidden = !opened || target !== null;
     const items = pickable(entries);
-    for (const item of [...picks.keys()]) if (!items.some((s) => s.item === item)) picks.delete(item);
     pickerEmpty.hidden = items.length > 0;
     pickerEmpty.textContent = shelf(entries).length === 0 ? SAVED_RUNS_WORDS.empty : A.allAttached;
-    syncList(
-      pickerList,
-      pickerRows,
-      items.map((s) => s.item),
-      (item) => {
-        const boxId = id(`pick-${++pickIds}`);
-        const li = el("li", { class: "thinking-picker-item", "data-testid": id("picker-item"), "data-item": item });
-        const box = el("input", { type: "checkbox", id: boxId, "data-testid": id("picker-check"), "data-item": item });
-        const label = el("label", { for: boxId, class: "thinking-picker-name" });
-        const sel = stanceSelect(id("picker-stance"), item, "");
-        box.addEventListener("change", () => {
-          picks.set(item, { checked: box.checked, stance: picks.get(item)?.stance ?? null });
-          if (opts.anchors) {
-            if (box.checked) sel.dataset.anchor = "claim:run-choose";
-            else delete sel.dataset.anchor;
-          }
-          refreshConfirm();
-        });
-        sel.addEventListener("change", () => {
-          picks.set(item, { checked: picks.get(item)?.checked ?? false, stance: (sel.value || null) as AttachmentStance | null });
-          refreshConfirm();
-        });
-        li.append(box, label, sel);
-        return { li, box, label, sel };
-      },
-      (row, item) => {
-        const nm = titleOf(entries, item);
-        const got = picks.get(item) ?? { checked: false, stance: null };
-        row.label.textContent = nm;
-        row.sel.setAttribute("aria-label", stanceLabel(nm));
-        row.box.checked = got.checked;
-        // Plan 031 iteration 3 (I3-N9): the "choose…" pulldown of a CHECKED run carries the flow's anchor.
-        if (opts.anchors) {
-          if (got.checked) row.sel.dataset.anchor = "claim:run-choose";
-          else delete row.sel.dataset.anchor;
-        }
-        if (row.sel.value !== (got.stance ?? "")) row.sel.value = got.stance ?? "";
-        // A closed picker's controls are disabled as well as hidden.
-        row.box.disabled = row.sel.disabled = picker.hidden !== false;
-      },
-    );
+    chooser.setChoices(items.map((s) => ({ value: s.item, label: titleOf(entries, s.item) })));
+    chooser.root.hidden = items.length === 0;
+    // A closed picker's controls are disabled as well as hidden.
+    chooser.setDisabled(picker.hidden !== false);
     refreshConfirm();
   };
 
@@ -325,7 +289,7 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
   const closePicker = (): void => {
     picker.hidden = true;
     openPicker.setAttribute("aria-expanded", "false");
-    picks.clear();
+    chooser.reset();
   };
   openPicker.addEventListener("click", () => {
     if (!opened) {
@@ -343,6 +307,10 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
       openPicker.setAttribute("aria-expanded", "true");
     } else closePicker();
     refresh();
+    // Plan 031 unit H (H2; the owner: "the pinboard vertical scrolling doesn't work to show the bottom of the card you're
+    // trying to attach the run to"): the opened picker, down to its Attach button, is scrolled into the nearest
+    // scrolling box's view (the notebook page, or the pinned stack).
+    if (!picker.hidden) pickerRow.scrollIntoView?.({ block: "nearest" });
   });
   pickerCancel.addEventListener("click", () => {
     closePicker();

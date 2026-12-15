@@ -135,8 +135,9 @@ describe("the flood words box with attach=1", () => {
     q<HTMLButtonElement>("flood-words-picker-cancel").click();
     expect(shown()).toEqual(["p", "flood-words-attached-none", "flood-words-attach-open"]);
     open.click();
-    app.querySelector<HTMLInputElement>(`[data-testid="flood-words-picker-check"][data-item="${a.item}"]`)!.click();
-    choose(app.querySelector<HTMLSelectElement>(`[data-testid="flood-words-picker-stance"][data-item="${a.item}"]`)!, "supports");
+    // Plan 031 unit H (H2, named edit): the run pulldown, then the stance pulldown (was: the run's checkbox and its stance).
+    choose(q<HTMLSelectElement>("flood-words-picker-run"), a.item);
+    choose(q<HTMLSelectElement>("flood-words-picker-stance"), "supports");
     q<HTMLButtonElement>("flood-words-picker-attach").click();
     // Reload with an attachment: open from the start.
     fresh();
@@ -172,28 +173,35 @@ describe("the flood words box with attach=1", () => {
     expect((q("flood-words-attach-hint") as HTMLElement).hidden).toBe(true);
 
     // The picker: newest first; Attach disabled until every checked item has a stance.
+    // Plan 031 unit H (H2, named edit; the owner: "make the run chooser a pulldown-add function"): the picker is a run
+    // pulldown (newest first, after "Choose a run"), then the stance pulldown once a run is chosen; Attach attaches that
+    // one run. Two runs are attached one after the other (was: two checked at once, one Attach).
     open.click();
     expect(open.getAttribute("aria-expanded")).toBe("true");
-    expect(qa("flood-words-picker-item").map((li) => li.getAttribute("data-item"))).toEqual([b.item, a.item]);
-    expect(qa("flood-words-picker-item").map((li) => li.querySelector("label")!.textContent)).toEqual(["Run 2, Activity 2, page 1", "Run 1, Activity 2, page 1"]);
+    const run = q<HTMLSelectElement>("flood-words-picker-run");
+    expect(Array.from(run.options).map((o) => o.value)).toEqual(["", b.item, a.item]);
+    expect(Array.from(run.options).map((o) => o.textContent)).toEqual(["Choose a run", "Run 2, Activity 2, page 1", "Run 1, Activity 2, page 1"]);
     const attach = q<HTMLButtonElement>("flood-words-picker-attach");
     expect(attach.disabled).toBe(true);
-    const check = (item: string) => app.querySelector<HTMLInputElement>(`[data-testid="flood-words-picker-check"][data-item="${item}"]`)!;
-    const stance = (item: string) => app.querySelector<HTMLSelectElement>(`[data-testid="flood-words-picker-stance"][data-item="${item}"]`)!;
-    expect(Array.from(stance(a.item).options).map((o) => o.textContent)).toEqual(["choose…", STANCE_WORDS.supports, STANCE_WORDS.against]);
-    check(a.item).click();
-    expect(attach.disabled).toBe(true);
-    choose(stance(a.item), "supports");
-    check(b.item).click();
-    choose(stance(b.item), "against");
-    // What planAttach would write, before the click (list order: newest first).
+    const stance = q<HTMLSelectElement>("flood-words-picker-stance");
+    expect(stance.hidden).toBe(true);
+    expect(Array.from(stance.options).map((o) => o.textContent)).toEqual(["choose…", STANCE_WORDS.supports, STANCE_WORDS.against]);
     const view = boxView(r.entries(), PAGE);
-    const expected = planAttach(view, { text: "Full ground makes the town flood.", because: "", frame: null, evidence: [] }, [
-      { item: b.item, stance: "against" },
-      { item: a.item, stance: "supports" },
-    ]);
-    expect(attach.disabled).toBe(false);
+    const expected = [
+      ...planAttach(view, { text: "Full ground makes the town flood.", because: "", frame: null, evidence: [] }, [{ item: b.item, stance: "against" }])!,
+      ...planAttach(view, { text: "Full ground makes the town flood.", because: "", frame: null, evidence: [] }, [{ item: a.item, stance: "supports" }])!,
+    ];
     const before = r.entries().length;
+    choose(run, b.item);
+    expect([stance.hidden, attach.disabled]).toEqual([false, true]);
+    choose(stance, "against");
+    expect(attach.disabled).toBe(false);
+    attach.click();
+    expect((q("flood-words-picker") as HTMLElement).hidden).toBe(true);
+    open.click();
+    expect(Array.from(run.options).map((o) => o.value)).toEqual(["", a.item]);
+    choose(run, a.item);
+    choose(stance, "supports");
     attach.click();
     const added = r.entries().slice(before);
     expect(added.map(({ kind, op, item, stance, thinkingSeq }: any) => ({ kind, op, item, stance, thinkingSeq }))).toEqual(expected);

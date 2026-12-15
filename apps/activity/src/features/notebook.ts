@@ -161,8 +161,13 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
   // row's right end, `notebook-expand`), but with plan 031's third tab the row no longer fit the column and pushed it
   // out of sight. The row is tightened so it shows again, and My Runs gets a visible button with the control's own
   // approved words ("Open the notebook wide" / "Put the notebook back at the side", W-NB-expand / W-NB-collapse).
-  const openWide = make("button", { type: "button", class: "notebook-open-wide", "data-testid": "notebook-open-wide", "aria-controls": "notebook" });
-  runsPage.append(openWide, tools, shelf);
+  // Plan 031 unit H (H6; the owner, 2026-12-15: "The Open the notebook wide button is unnecessary -- the arrows buttons
+  // are visible now"): that button is gone; the chevron in the tab row opens and closes the wide notebook.
+  // H6 ("when the notebook is open wide, the filters are no longer visible ... They should be available by default any
+  // time the notebook is open wide"): the sort-and-filter slot sits under the tab row, outside the pages, so it shows
+  // whenever the notebook is wide, whichever tab is open (it was inside My Runs, so My Claims or My Questions open wide
+  // showed none). A change made in it while another tab is open opens My Runs, where its effect is.
+  runsPage.append(shelf);
   // Plan 031 unit N (N2): My Questions holds the claim cards' questions section (features/claim-cards.ts
   // `claim-questions`: the central questions, the sub-questions and their control), moved, never re-created. A page
   // whose claim cards are not mounted has an empty My Questions.
@@ -170,7 +175,7 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
   if (questionsSection) questionsPage.append(questionsSection);
   if (saveRow) footer.append(saveRow);
   if (saveStatus) footer.append(saveStatus);
-  root.append(tabs, questionsPage, claimsPage, runsPage, footer);
+  root.append(tabs, tools, questionsPage, claimsPage, runsPage, footer);
   o.column.append(root);
 
   let tab: NotebookTab = "claims";
@@ -191,8 +196,6 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     root.dataset.wide = String(on);
     tools.hidden = !on;
     const w = on ? W["W-NB-collapse"] : W["W-NB-expand"];
-    openWide.textContent = shown(w);
-    openWide.setAttribute("aria-expanded", String(on));
     expand.setAttribute("aria-expanded", String(on));
     expand.setAttribute("aria-label", shown(w));
     expand.title = shown(w);
@@ -222,7 +225,12 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     tabOf[next].focus();
   });
   expand.addEventListener("click", () => setWide(!wide));
-  openWide.addEventListener("click", () => setWide(!wide));
+  tools.addEventListener("change", () => {
+    if (tab !== "runs") show("runs");
+  });
+  tools.addEventListener("click", (ev) => {
+    if (tab !== "runs" && ev.target instanceof Element && ev.target.closest("button")) show("runs");
+  });
   // Esc puts the drawer back, unless a modal dialog (the replay viewer, the resource view) is open: Esc is its.
   doc.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape" || !wide || ev.defaultPrevented) return;
@@ -485,22 +493,12 @@ export function notebookCss(fontUrl: string): string {
   background: rgba(255, 255, 255, 0.7);
   font: 400 18px/1.3 var(--nb-hand);
 }
-/* Plan 031 iteration 3 (I3-N8): My Runs' visible way into the wide notebook (the run-sorting screen). */
-.notebook-open-wide {
-  flex: none;
-  align-self: flex-start;
-  margin: 6px 8px 0 28px;
-  padding: 2px 10px;
-  border: 1px solid rgba(52, 44, 34, 0.35);
-  border-radius: 999px;
-  background: #fff;
-  color: #2f2a24;
-  font: 400 15px/1.3 var(--nb-hand);
-  cursor: pointer;
-}
-.notebook-open-wide:focus-visible {
-  outline: 3px solid #1a5fb4;
-  outline-offset: 1px;
+/* Plan 031 unit H (H6; the owner: "when a card is expanded in the wide notebook view it takes up the full horizontal
+   extent -- it should expand to a set width ... perhaps double the width of an unexpanded run note?"): while wide, an
+   opened run card spans two columns of the shelf's grid (twice an unopened card), not the whole row. At the side the
+   shelf is one column, so nothing changes there. */
+.surface-left[data-notebook="wide"] .notebook .saved-card:has(> .saved-card-details[open]) {
+  grid-column: span 2;
 }
 /* Plan 031 unit N (N2): the My Questions page: the claim cards' questions section, on the paper as the claims are. */
 .notebook-page > .claim-questions {
@@ -535,12 +533,18 @@ export function notebookCss(fontUrl: string): string {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
 }
 /* Unit N2's slot (sorting and filtering): present only while wide; empty in NB1. */
+/* Plan 031 unit H (H6): under the tab row, on the paper, whichever tab is open; nothing drawn while it is empty (a
+   simulation with no sort or filter). */
 .notebook-runs-tools {
   flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 0 8px 0 28px;
+  padding: 6px 8px 4px 28px;
+  background: var(--nb-paper);
+}
+.notebook-runs-tools:empty {
+  display: none;
 }
 /* A card as a Post-it: yellow, square-cornered, a soft drop shadow, a slight turn, and a curled bottom-right corner.
    An opened card is set straight. Its content is unchanged (unit R1 redoes the face). */

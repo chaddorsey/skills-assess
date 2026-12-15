@@ -84,7 +84,7 @@ describe("C4 extractors over the record fixtures", () => {
     const blank = (entries: readonly EvidenceEntry[], t: string): EvidenceEntry[] =>
       entries.map((e) => {
         if (e.kind === "thinking") return { ...e, text: t, because: t };
-        if (e.kind === "statement" && e.response === "wonder") return { ...e, prediction: { ...e.prediction, text: t } };
+        if (e.kind === "statement" && e.response === "wonder" && e.prediction !== null) return { ...e, prediction: { ...e.prediction, text: t } };
         return e;
       });
     let touched = 0;

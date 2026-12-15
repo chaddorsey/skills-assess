@@ -33,7 +33,6 @@ import { starterOffer, type WordsBox } from "./words-box";
 // Plan 031, unit W1: the central question, as flood's mount reads it.
 import { questionOn, questionPlace } from "./question-switch";
 // Plan 030 WA: "Test this" on wildfire's statement card, only with intro on.
-import { introOn } from "../evidence/intro-sequence";
 import { mountClaimTest, type ClaimTest } from "./claim-test";
 import type { Notebook } from "./notebook";
 import type { StatementCard } from "./statement";
@@ -142,6 +141,10 @@ export function mountWildfireClaimTest(o: {
   readonly notebook: Pick<Notebook, "show"> | null;
   readonly debug?: Record<string, unknown>;
 }): ClaimTest | null {
-  if (!introOn(o.search) || o.card === null || o.claims?.cards == null) return null;
+  // Plan 031 unit H (H1; the owner, 2026-12-15: "This behavior should be consistent across all simulations"): offered
+  // whenever wildfire's claim cards are mounted, as on flood, the Lab and Evolution Readiness, so every presented card is
+  // in the notebook's card flow (features/statement.ts inCardFlow). Was also gated on intro on (row WA-test-this-switch):
+  // with intro=0 wildfire's card kept the old run picker. The arc's adapt point still follows intro (features/engine.ts).
+  if (o.card === null || o.claims?.cards == null) return null;
   return mountClaimTest({ search: o.search, card: o.card, cards: o.claims.cards, notebook: o.notebook, ...(o.debug !== undefined ? { debug: o.debug } : {}) });
 }

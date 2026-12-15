@@ -1,0 +1,19 @@
+{
+  "evo run-and-save FAILED": "TimeoutError: locator.click: Timeout 15000ms exceeded.",
+  "evo saved": false,
+  "evo card flow FAILED": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeNull\u001b[2m()\u001b[22m",
+  "evo run card bars FAILED": "TimeoutError: locator.click: Timeout 15000ms exceeded.",
+  "wildfire posed": "ST-W-001",
+  "disagree answered: picker shown": false,
+  "disagree attach: run choices": [
+    "Choose a run",
+    "Moment in run 1, Activity 2, page 3"
+  ],
+  "wildfire posted form": "I disagree",
+  "flood open-wide button": 0,
+  "flood tools visible on My Claims": true,
+  "flood opened card width / shelf width": [
+    804.65625,
+    1224
+  ]
+}

@@ -208,7 +208,8 @@ function predictedHeading(record: RecordRead, claim: ClaimMapRecord): ClaimHeadi
   const pieces: ClaimPredictionPiece[] = [];
   const freeText: number[] = [];
   for (const e of record.entries) {
-    if (e.kind === "statement" && e.response === "wonder" && e.statementId === claim.id) {
+    // Plan 031 unit H (H1): a card-flow Wonder (`prediction: null`) predicts nothing, so it is no prediction piece.
+    if (e.kind === "statement" && e.response === "wonder" && e.statementId === claim.id && e.prediction !== null) {
       pieces.push({ source: "wonder", page: e.rung ?? "", seq: e.seq, posedSeq: e.posedSeq, frame: e.prediction.frame, assistance: e.assistance, supportSeq: e.supportSeq });
     } else if (e.kind === "thinking") {
       const t = e as ThinkingEntry;

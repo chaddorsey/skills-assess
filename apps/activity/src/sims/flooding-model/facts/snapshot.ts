@@ -131,7 +131,8 @@ function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
     // (and `prediction` is false for it). Its `response` is `opinion`.
     // Plan 016, unit L6c (b): flood's run numbers only (evidence/refs.ts: an `item` reference is not one).
     citedRuns: "evidence" in e ? citedRunNumbers(e.evidence) : [],
-    prediction: e.response === "wonder",
+    // Plan 031 unit H (H1): a card-flow Wonder carries no prediction.
+    prediction: e.response === "wonder" && e.prediction !== null,
   };
 }
 

@@ -42,6 +42,7 @@ import { mountVocabulary } from "./features/vocabulary";
 import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
+import { erCardFigure } from "./features/er-story-views";
 import { mountEvidenceSignal, signalOn } from "./features/evidence-signal";
 import { defaultsChoice, mergeDefaults, openingByDefault, setPageSearch } from "./defaults";
 // Plan 028, unit OG: whether the page's user is open in a users VIEW (no opening by default there).
@@ -440,7 +441,9 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     left.dataset.testid = "left-column";
     surface.root.append(left);
     left.append(surface.thinking);
-    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left, ...storyAdd, ...viewSaved });
+    // Plan 031 unit H (H5): Evolution Readiness's run cards draw the page's graphs (features/er-story-views.ts erCardFigure).
+    const cardFigure = key === "evolution-readiness" ? { cardFigure: erCardFigure } : {};
+    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left, ...storyAdd, ...viewSaved, ...cardFigure });
     // Plan 016, unit L6c: the shelf takes one source per frame: a companion frame's (its run phase, run hook, capture
     // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
     if (shelf) companion?.attachShelf(shelf);

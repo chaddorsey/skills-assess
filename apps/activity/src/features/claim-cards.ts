@@ -37,7 +37,7 @@
 //
 // The record (evidence/claims.ts): `thinking` entries with `claim` and `form`; `claim-attached` / `claim-detached`;
 // `sub-question`. Debug: __hazbot.claims.
-import { CLAIM_CARD_WORDS, NOTEBOOK_WORDS, type EvidenceEntry, type EvidenceRef, type QuestionSetEntry, type ScaffoldWordRow } from "@hazbot/contracts";
+import { CLAIM_CARD_WORDS, NOTEBOOK_WORDS, type AttachmentStance, type EvidenceEntry, type EvidenceRef, type QuestionSetEntry, type ScaffoldWordRow } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import {
   QUESTION_TARGET,
@@ -146,7 +146,7 @@ const shown = (w: ClaimWord): string => (w.draft ? `${w.text} [draft]` : w.text)
 // (NOTEBOOK_WORDS, W-NB-*), every one approved by being the owner's. Read like the W-CL rows; a row not shown here (never,
 // while all are approved) falls back to no label: the control is then left out (`pinWords` gives null for it).
 // Plan 031, unit G (G3): and "W-NB-pill-disagree" ("I disagree:", the owner's words, 2026-12-15).
-export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-pill-disagree", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign", "W-NB-add-subq", "W-NB-attach-subq"] as const;
+export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-pill-disagree", "W-NB-card-disagree", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign", "W-NB-add-subq", "W-NB-attach-subq"] as const;
 export type PinWordId = (typeof PIN_WORD_IDS)[number];
 export type PinWords = Readonly<Record<PinWordId, ClaimWord | null>>;
 export function pinWords(search: string, rows: readonly ScaffoldWordRow[] = NOTEBOOK_WORDS): PinWords {
@@ -284,7 +284,9 @@ export interface ClaimCards {
   // Plan 031 iteration 3 (I3-N2): "Attach" on the answered card: the statement is pinned (as "Test this claim") and the
   // saved item is attached to the pin (one `attachment` entry, op attach; stance "against" for a Disagree, else
   // "supports"). False (nothing written) when the item cannot be attached.
-  attachRun(statementId: string, item: string): boolean;
+  // Plan 031 unit H (H1): `stance`, when given, is the one the student chose in the card's second pulldown
+  // (features/run-chooser.ts); absent, as iteration 3 (from the answer).
+  attachRun(statementId: string, item: string, stance?: AttachmentStance): boolean;
   // CQ1's question band: its `cq-attached` slot lists the claims attached to the question.
   bindQuestion(band: HTMLElement): void;
   refresh(): void;
@@ -716,7 +718,10 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       if (!c) return;
       // Plan 031 unit N (N7): an "I wonder" card (a statement wondered about, nothing cited yet) is headed "I wonder".
       const wonder = isWonderCard(entries, claim) && P["W-NB-wonder"] !== null;
-      const fw = wonder ? P["W-NB-wonder"]! : c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
+      // Plan 031 unit H (H3; the owner, 2026-12-15: "card should read "I disagree" too"): a POSTED claim made from a
+      // statement the student disagreed with is headed "I disagree" (W-NB-card-disagree) in place of "I claim".
+      const disagreed = c.form === "claim" && P["W-NB-card-disagree"] !== null && pinStance(entries, claim) === "disagree";
+      const fw = wonder ? P["W-NB-wonder"]! : disagreed ? P["W-NB-card-disagree"]! : c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
       li.dataset.form = c.form;
       if (wonder) li.dataset.wonder = "true";
       else delete li.dataset.wonder;
@@ -783,7 +788,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   // A read-only card (past activities).
   const pastCard = (entries: readonly EvidenceEntry[], c: ClaimCard): HTMLLIElement => {
     const li = el("li", { class: "claim-card claim-card-past", "data-testid": "claim-past-card", "data-claim": c.claim, "data-form": c.form });
-    const fw = c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
+    // Plan 031 unit H (H3): a past activity's posted Disagree is headed "I disagree" too.
+    const disagreed = c.form === "claim" && P["W-NB-card-disagree"] !== null && pinStance(entries, c.claim) === "disagree";
+    const fw = disagreed ? P["W-NB-card-disagree"]! : c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
     li.append(el("p", { class: "claim-form" }, shown(fw)), el("p", { class: "claim-text", "data-testid": "claim-text" }, c.latest.text), chipsOf(entries, c.claim));
     // Plan 021, unit OX6: "Bring here", on the open page only, while this statement has not been brought here.
     if (bringWord && canBringHere(entries, o.page, o.activityOf, c.claim)) {
@@ -1140,7 +1147,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       const entries = record.entries();
       return pickable(entries).map((sv) => ({ value: sv.item, label: itemTitle(entries, sv.item, o.attach!.titles) }));
     },
-    attachRun: (statementId, item) => {
+    attachRun: (statementId, item, chosen) => {
       if (!o.attach) return false;
       let id = activePinFrom(record.entries(), statementId, o.page, o.activityOf);
       if (id === null) {
@@ -1152,7 +1159,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       const latest = claimsOf(entries).find((c) => c.claim === id)!.latest;
       const view = claimView(entries, id);
       const onScreenNow: BoxContent = { text: latest.text, because: "", frame: null, evidence: latest.evidence as EvidenceRef[] };
-      const stance = pinStance(entries, id) === "disagree" ? "against" : "supports";
+      const stance = chosen ?? (pinStance(entries, id) === "disagree" ? "against" : "supports");
       const drafts = planAttach(view, onScreenNow, [{ item, stance }]);
       if (!drafts) return false;
       for (const d of drafts) record.append(d);

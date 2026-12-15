@@ -90,7 +90,8 @@ function cut(text: string): { text: string; cut: boolean } {
 
 function wordsOf(e: EvidenceEntry): { entryKind: ScorerExcerpt["entryKind"]; box?: string; text: string } | null {
   if (e.kind === "thinking") return { entryKind: "thinking", box: e.box, text: e.text };
-  if (e.kind === "statement" && e.response === "wonder") return { entryKind: "statement-prediction", text: e.prediction.text };
+  // Plan 031 unit H (H1): a card-flow Wonder (`prediction: null`) has no words of the student's.
+  if (e.kind === "statement" && e.response === "wonder" && e.prediction !== null) return { entryKind: "statement-prediction", text: e.prediction.text };
   return null;
 }
 

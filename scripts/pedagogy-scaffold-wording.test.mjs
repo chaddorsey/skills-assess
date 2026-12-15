@@ -425,6 +425,8 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
     ['W-NB-posted', 'approved', 'W-NB', 'My Posted Claims'],
     // Plan 031, unit G (named edit, G3): the owner's "I disagree:" (round 12, 2026-12-15).
     ['W-NB-pill-disagree', 'approved', 'W-NB', 'I disagree:'],
+    // Plan 031, unit H (named edit, H3): the owner's "card should read "I disagree" too" (iteration 4, 2026-12-15).
+    ['W-NB-card-disagree', 'approved', 'W-NB', 'I disagree'],
     ['W-NB-wonder', 'approved', 'W-NB', 'I wonder'],
     ['W-NB-remove', 'approved', 'W-NB', 'Remove'],
     ['W-NB-pick-sign', 'approved', 'W-NB', 'Whom do you agree or disagree with? Pick a sign.'],

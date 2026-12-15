@@ -14,7 +14,7 @@
 //
 // All or nothing on words: while a W-CT row may not be shown, nothing is offered (`__hazbot.claimTestRefused`) and the
 // card and the notebook are exactly as before. Debug: __hazbot.claimTest.status().
-import { CLAIM_TEST_WORDS, NOTEBOOK_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
+import { CLAIM_TEST_WORDS, NOTEBOOK_WORDS, type AttachmentStance, type ScaffoldWordRow } from "@hazbot/contracts";
 import type { ClaimCards, ClaimTestWordId, ClaimTestWords, ClaimWord } from "./claim-cards";
 import type { Notebook } from "./notebook";
 import { shownAs } from "./scaffold-words";
@@ -92,8 +92,9 @@ export function mountClaimTest(o: ClaimTestOptions): ClaimTest | null {
             cancel: cancelWord,
             empty: SAVED_RUNS_WORDS.empty,
             choices: () => o.cards.savedChoices(),
-            onAttach: (t: { readonly statementId: string }, item: string) => {
-              const ok = o.cards.attachRun(t.statementId, item);
+            // Plan 031 unit H (H1): with the stance chosen in the card's second pulldown.
+            onAttach: (t: { readonly statementId: string }, item: string, stance: AttachmentStance) => {
+              const ok = o.cards.attachRun(t.statementId, item, stance);
               if (ok) o.notebook?.show("claims");
               return ok;
             },

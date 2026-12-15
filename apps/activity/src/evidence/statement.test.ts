@@ -81,7 +81,7 @@ describe("statement entries are appended with their fields in a fixed order", ()
       ...wonderDraft(posedSeq),
       prediction: { text: "t", frame: { direction: "increase", outcome: "spread", variable: "terrain" } as never },
     });
-    expect(e.kind === "statement" && e.response === "wonder" && Object.keys(e.prediction.frame!)).toEqual(["variable", "outcome", "direction"]);
+    expect(e.kind === "statement" && e.response === "wonder" && Object.keys(e.prediction!.frame!)).toEqual(["variable", "outcome", "direction"]);
   });
 
   it("round-trips: export then parse then export is byte-identical", () => {
@@ -97,7 +97,9 @@ describe("append refuses a malformed statement entry, and takes no seq for it", 
   const cases: [string, (posedSeq: number) => unknown, RegExp][] = [
     ["agree with empty evidence", (p) => ({ ...citedDraft(p, "agree"), evidence: [] }), /agree needs at least one piece of evidence/],
     ["disagree with empty evidence", (p) => ({ ...citedDraft(p, "disagree"), evidence: [] }), /disagree needs at least one piece of evidence/],
-    ["wonder with no prediction (null)", (p) => ({ ...wonderDraft(p), prediction: null }), /wonder needs a prediction/],
+    // Plan 031 unit H (H1, named edit): a card-flow Wonder may carry `prediction: null`, but then cites nothing (was: any
+    // null prediction refused, "wonder needs a prediction").
+    ["wonder with no prediction (null) citing a run", (p) => ({ ...wonderDraft(p), evidence: [{ kind: "run", run: 1 }], prediction: null }), /a wonder with no prediction cites nothing/],
     ["wonder with no prediction (absent)", (p) => {
       const { prediction: _p, ...rest } = wonderDraft(p);
       return rest;
@@ -161,10 +163,16 @@ describe("parseJsonl refuses a malformed statement entry, naming its line", () =
     expect(() => parseJsonl(bad)).toThrow(/line 3: .*disagree needs at least one piece of evidence/);
   });
 
-  it("wonder with no prediction", () => {
+  // Plan 031 unit H (H1, named edit): a Wonder with `prediction: null` and no evidence is a card-flow Wonder and reads
+  // (was: refused, "wonder needs a prediction"); with a prediction that is not {text, frame} it is still refused.
+  it("wonder with a malformed prediction", () => {
     const { text } = recordText();
-    const bad = text.replace(/"prediction":\{[^}]*\}/, '"prediction":null');
+    const bad = text.replace(/"prediction":\{[^}]*\}/, '"prediction":"none"');
     expect(() => parseJsonl(bad)).toThrow(/line 3: .*wonder needs a prediction/);
+  });
+  it("plan 031 H1: a card-flow wonder (prediction null, no evidence) reads", () => {
+    const { text } = recordText();
+    expect(() => parseJsonl(text.replace(/"prediction":\{[^}]*\}/, '"prediction":null'))).not.toThrow();
   });
 
   it("an answer before its posing", () => {

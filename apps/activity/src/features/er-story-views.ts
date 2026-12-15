@@ -326,3 +326,28 @@ export function erStoryViews(input: StoryViewsInput): ReturnType<StoryViewsProvi
   const steps = card && card.status !== "running" ? endSecond(endData, history) : null;
   return steps !== null && steps > 0 ? { views, timeline: { steps, unit }, ...extra } : { views, ...extra };
 }
+
+// ---- Plan 031 unit H (H5): the run card's graphs, drawn ---------------------------------------------------------------
+//
+// The owner, 2026-12-15: "Evo cards in the notebook show numbers on the graphs, not visual bars." A saved run's card
+// (features/saved-runs.ts, option `cardFigure`, given by main.ts for Evolution Readiness only) shows the charts the
+// page's model showed, as they stood at the item's end, drawn with the storyboard's own chart (`renderErChart`: bars as
+// bars, lines as lines, each chart's own title and axis labels; no new words). From the end entry's graph history (the
+// shell's log, unit SB); an item recorded before unit SB, or a page with no chart, has none (null: the card is as before).
+export function erCardFigure(endData: unknown, doc: Document = document): HTMLElement | null {
+  const h = erGraphHistoryOf(endData);
+  if (h === null || h.charts.length === 0 || h.samples.length === 0) return null;
+  const box = doc.createElement("div");
+  box.className = "saved-card-figures";
+  box.dataset.testid = "saved-card-figures";
+  h.charts.forEach((c, i) => {
+    const host = doc.createElement("div");
+    host.className = "saved-card-figure";
+    host.dataset.testid = "saved-card-figure";
+    host.dataset.graph = c.id;
+    host.style.cssText = "height:120px;min-width:0;";
+    box.append(host);
+    renderErChart(host, h, i, null, doc);
+  });
+  return box;
+}

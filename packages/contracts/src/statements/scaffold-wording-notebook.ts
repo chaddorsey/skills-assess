@@ -20,6 +20,7 @@ export const NOTEBOOK_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-NB-post","status":"approved","text":"Post My Claim","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-posted","status":"approved","text":"My Posted Claims","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-pill-disagree","status":"approved","text":"I disagree:","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-card-disagree","status":"approved","text":"I disagree","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-wonder","status":"approved","text":"I wonder","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-remove","status":"approved","text":"Remove","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-NB-pick-sign","status":"approved","text":"Whom do you agree or disagree with? Pick a sign.","parts":[],"statement":null,"placeConfirmed":false},

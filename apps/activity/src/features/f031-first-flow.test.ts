@@ -217,8 +217,9 @@ describe("plan 031 I3-F4 / I3-F5: the guided first attach-and-post, then the cel
     q("claim:attach-open").click();
     await p.quiet(2_000);
     expect(p.pulses().at(-1)).toBe("pulse claim:runs-box");
-    const box = document.querySelector<HTMLInputElement>(`[data-testid="claim-1-picker-check"][data-item="${saved.item}"]`)!;
-    box.checked = true;
+    const box = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-run"]`)!;
+    // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+    box.value = saved.item;
     box.dispatchEvent(new Event("change", { bubbles: true }));
     await p.quiet(2_000);
     expect(p.pulses().at(-1)).toBe("pulse claim:run-choose");
@@ -252,8 +253,9 @@ describe("plan 031 I3-F4 / I3-F5: the guided first attach-and-post, then the cel
     expect(p.pulses().filter((a) => a.startsWith("pulse claim:"))).toEqual(["pulse claim:attach-open"]);
     const card = document.querySelector('[data-testid="claim-card"][data-claim="claim-1"]')!;
     card.querySelector<HTMLElement>('[data-anchor="claim:attach-open"]')!.click();
-    const box = document.querySelector<HTMLInputElement>(`[data-testid="claim-1-picker-check"][data-item="${saved.item}"]`)!;
-    box.checked = true;
+    const box = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-run"]`)!;
+    // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+    box.value = saved.item;
     box.dispatchEvent(new Event("change", { bubbles: true }));
     await p.quiet(2_000);
     expect(p.pulses().filter((a) => a.startsWith("pulse claim:"))).toEqual(["pulse claim:attach-open", "pulse claim:run-choose"]);
@@ -362,8 +364,9 @@ describe("plan 031 I3-F4 / I3-F5: the guided first attach-and-post, then the cel
     const saved = await toFirstClaim(p);
     const card = () => document.querySelector('[data-testid="claim-card"][data-claim="claim-1"]')!;
     card().querySelector<HTMLElement>('[data-anchor="claim:attach-open"]')!.click();
-    const box = document.querySelector<HTMLInputElement>(`[data-testid="claim-1-picker-check"][data-item="${saved.item}"]`)!;
-    box.checked = true;
+    const box = document.querySelector<HTMLSelectElement>(`[data-testid="claim-1-picker-run"]`)!;
+    // Plan 031 unit H (H2, named edit): the run pulldown of the pulldown-add chooser (was: the run's checkbox).
+    box.value = saved.item;
     box.dispatchEvent(new Event("change", { bubbles: true }));
     const st = card().querySelector<HTMLSelectElement>('[data-anchor="claim:run-choose"]')!;
     st.value = "against";

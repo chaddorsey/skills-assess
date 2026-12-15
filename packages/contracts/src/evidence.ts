@@ -468,10 +468,15 @@ export interface StatementCitedEntry extends StatementAnswerBase, AssistanceStam
 }
 // Wonder must carry a prediction (written before the run that tests it); it
 // may cite evidence, and usually cites none.
+// Plan 031 unit H (H1; docs/completion/031-H.md, the owner, 2026-12-15: "no matter whether I click agree, disagree or
+// wonder, it should next present me with a "Test this Claim" button"): a Wonder given on a card in the notebook's card
+// flow carries `prediction: null` (the card asks for no prediction: the claim is tested from the notebook). Only a
+// wonder with an empty `evidence` list may carry null; every wonder written before H1 has a prediction and reads and
+// writes byte for byte as before.
 export interface StatementWonderEntry extends StatementAnswerBase, AssistanceStamp {
   readonly response: Extract<StatementResponse, "wonder">;
   readonly evidence: readonly EvidenceRef[];
-  readonly prediction: StatementPrediction;
+  readonly prediction: StatementPrediction | null;
 }
 // Plan 012, unit G15: "Can't test -- this statement is an opinion." It cites
 // no run and carries no prediction, so it has NEITHER field: no `evidence`
@@ -488,7 +493,10 @@ export interface StatementOpinionEntry extends StatementAnswerBase, AssistanceSt
 // `cannot-show`, which plan 018 D6 keeps off the card today). The same shape as a cited answer, with an empty
 // `evidence` list and the reason in `noEvidence`, written after `evidence`. A cited answer never has `noEvidence`, so
 // every answer written before I1 reads and writes byte for byte as before. No verdict: the reason is the student's.
-export const NO_EVIDENCE_REASONS = ["not-seen-yet", "none-of-these", "cannot-show"] as const;
+// Plan 031 unit H (H1; docs/completion/031-H.md): `attach-later`, an Agree or Disagree given on a card in the notebook's
+// card flow, which asks for no run: the student tests the pinned claim and attaches runs to it from the notebook (an
+// `attachment` entry), not on the answer. Appended last, so the earlier three keep their order.
+export const NO_EVIDENCE_REASONS = ["not-seen-yet", "none-of-these", "cannot-show", "attach-later"] as const;
 export type NoEvidenceReason = (typeof NO_EVIDENCE_REASONS)[number];
 export interface StatementUncitedEntry extends StatementAnswerBase, AssistanceStamp {
   readonly response: Extract<StatementResponse, "agree" | "disagree">;
