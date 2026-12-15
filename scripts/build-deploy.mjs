@@ -29,6 +29,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { transformSync } from "esbuild";
 
 // The Pages project's name (the owner, 2026-12-15: `skills-assess`, at skills-assess.pages.dev). The one place the
 // script names it; nothing depends on its spelling except the words it prints.
@@ -43,6 +44,9 @@ export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 // Files under dist/ that are not published (paths relative to dist/, forward slashes).
 export const NOT_PUBLISHED = [/(^|\/)SOURCES\.md$/, /^opening\/scripts\//];
 const COMPATIBILITY_DATE = "2026-12-01"; // apps/activity/wrangler.toml compatibility_date
+// The date `wrangler pages functions build` is given: one from before Wrangler began adding Node polyfills by default.
+// It changes only what the bundler adds, not how the deployed Function runs (that is the project's own date).
+const FUNCTIONS_BUILD_DATE = "2024-09-01";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const APP = path.join(REPO, "apps", "activity");
@@ -166,14 +170,23 @@ function main() {
     "--output-routes-path",
     path.join(dist, "_routes.json"),
     "--compatibility-date",
-    COMPATIBILITY_DATE,
+    FUNCTIONS_BUILD_DATE,
   ], { ...env, WRANGLER_SEND_METRICS: "false" });
   // Wrangler's bundle names its random temporary folder in one source comment; fixed, so that the same source builds
   // the same bytes (else every rebuild changes _worker.js/index.js).
   const workerPath = path.join(dist, "_worker.js", "index.js");
   if (existsSync(workerPath)) {
     const w = readFileSync(workerPath, "utf8").replace(/^\/\/ (\S*?)\.wrangler\/tmp\/pages-[A-Za-z0-9]+\/functionsRoutes-[0-9.]+\.mjs$/gm, "// $1.wrangler/tmp/pages/functionsRoutes.mjs");
-    writeFileSync(workerPath, w);
+    // Plan 032, first deploy (2026-12-15): Cloudflare's own build re-bundles dist/_worker.js with ITS Wrangler (3.114.17
+    // then) and published nothing: "Uncaught TypeError: Object.defineProperty called on non-object ... in __name ...
+    // <static_initializer>", after warning that node:stream and node:events were not found. Two causes, both removed
+    // here: (1) built for a recent compatibility date, Wrangler 4 adds Node polyfills (unenv) that import node:*, which
+    // the deployed project does not have without nodejs_compat (FUNCTIONS_BUILD_DATE avoids them; our code uses no
+    // Node API); (2) class static blocks (`static { __name(this, ...) }`), lowered here so none reaches the re-bundle.
+    const lowered = transformSync(w, { target: "es2021", format: "esm" }).code;
+    if (/from\s+"node:/.test(lowered)) fail("the compiled Function imports a node: module; the deployed project has no nodejs_compat");
+    if (/\bstatic\s*\{/.test(lowered)) fail("the compiled Function still has a class static block");
+    writeFileSync(workerPath, lowered);
   }
   for (const need of ["index.html", "dashboard.html", "summary.html", "_redirects", "_routes.json", "_worker.js/index.js", "alpha/sims/index.html"]) {
     if (!existsSync(path.join(dist, need))) fail(`the build has no dist/${need}`);
