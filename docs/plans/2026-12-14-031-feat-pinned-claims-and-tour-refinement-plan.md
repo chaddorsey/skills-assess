@@ -540,3 +540,15 @@ first-use moment and are unshown; the Lab's tour has no approved captions, so it
 the downward point at Next page (arm turned toward the target, head tilt 12 degrees) is subtle in the smoke picture
 and may need a point-down clip; the evo info-card fix is in `shell.css`/`shell.js`, copied into `ux031`'s git-ignored
 bundle, and the main checkout's bundle needs `npm run build:sim -- evolution-readiness` at merge. Unit H still running.
+
+**State after unit H (2026-12-15).** Merged into `ux031` (merge `7c4f181d`), which now holds units G, K, CF and H. On
+the merged tree: tsc clean x5; activity vitest 470 files, 6,206 passed, 0 failed; stage 364 passed; pedagogy-check 33
+passed. Note: `docs/completion/031-H.md` on `ux031`. NOT seen in a browser: anything of H on Evolution Readiness (the
+smoke's evo steps failed: the run-and-save click timed out), the attach view's two pulldowns, a pinned card's chooser.
+"Change my mind" (answer to the owner): flood only (`cmm=1` is in flood's profile alone, and `change-my-mind.ts`
+refuses any other family's statements), so it cannot appear on wildfire; bringing it there is new code. Open for the
+owner: R-adapt (plan 030's adapt point) fires only from a card answer that cites a run, and in the new flow no card
+answer cites a run, so it no longer fires from a card in any family (options: count a run attached to the pin, retire
+it, or leave it); "Why?" still comes before "Test this claim" on `ask=1` pages; filters exist only for flood's run
+cards; evo's opened run card keeps its counts line beside the new bars; the cause of the pinboard scroll bug was not
+measured (the chooser scrolls Attach into view); "Test this claim" keeps its approved lower-case c.
