@@ -580,3 +580,14 @@ until the owner does the one-time steps in `docs/DEPLOY-CLOUDFLARE.md`.
   removed.
 - Unchanged by decision: "Why?" stays before "Test this claim"; "Test this claim" keeps its lower-case c (row
   `N3-capitals` is closed for that label).
+
+**State after unit M (2026-12-15).** Merged into `ux031` (merge `279f7612`). On the merged tree: tsc clean x5; activity
+vitest 473 files, 6,203 passed, 0 failed; pedagogy-check 33 passed. Note: `docs/completion/031-M.md` on `ux031`.
+Change my mind is on by default on wildfire and evo (`cmm=1` in both profiles; evo's "D-change-my-mind = no" reversed
+by the owner's word), with no new wording (approved statements, sign words and flood's W-CM rows reused). R-adapt is
+removed in every family. Open: on wildfire the smoke picture shows the engine's own statement card for the SAME claim
+(ST-W-012) beside the Change my mind table; whether a student can be shown one claim twice is NOT established (the
+pose was a debug pose, which skips the same-claim rule). Wildfire's counterclaim arriving by itself was seen only in
+jsdom. The reused move words were approved for flood's older readers; they pass evo's reading check but the owner has
+not read them for fourth graders. The session's own run picker is still the old checkbox list. The live site
+(`deploy` `23fef4b2`) does NOT include unit M.
