@@ -35,7 +35,7 @@ describe("plan 031 W2: the Lab's questions are flood's approved CQ-F-a2 and CQ-F
   it("the member: the same row objects (no copy), a2p5 -> a2, a3p2 -> a3, no open page, flood's control words", () => {
     const q = labFace.questions!;
     expect(q.rows.map((r) => r.id)).toEqual(["CQ-F-a2", "CQ-F-a3"]);
-    for (const r of q.rows) expect(FLOOD_QUESTIONS.includes(r)).toBe(true);
+    for (const r of q.rows) expect((FLOOD_QUESTIONS as readonly unknown[]).includes(r)).toBe(true);
     expect(q.pages).toEqual({ a2p5: "a2", a3p2: "a3" });
     expect(q.pages).toBe(LAB_QUESTION_PAGES);
     expect(q.open).toEqual([]);

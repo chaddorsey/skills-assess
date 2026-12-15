@@ -1139,3 +1139,23 @@ test('WF7: wildfire\'s starter rows are 16 W-ST-W-*, all approved by "build it";
   const files = run((f) => read(f), mkdtempSync(path.join(os.tmpdir(), 'wf7-')));
   assert.ok(files.includes(WILDFIRE_STARTERS_TS_OUT));
 });
+
+// Plan 031, unit W1: wildfire's context slides and tour captions (drafts).
+import { checkWildfireContext, checkWildfireContextCommitted, renderWildfireContextMemberTs, WILDFIRE_CONTEXT_MEMBER_OUT, WILDFIRE_AUTHORED as W1_WILDFIRE } from './pedagogy-scaffold-wording.mjs';
+test('CX-W (plan 031 W1): the wildfire deck and captions pass their checks; every row a draft; the committed outputs are current', () => {
+  const d = JSON.parse(readFileSync(path.join(ROOT, W1_WILDFIRE), 'utf8'));
+  assert.deepEqual(checkWildfireContext(d), []);
+  assert.deepEqual(checkWildfireContextCommitted(), []);
+  assert.deepEqual([...d.context, ...d.framing].filter((r) => r.status !== 'draft').map((r) => r.id), []);
+  assert.equal(readFileSync(path.join(ROOT, WILDFIRE_CONTEXT_MEMBER_OUT), 'utf8'), renderWildfireContextMemberTs(d));
+  assert.deepEqual(d.contextDecks.map((x) => [x.id, x.page, x.question, x.slides.length]), [['wildfire-a2', 'a2p3', 'a2', 3]]);
+});
+test('CX-W (plan 031 W1): the check refuses a picture not in SOURCES.md, an unused row, an agent-approved row, an unknown slide row', () => {
+  const doc = () => JSON.parse(readFileSync(path.join(ROOT, W1_WILDFIRE), 'utf8'));
+  const mut = (fn, re) => { const x = doc(); fn(x); const errs = checkWildfireContext(x); assert.ok(errs.some((e) => re.test(e)), `${re}: ${errs.join(' | ')}`); };
+  mut((x) => { x.contextDecks[0].slides[0].picture.images = ['/resource-media/wildfire/nope.jpg']; }, /not on disk/);
+  mut((x) => { x.contextDecks[0].slides.pop(); }, /shown by no slide/);
+  mut((x) => { x.context[0].status = 'approved'; }, /approved with no approvedBy/);
+  mut((x) => { x.contextDecks[0].slides[0].sentences = ['W-CX-W-nope']; }, /neither a context row nor an approved row/);
+  mut((x) => { x.framingPlaces.tourCaptions.a2p4 = []; }, /placed on no tour stop/);
+});

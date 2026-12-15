@@ -92,6 +92,9 @@ export * from "./claims/claim-kinds";
 export * from "./sims/evolution-readiness-page-table";
 export * from "./statements/evolution";
 export * from "./statements/questions-evo";
+// Plan 031, unit W1: wildfire's central question (PROPOSED) and its context slides' and tour captions' words (drafts).
+export * from "./statements/questions-wildfire";
+export * from "./statements/scaffold-wording-wildfire-context";
 // Plan 023, unit EC5: Evolution Readiness's claims map and paths (generated; PROPOSED, read only with drafts=1).
 export * from "./claims/claim-map-evo";
 export * from "./claims/claim-paths-evo";

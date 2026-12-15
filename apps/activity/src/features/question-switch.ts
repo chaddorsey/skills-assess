@@ -18,26 +18,36 @@ export function loadQuestion<T>(search: string, load: () => Promise<T>): Promise
 
 // The member as this module reads it (contracts CurriculumQuestions), kept structural so the switch needs no feature.
 export interface QuestionsMemberLike {
-  readonly rows: readonly { readonly id: string; readonly activity: string; readonly text: string; readonly pages: readonly string[] }[];
+  // Plan 031, unit W1: `status` (contracts CurriculumQuestionRow): a "proposed" row is shown only with drafts=1.
+  readonly rows: readonly { readonly id: string; readonly activity: string; readonly text: string; readonly pages: readonly string[]; readonly status?: string }[];
   readonly pages: { readonly [page: string]: string };
   readonly open: readonly string[];
 }
 
 export type QuestionPlace =
   // An activity page: its activity's approved question, fixed (the student cannot edit it: the owner's Q-A2).
-  | { readonly kind: "activity"; readonly activity: string; readonly id: string; readonly text: string }
+  // Plan 031, unit W1: `draft` true when the row is proposed (shown only with drafts=1, marked); absent: approved.
+  | { readonly kind: "activity"; readonly activity: string; readonly id: string; readonly text: string; readonly draft?: true }
   // A page with no fixed question (the open page): the student writes one, or chooses one of `rows`.
   | { readonly kind: "open" }
   // Nothing is shown; `why` is the stated reason, phrased to follow "question=1 is refused: ".
   | { readonly kind: "none"; readonly why: string };
 
-export function questionPlace(member: QuestionsMemberLike | undefined, curriculumId: string | null, page: string): QuestionPlace {
+// Plan 031, unit W1 (docs/completion/031-W.md): `search`, the page's merged parameters: a PROPOSED row (wildfire's drafted
+// question) is shown only with drafts=1 (the repo's draft switch, features/scaffold-words.ts `draftsOn`), as a draft;
+// without it the page shows nothing and says why. Absent (every caller before W1 that does not pass it): "", so a
+// proposed row is never shown. An approved row is shown as before, whatever the search.
+export function questionPlace(member: QuestionsMemberLike | undefined, curriculumId: string | null, page: string, search = ""): QuestionPlace {
   if (member === undefined) return { kind: "none", why: curriculumId === null ? "the simulation names no curriculum" : `the curriculum "${curriculumId}" has no questions member` };
   if (member.open.includes(page)) return { kind: "open" };
   const activity = member.pages[page];
   if (activity === undefined) return { kind: "none", why: `page ${page} is in no activity of the curriculum "${curriculumId}"` };
   const row = member.rows.find((r) => r.activity === activity);
   if (!row) return { kind: "none", why: `activity ${activity} has no question` };
+  if (row.status === "proposed") {
+    if (new URLSearchParams(search).get("drafts") !== "1") return { kind: "none", why: `activity ${activity}'s question ${row.id} is proposed, not approved (shown only with drafts=1)` };
+    return { kind: "activity", activity, id: row.id, text: row.text, draft: true };
+  }
   return { kind: "activity", activity, id: row.id, text: row.text };
 }
 

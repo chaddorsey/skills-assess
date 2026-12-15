@@ -58,12 +58,13 @@ describe("question=1: parsing; absent without the switch", () => {
   // fix 5 puts question=1 in flood's profile; wildfire's and the Lab's still do not list it.
   // Plan 028, unit AP2 (named edit; was "in flood's defaults profile only"): and Evolution Readiness's.
   // Plan 031, unit W2 (named edit; was "in flood's and Evolution Readiness's defaults profiles only"): and the Lab's.
-  it("on only for exactly question=1, and in flood's, Evolution Readiness's and the Lab's defaults profiles only", () => {
+  // Plan 031, unit W1 (named edit; was "... and the Lab's defaults profiles only", wildfire's not containing it): and wildfire's.
+  it("on only for exactly question=1, and in flood's, Evolution Readiness's, the Lab's and wildfire's defaults profiles", () => {
     expect(QUESTION_PARAM).toBe("question");
     expect(questionOn("?question=1")).toBe(true);
     for (const s of ["", "?", "?question=0", "?question=", "?questions=1"]) expect(questionOn(s)).toBe(false);
     for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
-      if (sim === "flooding-model" || sim === "evolution-readiness" || sim === "lab") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
+      if (sim === "flooding-model" || sim === "evolution-readiness" || sim === "lab" || sim === "wildfire-model") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
       else expect(rows.map(([k]) => k), sim).not.toContain("question");
     }
   });
@@ -113,13 +114,16 @@ describe("the curriculum member (K16): page -> activity", () => {
   });
   // Plan 031, unit W2 (named edit; was "(wildfire, the Lab, Connected Bio)" with labFace and "lab" in both lists): the Lab
   // face has flood's approved questions for activities 2 and 3 by reference (curricula/geo-flood-678/lab.ts LAB_QUESTIONS).
-  it("a curriculum without the member shows nothing, with a stated reason (wildfire, Connected Bio)", () => {
-    for (const c of [wildfireCurriculum, cbioCurriculum]) expect(c.questions).toBeUndefined();
+  // Plan 031, unit W1 (named edit; was "(wildfire, Connected Bio)" with wildfireCurriculum and "wildfire-model" in both
+  // lists): wildfire has its PROPOSED CQ-W-a2 (shown only with drafts=1: features/w031-wildfire.test.ts).
+  it("a curriculum without the member shows nothing, with a stated reason (Connected Bio)", () => {
+    for (const c of [cbioCurriculum]) expect(c.questions).toBeUndefined();
+    expect(wildfireCurriculum.questions!.rows.map((r) => [r.id, r.status])).toEqual([["CQ-W-a2", "proposed"]]);
     expect(labFace.questions!.rows.every((r) => floodCurriculum.questions!.rows.includes(r))).toBe(true);
     expect(questionPlace(undefined, "wildfire-830", "a2p5")).toEqual({ kind: "none", why: 'the curriculum "wildfire-830" has no questions member' });
     expect(questionPlace(undefined, null, "a2p5")).toMatchObject({ kind: "none" });
     expect(placeOf(floodCurriculum, "a9p1")).toMatchObject({ kind: "none", why: 'page a9p1 is in no activity of the curriculum "geo-flood-678"' });
-    for (const key of ["wildfire-model", "connected-bio-spaces"]) expect(SIMS[key]!.curriculum?.questions).toBeUndefined();
+    for (const key of ["connected-bio-spaces"]) expect(SIMS[key]!.curriculum?.questions).toBeUndefined();
     expect(SIMS["flooding-model"]!.curriculum?.questions).toBe(floodCurriculum.questions);
   });
 });
@@ -158,14 +162,16 @@ describe("the display on activity pages", () => {
     mount("a5p4", "?question=1");
     expect(q("cq-text")!.textContent).toBe(APPROVED.a5);
   });
+  // Plan 031, unit W1 (named edit; was wildfire's curriculum, refused with 'the curriculum "wildfire-830" has no questions
+  // member'): wildfire now has a (proposed) question, so Connected Bio's curriculum is the one without the member.
   it("a curriculum without the member mounts nothing and reserves nothing", () => {
     const debug: Record<string, unknown> = {};
-    const { view } = mount("a2p5", "?question=1", wildfireCurriculum as never, debug);
+    const { view } = mount("a2p5", "?question=1", cbioCurriculum as never, debug);
     expect(view).toBeNull();
     expect(q("central-question")).toBeNull();
     expect(root.dataset.question).toBeUndefined();
     expect(document.getElementById(QUESTION_STYLE_ID)).toBeNull();
-    expect(debug.questionRefused).toBe('question=1 is refused: the curriculum "wildfire-830" has no questions member');
+    expect(debug.questionRefused).toBe(`question=1 is refused: the curriculum "${cbioCurriculum.id}" has no questions member`);
     expect(sets()).toHaveLength(0);
   });
 });

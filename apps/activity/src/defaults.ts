@@ -193,6 +193,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // play on entering the page, after the opening. The owner thereby lifts, for wildfire, plan 024 AP4's FR-tour ruling
     // that tour=1 was flood's only ("it stays out of wildfire's and the Lab's", above). Appended last; tour=0 turns it off.
     ["tour", "1"],
+    // Plan 031, unit W1 (the owner, 2026-12-14, verbatim: "Add questions and slides to wildfire and use for pills."): the
+    // central question band (features/question.ts; CQ-W-a2, curricula/wildfire-830) with posted claims as pills under it,
+    // and the Activity 2 context deck on a2p3 (features/context.ts). Both are PROPOSED wording: with these switches on
+    // and no drafts=1 nothing of either shows (the question place is "none"; no slide may be shown), so by default the page
+    // is as before until the owner approves the words. Appended last; question=0 / context=0 turn them off.
+    ["question", "1"],
+    ["context", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each

@@ -1201,7 +1201,7 @@ function mountFloodSituations(
     // Plan 021, OX4 (OX-D6 (c)): on the open page's view, a map switch continues the host's visit (the cap counts per
     // question in force within it); (OX-D2 (b)) with question=1 and the band on the page, the wordless point at it.
     ...(openView !== null ? { continuesVisit: (e: EvidenceEntry) => floodOpenMapSwitch(raw.entries(), e), companionSpans: true } : {}),
-    ...(openView !== null && questionOn(search) && questionPlace(curriculumFor(ctx.sim)?.questions, curriculumFor(ctx.sim)?.id ?? null, openView.host).kind !== "none"
+    ...(openView !== null && questionOn(search) && questionPlace(curriculumFor(ctx.sim)?.questions, curriculumFor(ctx.sim)?.id ?? null, openView.host, search).kind !== "none"
       ? { questionPoint: createQuestionPoint(document, (request) => actions.dispatcher.dispatch(request as never)) }
       : {}),
      // Plan 030, U8: the intro sequence, only with intro=1 (mountIntroPresenter).

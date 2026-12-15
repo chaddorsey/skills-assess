@@ -30,6 +30,8 @@ import { mountClaimWords, titlesOf } from "./claim-words";
 import { FLOOD_WORDS } from "./flood-words";
 import { runChoices } from "./thinking";
 import { starterOffer, type WordsBox } from "./words-box";
+// Plan 031, unit W1: the central question, as flood's mount reads it.
+import { questionOn, questionPlace } from "./question-switch";
 // Plan 030 WA: "Test this" on wildfire's statement card, only with intro on.
 import { introOn } from "../evidence/intro-sequence";
 import { mountClaimTest, type ClaimTest } from "./claim-test";
@@ -94,10 +96,33 @@ export function mountWildfireClaims(
     vocabulary,
     attach: { titles: titlesOf(ctx.sim) },
     activityOf: wildfireActivityOf(ctx.sim),
-    question: false,
+    // Plan 031, unit W1 (the owner, 2026-12-14: "Add questions and slides to wildfire and use for pills."; was
+    // `question: false`, CL1's no-question mode): with question=1 on a page that shows the curriculum's question (CQ-W-a2,
+    // PROPOSED, so today only with drafts=1), the cards attach to it and "Post My Claim" posts the claim as a pill under
+    // it, exactly as flood's (features/flood-words.ts); otherwise the no-question mode, as before.
+    ...wildfireQuestionOptions(ctx.sim, page, search),
     ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
   });
   return mounted;
+}
+
+// Plan 031, unit W1: the question options of the claim cards on wildfire, as flood's mount gives them
+// (features/flood-words.ts): `question` (question=1 and the page shows the curriculum's question, a proposed one only
+// with drafts=1), the words a question-set entry stands for, and the page's activity question for My Questions.
+export function wildfireQuestionOptions(sim: Pick<FeatureContext["sim"], "key">, page: string, search: string) {
+  const curriculum = curriculumFor(sim);
+  const member = curriculum?.questions;
+  const id = curriculum?.id ?? null;
+  const on = questionOn(search) && questionPlace(member, id, page, search).kind !== "none";
+  if (!on) return { question: false } as const;
+  return {
+    question: true,
+    questionText: (q: { readonly source: string; readonly text: string | null; readonly activity: string | null }) => (q.source === "written" ? q.text : (member?.rows.find((r) => r.activity === q.activity)?.text ?? null)),
+    activityQuestion: (p: string) => {
+      const place = questionPlace(member, id, p, search);
+      return place.kind === "activity" ? { key: `activity:${place.activity}`, text: place.text } : null;
+    },
+  } as const;
 }
 
 // Plan 030 WA (docs/completion/030-WA.md; the owner's round-10 answer R10-wf-arc = here, and C-adapt = test-this:

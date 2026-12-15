@@ -273,13 +273,17 @@ describe("K17 context: the decks as they may be shown", () => {
   });
   // Plan 028, unit AP (named edit): the questions ARE approved now (the curriculum itself), and the rule is kept: the
   // same curriculum with its rows set back to proposed does not end on the question.
-  it("QK: with its question approved, deck er-a1 on a1p3 ends on that question; while proposed it does not (the rule is kept)", () => {
+  it("QK: with its question approved, deck er-a1 on a1p3 ends on that question; while proposed only with drafts=1, as a draft", () => {
     const member = erCurriculum.context!;
     const deck = member.decks.find((d) => d.id === "er-a1")!;
     expect(deck.page).toBe("a1p3");
     const asProposed = { ...erCurriculum, questions: { ...erCurriculum.questions!, rows: erCurriculum.questions!.rows.map((r) => ({ ...r, status: "proposed" })) } } as unknown as typeof erCurriculum;
+    // Plan 031, unit W1 (named edit; was: with DRAFTS the proposed question was left out, `.kind` "slide"): a proposed
+    // question card shows only with drafts=1, as a draft (features/context.ts), and not without it.
     const proposed = resolveDeck(deck, member, asProposed, DRAFTS, false, "a1p3");
-    expect(proposed.at(-1)!.kind).toBe("slide");
+    expect(proposed.at(-1)).toMatchObject({ kind: "question" });
+    expect(proposed.at(-1)!.sentences[0]).toEqual({ text: "What do plants need to live?", draft: true });
+    expect(resolveDeck(deck, member, asProposed, "", false, "a1p3").at(-1)!.kind).toBe("slide");
     const approved = erCurriculum;
     expect(approved.questions!.rows.every((r) => r.status === "approved")).toBe(true);
     const slides = resolveDeck(deck, member, approved, DRAFTS, false, "a1p3");
