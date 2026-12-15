@@ -122,10 +122,16 @@ export function cmmMoveProblem(snapshot: CmmSnapshot, move: unknown): string | n
 }
 
 // Whether a run shows evidence against `claim` (see the header): a moment for the claim or for its counterpart.
-export function cmmRunShows(claim: string, reading: Pick<CmmRunReading, "moments">): boolean {
-  const cp = floodCounterpart(claim);
-  return reading.moments.includes(claim) || (cp !== null && reading.moments.includes(cp));
+// Plan 031 unit M (M1): `counterparts`, the family's counterparts of a counterclaim (engine/external/counterclaims.ts on
+// wildfire and Evolution Readiness, where a run's `moments` are the statements its family reader says it showed); default
+// flood's single counterpart, exactly as before.
+export function cmmRunShows(claim: string, reading: Pick<CmmRunReading, "moments">, counterparts: (id: string) => readonly string[] = floodCounterparts): boolean {
+  return reading.moments.includes(claim) || counterparts(claim).some((cp) => reading.moments.includes(cp));
 }
+const floodCounterparts = (id: string): readonly string[] => {
+  const cp = floodCounterpart(id);
+  return cp === null ? [] : [cp];
+};
 
 // CM2: a responder that gives bare moves only, never words of its own (the rules; a recording without text). It is a
 // CmmResponder.
@@ -135,28 +141,34 @@ export interface CmmMoveResponder {
 }
 
 // The rule responder (CM-D7). CM2: typed to give a bare move only, never words of its own.
+// Plan 031 unit M (M1): the same rules over a family's counterparts (`cmmRuleResponderFor`); CMM_RULE_RESPONDER is
+// flood's, exactly as before.
+export function cmmRuleResponderFor(counterparts: (id: string) => readonly string[] = floodCounterparts): CmmMoveResponder {
+  return { id: "rules", respond: (s) => ruleMove(s, counterparts) };
+}
 export const CMM_RULE_RESPONDER: CmmMoveResponder = {
   id: "rules",
-  respond(s: CmmSnapshot): CmmMove | null {
-    if (ended(s)) return null;
-    const last = s.turns.at(-1);
-    if (last === undefined) return "ask-for-run";
-    const student = s.turns.filter((t) => t.who === "student");
-    const evidence = student.some((t) => t.runs.some((r) => cmmRunShows(s.claim, r)));
-    const reason = student.some((t) => t.text !== null && t.text.trim() !== "");
-    const reconsidered = s.turns.some((t) => t.who === "sibling" && t.move === "reconsider");
-    if (last.who === "sibling") {
-      if (last.move === "not-yet") return "ask-for-run";
-      if (last.move === "reconsider" && evidence && reason) return "concede";
-      return null;
-    }
-    if (evidence) {
-      if (!reconsidered) return "reconsider";
-      return reason ? "concede" : "ask-which";
-    }
-    return last.runs.length > 0 ? "not-yet" : "ask-for-run";
-  },
+  respond: (s: CmmSnapshot): CmmMove | null => ruleMove(s, floodCounterparts),
 };
+function ruleMove(s: CmmSnapshot, counterparts: (id: string) => readonly string[]): CmmMove | null {
+  if (ended(s)) return null;
+  const last = s.turns.at(-1);
+  if (last === undefined) return "ask-for-run";
+  const student = s.turns.filter((t) => t.who === "student");
+  const evidence = student.some((t) => t.runs.some((r) => cmmRunShows(s.claim, r, counterparts)));
+  const reason = student.some((t) => t.text !== null && t.text.trim() !== "");
+  const reconsidered = s.turns.some((t) => t.who === "sibling" && t.move === "reconsider");
+  if (last.who === "sibling") {
+    if (last.move === "not-yet") return "ask-for-run";
+    if (last.move === "reconsider" && evidence && reason) return "concede";
+    return null;
+  }
+  if (evidence) {
+    if (!reconsidered) return "reconsider";
+    return reason ? "concede" : "ask-which";
+  }
+  return last.runs.length > 0 ? "not-yet" : "ask-for-run";
+}
 
 // A recorded stand-in (plan 017's pattern: every model call in tests is a recording): answers each snapshot with the
 // move recorded for exactly that snapshot (compared as JSON), and throws on a snapshot it has no recording for, so a

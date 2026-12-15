@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan 028 SI: + scaffoldWording
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type IntroTriadRow, type PageSwitch, type SimAdapter, type SimRunLifecycle, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type IntroTriadRow, type PageSwitch, type SimAdapter, type SimRunLifecycle, type Target, type TriadRow } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
@@ -63,7 +63,7 @@ import { fadeOn } from "../engine/external/flood-fade";
 import { floodOpenMapSwitch } from "../engine/external/open-hazbot";
 import { questionOn, questionPlace } from "./question-switch";
 import { createQuestionPoint } from "./question-point";
-import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
+import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, floodScaffoldDecisions, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
@@ -79,6 +79,9 @@ import { impliedSwitchOn } from "./situations-implies";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
 import { curriculumFor, introScopeListOf, resolveSim } from "../curricula/index";
+import { counterclaimPortOf } from "../sims/counterclaim-ports";
+import { counterclaimsOf, createCounterclaimRaiser, type CounterclaimRaiser } from "../engine/external/counterclaims";
+import { createEngineCounterclaimSource, type EngineCounterclaimSource } from "../engine/external/engine-counterclaims";
 import { ENGINE_POSES, engineFreeFacts } from "../curricula/parts";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
@@ -415,7 +418,56 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   intro = mountEngineIntro(ctx, actions, statements, e, pageSearch(), () => paused.open() || busy?.() === true);
   // Plan 030 WA: the arc's two points, only with intro on and what they need (mountEngineArc states its refusals).
   arc = mountEngineArc(ctx, actions, e, pageSearch(), () => paused.open() || busy?.() === true, () => intro?.source.holding() === true);
+  // Plan 031 unit M (M1): what "Change my mind" on this page reads of the engine (mountEngineCounterclaims, called by
+  // main.ts once the session is mounted): the engine, the page's busy, and the other points held.
+  ENGINE_COUNTERCLAIM_PORTS.set(ctx.debug, { engine: e, pageBusy: () => paused.open() || busy?.() === true, otherHolding: () => intro?.source.holding() === true || arc?.holding() === true });
   return engine;
+}
+
+// ---- Plan 031 unit M (M1): "Change my mind" on a page whose causal engine chooses the moves (wildfire) ----
+//
+// docs/completion/031-M.md; the owner, 2026-12-15, verbatim: "1) Yes -- build for wildfire and evo, but not for Lab".
+// Wildfire's profile has no situations scheduler, so the counterclaims are scheduled on the engine's page by
+// engine/external/engine-counterclaims.ts (flood's counterclaim limits restated over the record), raised by the
+// family-neutral raiser (engine/external/counterclaims.ts, counterclaimRaiserFor) and posed by the page's session
+// (features/change-my-mind.ts). It needs: the engine mounted here (mountEngine), the session (cmm=1, not refused), a
+// counterclaim port and the simulation's run lifecycle. Otherwise null, and nothing of it exists. Debug:
+// __hazbot.counterclaims = { decisions(), pending() }.
+const ENGINE_COUNTERCLAIM_PORTS = new WeakMap<object, { readonly engine: Pick<Engine, "ladder" | "status" | "evaluate">; readonly pageBusy: () => boolean; readonly otherHolding: () => boolean }>();
+export function mountEngineCounterclaims(ctx: Pick<FeatureContext, "sim" | "debug">, actions: Pick<Actions, "record">, prove: FloodProvePresenter | null): EngineCounterclaimSource | null {
+  const ports = ENGINE_COUNTERCLAIM_PORTS.get(ctx.debug);
+  const lifecycle = resolveSim(ctx.sim)?.runLifecycle;
+  if (ports === undefined || prove === null || lifecycle === undefined) return null;
+  const raiser = counterclaimRaiserFor(ctx.sim, prove);
+  if (raiser === null) return null;
+  const situations = curriculumFor(ctx.sim)?.situations as { readonly defaults?: FloodScaffoldDecisions } | undefined;
+  const quietMs = floodScaffoldDecisions(situations?.defaults ?? {}).d4.quietMs;
+  const runOpen = (entries: readonly EvidenceEntry[]): boolean => {
+    const t = lifecycle.create();
+    for (const e of entries) if (e.kind === "student-event" && (e as { frame?: unknown }).frame === undefined) t.observe(e.name, e.data, e.seq);
+    return t.openSeq !== null;
+  };
+  const source = createEngineCounterclaimSource({
+    raiser,
+    record: actions.record,
+    lifecycle,
+    engineIdle: engineIdleOf(ports.engine, ports.pageBusy, INTRO_ENGINE_SETTLE_MS),
+    otherHolding: ports.otherHolding,
+    runOpen,
+    present: (claim, key) => {
+      const ok = prove.present(claim, key);
+      if (ok) window.setTimeout(() => ports.engine.evaluate(), 0);
+      return ok;
+    },
+    quietMs,
+    now: Date.now,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+  });
+  ctx.debug.counterclaims = { decisions: () => source.decisions(), pending: () => source.pending() };
+  return source;
 }
 
 // ---- Plan 030 WP: the intro sequence on a page whose causal engine chooses the moves (wildfire) ----
@@ -921,7 +973,7 @@ export function mountSituations(
       console.warn(reason);
       return null;
     }
-    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page, pageBusy);
+    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page, pageBusy, prove);
   }
   if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView, prove, pageBusy);
   if (!claimsOn(search)) return null;
@@ -1025,6 +1077,9 @@ function mountRowsSituations(
   page: string = "",
   // Plan 031 iteration 2, I2-T2: the page's busy (mountSituations).
   pageBusy?: () => boolean,
+  // Plan 031 unit M (M1): the page's "Change my mind" session (features/change-my-mind.ts, cmm=1). Absent or null: no
+  // counterclaim is raised, as before.
+  prove: FloodProvePresenter | null = null,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -1058,9 +1113,14 @@ function mountRowsSituations(
   const arcReader = port?.arcReader;
   const arcP = reader.introCloses !== undefined && arcReader !== undefined ? mountArcPresenter(ctx, actions, search, null) : null;
   const rowsArc = arcP !== null && arcReader !== undefined ? { situations: { ...arcP.situations, reader: arcReader }, present: (row: "R-author", key: string, anchor: string) => arcP.present(row, key, anchor) } : null;
+  // Plan 031 unit M (M1): "Change my mind" on this path (Evolution Readiness), with the session mounted and the family's
+  // counterclaim port: the family-neutral raiser at the reader's run closes, carried out by the session.
+  const counterRaiser = reader.introCloses !== undefined ? counterclaimRaiserFor(ctx.sim, prove) : null;
+  const rowsCounter = counterRaiser !== null && prove !== null ? { raiser: counterRaiser, present: (claim: string, key: string) => prove.present(claim, key) } : null;
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),
     ...(rowsArc !== null ? { arc: rowsArc } : {}),
+    ...(rowsCounter !== null ? { counterclaims: rowsCounter } : {}),
     // Plan 031 iteration 2, I2-T2: nothing is delivered while the page is busy (a tour plays).
     ...(pageBusy ? { busy: pageBusy } : {}),
     record: actions.record,
@@ -1314,6 +1374,20 @@ function mountArcPresenter(
 
 export const mountFloodChooser = mountSituations;
 
+// Plan 031 unit M (M1; docs/completion/031-M.md): the family-neutral counterclaim raiser (engine/external/counterclaims.ts)
+// for a simulation with a counterclaim port (sims/counterclaim-ports.ts: wildfire, Evolution Readiness) and the page's
+// "Change my mind" session, over the curriculum's statements, claims map and triads. Null otherwise (no session, flood,
+// the Lab, a curriculum without those members).
+export function counterclaimRaiserFor(sim: FeatureContext["sim"], prove: FloodProvePresenter | null): CounterclaimRaiser | null {
+  if (prove === null) return null;
+  const port = counterclaimPortOf(resolveSim(sim));
+  const c = curriculumFor(sim);
+  const map = c?.claims?.map as ClaimMap | undefined;
+  if (port === null || c?.statements === undefined || map === undefined) return null;
+  const counterclaims = counterclaimsOf({ table: c.statements.table, map, ...(c.triads !== undefined ? { triads: c.triads as readonly TriadRow[] } : {}), reads: (id, page) => port.reads(id, page) });
+  return createCounterclaimRaiser({ counterclaims, reader: port.reader, poseable: (page, claim) => prove.poseable(page, claim) });
+}
+
 // ---- Plan 031 iteration 3, unit F: the first-time flow's options for the intro presenter (features/first-flow.ts) ----
 // The F4 reader is the intro port's over the curriculum's eligible rows (it reads every statement the port reads, and
 // the rows' intro-only statements); a statement's truth is its intro row's (`truths`), else the curriculum claim map's
@@ -1343,10 +1417,13 @@ export const introFlowPending = (debug: object): boolean => INTRO_FLOW_PENDING.g
 // Plan 020, unit PW1: what the "Prove me wrong" card (features/prove.ts) reads of the flood external, through this file,
 // the one feature that mounts it (actions/import-graph.test.ts): the counterable claims of a page, and a card posing's
 // intent and rung.
-export { floodCounterable } from "../engine/external/flood-situations";
+export { floodCounterable, floodCounterpart } from "../engine/external/flood-situations";
 export { FLOOD_POSING_RUNG, floodPosingIntent } from "../engine/external/flood";
 export type { FloodProvePresenter };
 // Plan 024, unit CM1: what the "Change my mind" session (features/change-my-mind.ts) reads of the flood external, through
 // this file: the port and its rule responder, the proposal check, the recorded stand-in, and the runs' readings.
-export { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmReplyParts, cmmRunReadings, cmmRunShows, recordedCmmResponder } from "../engine/external/cmm-responder";
+export { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmReplyParts, cmmRuleResponderFor, cmmRunReadings, cmmRunShows, recordedCmmResponder } from "../engine/external/cmm-responder";
+// Plan 031 unit M (M1): the family-neutral counterclaims (engine/external/counterclaims.ts), for "Change my mind" on
+// wildfire and Evolution Readiness.
+export { counterclaimsOf, createCounterclaimRaiser } from "../engine/external/counterclaims";
 export type { CmmMoveResponder, CmmReply, CmmResponder, CmmRunReading, CmmSnapshot, CmmSnapshotTurn } from "../engine/external/cmm-responder";

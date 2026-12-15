@@ -100,11 +100,13 @@ const word = (id: string): string => CHANGE_MY_MIND_WORDS.find((r) => r.id === i
 describe("the switch", () => {
   // Plan 024, round 4, CM-Q2 (unit AP4, named edit; was "in no defaults profile (CM2 swaps it in)" and "cmm" in no
   // profile): the swap is made: cmm=1 is in flood's profile in prove's place, and in no other.
-  it("cmm=1 only; in flood's defaults profile alone, in place of prove=1 (plan 024 AP4); cmm=1 wins over prove=1; prove=1 alone is the PW1 card", () => {
+  // Plan 031 unit M (M1, named edit; the owner, 2026-12-15: "build for wildfire and evo, but not for Lab"): cmm=1 is in
+  // flood's, wildfire's and Evolution Readiness's profiles, not the Lab's. Was: flood's alone.
+  it("cmm=1 only; in flood's (in place of prove=1, plan 024 AP4), wildfire's and evo's defaults profiles, not the Lab's; cmm=1 wins over prove=1; prove=1 alone is the PW1 card", () => {
     expect(CMM_PARAM).toBe("cmm");
     expect(cmmOn("?cmm=1")).toBe(true);
     for (const s of ["", "?cmm=0", "?cmm=true", "?Cmm=1"]) expect(cmmOn(s), s).toBe(false);
-    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k).includes("cmm"), sim).toBe(sim === "flooding-model");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k).includes("cmm"), sim).toBe(sim !== "lab");
     expect(DEFAULTS_PROFILE["flooding-model"]!.map(([k]) => k)).not.toContain("prove");
     expect(counterclaimFrame("?prove=1&cmm=1")).toBe("cmm");
     expect(counterclaimFrame("?cmm=1")).toBe("cmm");
@@ -133,7 +135,9 @@ describe("the switch", () => {
 
   // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was "without drafts=1" with the generated table): every W-CM row is
   // approved, so drafts=1 is no longer needed; the words refusal is now shown with a row returned to draft (cmmWords).
-  it("refused, with a stated reason in cmmRefused: with a W-CM row not approved and no drafts=1, without a family, without statements=1, and off flood", () => {
+  // Plan 031 unit M (M1, named edit; was "and off flood", wildfire refused): wildfire and evo have a counterclaim port
+  // now; the Lab (no port, by the owner's word) is the page refused for its simulation.
+  it("refused, with a stated reason in cmmRefused: with a W-CM row not approved and no drafts=1, without a family, without statements=1, and on the Lab", () => {
     const r = twoSavedRuns().r.record;
     const go = (search: string, o: Partial<Parameters<typeof mountChangeMyMind>[4]> = {}, sim: unknown = FLOOD) => {
       const d: Record<string, unknown> = {};
@@ -146,7 +150,7 @@ describe("the switch", () => {
     expect(cmmWords("?statements=1&family=1&cmm=1", oneDraft)).toEqual({ refused: "cmm=1 is refused: the Change my mind words (W-CM-send) are proposed, not approved (shown only with drafts=1)" });
     expect(go(ON, { family: undefined })).toBe("cmm=1 is refused: it needs a family on the page (family=)");
     expect(go("?family=1&cmm=1&drafts=1")).toBe("cmm=1 is refused: it needs statements=1 as well (the session's posing rules are the statement card's)");
-    expect(go(ON, {}, SIMS["wildfire-model"])).toMatch(/^cmm=1 is refused: a Change my mind session reads flood's statements/);
+    expect(go(ON, {}, SIMS["lab"])).toMatch(/^cmm=1 is refused: the simulation "lab" has no counterclaim port/);
     expect(app.children).toHaveLength(0);
     expect(document.getElementById("hazbot-cmm-style")).toBeNull();
   });

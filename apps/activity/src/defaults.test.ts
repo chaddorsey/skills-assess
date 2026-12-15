@@ -103,7 +103,8 @@ describe("mergeDefaults: precedence", () => {
     // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending "&intro=1".
     // Plan 031, unit W3 (named edit; the owner, "Turn on wildfire tour by default."): tour=1 appended last. Was ending "&next=1".
     // Plan 031, unit W1 (named edit): question=1 and context=1 appended after tour=1. Was ending "&tour=1".
-    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&notebook=1&storyboard=1&pictures=1&cards=1&intro=1&next=1&tour=1&question=1&context=1");
+    // Plan 031 unit M (M1, named edit): cmm=1 appended last. Was ending "&context=1".
+    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&notebook=1&storyboard=1&pictures=1&cards=1&intro=1&next=1&tour=1&question=1&context=1&cmm=1");
   });
   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
     // Plan 020, unit PA2 (named edit; was with facts: "1", tiers: "1" after statements, and no question): facts and
@@ -155,6 +156,9 @@ describe("mergeDefaults: precedence", () => {
       // Plan 031, unit W1 (named edit; the owner, "Add questions and slides to wildfire and use for pills."): question=1 and
       // context=1 appended. Was ending at "tour".
       question: "1", context: "1",
+      // Plan 031 unit M (M1, named edit; the owner, 2026-12-15: "build for wildfire and evo, but not for Lab"): cmm=1
+      // appended. Was ending at "context".
+      cmm: "1",
     });
     // Off: signs=1, model=, script=, opening= (and everything else not listed). Plan 020, unit PA2: and facts, tiers
     // (implied by situations=1) and certainty (retired), in no profile.
@@ -274,8 +278,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending at "intro" / slice(-10) ending "intro=1".
     // Plan 031, unit W3 (named edit): tour=1 appended last. Was ending at "next" / slice(-11) ending "next=1".
     // Plan 031, unit W1 (named edit): question=1 and context=1 appended after tour=1. Was ending at "tour" / slice(-12) ending "tour=1".
-    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "notebook", "storyboard", "pictures", "cards", "intro", "next", "tour", "question", "context"]);
-    expect(all("wildfire-model").slice(-14)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1", "intro=1", "next=1", "tour=1", "question=1", "context=1"]);
+    // Plan 031 unit M (M1, named edit): cmm=1 appended. Was ending at "context" / slice(-14) ending "context=1".
+    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "notebook", "storyboard", "pictures", "cards", "intro", "next", "tour", "question", "context", "cmm"]);
+    expect(all("wildfire-model").slice(-15)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1", "intro=1", "next=1", "tour=1", "question=1", "context=1", "cmm=1"]);
     for (const k of ["open-statements", "nextpage", "situations", "open"]) expect(keys("wildfire-model")).not.toContain(k);
   });
   it("the Lab (OL10): family=1 and the switches whose capability row is on-capable for the Lab, each in flood's profile", () => {
@@ -323,7 +328,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       // Plan 031, unit W2 (named edit; was the Lab with "question" in its list): the Lab's profile holds question=1.
       // Plan 031, unit W1 (named edit; was wildfire with "question", "context" in its list): wildfire's profile holds both.
       // Plan 031, unit K (K1; named edit; was the Lab with "tour" in its list): the Lab's profile holds tour=1.
-      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : sim === "wildfire-model" ? ["companion", "cmm", "fade"] : ["context", "companion", "cmm", "fade"];
+      // Plan 031 unit M (M1; named edit; was evo and wildfire with "cmm" in their lists): both profiles hold cmm=1 (the
+      // owner: "build for wildfire and evo, but not for Lab"); the Lab's list keeps "cmm".
+      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "fade"] : sim === "wildfire-model" ? ["companion", "fade"] : ["context", "companion", "cmm", "fade"];
       // Plan 030 BR (named edit; was `...(sim === "lab" ? ["notebook"] : [])` at the end): the owner put notebook=1 in the
       // Lab's profile, so "notebook" is checked for no profile here.
       for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike]) {
@@ -471,7 +478,8 @@ describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile
     // Plan 031, unit W3 (named edit; was "tour" in this list for wildfire too): wildfire's profile holds tour=1 (the owner,
     // "Turn on wildfire tour by default."); the Lab's does not.
     // Plan 031, unit K (K1; named edit; was "tour" checked for the Lab): the Lab's profile holds tour=1 (the owner's "1) Yes").
-    for (const sim of ["wildfire-model", "lab"]) for (const k of ["prove", "companion", "cmm"]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
+    // Plan 031 unit M (M1, named edit; was "cmm" checked for wildfire too): wildfire's profile holds cmm=1; the Lab's does not.
+    for (const sim of ["wildfire-model", "lab"]) for (const k of ["prove", "companion", ...(sim === "lab" ? ["cmm"] : [])]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
     expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).toContain("tour");
     expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([x]) => x)).toContain("tour");
     expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).toContain("notebook");

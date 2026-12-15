@@ -29,6 +29,7 @@ import { createFloodScheduler, introCardWaits, type FloodDecision } from "./floo
 import { isArcRow, isFloodStudentAct, isIntroRow, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
 import { createIntroRaiser, type IntroClose, type IntroRowsOptions } from "./intro-situations";
 import { createArcRaiser, type ArcRowsOptions } from "./arc-situations";
+import type { CounterclaimRaiser } from "./counterclaims";
 import type { FloodTriggerFired } from "./flood-triggers";
 import { recordable } from "./propose";
 import { BUSY_RETRY_MS } from "./flood-situations-source";
@@ -83,6 +84,18 @@ export interface RowsArc {
   present(row: "R-author", decisionKey: string, anchor: string): boolean;
 }
 
+// Plan 031 unit M (M1; the owner, 2026-12-15: "build for wildfire and evo, but not for Lab"; docs/completion/031-M.md):
+// "Change my mind" on the rows path (Evolution Readiness). `raiser`: the family-neutral counterclaim raiser
+// (./counterclaims.ts, at the family's run closes, as the arc reads them); `present`: the page's session
+// (features/change-my-mind.ts `present`). Its candidates are the row R-prove, so the COMMON scheduler applies flood's
+// counterclaim limits unchanged (flood-scheduler.ts: maxProves 1 per visit, never during a run, after the quiet
+// interval and the visit's last card, dropped by a card naming it or an answer first, priority 8). As on flood
+// (flood-situations.ts INTRO_LIVE_HOLDS), none is raised while the intro sequence is live on its page.
+export interface RowsCounterclaims {
+  readonly raiser: CounterclaimRaiser;
+  present(claim: string, decisionKey: string): boolean;
+}
+
 export interface RowsCardPoser {
   whyNot(id: string): string | null;
   pose(id: string, supportSeq: number): { readonly statementId: string; readonly posedSeq: number } | null;
@@ -107,6 +120,8 @@ export interface RowsSituationsOptions {
   readonly intro?: RowsIntro;
   // Plan 030 EA: the arc (intro on). Absent, or a reader with no run closes: exactly as before.
   readonly arc?: RowsArc;
+  // Plan 031 M1: "Change my mind" (cmm=1). Absent, or a reader with no run closes: exactly as before.
+  readonly counterclaims?: RowsCounterclaims;
   // Plan 031 iteration 2, I2-T2 (docs/completion/031-T.md): whether the page is busy now (a page tour waits or plays, the
   // opening or a re-opened deck is up: main.ts `busyOf`). While it is, nothing due is delivered: the delivery waits,
   // checked again every BUSY_RETRY_MS, so no situation (as on flood's path, flood-situations-source.ts) acts during a tour. Absent: never busy, as before.
@@ -145,6 +160,8 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
   let introPage: string | null = null;
   // Plan 030 EA: the arc raiser and its own watcher of the family's run closes, only with the arc option.
   const arc = opts.arc !== undefined && reader.introCloses !== undefined ? { o: opts.arc, raiser: createArcRaiser(opts.arc.situations), closes: reader.introCloses() } : null;
+  // Plan 031 M1: the counterclaim raiser and its own watcher of the family's run closes, only with the option.
+  const counter = opts.counterclaims !== undefined && reader.introCloses !== undefined ? { o: opts.counterclaims, closes: reader.introCloses() } : null;
   // The intro's wait (plan 030 EP). (Plan 031 M2: the arc's wait for an R-adapt point, plan 030 EA, is removed.)
   const waitsFor = intro !== null ? introCardWaits(intro.o.situations, () => seenAll, intro.o.holds) : null;
   const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(waitsFor !== null ? { waitsFor } : {}) });
@@ -185,6 +202,11 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
     if (isArcRow(c.row)) {
       const ok = arc !== null && c.points[0] !== undefined && arc.o.present("R-author", decisionKey, c.points[0]);
       return ok ? { ok: true, form: "actions", supportSeq: null } : { ok: false, code: "arc-refused", reason: "arc-refused: the arc presenter could not show it now (its control is not shown)" };
+    }
+    // Plan 031 M1: a counterclaim is the page's "Change my mind" session's to carry (as on flood: flood-situations-source.ts).
+    if (c.row === "R-prove") {
+      const ok = counter !== null && c.claim !== null && counter.o.present(c.claim, decisionKey);
+      return ok ? { ok: true, form: "card", supportSeq: null } : { ok: false, code: "prove-refused", reason: "prove-refused: the Change my mind session could not pose it now" };
     }
     const entries = record.entries();
     const plan = reader.plan(c);
@@ -259,6 +281,10 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
       candidates = [...candidates.filter((c) => !(intro.o.holds.has(c.row as string) && intro.raiser.live(c.page))), ...raised];
     }
     if (arc !== null) candidates = [...candidates, ...arc.raiser.observe(e, arc.closes.observe(e))];
+    if (counter !== null) {
+      const raised = counter.o.raiser.observe(e, counter.closes.observe(e));
+      candidates = [...candidates, ...(intro !== null ? raised.filter((c) => !intro.raiser.live(c.page)) : raised)];
+    }
     const { decisions, reoffer } = scheduler.observe(e, fired, [], candidates);
     for (const d of decisions) log.push(logged(d));
     // Held cards (D8 heldToNextEntry) come back at the page's next entry, raised again at that entry.

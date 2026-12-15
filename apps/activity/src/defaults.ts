@@ -200,6 +200,11 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // is as before until the owner approves the words. Appended last; question=0 / context=0 turn them off.
     ["question", "1"],
     ["context", "1"],
+    // Plan 031 unit M (M1; the owner, 2026-12-15, verbatim: "1) Yes -- build for wildfire and evo, but not for Lab";
+    // docs/completion/031-M.md): "Change my mind" (features/change-my-mind.ts) on wildfire, its counterclaims scheduled on
+    // the engine's page (features/engine.ts mountEngineCounterclaims). Every word it shows is already approved (an
+    // approved statement in its approved sign words; the W-CM rows; PROVE_REUSED_WORDS). Appended last; cmm=0 turns it off.
+    ["cmm", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
@@ -207,7 +212,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   // and that an Evolution Readiness spec already exercises. Left out, each for a stated reason (028-AP2.md):
   // ask=1, revisit=1, open-statements=1 (no evo spec has run them); flood-ladder=1, fade=1, companion= (flood's tables
   // only; evo has no ladder, fade or companion); open=1 (flood's open page behind a switch; evo's open page a10p9 is a
-  // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
+  // curriculum page); cmm=1 (the owner's D-change-my-mind = no; REVERSED by plan 031 unit M, below); storyboard=1 (C-storyboard: after evo is out of draft,
   // a later unit); drafts=1 (in no profile); (intro=1 was listed here as "never in a profile" until plan 030 EA put it last
   // in this profile, below); opening= (no simulation's profile
   // names it; since plan 028 unit OG the opening shows by default anyway, from the curriculum's `opening` member: see
@@ -227,6 +232,12 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["question", "1"],
     ["context", "1"],
     ["notebook", "1"],
+    // Plan 031 unit M (M1; the owner, 2026-12-15, verbatim: "1) Yes -- build for wildfire and evo, but not for Lab"; this
+    // REVERSES the owner's D-change-my-mind = no of 2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md: "Keep
+    // this on the table for later on"; docs/completion/031-M.md): "Change my mind" on Evolution Readiness, its
+    // counterclaims raised on its situations' rows path. Placed right after notebook=1, as in flood's profile (this
+    // profile keeps flood's order, defaults-profile.test.ts). cmm=0 turns it off.
+    ["cmm", "1"],
     ["tour", "1"],
     // Plan 031, unit W5 (the owner, 2026-12-14, verbatim: "Put storyboards and replay on for evo by default."): the
     // storyboard (storyboard/switch.ts; evo's views provider features/er-story-views.ts, plan 028 unit SB) on every evo
