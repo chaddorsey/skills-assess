@@ -422,3 +422,39 @@ The orchestrator's reading (unit W, branch `ux031-content`):
   profile). Record additions: unit N's pin / `removed` / question drawer item, and a run-title `note` field.
 - Still served from the `ux031` worktree on port 5480. `main` has none of plan 031's code. Nothing is pushed. The
   existing browser specs expected to break are listed in each unit's note; none is fixed.
+
+## Round 12 (2026-12-15): the owner's answers on glosses, wildfire captions and slides; unit G
+
+**The owner's words (chat, 2026-12-15, verbatim).** First: "1) Recommended question; 2) Where did those slides come
+from? Do they echo the activity info? They seem like different-level setup than the flood cards -- and what about the
+tour caption for a2p5 -- does the activity suggest that? Can we be more general so we're not suggesting precisely what
+is needed? Like "Try placing sparks at different places on the mountains" Can you give me an HTML page to review the
+glosses?" Then, after answering the page: "Replied on review page. Make floodplain gloss disappear after a standard
+display period. Change disagree pills to I disagree: XXXXX. Leave Hazbot's point for now -- can he look upward? Turn
+his head sideways-up?"
+
+**The page's answers** are saved whole at `docs/pedagogy/review/answers-2026-12-15-round-12/responses.json` (38 rows;
+page sources `docs/pedagogy/review/glosses-round-12-2026-12-15/`). That file is the authority for exact words. In short:
+
+- Wildfire's question: APPROVED, "How do environmental factors affect how and where wildfires spread?" (row CQ-W-a2).
+- Wildfire's slides: set A (the three definition slides unit W built) REJECTED; set B APPROVED as written on the page
+  (titles "Not all wildfires are alike", "Dry hills, green hills", "Two zones, two fires"). Slide B2's picture: the
+  activity's two hill photos are not in the repo and the owner has NOT said yes to downloading them; use the U.S.
+  drought map already in `apps/activity/public/resource-media/wildfire/` until the owner says otherwise.
+- Wildfire's tour captions: a2p3 and a2p4 APPROVED as drafted; a2p5 is the owner's own "Try placing sparks at
+  different places on the mountains."
+- Glosses: every one answered. The owner rewrote all but one as a plain sentence WITHOUT the "Word:" prefix; each
+  edit replaces the whole drafted line. Wildfire's Graph gloss was approved as drafted (with its "Graph:" prefix), which
+  is inconsistent with the rest; applied as answered, raised to the owner. The Lab gets glosses for its three controls
+  (reverses plan 016 OL11 for those three only). Evolution Readiness's White/Sandy/Brown gloss is REJECTED.
+
+**Unit G (branch `ux031-round12`, cut from `ux031`): what to build.**
+
+- G1. Apply the answers above to the stores so the approved words show by default (no `drafts=1`).
+- G2. Flood's floodplain gloss must go away by itself after the standard gloss display period (it stayed over the map
+  through the triad and the rings in the first-flow walk).
+- G3. A posted Disagree claim's pill reads "I disagree: <statement>" (the owner's form), not "I claim <statement>".
+- G4. Hazbot's pointing art is left as it is. Asked: can he look upward, head turned sideways-up, when the target is
+  above him? Do it if the existing rig or clips allow it without new art; otherwise report what art it would need.
+
+Testing mode is unchanged (tsc x5 + vitest + generator checks; at most one short smoke spec; no regression batches).
