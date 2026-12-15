@@ -1377,6 +1377,14 @@ export const CLAIM_CARDS_CSS = `
   display: none !important;
 }
 /* Plan 031 iteration 3 (I3-N2): the answered card's small "Attach a run" link, on its own line under the buttons. */
+/* (Run n031e's picture flood-17: the card's own button style won over a single class; the card's scope wins now.) */
+.statement-card .statement-card-attach-run, .statement-card .statement-card-dismiss {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
 .statement-card-attach-run {
   display: block;
   margin: 6px 0 0;
