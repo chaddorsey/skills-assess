@@ -1,0 +1,240 @@
+{
+  "flood tour stop": {
+    "pulses": [
+      "rain-intensity",
+      "rain-duration",
+      "starting-water-level",
+      "graph-tab",
+      "maps-tab"
+    ],
+    "caption": "The Maps tab shows the land in other ways.",
+    "tourGlossBoxes": 0,
+    "glossBoxes": 0
+  },
+  "flood tour glosses log (expect only 'no approved gloss')": [
+    {
+      "anchor": "rain-intensity",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    },
+    {
+      "anchor": "rain-duration",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    },
+    {
+      "anchor": "starting-water-level",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    },
+    {
+      "anchor": "graph-tab",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    },
+    {
+      "anchor": "maps-tab",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    },
+    {
+      "anchor": "time-slider",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    },
+    {
+      "anchor": "start-stop-button",
+      "shown": false,
+      "why": "no approved gloss for this control"
+    }
+  ],
+  "flood first-use gloss": {
+    "showing": {
+      "glosses": [
+        "tour-maps"
+      ],
+      "anchor": "maps-tab",
+      "rect": {
+        "x": 505,
+        "y": 102,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "View the land in different ways, such as mountain heights."
+  },
+  "hazbot before": {
+    "ready": true,
+    "foot": {
+      "x": 84,
+      "y": 790
+    },
+    "head": {
+      "x": 83.99999989799808,
+      "y": 727.8921426196605
+    },
+    "handL": {
+      "x": 124.085550145481,
+      "y": 771.307452604706
+    },
+    "handR": {
+      "x": 43.91444786779421,
+      "y": 771.3074519326019
+    },
+    "degraded": false,
+    "reason": null
+  },
+  "next point": {
+    "hazbot": {
+      "ready": true,
+      "foot": {
+        "x": 84,
+        "y": 790
+      },
+      "head": {
+        "x": 80.72672337700635,
+        "y": 724.7225109172907
+      },
+      "handL": {
+        "x": 67.97935430592018,
+        "y": 777.3660091699513
+      },
+      "handR": {
+        "x": 80.03527620796105,
+        "y": 765.6297093150304
+      },
+      "degraded": false,
+      "reason": null
+    },
+    "nextButton": {
+      "x": 12,
+      "y": 843.203125,
+      "width": 94.171875,
+      "height": 29.59375
+    }
+  },
+  "evo first-use gloss": {
+    "showing": {
+      "glosses": [
+        "tour-seeds"
+      ],
+      "anchor": "add-seeds-x",
+      "rect": {
+        "x": 300,
+        "y": 500,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "To plant a seed, click a seed packet, then click a flower box to plant."
+  },
+  "info card": {
+    "text": "Plant\nLeaf Size:\n5\nRoot Size:\n1",
+    "bubble": {
+      "x": 69,
+      "y": 215,
+      "width": 174,
+      "height": 156
+    },
+    "titleBar": {
+      "x": 71,
+      "y": 217,
+      "width": 169,
+      "height": 20
+    },
+    "content": {
+      "x": 71,
+      "y": 237,
+      "width": 169,
+      "height": 131
+    },
+    "canvas": {
+      "x": 75,
+      "y": 241,
+      "width": 96,
+      "height": 123
+    },
+    "details": {
+      "x": 173,
+      "y": 241,
+      "width": 63,
+      "height": 24
+    },
+    "titleBefore": "none",
+    "contentBefore": "none",
+    "centred": true
+  },
+  "evo info-tool gloss": {
+    "glosses": [
+      "tour-info"
+    ],
+    "anchor": "info",
+    "rect": {
+      "x": 388,
+      "y": 518,
+      "width": 230,
+      "height": 32
+    }
+  },
+  "lab tour": {
+    "pulses": [
+      "template-pulldown"
+    ],
+    "status": {
+      "state": "playing",
+      "visits": [
+        {
+          "page": "a2p5",
+          "script": "tour-a2p5",
+          "rungSeq": 2,
+          "startSeq": 3,
+          "endSeq": null,
+          "end": null,
+          "stoppedBy": null
+        }
+      ],
+      "reward": {
+        "armed": false,
+        "fired": false
+      },
+      "lingering": false,
+      "readiness": [
+        {
+          "script": "tour-a2p5",
+          "verdict": "settled",
+          "waitedMs": 1103
+        }
+      ]
+    },
+    "refused": null,
+    "captionBoxes": 0,
+    "tourGlossBoxes": 0
+  },
+  "lab tour later": {
+    "pulses": [
+      "template-pulldown",
+      "rain-slider"
+    ],
+    "hazbot": {
+      "ready": true,
+      "foot": {
+        "x": 686.3956051428531,
+        "y": 609.3713810309322
+      },
+      "head": {
+        "x": 689.2819236655588,
+        "y": 545.7442377430657
+      },
+      "handL": {
+        "x": 749.3605000625196,
+        "y": 542.9766677548197
+      },
+      "handR": {
+        "x": 659.8853759944789,
+        "y": 586.6514320501128
+      },
+      "degraded": false,
+      "reason": null
+    }
+  }
+}
