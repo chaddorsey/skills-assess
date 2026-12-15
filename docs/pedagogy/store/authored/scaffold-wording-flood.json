@@ -2999,6 +2999,81 @@
       }
     },
     {
+      "id": "W-NB-add-subq",
+      "section": "W-NB",
+      "where": "My Questions (plan 031 I3-N6): the button that opens the sub-question field.",
+      "a": "\"Add a sub-question\"",
+      "source": "The owner, 2026-12-14, second-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's second-look feedback ... iteration 3\")",
+      "flag": "label",
+      "text": "Add a sub-question",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's second-look feedback ... iteration 3\"; listed there as new owner wording, approved as the owner's words): \"On the questions tab, the link should be a button and it should read Add a sub-question\""
+      }
+    },
+    {
+      "id": "W-NB-attach-subq",
+      "section": "W-NB",
+      "where": "A posted claim (plan 031 I3-N4): the label above the pulldown of places to attach it to.",
+      "a": "\"Attach to subquestion\"",
+      "source": "The owner, 2026-12-14, second-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's second-look feedback ... iteration 3\")",
+      "flag": "label",
+      "text": "Attach to subquestion",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's second-look feedback ... iteration 3\"; listed there as new owner wording, approved as the owner's words): \"On a posted claim, Attach to should read Attach to subquestion and be oriented above the pulldown\""
+      }
+    },
+    {
+      "id": "W-NB-attach-run",
+      "section": "W-NB",
+      "where": "The answered statement card (plan 031 I3-N2): the small link below \"Test this claim\" that opens the run-adding view.",
+      "a": "\"Attach a run\"",
+      "source": "The owner, 2026-12-14, second-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's second-look feedback ... iteration 3\")",
+      "flag": "label",
+      "text": "Attach a run",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's second-look feedback ... iteration 3\"; listed there as new owner wording, approved as the owner's words): \"let's just have it present a Test this Claim button and a smaller Attach a Run link below it\""
+      }
+    },
+    {
+      "id": "W-NB-cancel",
+      "section": "W-NB",
+      "where": "The answered statement card's run-adding view (plan 031 I3-N2): the link back to the prior card.",
+      "a": "\"Cancel\"",
+      "source": "The owner, 2026-12-14, second-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's second-look feedback ... iteration 3\")",
+      "flag": "label",
+      "text": "Cancel",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's second-look feedback ... iteration 3\"; listed there as new owner wording, approved as the owner's words): \"have only one run pulldown and an Attach button presented and a Cancel link to go back to the prior card\""
+      }
+    },
+    {
+      "id": "W-NB-attach",
+      "section": "W-NB",
+      "where": "The answered statement card's run-adding view (plan 031 I3-N2): the button that attaches the chosen run and sends the claim to the pinboard.",
+      "a": "\"Attach\"",
+      "source": "The owner, 2026-12-14, second-look feedback, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (\"The owner's second-look feedback ... iteration 3\")",
+      "flag": "label",
+      "text": "Attach",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's second-look feedback ... iteration 3\"; listed there as new owner wording, approved as the owner's words): \"have only one run pulldown and an Attach button presented\""
+      }
+    },
+    {
       "id": "W-NB-rc-graph-area",
       "section": "W-NB",
       "where": "A run card in the notebook's Runs tab (apps/activity/src/features/run-cards.ts, plan 020 unit RN1), behind notebook=1 and shown only with drafts=1 while draft: the name of the card's main graph (flood area over time; the simulation's own graph is \"Total Flood Area vs. Time\"), its accessible name and the dot's label when flipping.",
