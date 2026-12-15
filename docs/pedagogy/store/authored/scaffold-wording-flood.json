@@ -2284,6 +2284,162 @@
       }
     }
   ],
+  "_aboutTourGlosses": "Plan 031, unit G (G1; docs/completion/031-G.md): the words of flood's and the Lab's tour-only control glosses, rows W4-tour-* (section W4), every one APPROVED: the owner's round-12 edits exactly (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json, rows W3-gloss-flood-* and W3-gloss-lab-*; the Lab's three by W3-gloss-lab: c1). Kept under their own key, not in rows, so the drafting sheet's 88 rows stay as they are. Which gloss shows which row beside which anchor: apps/activity/src/curricula/geo-flood-678/glosses.ts (FLOOD_GLOSSES, LAB_GLOSSES, `when: { tour: true }`: shown only by a page tour, never a first-use gloss). Generated into packages/contracts/src/statements/scaffold-wording-flood-tour-glosses.ts (FLOOD_TOUR_GLOSS_WORDS).",
+  "tourGlosses": [
+    {
+      "id": "W4-tour-maps",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the Maps tab (anchor maps-tab), at its stop in the a1p7 and open page tours (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Maps: the same land shown in other ways, such as how high it is.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-flood-maps); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "View the land in different ways, such as mountain heights.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-flood-maps: edit, \"View the land in different ways, such as mountain heights.\" (the owner, round-12 page, 2026-12-15)"
+      }
+    },
+    {
+      "id": "W4-tour-time-slider",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the time slider (anchor time-slider), at its stop in the a1p7 page tour (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Time slider: drag it to see any moment of the flood again.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-flood-slider); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Drag the time slider to see any moment of the flood again.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-flood-slider: edit, \"Drag the time slider to see any moment of the flood again.\" (the owner, round-12 page, 2026-12-15)"
+      }
+    },
+    {
+      "id": "W4-tour-start",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the Start button (anchor start-stop-button), at the last stop of every flood page tour (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Start: begins the storm. Press it again to stop.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-flood-start); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Press the button to start the storm and pause it again.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-flood-start: edit, \"Press the button to start the storm and pause it again.\" (the owner, round-12 page, 2026-12-15)"
+      }
+    },
+    {
+      "id": "W4-tour-question",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the question field (page anchor page:question), at its stop in the open page tour (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Your question: write the question you want to explore, or choose one.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-flood-question); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Write the question you want to explore, or choose one.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-flood-question: edit, \"Write the question you want to explore, or choose one.\" (the owner, round-12 page, 2026-12-15)"
+      }
+    },
+    {
+      "id": "W4-tour-notebook",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the notebook (page anchor page:notebook), at its stop in the open page tour (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Notebook: where your questions, claims and runs are kept.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-flood-notebook); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Find your questions, claims and runs in the notebook.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-flood-notebook: edit, \"Find your questions, claims and runs in the notebook.\" (the owner, round-12 page, 2026-12-15)"
+      }
+    },
+    {
+      "id": "W4-tour-lab-tabs",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside either Lab model tab (companion anchors model-tab:lab:a2p5, model-tab:lab:a3p2), at their stops in the open page tour (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Water close-up: a closer look at how water moves under the ground.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-flood-lab-tabs); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Get a view of how water moves under the ground.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-flood-lab-tabs: edit, \"Get a view of how water moves under the ground.\" (the owner, round-12 page, 2026-12-15)"
+      }
+    },
+    {
+      "id": "W4-tour-lab-water",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the Lab's Starting Water Level menu (Lab anchor template-pulldown), at its stop in the Lab's a2p5 page tour (tour=1; not in the Lab's profile) (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Starting Water Level: how much water is in the ground when the model starts.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-lab-water); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "How much water is in the ground when the model starts.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-lab-water: edit, \"How much water is in the ground when the model starts.\" (the owner, round-12 page, 2026-12-15); the Lab's glosses: W3-gloss-lab: c1"
+      }
+    },
+    {
+      "id": "W4-tour-lab-rain",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the Lab's Rain amount slider (Lab anchor rain-slider), at its stop in the Lab's page tours (tour=1) (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Rain amount: how much rain falls. Slide toward the umbrella for more.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-lab-rain); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Control how much rain falls. Slide toward the umbrella for more rain.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-lab-rain: edit, \"Control how much rain falls. Slide toward the umbrella for more rain.\" (the owner, round-12 page, 2026-12-15); the Lab's glosses: W3-gloss-lab: c1"
+      }
+    },
+    {
+      "id": "W4-tour-lab-start",
+      "section": "W4",
+      "gap": "(none: a control gloss for a page-tour stop, plan 031 W3 / G1)",
+      "where": "A TOUR-ONLY gloss beside the Lab's Start/Pause button (Lab anchor start-pause), at its stop in the Lab's page tours (tour=1) (features/tour-glosses.ts; `when: {tour: true}`, never a first-use gloss under glosses=1).",
+      "a": "\"Start: runs the model. Press it again to pause.\"",
+      "b": "",
+      "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-lab-start); the row's text is the owner's edit, which replaces the whole draft.",
+      "flag": "label",
+      "text": "Run the model or press again to pause.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/answers-2026-12-15-round-12/responses.json",
+        "answer": "W3-gloss-lab-start: edit, \"Run the model or press again to pause.\" (the owner, round-12 page, 2026-12-15); the Lab's glosses: W3-gloss-lab: c1"
+      }
+    }
+  ],
   "_aboutProve": "Plan 020, unit PW1 (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, last sections; docs/completion/020-PW1.md): the words of the \"Prove me wrong\" card at the bottom right of a flood page (apps/activity/src/features/prove.ts, prove=1 only), rows W-PW-*. The heading is the owner's own words, approved by the plan's verbatim direction; it holds a word of plan 010 design rule 4's list, let through only because `ownerWords` quotes the owner's sentence holding it exactly (scripts/pedagogy-scaffold-wording.mjs). The owner approved every row and every reused string's new place (plan 020, \"Owner's answers on PA4 and PW1\", verbatim: \"2) approve all\"); none is a draft. The card otherwise reuses approved strings in place (FLOOD_WORDS.save and .saved, W1-reply-label, W1-reply-placeholder, ATTACH_WORDS.open, .picker, .attach, .cancel, .detach, SAVED_RUNS_WORDS.empty, STATEMENT_CARD_WORDS.close and .chooseRunFirst), their new place confirmed by the same answer (docs/completion/020-PW1.md). Kept under their own key, not in rows, so the 88 rows, their counts and the review sheet stay as they are. Generated into packages/contracts/src/statements/scaffold-wording-flood-prove.ts (FLOOD_PROVE_WORDS).",
   "prove": [
     {
@@ -2906,6 +3062,21 @@
       "approvedBy": {
         "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
         "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's direction\"; the plan's list \"Wording the owner gave (approved by being the owner's own words; use exactly)\"): \"Posted claims should move to a third accordion section at the bottom called My Posted Claims\""
+      }
+    },
+    {
+      "id": "W-NB-pill-disagree",
+      "section": "W-NB",
+      "where": "The pill of a posted claim under the central question (features/claim-cards.ts renderUnderQuestion; plan 031 unit G, G3) when the claim was made from a statement the student DISAGREED with: before the statement's words, in place of W-CL-claim \"I claim\". Every family (the pills read flood's notebook rows).",
+      "a": "\"I disagree:\"",
+      "source": "The owner, 2026-12-15, verbatim, in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md (section \"Round 12\")",
+      "flag": "label",
+      "text": "I disagree:",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-15, verbatim (plan 031, \"Round 12\"): \"Change disagree pills to I disagree: XXXXX.\" (XXXXX: the statement's words)"
       }
     },
     {

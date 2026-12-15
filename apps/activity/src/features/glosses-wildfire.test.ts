@@ -38,7 +38,10 @@ describe("plan 019 F3: the wildfire gloss table", () => {
   // Unit M1 (owner's G2 marks, 2026-12-07; was "every row a draft W4-W row", status "draft").
   it("is the wildfire curriculum's glosses member; every anchor is a wildfire anchor; every row an approved W4-W row", () => {
     expect(wildfireCurriculum.glosses).toBe(WILDFIRE_GLOSSES);
-    expect(WILDFIRE_GLOSSES.map((g) => g.id)).toEqual(["drought", "vegetation", "terrain", "wind-speed", "wind-direction", "spark", "graph"]);
+    // Plan 031, unit G (named edit; was the list ending "graph"): the tour-only Graph-tab gloss, last.
+    expect(WILDFIRE_GLOSSES.map((g) => g.id)).toEqual(["drought", "vegetation", "terrain", "wind-speed", "wind-direction", "spark", "graph", "tour-graph-tab"]);
+    expect(WILDFIRE_GLOSSES.at(-1)).toEqual({ id: "tour-graph-tab", lines: [{ row: "W4-W-tour-graph-tab" }], anchor: "right-panel-tab", when: { tour: true } });
+    expect(WILDFIRE_GLOSS_WORDS.find((r) => r.id === "W4-W-tour-graph-tab")?.text).toBe("Shows the number of acres burned in each zone.");
     const rows = new Map(WILDFIRE_GLOSS_WORDS.map((r) => [r.id, r]));
     for (const g of WILDFIRE_GLOSSES) {
       expect(Object.keys(WILDFIRE_ANCHORS)).toContain(g.anchor);

@@ -16,6 +16,7 @@ import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
 import { erRunLifecycle } from "../sims/evolution-readiness/run-lifecycle";
 import { createSurface } from "../surface";
 import { WILDFIRE_RESOURCES } from "../curricula/wildfire-830/resources";
+import { WILDFIRE_CONTEXT_DECKS } from "../curricula/wildfire-830/context";
 import { ER_RESOURCES } from "../curricula/evolution-readiness/resources";
 import { floodCurriculum } from "../curricula/geo-flood-678/index";
 import { FLOOD_RESOURCES, RESOURCE_MEDIA_BASE, mountResources, type ExposedOf, type ResourceCard, type ResourceNoteSpec, type ResourceOffer } from "./resources";
@@ -83,9 +84,13 @@ describe("AM1: the pictures are committed, each named by a table and listed in S
     }
   });
 
-  it("no file in the folder is unnamed (SOURCES.md aside): only what the tables reference is committed", () => {
+  // Plan 031, unit G (named edit; was the resource tables only): or wildfire's context deck (slide B2's picture,
+  // wildfire/DryandRainySeasons2.jpg, the activity's Photo 1 and Photo 2, listed in SOURCES.md).
+  it("no file in the folder is unnamed (SOURCES.md aside): only what the tables (or wildfire's context deck) reference is committed", () => {
+    const deck = WILDFIRE_CONTEXT_DECKS.flatMap((d) => d.slides.flatMap((sl) => sl.picture?.images ?? [])).map((src) => src.replace(/^\/resource-media\//, ""));
+    for (const src of deck) expect(sources.includes(`| \`${src}\` |`), src).toBe(true);
     const files = ["flood", "wildfire"].flatMap((d) => readdirSync(join(MEDIA_DIR, d)).map((f) => `${d}/${f}`));
-    expect(files.sort()).toEqual([...new Set(named)].sort());
+    expect(files.sort()).toEqual([...new Set([...named, ...deck])].sort());
   });
 
   it("the production build keeps the pictures: vite.config.ts no longer drops public/resource-media", () => {

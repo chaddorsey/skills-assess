@@ -11,7 +11,7 @@ import type { CentralQuestionRow } from "./questions-flood";
 import type { ProposedCentralQuestionRow } from "./questions-evo";
 
 export const WILDFIRE_QUESTIONS: readonly (CentralQuestionRow | ProposedCentralQuestionRow)[] = [
-  {"id":"CQ-W-a2","activity":"a2","text":"How do environmental factors affect how and where wildfires spread?","status":"proposed","pages":["a2p3","a2p4","a2p5"]},
+  {"id":"CQ-W-a2","activity":"a2","text":"How do environmental factors affect how and where wildfires spread?","status":"approved","pages":["a2p3","a2p4","a2p5"]},
 ];
 
 // Every wildfire page -> its activity (each in exactly one).

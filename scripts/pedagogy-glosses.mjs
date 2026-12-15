@@ -51,6 +51,34 @@ export function load(readFile = readRoot) {
   return { doc, wording, affordances };
 }
 
+// Plan 031, unit G (G1; docs/completion/031-G.md): a file's `tourGlosses`, tour-only CONTROL glosses (the owner's
+// round-12 answers, 2026-12-15). Each entry: {id, rows, anchors, owner}. Every row is of the file's row form, in the
+// wording table's `glosses`, APPROVED (only the owner's words are ever shown by a tour), and used once across the file;
+// every anchor is the simulation's. Rendered one GlossSpec per anchor, `when: {tour: true}` (shown only by a page tour
+// beside the ringed control; never a first-use gloss: features/glosses.ts's reader ignores `tour`).
+export function checkTourGlosses(list, { rows, rowRe, rowShape, anchors, used, e, ids }) {
+  if (list === undefined) return;
+  if (!Array.isArray(list)) return void e('tourGlosses is not a list');
+  for (const g of list) {
+    const id = g.id;
+    if (typeof id !== 'string' || !/^tour-[a-z0-9-]+$/.test(id)) e(`tour gloss id "${id}" is not tour-<words>`);
+    if (ids.has(id)) e(`gloss ${id} appears twice`);
+    ids.add(id);
+    if (!Array.isArray(g.rows) || g.rows.length === 0) e(`${id}: no rows`);
+    for (const r of g.rows || []) {
+      if (!rowRe.test(r)) e(`${id}: row ${r} is not ${rowShape}`);
+      else if (!rows.has(r)) e(`${id}: row ${r} is not in the wording table's glosses`);
+      else if (rows.get(r).status !== 'approved') e(`${id}: row ${r} is ${rows.get(r).status}, not approved (a tour shows approved words only)`);
+      if (used.has(r)) e(`${id}: row ${r} is used by two glosses`);
+      used.add(r);
+    }
+    if (!Array.isArray(g.anchors) || g.anchors.length === 0) e(`${id}: no anchors`);
+    for (const a of g.anchors || []) if (!anchors.includes(a)) e(`${id}: anchor ${a} is not the simulation's`);
+    if (typeof g.owner !== 'string' || !g.owner) e(`${id}: no owner mark`);
+  }
+}
+export const tourGlossSpecs = (list) => (list ?? []).flatMap((g) => g.anchors.map((anchor) => ({ id: g.anchors.length === 1 ? g.id : `${g.id}-${anchor}`, lines: g.rows.map((row) => ({ row })), anchor, when: { tour: true } })));
+
 export function checkGlosses({ doc, wording, affordances }, { anchors = ANCHORS, pages = PAGES } = {}) {
   const errs = [];
   const e = (m) => errs.push(`F3: ${m}`);
@@ -94,6 +122,8 @@ export function checkGlosses({ doc, wording, affordances }, { anchors = ANCHORS,
     if (!(a.pages || []).some((p) => pages.includes(p))) e(`${id}: affordance ${a.id} is on none of the curriculum's pages`);
     if (typeof g.bestGuess !== 'string' || !g.bestGuess) e(`${id}: no best guess`);
   }
+  // Plan 031, unit G: the tour-only glosses.
+  checkTourGlosses(doc.tourGlosses, { rows, rowRe: GLOSS_ROW, rowShape: 'W4-W-<name>', anchors, used, e, ids });
   for (const r of rows.keys()) if (!used.has(r)) e(`row ${r} is used by no gloss`);
   // Unit M1: the owner's marks.
   for (const g of doc.glosses || []) {
@@ -125,6 +155,8 @@ export function renderTs({ doc }) {
     '',
     'export const WILDFIRE_GLOSSES: readonly GlossSpec[] = [',
     ...doc.glosses.map(line),
+    // Plan 031, unit G: the tour-only glosses (`tourGlosses`).
+    ...tourGlossSpecs(doc.tourGlosses).map((g) => `  ${JSON.stringify(g)},`),
     '];',
     '',
   ].join('\n');
@@ -310,6 +342,8 @@ export function checkEvoGlosses(input, { anchors = Object.keys(ER_ANCHORS), even
     if (typeof g.bestGuess !== 'string' || !g.bestGuess) e(`${id}: no best guess`);
     if (g.owner !== undefined) e(`${id}: an owner mark on a PROPOSED file`);
   }
+  // Plan 031, unit G: the tour-only control glosses (not scientist's words: the rule below does not apply to them).
+  checkTourGlosses(doc.tourGlosses, { rows, rowRe: EVO_GLOSS_ROW, rowShape: 'W4-E-<name>', anchors, used, e, ids });
   for (const r of rows.keys()) if (!used.has(r)) e(`row ${r} is used by no gloss`);
   // The rule: a gloss if and only if the word occurs.
   for (const word of EVO_GLOSS_WORDS_LIST) {
@@ -332,12 +366,16 @@ export function renderEvoTs({ doc }) {
     '// present if and only if the word occurs in a statement, a central question or a wording row. The statements and',
     `// rows use the plain word, so the table holds ${doc.glosses.length} gloss(es). Each line would name a wording row W4-E-* of`,
     '// contracts EVO_GLOSS_WORDS.',
+    `// Plan 031, unit G: and ${tourGlossSpecs(doc.tourGlosses).length} tour-only control gloss entries (\`when: {tour: true}\`), the owner\'s round-12`,
+    '// words (rows W4-E-tour-*, approved): shown only by a page tour beside the ringed control, never as first-use glosses.',
     '// Data only: this file imports a type and nothing else.',
     '',
     'import type { GlossSpec } from "../geo-flood-678/glosses";',
     '',
     'export const ER_GLOSSES: readonly GlossSpec[] = [',
     ...doc.glosses.map(line),
+    // Plan 031, unit G: the tour-only control glosses (`tourGlosses`).
+    ...tourGlossSpecs(doc.tourGlosses).map((g) => `  ${JSON.stringify(g)},`),
     '];',
     '',
   ].join('\n');

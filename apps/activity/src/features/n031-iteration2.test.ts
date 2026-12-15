@@ -152,6 +152,37 @@ describe("I2-N4: the bugs", () => {
     tid<HTMLButtonElement>("claim-make", card(pin))!.click();
     expect(qa('[data-testid="cq-claim"]', slot).map((x) => x.textContent)).toEqual([`I claim ${ROW.words}`]);
   });
+  // Plan 031, unit G (G3; the owner, 2026-12-15: "Change disagree pills to I disagree: XXXXX."): a posted claim made
+  // from a statement the student DISAGREED with reads "I disagree: <statement>"; from Agree it is unchanged.
+  for (const [stance, want] of [["disagree", `I disagree: ${ROW.words}`], ["agree", `I claim ${ROW.words}`]] as const) {
+    it(`(G3) a posted ${stance} pin's pill reads "${want.slice(0, 12)}..."`, async () => {
+      const { words, st } = mount();
+      const band = document.createElement("section");
+      const slot = document.createElement("div");
+      slot.dataset.testid = "cq-attached";
+      band.append(slot);
+      document.body.append(band);
+      words.cards!.bindQuestion(band);
+      record.appendStreamEvent({ name: "SimulationStarted", data: { rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium", simulationLength: 14, presetName: "past", activeTimePeriod: "past", levees: [] }, at: 0 });
+      record.appendStreamEvent({ name: "SimulationEnded", data: { reason: "ByItself", outcome: { timeInDays: 14, floodAreaAcres: 0, baselineGaugeReadings: [], finalGaugeReadings: [] } }, at: 0 });
+      st.pose(ROW.id);
+      tid<HTMLButtonElement>(`statement-${stance}`)!.click();
+      // the evidence request: cite the run (the answer is written then)
+      const pick = tid<HTMLSelectElement>("statement-run");
+      if (pick) {
+        pick.value = "1";
+        tid<HTMLButtonElement>("statement-use-run")!.click();
+      }
+      await flush();
+      expect(record.entries().some((e) => e.kind === "statement" && e.response === stance)).toBe(true);
+      const pin = thinking()[0]!.claim!;
+      record.append(planClaimRun(record.entries(), pin, 1)!);
+      tid<HTMLButtonElement>("claim-make", card(pin))!.click();
+      const pills = qa('[data-testid="cq-claim"]', slot);
+      expect(pills.map((x) => x.textContent)).toEqual([want]);
+      expect(pills[0]!.dataset.stance ?? null).toBe(stance === "disagree" ? "disagree" : null);
+    });
+  }
   it("(c) the storyboard's source of a pinned statement has its words (no \"This claim was removed.\" tile)", async () => {
     const { st } = mount();
     st.pose(ROW.id);

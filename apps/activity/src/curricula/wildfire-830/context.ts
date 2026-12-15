@@ -20,9 +20,9 @@ export const WILDFIRE_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a2p3",
     slides: [
-      {"id":"a2p3-1","title":"W-CX-W-a2p3-1-title","alt":"W-CX-W-a2p3-1-alt","sentences":["W-CX-W-a2p3-1-body"],"picture":{"source":"module","images":["/resource-media/wildfire/Witch_Creek_Fire_at_night.jpg"]}},
-      {"id":"a2p3-2","title":"W-CX-W-a2p3-2-title","alt":"W-CX-W-a2p3-2-alt","sentences":["W-CX-W-a2p3-2-body"],"picture":{"source":"module","images":["/resource-media/wildfire/FireTriangle.png"]}},
-      {"id":"a2p3-3","title":"W-CX-W-a2p3-3-title","alt":"W6-W-picture-alt","sentences":["W-CX-W-a2p3-3-body"],"picture":{"source":"model","images":["/resource-media/wildfire/model-fire-spreading.jpg"]}},
+      {"id":"a2p3-b1","title":"W-CX-W-a2p3-b1-title","alt":"W-CX-W-a2p3-b1-alt","sentences":["W-CX-W-a2p3-b1-body"],"picture":{"source":"module","images":["/resource-media/wildfire/Witch_Creek_Fire_at_night.jpg"]}},
+      {"id":"a2p3-b2","title":"W-CX-W-a2p3-b2-title","alt":"W-CX-W-a2p3-b2-alt","sentences":["W-CX-W-a2p3-b2-body"],"picture":{"source":"module","images":["/resource-media/wildfire/DryandRainySeasons2.jpg"]}},
+      {"id":"a2p3-b3","title":"W-CX-W-a2p3-b3-title","alt":"W6-W-picture-alt","sentences":["W-CX-W-a2p3-b3-body","W-CX-W-a2p3-b3-ask"],"picture":{"source":"model","images":["/resource-media/wildfire/model-fire-spreading.jpg"]}},
     ],
     question: "a2",
     reopenOn: ["a2p3","a2p4","a2p5"],

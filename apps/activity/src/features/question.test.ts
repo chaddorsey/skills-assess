@@ -118,7 +118,8 @@ describe("the curriculum member (K16): page -> activity", () => {
   // lists): wildfire has its PROPOSED CQ-W-a2 (shown only with drafts=1: features/w031-wildfire.test.ts).
   it("a curriculum without the member shows nothing, with a stated reason (Connected Bio)", () => {
     for (const c of [cbioCurriculum]) expect(c.questions).toBeUndefined();
-    expect(wildfireCurriculum.questions!.rows.map((r) => [r.id, r.status])).toEqual([["CQ-W-a2", "proposed"]]);
+    // Plan 031, unit G (named edit; was "proposed"): the owner approved CQ-W-a2 on 2026-12-15.
+    expect(wildfireCurriculum.questions!.rows.map((r) => [r.id, r.status])).toEqual([["CQ-W-a2", "approved"]]);
     expect(labFace.questions!.rows.every((r) => floodCurriculum.questions!.rows.includes(r))).toBe(true);
     expect(questionPlace(undefined, "wildfire-830", "a2p5")).toEqual({ kind: "none", why: 'the curriculum "wildfire-830" has no questions member' });
     expect(questionPlace(undefined, null, "a2p5")).toMatchObject({ kind: "none" });

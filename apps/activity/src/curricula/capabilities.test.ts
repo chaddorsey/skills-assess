@@ -366,6 +366,17 @@ export const afterDF3: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 031, unit G (G1; named edit): the Lab face gains a `glosses` member (three tour-only glosses, the owner's
+// round-12 answer W3-gloss-lab: c1), so the Lab's glosses row, which was no("curriculum.glosses"), is on-capable. Its
+// table reads no facts (no `seenFlooded` gloss). Everything else is DF3's.
+export const afterG031: { readonly [K in Key]: Capabilities } = {
+  ...afterDF3,
+  lab: {
+    ...afterDF3.lab,
+    glosses: ON,
+  },
+};
+
 // Plan 022, unit ER2 (named edit, P11: "capabilities.test.ts (a row for the key)"; was: no row). The Evolution
 // Readiness row at ER2: the bridge, Hazbot, the family and the actions on its anchors (contracts ER_ANCHORS) are
 // on-capable; it has no scripts, no engine, no curriculum (the parallel session's, plan 022 section 6), no facts, no run
@@ -476,7 +487,8 @@ const pinsToday = (i: number): void => {
   // Plan 019, unit F4 (named; was `afterF2b[key]`): `afterF4`, which is `afterF2b` except wildfire's situations row.
   // Plan 019, unit DF3 (named; was `afterF4[key]`): `afterDF3`, which is `afterF4` except flood's open-page row and the
   // Lab's defaults row.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterDF3[key]]);
+  // Plan 031, unit G (named; was `afterDF3[key]`): `afterG031`, which is `afterDF3` except the Lab's glosses row.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterG031[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

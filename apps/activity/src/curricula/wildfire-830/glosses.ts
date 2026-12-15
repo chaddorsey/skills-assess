@@ -17,4 +17,5 @@ export const WILDFIRE_GLOSSES: readonly GlossSpec[] = [
   {"id":"wind-direction","lines":[{"row":"W4-W-wind-direction"}],"anchor":"terrain-wind","when":{"event":"WindUpdated","field":"angle"}},
   {"id":"spark","lines":[{"row":"W4-W-spark"}],"anchor":"spark-button","when":{"event":"SparkPlaced"}},
   {"id":"graph","lines":[{"row":"W4-W-graph"}],"anchor":"right-panel","when":{"event":"ChartTabShown"}},
+  {"id":"tour-graph-tab","lines":[{"row":"W4-W-tour-graph-tab"}],"anchor":"right-panel-tab","when":{"tour":true}},
 ];

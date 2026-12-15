@@ -21,6 +21,15 @@ const ap4 = JSON.parse(read(OUT4));
 const applied = new Set([...ap.rows, ...ap2.rows, ...ap3.rows, ...ap4.rows].filter((r) => r.apply === true).map((r) => r.storeRow));
 // Approved before plan 028 (plan 026 S2, docs/completion/026-OWNER-ANSWERS-2026-12-10.md): the one row not in this set.
 const BEFORE = new Set(['W16-film-time']);
+// Plan 031, unit G (named edit; was BEFORE and the four plan-028 sets only): the sixteen tour-gloss rows W4-E-tour-*, the
+// owner's round-12 answers (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json, rows W3-gloss-evo-*: every
+// one an edit), each marked in docs/completion/031-G.md. A row counts only if its store text is the owner's edit exactly.
+const ROUND12 = JSON.parse(read('docs/pedagogy/review/answers-2026-12-15-round-12/responses.json')).answers;
+const G031 = new Set([...read('docs/completion/031-G.md').matchAll(/^- row (W4-E-tour-[a-z-]+): /gm)].map((m) => m[1]).filter((id) => {
+  const a = ROUND12[`W3-gloss-evo-${id.slice('W4-E-tour-'.length)}`];
+  const row = JSON.parse(read('docs/pedagogy/store/authored/scaffold-wording-evo.json')).glosses.find((r) => r.id === id);
+  return a?.choice === 'edit' && row?.text === a.edit;
+}));
 
 test('AP: 028-AP-approved.json and the record sheet are what the script builds from the owner\'s record', () => {
   const b = build();
@@ -53,7 +62,8 @@ test('AP: no item of an Evolution Readiness store is approved outside the approv
   assert.deepEqual(problems, []);
   const items = approvedItems(docs);
   assert.ok(items.length > 200);
-  const outside = items.filter(([, , row]) => !applied.has(row) && !BEFORE.has(row));
+  const outside = items.filter(([, , row]) => !applied.has(row) && !BEFORE.has(row) && !G031.has(row));
+  assert.equal(G031.size, 16);
   assert.deepEqual(outside, []);
   // And every approved item carries the mark, naming the record sheet.
   for (const [file, own, row] of items) {

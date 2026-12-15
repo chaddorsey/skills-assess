@@ -37,26 +37,25 @@ beforeEach(() => {
   document.body.append(app);
 });
 
-describe("plan 031 W1: CQ-W-a2, PROPOSED", () => {
-  it("the member: one question for Activity 2's three pages, proposed; question=1 and context=1 in wildfire's merged defaults", () => {
-    expect(WILDFIRE_QUESTIONS.map((r) => [r.id, r.activity, r.text, r.status, r.pages])).toEqual([["CQ-W-a2", "a2", TEXT, "proposed", ["a2p3", "a2p4", "a2p5"]]]);
+// Plan 031, unit G (G1; named edits throughout this file): the owner approved CQ-W-a2 ("1) Recommended question"), set B
+// of the deck and the three tour captions on 2026-12-15 (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json),
+// so they show by default, unmarked. Was: everything proposed / draft, shown only with drafts=1.
+describe("plan 031 W1: CQ-W-a2, APPROVED by the owner (plan 031 unit G)", () => {
+  it("the member: one question for Activity 2's three pages, approved; question=1 and context=1 in wildfire's merged defaults", () => {
+    expect(WILDFIRE_QUESTIONS.map((r) => [r.id, r.activity, r.text, r.status, r.pages])).toEqual([["CQ-W-a2", "a2", TEXT, "approved", ["a2p3", "a2p4", "a2p5"]]]);
     expect(wildfireCurriculum.questions!.rows).toBe(WILDFIRE_QUESTIONS);
     const s = mergeDefaults("?sim=wildfire-model&page=a2p3", "wildfire-model", { on: true, source: "url" }).search;
     expect([questionOn(s), contextOn(s)]).toEqual([true, true]);
   });
-  it("shown only with drafts=1, as a draft; without it the page shows nothing and says why", () => {
+  it("shown by default (question=1, no drafts=1), unmarked, on all three pages", () => {
     for (const p of ["a2p3", "a2p4", "a2p5"]) {
-      expect(questionPlace(wildfireCurriculum.questions, "wildfire-830", p, "?question=1")).toEqual({ kind: "none", why: "activity a2's question CQ-W-a2 is proposed, not approved (shown only with drafts=1)" });
-      expect(questionPlace(wildfireCurriculum.questions, "wildfire-830", p)).toMatchObject({ kind: "none" });
-      expect(questionPlace(wildfireCurriculum.questions, "wildfire-830", p, "?question=1&drafts=1")).toEqual({ kind: "activity", activity: "a2", id: "CQ-W-a2", text: TEXT, draft: true });
+      expect(questionPlace(wildfireCurriculum.questions, "wildfire-830", p, "?question=1")).toEqual({ kind: "activity", activity: "a2", id: "CQ-W-a2", text: TEXT });
+      expect(questionPlace(wildfireCurriculum.questions, "wildfire-830", p, "?question=1&drafts=1")).toEqual({ kind: "activity", activity: "a2", id: "CQ-W-a2", text: TEXT });
     }
     const debug: Record<string, unknown> = {};
-    expect(mountQuestion({ root: app, curriculum: wildfireCurriculum, record: newRecord(), page: "a2p3", search: "?question=1", debug })).toBeNull();
-    expect(String(debug.questionRefused)).toMatch(/proposed, not approved/);
-    expect(document.querySelector('[data-testid="central-question"]')).toBeNull();
-    const view = mountQuestion({ root: app, curriculum: wildfireCurriculum, record: newRecord("a2p4"), page: "a2p4", search: "?question=1&drafts=1", debug })!;
-    expect(view.el.querySelector('[data-testid="cq-text"]')!.textContent).toBe(`${TEXT} [draft]`);
-    expect(view.el.dataset.wording).toBe("draft");
+    const view = mountQuestion({ root: app, curriculum: wildfireCurriculum, record: newRecord("a2p4"), page: "a2p4", search: "?question=1", debug })!;
+    expect(view.el.querySelector('[data-testid="cq-text"]')!.textContent).toBe(TEXT);
+    expect(view.el.dataset.wording).toBeUndefined();
     expect(view.status()).toMatchObject({ kind: "activity", activity: "a2", text: TEXT });
   });
   it("an approved question (flood's) is unchanged by the search: no draft mark", () => {
@@ -64,36 +63,48 @@ describe("plan 031 W1: CQ-W-a2, PROPOSED", () => {
   });
 });
 
-describe("plan 031 W1: the Activity 2 context deck on a2p3", () => {
-  it("every word is a draft: refused without drafts=1; with it three slides and the question card, all marked", () => {
-    expect(contextChoice("wildfire-model", "a2p3", [], "?context=1")).toEqual({ refused: "context=1: no slide of wildfire-a2 may be shown here (its words are drafts: drafts=1 shows them)" });
-    expect(contextChoice("wildfire-model", "a2p4", [], "?context=1&drafts=1")).toEqual({ refused: 'context=1: no context deck on page "a2p4" of "wildfire-model"' });
-    const choice = contextChoice("wildfire-model", "a2p3", [], "?context=1&drafts=1");
+describe("plan 031 W1: the Activity 2 context deck on a2p3 (set B, approved; plan 031 unit G)", () => {
+  it("shown by default: set B's three slides, unmarked, then the question card; the two new alt texts are drafts (alt=\"\")", () => {
+    expect(contextChoice("wildfire-model", "a2p4", [], "?context=1")).toEqual({ refused: 'context=1: no context deck on page "a2p4" of "wildfire-model"' });
+    const choice = contextChoice("wildfire-model", "a2p3", [], "?context=1");
     expect(choice && "deck" in choice ? choice.deck.id : choice).toBe("wildfire-a2");
     const ctx = wildfireCurriculum.context!;
-    const slides = resolveDeck(ctx.decks[0]!, ctx, wildfireCurriculum, "?context=1&drafts=1", false);
+    const slides = resolveDeck(ctx.decks[0]!, ctx, wildfireCurriculum, "?context=1", false);
     expect(slides.map((s) => [s.kind, s.title?.text, s.title?.draft])).toEqual([
-      ["slide", "Fire season", true],
-      ["slide", "The Fire Triangle", true],
-      ["slide", "The Wildfire Explorer", true],
+      ["slide", "Not all wildfires are alike", false],
+      ["slide", "Dry hills, green hills", false],
+      ["slide", "Two zones, two fires", false],
       ["question", "Our question", false],
     ]);
-    expect(slides[3]!.sentences[0]).toEqual({ text: TEXT, draft: true });
-    // The third slide's alt text is the approved W6-W-picture-alt, reused by id (not a draft).
-    expect(slides[2]!.alt?.draft).toBe(false);
+    expect(slides.slice(0, 3).map((s) => s.sentences.map((x) => x.text).join(" "))).toEqual([
+      "Some wildfires spread fast. Some spread slowly. It depends on the land, the plants and the weather.",
+      "In a drought, plants dry out. Dry plants catch fire much more easily than green ones.",
+      "The Wildfire Explorer has two zones. You can set them up differently and start a fire in each. Which fire do you think will spread faster?",
+    ]);
+    expect(slides[3]!.sentences[0]).toEqual({ text: TEXT, draft: false });
+    // Slides B1 and B2: their alt rows are drafts, so without drafts=1 the picture shows with no alt text; B3's is the
+    // approved W6-W-picture-alt (reused by id). With drafts=1 the two drafts show, marked.
+    expect(slides.slice(0, 3).map((s) => s.alt?.draft ?? null)).toEqual([null, null, false]);
+    const withDrafts = resolveDeck(ctx.decks[0]!, ctx, wildfireCurriculum, "?context=1&drafts=1", false);
+    expect(withDrafts.slice(0, 2).map((s) => s.alt?.draft)).toEqual([true, true]);
+    expect(slides[1]!.picture?.images).toEqual(["/resource-media/wildfire/DryandRainySeasons2.jpg"]);
     for (const s of slides) for (const img of s.picture?.images ?? []) expect([img, existsSync(resolve(process.cwd(), "public", `.${img}`))]).toEqual([img, true]);
-    for (const r of WILDFIRE_CONTEXT_WORDS) expect([r.id, r.status]).toEqual([r.id, "draft"]);
+    expect(WILDFIRE_CONTEXT_WORDS.filter((r) => r.status === "draft").map((r) => r.id)).toEqual(["W-CX-W-a2p3-b1-alt", "W-CX-W-a2p3-b2-alt"]);
   });
-  it("the tour captions are drafts, so no tour shows them (the tour admits approved captions only)", () => {
-    for (const r of WILDFIRE_FRAMING_WORDS) expect([r.id, r.status]).toEqual([r.id, "draft"]);
-    for (const p of ["a2p3", "a2p4", "a2p5"]) expect(approvedCaptions(wildfireCurriculum.context!, p)).toEqual([]);
+  it("the tour captions are approved, so the tours show them (a2p5 in the owner's own words)", () => {
+    for (const r of WILDFIRE_FRAMING_WORDS) expect([r.id, r.status]).toEqual([r.id, "approved"]);
+    expect(["a2p3", "a2p4", "a2p5"].map((p) => approvedCaptions(wildfireCurriculum.context!, p).map((c) => c.text))).toEqual([
+      ["Place one spark in each zone. Then start the model and watch the fire spread."],
+      ["Open the Graph while the fire is burning to watch its progress."],
+      ["Try placing sparks at different places on the mountains."],
+    ]);
     expect(Object.keys(wildfireCurriculum.context!.framing!.tourCaptions)).toEqual(["a2p3", "a2p4", "a2p5"]);
   });
 });
 
 describe("plan 031 W1: wildfire's claim cards post to the question as pills", () => {
-  it("no question without drafts=1 (CL1's no-question mode, as before)", () => {
-    expect(wildfireQuestionOptions({ key: "wildfire-model" }, "a2p3", "?question=1&notebook=1")).toEqual({ question: false });
+  it("the question by default with question=1; none without question=1 (CL1's no-question mode, as before)", () => {
+    expect(wildfireQuestionOptions({ key: "wildfire-model" }, "a2p3", "?question=1&notebook=1").question).toBe(true);
     expect(wildfireQuestionOptions({ key: "wildfire-model" }, "a2p3", "?notebook=1&drafts=1")).toEqual({ question: false });
     expect(wildfireQuestionOptions({ key: "wildfire-model" }, "a2p3", "?question=1&drafts=1").question).toBe(true);
   });

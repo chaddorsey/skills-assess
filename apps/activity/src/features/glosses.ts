@@ -69,11 +69,13 @@
 // bridge's anchor lookup every RING_POLL_MS: the box follows its anchor, is placed again if anything now overlaps it,
 // and ends when its anchor is gone. If no free spot exists the gloss is not shown (logged, never drawn over a control).
 // One box at a time; it ends at the student's next act of another kind (GLOSS_ACT_EVENTS), at the next gloss, or
-// when its anchor is gone.
+// when its anchor is gone; a moment-timed gloss (floodplain) also after GLOSS_MOMENT_HOLD_MS (plan 031 unit G, G2).
 import {
   FLOOD_FRAMING_WORDS,
   FLOOD_SCAFFOLD_WORDS,
   WILDFIRE_GLOSS_WORDS,
+  EVO_GLOSS_WORDS,
+  FLOOD_TOUR_GLOSS_WORDS,
   FLOOD_TIME_COURSE_FORMAT,
   type AnchorLookup,
   type EvidenceEntry,
@@ -89,6 +91,17 @@ import { shownAs } from "./scaffold-words";
 import { curriculumFor, resolveSim } from "../curricula/index";
 
 export const GLOSSES_PARAM = "glosses";
+
+// Plan 031, unit G (G2; the owner, 2026-12-15, verbatim: "Make floodplain gloss disappear after a standard display
+// period."): how long a MOMENT-timed gloss (`when.seenFlooded`: flood's floodplain) stays when nothing else ends it.
+// No gloss had a display period before (every gloss ended only at the student's next act of another kind, the next
+// gloss or its anchor gone; the floodplain gloss falls due during a run, with no act to end it, so it stayed over the
+// map through the intro triad and the rings). None existed for glosses, so this reuses the app's one standard hold for
+// things shown without the student's act: 10 s, the value of MARK_POINT_HOLD_MS (features/marks.ts), ARC_POINT_HOLD_MS,
+// FLOW_POINT_HOLD_MS, INTRO_POINT_HOLD_MS, NEXT_POINT_HOLD_MS, QUESTION_POINT_HOLD_MS and USHER_HOLD_MS (a test asserts
+// they agree). Not imported from marks.ts, which imports this file. Event glosses are unchanged (they still end at the
+// student's next act); only the owner's floodplain gloss, the one moment-timed gloss, gets the period.
+export const GLOSS_MOMENT_HOLD_MS = 10_000;
 export const glossesOn = (search: string): boolean => new URLSearchParams(search).get(GLOSSES_PARAM) === "1";
 
 // ---- The table ---------------------------------------------------------------------------------------------------
@@ -279,7 +292,10 @@ export interface GlossText {
 
 // Plan 019, unit F3: with wildfire's gloss rows (W4-W-*, all draft). Plan 020, unit FR2: and flood's framing rows (W-FR-*,
 // the invitations' words).
-const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map([...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS, ...FLOOD_FRAMING_WORDS].map((r) => [r.id, r]));
+// Plan 031, unit G (G1): and the tour-only glosses' rows: flood's and the Lab's (W4-tour-*, contracts
+// FLOOD_TOUR_GLOSS_WORDS) and Evolution Readiness's (W4-E-*, EVO_GLOSS_WORDS), the owner's round-12 words; the id forms
+// collide with no other. Was without FLOOD_TOUR_GLOSS_WORDS and EVO_GLOSS_WORDS.
+const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map([...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS, ...FLOOD_FRAMING_WORDS, ...FLOOD_TOUR_GLOSS_WORDS, ...EVO_GLOSS_WORDS].map((r) => [r.id, r]));
 
 // The lines a gloss shows on a page with this search: only words its rows allow (TD5); none when none may be shown.
 export function glossLines(g: GlossSpec, value: string | null, search: string): GlossText[] {
@@ -403,6 +419,8 @@ export interface GlossesOptions {
   readonly pollMs?: number;
   readonly host?: HTMLElement;
   readonly momentsOf?: MomentsOf;
+  // Plan 031, unit G (G2): the display period of a moment-timed gloss (absent: GLOSS_MOMENT_HOLD_MS). For tests.
+  readonly momentHoldMs?: number;
 }
 
 type Lookup = (anchor: string) => AnchorLookup;
@@ -447,6 +465,8 @@ export function mountGlosses(
     rect: Rect;
     anchorRect: Rect;
     timer: number;
+    // Plan 031, unit G (G2): the display period's timeout for a moment-timed gloss (0: none).
+    hold: number;
   }
   let showing: Showing | null = null;
 
@@ -474,6 +494,7 @@ export function mountGlosses(
   const end = (why: string): void => {
     if (showing === null) return;
     window.clearInterval(showing.timer);
+    if (showing.hold !== 0) window.clearTimeout(showing.hold);
     showing.element.remove();
     log.push({ glosses: showing.glosses, ended: why });
     showing = null;
@@ -518,8 +539,15 @@ export function mountGlosses(
     }
     setRect(element, at);
     element.style.visibility = "visible";
-    const s: Showing = { glosses: ids, trigger, anchor: first.anchor, element, rect: at, anchorRect: target.rect, timer: 0 };
+    const s: Showing = { glosses: ids, trigger, anchor: first.anchor, element, rect: at, anchorRect: target.rect, timer: 0, hold: 0 };
     showing = s;
+    // Plan 031, unit G (G2): a moment-timed gloss (flood's floodplain) goes by itself after the display period.
+    if (due.some((d) => { const g = table.find((x) => x.id === d.gloss); return g !== undefined && "seenFlooded" in g.when; })) {
+      const holdMs = opts.momentHoldMs ?? GLOSS_MOMENT_HOLD_MS;
+      s.hold = window.setTimeout(() => {
+        if (showing === s) end(`the display period (${holdMs} ms)`);
+      }, holdMs);
+    }
     log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: true, rect: at, anchorRect: target.rect, rows: lines.map((l) => l.row) });
     s.timer = window.setInterval(() => {
       if (showing !== s) return;

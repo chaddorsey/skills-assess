@@ -100,7 +100,9 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
       "evolution-readiness": ["glosses", "resources", "situations"],
       // Plan 016, unit L8 (named by the orchestrator after L8's bail-out, 2026-12-07): the Lab face's own ladder and
       // situations tables (LAB_LADDER_TARGET_TABLE, LAB_SITUATION_ROWS), not flood's (was: lab: []).
-      lab: ["ladder", "situations"],
+      // Plan 031, unit G (named edit; was ["ladder", "situations"]): the Lab face's own glosses (LAB_GLOSSES, three
+      // tour-only glosses; not flood's table).
+      lab: ["glosses", "ladder", "situations"],
     });
   });
 });

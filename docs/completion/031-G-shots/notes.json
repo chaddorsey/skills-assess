@@ -1,0 +1,286 @@
+{
+  "wf slide 1": {
+    "text": "Not all wildfires are alike\n\nSome wildfires spread fast. Some spread slowly. It depends on the land, the plants and the weather.",
+    "alt": ""
+  },
+  "wf slide 2": {
+    "text": "Dry hills, green hills\n\nIn a drought, plants dry out. Dry plants catch fire much more easily than green ones.",
+    "alt": ""
+  },
+  "wf slide 3": {
+    "text": "Two zones, two fires\n\nThe Wildfire Explorer has two zones. You can set them up differently and start a fire in each.\n\nWhich fire do you think will spread faster?",
+    "alt": "The model's mountain land seen from above. A fire has burned a black patch, and its red edge is spreading up the slope."
+  },
+  "wf-deck FAILED": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed",
+  "gloss maps-tab": {
+    "showing": {
+      "anchor": "maps-tab",
+      "rows": [
+        "W4-tour-maps"
+      ],
+      "rect": {
+        "x": 505,
+        "y": 202,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "View the land in different ways, such as mountain heights."
+  },
+  "gloss time-slider": {
+    "showing": {
+      "anchor": "time-slider",
+      "rows": [
+        "W4-tour-time-slider"
+      ],
+      "rect": {
+        "x": 508,
+        "y": 686,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "Drag the time slider to see any moment of the flood again."
+  },
+  "gloss start-stop-button": {
+    "showing": {
+      "anchor": "start-stop-button",
+      "rows": [
+        "W4-tour-start"
+      ],
+      "rect": {
+        "x": 507,
+        "y": 689,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "Press the button to start the storm and pause it again."
+  },
+  "flood tour glosses log": [
+    {
+      "anchor": "rain-intensity",
+      "shown": true,
+      "rows": [
+        "W4-amount-of-rain"
+      ],
+      "rect": {
+        "x": 456,
+        "y": 687,
+        "width": 260,
+        "height": 50
+      }
+    },
+    {
+      "anchor": "rain-intensity",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "rain-duration",
+      "shown": true,
+      "rows": [
+        "W4-storm-duration"
+      ],
+      "rect": {
+        "x": 424,
+        "y": 543,
+        "width": 260,
+        "height": 67
+      }
+    },
+    {
+      "anchor": "rain-duration",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "starting-water-level",
+      "shown": true,
+      "rows": [
+        "W4-starting-water-level"
+      ],
+      "rect": {
+        "x": 508,
+        "y": 538,
+        "width": 260,
+        "height": 67
+      }
+    },
+    {
+      "anchor": "starting-water-level",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "graph-tab",
+      "shown": true,
+      "rows": [
+        "W4-flood-size"
+      ],
+      "rect": {
+        "x": 508,
+        "y": 198,
+        "width": 260,
+        "height": 50
+      }
+    },
+    {
+      "anchor": "graph-tab",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "maps-tab",
+      "shown": true,
+      "rows": [
+        "W4-tour-maps"
+      ],
+      "rect": {
+        "x": 505,
+        "y": 202,
+        "width": 260,
+        "height": 50
+      }
+    },
+    {
+      "anchor": "maps-tab",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "time-slider",
+      "shown": true,
+      "rows": [
+        "W4-tour-time-slider"
+      ],
+      "rect": {
+        "x": 508,
+        "y": 686,
+        "width": 260,
+        "height": 50
+      }
+    },
+    {
+      "anchor": "time-slider",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "start-stop-button",
+      "shown": true,
+      "rows": [
+        "W4-tour-start"
+      ],
+      "rect": {
+        "x": 507,
+        "y": 689,
+        "width": 260,
+        "height": 50
+      }
+    }
+  ],
+  "gloss add-seeds": {
+    "showing": {
+      "anchor": "add-seeds",
+      "rows": [
+        "W4-E-tour-seeds"
+      ],
+      "rect": {
+        "x": 472,
+        "y": 577,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "To plant a seed, click a seed packet, then click a flower box to plant."
+  },
+  "gloss play": {
+    "showing": {
+      "anchor": "play",
+      "rows": [
+        "W4-E-tour-play"
+      ],
+      "rect": {
+        "x": 416,
+        "y": 577,
+        "width": 260,
+        "height": 50
+      }
+    },
+    "text": "Start the model, then press again to pause."
+  },
+  "evo tour glosses log": [
+    {
+      "anchor": "add-seeds",
+      "shown": true,
+      "rows": [
+        "W4-E-tour-seeds"
+      ],
+      "rect": {
+        "x": 472,
+        "y": 577,
+        "width": 260,
+        "height": 50
+      }
+    },
+    {
+      "anchor": "add-seeds",
+      "ended": "the tour cleared its ring"
+    },
+    {
+      "anchor": "play",
+      "shown": true,
+      "rows": [
+        "W4-E-tour-play"
+      ],
+      "rect": {
+        "x": 416,
+        "y": 577,
+        "width": 260,
+        "height": 50
+      }
+    }
+  ],
+  "floodplain shown for (ms, approx.)": 9967,
+  "glosses log tail": [
+    {
+      "glosses": [
+        "graph-end"
+      ],
+      "ended": "another gloss"
+    },
+    {
+      "glosses": [
+        "floodplain"
+      ],
+      "seq": 10,
+      "anchor": "side-panel",
+      "shown": true,
+      "rect": {
+        "x": 504,
+        "y": 402,
+        "width": 260,
+        "height": 67
+      },
+      "anchorRect": {
+        "x": 772,
+        "y": 96,
+        "width": 472,
+        "height": 679
+      },
+      "rows": [
+        "W10-floodplain"
+      ]
+    },
+    {
+      "glosses": [
+        "floodplain"
+      ],
+      "ended": "the display period (10000 ms)"
+    }
+  ],
+  "signs": [
+    "ST-FI-001",
+    "ST-FI-003",
+    "ST-F-009"
+  ],
+  "pill": {
+    "text": "I disagree: When the rain stops, the flood is over.",
+    "stance": "disagree"
+  }
+}

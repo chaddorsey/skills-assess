@@ -26,13 +26,24 @@ describe("which gloss a ringed control shows (the curriculum's control glosses, 
     expect(rows("graph-tab")).toEqual(["W4-flood-size"]);
     expect(rows("levees-button")).toEqual(["W4-levee-word", "W4-levee-tool"]);
     expect(rows("gauge-2-tab")).toEqual(["W4-river-stage", "W4-cross-section", "W4-cross-section", "W4-cross-section"]);
-    for (const none of ["maps-tab", "time-slider", "start-stop-button", "side-panel", "page:notebook"]) expect(rows(none), none).toEqual([]);
+    // Plan 031, unit G (named edit; was: maps-tab, time-slider, start-stop-button and page:notebook among the "none"):
+    // the owner's round-12 tour-only glosses.
+    expect(rows("maps-tab")).toEqual(["W4-tour-maps"]);
+    expect(rows("time-slider")).toEqual(["W4-tour-time-slider"]);
+    expect(rows("start-stop-button")).toEqual(["W4-tour-start"]);
+    expect(rows("page:question")).toEqual(["W4-tour-question"]);
+    expect(rows("page:notebook")).toEqual(["W4-tour-notebook"]);
+    expect(rows("model-tab:lab:a2p5")).toEqual(["W4-tour-lab-tabs"]);
+    expect(rows("model-tab:lab:a3p2")).toEqual(["W4-tour-lab-tabs"]);
+    expect(controlGlossLines(FLOOD_GLOSSES, "start-stop-button")[0]!.text).toBe("Press the button to start the storm and pause it again.");
+    for (const none of ["side-panel"]) expect(rows(none), none).toEqual([]);
     expect(controlGlossLines(FLOOD_GLOSSES, "rain-intensity")).toEqual([{ gloss: "amount-of-rain", row: "W4-amount-of-rain", text: rowText("W4-amount-of-rain") }]);
   });
 
-  it("wildfire: the Spark has one; the graph tab has none (its gloss is on the panel, right-panel)", () => {
+  // Plan 031, unit G (named edit; was "the graph tab has none"): the graph tab has the owner's tour-only gloss.
+  it("wildfire: the Spark has one; the graph tab has the owner's tour-only gloss", () => {
     expect(controlGlossLines(WILDFIRE_GLOSSES, "spark-button").map((l) => [l.row, l.text])).toEqual([["W4-W-spark", rowText("W4-W-spark")]]);
-    expect(controlGlossLines(WILDFIRE_GLOSSES, "right-panel-tab")).toEqual([]);
+    expect(controlGlossLines(WILDFIRE_GLOSSES, "right-panel-tab")).toEqual([{ gloss: "tour-graph-tab", row: "W4-W-tour-graph-tab", text: "Shows the number of acres burned in each zone." }]);
   });
 
   it("a draft line is never shown, even with drafts=1; no table: none", () => {
@@ -54,16 +65,25 @@ describe("which gloss a ringed control shows (the curriculum's control glosses, 
       return Object.fromEntries(Object.entries(shaped).map(([n, s]) => [n, tourGlossStops(s, curriculumFor(sim)?.glosses as never).map((x) => `${x.anchor}${x.rows.length ? ` ${x.rows.join("+")}` : ""}`)]));
     };
     expect(report("flooding-model")).toEqual({
-      "tour-a1p7": ["rain-intensity W4-amount-of-rain", "rain-duration W4-storm-duration", "starting-water-level W4-starting-water-level", "graph-tab W4-flood-size", "maps-tab", "time-slider", "start-stop-button"],
-      "tour-a2p6": ["gauge-1-tab W4-river-stage+W4-cross-section", "gauge-2-tab W4-river-stage+W4-cross-section", "gauge-3-tab W4-river-stage+W4-cross-section", "start-stop-button"],
-      "tour-a4p5": ["levees-button W4-levee-word+W4-levee-tool", "start-stop-button"],
-      "tour-a5p5": ["levees-button W4-levee-word+W4-levee-tool", "start-stop-button"],
-      "tour-open": ["page:question", "maps-tab", "page:notebook", "model-tab:lab:a2p5", "model-tab:lab:a3p2", "start-stop-button"],
+      // Plan 031, unit G (named edit; was the same lists with no row at maps-tab, time-slider, start-stop-button,
+      // page:question, page:notebook and the Lab tabs): every flood stop now has a gloss.
+      "tour-a1p7": ["rain-intensity W4-amount-of-rain", "rain-duration W4-storm-duration", "starting-water-level W4-starting-water-level", "graph-tab W4-flood-size", "maps-tab W4-tour-maps", "time-slider W4-tour-time-slider", "start-stop-button W4-tour-start"],
+      "tour-a2p6": ["gauge-1-tab W4-river-stage+W4-cross-section", "gauge-2-tab W4-river-stage+W4-cross-section", "gauge-3-tab W4-river-stage+W4-cross-section", "start-stop-button W4-tour-start"],
+      "tour-a4p5": ["levees-button W4-levee-word+W4-levee-tool", "start-stop-button W4-tour-start"],
+      "tour-a5p5": ["levees-button W4-levee-word+W4-levee-tool", "start-stop-button W4-tour-start"],
+      "tour-open": ["page:question W4-tour-question", "maps-tab W4-tour-maps", "page:notebook W4-tour-notebook", "model-tab:lab:a2p5 W4-tour-lab-tabs", "model-tab:lab:a3p2 W4-tour-lab-tabs", "start-stop-button W4-tour-start"],
     });
-    expect(report("wildfire-model")).toEqual({ "tour-a2p3": ["spark-button W4-W-spark"], "tour-a2p4": ["right-panel-tab"], "tour-a2p5": ["spark-button W4-W-spark"] });
-    // Evolution Readiness (its glosses member is empty; its vocabulary glosses terms in text) and the Lab (no glosses
-    // member): no stop has a gloss.
-    for (const key of ["evolution-readiness", "lab"]) for (const [n, stops] of Object.entries(report(key))) for (const s of stops) expect(s, `${key} ${n}`).not.toContain(" ");
+    expect(report("wildfire-model")).toEqual({ "tour-a2p3": ["spark-button W4-W-spark"], "tour-a2p4": ["right-panel-tab W4-W-tour-graph-tab"], "tour-a2p5": ["spark-button W4-W-spark"] });
+    // Plan 031, unit G (named edit; was: no Evolution Readiness or Lab stop has a gloss): every stop has one but
+    // Evolution Readiness's White/Sandy/Brown radios (mountains1; the owner rejected its gloss).
+    for (const key of ["evolution-readiness", "lab"])
+      for (const [n, stops] of Object.entries(report(key)))
+        for (const s of stops) {
+          if (s === "mountains1") continue;
+          expect(s, `${key} ${n}`).toMatch(/ W4-(E-)?tour-[a-z-]+$/);
+        }
+    expect(Object.values(report("evolution-readiness")).flat()).toContain("mountains1");
+    expect(Object.values(report("lab")).flat().filter((s) => / W4-tour-lab-/.test(s)).length).toBeGreaterThan(0);
     expect(Object.keys(report("evolution-readiness"))).toHaveLength(21);
   });
 });
@@ -124,12 +144,29 @@ describe("the tour gloss box", () => {
   });
 
   it("a control with no approved gloss shows none, but its ring is still kept clear; an absent anchor shows none", () => {
-    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES);
+    // Plan 031, unit G (named edit; was flood's FLOOD_GLOSSES, whose Start now has a gloss): a table with no gloss for Start.
+    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES.filter((g) => !("tour" in g.when)));
     box.ring("start-stop-button");
     expect(glosses()).toHaveLength(0);
     expect(box.keepClear()).toEqual([{ x: 552, y: 735, width: 76, height: 76 }]);
     box.ring("rain-duration");
     expect(box.log().at(-1)).toEqual({ anchor: "rain-duration", shown: false, why: "anchor rain-duration is not on screen" });
+  });
+
+  // Plan 031, unit G (G1): a page anchor (the open page's notebook) is found through the tour's own lookup (ringRect),
+  // which the bridge does not know, and its gloss is placed in the page's viewport (the control is outside the frame).
+  it("plan 031 G1: a page anchor's gloss is found by the tour's lookup and shown; without that lookup it is not on screen", () => {
+    const notebook: Rect = { x: 880, y: 300, width: 120, height: 40 }; // inside jsdom's 1024 x 768 viewport
+    const ringRect = (id: string): AnchorLookup => (id === "page:notebook" ? { found: true, testId: id, rect: notebook } : lookup(id));
+    const box = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES, { ringRect });
+    box.ring("page:notebook");
+    expect(glosses()).toHaveLength(1);
+    expect(glosses()[0]!.textContent).toBe("Find your questions, claims and runs in the notebook.");
+    const grown = { x: notebook.x - RING_OUTSET_PX, y: notebook.y - RING_OUTSET_PX, width: notebook.width + 2 * RING_OUTSET_PX, height: notebook.height + 2 * RING_OUTSET_PX };
+    expect(overlaps(box.showing()!.rect, grown)).toBe(false);
+    const bare = createTourGlossBox({ sim: flood, frame }, { anchorRect: lookup }, FLOOD_GLOSSES);
+    bare.ring("page:notebook");
+    expect(bare.log().at(-1)).toEqual({ anchor: "page:notebook", shown: false, why: "anchor page:notebook is not on screen" });
   });
 
   it("the gloss and the tour's caption keep off each other", () => {

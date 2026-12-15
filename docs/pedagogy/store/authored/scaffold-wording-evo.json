@@ -5244,8 +5244,265 @@
    ]
   }
  ],
- "_aboutGlosses": "The words of the glosses (EVO_GLOSS_WORDS, rows W4-E-*). Empty: none of the eight scientist's words is used, so no gloss exists (glosses-evo.json).",
- "glosses": [],
+ "_aboutGlosses": "The words of the glosses (EVO_GLOSS_WORDS, rows W4-E-*). Empty: none of the eight scientist's words is used, so no gloss exists (glosses-evo.json). Amended 2026-12-15 by plan 031 unit G (docs/completion/031-G.md): sixteen rows, each approved with the owner's mark, W4-E-tour-*, the owner's round-12 edits exactly (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json, rows W3-gloss-evo-*), the words of tour-only control glosses (glosses-evo.json `tourGlosses`); the White/Sandy/Brown line was rejected (W3-gloss-evo-ground: reject) and has no row. Still no gloss for a scientist's word.",
+ "glosses": [
+  {
+   "id": "W4-E-tour-seeds",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside add-seeds, add-seeds-1, add-seeds-x at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Seeds: click a seed packet, then click a flower box to plant.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-seeds); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "To plant a seed, click a seed packet, then click a flower box to plant.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-seeds: the owner's round-12 answer W3-gloss-evo-seeds: edit, \"To plant a seed, click a seed packet, then click a flower box to plant.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-grass",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside add-grass, add-grass-a at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Grass: click it, then click in the field to plant grass.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-grass); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "To plant grass, click the grass button, then click in the field to plant.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-grass: the owner's round-12 answer W3-gloss-evo-grass: edit, \"To plant grass, click the grass button, then click in the field to plant.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-rabbits",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside add-rabbits at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Rabbits: adds rabbits to the model.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-rabbits); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Add rabbits to the model.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-rabbits: the owner's round-12 answer W3-gloss-evo-rabbits: edit, \"Add rabbits to the model.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-foxes",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside add-foxes at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Foxes: adds foxes to the model.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-foxes); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Add foxes to the model.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-foxes: the owner's round-12 answer W3-gloss-evo-foxes: edit, \"Add foxes to the model.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-remove",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside remove-foxes, remove-hawks at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Remove: takes these animals out of the model.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-remove); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Take animals out of the model.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-remove: the owner's round-12 answer W3-gloss-evo-remove: edit, \"Take animals out of the model.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-build-dam",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside build-button at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Build Dam: puts a dam in the model.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-build-dam); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Add a dam in the model.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-build-dam: the owner's round-12 answer W3-gloss-evo-build-dam: edit, \"Add a dam in the model.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-remove-dam",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside remove-button at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Remove Dam: takes the dam away.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-remove-dam); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Remove the dam from the model.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-remove-dam: the owner's round-12 answer W3-gloss-evo-remove-dam: edit, \"Remove the dam from the model.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-graph",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside make-graph at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Graph: shows how many plants there are.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-graph); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Shows how many plants there are.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-graph: the owner's round-12 answer W3-gloss-evo-graph: edit, \"Shows how many plants there are.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-info",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside info at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Information Tool: click a plant to learn more about it.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-info); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Click a plant to learn more about it.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-info: the owner's round-12 answer W3-gloss-evo-info: edit, \"Click a plant to learn more about it.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-carry",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside carry at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Carry: picks up a plant so you can move it.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-carry); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Pick up a plant so you can move it.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-carry: the owner's round-12 answer W3-gloss-evo-carry: edit, \"Pick up a plant so you can move it.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-show-graph",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside chart-visibility at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Show Graph: shows or hides the graph.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-show-graph); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Show or hide the graph.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-show-graph: the owner's round-12 answer W3-gloss-evo-show-graph: edit, \"Show or hide the graph.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-arrows",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside up at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Arrows: move your rabbit up, down, left and right.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-arrows); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Move your rabbit up, down, left and right.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-arrows: the owner's round-12 answer W3-gloss-evo-arrows: edit, \"Move your rabbit up, down, left and right.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-hunger",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside hunger-slider at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Hunger meter: shows how hungry your rabbit is.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-hunger); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Shows how hungry your rabbit is.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-hunger: the owner's round-12 answer W3-gloss-evo-hunger: edit, \"Shows how hungry your rabbit is.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-rainfall",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside water-level-select at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Rainfall: choose how much rain falls.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-rainfall); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Choose how much rain falls.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-rainfall: the owner's round-12 answer W3-gloss-evo-rainfall: edit, \"Choose how much rain falls.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-ok",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside rain-ok at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Ok: starts with the rainfall you chose.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-ok); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Start the model with the rainfall you chose.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-ok: the owner's round-12 answer W3-gloss-evo-ok: edit, \"Start the model with the rainfall you chose.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  },
+  {
+   "id": "W4-E-tour-play",
+   "section": "W4-E",
+   "where": "A TOUR-ONLY gloss beside play at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss).",
+   "a": "\"Play: starts the model. Press it again to pause.\"",
+   "b": "",
+   "source": "A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-play); the row's text is the owner's edit, which replaces the whole draft.",
+   "flag": "label",
+   "text": "Start the model, then press again to pause.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-G.md",
+    "answer": "row W4-E-tour-play: the owner's round-12 answer W3-gloss-evo-play: edit, \"Start the model, then press again to pause.\" (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
+   }
+  }
+ ],
  "_aboutFraming": "Plan 028, unit LO (docs/completion/028-LO.md; the owner's O-prompts = yes in round 2, \"Carry each real page's own prompt into the app, as flood does?\", plan 028 section 8h): the real Concord model pages' own prompts (docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), placed as flood places its framing lines (W-FR-*, plan 020 unit FR2): `framingPlaces.cards` puts a page's prompt (its \"Your challenge:\" line or its lead question) under the central question on the question card of the deck shown on that page, and `framingPlaces.tourCaptions` puts a page's own instruction beside the control its page tour rings. Rows W-FR-E-<page>-card and W-FR-E-<page>-cap-<control> (EVO_FRAMING_WORDS). `basis` \"verbatim\": the text occurs in the real page after the source's picture markers ([image ...]) and bracketed ids are taken out (`imageLeftOut` true when one was); \"paraphrase\": our change of the real sentence named in `paraphraseOf` (new student-facing wording; the convention of W-CX-a8-1-s1). A card line is left out where the page's prompt is already a sentence of the deck shown there (a4p2, a4p3, a5p2, a6p2, a7p3, a7p5, a10p5, a10p8, a10p9). Every row is a DRAFT: a card line shows only with drafts=1, marked; a caption never shows until approved (features/tour-captions.ts). Plan 028 unit LO2 (docs/completion/028-LO2.md): the owner approved all 50 rows on the round-3 review page (2026-12-11; W-FR-E-a5p4-card with the slip \"as little as money\" fixed), so every card line and every caption now shows without drafts=1.",
  "framing": [
   {

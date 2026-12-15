@@ -13,7 +13,7 @@
 //
 // Members, unit by unit (plan 016 6b.3): L1 gives K1 (the Lab's two pages) and K5 (flood's wording rows, by
 // reference). Claims content (K2 to K4) is plan 016 L5's and the owner's (OL13); the face gains no opening, glosses or
-// resources (OL11). L4 gives K6 (the Lab's sentence starter words: draft rows W-ST-lab-*, the owner's alone, OL5; the
+// resources (OL11; plan 031 unit G reversed it for three tour-only glosses, see `glosses` below). L4 gives K6 (the Lab's sentence starter words: draft rows W-ST-lab-*, the owner's alone, OL5; the
 // Lab adapter's starterVocabulary names their ids). L5 gives K2 to K4, every one PROPOSED (`drafts`) until the owner
 // approved the review sheet (docs/pedagogy/review/lab-link-2026-12-07.md) on 2026-12-07, verbatim "lab claims review is
 // good as it stands now"; entered by unit L5m (docs/completion/016-L5m.md). Since L5m (each departure below is named):
@@ -82,6 +82,7 @@ import {
 } from "@hazbot/contracts";
 import { LAB_LADDER_CEILING, LAB_LADDER_TARGET_TABLE } from "../../engine/ladder/lab-targets";
 import { FLOOD_CURRICULUM_ID, floodCurriculum, type FloodCurriculumParts } from "./index";
+import { LAB_GLOSSES } from "./glosses";
 import { COMPANION_SITUATION_ROWS, FLOOD_SCAFFOLD_DEFAULTS, LAB_SITUATION_ROWS, type FloodScaffoldDecisions, type LabSituationRow } from "./situations";
 
 // Plan 016, unit L8: the Lab face's member types (flood's, with the Lab's ladder and situations).
@@ -169,6 +170,10 @@ export const labFace: Curriculum<LabFaceParts> = {
   arcStages: { introPages: 2, adaptUntilPage: 4, places: LAB_ACTIVITY_PAGES },
   // K16 (plan 031, unit W2): flood's approved questions for activities 2 and 3, by reference (LAB_QUESTIONS, above).
   questions: LAB_QUESTIONS,
+  // K7 (plan 031, unit G, G1; the owner's round-12 answer W3-gloss-lab: c1, 2026-12-15, which reverses OL11 for these
+  // three controls only): tour-only glosses for the Lab tours' three control stops (./glosses.ts LAB_GLOSSES). They show
+  // only while the Lab's page tour plays (tour=1, which is NOT in the Lab's profile), never as first-use glosses.
+  glosses: LAB_GLOSSES,
 };
 
 // Plan 016, unit L5 (section 2.2): what claims/linked.ts `linkedPieces` reads for the open flood page with the Lab as
