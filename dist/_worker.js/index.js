@@ -4911,7 +4911,7 @@ var CAPS = {
   small: 4 * 1024
   // place, copy
 };
-var ITEM_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._-]{0,199}$/;
+var ITEM_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._#-]{0,199}$/;
 var MARK_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$/;
 var PAGE_SHAPE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/;
 var isItemName = /* @__PURE__ */ __name((s) => ITEM_SHAPE.test(s) && !s.includes(".."), "isItemName");
