@@ -39,6 +39,10 @@ export const FIRST_ATTACH_STEPS = ["claim:attach-open", "claim:runs-box", "claim
 export type FirstAttachStep = (typeof FIRST_ATTACH_STEPS)[number];
 export const FLOW_STORYBOARD_ANCHOR = "storyboard:open";
 export const FLOW_PILL_ANCHOR = "claim:posted-pill";
+// When the first claim's card is on a hidden notebook tab (saving a run shows My Runs: smoke run f031b, measured), the
+// guide rings the notebook's tab strip (the existing page anchor, features/page-anchors.ts PAGE_ANCHORS) until the
+// student opens My Claims; nothing is opened for the student (as unit N's N9). Row F-tab-ring.
+export const FLOW_TABS_ANCHOR = "page:notebook";
 // I3-F5: the celebration, composed from Hazbot's existing emotes (contracts EMOTES; assets/hazbot/clips.json): his
 // biggest, `celebrate`, then `react-positive`, then `celebrate` again. There is no bigger celebration clip (row F-art).
 export const FLOW_CELEBRATION = ["celebrate", "react-positive", "celebrate"] as const;
@@ -211,7 +215,7 @@ export function createFirstFlow(
     // Its own acts still queued (a ring being made). Its own 10 s hold does NOT block the next step: the student's act
     // on the ringed control moves the guide on at once (the hold's goHome is then skipped).
     if (busyActs > 0) return "this flow's acts are being made";
-    const foreign = [...ringsUp(entries)].filter((a) => !OURS(a));
+    const foreign = [...ringsUp(entries)].filter((a) => !OURS(a) && a !== ringing);
     if (foreign.length > 0) return `another ring is up (${foreign.join(", ")})`;
     return null;
   };
@@ -239,14 +243,19 @@ export function createFirstFlow(
         return;
       }
       if (step === null) {
-        if (ringing !== null && ringing.startsWith("claim:") && why === null) clearOurs();
+        const onHiddenTab = card !== null && card.closest('[role="tabpanel"][hidden]') !== null;
+        if (onHiddenTab && o.doc.querySelector('[data-testid="notebook-tabs"]') !== null) {
+          if (why === null && ringing !== FLOW_TABS_ANCHOR) ring(FLOW_TABS_ANCHOR);
+          return;
+        }
+        if (ringing !== null && (ringing.startsWith("claim:") || ringing === FLOW_TABS_ANCHOR) && why === null) clearOurs();
         return;
       }
       if (why !== null) return;
       if (ringing !== step) ring(step);
       return;
     }
-    if (ringing !== null && ringing.startsWith("claim:") && why === null) clearOurs();
+    if (ringing !== null && (ringing.startsWith("claim:") || ringing === FLOW_TABS_ANCHOR) && why === null) clearOurs();
     if (reading.need === "await-run" && reading.claim !== null && reading.statement !== null && why === null) {
       // "if needed after a qualifying run is completed": the save point for the latest closed run of the page, while its
       // save window is open ("Save this run" shown and enabled), once per run, when that run qualifies.
@@ -347,7 +356,7 @@ export function createFirstFlow(
     active: () => {
       if (celebrating) return true;
       const entries = o.record.entries();
-      return firstAttachReading({ entries, page: o.page(), reader: o.reader, truthOf: o.truthOf }).need === "guide" || (ringing !== null && ringing.startsWith("claim:"));
+      return firstAttachReading({ entries, page: o.page(), reader: o.reader, truthOf: o.truthOf }).need === "guide" || (ringing !== null && (ringing.startsWith("claim:") || ringing === FLOW_TABS_ANCHOR));
     },
     status: () => {
       const entries = o.record.entries();

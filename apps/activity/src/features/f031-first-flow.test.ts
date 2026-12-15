@@ -271,6 +271,30 @@ describe("plan 031 I3-F4 / I3-F5: the guided first attach-and-post, then the cel
     p.chooser.dispose();
   });
 
+  // Found by smoke run f031b: saving a run shows the notebook's My Runs tab, so the first claim's card was on a hidden tab
+  // and the guide had nothing to ring. Now it rings the tab strip (page:notebook) until My Claims is open again.
+  it("the first claim's card on a hidden notebook tab: the tab strip is rung; back on My Claims, the step's ring again", async () => {
+    const p = page(INTRO);
+    await toFirstClaim(p);
+    await p.quiet(2_000);
+    expect(p.pulses().at(-1)).toBe("pulse claim:attach-open");
+    const tabs = document.createElement("div");
+    tabs.dataset.testid = "notebook-tabs";
+    const panel = document.createElement("div");
+    panel.setAttribute("role", "tabpanel");
+    app.before(tabs, panel);
+    panel.append(app);
+    panel.hidden = true; // the student is on My Runs
+    document.dispatchEvent(new Event("click"));
+    await p.quiet(2_000);
+    expect(p.pulses().at(-1)).toBe("pulse page:notebook");
+    panel.hidden = false; // back on My Claims
+    document.dispatchEvent(new Event("click"));
+    await p.quiet(2_000);
+    expect(p.pulses().slice(-2)).toEqual(["pulse page:notebook", "pulse claim:attach-open"]);
+    p.chooser.dispose();
+  });
+
   it("abandoned quietly when the first claim is discarded; never for a second claim", async () => {
     const p = page(INTRO);
     await toFirstClaim(p);
