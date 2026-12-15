@@ -1158,12 +1158,16 @@ test('WF7: wildfire\'s starter rows are 16 W-ST-W-*, all approved by "build it";
 import { checkWildfireContext, checkWildfireContextCommitted, renderWildfireContextMemberTs, WILDFIRE_CONTEXT_MEMBER_OUT, WILDFIRE_AUTHORED as W1_WILDFIRE } from './pedagogy-scaffold-wording.mjs';
 // Plan 031, unit G (named edit; was "every row a draft"): set B and the captions are approved (the owner's round-12
 // answers); the two new alt texts stay drafts.
-test('CX-W (plan 031 W1): the wildfire deck and captions pass their checks; set B and the captions approved, the two new alt texts drafts; the committed outputs are current', () => {
+test('CX-W (plan 031 W1): the wildfire deck and captions pass their checks; set B, the captions and (unit K) the two alt texts approved; the committed outputs are current', () => {
   const d = JSON.parse(readFileSync(path.join(ROOT, W1_WILDFIRE), 'utf8'));
   assert.deepEqual(checkWildfireContext(d), []);
   assert.deepEqual(checkWildfireContextCommitted(), []);
-  assert.deepEqual([...d.context, ...d.framing].filter((r) => r.status === 'draft').map((r) => r.id), ['W-CX-W-a2p3-b1-alt', 'W-CX-W-a2p3-b2-alt']);
-  assert.ok([...d.context, ...d.framing].every((r) => r.status === 'draft' || r.approvedBy.sheet === 'docs/pedagogy/review/answers-2026-12-15-round-12/responses.json'));
+  // Plan 031, unit K (K2; named edit; was the two alt rows drafts, every other row's approvedBy the round-12 answers): the owner, 2026-12-15,
+  // "And approve the two alt text wordings." Every row is approved; the two alt rows name the plan (the owner's chat words).
+  const ALT = ['W-CX-W-a2p3-b1-alt', 'W-CX-W-a2p3-b2-alt'];
+  assert.deepEqual([...d.context, ...d.framing].filter((r) => r.status === 'draft').map((r) => r.id), []);
+  assert.ok([...d.context, ...d.framing].every((r) => r.approvedBy.sheet === (ALT.includes(r.id) ? 'docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md' : 'docs/pedagogy/review/answers-2026-12-15-round-12/responses.json')));
+  for (const id of ALT) assert.match(d.context.find((r) => r.id === id).approvedBy.answer, /"And approve the two alt text wordings\."/);
   assert.equal(readFileSync(path.join(ROOT, WILDFIRE_CONTEXT_MEMBER_OUT), 'utf8'), renderWildfireContextMemberTs(d));
   assert.deepEqual(d.contextDecks.map((x) => [x.id, x.page, x.question, x.slides.length]), [['wildfire-a2', 'a2p3', 'a2', 3]]);
 });
@@ -1173,7 +1177,8 @@ test('CX-W (plan 031 W1): the check refuses a picture not in SOURCES.md, an unus
   mut((x) => { x.contextDecks[0].slides[0].picture.images = ['/resource-media/wildfire/nope.jpg']; }, /not on disk/);
   mut((x) => { x.contextDecks[0].slides.pop(); }, /shown by no slide/);
   // Plan 031, unit G (named edit; was context[0], now approved): a draft alt row marked approved with no record.
-  mut((x) => { x.context.find((r) => r.id === 'W-CX-W-a2p3-b1-alt').status = 'approved'; }, /approved with no approvedBy/);
+  // Plan 031, unit K (K2; named edit; was the draft alt row marked approved): an approved row whose approval record is taken away.
+  mut((x) => { delete x.context.find((r) => r.id === 'W-CX-W-a2p3-b1-alt').approvedBy; }, /approved with no approvedBy/);
   mut((x) => { x.contextDecks[0].slides[0].sentences = ['W-CX-W-nope']; }, /neither a context row nor an approved row/);
   mut((x) => { x.framingPlaces.tourCaptions.a2p4 = []; }, /placed on no tour stop/);
 });
