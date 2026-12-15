@@ -147,6 +147,14 @@ const EYE_LIFT = 0.6 / 14.9;
 const HEAD_MAX_YAW = THREE.MathUtils.degToRad(15);
 const HEAD_MAX_PITCH_UP = THREE.MathUtils.degToRad(8);
 const HEAD_MAX_PITCH_DOWN = THREE.MathUtils.degToRad(6);
+// Plan 031, unit G (G4; the owner, 2026-12-15: "Leave Hazbot's point for now -- can he look upward? Turn his head
+// sideways-up?"): while Hazbot holds a point (pointAt) at a target ABOVE his head, the head may pitch up to 20 degrees
+// instead of 8. With his body turned three-quarters toward the target (pointAt), that pitch tips the face up and toward
+// the target's side on screen: the "sideways-up" look. Procedural, on the existing head bone, on top of the point clip
+// (no new art; the clip and the eye slide caps are unchanged). Any other gaze keeps the caps above. Tried and dropped:
+// an extra on-screen roll of the head toward the target, which in the three-quarter view works against the pitch (the
+// pitch already moves the top of the head away from the target) and cancelled most of the upward read.
+export const HEAD_POINT_UP_PITCH = THREE.MathUtils.degToRad(20);
 // Critically damped springs (rad/s): the eyes settle (95%) in ~0.14 s, the head in ~0.43 s.
 const EYE_OMEGA = 34;
 const HEAD_OMEGA = 11;
@@ -206,6 +214,8 @@ export class Character implements Updatable {
   private holdingOneShot = false;
   private oneShotDone: (() => void) | null = null;
   private gaze: ScreenPoint | null = null;
+  // Plan 031, unit G (G4): the screen side of a held point's target above the head (+1 right, -1 left), or 0 (none).
+  private pointUpSide: -1 | 0 | 1 = 0;
   // eased gaze, in units of the caps: e* = eyes, h* = head; x right, y up
   private readonly gazeState = { ex: 0, vex: 0, ey: 0, vey: 0, hx: 0, vhx: 0, hy: 0, vhy: 0 };
   private eyeSlide = { right: new THREE.Vector3(), up: new THREE.Vector3(), front: new THREE.Vector3() };
@@ -447,6 +457,7 @@ export class Character implements Updatable {
   }
 
   release(fade = 0.35): void {
+    this.pointUpSide = 0;
     if (this.oneShot) this.endOneShot(fade);
   }
 
@@ -556,6 +567,9 @@ export class Character implements Updatable {
     const right = px > this.footPoint().x;
     this.targetFacing = (right ? 1 : -1) * Math.PI * 0.38;
     this.lookAt(px, py);
+    // Plan 031, unit G (G4): a target above the head gets the upward, sideways-up look (gazePass), until the point is
+    // released or the gaze cleared.
+    this.pointUpSide = py < this.headPoint().y ? (right ? 1 : -1) : 0;
     return this.play("point", { hold: true });
   }
 
@@ -623,6 +637,7 @@ export class Character implements Updatable {
 
   clearGaze(): void {
     this.gaze = null;
+    this.pointUpSide = 0;
   }
 
   /** Undo last frame's head turn, so the mixer (or nothing, when no playing
@@ -689,7 +704,9 @@ export class Character implements Updatable {
     const head = this.bones.head;
     this.headBase.copy(head.quaternion);
     const yaw = g.hx * HEAD_MAX_YAW;
-    const pitch = g.hy * (g.hy >= 0 ? HEAD_MAX_PITCH_UP : HEAD_MAX_PITCH_DOWN);
+    // Plan 031, unit G (G4): during a point at a target above, the larger upward pitch.
+    const upLook = this.pointUpSide !== 0 && g.hy > 0;
+    const pitch = g.hy * (g.hy >= 0 ? (upLook ? HEAD_POINT_UP_PITCH : HEAD_MAX_PITCH_UP) : HEAD_MAX_PITCH_DOWN);
     if (Math.abs(yaw) > 1e-6 || Math.abs(pitch) > 1e-6) {
       // model-frame axes, expressed in the head's parent frame
       const toParent = head.parent ? head.parent.getWorldQuaternion(new THREE.Quaternion()).invert() : new THREE.Quaternion();

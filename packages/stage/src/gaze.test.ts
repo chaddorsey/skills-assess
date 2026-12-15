@@ -146,3 +146,30 @@ describe("gaze", () => {
     expect(eyeShift(character, "eye_L").length()).toBeGreaterThan(0);
   });
 });
+
+// Plan 031, unit G (G4; the owner, 2026-12-15: "can he look upward? Turn his head sideways-up?"): a held point at a
+// target above the head pitches the head up further than a point at a level target, and the point's end takes it back.
+describe("plan 031 G4: the upward look while pointing above", () => {
+  const settle = (above: boolean) => {
+    const { character, tick } = setup();
+    const head = character.bones.head;
+    const bind = head.quaternion.clone();
+    const hp = character.headPoint();
+    void character.pointAt(hp.x + 300, above ? hp.y - 400 : hp.y + 50);
+    run(tick, 1.5);
+    return { character, tick, head, bind };
+  };
+  it("turns the head further when the pointed target is above than when it is level, within the caps", () => {
+    const above = settle(true);
+    const level = settle(false);
+    const a = above.head.quaternion.angleTo(above.bind);
+    expect(a).toBeGreaterThan(level.head.quaternion.angleTo(level.bind) + THREE.MathUtils.degToRad(5));
+    expect(a).toBeLessThanOrEqual(THREE.MathUtils.degToRad(20) + THREE.MathUtils.degToRad(15) + 1e-6);
+  });
+  it("ends with the point: faceForward() takes the head back to rest", () => {
+    const s = settle(true);
+    s.character.faceForward();
+    run(s.tick, 2);
+    expect(s.head.quaternion.angleTo(s.bind)).toBeLessThan(1e-6);
+  });
+});
