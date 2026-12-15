@@ -1,0 +1,18 @@
+/* Plan 032, unit CF4: the /alpha pages (docs/completion/032-CF.md). Plain and self-contained: no web fonts, no scripts. */
+:root { color-scheme: light; --ink: #1d2433; --muted: #5a6475; --line: #d9dee7; --accent: #1f5fbf; --bg: #f7f8fa; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.75rem; margin: 0 0 8px; }
+p { margin: 0 0 16px; color: var(--muted); }
+a { color: var(--accent); }
+.back { display: inline-block; margin-bottom: 20px; font-size: 0.95rem; }
+.grid { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
+.card:hover, .card:focus-visible { border-color: var(--accent); }
+.card img, .card .noimg { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9edf3; }
+.card .noimg { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.card span { display: block; padding: 12px 14px; font-weight: 600; }
+.hero { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 8px 0 20px; }
+.start { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.start:hover, .start:focus-visible { background: #174a96; }

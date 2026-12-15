@@ -26,54 +26,40 @@ import os from "node:os";
 import path from "node:path";
 import { API_BASE, DEMO_USERS_API, DEMO_USERS_API_VERSION } from "../api-shape";
 import { isUserId } from "../id";
+import {
+  CAPS,
+  DEMO_USER_PIECES,
+  DEMO_USER_SIMS,
+  SERVER_MAX_BACKUPS,
+  entryShapeProblem,
+  isDotSegment,
+  isItemName,
+  isMarkKey,
+  isPiece,
+  isPlace,
+  isSimKey,
+  linesOf,
+  pageOfLines,
+  type EntryChecks,
+  type UserPlace,
+} from "./rules";
 
 export { API_BASE, DEMO_USERS_API, DEMO_USERS_API_VERSION };
 
-// The simulation keys (sims/index.ts SIM_KEYS; users/server/api.test.ts checks the two agree). Not imported from the
-// registry: it pulls in every adapter, which this Node module must not load.
-export const DEMO_USER_SIMS: readonly string[] = ["wildfire-model", "flooding-model", "connected-bio-spaces", "evolution-readiness", "lab"];
-// contracts CONTENT_PIECES (api.test.ts checks the two agree).
-export const DEMO_USER_PIECES: readonly string[] = ["picture", "state", "replay"];
-// users/local.ts MAX_BACKUPS (api.test.ts checks the two agree).
-export const SERVER_MAX_BACKUPS = 3;
-
-// Request body caps, in bytes.
-export const CAPS = {
-  entry: 512 * 1024, // one record entry (a storyboard entry is at most 131072 characters)
-  content: 16 * 1024 * 1024, // one content piece (a picture, an end state, a replay piece)
-  mark: 2 * 1024 * 1024, // one mark (the storyboard's working copy)
-  small: 4 * 1024, // place, copy
-} as const;
-
-// An item id (evidence/saved.ts itemIdOf: `run:<session>:<seq>`, `moment:<session>:<seq>:<seq>`) and a mark key
-// (`storyboard:<curriculum>`): letters, digits, `:`, `.`, `_`, `-`; starting with a letter or digit; no `..`.
-const ITEM_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._-]{0,199}$/;
-const MARK_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$/;
-const PAGE_SHAPE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/;
-export const isItemName = (s: string): boolean => ITEM_SHAPE.test(s) && !s.includes("..");
-export const isMarkKey = (s: string): boolean => MARK_SHAPE.test(s) && !s.includes("..");
-export const isSimKey = (s: string): boolean => DEMO_USER_SIMS.includes(s);
-export const isPiece = (s: string): boolean => DEMO_USER_PIECES.includes(s);
-// The item's folder name: `:` is not a safe file-name character everywhere; `~` is not in ITEM_SHAPE.
+// The names, caps and shape checks live in users/server/rules.ts (plan 032 CF: shared with the online host,
+// users/server/edge.ts); re-exported here as before.
+export { CAPS, DEMO_USER_PIECES, DEMO_USER_SIMS, SERVER_MAX_BACKUPS, isItemName, isMarkKey, isPiece, isSimKey };
+export type { EntryChecks, UserPlace };
+// The item's folder name: `:` is not a safe file-name character everywhere; `~` is not in an item name's shape.
 const itemDir = (item: string): string => item.replace(/:/g, "~");
 const itemOfDir = (dir: string): string => dir.replace(/~/g, ":");
 
 export const defaultDemoUsersRoot = (): string => process.env.HAZBOT_DEMO_USERS || path.join(os.homedir(), "hazbot-data", "demo-users");
 
-export interface UserPlace {
-  readonly sim: string;
-  readonly page: string | null;
-  readonly at: number;
-}
 interface UserState {
   made: number;
   marks: Record<string, string>;
   place: UserPlace | null;
-}
-
-// The record's own validation of one more entry, given the stored record's text (users/server/checks.ts). Null: fine.
-export interface EntryChecks {
-  entryProblem(priorText: string, line: string): string | null;
 }
 
 export interface DemoUsersApiOptions {
@@ -92,33 +78,6 @@ class HttpError extends Error {
     super(message);
   }
 }
-
-const isPlace = (p: unknown): p is UserPlace => {
-  if (typeof p !== "object" || p === null || Array.isArray(p)) return false;
-  const o = p as Record<string, unknown>;
-  return (
-    typeof o.sim === "string" &&
-    isSimKey(o.sim) &&
-    (o.page === null || (typeof o.page === "string" && PAGE_SHAPE.test(o.page))) &&
-    typeof o.at === "number" &&
-    Number.isFinite(o.at)
-  );
-};
-
-// The page of a record's latest `rung` entry (users/local.ts pageOfRecord, on parsed lines).
-const pageOfLines = (lines: readonly string[]): string | null => {
-  for (let i = lines.length - 1; i >= 0; i--) {
-    try {
-      const e = JSON.parse(lines[i]!) as { kind?: unknown; enteredRung?: unknown };
-      if (e.kind === "rung" && typeof e.enteredRung === "string") return e.enteredRung;
-    } catch {
-      // A corrupt line is skipped, as the browser store skips one.
-    }
-  }
-  return null;
-};
-
-const linesOf = (text: string): string[] => text.split("\n").filter((l) => l.trim() !== "");
 
 export function createDemoUsersApi(o: DemoUsersApiOptions) {
   const root = path.resolve(o.root);
@@ -302,11 +261,9 @@ export function createDemoUsersApi(o: DemoUsersApiOptions) {
     });
 
   const append = async (id: string, sim: string, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> => {
-    if (typeof body !== "object" || body === null || Array.isArray(body)) throw new HttpError(400, "an entry is a JSON object");
+    const shape = entryShapeProblem(body);
+    if (shape !== null) throw new HttpError(400, shape);
     const e = body as Record<string, unknown>;
-    if (typeof e.kind !== "string" || e.kind === "") throw new HttpError(400, "the entry has no kind");
-    if (typeof e.seq !== "number" || !Number.isInteger(e.seq) || e.seq < 1) throw new HttpError(400, "the entry's seq is not a positive integer");
-    if (typeof e.at !== "number" || !Number.isFinite(e.at)) throw new HttpError(400, "the entry's at is not a number");
     const line = JSON.stringify(e);
     const checks = await o.checks();
     return locked(id, async () => {
@@ -371,7 +328,7 @@ export function createDemoUsersApi(o: DemoUsersApiOptions) {
   const route = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     // A `.` or `..` segment (raw or encoded) is refused before the URL is parsed (parsing would resolve it).
     const rawPath = (req.url ?? "/").split("?")[0]!;
-    if (rawPath.split("/").some((seg) => /^(\.|%2e){1,2}$/i.test(seg))) throw new HttpError(400, "a bad path");
+    if (rawPath.split("/").some(isDotSegment)) throw new HttpError(400, "a bad path");
     const url = new URL(req.url ?? "/", "http://localhost");
     if (url.pathname !== API_BASE && !url.pathname.startsWith(`${API_BASE}/`)) throw new HttpError(404, "not an API route");
     let parts: string[];
