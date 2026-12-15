@@ -637,3 +637,23 @@ testing it": no change asked).
 
 Gates: tsc x5, vitest (contracts, reporting, sim-host, stage, activity), `node scripts/pedagogy-check.mjs`, generators
 `--check`. No browser regression batch. Completion note `docs/completion/031-Q.md`.
+
+### State after unit Q (2026-12-15)
+
+Merged into `ux031` (fast-forward to `0f5a5480`), pushed; deployed as `deploy` `d9dd324f` (the live page names the new
+build's `assets/main-Ds232eRO.js`). Gates re-run on the merged tree: tsc clean x5; vitest contracts 55, reporting 183,
+sim-host 243, stage 364, activity 477 files / 6,236 passed / 23 skipped; pedagogy-check 33. Notes:
+`docs/completion/031-Q.md`, rows for the owner in `docs/completion/031-Q-rows.json`.
+
+- Built: a `tour-words` record entry is written when a tour places words beside a control; a control already named in
+  one is rung without words (page caption rows excepted); its first-use gloss no longer shows afterwards.
+- Q5: no defect found. A new test (`features/users-over-family.test.ts`) passes on unchanged code: the users pop-up
+  appearing and every click in it leave the family and a playing tour alone. Not fixed, reported: Escape inside the
+  pop-up also closes the wide notebook and the storyboard.
+- Waiting on the owner (NOT approved; asked in chat): the one draft `W-Q-E-tour-mountains` (evo a4p3, shown only under
+  `drafts=1`); and the build's readings `Q-tour-only-glosses`, `Q-gauge-once`, `Q-which-gloss`, `Q-caption-counts`.
+- Not seen in a browser by anyone: the flood, wildfire and evo tours with the new words; the reload case with users on.
+  Only the Lab a2p5 smoke ran (ux031q3). Labels used: ux031q1, ux031q2, ux031q3.
+- Browser specs expected to break (not fixed): `fr2-framing`, `k031-smoke`, possibly `t031-tour-smoke`,
+  `g031-round12-smoke`, `p032-captions`, and evo specs asserting first-use glosses (`ie1`, `ea1`, `it1`, `er-*`).
+  `test:scripts` SB-G still expects "Draw" (the Annotate rename, `9abb30b1`).
