@@ -19,7 +19,7 @@ export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-SB-delete-page","status":"approved","text":"Delete this page?","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-delete-page-button","status":"approved","text":"Delete this page","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-delete-yes","status":"approved","text":"Delete","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-SB-draw","status":"approved","text":"Draw","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-SB-draw","status":"approved","text":"Annotate","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-draw-arrow","status":"approved","text":"Arrow","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-draw-callout","status":"approved","text":"Callout","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-SB-draw-callout-placeholder","status":"approved","text":"Write a note","parts":[],"statement":null,"placeConfirmed":false},

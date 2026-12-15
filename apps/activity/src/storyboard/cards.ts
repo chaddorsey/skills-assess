@@ -42,7 +42,7 @@ export const CARD_WORDS: StoryWords = {
   "W-SB-flip": "Flip",
   "W-SB-one-view": "One view",
   "W-SB-two-views": "Two views",
-  "W-SB-draw": "Draw",
+  "W-SB-draw": "Annotate",
   "W-SB-show-runs": "Show runs",
   "W-SB-hide-runs": "Hide runs",
   "W-SB-no-runs": "No runs with this claim yet.",
@@ -78,6 +78,9 @@ const ICONS = {
   replay: '<path d="M5.5 3.5v9l7-4.5z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>',
   flip: '<path d="M2.5 6.5a5.5 5.5 0 0 1 10-2.2M13.5 9.5a5.5 5.5 0 0 1-10 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.8 1.6v3h-3M3.2 14.4v-3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
   pencil: '<path d="M10.8 2.7l2.5 2.5-7.6 7.6-3.2.7.7-3.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.3 4.2l2.5 2.5" stroke="currentColor" stroke-width="1.5"/>',
+  // The owner, 2026-12-15: the Annotate button was a pencil like the Edit icons; now overlapping outlines of a circle and
+  // a square with a pen laid over them.
+  annotate: '<circle cx="5.6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="6.2" y="7.2" width="6.6" height="6.6" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M13.6 1.4l1.6 1.6-6.1 6.1-2.2.6.6-2.2z" fill="#fff" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
   card: '<rect x="2" y="3" width="9" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13.5 4.5v5M11 7h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   one: '<rect x="3" y="3.5" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>',
   two: '<rect x="1.5" y="3.5" width="6" height="9" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.5" y="3.5" width="6" height="9" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/>',
@@ -366,7 +369,7 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
       const views = cur.views.map((v, k) => (k === i ? pick.value : v)) as unknown as ArtifactBlock["views"];
       commit(withViews(cur, views));
     });
-    const pencil = iconButton(doc, "pencil", wordOf(ctx.word, "W-SB-draw"), "draw");
+    const pencil = iconButton(doc, "annotate", wordOf(ctx.word, "W-SB-draw"), "draw");
     head.append(pick, pencil);
 
     const host = el(doc, "div", { class: "sbc-view sbc-slot-view", "data-view": viewId });
