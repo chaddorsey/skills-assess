@@ -223,3 +223,130 @@ The orchestrator's reading, by item:
   for the owner; wordless; once per page visit; never during a run; it must not nag a student who stays.
 
 Testing mode is unchanged (minimal browser; a link for the owner first).
+
+## The owner's second-look feedback (2026-12-14, in chat, verbatim) — iteration 3
+
+> The Maps ring stays and keeps blinking until clicked -- check that. During the intro video in floods, the "This is
+> Silverton" text is visible. On the timeline slider, remove the "To look again" clause. After the tour, the robot
+> points toward Start but Maps blinks instead. The robot stays pointing right after the tour; he should point at Start
+> and Start should flash, but after the simulation is started, he should face forward until needed again. Can we start
+> the user's first activity/run with the rain amount set to Heavy rather than Medium? In the user's first time with
+> the simulation, our goals are to get the user to save a run and make a claim, probably in that order. Ideally, we'd
+> like the user to save a run, then meet a triad and select a card to be their claim. Let's start with an empty claim
+> pinboard at the user's first load, then prompt the user to save a run (flash it and have the robot point -- pointing
+> upward if perched at home), then bring out the triad right after the run is saved if the user has not yet made a
+> claim. Once the user has chosen a claim, we'd ideally like to prompt them through their first attaching and claim
+> posting process. That means sensing whether they have a run that supports the claim (if agreed) or contradicts the
+> claim (if disagree) and then--after the claim is pinned, or if needed after a qualifying run is completed--ringing
+> the Attach saved runs button, then the runs box, then the choose... pulldown after the checkbox is checked, then the
+> Attach button, then the Post my claim button. Once the user has posted their first claim, the posted claim pill
+> should pulse and the robot should do a significant celebration. On the questions tab, the link should be a button
+> and it should read Add a sub-question. Also let me edit the title of a saved run (the current metadata should appear
+> in italics next to the activity metadata if the run title is edited -- editing should be a pencil icon to the left
+> of the storyboard icon button. At some point (may be after more than one activity) if the user has not yet opened
+> the storyboard but has accumulated three or more runs in the drawer, the storyboard button should blink and the
+> robot should point from home toward the pulsing storyboard button until the user opens it.
+>
+> Bug: I chose a claim from a card, then attached a run and clicked Test this claim, but the claim did not appear in
+> the pinboard. The Added to Storyboard icon is not clearly different -- there should be a clear checkmark superimposed
+> on the storyboard add icon. On a posted claim, Attach to should read Attach to subquestion and be oriented above the
+> pulldown. Edit links on claims should be a pencil icon and located to the left of the storyboard icon button. Did we
+> lose our method for opening up the left sidebar to show the run-sorting screen? If we didn't, it's not obvious how
+> to open it. On wildfire, the Start button blinked after I had already completed my first run and at a point where it
+> wasn't even activated. Later, the robot pointed at the Graph button, but there was no ring shown.
+>
+> Extension/questions:
+> * Why do we not have questions for wildfires? Do we have activity intro slides that are just not turned on, or do we
+>   not have them? Can we derive them from the materials if we haven't yet? If we can't have them for some reason, can
+>   we still post claim pills at the top of the screen?
+> * What triggers the wildfire tour? I didn't see it.
+> * Can we add the Know/Wonder questions after the wildfire intro and get rid of the prediction card?
+> * Is there meant to be a replay scrubber for wildfire, or is that not a feature we have? (Only on run replay because
+>   of the nature of the simulation?)
+> * In Evolution, when the user clicks on the Seeds button for the first time, the flowerpots should ring-pulse in
+>   sequence, once each, from top to bottom, to indicate that the seeds should be planted there.
+> * Is there no storyboard for Evolution? Any reason? Can we enable it?
+> * Should replay work for Evolution, or is that not implemented?
+>
+> We also want to simplify the claim-from-card posting UI; instead of the full run-choosing UI on the card, let's just
+> have it present a Test this Claim button and a smaller Attach a Run link below it -- only clicking the link exposes
+> the full run-addition UI on the card; otherwise, the expected UX is for the Test this Claim button to send the card
+> to the pinboard (and for the card itself to disappear). When the full run-addition UI is exposed, it should take
+> over the card and have only one run pulldown and an Attach button presented and a Cancel link to go back to the
+> prior card with the Test this Claim button. When the Attach button is clicked to attach a run, the card should move
+> to the pinboard with the Post this Claim button exposed (and the card should disappear).
+
+New owner wording (approved as the owner's words): `Add a sub-question` (button), `Attach to subquestion` (label),
+`Attach a run` (link), `Cancel` (link), `Attach` (button). The owner wrote "Test this Claim", "Attach a Run" and "Post
+this Claim" with capitals in running prose; the build keeps the already-approved labels `Test this claim` and
+`Post My Claim` for those two buttons and sets the new link as `Attach a run`; the capitalisation is a row for the
+owner. The timeline slider's gloss loses its "To look again" clause, by the owner.
+
+The orchestrator's reading, split into three build units and one research unit.
+
+**Unit T (branch `ux031-tours`): tours, pointing, settings.**
+- I3-T1. A tour ring (seen on flood's Maps tab) must end with its stop; no ring outlives the tour or blinks until
+  clicked. After the tour Hazbot points at Start and START flashes (not Maps); once the simulation is started he faces
+  forward (his neutral pose) until needed again; he never stays pointing after his point's hold.
+- I3-T2. Flood's opening clip: the map label "This is Silverton" (and anything else of the page) must not show over
+  or beside the intro video.
+- I3-T3. The time slider's gloss: remove the clause beginning "To look again".
+- I3-T4. On the student's first model page of flood (a1p7) the rain amount starts at Heavy, not Medium. Settle how
+  (the page's prescribed start in the page table / adapter, not a change to the model), check what the tour, the
+  first-run nudge, the intro readers and the "Change my mind" checks assume about the starting rain, and that the
+  replay and H2 pins hold. If other families have an equivalent "first run should show something" default, list them;
+  do not change them.
+- I3-T5. Wildfire: Start blinked after the first run was already complete and while Start was disabled; and Hazbot
+  pointed at the Graph button with no ring. A point at a disabled or absent control is not made; a point always comes
+  with its ring; the first-run nudge does not fire after a run has been completed.
+- I3-T6. Evolution Readiness: the first time the student presses the Seeds button on a page, the flower pots (boxes)
+  ring-pulse in sequence, once each, top to bottom.
+
+**Unit N (branch `ux031-notebook`): notebook, cards, runs.**
+- I3-N1 (bug). A claim picked from a card, with a run attached on the card and then "Test this claim", must appear on
+  the pinboard with its run. Reproduce in a test first.
+- I3-N2 (the card, simplified). An answered card shows the button "Test this claim" and, below it, the smaller link
+  "Attach a run" (and "Dismiss" as built). "Test this claim" sends the claim to the pinboard and the card goes. The
+  link makes the run-adding UI take over the card: ONE run pulldown, an "Attach" button and a "Cancel" link (back to
+  the prior card). On "Attach" the claim moves to the pinboard with its run attached and its "Post My Claim" button
+  showing, and the card goes.
+- I3-N3. The already-in-storyboard icon is the storyboard add icon with a clear checkmark superimposed.
+- I3-N4. On a posted claim, "Attach to" reads "Attach to subquestion" and sits above its pulldown.
+- I3-N5. "Edit" on claims becomes a pencil icon placed to the left of the storyboard icon button.
+- I3-N6. My Questions: the add link becomes a button reading "Add a sub-question".
+- I3-N7. A saved run's title can be edited: a pencil icon to the left of the storyboard icon button; when the title
+  has been edited, the run's original (generated) title shows in italics next to the activity metadata.
+- I3-N8. The left sidebar's run-sorting screen: find whether its opener survived plan 031; restore it or make it
+  obvious (a visible control with existing approved wording), and say what happened.
+- I3-N9. Stable anchors for unit F's rings (data attributes on the pinned claim's controls), exactly these names:
+  `claim:attach-open` (the "Attach saved runs" button), `claim:runs-box` (the list of runs), `claim:run-choose` (the
+  "choose…" pulldown that follows a checked run), `claim:attach` (the Attach button), `claim:post` ("Post My Claim"),
+  `claim:posted-pill` (the posted claim's pill under the question), `runs:save` ("Save this run"),
+  `storyboard:open` (the storyboard button).
+
+**Unit F (branch `ux031-flow`): the first-time flow.** Family-neutral, through the plan-030 intro presenter and rules,
+reworked, not a parallel mechanism; on by the same `intro` switch.
+- I3-F1. First load: the pinboard is empty (no claim-making section forced open is fine; nothing pre-pinned).
+- I3-F2. After the student's first completed run, "Save this run" flashes and Hazbot points at it (pointing upward
+  when he is perched at home). This replaces plan 030's wait for a run that supports a true sign and its run-4
+  fallback.
+- I3-F3. Right after the run is saved, if the student has no claim yet, the page's intro triad comes out (chosen by
+  the saved run as today where rows exist; one per activity as today).
+- I3-F4. After the student has a pinned claim from it: when the student has a saved run that supports the claim (if
+  they agreed) or contradicts it (if they disagreed) — sensed with the existing readers; if none yet, wait until a
+  qualifying run is completed and saved — ring in order, each ring waiting for the student's own action on the one
+  before: `claim:attach-open`, `claim:runs-box`, `claim:run-choose` (after a run is checked), `claim:attach`,
+  `claim:post`. Wordless. First claim only. If the student does these on their own, the remaining rings are skipped.
+- I3-F5. When the student posts their first claim: the posted pill (`claim:posted-pill`) pulses and Hazbot does a
+  significant celebration (use his existing celebration animation if one exists; if none, the nearest existing
+  animation, and list the need for art).
+- I3-F6. The storyboard nudge: if the student has never opened the storyboard and three or more runs are in the
+  drawer (it may be after more than one activity), the storyboard button blinks and Hazbot points at it from home
+  until the student opens it; then never again.
+- I3-F7. The Next Page point (iteration 2) waits for this flow: it does not fire while F2–F5 are pending on a page.
+
+**Unit R (research, read-only): the owner's questions.** Answer each with file-and-line evidence and what it would
+take: wildfire questions / activity intro slides (exist but off? derivable from the materials? can claim pills be
+posted at the top without them?); what triggers the wildfire tour; Know/Wonder questions after the wildfire intro in
+place of the prediction card; a replay scrubber for wildfire; whether Evolution Readiness has the storyboard and why
+it is not showing; whether replay works for Evolution Readiness.
