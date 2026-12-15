@@ -350,3 +350,54 @@ take: wildfire questions / activity intro slides (exist but off? derivable from 
 posted at the top without them?); what triggers the wildfire tour; Know/Wonder questions after the wildfire intro in
 place of the prediction card; a replay scrubber for wildfire; whether Evolution Readiness has the storyboard and why
 it is not showing; whether replay works for Evolution Readiness.
+
+## The owner's decisions on unit R's findings (2026-12-14, in chat, verbatim) — unit W
+
+Unit R's report (read-only research; the orchestrator relayed it in chat) found: wildfire has no central question and
+no intro slides (never written; sources in `docs/pedagogy/wildfire-model/PAGES.md` A2P1, A2P2); wildfire's tour switch
+is not in its profile; Know/Wonder already exists on wildfire as the opening's second half; the "prediction card" is
+the wildfire engine's row 1 (`row1.ask`, `engine/policy/causal.ts`); evo's storyboard is built but `storyboard=1` is
+not in evo's profile; evo replay is exact on all 24 setups and on by default; the Lab has no page order, so no Next
+Page. The owner answered:
+
+> Add questions and slides to wildfire and use for pills. Fine with pointing Lab at the approved questions.
+>
+> Turn on wildfire tour by default. By captions, do you mean glosses? Can we add those?
+>
+> Let's put predictions behind a switch and off by default.
+>
+> Put storyboards and replay on for evo by default.
+>
+> From a Lab page, there should be a Back to the Activity page -- Next Page happens from there.
+>
+> Decisions (redundant mostly):
+> 1) Yes; 2) yes; 3) yes; 4) Yes; 5) Yes.
+
+The orchestrator's reading (unit W, branch `ux031-content`):
+
+- **W1. Wildfire central question and intro slides.** Draft ONE central question for wildfire's Activity 2 and a
+  short intro deck (3–4 slides, from PAGES.md A2P1 "Fire season" and A2P2 "The Fire Triangle", ending on the question
+  card) through the same data path as flood and evo. The wording is new and student-facing: it is stored PROPOSED and
+  shown only under `drafts=1` until the owner approves it on a review sheet; pictures only from files already in the
+  repo (`public/resource-media/wildfire`), each listed for the owner. Wire wildfire's claim cards to the question band
+  so posted claims show as pills under the question (as flood's do). `question=1` and `context=1` go into wildfire's
+  profile; while the wording is PROPOSED the band and deck show only with `drafts=1`.
+- **W2. The Lab's questions.** The Lab's pages a2p5 and a3p2 use flood's approved questions for activities 2 and 3
+  (data only), `question=1` in the Lab's profile, and the Lab's claim cards wired to the band for pills.
+- **W3. Wildfire's tour on by default** (`tour=1` in wildfire's profile; named test edits). Tour **captions** are the
+  short sentences beside a stop saying what the control is for (flood's "Start the storm and watch the map as the water
+  spreads."); **glosses** are the definitions of a control's term. Wildfire has neither except one gloss (the Spark).
+  Draft captions for wildfire's three tours and the missing control glosses, PROPOSED, shown under `drafts=1`, listed
+  for the owner. Likewise list (do not draft more than asked) the stops lacking glosses on flood, evo and the Lab from
+  `031-T-rows.json`, and draft those too as PROPOSED rows, since the owner asked "Can we add those?".
+- **W4. Predictions behind a switch, off by default.** The wildfire engine's row 1 (the prediction invitation and its
+  engine card) runs only with a new switch `predict=1`, in no profile. Record that the owner lifted the earlier "do not
+  change row 1 without the owner" rule; state what else changes (procedure statements unlock later; the
+  predicted-before-run fact is no longer met by default).
+- **W5. Evo's storyboard on by default** (`storyboard=1` in evo's profile; named test edits; rebuild note for the evo
+  bundle). Evo replay is already on by default: confirm in one browser look that Replay shows on a saved evo run's
+  card.
+- **W6. The Lab's way back.** A Lab page shows a "Back to the Activity" control that returns to the flood activity
+  page the Lab page belongs to (a2p5 → flood a2p5's place in flood's order; a3p2 likewise); Next Page happens from
+  there. "Back to the Activity" is the owner's wording. Work out how a student reaches the Lab page today (the
+  companion tab on a flood page, or the Lab's own page) and make the control appear where it makes sense.
