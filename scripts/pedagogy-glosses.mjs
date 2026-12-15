@@ -308,7 +308,8 @@ export const EVO_GLOSS_ROW = /^W4-E-[a-z0-9-]+$/;
 export const EVO_GLOSS_WORDS_LIST = ['species', 'offspring', 'extinct', 'environment', 'population', 'trait', 'predator', 'prey'];
 const { ER_ANCHORS, ER_EVENTS, ER_STUDENT_ACTS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
 // The lists of the wording table whose rows a student could read, the gloss rows left out (they hold the word by design).
-const EVO_COUNTED_LISTS = ['rows', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context'];
+// Plan 031, unit R (was: the list ended at 'context'): + `tourWords`, our words at a control's first tour encounter.
+const EVO_COUNTED_LISTS = ['rows', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context', 'tourWords'];
 
 export function loadEvo(readFile = readRoot) {
   const doc = JSON.parse(readFile(EVO_AUTHORED));

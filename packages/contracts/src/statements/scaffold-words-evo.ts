@@ -311,6 +311,11 @@ export const EVO_GLOSS_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W4-E-tour-play","status":"approved","text":"Start the model, then press again to pause.","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
+// The authored document's `tourWords`.
+export const EVO_TOUR_WORDS: readonly ScaffoldWordRow[] = [
+  {"id":"W-Q-E-tour-mountains","status":"approved","text":"Click a height to make the mountains taller or shorter.","parts":[],"statement":null,"placeConfirmed":false},
+];
+
 // The authored document's `framing` (plan 028 unit LO: the real pages' prompts, W-FR-E-*).
 export const EVO_FRAMING_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-FR-E-a1p3-card","status":"approved","text":"In which flower box does this Mystery Plant grow best?","parts":[],"statement":null,"placeConfirmed":false},

@@ -765,7 +765,10 @@ const EVO_APPROVED_WORDING = (() => {
   // Plan 031, unit G (named edit; was rounds 1 to 3): + the sixteen tour-gloss rows W4-E-tour-* marked in
   // docs/completion/031-G.md (the owner's round-12 edits, 2026-12-15).
   const g031 = [...read('docs/completion/031-G.md').matchAll(/^- row (W4-E-tour-[a-z-]+): /gm)].map((m) => m[1]).filter((id) => ids.has(id));
-  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap3.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...g031])];
+  // Plan 031, unit R (named edit; was rounds 1 to 3 and g031): + W-Q-E-tour-mountains, the owner's chat approval of
+  // 2026-12-15 ("1) approve"), marked in docs/completion/031-R.md.
+  const r031 = [...read('docs/completion/031-R.md').matchAll(/^- row (W-Q-E-[a-z-]+): /gm)].map((m) => m[1]).filter((id) => ids.has(id));
+  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap3.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...g031, ...r031])];
 })();
 
 test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with every row a draft, and its four outputs are what the generator writes (twice, identical bytes)', () => {

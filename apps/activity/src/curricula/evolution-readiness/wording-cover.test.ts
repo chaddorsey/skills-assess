@@ -32,6 +32,7 @@ import {
   EVO_QUESTIONS,
   EVO_SCAFFOLD_WORDS,
   EVO_STARTER_WORDS,
+  EVO_TOUR_WORDS,
   FLOOD_QUESTION_VARIABLES,
   NOTEBOOK_WORDS,
   type ScaffoldWordRow,
@@ -79,6 +80,8 @@ const EVO_TABLES: Readonly<Record<string, readonly ScaffoldWordRow[]>> = {
   prove: EVO_PROVE_WORDS,
   context: EVO_CONTEXT_WORDS,
   glosses: EVO_GLOSS_WORDS,
+  // Plan 031, unit R (was: the table ended at glosses): the words at a control's first tour encounter (W-Q-E-*).
+  tourWords: EVO_TOUR_WORDS,
 };
 const ALL_ROWS = Object.values(EVO_TABLES).flat();
 const stringsOf = (rows: readonly ScaffoldWordRow[]): string[] => rows.flatMap((r) => [...(r.text === null ? [] : [r.text]), ...r.parts]);
@@ -106,7 +109,10 @@ const AP3_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process
 // Plan 031, unit G (named edit; was the set without G031_APPROVED): + the sixteen tour-gloss rows W4-E-tour-*, the
 // owner's round-12 edits of 2026-12-15 (each marked in docs/completion/031-G.md, as evoOwnerApproval reads).
 const G031_APPROVED: readonly string[] = EVO_GLOSS_WORDS.filter((r) => r.id.startsWith("W4-E-tour-")).map((r) => r.id);
-const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED, ...AP3_APPROVED, ...G031_APPROVED])];
+// Plan 031, unit R (named edit; was the set without R031_APPROVED): + W-Q-E-tour-mountains, unit Q's draft, approved by
+// the owner in chat on 2026-12-15 ("1) approve"; marked in docs/completion/031-R.md, as evoOwnerApproval reads).
+const R031_APPROVED: readonly string[] = ["W-Q-E-tour-mountains"];
+const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED, ...AP3_APPROVED, ...G031_APPROVED, ...R031_APPROVED])];
 describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
   it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
@@ -116,6 +122,7 @@ describe("every row is a draft (plan 023 D3), but those the owner has approved",
     expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length);
     expect(AP3_APPROVED).toEqual(["W-CX-a3-1-alt"]);
     expect(G031_APPROVED).toHaveLength(16);
+    expect(ids(EVO_TOUR_WORDS)).toEqual(R031_APPROVED);
     expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual([]);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });

@@ -5503,6 +5503,25 @@
    }
   }
  ],
+ "_aboutTourWords": "Plan 031, unit R (docs/completion/031-R.md; plan docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 7\", \"Unit R\"): the words a page tour shows at a control's FIRST tour encounter when the control has neither a caption row on its page nor approved first-use gloss wording (apps/activity/src/features/tour-words.ts, step 3 of \"Which first-use gloss\"; which anchor shows which row: apps/activity/src/curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS). Rows W-Q-E-*, generated into EVO_TOUR_WORDS. One row: W-Q-E-tour-mountains, unit Q's draft (was apps/activity/src/features/tour-words-drafts.ts), approved with the owner's mark (the owner in chat, 2026-12-15: \"1) approve\"), its words unchanged.",
+ "tourWords": [
+  {
+   "id": "W-Q-E-tour-mountains",
+   "section": "W-Q-E",
+   "where": "Words at the FIRST tour encounter of mountains1 (the lowest of the five mountain-height buttons) in Evolution Readiness's a4p3 page tour (features/tour-words.ts; curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS). Not a first-use gloss; not shown on a later encounter.",
+   "a": "\"Click a height to make the mountains taller or shorter.\"",
+   "b": "",
+   "source": "A: plan 031 unit Q's draft (docs/completion/031-Q.md, docs/completion/031-Q-rows.json row W-Q-E-tour-mountains; was features/tour-words-drafts.ts TOUR_WORD_DRAFTS); the owner approved it with its words unchanged.",
+   "flag": "label",
+   "text": "Click a height to make the mountains taller or shorter.",
+   "parts": [],
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/031-R.md",
+    "answer": "row W-Q-E-tour-mountains: approve — the owner in chat, 2026-12-15: \"1) approve\", in answer to the orchestrator's first question, the evo a4p3 mountain-height draft W-Q-E-tour-mountains, \"Click a height to make the mountains taller or shorter.\" (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 7\", the owner's words verbatim)"
+   }
+  }
+ ],
  "_aboutFraming": "Plan 028, unit LO (docs/completion/028-LO.md; the owner's O-prompts = yes in round 2, \"Carry each real page's own prompt into the app, as flood does?\", plan 028 section 8h): the real Concord model pages' own prompts (docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), placed as flood places its framing lines (W-FR-*, plan 020 unit FR2): `framingPlaces.cards` puts a page's prompt (its \"Your challenge:\" line or its lead question) under the central question on the question card of the deck shown on that page, and `framingPlaces.tourCaptions` puts a page's own instruction beside the control its page tour rings. Rows W-FR-E-<page>-card and W-FR-E-<page>-cap-<control> (EVO_FRAMING_WORDS). `basis` \"verbatim\": the text occurs in the real page after the source's picture markers ([image ...]) and bracketed ids are taken out (`imageLeftOut` true when one was); \"paraphrase\": our change of the real sentence named in `paraphraseOf` (new student-facing wording; the convention of W-CX-a8-1-s1). A card line is left out where the page's prompt is already a sentence of the deck shown there (a4p2, a4p3, a5p2, a6p2, a7p3, a7p5, a10p5, a10p8, a10p9). Every row is a DRAFT: a card line shows only with drafts=1, marked; a caption never shows until approved (features/tour-captions.ts). Plan 028 unit LO2 (docs/completion/028-LO2.md): the owner approved all 50 rows on the round-3 review page (2026-12-11; W-FR-E-a5p4-card with the slip \"as little as money\" fixed), so every card line and every caption now shows without drafts=1.",
  "framing": [
   {

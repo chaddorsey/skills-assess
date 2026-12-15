@@ -3,7 +3,7 @@
 **Generated** by `node scripts/pedagogy-scaffold-wording.mjs` from `docs/pedagogy/store/authored/scaffold-wording-evo.json` (plan 023, unit EC8). Do not
 edit by hand: the owner's marks are entered in the authored table and the sheet is generated again.
 
-**Status: PROPOSED.** 272 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
+**Status: PROPOSED.** 273 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
 marked "[draft]". Written for grade 4 (plan 023 section 2.3): every string is at most 25 words and 118 characters, and
 none uses the words species, offspring, extinct, environment, population, trait, predator or prey.
 
@@ -347,3 +347,13 @@ The words of the glosses (EVO_GLOSS_WORDS, rows W4-E-*). Empty: none of the eigh
 | W4-E-tour-rainfall | A TOUR-ONLY gloss beside water-level-select at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss). | "Rainfall: choose how much rain falls." |  | A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-rainfall); the row's text is the owner's edit, which replaces the whole draft. | label | approved | |
 | W4-E-tour-ok | A TOUR-ONLY gloss beside rain-ok at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss). | "Ok: starts with the rainfall you chose." |  | A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-ok); the row's text is the owner's edit, which replaces the whole draft. | label | approved | |
 | W4-E-tour-play | A TOUR-ONLY gloss beside play at its stops in Evolution Readiness's page tours (features/tour-glosses.ts; `when: {tour: true}` in glosses-evo.json `tourGlosses`, never a first-use gloss). | "Play: starts the model. Press it again to pause." |  | A: plan 031 unit W's draft (docs/pedagogy/review/tour-glosses-031-W-2026-12-14.md, row W3-gloss-evo-play); the row's text is the owner's edit, which replaces the whole draft. | label | approved | |
+
+---
+
+## The words at a control's first tour encounter (plan 031 unit R): `tourWords` (EVO_TOUR_WORDS, 1 rows)
+
+Plan 031, unit R (docs/completion/031-R.md; plan docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Iteration 7", "Unit R"): the words a page tour shows at a control's FIRST tour encounter when the control has neither a caption row on its page nor approved first-use gloss wording (apps/activity/src/features/tour-words.ts, step 3 of "Which first-use gloss"; which anchor shows which row: apps/activity/src/curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS). Rows W-Q-E-*, generated into EVO_TOUR_WORDS. One row: W-Q-E-tour-mountains, unit Q's draft (was apps/activity/src/features/tour-words-drafts.ts), approved with the owner's mark (the owner in chat, 2026-12-15: "1) approve"), its words unchanged.
+
+| Id | Where and when | Draft (A) | Alternative (B) | Source | Flag | Status | Owner's answer |
+|---|---|---|---|---|---|---|---|
+| W-Q-E-tour-mountains | Words at the FIRST tour encounter of mountains1 (the lowest of the five mountain-height buttons) in Evolution Readiness's a4p3 page tour (features/tour-words.ts; curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS). Not a first-use gloss; not shown on a later encounter. | "Click a height to make the mountains taller or shorter." |  | A: plan 031 unit Q's draft (docs/completion/031-Q.md, docs/completion/031-Q-rows.json row W-Q-E-tour-mountains; was features/tour-words-drafts.ts TOUR_WORD_DRAFTS); the owner approved it with its words unchanged. | label | approved | |

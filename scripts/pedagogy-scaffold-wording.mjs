@@ -1344,7 +1344,7 @@ export function checkCommitted(readFile = readRoot) {
 // Input (read, never written): docs/pedagogy/store/authored/scaffold-wording-evo.json (PROPOSED; every row a draft:
 // plan 023 D3). Its lists, each checked by W0's row rules (checkRows), ids unique across all of them:
 //   rows (W<n>-*, the curriculum's K5 table), starters (W-ST-*), questionWords (W-CQ-*), notebook (W-NB-*), claimCards
-//   (W-CL-*), prove (W-PW-*), context (W-CX-*), glosses (W4-E-*); and contextDecks, which says which context rows each
+//   (W-CL-*), prove (W-PW-*), context (W-CX-*), glosses (W4-E-*), tourWords (W-Q-E-*; plan 031 unit R); and contextDecks, which says which context rows each
 //   slide of each deck shows.
 // Outputs:
 //  - packages/contracts/src/statements/scaffold-words-evo.ts: EVO_SCAFFOLD_WORDS, EVO_STARTER_WORDS,
@@ -1368,6 +1368,11 @@ export const EVO_TS_OUT = 'packages/contracts/src/statements/scaffold-words-evo.
 export const EVO_CONTEXT_TS_OUT = 'apps/activity/src/curricula/evolution-readiness/context.ts';
 export const EVO_GLOSS_ID = /^W4-E-[a-z0-9-]+$/;
 export const EVO_GLOSS_SECTION = 'W4-E';
+// Plan 031, unit R (docs/completion/031-R.md): the words a page tour shows at a control's first tour encounter when it
+// has no caption row on its page and no approved first-use gloss wording (apps/activity/src/features/tour-words.ts), rows
+// W-Q-E-*, the document's `tourWords`; the anchor each shows at is curricula/evolution-readiness/tour-words.ts.
+export const EVO_TOUR_WORDS_ID = /^W-Q-E-[a-z0-9-]+$/;
+export const EVO_TOUR_WORDS_SECTION = 'W-Q-E';
 export const EVO_READING_BAR = { maxWords: 25, maxChars: 118 };
 export const EVO_CONTEXT_CONTROLS = { back: 'W-CX-back', next: 'W-CX-next', dot: 'W-CX-dot', reopen: 'W-CX-reopen', questionTitle: 'W-CX-question-title' };
 // list key -> [exported table, id form, its words, the list's one section (null: the document's `sections`)]
@@ -1380,6 +1385,8 @@ export const EVO_LISTS = [
   ['prove', 'EVO_PROVE_WORDS', PROVE_ID, 'W-PW-<name>', PROVE_SECTION],
   ['context', 'EVO_CONTEXT_WORDS', CONTEXT_ID, 'W-CX-<name>', CONTEXT_SECTION],
   ['glosses', 'EVO_GLOSS_WORDS', EVO_GLOSS_ID, 'W4-E-<name>', EVO_GLOSS_SECTION],
+  // Plan 031, unit R (was: the list ended at 'glosses').
+  ['tourWords', 'EVO_TOUR_WORDS', EVO_TOUR_WORDS_ID, 'W-Q-E-<name>', EVO_TOUR_WORDS_SECTION],
 ];
 // Plan 028, unit LO (the owner's O-prompts = yes, plan 028 section 8h: "carry the real pages' prompts as flood does"):
 // the framing rows of the evo pages, W-FR-E-*, in the document's own `framing` list (kept apart from EVO_LISTS, as
@@ -1726,8 +1733,9 @@ const EVO_LIST_TITLES = {
   prove: 'The card that poses a claim to test against',
   context: 'The context slides (K17 `context`)',
   glosses: 'The glosses (K7 `glosses`)',
+  tourWords: 'The words at a control\'s first tour encounter (plan 031 unit R)',
 };
-const EVO_ABOUT = { rows: '_aboutRows', starters: '_aboutStarters', questionWords: '_aboutQuestionWords', notebook: '_aboutNotebook', claimCards: '_aboutClaimCards', prove: '_aboutProve', context: '_aboutContext', glosses: '_aboutGlosses' };
+const EVO_ABOUT = { rows: '_aboutRows', starters: '_aboutStarters', questionWords: '_aboutQuestionWords', notebook: '_aboutNotebook', claimCards: '_aboutClaimCards', prove: '_aboutProve', context: '_aboutContext', glosses: '_aboutGlosses', tourWords: '_aboutTourWords' };
 
 export function renderEvoSheet(doc) {
   const n = EVO_LISTS.reduce((a, [key]) => a + doc[key].length, 0);

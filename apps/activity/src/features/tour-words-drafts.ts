@@ -17,9 +17,9 @@ export interface TourWordDraft {
   readonly pages: readonly string[];
 }
 
-export const TOUR_WORD_DRAFTS: readonly TourWordDraft[] = [
-  // Evolution Readiness a4p3 (incarnation mountain-sunlight-variation): the first of the five mountain-height radios
-  // (`mountains1`, its lowest), rung first by the page tour. No caption row on a4p3 names it and no round-12 gloss was
-  // written for it (the sixteen W4-E-tour-* rows cover other controls).
-  { sim: "evolution-readiness", anchor: "mountains1", id: "W-Q-E-tour-mountains", text: "Click a height to make the mountains taller or shorter.", status: "draft", pages: ["a4p3"] },
-];
+// Plan 031, unit R (docs/completion/031-R.md): EMPTY. Its one row, W-Q-E-tour-mountains (Evolution Readiness a4p3,
+// `mountains1`, "Click a height to make the mountains taller or shorter."), was approved by the owner in chat on
+// 2026-12-15 ("1) approve") and moved, words unchanged, into docs/pedagogy/store/authored/scaffold-wording-evo.json
+// `tourWords` (contracts EVO_TOUR_WORDS), read through curricula/evolution-readiness/tour-words.ts. Old value: that one
+// row here, status "draft".
+export const TOUR_WORD_DRAFTS: readonly TourWordDraft[] = [];

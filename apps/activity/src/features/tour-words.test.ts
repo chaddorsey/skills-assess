@@ -1,11 +1,12 @@
 // Plan 031, unit Q (Q1-Q3; docs/completion/031-Q.md): words at a control's FIRST tour encounter (features/tour-words.ts),
 // read from the record (evidence/tour-words.ts), with no doubling by the first-use gloss (features/glosses.ts).
 import { readdirSync, readFileSync } from "node:fs";
-import { FLOOD_TOUR_GLOSS_WORDS, WORDING_ROW_ID_PATTERN, type EvidenceEntry } from "@hazbot/contracts";
+import { EVO_TOUR_WORDS, FLOOD_TOUR_GLOSS_WORDS, WORDING_ROW_ID_PATTERN, type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { SIMS } from "../sims/index";
 import { curriculumFor } from "../curricula/index";
 import { FLOOD_GLOSSES, FLOOD_TOUR_ONLY_WORDS, LAB_GLOSSES } from "../curricula/geo-flood-678/glosses";
+import { ER_TOUR_ONLY_WORDS } from "../curricula/evolution-readiness/tour-words";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
 import { tourWordsProblem, tourWordsShown } from "../evidence/tour-words";
@@ -69,18 +70,23 @@ describe("plan 031 Q1/Q2: where each rung control's words come from, per family 
       a3p2: ["rain-slider gloss W4-tour-lab-rain", "start-pause gloss W4-tour-lab-start"],
     });
   });
-  it("Evolution Readiness: captions, else the round-12 first-use glosses; mountains1 has no approved words (a draft under drafts=1 only)", () => {
+  // Plan 031, unit R (named edit; was "mountains1 has no approved words (a draft under drafts=1 only)", a4p3 starting
+  // "mountains1 none", and with drafts=1 "mountains1 draft W-Q-E-tour-mountains"): the owner approved the draft
+  // ("1) approve", chat 2026-12-15); it is an approved tour-only row now, shown without drafts=1.
+  it("Evolution Readiness: captions, else the round-12 first-use glosses, else the approved tour-only row (mountains1)", () => {
     const evo = stopsOf("evolution-readiness");
-    expect(evo.a4p3).toEqual(["mountains1 none", "chart-visibility gloss W4-E-tour-show-graph", "add-seeds caption W-FR-E-a4p3-cap-seeds", "play caption W-FR-E-a4p3-cap-play"]);
+    expect(evo.a4p3).toEqual(["mountains1 gloss W-Q-E-tour-mountains", "chart-visibility gloss W4-E-tour-show-graph", "add-seeds caption W-FR-E-a4p3-cap-seeds", "play caption W-FR-E-a4p3-cap-play"]);
     expect(evo.a1p4).toEqual(["add-seeds-1 caption W-FR-E-a1p4-cap-seeds", "make-graph gloss W4-E-tour-graph", "play caption W-FR-E-a1p4-cap-play"]);
     expect(evo.a10p8).toEqual(["add-foxes gloss W4-E-tour-foxes", "remove-foxes gloss W4-E-tour-remove", "play gloss W4-E-tour-play"]);
     expect(Object.keys(evo)).toHaveLength(21);
-    expect(stopsOf("evolution-readiness", "?drafts=1").a4p3![0]).toBe("mountains1 draft W-Q-E-tour-mountains");
+    expect(stopsOf("evolution-readiness", "?drafts=1").a4p3![0]).toBe("mountains1 gloss W-Q-E-tour-mountains");
   });
-  it("across every family, exactly one rung control has no approved words (Evolution Readiness mountains1, a4p3)", () => {
+  // Plan 031, unit R (named edit; was "exactly one rung control has no approved words (Evolution Readiness mountains1,
+  // a4p3)", `none` equal to ["evolution-readiness a4p3 mountains1 none"]): none is left.
+  it("across every family, every rung control has approved words", () => {
     const none: string[] = [];
     for (const key of Object.keys(SIMS)) for (const [p, l] of Object.entries(stopsOf(key))) for (const s of l) if (s.endsWith(" none")) none.push(`${key} ${p} ${s}`);
-    expect(none).toEqual(["evolution-readiness a4p3 mountains1 none"]);
+    expect(none).toEqual([]);
     const withDrafts: string[] = [];
     for (const key of Object.keys(SIMS)) for (const [p, l] of Object.entries(stopsOf(key, "?drafts=1"))) for (const s of l) if (s.endsWith(" none")) withDrafts.push(`${key} ${p} ${s}`);
     expect(withDrafts).toEqual([]);
@@ -113,7 +119,8 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
       .filter((f) => f.endsWith(".ts"))
       .map((f) => readFileSync(new URL(`../../../../packages/contracts/src/statements/${f}`, import.meta.url), "utf8"))
       .join("\n");
-    expect(TOUR_WORD_DRAFTS.length).toBeGreaterThan(0);
+    // Plan 031, unit R (named edit; was `toBeGreaterThan(0)`): the one draft was approved and moved to the evo store.
+    expect(TOUR_WORD_DRAFTS).toEqual([]);
     for (const d of TOUR_WORD_DRAFTS) {
       expect(d.status).toBe("draft");
       expect(Object.keys(d)).not.toContain("approvedBy");
@@ -130,8 +137,20 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
   it("flood's tour-only words are approved round-12 rows", () => {
     for (const w of FLOOD_TOUR_ONLY_WORDS) expect(FLOOD_TOUR_GLOSS_WORDS.find((r) => r.id === w.row)?.status, w.row).toBe("approved");
   });
+  // Plan 031, unit R: the owner's approval of unit Q's draft, words unchanged (the words listed for the owner in
+  // docs/completion/031-Q-rows.json), recorded there as the owner's answer.
+  it("Evolution Readiness's tour-only words are approved store rows: W-Q-E-tour-mountains, the words the owner approved", () => {
+    expect(ER_TOUR_ONLY_WORDS).toEqual([{ anchor: "mountains1", row: "W-Q-E-tour-mountains" }]);
+    for (const w of ER_TOUR_ONLY_WORDS) expect(EVO_TOUR_WORDS.find((r) => r.id === w.row)?.status, w.row).toBe("approved");
+    const sheet = JSON.parse(readFileSync(new URL("../../../../docs/completion/031-Q-rows.json", import.meta.url), "utf8")) as { sections: { rows: { id: string; proposed?: string; answer?: { choice: string; words: string; date: string } }[] }[] };
+    const row = sheet.sections.flatMap((s) => s.rows).find((r) => r.id === "W-Q-E-tour-mountains")!;
+    expect(EVO_TOUR_WORDS.find((r) => r.id === "W-Q-E-tour-mountains")!.text).toBe(row.proposed);
+    expect(row.proposed).toBe("Click a height to make the mountains taller or shorter.");
+    expect(row.answer).toMatchObject({ choice: "approve", words: "1) approve", date: "2026-12-15" });
+  });
   it("a draft gloss line is never used as (b), even with drafts=1", () => {
-    const draftGloss: GlossSpec[] = [{ id: "tour-x", lines: [{ row: "W-Q-E-tour-mountains" }], anchor: "x", when: { event: "E" } }];
+    // Plan 031, unit R (named edit; was the row W-Q-E-tour-mountains, approved since): a row no table holds.
+    const draftGloss: GlossSpec[] = [{ id: "tour-x", lines: [{ row: "W-Q-E-tour-no-such-row" }], anchor: "x", when: { event: "E" } }];
     expect(() => firstUseGlosses(draftGloss, "x")).toThrow(/no wording row/);
   });
 });
@@ -246,17 +265,27 @@ describe("plan 031 Q1: first encounter is read from the record", () => {
     expect(b.shown).toEqual([]);
   });
 
-  it("the draft shows (drafts=1) only as a first encounter, and is written as `draft`", () => {
-    const evo = pageTours("evolution-readiness", "?drafts=1");
+  // Plan 031, unit R (named edit; was "the draft shows (drafts=1) only as a first encounter, and is written as `draft`",
+  // with drafts=1 only, `from: "draft"`, `draft: true`, and null without drafts=1): approved, so it shows without
+  // drafts=1, as the approved words of the first encounter, and not again once given.
+  it("the approved mountains1 words show without drafts=1, only as a first encounter, and are written as `gloss`", () => {
+    const evo = pageTours("evolution-readiness");
     const store = createMemoryStore([], "evolution-readiness");
     const record = createRecord({ store, now: () => (t += 1000), sessionId: "q1e" });
     record.setRung("a4p3");
     const b = fakeBox();
     firstWordsCaptions(record, b.box, evo.firsts, evo.captioned.rows, evo.table).show("mountains1", "W-Q-E-tour-mountains");
     expect(b.shown).toEqual(["mountains1 W-Q-E-tour-mountains"]);
-    expect(record.entries().at(-1)).toMatchObject({ kind: "tour-words", anchor: "mountains1", from: "draft", rows: ["W-Q-E-tour-mountains"] });
-    expect(evo.firsts.at("mountains1", "W-Q-E-tour-mountains")?.lines).toEqual([{ row: "W-Q-E-tour-mountains", text: TOUR_WORD_DRAFTS[0]!.text, draft: true }]);
-    expect(pageTours("evolution-readiness").firsts.at("mountains1", "W-Q-E-tour-mountains")).toBeNull();
+    expect(record.entries().at(-1)).toMatchObject({ kind: "tour-words", anchor: "mountains1", from: "gloss", rows: ["W-Q-E-tour-mountains"] });
+    expect(evo.firsts.at("mountains1", "W-Q-E-tour-mountains")?.lines).toEqual([{ row: "W-Q-E-tour-mountains", text: "Click a height to make the mountains taller or shorter.", draft: false }]);
+    expect(evo.firsts.scripts["tour-a4p3"]).toContain("caption activity mountains1 W-Q-E-tour-mountains");
+    // The next a4p3 visit: encountered, so the stop rings without words.
+    record.setRung("a4p3");
+    const b2 = fakeBox();
+    const c2 = firstWordsCaptions(record, b2.box, evo.firsts, evo.captioned.rows, evo.table);
+    c2.show("mountains1", "W-Q-E-tour-mountains");
+    expect(b2.shown).toEqual([]);
+    expect(c2.skipped().map((s) => s.anchor)).toEqual(["mountains1"]);
   });
 });
 

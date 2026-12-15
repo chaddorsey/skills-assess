@@ -71,7 +71,8 @@ export function checkList(strings, bar = {}) {
 // Plan 023, unit EC8: a scaffold wording document's other lists (was: the first five keys), so the check reads every
 // student-facing string of docs/pedagogy/store/authored/scaffold-wording-evo.json; and a wording row's `parts`.
 // Plan 023, unit EC6 (was: the list ended at 'glosses'): a triad file's sign wordings and proposals.
-const LIST_KEYS = ['statements', 'questions', 'rows', 'wordings', 'strings', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context', 'glosses', 'signWordings', 'proposals'];
+// Plan 031, unit R (was: without 'tourWords'): scaffold-wording-evo.json's words at a control's first tour encounter.
+const LIST_KEYS = ['statements', 'questions', 'rows', 'wordings', 'strings', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context', 'glosses', 'tourWords', 'signWordings', 'proposals'];
 const textOf = (x) => (typeof x === 'string' ? x : x && typeof x === 'object' ? (x.text ?? x.words ?? x.wording ?? null) : null);
 const partsOf = (x) => (x && typeof x === 'object' && Array.isArray(x.parts) ? x.parts.filter((p) => typeof p === 'string') : []);
 

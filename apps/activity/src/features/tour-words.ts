@@ -27,8 +27,10 @@
 //      or in a per-value anchor table);
 //   2. else unit T's control glosses (features/tour-glosses.ts `controlGlossLines`: an event gloss with no `reason`, on
 //      the control with no `values` restriction, or a per-value anchor table naming it): every such gloss;
-//   3. else, flood only, the approved round-12 rows for page anchors unit K could not make first-use glosses
-//      (curricula/geo-flood-678/glosses.ts FLOOD_TOUR_ONLY_WORDS).
+//   3. else the table's approved tour-only rows: flood's round-12 rows for page anchors unit K could not make first-use
+//      glosses (curricula/geo-flood-678/glosses.ts FLOOD_TOUR_ONLY_WORDS, rows of FLOOD_TOUR_GLOSS_WORDS); Evolution
+//      Readiness's owner-approved first-encounter rows (plan 031 unit R, docs/completion/031-R.md:
+//      curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS, rows of EVO_TOUR_WORDS; was a draft of (c)).
 // Only approved lines (features/glosses.ts `glossLines` with no drafts=1): a draft gloss line is never used for (b).
 //
 // One control, several anchors: Evolution Readiness's seed and grass packets (add-seeds / add-seeds-1 / add-seeds-x;
@@ -37,8 +39,10 @@
 // gauge tabs ("once for all three gauges"); once its words are given up (a tour showed words for any of the three, a2p6's
 // caption at Gauge 1 among them, "To see how high the river got, open Gauge 1, 2 or 3."), the other tabs ring without
 // words instead of repeating the same four lines (`firstWordsCaptions`).
-import { FLOOD_TOUR_GLOSS_WORDS, type CurriculumContext, type EvidenceDraft, type EvidenceEntry, type ScaffoldWordRow } from "@hazbot/contracts";
+import { EVO_TOUR_WORDS, FLOOD_TOUR_GLOSS_WORDS, type CurriculumContext, type EvidenceDraft, type EvidenceEntry, type ScaffoldWordRow } from "@hazbot/contracts";
 import { FLOOD_GLOSSES, FLOOD_TOUR_ONLY_WORDS } from "../curricula/geo-flood-678/glosses";
+import { ER_GLOSSES } from "../curricula/evolution-readiness/glosses";
+import { ER_TOUR_ONLY_WORDS } from "../curricula/evolution-readiness/tour-words";
 import { tourWordsShown } from "../evidence/tour-words";
 import { glossLines, type GlossSpec } from "./glosses";
 import { approvedCaptions } from "./tour-captions";
@@ -83,8 +87,12 @@ export function controlOf(anchor: string, table: readonly GlossSpec[] | undefine
   return anchor;
 }
 
-// The approved round-12 rows for page anchors (step 3 above), by table: flood's only.
-const tourOnlyRows = (table: readonly GlossSpec[] | undefined): readonly { readonly anchor: string; readonly row: string }[] => (table === FLOOD_GLOSSES ? FLOOD_TOUR_ONLY_WORDS : []);
+// The approved tour-only rows (step 3 above), by table: which anchor shows which row, and the wording table they are in.
+// Plan 031, unit R (was: flood's only, `table === FLOOD_GLOSSES ? FLOOD_TOUR_ONLY_WORDS : []`, always read from
+// FLOOD_TOUR_GLOSS_WORDS): + Evolution Readiness's.
+type TourOnly = { readonly list: readonly { readonly anchor: string; readonly row: string }[]; readonly rows: readonly ScaffoldWordRow[] };
+const tourOnlyRows = (table: readonly GlossSpec[] | undefined): TourOnly | null =>
+  table === FLOOD_GLOSSES ? { list: FLOOD_TOUR_ONLY_WORDS, rows: FLOOD_TOUR_GLOSS_WORDS } : table === ER_GLOSSES ? { list: ER_TOUR_ONLY_WORDS, rows: EVO_TOUR_WORDS } : null;
 
 // The control's first-use glosses (steps 1 and 2 above), with the approved lines each gives at this control.
 export function firstUseGlosses(table: readonly GlossSpec[] | undefined, anchor: string): readonly { readonly gloss: string; readonly lines: readonly TourWordLine[] }[] {
@@ -115,8 +123,9 @@ export function firstWordsFor(simKey: string, table: readonly GlossSpec[] | unde
   const gl = firstUseGlosses(table, anchor);
   const lines = gl.flatMap((g) => g.lines);
   if (lines.length > 0) return { anchor, control, from: "gloss", key: lines[0]!.row, lines, glosses: gl.map((g) => g.gloss) };
-  const only = tourOnlyRows(table).find((x) => x.anchor === anchor);
-  const r = only ? approvedRow(FLOOD_TOUR_GLOSS_WORDS, only.row) : null;
+  const t = tourOnlyRows(table);
+  const only = t?.list.find((x) => x.anchor === anchor);
+  const r = t && only ? approvedRow(t.rows, only.row) : null;
   if (r !== null) return { anchor, control, from: "gloss", key: r.id, lines: [{ row: r.id, text: r.text!, draft: false }], glosses: [] };
   if (!draftsOn(search)) return null;
   const d = TOUR_WORD_DRAFTS.find((x) => x.sim === simKey && x.anchor === anchor);

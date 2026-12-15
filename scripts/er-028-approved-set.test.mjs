@@ -30,6 +30,15 @@ const G031 = new Set([...read('docs/completion/031-G.md').matchAll(/^- row (W4-E
   const row = JSON.parse(read('docs/pedagogy/store/authored/scaffold-wording-evo.json')).glosses.find((r) => r.id === id);
   return a?.choice === 'edit' && row?.text === a.edit;
 }));
+// Plan 031, unit R (named edit; was BEFORE, the four plan-028 sets and G031 only): the owner's chat approval of 2026-12-15
+// ("1) approve") of unit Q's draft W-Q-E-tour-mountains, marked in docs/completion/031-R.md and recorded as the answer in
+// docs/completion/031-Q-rows.json. A row counts only if that answer is "approve" and its store text is the proposed text.
+const Q_ROWS = JSON.parse(read('docs/completion/031-Q-rows.json')).sections.flatMap((s) => s.rows);
+const R031 = new Set([...read('docs/completion/031-R.md').matchAll(/^- row (W-Q-E-[a-z-]+): /gm)].map((m) => m[1]).filter((id) => {
+  const q = Q_ROWS.find((r) => r.id === id);
+  const row = (JSON.parse(read('docs/pedagogy/store/authored/scaffold-wording-evo.json')).tourWords ?? []).find((r) => r.id === id);
+  return q?.answer?.choice === 'approve' && row?.text === q.proposed;
+}));
 
 test('AP: 028-AP-approved.json and the record sheet are what the script builds from the owner\'s record', () => {
   const b = build();
@@ -62,8 +71,9 @@ test('AP: no item of an Evolution Readiness store is approved outside the approv
   assert.deepEqual(problems, []);
   const items = approvedItems(docs);
   assert.ok(items.length > 200);
-  const outside = items.filter(([, , row]) => !applied.has(row) && !BEFORE.has(row) && !G031.has(row));
+  const outside = items.filter(([, , row]) => !applied.has(row) && !BEFORE.has(row) && !G031.has(row) && !R031.has(row));
   assert.equal(G031.size, 16);
+  assert.deepEqual([...R031], ['W-Q-E-tour-mountains']);
   assert.deepEqual(outside, []);
   // And every approved item carries the mark, naming the record sheet.
   for (const [file, own, row] of items) {
