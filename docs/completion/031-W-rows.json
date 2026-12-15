@@ -54,7 +54,7 @@
   {
    "id": "W1-deck",
    "title": "Plan 031 W1: wildfire's Activity 2 context deck (drafts)",
-   "what": "Three slides on a2p3, in the opening's modal (after the clip, before Know/Wonder), then the question card (\"Our question\" + CQ-W-a2). Every word is a draft: shown only with drafts=1 (context=1 is in wildfire's profile). Sheet: docs/pedagogy/review/activity-context-wildfire-2026-12-14.md. Pictures only from files already in the repo.",
+   "what": "Three slides on a2p3, in the opening's modal, then the question card (\"Our question\" + CQ-W-a2). Every word is a draft: shown only with drafts=1 (context=1 is in wildfire's profile). Sheet: docs/pedagogy/review/activity-context-wildfire-2026-12-14.md. Pictures only from files already in the repo.",
    "rows": [
     {
      "id": "W1-deck-1",
@@ -118,7 +118,7 @@
     },
     {
      "id": "W1-deck-place",
-     "text": "The deck opens in the opening's modal on a2p3 (clip, then the slides, then Know/Wonder), and the \"Introduction\" control beside the question re-opens it on a2p3, a2p4 and a2p5. OK?",
+     "text": "The deck opens in the opening's modal on a2p3 (with the opening's own steps, as flood's a1p7 deck does), and the \"Introduction\" control beside the question re-opens it on a2p3, a2p4 and a2p5. OK?",
      "context": "The same place flood's a1p7 deck has (plan 020 CX1, your \"slides before know/wonder for a1p7\").",
      "recommend": "as-built",
      "choices": [

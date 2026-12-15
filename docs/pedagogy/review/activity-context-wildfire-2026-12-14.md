@@ -11,8 +11,8 @@ sheet and the plan differ, the plan wins.
   into `packages/contracts/src/statements/scaffold-wording-wildfire-context.ts` and
   `apps/activity/src/curricula/wildfire-830/context.ts`.
 - **The deck** shows only with `drafts=1` (`context=1` is in wildfire's defaults profile; with every word a draft, no
-  slide may be shown without `drafts=1`, so by default nothing changes). It opens in the opening's modal on a2p3 (after
-  the opening clip, before Know/Wonder, as flood's a1p7 deck does), and the small "Introduction" control re-opens it on
+  slide may be shown without `drafts=1`, so by default nothing changes). It opens in the opening's modal on a2p3 (as flood's
+  a1p7 deck does; the order of clip, slides and Know/Wonder within it is features/opening.ts's, not checked here), and the small "Introduction" control re-opens it on
   a2p3, a2p4 and a2p5.
 - **The captions** are NOT shown even with `drafts=1`: the tour code admits approved captions only
   (`apps/activity/src/features/tour-captions.ts` `approvedCaptions`, unit T's code; see `docs/completion/031-W.md`,
