@@ -1,0 +1,113 @@
+{
+ "frames": {
+  "hawk-soar-0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 134
+   }
+  },
+  "hawk-soar-1": {
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 134
+   }
+  },
+  "hawk-soar-2": {
+   "frame": {
+    "x": 544,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 134
+   }
+  },
+  "hawk-soar-3": {
+   "frame": {
+    "x": 816,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 134
+   }
+  },
+  "hawk-strike-0": {
+   "frame": {
+    "x": 1088,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 134
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 134
+   }
+  }
+ },
+ "meta": {
+  "image": "hawk.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1360,
+   "h": 134
+  },
+  "scale": "1"
+ }
+}

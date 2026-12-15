@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- The Lab water model's shell (plan 016, unit L0, option A): ours, not
+       upstream's. It does what Lab's embeddable page did around the
+       AgentScript water model; see shell.js and core.js. -->
+  <title>Water Model</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+  <link rel="stylesheet" href="shell.css">
+  <!-- The pinned iframe-phone (agentscript-models submodule lib/iframe-phone,
+       1.1.1), the same file the water page loads. -->
+  <script src="lib/iframe-phone/dist/iframe-phone.js"></script>
+</head>
+<body>
+  <div id="interactive" class="lab-interactive"></div>
+  <script type="module" src="shell.js"></script>
+</body>
+</html>
