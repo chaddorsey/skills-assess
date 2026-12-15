@@ -122,3 +122,35 @@ NOTHING is verified on Cloudflare itself. No `deploy` branch exists yet.
   (`{"backup":1}`). So both bindings work.
 - NOT checked on the live site: a real browser session saving a long record (D1 rows-read growth), a large replay
   piece against the free CPU limit, whether Preview branches is set to None.
+
+## The owner's first reports on the live site (2026-12-15)
+
+Fixed and deployed (all on `ux031`, live in `deploy` `9d39a013`, built from `ux031` `9abb30b1`):
+- "I don't see Hazbot on the deployed flood page." Cause: Vite inlines small pictures as `data:` addresses and the
+  stage's loaders added a cache-bust query to them. Fix: `packages/stage/src/character.ts` and `family-character.ts`
+  leave `data:` and `blob:` addresses alone.
+- "A change was refused; it is kept in this browser. (not an item name)" on saving a run. Cause: the store's item-name
+  rule refused `#` (`<item>#peak`, `<item>#moment:<step>`). Fix: `apps/activity/src/users/server/rules.ts`
+  (`d1c3d198`). Verified live: PUT and GET of `run:s-1:1#peak` answer 200.
+- Landing pages and gallery to the owner's design (`apps/activity/public/alpha/`); ConnectedBio off the gallery; the
+  "All simulations" links removed; the storyboard's Draw button is Annotate with its own icon (`9abb30b1`).
+
+NOT reproduced (unit P; `docs/completion/032-P.md` on `ux031` at `49ae76e5`; no app code changed):
+- "Hazbot shows up now but I don't see tour captions on flood." / "No captions with a fresh private browser" /
+  "Hazbot moves and rings, just no captions". On a local production build with the same hashed assets as the live
+  page, users on, a new user saw all three a1p7 captions at 1440x900, 1280x720, 1366x768, 1512x800 and 1280x560.
+  Established: only three of the tour's stops have words (Maps, the time slider, Start;
+  `curricula/geo-flood-678/context.ts` `FLOOD_FRAMING.tourCaptions.a1p7`); four stops ring with no words first, and the
+  first caption came about 32 s into the tour; the tour stops at the student's first act; at 1152x620 and 1024x700 the
+  placement rule drops the time slider's and Start's captions ("no free place"). There is no once-per-user rule for the
+  tour (the orchestrator's earlier guess was wrong). Cause of the owner's report: not established.
+- "the triad left before I could choose a card." The triad stayed for 75 s with the fixed store and with the old `#`
+  refusal emulated. Established: pressing Start with nothing picked lowers the signs (by design); a reload does not
+  bring the intro triad back; the users panel, when it opens by itself, covers most of one sign at 1440x900. Cause of
+  the owner's report: not established.
+- Deviation, recorded: the unit's runs ux031p3 to ux031p7 ran Playwright directly, not through
+  `tools/e2e/run-queue.sh` (the queue's load gate had held ux031p2 for 25 minutes); the agent held the queue's lock
+  for each run.
+- Open for the owner (asked in chat, unanswered as of this note): window size and whether a control was touched during
+  the tour's first half minute; whether every tour stop should have words or the wordless stops should go; whether the
+  intro triad returns after a reload; whether the users panel may open over the family.
