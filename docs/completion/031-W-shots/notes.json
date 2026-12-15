@@ -1,0 +1,77 @@
+{
+  "wf-deck slide 1": "Fire season [draft]\n\nFire season is when most wildfires happen. In the United States, it usually lasts from June to December. [draft]",
+  "wf-deck question card": "Our question\n\nHow do environmental factors affect how and where wildfires spread? [draft]",
+  "wf-band text": "How do environmental factors affect how and where wildfires spread? [draft]",
+  "wf-band box vs sim frame": {
+    "band": {
+      "x": 299.1484375,
+      "y": 6,
+      "width": 681.703125,
+      "height": 20.796875
+    },
+    "sim": {
+      "x": 300,
+      "y": 74,
+      "width": 784,
+      "height": 644
+    }
+  },
+  "wf seeded record": [
+    "session",
+    "rung",
+    "student-event",
+    "student-event",
+    "saved",
+    "session"
+  ],
+  "wf-pill": "I claim Dry grass makes a fire spread faster.",
+  "wf-drafts errors": [],
+  "wf-tour status": {
+    "state": "playing",
+    "visits": [
+      {
+        "page": "a2p3",
+        "script": "tour-a2p3",
+        "rungSeq": 2,
+        "startSeq": 2,
+        "endSeq": null,
+        "end": null,
+        "stoppedBy": null
+      }
+    ],
+    "reward": {
+      "armed": true,
+      "fired": false
+    },
+    "readiness": [
+      {
+        "script": "tour-a2p3",
+        "verdict": "settled",
+        "waitedMs": 1731
+      }
+    ]
+  },
+  "wf sparks placed": 1,
+  "wf supports after the spark": [],
+  "evo storyboard button box": {
+    "x": 1222,
+    "y": 10,
+    "width": 44,
+    "height": 44
+  },
+  "evo replay button": {
+    "text": "Replay",
+    "disabled": false
+  },
+  "lab band": "What causes floods to be different sizes?",
+  "lab back": {
+    "text": "Back to the Activity",
+    "box": {
+      "x": 12,
+      "y": 743.203125,
+      "width": 152.984375,
+      "height": 29.59375
+    }
+  },
+  "lab back went to": "http://localhost:5387/?sim=flooding-model&page=a2p6&defaults=on&opening=0&intro=0"
+}
