@@ -497,6 +497,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const still = button("claim-still", W["W-CL-still"]);
     // Plan 031 unit N (N6): "Post My Claim" in place of "Make this a Claim" (the same control and test id).
     const make = button("claim-make", P["W-NB-post"] ?? W["W-CL-make-claim"], "claim-button claim-primary");
+    make.dataset.anchor = "claim:post"; // plan 031 iteration 3 (I3-N9): the first-time flow's anchor
     // Plan 031 unit N (N7): a pinned statement's stance ("Agree", "Disagree", the statement card's words).
     const stance = el("span", { class: "claim-stance", "data-testid": "claim-stance" });
     // Plan 031 unit N (N7): "Remove" on an "I wonder" card. Plan 031 iteration 2 (I2-N5; the owner: "The "Add a run that
@@ -571,7 +572,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       return { text: c?.latest.text ?? "", because: "", frame: null, evidence: (c?.latest.evidence ?? []) as EvidenceRef[] };
     };
     const control: AttachControl | null = o.attach
-      ? createAttachControl({ name: claim, record, view: () => claimView(record.entries(), claim), onScreen: runSlot ? onScreen : onScreenSaved, titles: o.attach.titles, focusFallback: () => [edit] })
+      ? createAttachControl({ name: claim, record, view: () => claimView(record.entries(), claim), onScreen: runSlot ? onScreen : onScreenSaved, titles: o.attach.titles, focusFallback: () => [edit], anchors: true })
       : null;
 
     const fillRuns = (entries: readonly EvidenceEntry[], chosen: number | null): void => {
@@ -987,10 +988,11 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     if (!slot) return;
     const under = underQuestion(entries, o.page, o.activityOf);
     const MAX = 3;
-    const chips = under.slice(0, MAX).map((c) => {
+    const chips = under.slice(0, MAX).map((c, i) => {
       // Plan 031 iteration 2 (I2-N4 b): a posted pinned statement shows its words (was "I claim " alone).
       const t = `${W["W-CL-claim"].text} ${cardWords(entries, c)}`;
-      return el("span", { class: "cq-claim", "data-testid": "cq-claim", "data-claim": c.claim, title: t }, t);
+      // Plan 031 iteration 3 (I3-N9): the newest posted claim's pill (the first) carries the flow's anchor.
+      return el("span", { class: "cq-claim", "data-testid": "cq-claim", "data-claim": c.claim, title: t, ...(i === 0 ? { "data-anchor": "claim:posted-pill" } : {}) }, t);
     });
     if (under.length > MAX) {
       const rest = under.slice(MAX);

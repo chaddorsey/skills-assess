@@ -19,12 +19,15 @@ import type { CompanionTargets } from "./actions";
 import { tourOn } from "./tour";
 
 export const PAGE_ANCHOR_PREFIX = "page:";
-export const isPageAnchor = (id: string): boolean => id.startsWith(PAGE_ANCHOR_PREFIX);
+// Plan 031 iteration 3 (I3-N9; docs/completion/031-N.md "Iteration 3"): the first-time flow's anchors (unit F) are named
+// by the control they ring, `claim:*`, `runs:*` and `storyboard:*` (FLOW_PAGE_ANCHORS), and are page anchors too.
+export const FLOW_ANCHOR_PREFIXES: readonly string[] = ["claim:", "runs:", "storyboard:"];
+export const isPageAnchor = (id: string): boolean => id.startsWith(PAGE_ANCHOR_PREFIX) || FLOW_ANCHOR_PREFIXES.some((p) => id.startsWith(p));
 // An anchor located on our page rather than in a simulation's frame: a page anchor, or a model tab (features/companion.ts
 // MODEL_TAB_PREFIX, "model-tab:", repeated here so this module stays free of the companion's; page-anchors.test.ts holds
 // the two equal). A tour's readiness (features/tour-ready.ts `placed`) asks only that such a target resolve, as for a
 // `surface` target, since it lies outside the simulation's frame by design.
-export const OUR_PAGE_PREFIXES: readonly string[] = [PAGE_ANCHOR_PREFIX, "model-tab:"];
+export const OUR_PAGE_PREFIXES: readonly string[] = [PAGE_ANCHOR_PREFIX, "model-tab:", ...FLOW_ANCHOR_PREFIXES];
 export const onOurPage = (id: string): boolean => OUR_PAGE_PREFIXES.some((p) => id.startsWith(p));
 
 // The table: our page's controls, by the test ids their features give them.
@@ -71,6 +74,22 @@ export const NEXT_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:next": { by: "css", selector: '[data-testid="page-change-next"]' },
 };
 
+// Plan 031 iteration 3 (I3-N9): stable anchors for the first-time flow's rings (unit F, branch ux031-flow), each the
+// element carrying `data-anchor="<name>"` (set by its feature; the first in the document where several match, so the
+// top pinned claim's), only with intro=1 (the flow's switch), beside INTRO_PAGE_ANCHORS:
+//  - claim:attach-open  a pinned claim's "Attach saved runs" button (features/attach-control.ts, claim cards);
+//  - claim:runs-box     its picker's list of saved runs;
+//  - claim:run-choose   the stance pulldown ("choose…") of a run that is CHECKED (the attribute moves with the check);
+//  - claim:attach       its picker's Attach button;
+//  - claim:post         its "Post My Claim" (features/claim-cards.ts `claim-make`);
+//  - claim:posted-pill  the newest posted claim's pill under the central question (`cq-claim`);
+//  - runs:save          "Save this run" (features/saved-runs.ts);
+//  - storyboard:open    the storyboard's button (storyboard/shell.ts `storyboard-toggle`).
+export const FLOW_ANCHOR_NAMES = ["claim:attach-open", "claim:runs-box", "claim:run-choose", "claim:attach", "claim:post", "claim:posted-pill", "runs:save", "storyboard:open"] as const;
+export const FLOW_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = Object.fromEntries(
+  FLOW_ANCHOR_NAMES.map((n) => [n, { by: "css", selector: `[data-anchor="${n}"]:not([hidden])` } as AnchorLocator]),
+);
+
 export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Record<string, AnchorLocator>> = {}): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
   for (const id of [...Object.keys(PAGE_ANCHORS), ...Object.keys(extra)]) {
     if (Object.hasOwn(vocabulary.anchors, id)) return { ok: false, reason: `the page anchor "${id}" is already an anchor of the page` };
@@ -80,7 +99,7 @@ export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Recor
 
 // A page anchor's rectangle on our page, in viewport pixels; not found when the control is absent, hidden or empty.
 export function pageAnchorRect(id: string, doc: Document = document): AnchorLookup {
-  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id] ?? NEXT_PAGE_ANCHORS[id];
+  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id] ?? NEXT_PAGE_ANCHORS[id] ?? FLOW_PAGE_ANCHORS[id];
   if (loc === undefined || loc.by !== "css") return { found: false, testId: id };
   const el = doc.querySelector(loc.selector);
   if (!el || !el.isConnected) return { found: false, testId: id };
@@ -107,7 +126,7 @@ export function withPageTargets(
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
   if (!tourOn(search) && !also && !intro && !next) return { targets: base, refused: null };
   // Plan 030 Part C: the arc's anchors with the intro's (intro=1 only). Plan 031 I2-P1: the Next page button (next=1).
-  const added = withPageAnchors(base?.vocabulary ?? vocabulary, { ...(intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS } : {}), ...(next ? NEXT_PAGE_ANCHORS : {}) });
+  const added = withPageAnchors(base?.vocabulary ?? vocabulary, { ...(intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS, ...FLOW_PAGE_ANCHORS } : {}), ...(next ? NEXT_PAGE_ANCHORS : {}) });
   if (!added.ok) return { targets: base, refused: added.reason };
   return {
     refused: null,

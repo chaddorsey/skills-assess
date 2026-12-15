@@ -639,6 +639,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const heading = el("h2", { id: "saved-runs-heading", class: "saved-runs-heading" }, W.heading);
   const saveRow = el("div", { class: "saved-runs-save", "data-testid": "saved-runs-save" });
   const saveRun = el("button", { type: "button", class: "saved-runs-button", "data-testid": "saved-runs-save-run" }, W.saveRun);
+  saveRun.dataset.anchor = "runs:save"; // plan 031 iteration 3 (I3-N9): the first-time flow's anchor
   const saveMoment = el("button", { type: "button", class: "saved-runs-button", "data-testid": "saved-runs-save-moment" }, W.saveMoment);
   saveRow.append(saveRun, saveMoment);
   const status = el("p", { class: "saved-runs-status", role: "status", "aria-live": "polite", "data-testid": "saved-runs-status" });

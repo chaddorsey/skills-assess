@@ -104,6 +104,9 @@ export interface AttachControlOptions {
   readonly titles: TitleContext;
   // Where focus goes when the control a student is on is removed (the first enabled, shown one).
   readonly focusFallback: () => readonly HTMLElement[];
+  // Plan 031 iteration 3 (I3-N9): mark the controls with the first-time flow's anchors (`data-anchor`, claim cards
+  // only; features/page-anchors.ts FLOW_PAGE_ANCHORS). Absent: no attribute, as before.
+  readonly anchors?: boolean;
 }
 
 export interface AttachControl {
@@ -145,6 +148,11 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
   const pickerEmpty = el("p", { class: "thinking-picker-empty", "data-testid": id("picker-empty") });
   const pickerList = el("ul", { class: "thinking-picker-list", "data-testid": id("picker-list") });
   const pickerAttach = el("button", { type: "button", class: "thinking-primary", "data-testid": id("picker-attach") }, A.attach);
+  if (opts.anchors) {
+    openPicker.dataset.anchor = "claim:attach-open";
+    pickerList.dataset.anchor = "claim:runs-box";
+    pickerAttach.dataset.anchor = "claim:attach";
+  }
   const pickerCancel = el("button", { type: "button", class: "thinking-secondary", "data-testid": id("picker-cancel") }, A.cancel);
   const pickerRow = el("div", { class: "thinking-picker-actions" });
   pickerRow.append(pickerAttach, pickerCancel);
@@ -277,6 +285,10 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
         const sel = stanceSelect(id("picker-stance"), item, "");
         box.addEventListener("change", () => {
           picks.set(item, { checked: box.checked, stance: picks.get(item)?.stance ?? null });
+          if (opts.anchors) {
+            if (box.checked) sel.dataset.anchor = "claim:run-choose";
+            else delete sel.dataset.anchor;
+          }
           refreshConfirm();
         });
         sel.addEventListener("change", () => {
@@ -292,6 +304,11 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
         row.label.textContent = nm;
         row.sel.setAttribute("aria-label", stanceLabel(nm));
         row.box.checked = got.checked;
+        // Plan 031 iteration 3 (I3-N9): the "choose…" pulldown of a CHECKED run carries the flow's anchor.
+        if (opts.anchors) {
+          if (got.checked) row.sel.dataset.anchor = "claim:run-choose";
+          else delete row.sel.dataset.anchor;
+        }
         if (row.sel.value !== (got.stance ?? "")) row.sel.value = got.stance ?? "";
         // A closed picker's controls are disabled as well as hidden.
         row.box.disabled = row.sel.disabled = picker.hidden !== false;

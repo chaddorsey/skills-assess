@@ -121,6 +121,7 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
 
   const root = make("div", "storyboard", { "data-testid": "storyboard" });
   const toggle = iconButton("sb-toggle", NOTEBOOK_ICON, w("W-SB-toggle"), "storyboard-toggle");
+  toggle.dataset.anchor = "storyboard:open"; // plan 031 iteration 3 (I3-N9): the first-time flow's anchor
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "storyboard-panel");
   const scrim = make("div", "sb-scrim", { "data-testid": "storyboard-scrim" });
