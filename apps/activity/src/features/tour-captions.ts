@@ -4,7 +4,7 @@
 // docs/pedagogy/review/framing-flood-2026-12-09.md section 11 item 5, is the design.
 //
 // What it is. While a page tour plays (features/tour.ts, `tour=1` only), at the step that rings a control, a small box
-// of words beside that control: the page's affordance line ("To look again, drag the time slider ..."). The words are
+// of words beside that control: the page's affordance line ("Drag the time slider to any moment of the flood.", plan 031 I3-T3). The words are
 // an approved wording row's, from the page's caption table (the curriculum's context member, `framing.tourCaptions`;
 // flood: curricula/geo-flood-678/context.ts). Like a gloss (features/glosses.ts) it is not Hazbot speaking: it
 // dispatches nothing, writes nothing into the record, presses nothing, and has `pointer-events: none`.

@@ -909,7 +909,14 @@ test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdraw
   // Plan 031 iteration 2, I2-T1 (named edit): five rows lost their lead-in "To find out, " / "To look closer, " by the
   // owner's edit of 2026-12-14; their approvedBy names plan 031 and quotes the old and the new words.
   const I2T1 = { 'W-FR-a1p7-aff-1': 'Start the storm and watch the map as the water spreads.', 'W-FR-a1p7-aff-3': 'The Maps tab shows the land in other ways.', 'W-FR-a2p1-aff-1': 'You can change how hard it rains and how long the storm lasts.', 'W-FR-a2p6-aff-1': 'You can change how full of water the ground and river are before the storm.', 'W-FR-a5p2-aff-1': 'Try the new Extreme rain and Very Long storm settings.' };
-  for (const r of d.framing.filter((x) => x.status === 'approved' && !Object.hasOwn(I2T1, x.id))) {
+  // Plan 031 iteration 3, I3-T3 (named edit): W-FR-a1p7-aff-2 lost its clause "To look again, " by the owner's edit.
+  const I3T3 = { 'W-FR-a1p7-aff-2': 'Drag the time slider to any moment of the flood.' };
+  for (const [id, words] of Object.entries(I3T3)) {
+    const r = d.framing.find((x) => x.id === id);
+    assert.equal(r.text, words, id);
+    assert.ok(r.approvedBy.answer.includes('I3-T3') && r.approvedBy.answer.includes(`Now: "${words}"`) && r.approvedBy.answer.includes('Was: "To look again, '), id);
+  }
+  for (const r of d.framing.filter((x) => x.status === 'approved' && !Object.hasOwn(I2T1, x.id) && !Object.hasOwn(I3T3, x.id))) {
     assert.equal(r.approvedBy.sheet, PLAN, r.id);
     assert.match(r.approvedBy.answer, /untouched items = best guess/, r.id);
   }
@@ -929,7 +936,7 @@ test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdraw
   // Every line's words are in the F1 sheet, quoted (whitespace folded: the sheet wraps), but the owner's combined text.
   const sheet = read('docs/pedagogy/review/framing-flood-2026-12-09.md').replace(/\s+/g, ' ');
   // Plan 031 I2-T1 (named edit): the five edited rows' words are the sheet's without the lead-in.
-  for (const r of d.framing.filter((x) => x.id !== 'W-FR-a2p1-frame' && !Object.hasOwn(I2T1, x.id))) assert.ok(sheet.includes(`"${r.text}"`), r.id);
+  for (const r of d.framing.filter((x) => x.id !== 'W-FR-a2p1-frame' && !Object.hasOwn(I2T1, x.id) && !Object.hasOwn(I3T3, x.id))) assert.ok(sheet.includes(`"${r.text}"`), r.id);
   for (const id of Object.keys(I2T1)) assert.ok(/"To (find out|look closer), /.test(sheet), id);
   assert.deepEqual(checkTable(d), []);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.questionWords, d.prove, d.context, d.claimTest]) assert.ok(list.every((r) => !r.id.startsWith('W-FR-')));

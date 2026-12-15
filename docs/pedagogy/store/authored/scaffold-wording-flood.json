@@ -5263,12 +5263,12 @@
       "b": "",
       "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
       "flag": "fact",
-      "text": "To look again, drag the time slider to any moment of the flood.",
+      "text": "Drag the time slider to any moment of the flood.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
-        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-14, verbatim (plan 031, \"The owner's second-look feedback (2026-12-14, in chat, verbatim) — iteration 3\", I3-T3): \"On the timeline slider, remove the \"To look again\" clause.\" Now: \"Drag the time slider to any moment of the flood.\". The clause is dropped and the words that followed start the sentence, capitalised; nothing else changed. Was: \"To look again, drag the time slider to any moment of the flood.\", approved as: {\"sheet\": \"docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md\", \"answer\": \"The owner, 2026-12-09, verbatim: \\\"Decisions review: answers (untouched items = best guess)\\\" (plan 020, \\\"Owner's decisions review, round 3 (2026-12-09, verbatim)\\\"). W-FR-a1p7-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve.\"}"
       }
     },
     {
