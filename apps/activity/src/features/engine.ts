@@ -75,6 +75,7 @@ import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
 import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
+import { floodPausedPastPeak } from "../sims/flooding-model/paused-past-peak";
 import { impliedSwitchOn } from "./situations-implies";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
@@ -1333,6 +1334,7 @@ function mountIntroPresenter(
     targetOk: (id) => fs.intro!.targetOk(id),
     nodeKindOf: (id) => fs.intro!.nodeKindOf(id),
     pausedPastPeak: decisions.d8.pausedPastPeak,
+    pausedNow: floodPausedPastPeak,
     runOpen: (entries) => engineFreeFacts(adapter).facts?.runOpen(entries) ?? false,
     startAnchor: introPart.startAnchor,
     // Plan 031 iteration 3 (I3-F4..F6): the first-time flow, part of this presenter.

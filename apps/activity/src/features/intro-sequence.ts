@@ -93,6 +93,11 @@ export function createIntroPresenter(o: {
   readonly nodeKindOf: (id: string) => string | null;
   // The situations' D8 allowance (a triad may come up at a pause past the peak).
   readonly pausedPastPeak: boolean;
+  // Whether the open run is paused past the peak now (flood: floodPausedPastPeak). With `pausedPastPeak`, a triad shown
+  // at such a pause stays while the pause lasts: a pointer move over the simulation is a student-event too, and took the
+  // family away about 3 s after the signs came up (the owner's live report, 2026-12-15; plan 031 iteration 7). The
+  // poser's own rule (statement-family.ts `blocked`) already had this allowance; this presenter did not. Absent: never.
+  readonly pausedNow?: (entries: readonly EvidenceEntry[]) => boolean;
   // Whether a run is open now (the simulation's facts member).
   readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
   // The start control's anchor (flood: "start-stop-button", the one R-first-run points at).
@@ -158,6 +163,12 @@ export function createIntroPresenter(o: {
   // siblings, the leave "Change my mind" uses). The ordinary cards the situations hold meanwhile read the record's
   // showSigns and familyLeave (evidence/intro-sequence.ts introSignsUp). A page change or a load rebuilds the stage.
   let standing: readonly string[] | null = null;
+  // A run that takes an unpicked triad away: open, and not the pause past the peak the triad was allowed to come up at.
+  const runBlocks = (): boolean => {
+    const entries = o.record.entries();
+    if (!o.runOpen(entries)) return false;
+    return !(o.pausedPastPeak && o.pausedNow !== undefined && o.pausedNow(entries));
+  };
   const unsubscribe = o.record.subscribe((e) => {
     if (e.kind === "rung" || e.kind === "session") standing = null;
     // Plan 031 unit N (N8): a pick of the showing's sign sends its siblings away at once (features/statement-family.ts
@@ -172,11 +183,11 @@ export function createIntroPresenter(o: {
       } else if (open.posed !== null && e.posedSeq === open.posed) uptake("taken");
       return;
     }
-    if (e.kind === "student-event" && open.posed === null && o.poser.showing() !== null && o.runOpen(o.record.entries())) uptake("superseded");
+    if (e.kind === "student-event" && open.posed === null && o.poser.showing() !== null && runBlocks()) uptake("superseded");
     if (open === null) leaveAtStart(e);
   });
   function leaveAtStart(e: EvidenceEntry): void {
-    if (standing === null || e.kind !== "student-event" || !o.runOpen(o.record.entries())) return;
+    if (standing === null || e.kind !== "student-event" || !runBlocks()) return;
     const siblings = standing;
     standing = null;
     enqueue(async () => {

@@ -325,6 +325,34 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
+  // Plan 031 iteration 7 (the owner's live report, 2026-12-15: "Family still leaves very quickly, before I have a chance to
+  // click a sign"; the record of that visit: showSigns, then 2.9 s later a SimulationMouseEnter, and at the same
+  // millisecond uptake "superseded" and familyLeave, the run being PAUSED past its peak, not ended).
+  it("a triad shown at a pause past the peak stays through pointer moves over the simulation; the resume takes it away", async () => {
+    const p = page(INTRO);
+    p.run(3);
+    await p.quiet(30_000);
+    p.sync();
+    p.r.restart();
+    p.r.start({ storm: 3 }).pause(138, LONG);
+    p.save(p.starts()[1]!);
+    await p.quiet(40_000);
+    expect(showSigns(p.g)).toEqual([IF1]);
+    const leaves = () => p.g.requests.filter((q) => q.action.type === "familyLeave" || q.action.type === "lowerSigns").length;
+    const uptakes = () => p.r.entries().filter((e) => e.kind === "uptake").length;
+    const [l0, u0] = [leaves(), uptakes()];
+    p.r.ev("SimulationMouseEnter", { clientX: 110, clientY: 8 });
+    p.r.ev("SimulationMouseLeave", { clientX: 208, clientY: -27 });
+    await p.quiet(5_000);
+    expect(leaves()).toBe(l0);
+    expect(uptakes()).toBe(u0);
+    expect(p.debug.intro.showing()).not.toBeNull();
+    p.r.resume();
+    await p.quiet(2_000);
+    expect(leaves()).toBeGreaterThan(l0);
+    p.chooser.dispose();
+  });
+
   it("without intro=1: nothing of the sequence (no intro decision, no point at page:save-run, no intro support, no intro showSigns)", async () => {
     const p = page(BASE);
     expect(p.debug.intro).toBeUndefined();
