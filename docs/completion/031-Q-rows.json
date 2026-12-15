@@ -1,0 +1,68 @@
+{
+  "sections": [
+    {
+      "id": "Q",
+      "title": "Plan 031 Q: words at a control's first tour encounter",
+      "what": "Built in plan 031 unit Q (docs/completion/031-Q.md, branch ux031-q) on your 2026-12-15 words: \"Can we move the control captions to the user's first encounter so they get captions for each control on a tour the first time they encounter the control (or a new caption and revisit if there is any new tool functionality that's notable for a given page?)\". Every control a page tour rings now shows words the first time this user's tour rings it: the page's own approved caption row (always), else the control's approved first-use gloss wording, else a PROPOSED draft shown only with drafts=1. NOTHING here is approved. The first row is the one new piece of wording (a draft); the others are choices the build made that you may want to reverse.",
+      "rows": [
+        {
+          "id": "W-Q-E-tour-mountains",
+          "text": "Evolution Readiness a4p3: the page tour rings the first mountain-height button (mountains1) and no approved words exist for it. Approve this draft, edit it, or leave the stop wordless?",
+          "control": "mountains1 (the lowest of the five mountain-height radios, mountains1 to mountains5)",
+          "family": "evolution-readiness",
+          "page": "a4p3",
+          "proposed": "Click a height to make the mountains taller or shorter.",
+          "why": "a4p3 has no caption row for mountains1 (its caption rows are W-FR-E-a4p3-cap-seeds and W-FR-E-a4p3-cap-play), and none of the sixteen approved round-12 glosses (W4-E-tour-*) is for the mountain buttons. The real page's own line, W-CX-a4-3-s2 \"Click the button for “Mountain height” to watch the mountains grow\", is approved for the context slide, not for this place, so it was not reused here.",
+          "where": "features/tour-words-drafts.ts TOUR_WORD_DRAFTS; shown only with drafts=1, marked \"[draft]\", at the first a4p3 tour encounter of mountains1.",
+          "recommend": "edit",
+          "choices": [
+            { "id": "approve", "label": "approve: use the proposed words (they move into scaffold-wording-evo.json with your approvedBy)" },
+            { "id": "edit", "label": "edit: give the words" },
+            { "id": "reuse-W-CX-a4-3-s2", "label": "reuse W-CX-a4-3-s2 (the real page's line) here" },
+            { "id": "wordless", "label": "wordless: the stop rings with no words" }
+          ]
+        },
+        {
+          "id": "Q-tour-only-glosses",
+          "text": "Flood's open-page tour: the question field, the notebook and the two Lab tabs now show your approved round-12 words (W4-tour-question, W4-tour-notebook, W4-tour-lab-tabs) at their first tour encounter. OK?",
+          "context": "Unit K kept these three rows approved but unshown (no first use exists for page anchors). Unit Q reads them as the controls' approved gloss wording (plan Q2(b)) and shows them as the caption at the first encounter only, at the stops they were written for (unit G showed them there). This is the build's reading, not your words. Without it these four stops would have no approved words.",
+          "recommend": "keep",
+          "choices": [
+            { "id": "keep", "label": "keep: show them at the first encounter (as built)" },
+            { "id": "drop", "label": "drop: those stops ring wordless (one line in curricula/geo-flood-678/glosses.ts FLOOD_TOUR_ONLY_WORDS)" }
+          ]
+        },
+        {
+          "id": "Q-gauge-once",
+          "text": "Flood a2p6: after Gauge 1's caption (\"To see how high the river got, open Gauge 1, 2 or 3.\"), Gauge 2 and Gauge 3 ring WITHOUT words. OK?",
+          "context": "The only approved words for Gauge 2 and 3 are the one gauge gloss (River Stage plus the three cross-section lines, four lines), which the gloss table shows once for all three gauges. The build treats it as given up once a tour showed words for any gauge tab, so the four lines are never repeated at the next tab. They show at Gauge 2 only when Gauge 1's caption could not be placed.",
+          "recommend": "as-built",
+          "choices": [
+            { "id": "as-built", "label": "as built: one gauge gloss, once" },
+            { "id": "each-tab", "label": "each tab: show the gauge gloss at Gauge 2 and again at Gauge 3" }
+          ]
+        },
+        {
+          "id": "Q-which-gloss",
+          "text": "Which first-use gloss is a control's tour words: the round-12 tour-stop gloss when there is one; else the control's own gloss (not a per-setting gloss, not an after-a-run gloss). So flood a1p7 now shows \"Amount of Rain: how heavy the rain is while it falls.\", \"Storm Duration: ...\", \"Starting Water Level: ...\" and, at the Graph tab, \"Flood size here is shown as the area under water, in acres.\" OK?",
+          "context": "Those four a1p7 stops had no words before (unit P's report: the first caption came 32 s into the tour). The Graph tab's words are its first-use gloss's (shown at the first Start); its after-a-run gloss (W4-graph-hover) and rain's \"extreme\" gloss are not used.",
+          "recommend": "ok",
+          "choices": [
+            { "id": "ok", "label": "ok (as built)" },
+            { "id": "other", "label": "other: name the gloss for a control" }
+          ]
+        },
+        {
+          "id": "Q-caption-counts",
+          "text": "A page's caption counts as the control's first encounter: after the a1p7 tour shows the Maps, time slider and Start captions, their first-use glosses (W4-tour-maps, W4-tour-time-slider, W4-tour-start) no longer show when the student first uses those controls. OK?",
+          "context": "Plan Q3 (no doubling): a control whose words a tour showed counts as encountered, whatever the words were. Unit K's smoke picture k02 (the Maps gloss at the student's first Maps press) would now show nothing after the a1p7 tour.",
+          "recommend": "ok",
+          "choices": [
+            { "id": "ok", "label": "ok (as built, plan Q3)" },
+            { "id": "gloss-too", "label": "gloss too: a caption does not suppress the control's first-use gloss" }
+          ]
+        }
+      ]
+    }
+  ]
+}

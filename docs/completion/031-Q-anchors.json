@@ -1,0 +1,3864 @@
+{
+ "flooding-model a1p7 1440x900": {
+  "sim": "flooding-model",
+  "page": "a1p7",
+  "viewport": "1440x900",
+  "url": "http://localhost:5531/?sim=flooding-model&page=a1p7&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 944,
+    "height": 744
+   },
+   "barControls": [
+    "rain-intensity",
+    "rain-duration",
+    "starting-water-level",
+    "levees-button",
+    "reload-button",
+    "restart-button",
+    "start-stop-button",
+    "time-slider"
+   ],
+   "panelAnchor": "side-panel",
+   "anchors": {
+    "side-panel": {
+     "x": 772,
+     "y": 96,
+     "width": 472,
+     "height": 679
+    },
+    "maps-tab": {
+     "x": 781,
+     "y": 108,
+     "width": 65.796875,
+     "height": 35
+    },
+    "graph-tab": {
+     "x": 852.796875,
+     "y": 104,
+     "width": 70.265625,
+     "height": 40
+    },
+    "gauge-1-tab": null,
+    "gauge-2-tab": null,
+    "gauge-3-tab": null,
+    "zoom-in": {
+     "x": 312,
+     "y": 200,
+     "width": 32,
+     "height": 32
+    },
+    "zoom-out": {
+     "x": 312,
+     "y": 231,
+     "width": 32,
+     "height": 32
+    },
+    "reset-camera": {
+     "x": 312,
+     "y": 273,
+     "width": 32,
+     "height": 32
+    },
+    "rain-intensity": {
+     "x": 414.15625,
+     "y": 773,
+     "width": 80,
+     "height": 28
+    },
+    "rain-duration": {
+     "x": 515.15625,
+     "y": 782,
+     "width": 80,
+     "height": 23
+    },
+    "starting-water-level": {
+     "x": 616.15625,
+     "y": 773,
+     "width": 60,
+     "height": 28
+    },
+    "levees-button": null,
+    "reload-button": {
+     "x": 697.15625,
+     "y": 743,
+     "width": 64,
+     "height": 76
+    },
+    "restart-button": {
+     "x": 761.15625,
+     "y": 743,
+     "width": 64,
+     "height": 76
+    },
+    "start-stop-button": {
+     "x": 827.15625,
+     "y": 743,
+     "width": 64,
+     "height": 76
+    },
+    "time-slider": {
+     "x": 912.15625,
+     "y": 768,
+     "width": 260,
+     "height": 28
+    },
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a1p7": [
+    {
+     "anchor": "rain-intensity",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-amount-of-rain",
+       "text": "Amount of Rain: how heavy the rain is while it falls.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "rain-duration",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-storm-duration",
+       "text": "Storm Duration: how many days the rain falls. Short 1 day, Medium 2 days, Long 3 days, Very Long 4 days.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "starting-water-level",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-starting-water-level",
+       "text": "Starting Water Level: how full of water the ground and the river are when the run starts.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "graph-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-flood-size",
+       "text": "Flood size here is shown as the area under water, in acres.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "maps-tab",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a1p7-aff-3",
+       "text": "The Maps tab shows the land in other ways.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "time-slider",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a1p7-aff-2",
+       "text": "Drag the time slider to any moment of the flood.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a1p7-aff-1",
+       "text": "Start the storm and watch the map as the water spreads.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a2p6": [
+    {
+     "anchor": "gauge-1-tab",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a2p6-aff-2",
+       "text": "To see how high the river got, open Gauge 1, 2 or 3.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "gauge-2-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-river-stage",
+       "text": "River Stage: how high the river is at this gauge, in feet.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue below the ground: water in the ground.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Dark blue line: the top of the water table.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue above the ground: flood water.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 148.828125
+     }
+    },
+    {
+     "anchor": "gauge-3-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-river-stage",
+       "text": "River Stage: how high the river is at this gauge, in feet.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue below the ground: water in the ground.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Dark blue line: the top of the water table.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue above the ground: flood water.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 148.828125
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a4p5": [
+    {
+     "anchor": "levees-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a4p5-aff-1",
+       "text": "To protect a place, press Levees, then click a river bank.",
+       "draft": false
+      },
+      {
+       "row": "W-FR-a4p7-aff-1",
+       "text": "To try another plan, press Restart and move your levees.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 88.1875
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a5p5": [
+    {
+     "anchor": "levees-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a5p5-aff-1",
+       "text": "To plan, watch the number on Levees: it shows how many you have left.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "open": [
+    {
+     "anchor": "page:question",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-question",
+       "text": "Write the question you want to explore, or choose one.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "maps-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-maps",
+       "text": "View the land in different ways, such as mountain heights.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "page:notebook",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-notebook",
+       "text": "Find your questions, claims and runs in the notebook.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "model-tab:lab:a2p5",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-tabs",
+       "text": "Get a view of how water moves under the ground.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "model-tab:lab:a3p2",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-tabs",
+       "text": "Get a view of how water moves under the ground.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "waiting",
+   "visits": [
+    {
+     "page": "a1p7",
+     "script": "tour-a1p7",
+     "rungSeq": 2,
+     "startSeq": null,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": false,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": []
+  }
+ },
+ "wildfire-model a2p3 1440x900": {
+  "sim": "wildfire-model",
+  "page": "a2p3",
+  "viewport": "1440x900",
+  "url": "http://localhost:5531/?sim=wildfire-model&page=a2p3&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 944,
+    "height": 744
+   },
+   "barControls": [
+    "restart-button",
+    "clear-all-button",
+    "terrain-button",
+    "spark-button",
+    "start-button",
+    "fireline-button",
+    "helitack-button"
+   ],
+   "panelAnchor": "right-panel",
+   "anchors": {
+    "restart-button": {
+     "x": 759,
+     "y": 743,
+     "width": 60,
+     "height": 76
+    },
+    "clear-all-button": {
+     "x": 445,
+     "y": 743,
+     "width": 66,
+     "height": 76
+    },
+    "terrain-button": {
+     "x": 516,
+     "y": 743,
+     "width": 82,
+     "height": 76
+    },
+    "spark-button": {
+     "x": 698,
+     "y": 743,
+     "width": 60,
+     "height": 76
+    },
+    "start-button": {
+     "x": 820,
+     "y": 743,
+     "width": 60,
+     "height": 76
+    },
+    "fireline-button": {
+     "x": 983,
+     "y": 743,
+     "width": 65,
+     "height": 76
+    },
+    "helitack-button": {
+     "x": 1049,
+     "y": 743,
+     "width": 65,
+     "height": 76
+    },
+    "terrain-panel-container": null,
+    "terrain-next": null,
+    "terrain-wind": null,
+    "right-panel-tab": {
+     "x": 1167,
+     "y": 680,
+     "width": 77,
+     "height": 52
+    },
+    "right-panel": {
+     "x": 1242,
+     "y": 96,
+     "width": 317,
+     "height": 656
+    },
+    "vegetation-key-switch": {
+     "x": 603,
+     "y": 743,
+     "width": 90,
+     "height": 76
+    },
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a2p3": [
+    {
+     "anchor": "spark-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-W-a2p3-cap-spark",
+       "text": "Place one spark in each zone. Then start the model and watch the fire spread.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    }
+   ],
+   "a2p4": [
+    {
+     "anchor": "right-panel-tab",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-W-a2p4-cap-graph",
+       "text": "Open the Graph while the fire is burning to watch its progress.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a2p5": [
+    {
+     "anchor": "spark-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-W-a2p5-cap-spark",
+       "text": "Try placing sparks at different places on the mountains.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "waiting",
+   "visits": [
+    {
+     "page": "a2p3",
+     "script": "tour-a2p3",
+     "rungSeq": 2,
+     "startSeq": null,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": true,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": []
+  }
+ },
+ "evolution-readiness a1p3 1440x900": {
+  "sim": "evolution-readiness",
+  "page": "a1p3",
+  "viewport": "1440x900",
+  "url": "http://localhost:5531/?sim=evolution-readiness&page=a1p3&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 944,
+    "height": 744
+   },
+   "barControls": [],
+   "panelAnchor": null,
+   "anchors": {
+    "play": {
+     "x": 486,
+     "y": 643,
+     "width": 52,
+     "height": 50
+    },
+    "pause": null,
+    "reset": {
+     "x": 598,
+     "y": 643,
+     "width": 52,
+     "height": 50
+    },
+    "make-graph": null,
+    "up": null,
+    "left": null,
+    "right": null,
+    "down": null,
+    "hunger-slider": null,
+    "mountains1": null,
+    "mountains2": null,
+    "mountains3": null,
+    "mountains4": null,
+    "mountains5": null,
+    "chart-visibility": null,
+    "water-level-select": null,
+    "rain-ok": null,
+    "build-button": null,
+    "remove-button": null,
+    "highlight-none": null,
+    "highlight-small": null,
+    "highlight-medium": null,
+    "highlight-big": null,
+    "fullscreen-button": null,
+    "add-seeds": {
+     "x": 542,
+     "y": 643,
+     "width": 52,
+     "height": 50
+    },
+    "add-seeds-1": null,
+    "add-seeds-2": null,
+    "add-seeds-3": null,
+    "add-seeds-x": null,
+    "add-seeds-y": null,
+    "add-seeds-z": null,
+    "info": null,
+    "carry": null,
+    "add-grass": null,
+    "add-rabbits": null,
+    "add-hawks": null,
+    "add-grass-a": null,
+    "add-grass-b": null,
+    "add-grass-c": null,
+    "remove-grass": null,
+    "remove-rabbits": null,
+    "remove-hawks": null,
+    "add-foxes": null,
+    "remove-foxes": null,
+    "add-white": null,
+    "add-brown": null,
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a1p3": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p3-cap-seeds",
+       "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p3-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a1p4": [
+    {
+     "anchor": "add-seeds-1",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p4-cap-seeds",
+       "text": "Hint: Try planting each type of seed in different flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "make-graph",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-graph",
+       "text": "Shows how many plants there are.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 224.5,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p4-cap-play",
+       "text": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    }
+   ],
+   "a2p2": [
+    {
+     "anchor": "add-seeds-1",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p2-cap-seeds",
+       "text": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p2-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a2p7": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p7-cap-seeds",
+       "text": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "carry",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p7-cap-carry",
+       "text": "Move wilted baby plants to a better flower box with the carry button.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p7-cap-play",
+       "text": "Click the Play button to start growing the plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a3p2": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p2-cap-seeds",
+       "text": "You have only one seed.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 164.1875,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "carry",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p2-cap-carry",
+       "text": "Move wilted baby plants to a better flower box with the carry button.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p2-cap-play",
+       "text": "Click the Play button to start.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 194.1875,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a3p5": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p5-cap-seeds",
+       "text": "Plant seeds by clicking the seed packet button and then clicking inside the field.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p5-cap-play",
+       "text": "Click the Play button to start.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 194.1875,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a4p2": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p2-cap-seeds",
+       "text": "Click the plant button. Notice that one click plants several seeds in the field.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p2-cap-info",
+       "text": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p2-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a4p3": [
+    {
+     "anchor": "mountains1",
+     "from": "none",
+     "lines": [],
+     "size": null
+    },
+    {
+     "anchor": "chart-visibility",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-show-graph",
+       "text": "Show or hide the graph.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 162.5,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p3-cap-seeds",
+       "text": "Click the plant button to plant lots of seeds.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p3-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a5p2": [
+    {
+     "anchor": "add-seeds-x",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-seeds",
+       "text": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-info",
+       "text": "Use the Information Tool to get more information about a plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "carry",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-carry",
+       "text": "Use the Carry button to move the plants to different flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a5p4": [
+    {
+     "anchor": "add-seeds",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-seeds",
+       "text": "To plant a seed, click a seed packet, then click a flower box to plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p4-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a6p2": [
+    {
+     "anchor": "up",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p2-cap-arrows",
+       "text": "Use the up, down, left and right arrows to move your rabbit.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "hunger-slider",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p2-cap-slider",
+       "text": "Watch the slider to see how hungry your rabbit is.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a6p4": [
+    {
+     "anchor": "up",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p4-cap-arrows",
+       "text": "Use the up, down, left and right arrows to move your rabbit.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "hunger-slider",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p4-cap-slider",
+       "text": "Watch the slider to see how hungry your rabbit is.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a7p3": [
+    {
+     "anchor": "water-level-select",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p3-cap-rain",
+       "text": "Run the experiment with the next level of rainfall.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "rain-ok",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-ok",
+       "text": "Start the model with the rainfall you chose.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "add-grass",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p3-cap-grass",
+       "text": "Click the plant button to add grass to the environment.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p3-cap-play",
+       "text": "Press play. Watch the graph to see how the grass population grows.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a7p5": [
+    {
+     "anchor": "add-grass-a",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p5-cap-grass",
+       "text": "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p5-cap-play",
+       "text": "Press play. Watch the rabbits.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 197.421875,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a8p4": [
+    {
+     "anchor": "build-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a8p4-cap-dam",
+       "text": "After a few seconds, press the button to Build Dam.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "add-rabbits",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a8p4-cap-rabbits",
+       "text": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a8p6": [
+    {
+     "anchor": "remove-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a8p6-cap-dam",
+       "text": "After a few seconds, press the button to Remove the Dam.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a9p4": [
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a9p5": [
+    {
+     "anchor": "add-rabbits",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a9p5-cap-animals",
+       "text": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a10p5": [
+    {
+     "anchor": "add-grass",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-grass",
+       "text": "To plant grass, click the grass button, then click in the field to plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "remove-hawks",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-remove",
+       "text": "Take animals out of the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 202.515625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a10p8": [
+    {
+     "anchor": "add-foxes",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-foxes",
+       "text": "Add foxes to the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 161.40625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "remove-foxes",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-remove",
+       "text": "Take animals out of the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 202.515625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a10p9": [
+    {
+     "anchor": "add-foxes",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a10p9-cap-animals",
+       "text": "Add plants and animals to the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 241.890625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "remove-foxes",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-remove",
+       "text": "Take animals out of the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 202.515625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "waiting",
+   "visits": [
+    {
+     "page": "a1p3",
+     "script": "tour-a1p3",
+     "rungSeq": 2,
+     "startSeq": null,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": false,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": []
+  }
+ },
+ "lab a2p5 1440x900": {
+  "sim": "lab",
+  "page": "a2p5",
+  "viewport": "1440x900",
+  "url": "http://localhost:5531/?sim=lab&page=a2p5&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 1120,
+    "height": 744
+   },
+   "barControls": [],
+   "panelAnchor": null,
+   "anchors": {
+    "template-pulldown": {
+     "x": 472,
+     "y": 519.203125,
+     "width": 176.9375,
+     "height": 44.09375
+    },
+    "rain-slider": {
+     "x": 758.46875,
+     "y": 536.34375,
+     "width": 257.84375,
+     "height": 16
+    },
+    "reset": {
+     "x": 1112.34375,
+     "y": 507.6875,
+     "width": 65.71875,
+     "height": 55.609375
+    },
+    "start-pause": {
+     "x": 1190.6875,
+     "y": 507.6875,
+     "width": 65.71875,
+     "height": 55.609375
+    },
+    "follow-droplet": {
+     "x": 718.4375,
+     "y": 573.40625,
+     "width": 278.046875,
+     "height": 82.21875
+    },
+    "model-view": {
+     "x": 312.625,
+     "y": 86.625,
+     "width": 1089.6875,
+     "height": 389.171875
+    },
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a2p5": [
+    {
+     "anchor": "template-pulldown",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-water",
+       "text": "How much water is in the ground when the model starts.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "rain-slider",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-rain",
+       "text": "Control how much rain falls. Slide toward the umbrella for more rain.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-pause",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-start",
+       "text": "Run the model or press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 254.25,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a3p2": [
+    {
+     "anchor": "rain-slider",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-rain",
+       "text": "Control how much rain falls. Slide toward the umbrella for more rain.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-pause",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-start",
+       "text": "Run the model or press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 254.25,
+      "height": 31.546875
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "playing",
+   "visits": [
+    {
+     "page": "a2p5",
+     "script": "tour-a2p5",
+     "rungSeq": 2,
+     "startSeq": 3,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": false,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": [
+    {
+     "script": "tour-a2p5",
+     "verdict": "settled",
+     "waitedMs": 3607
+    }
+   ]
+  }
+ },
+ "flooding-model a1p7 1152x620": {
+  "sim": "flooding-model",
+  "page": "a1p7",
+  "viewport": "1152x620",
+  "url": "http://localhost:5531/?sim=flooding-model&page=a1p7&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1152,
+    "height": 620
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 656,
+    "height": 464
+   },
+   "barControls": [
+    "rain-intensity",
+    "rain-duration",
+    "starting-water-level",
+    "levees-button",
+    "reload-button",
+    "restart-button",
+    "start-stop-button",
+    "time-slider"
+   ],
+   "panelAnchor": "side-panel",
+   "anchors": {
+    "side-panel": {
+     "x": 628,
+     "y": 96,
+     "width": 328,
+     "height": 399
+    },
+    "maps-tab": {
+     "x": 637,
+     "y": 108,
+     "width": 65.796875,
+     "height": 35
+    },
+    "graph-tab": {
+     "x": 708.796875,
+     "y": 104,
+     "width": 70.265625,
+     "height": 40
+    },
+    "gauge-1-tab": null,
+    "gauge-2-tab": null,
+    "gauge-3-tab": null,
+    "zoom-in": {
+     "x": 312,
+     "y": 200,
+     "width": 32,
+     "height": 32
+    },
+    "zoom-out": {
+     "x": 312,
+     "y": 231,
+     "width": 32,
+     "height": 32
+    },
+    "reset-camera": {
+     "x": 312,
+     "y": 273,
+     "width": 32,
+     "height": 32
+    },
+    "rain-intensity": {
+     "x": 363.296875,
+     "y": 493,
+     "width": 80,
+     "height": 28
+    },
+    "rain-duration": {
+     "x": 464.296875,
+     "y": 502,
+     "width": 80,
+     "height": 23
+    },
+    "starting-water-level": {
+     "x": 565.296875,
+     "y": 493,
+     "width": 60,
+     "height": 28
+    },
+    "levees-button": null,
+    "reload-button": {
+     "x": 646.296875,
+     "y": 463,
+     "width": 64,
+     "height": 76
+    },
+    "restart-button": {
+     "x": 710.296875,
+     "y": 463,
+     "width": 64,
+     "height": 76
+    },
+    "start-stop-button": {
+     "x": 776.296875,
+     "y": 463,
+     "width": 64,
+     "height": 76
+    },
+    "time-slider": {
+     "x": 861.296875,
+     "y": 488,
+     "width": 260,
+     "height": 28
+    },
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a1p7": [
+    {
+     "anchor": "rain-intensity",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-amount-of-rain",
+       "text": "Amount of Rain: how heavy the rain is while it falls.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "rain-duration",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-storm-duration",
+       "text": "Storm Duration: how many days the rain falls. Short 1 day, Medium 2 days, Long 3 days, Very Long 4 days.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "starting-water-level",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-starting-water-level",
+       "text": "Starting Water Level: how full of water the ground and the river are when the run starts.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "graph-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-flood-size",
+       "text": "Flood size here is shown as the area under water, in acres.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "maps-tab",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a1p7-aff-3",
+       "text": "The Maps tab shows the land in other ways.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "time-slider",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a1p7-aff-2",
+       "text": "Drag the time slider to any moment of the flood.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a1p7-aff-1",
+       "text": "Start the storm and watch the map as the water spreads.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a2p6": [
+    {
+     "anchor": "gauge-1-tab",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a2p6-aff-2",
+       "text": "To see how high the river got, open Gauge 1, 2 or 3.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "gauge-2-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-river-stage",
+       "text": "River Stage: how high the river is at this gauge, in feet.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue below the ground: water in the ground.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Dark blue line: the top of the water table.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue above the ground: flood water.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 148.828125
+     }
+    },
+    {
+     "anchor": "gauge-3-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-river-stage",
+       "text": "River Stage: how high the river is at this gauge, in feet.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue below the ground: water in the ground.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Dark blue line: the top of the water table.",
+       "draft": false
+      },
+      {
+       "row": "W4-cross-section",
+       "text": "Blue above the ground: flood water.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 148.828125
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a4p5": [
+    {
+     "anchor": "levees-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a4p5-aff-1",
+       "text": "To protect a place, press Levees, then click a river bank.",
+       "draft": false
+      },
+      {
+       "row": "W-FR-a4p7-aff-1",
+       "text": "To try another plan, press Restart and move your levees.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 88.1875
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a5p5": [
+    {
+     "anchor": "levees-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-a5p5-aff-1",
+       "text": "To plan, watch the number on Levees: it shows how many you have left.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "open": [
+    {
+     "anchor": "page:question",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-question",
+       "text": "Write the question you want to explore, or choose one.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "maps-tab",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-maps",
+       "text": "View the land in different ways, such as mountain heights.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "page:notebook",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-notebook",
+       "text": "Find your questions, claims and runs in the notebook.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "model-tab:lab:a2p5",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-tabs",
+       "text": "Get a view of how water moves under the ground.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "model-tab:lab:a3p2",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-tabs",
+       "text": "Get a view of how water moves under the ground.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-stop-button",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-start",
+       "text": "Press the button to start the storm and pause it again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "waiting",
+   "visits": [
+    {
+     "page": "a1p7",
+     "script": "tour-a1p7",
+     "rungSeq": 2,
+     "startSeq": null,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": false,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": []
+  }
+ },
+ "wildfire-model a2p3 1152x620": {
+  "sim": "wildfire-model",
+  "page": "a2p3",
+  "viewport": "1152x620",
+  "url": "http://localhost:5531/?sim=wildfire-model&page=a2p3&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1152,
+    "height": 620
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 656,
+    "height": 464
+   },
+   "barControls": [
+    "restart-button",
+    "clear-all-button",
+    "terrain-button",
+    "spark-button",
+    "start-button",
+    "fireline-button",
+    "helitack-button"
+   ],
+   "panelAnchor": "right-panel",
+   "anchors": {
+    "restart-button": {
+     "x": 667.296875,
+     "y": 463,
+     "width": 60,
+     "height": 76
+    },
+    "clear-all-button": {
+     "x": 353.296875,
+     "y": 463,
+     "width": 66,
+     "height": 76
+    },
+    "terrain-button": {
+     "x": 424.296875,
+     "y": 463,
+     "width": 82,
+     "height": 76
+    },
+    "spark-button": {
+     "x": 606.296875,
+     "y": 463,
+     "width": 60,
+     "height": 76
+    },
+    "start-button": {
+     "x": 728.296875,
+     "y": 463,
+     "width": 60,
+     "height": 76
+    },
+    "fireline-button": {
+     "x": 891.296875,
+     "y": 463,
+     "width": 65,
+     "height": 76
+    },
+    "helitack-button": {
+     "x": 957.296875,
+     "y": 463,
+     "width": 65,
+     "height": 76
+    },
+    "terrain-panel-container": null,
+    "terrain-next": null,
+    "terrain-wind": null,
+    "right-panel-tab": {
+     "x": 879,
+     "y": 400,
+     "width": 77,
+     "height": 52
+    },
+    "right-panel": {
+     "x": 954,
+     "y": 96,
+     "width": 317,
+     "height": 376
+    },
+    "vegetation-key-switch": {
+     "x": 511.296875,
+     "y": 463,
+     "width": 90,
+     "height": 76
+    },
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a2p3": [
+    {
+     "anchor": "spark-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-W-a2p3-cap-spark",
+       "text": "Place one spark in each zone. Then start the model and watch the fire spread.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    }
+   ],
+   "a2p4": [
+    {
+     "anchor": "right-panel-tab",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-W-a2p4-cap-graph",
+       "text": "Open the Graph while the fire is burning to watch its progress.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a2p5": [
+    {
+     "anchor": "spark-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-W-a2p5-cap-spark",
+       "text": "Try placing sparks at different places on the mountains.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "waiting",
+   "visits": [
+    {
+     "page": "a2p3",
+     "script": "tour-a2p3",
+     "rungSeq": 2,
+     "startSeq": null,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": true,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": []
+  }
+ },
+ "evolution-readiness a1p3 1152x620": {
+  "sim": "evolution-readiness",
+  "page": "a1p3",
+  "viewport": "1152x620",
+  "url": "http://localhost:5531/?sim=evolution-readiness&page=a1p3&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1152,
+    "height": 620
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 656,
+    "height": 464
+   },
+   "barControls": [],
+   "panelAnchor": null,
+   "anchors": {
+    "play": {
+     "x": 418.54329681396484,
+     "y": 491.702880859375,
+     "width": 38.173194885253906,
+     "height": 36.70501708984375
+    },
+    "pause": null,
+    "reset": {
+     "x": 500.7624969482422,
+     "y": 491.702880859375,
+     "width": 38.17320251464844,
+     "height": 36.70501708984375
+    },
+    "make-graph": null,
+    "up": null,
+    "left": null,
+    "right": null,
+    "down": null,
+    "hunger-slider": null,
+    "mountains1": null,
+    "mountains2": null,
+    "mountains3": null,
+    "mountains4": null,
+    "mountains5": null,
+    "chart-visibility": null,
+    "water-level-select": null,
+    "rain-ok": null,
+    "build-button": null,
+    "remove-button": null,
+    "highlight-none": null,
+    "highlight-small": null,
+    "highlight-medium": null,
+    "highlight-big": null,
+    "fullscreen-button": null,
+    "add-seeds": {
+     "x": 459.65289306640625,
+     "y": 491.702880859375,
+     "width": 38.17320251464844,
+     "height": 36.70501708984375
+    },
+    "add-seeds-1": null,
+    "add-seeds-2": null,
+    "add-seeds-3": null,
+    "add-seeds-x": null,
+    "add-seeds-y": null,
+    "add-seeds-z": null,
+    "info": null,
+    "carry": null,
+    "add-grass": null,
+    "add-rabbits": null,
+    "add-hawks": null,
+    "add-grass-a": null,
+    "add-grass-b": null,
+    "add-grass-c": null,
+    "remove-grass": null,
+    "remove-rabbits": null,
+    "remove-hawks": null,
+    "add-foxes": null,
+    "remove-foxes": null,
+    "add-white": null,
+    "add-brown": null,
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a1p3": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p3-cap-seeds",
+       "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p3-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a1p4": [
+    {
+     "anchor": "add-seeds-1",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p4-cap-seeds",
+       "text": "Hint: Try planting each type of seed in different flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "make-graph",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-graph",
+       "text": "Shows how many plants there are.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 224.5,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a1p4-cap-play",
+       "text": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    }
+   ],
+   "a2p2": [
+    {
+     "anchor": "add-seeds-1",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p2-cap-seeds",
+       "text": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p2-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a2p7": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p7-cap-seeds",
+       "text": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "carry",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p7-cap-carry",
+       "text": "Move wilted baby plants to a better flower box with the carry button.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a2p7-cap-play",
+       "text": "Click the Play button to start growing the plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a3p2": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p2-cap-seeds",
+       "text": "You have only one seed.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 164.1875,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "carry",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p2-cap-carry",
+       "text": "Move wilted baby plants to a better flower box with the carry button.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p2-cap-play",
+       "text": "Click the Play button to start.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 194.1875,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a3p5": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p5-cap-seeds",
+       "text": "Plant seeds by clicking the seed packet button and then clicking inside the field.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a3p5-cap-play",
+       "text": "Click the Play button to start.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 194.1875,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a4p2": [
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p2-cap-seeds",
+       "text": "Click the plant button. Notice that one click plants several seeds in the field.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p2-cap-info",
+       "text": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p2-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a4p3": [
+    {
+     "anchor": "mountains1",
+     "from": "none",
+     "lines": [],
+     "size": null
+    },
+    {
+     "anchor": "chart-visibility",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-show-graph",
+       "text": "Show or hide the graph.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 162.5,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "add-seeds",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p3-cap-seeds",
+       "text": "Click the plant button to plant lots of seeds.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a4p3-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a5p2": [
+    {
+     "anchor": "add-seeds-x",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-seeds",
+       "text": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-info",
+       "text": "Use the Information Tool to get more information about a plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "carry",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-carry",
+       "text": "Use the Carry button to move the plants to different flower boxes.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p2-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a5p4": [
+    {
+     "anchor": "add-seeds",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-seeds",
+       "text": "To plant a seed, click a seed packet, then click a flower box to plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a5p4-cap-play",
+       "text": "Click the Play button to start growing the plants.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a6p2": [
+    {
+     "anchor": "up",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p2-cap-arrows",
+       "text": "Use the up, down, left and right arrows to move your rabbit.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "hunger-slider",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p2-cap-slider",
+       "text": "Watch the slider to see how hungry your rabbit is.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a6p4": [
+    {
+     "anchor": "up",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p4-cap-arrows",
+       "text": "Use the up, down, left and right arrows to move your rabbit.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "hunger-slider",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a6p4-cap-slider",
+       "text": "Watch the slider to see how hungry your rabbit is.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a7p3": [
+    {
+     "anchor": "water-level-select",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p3-cap-rain",
+       "text": "Run the experiment with the next level of rainfall.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "rain-ok",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-ok",
+       "text": "Start the model with the rainfall you chose.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "add-grass",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p3-cap-grass",
+       "text": "Click the plant button to add grass to the environment.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p3-cap-play",
+       "text": "Press play. Watch the graph to see how the grass population grows.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a7p5": [
+    {
+     "anchor": "add-grass-a",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p5-cap-grass",
+       "text": "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a7p5-cap-play",
+       "text": "Press play. Watch the rabbits.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 197.421875,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a8p4": [
+    {
+     "anchor": "build-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a8p4-cap-dam",
+       "text": "After a few seconds, press the button to Build Dam.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "add-rabbits",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a8p4-cap-rabbits",
+       "text": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a8p6": [
+    {
+     "anchor": "remove-button",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a8p6-cap-dam",
+       "text": "After a few seconds, press the button to Remove the Dam.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a9p4": [
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a9p5": [
+    {
+     "anchor": "add-rabbits",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a9p5-cap-animals",
+       "text": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 66.640625
+     }
+    },
+    {
+     "anchor": "info",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-info",
+       "text": "Click a plant to learn more about it.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 229.78125,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a10p5": [
+    {
+     "anchor": "add-grass",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-grass",
+       "text": "To plant grass, click the grass button, then click in the field to plant.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "remove-hawks",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-remove",
+       "text": "Take animals out of the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 202.515625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a10p8": [
+    {
+     "anchor": "add-foxes",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-foxes",
+       "text": "Add foxes to the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 161.40625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "remove-foxes",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-remove",
+       "text": "Take animals out of the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 202.515625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ],
+   "a10p9": [
+    {
+     "anchor": "add-foxes",
+     "from": "caption",
+     "lines": [
+      {
+       "row": "W-FR-E-a10p9-cap-animals",
+       "text": "Add plants and animals to the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 241.890625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "remove-foxes",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-remove",
+       "text": "Take animals out of the model.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 202.515625,
+      "height": 31.546875
+     }
+    },
+    {
+     "anchor": "play",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-E-tour-play",
+       "text": "Start the model, then press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "waiting",
+   "visits": [
+    {
+     "page": "a1p3",
+     "script": "tour-a1p3",
+     "rungSeq": 2,
+     "startSeq": null,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": false,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": []
+  }
+ },
+ "lab a2p5 1152x620": {
+  "sim": "lab",
+  "page": "a2p5",
+  "viewport": "1152x620",
+  "url": "http://localhost:5531/?sim=lab&page=a2p5&defaults=on&tour=1",
+  "boxes": {
+   "viewport": {
+    "width": 1152,
+    "height": 620
+   },
+   "frame": {
+    "x": 300,
+    "y": 74,
+    "width": 832,
+    "height": 464
+   },
+   "barControls": [],
+   "panelAnchor": null,
+   "anchors": {
+    "template-pulldown": {
+     "x": 458.828125,
+     "y": 369.203125,
+     "width": 117.28125,
+     "height": 31.6875
+    },
+    "rain-slider": {
+     "x": 648.6875,
+     "y": 380.328125,
+     "width": 170.9375,
+     "height": 16
+    },
+    "reset": {
+     "x": 883.25,
+     "y": 364.03125,
+     "width": 43.5625,
+     "height": 36.859375
+    },
+    "start-pause": {
+     "x": 935.1875,
+     "y": 364.03125,
+     "width": 43.5625,
+     "height": 36.859375
+    },
+    "follow-droplet": {
+     "x": 622.171875,
+     "y": 407.578125,
+     "width": 184.296875,
+     "height": 57.375
+    },
+    "model-view": {
+     "x": 353.171875,
+     "y": 82.375,
+     "width": 722.296875,
+     "height": 257.953125
+    },
+    "page:question": null,
+    "page:notebook": null,
+    "page:save-run": null,
+    "page:words": null,
+    "claim:attach-open": null,
+    "claim:runs-box": null,
+    "claim:run-choose": null,
+    "claim:attach": null,
+    "claim:post": null,
+    "claim:posted-pill": null,
+    "runs:save": null,
+    "storyboard:open": null,
+    "page:next": null
+   }
+  },
+  "stops": {
+   "a2p5": [
+    {
+     "anchor": "template-pulldown",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-water",
+       "text": "How much water is in the ground when the model starts.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "rain-slider",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-rain",
+       "text": "Control how much rain falls. Slide toward the umbrella for more rain.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-pause",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-start",
+       "text": "Run the model or press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 254.25,
+      "height": 31.546875
+     }
+    }
+   ],
+   "a3p2": [
+    {
+     "anchor": "rain-slider",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-rain",
+       "text": "Control how much rain falls. Slide toward the umbrella for more rain.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 260,
+      "height": 49.09375
+     }
+    },
+    {
+     "anchor": "start-pause",
+     "from": "gloss",
+     "lines": [
+      {
+       "row": "W4-tour-lab-start",
+       "text": "Run the model or press again to pause.",
+       "draft": false
+      }
+     ],
+     "size": {
+      "width": 254.25,
+      "height": 31.546875
+     }
+    }
+   ]
+  },
+  "status": {
+   "state": "playing",
+   "visits": [
+    {
+     "page": "a2p5",
+     "script": "tour-a2p5",
+     "rungSeq": 2,
+     "startSeq": 3,
+     "endSeq": null,
+     "end": null,
+     "stoppedBy": null
+    }
+   ],
+   "reward": {
+    "armed": false,
+    "fired": false
+   },
+   "lingering": false,
+   "readiness": [
+    {
+     "script": "tour-a2p5",
+     "verdict": "settled",
+     "waitedMs": 1197
+    }
+   ]
+  }
+ }
+}
