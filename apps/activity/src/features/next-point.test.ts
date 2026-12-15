@@ -17,11 +17,13 @@ const enteredAt = (r: LiveRecord): number => (r.record.entries().find((e) => e.k
 const cite = (r: LiveRecord): void => void cited(r, "ST-F-001", "agree", [1]);
 
 describe("the switch and the anchor", () => {
-  it("next=1 turns it on; it is last in every family's defaults profile, so next=0 turns it off", () => {
+  // Plan 031, unit W (named edit; was "it is last in every family's defaults profile" with `.at(-1)`): unit W appends
+  // tour, question, context (wildfire) and question, back (the Lab) after it, so next=1 is in every profile, not last.
+  it("next=1 turns it on; it is in every family's defaults profile, so next=0 turns it off", () => {
     expect(nextOn("?next=1")).toBe(true);
     expect(nextOn("?next=0")).toBe(false);
     expect(nextOn("")).toBe(false);
-    for (const key of ["flooding-model", "wildfire-model", "evolution-readiness", "lab"]) expect(DEFAULTS_PROFILE[key]!.at(-1), key).toEqual(["next", "1"]);
+    for (const key of ["flooding-model", "wildfire-model", "evolution-readiness", "lab"]) expect(DEFAULTS_PROFILE[key]!, key).toContainEqual(["next", "1"]);
   });
   it("page:next is in the page's vocabulary only with next=1", () => {
     const vocab = { anchors: {}, regions: [], graphSeries: [] } as never;

@@ -122,14 +122,17 @@ describe("the URL wins in both directions", () => {
 describe("with the context deck (context=1, in flood's and evo's profiles)", () => {
   for (const [sim, content] of FAMILIES.filter(([s]) => curriculumOf(s)?.context !== undefined)) {
     it(`${sim} ${content.page}: the clip comes first in the deck's modal (withClip), by default`, () => {
-      const w = load(sim, content.page, "?context=1", "modal");
+      // Plan 031, unit W1 (named edit; was "?context=1" for every family): wildfire's deck (new in W1) is all drafts, so it
+      // is put up only with drafts=1; flood's and evo's are approved and read as before.
+      const ctx = sim === "wildfire-model" ? "?context=1&drafts=1" : "?context=1";
+      const w = load(sim, content.page, ctx, "modal");
       expect(w.opening).not.toBeNull();
       w.opening!.attach();
       expect((w.debug.context as { status(): Record<string, unknown> }).status()).toMatchObject({ form: "modal", withClip: true });
       expect((w.debug.opening as { status(): Record<string, unknown> }).status()).toMatchObject({ openingId: content.id, byDefault: true });
       expect(q("opening-video")).not.toBeNull();
       // opening=0: the deck alone, as before the unit.
-      const off = load(sim, content.page, "?context=1&opening=0", "modal");
+      const off = load(sim, content.page, `${ctx}&opening=0`, "modal");
       off.opening!.attach();
       expect((off.debug.context as { status(): Record<string, unknown> }).status()).toMatchObject({ withClip: false });
       expect(q("opening-video")).toBeNull();
