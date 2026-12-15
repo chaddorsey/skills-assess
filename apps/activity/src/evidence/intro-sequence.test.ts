@@ -139,14 +139,16 @@ describe("plan 030 U6: the shared predicates", () => {
     expect(settledSigns([IF1], ["ST-F-002"], "any-sign")).toEqual(["ST-F-002"]);
   });
 
-  it("the nudge at a close (N = 3): runs, then save when supported from run 2, one more run at run 3, save anyway after run 4; nothing once saved or done", () => {
-    expect(INTRO_RUNS_N).toBe(3);
+  // Plan 031 iteration 3, I3-F2 (named edit; docs/completion/031-F.md): the save nudge after the FIRST closed run,
+  // whatever it shows, while nothing is saved from the page, at most twice; never R-intro-runs; `supports` and `done`
+  // no longer read. Was: runs points to run N, the save from run 2 only when supported, the run-4 fallback.
+  it("I3-F2: the nudge at a close: the save from run 1 whatever the run shows, at most twice, nothing once saved; never the runs point", () => {
     const at = (closed: number, supports: boolean, saveNudges = 0, saved = 0, done = false) => introNudgeAtClose({ closed, saved, done, saveNudges, supports });
-    expect([at(1, false), at(1, true)]).toEqual(["R-intro-runs", "R-intro-runs"]);
-    expect([at(2, false), at(2, true)]).toEqual(["R-intro-runs", "R-intro-save"]);
-    expect([at(3, false), at(3, true)]).toEqual(["R-intro-runs", "R-intro-save"]);
-    expect([at(4, false), at(5, false, 1), at(6, false, 2)]).toEqual(["R-intro-save", "R-intro-save", null]);
-    expect([at(2, true, 0, 1), at(2, true, 0, 0, true)]).toEqual([null, null]);
+    expect([at(1, false), at(1, true)]).toEqual(["R-intro-save", "R-intro-save"]);
+    expect([at(2, false, 1), at(3, false, 2), at(4, true, 2)]).toEqual(["R-intro-save", null, null]);
+    expect([at(2, true, 0, 1), at(2, true, 0, 0, true)]).toEqual([null, "R-intro-save"]);
+    expect(at(0, true)).toBeNull();
+    for (let c = 0; c < 8; c++) for (const sp of [true, false]) expect(at(c, sp)).not.toBe("R-intro-runs");
   });
 
   it("the fade: two unprompted Agree/Disagree answers citing a saved run", () => {

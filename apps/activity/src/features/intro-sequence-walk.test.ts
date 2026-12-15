@@ -72,6 +72,8 @@ beforeEach(() => {
   // The shelf's "Save this run" (features/saved-runs.ts), enabled: the save window is open.
   const save = document.createElement("button");
   save.dataset.testid = "saved-runs-save-run";
+  // Plan 031 iteration 3 (named edit): the stable anchor unit N gives it (features/saved-runs.ts).
+  save.dataset.anchor = "runs:save";
   document.body.append(save);
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
 });
@@ -119,7 +121,9 @@ const showSigns = (g: ReturnType<typeof gate>) => g.requests.filter((q) => q.act
 const pointsAt = (es: readonly EvidenceEntry[]) => es.filter((e) => e.kind === "action-dispatched" && e.action.type === "pointAt").map((e) => ((e as { action: unknown }).action as { target: { id: string } }).target.id);
 
 describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
-  it("run 1 -> R-intro-runs at Start; run 2 -> R-intro-save at page:save-run; a save drops it; quiet -> ONE showSigns with IF-1's ideas, keyed by the saved run; not twice", async () => {
+  // Plan 031 iteration 3, I3-F2 (named edit): run 1's close brings the save point at runs:save (not the runs point at Start); run 2's
+  // close the save point again; a save drops it. Was: R-intro-runs at Start after run 1, the save point after run 2.
+  it("I3-F2: run 1 -> R-intro-save at runs:save; run 2 -> R-intro-save again; a save drops it; quiet -> ONE showSigns with IF-1's ideas, keyed by the saved run; not twice", async () => {
     const p = page(INTRO);
     expect(p.debug.introRefused).toBeUndefined();
     expect(p.debug.intro.rows).toEqual(["IF-5", "IF-6", "IF-7", "IF-8"]);
@@ -127,8 +131,8 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     // Run 1 closes: the runs point, delivered at the quiet moment (a wordless lookAt + pointAt at Start).
     p.run(3);
     await p.quiet(30_000);
-    expect(p.decisions()).toContain(`R-intro-runs:${p.closes()[0]} delivered`);
-    expect(pointsAt(p.r.entries())).toContain("start-stop-button");
+    expect(p.decisions()).toContain(`R-intro-save:${p.closes()[0]} delivered`);
+    expect(pointsAt(p.r.entries())).toEqual(["runs:save"]);
 
     // Run 2 closes having shown ST-FI-001 and ST-FI-003 (true signs of IF-5): the save point is raised (pending: the quiet interval has not passed) ...
     p.run(3);
@@ -138,7 +142,7 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     const run2 = p.starts()[1]!;
     p.save(run2);
     expect(p.decisions()).toContain(`R-intro-save:${p.closes()[1]} suppressed: did it unaided first (a save)`);
-    expect(pointsAt(p.r.entries())).not.toContain("page:save-run");
+    expect(pointsAt(p.r.entries())).toEqual(["runs:save"]);
 
     // The quiet moment: ONE showSigns with IF-1's three ideas, in order, the intro triad ahead of the run's R-card.
     await p.quiet(30_000);
@@ -254,7 +258,7 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     unwatched();
     // The student waits before saving: the save point is delivered too.
     await p.quiet(30_000);
-    expect(pointsAt(p.r.entries())).toContain("page:save-run");
+    expect(pointsAt(p.r.entries())).toContain("runs:save");
     p.save(p.starts()[1]!);
     await p.quiet(30_000);
     expect(showSigns(p.g)).toEqual([IF1]);
@@ -274,7 +278,7 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     // Before the answer the visit delivered four moves (a display point, the runs point, the save point, the intro
     // triad: D4 maxVisitMoves); only the display point is under the cap now. Run 3's first card is delivered (the run's
     // one card; a second claim's card of the same run is still suppressed by the run's budget, unchanged).
-    expect(p.decisions().filter((d) => / delivered$/.test(d) && !d.startsWith("R-card")).map((d) => d.replace(/:\d+/, ""))).toEqual(["R-display delivered", "R-intro-runs delivered", "R-intro-save delivered", "R-intro-triad delivered"]);
+    expect(p.decisions().filter((d) => / delivered$/.test(d) && !d.startsWith("R-card")).map((d) => d.replace(/:\d+/, ""))).toEqual(["R-display delivered", "R-intro-save delivered", "R-intro-save delivered", "R-intro-triad delivered"]);
     expect(after[0]).toMatch(/^R-card:\d+ delivered$/);
     expect(p.decisions().filter((d) => d.endsWith("budget: the visit's cap of moves already reached"))).toEqual([]);
     p.chooser.dispose();
@@ -289,13 +293,15 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
   });
 
   // Plan 030 BR2 (new case; BR-save-point-aim): the intro point rings its control and clears the ring before going home.
-  it("BR2: the runs point is lookAt, pointAt and a ring (pulse) on Start; after the hold, clearPulse then goHome", async () => {
+  // Plan 031 iteration 3, I3-F2 (named edit): the point after run 1 is the save point; the shape (look, point, ring, hold, clear, home) is
+  // unchanged. Was: the runs point at Start.
+  it("BR2 / I3-F2: the save point is lookAt, pointAt and a ring (pulse) on runs:save; after the hold, clearPulse then goHome", async () => {
     const p = page(INTRO);
     p.run(3);
     await p.quiet(30_000);
     const acts = () => p.g.requests.map((q) => { const a = q.action as { type: string; target?: { id?: string }; anchor?: string }; return `${a.type}${a.target?.id ? ` ${a.target.id}` : ""}${a.anchor ? ` ${a.anchor}` : ""}`; });
-    const i = acts().indexOf("pointAt start-stop-button");
-    expect(acts().slice(i - 1, i + 2)).toEqual(["lookAt start-stop-button", "pointAt start-stop-button", "pulse start-stop-button"]);
+    const i = acts().indexOf("pointAt runs:save");
+    expect(acts().slice(i - 1, i + 2)).toEqual(["lookAt runs:save", "pointAt runs:save", "pulse runs:save"]);
     await p.quiet(15_000);
     const j = acts().indexOf("clearPulse");
     expect(acts().slice(j, j + 2)).toEqual(["clearPulse", "goHome"]);
@@ -328,7 +334,7 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.save(p.starts()[1]!);
     await p.quiet(30_000);
     expect(p.decisions().filter((d) => d.startsWith("R-intro"))).toEqual([]);
-    expect(pointsAt(p.r.entries())).not.toContain("page:save-run");
+    expect(pointsAt(p.r.entries())).not.toContain("runs:save");
     expect(p.r.entries().some((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))).toBe(false);
     expect(showSigns(p.g)).toEqual([]);
     p.chooser.dispose();
@@ -348,12 +354,14 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
 
   // Plan 030 round 3, Q3 (the owner's R2-Q3): a run at the load values that floods nothing -> the runs point is at the
   // Amount of Rain control (a1p7 prescribes heavy rain), wordless, not at Start.
-  it("a run that flooded nothing (medium rain, medium storm): the runs point is at Amount of Rain, not Start", async () => {
+  // Plan 031 iteration 3, I3-F2 (named edit): a run that flooded nothing brings the save point too (R-intro-runs and its point at a
+  // prescribed setting are retired). Was: the runs point at Amount of Rain.
+  it("I3-F2: a run that flooded nothing (medium rain, medium storm): the save point, not a point at Amount of Rain or Start", async () => {
     const p = page(INTRO);
     p.run(2, true, { rain: "medium" }, curveSeries({ from: 0, peakHour: 1, until: 2, peak: 0 }, 337));
     await p.quiet(30_000);
-    expect(p.decisions()).toContain(`R-intro-runs:${p.closes()[0]} delivered`);
-    expect(pointsAt(p.r.entries())).toEqual(["rain-intensity"]);
+    expect(p.decisions()).toContain(`R-intro-save:${p.closes()[0]} delivered`);
+    expect(pointsAt(p.r.entries())).toEqual(["runs:save"]);
     expect(p.g.requests.some((q) => q.action.type === "say" || q.action.type === "setPrompt")).toBe(false);
     p.chooser.dispose();
   });
@@ -377,14 +385,15 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.run(3);
     // The student waits: run 2's card and the save point are delivered (the save point at page:save-run).
     await p.quiet(30_000);
-    expect(pointsAt(p.r.entries())).toContain("page:save-run");
+    expect(pointsAt(p.r.entries())).toContain("runs:save");
     p.save(p.starts()[1]!);
     await p.quiet(30_000);
     // Moves this visit: run 1's card and runs point, run 2's card and save point = D4 maxVisitMoves (4). Round 1 held
     // the triad here ("budget: the visit's cap of moves already reached") until the next visit; the owner chose
     // "Let the intro triad through anyway" (IF-budget), so it is delivered on this visit.
     expect(p.decisions().filter((d) => d.startsWith("R-intro"))).toEqual([
-      `R-intro-runs:${p.closes()[0]} delivered`,
+      // I3-F2 (named edit): the first nudge is the save point (was R-intro-runs).
+      `R-intro-save:${p.closes()[0]} delivered`,
       `R-intro-save:${p.closes()[1]} delivered`,
       expect.stringMatching(/^R-intro-triad:\d+ delivered$/),
     ]);

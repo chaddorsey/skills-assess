@@ -93,15 +93,17 @@ describe("plan 030 EP: the intro sequence on Evolution Readiness's rows path (in
     expect(ROWS.map((r) => [r.id, r.status, r.pages])).toEqual([["IE-1", "APPROVED", ["a1p3"]], ["IE-2", "APPROVED", ["a1p4"]], ["IE-3", "APPROVED", ["a1p4"]]]);
   });
 
-  it("a1p3: run 1 (young plants) -> the runs point at Play; run 2 (flowers in box 1, barren box 2) -> the save point; a save -> the intro triad IE-1", () => {
+  // Plan 031 iteration 3, I3-F2 (named edits in the next two cases): the save point after run 1 (whatever it shows) and
+  // again after run 2 while nothing is saved; never the runs point at Play. Was: R-intro-runs at Play after run 1.
+  it("I3-F2 a1p3: run 1 (young plants) -> the save point; run 2 (flowers in box 1, barren box 2) -> the save point again; a save -> the intro triad IE-1", () => {
     const w = world("a1p3");
     w.run([young(10), young(8)], [young(10), young(8)]);
     w.quiet();
-    expect(w.carried).toEqual(["R-intro-runs play"]);
+    expect(w.carried).toEqual([`R-intro-save ${INTRO_SAVE_ANCHOR}`]);
     w.reset();
     w.run([young(10), young(8), young(6)], [bloom(10), bare(8), gone(6)]);
     w.quiet();
-    expect(w.carried).toEqual(["R-intro-runs play", `R-intro-save ${INTRO_SAVE_ANCHOR}`]);
+    expect(w.carried).toEqual([`R-intro-save ${INTRO_SAVE_ANCHOR}`, `R-intro-save ${INTRO_SAVE_ANCHOR}`]);
     w.save(w.starts()[1]!);
     w.quiet();
     expect(w.carried.at(-1)).toBe("R-intro-triad");
@@ -117,7 +119,7 @@ describe("plan 030 EP: the intro sequence on Evolution Readiness's rows path (in
     w.reset();
     w.run([young(10, "1"), young(6, "5"), young(2, "9"), young(10, "9")], [bloom(10, "1"), bloom(6, "5"), bloom(2, "9"), gone(10, "9")]);
     w.quiet();
-    expect(w.carried).toEqual(["R-intro-runs play", `R-intro-save ${INTRO_SAVE_ANCHOR}`]);
+    expect(w.carried).toEqual([`R-intro-save ${INTRO_SAVE_ANCHOR}`, `R-intro-save ${INTRO_SAVE_ANCHOR}`]);
     w.save(w.starts()[1]!);
     w.quiet();
     expect(w.carried.at(-1)).toBe("R-intro-triad");

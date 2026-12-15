@@ -111,7 +111,7 @@ import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence
 // Plan 021, unit OX4.
 import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot";
 // Plan 030, unit U7: the intro sequence's shared pure predicates and flood's reader port.
-import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOnFor, introShown, introTriadAnswered, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
+import { closedRunsOn, introActivityOf, introHasClaim, introLiveFor, introNudgeAtClose, introRowsOnFor, introShown, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
 import { floodIntroReaderFor } from "../../sims/flooding-model/facts/intro-reader";
 import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
@@ -874,13 +874,14 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   // The activity's sequence is over: a row of the page was put up, or it faded.
   // Plan 030 BR2: the intro sequence is live on page `p` (see `add`).
   const introLive = (p: string): boolean => {
-    const rows = introRows(p);
-    return rows.length > 0 && !(intro?.faded?.(seen) ?? false) && !introTriadAnswered(seen, rows);
+    // Plan 031 I3-F3: not live once the student has a claim and no triad was put up (introLiveFor).
+    return introLiveFor(seen, introRows(p), intro?.faded?.(seen) ?? false);
   };
   const introDone = (rows: readonly IntroTriadRow[]): boolean => introShown(seen, rows).size > 0 || (intro?.faded?.(seen) ?? false);
   const introTriadCandidate = (e: EvidenceEntry, p: string, out: FloodCandidate[]): void => {
     const rows = introRows(p);
-    if (rows.length === 0 || introDone(rows) || savedFrom(seen, p).length === 0) return;
+    // Plan 031 iteration 3, I3-F3: no intro triad for a student who already has a claim (evidence/intro-sequence.ts introHasClaim).
+    if (rows.length === 0 || introDone(rows) || savedFrom(seen, p).length === 0 || introHasClaim(seen)) return;
     add(out, make(FLOOD_INTRO_TRIAD_ROW, null, e, p, { triad: rows[0]!.id }));
   };
   const introAtClose = (pc: PendingClose, out: FloodCandidate[]): void => {

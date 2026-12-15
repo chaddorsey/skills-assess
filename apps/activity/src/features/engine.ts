@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan 028 SI: + scaffoldWording
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type IntroTriadRow, type PageSwitch, type SimAdapter, type SimRunLifecycle, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
@@ -46,7 +46,10 @@ import { ARC_POINT_HOLD_MS, createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
 import { testFromIdsOf } from "../evidence/claims";
 // Plan 030, unit U8: the intro sequence (only with intro=1).
-import { createIntroPresenter, INTRO_POINT_HOLD_MS, introPortOf, introEligibleRows, introFaded, introOn, introRowsOn, introRowsOnFor, introSignsUp, introTriadAnswered } from "./intro-sequence";
+import type { FirstFlow, FirstFlowOptions } from "./first-flow";
+import { userMarks } from "../users/seam";
+import type { IntroReader } from "../evidence/intro-sequence";
+import { createIntroPresenter, INTRO_POINT_HOLD_MS, introPortOf, introEligibleRows, introFaded, introOn, introRowsOn, introRowsOnFor, introSignsUp, introLiveFor } from "./intro-sequence";
 // Plan 030 WP: the intro sequence on a page whose causal engine chooses the moves (wildfire), only with intro=1.
 import { createEngineIntroSource, type EngineIntroSource } from "../engine/external/engine-intro";
 // Plan 030 WA: the arc on the engine's page (wildfire).
@@ -485,7 +488,10 @@ export function mountEngineIntro(
     // Plan 030 WA (WP's "seen, not decided", picture w01): each point made from home, not from wherever the engine's last
     // episode left Hazbot (position only).
     fromHome: true,
+    // Plan 031 iteration 3 (I3-F4..F6): the first-time flow, part of this presenter; its turns also wait for the engine.
+    flow: firstFlowOptions(curriculum, rows, reader, lifecycle, () => pageBusy() || engineIdleOf(engine, () => false, o.quietMs ?? INTRO_ENGINE_SETTLE_MS)() !== null),
   });
+  INTRO_FLOW_PENDING.set(ctx.debug, () => presenter.pending());
   // How long after the engine's last episode ended an intro point waits (Hazbot settles first). NOT the engine's own quiet
   // interval (ENGINE_BUDGET.minQuietIntervalMs, 20 s): measured in the browser (attempts it030wp5 to it030wp7), the
   // engine's episodes at a run's end (the thinking-box invitation climbing its rungs, then a watch-only episode, each
@@ -527,8 +533,8 @@ export function mountEngineIntro(
     const here = introRowsOn(rows, page, pageOrder, questionPages);
     if (here.length === 0) return null;
     if (introSignsUp(entries, here)) return "the intro triad's signs are up (plan 030 R4-card-over-signs = wait)";
-    const live = introRowsOnFor(entries, rows, page, pageOrder, questionPages);
-    if (live.length > 0 && !faded(entries) && !introTriadAnswered(entries, live)) return "the intro sequence is live on this page: statement cards wait until the intro triad is answered (plan 030 BR2)";
+    // Plan 031 I3-F3: not live once the student has a claim and no triad was put up (introLiveFor).
+    if (introLiveFor(entries, introRowsOnFor(entries, rows, page, pageOrder, questionPages), faded(entries))) return "the intro sequence is live on this page: statement cards wait until the intro triad is answered (plan 030 BR2)";
     return null;
   };
   // When the hold ends, the engine reads the record again (its statement row may pose now).
@@ -545,6 +551,7 @@ export function mountEngineIntro(
     decisions: () => source.decisions(),
     pending: () => source.pending(),
     hold: () => statementHold(),
+    ...flowDebug(presenter),
   };
   return { source, statementHold };
 }
@@ -1053,7 +1060,7 @@ function mountRowsSituations(
   // closes cannot raise the rows). Ordinary rows held: the face's statement card and its revisit (ROWS_INTRO_HOLDS).
   // Plan 030 LB: only on a curriculum with intro rows (K18): the Lab face has none, and its reader now names its run closes
   // for the arc (below), so the intro presenter's own refusal would replace the stated "no intro triads" reason.
-  const introP = reader.introCloses !== undefined && curriculum.introTriads !== undefined ? mountIntroPresenter(ctx, actions, search, fs as Partial<Pick<FloodStatement, "intro">>, decisions, () => page, null) : null;
+  const introP = reader.introCloses !== undefined && curriculum.introTriads !== undefined ? mountIntroPresenter(ctx, actions, search, fs as Partial<Pick<FloodStatement, "intro">>, decisions, () => page, null, pageBusy) : null;
   const port = introPortOf(resolveSim(ctx.sim));
   const rowsIntro = introP !== null && port?.intro !== undefined ? { situations: { ...introP.situations, reader: introP.situations.reader!, startAnchor: port.intro.startAnchor }, holds: ROWS_INTRO_HOLDS, present: introP.present } : null;
   // Plan 030 EA (the owner's round-4 BR4-E-adapt and BR4-E-author = after-intro): the arc's two points on this path, only
@@ -1155,7 +1162,7 @@ function mountFloodSituations(
   };
   // Plan 030, unit U8: the intro sequence, only with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off) and its requirements met; a
   // refusal is stated on `__hazbot.introRefused` and the chooser mounts without it, exactly as before.
-  const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView);
+  const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView, pageBusy);
   // Plan 030 Part C: the arc (R-adapt, R-author), only with intro=1; independent of the intro presenter's refusals (the
   // arc's rows are points at existing controls, not intro rows).
   const arc = mountArcPresenter(ctx, actions, search, openView);
@@ -1237,6 +1244,8 @@ function mountIntroPresenter(
   decisions: FloodScaffoldDecisions,
   pageNow: () => string,
   openView: OpenView | null,
+  // Plan 031 iteration 3 (I3-F4..F6): the page's busy, for the first-time flow's turns. Absent: never busy.
+  pageBusy?: () => boolean,
 ): FloodIntroPresenter | null {
   if (!introOn(search)) return null;
   // Plan 030 EP: the simulation's port (its facts member's `intro`: its reader and its Start anchor).
@@ -1280,8 +1289,11 @@ function mountIntroPresenter(
     pausedPastPeak: decisions.d8.pausedPastPeak,
     runOpen: (entries) => engineFreeFacts(adapter).facts?.runOpen(entries) ?? false,
     startAnchor: introPart.startAnchor,
+    // Plan 031 iteration 3 (I3-F4..F6): the first-time flow, part of this presenter.
+    ...(adapter.runLifecycle !== undefined ? { flow: firstFlowOptions(curriculum, rows, introReader, adapter.runLifecycle, pageBusy) } : {}),
   });
-  ctx.debug.intro = { rows: rows.map((r) => r.id), carried: () => presenter.carried(), showing: () => plain(presenter.showing()) };
+  ctx.debug.intro = { rows: rows.map((r) => r.id), carried: () => presenter.carried(), showing: () => plain(presenter.showing()), ...flowDebug(presenter) };
+  INTRO_FLOW_PENDING.set(ctx.debug, () => presenter.pending());
   return { situations, present: (row, key, point) => presenter.present(row, key, point) };
 }
 
@@ -1317,6 +1329,32 @@ function mountArcPresenter(
 }
 
 export const mountFloodChooser = mountSituations;
+
+// ---- Plan 031 iteration 3, unit F: the first-time flow's options for the intro presenter (features/first-flow.ts) ----
+// The F4 reader is the intro port's over the curriculum's eligible rows (it reads every statement the port reads, and
+// the rows' intro-only statements); a statement's truth is its intro row's (`truths`), else the curriculum claim map's
+// `trueInModel` (true / false; "unknown" is null: no ring, row F-no-reader).
+function firstFlowOptions(curriculum: Curriculum, rows: readonly IntroTriadRow[], reader: IntroReader, lifecycle: SimRunLifecycle, busy: (() => boolean) | undefined): FirstFlowOptions {
+  const truths = new Map<string, boolean>();
+  for (const r of rows) r.signs.forEach((s, i) => (truths.has(s) ? null : truths.set(s, r.truths[i] === true)));
+  const map = (curriculum.claims?.map as ClaimMap | undefined)?.claims ?? [];
+  return {
+    reader,
+    truthOf: (id) => truths.get(id) ?? (() => {
+      const t = map.find((c) => c.id === id)?.trueInModel;
+      return t === true || t === false ? t : null;
+    })(),
+    lifecycle,
+    busy: busy ?? (() => false),
+    marks: userMarks(),
+    curriculum: curriculum.id,
+  };
+}
+const flowDebug = (presenter: { readonly flow: FirstFlow | null; pending(): boolean }) =>
+  presenter.flow === null ? {} : { flow: { status: () => plain(presenter.flow!.status()), log: () => presenter.flow!.log(), pending: () => presenter.pending() } };
+// I3-F7: the page's intro presenter's `pending`, by the page's debug object (main.ts gives it to the Next Page point).
+const INTRO_FLOW_PENDING = new WeakMap<object, () => boolean>();
+export const introFlowPending = (debug: object): boolean => INTRO_FLOW_PENDING.get(debug)?.() === true;
 
 // Plan 020, unit PW1: what the "Prove me wrong" card (features/prove.ts) reads of the flood external, through this file,
 // the one feature that mounts it (actions/import-graph.test.ts): the counterable claims of a page, and a card posing's

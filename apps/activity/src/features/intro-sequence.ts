@@ -24,19 +24,31 @@
 //    ordinary cards wait until then (evidence/intro-sequence.ts introSignsUp, read by the situations).
 // No verdict is shown (B9 Q4's default, INTRO_VERDICT); the card's evidence picker is neither pre-selected nor pointed at
 // (B9 Q6/Q9's default, INTRO_PICKER_POINT).
-import type { EvidenceDraft, EvidenceEntry, IntroTriadRow } from "@hazbot/contracts";
-import { INTRO_SAVE_ANCHOR, selectIntroTriad, type IntroReader } from "../evidence/intro-sequence";
+import type { EvidenceDraft, EvidenceEntry, IntroTriadRow, SimRunLifecycle } from "@hazbot/contracts";
+import { INTRO_SAVE_ANCHOR, INTRO_SAVE_NUDGES_MAX, introHasClaim, introLiveFor, savedFrom, saveNudgesOn, selectIntroTriad, type IntroReader } from "../evidence/intro-sequence";
+import { createFirstFlow, type FirstFlow, type FirstFlowOptions } from "./first-flow";
 import type { IntroTriadPoser, TriadPoseResult } from "./statement-family";
-import { INTRO_PAGE_ANCHORS } from "./page-anchors";
+import { FLOW_PAGE_ANCHORS } from "./page-anchors";
 
 export * from "../evidence/intro-sequence";
+
+// Plan 031 I3-F7: whether a run of `page` was started (the simulation's own run lifecycle; a companion frame's events are not its).
+function runStartedOn(entries: readonly EvidenceEntry[], page: string, lifecycle: SimRunLifecycle): boolean {
+  const t = lifecycle.create();
+  for (const e of entries) {
+    if (e.kind !== "student-event" || (e as { frame?: unknown }).frame !== undefined) continue;
+    if (t.observe(e.name, e.data, e.seq).kind === "started" && e.rung === page) return true;
+  }
+  return false;
+}
 export { floodIntroReader, floodIntroReaderFor } from "../sims/flooding-model/facts/intro-reader";
 // Plan 030 EP: each simulation's port into the sequence (sims/intro-ports.ts).
 export { INTRO_PORTS, introPortOf, type IntroPort } from "../sims/intro-ports";
 
 // How long Hazbot stays pointing before going home (as the question point's, features/question-point.ts).
 export const INTRO_POINT_HOLD_MS = 10_000;
-export const INTRO_SAVE_SELECTOR = (INTRO_PAGE_ANCHORS[INTRO_SAVE_ANCHOR] as { readonly selector: string }).selector;
+// Plan 031 iteration 3 (I3-F2): unit N's stable anchor `runs:save` (was page:save-run, the shelf's test id).
+export const INTRO_SAVE_SELECTOR = (FLOW_PAGE_ANCHORS[INTRO_SAVE_ANCHOR] as { readonly selector: string }).selector;
 
 type Dispatch = (request: { readonly source: "rules"; readonly action: unknown }) => { readonly completed: Promise<{ readonly ok: boolean }> };
 export type IntroRowId = "R-intro-runs" | "R-intro-save" | "R-intro-triad";
@@ -54,6 +66,12 @@ export interface IntroPresenter {
   present(row: IntroRowId, decisionKey: string, point?: string): boolean;
   // What it carried (ids only), for the debug handle.
   carried(): readonly IntroPresented[];
+  // Plan 031 iteration 3, I3-F7: whether the first-time flow is pending on the page now (F2: a save point held or still
+  // owed; F3: the intro triad owed; F4: the guide active; F5: the celebration playing). The Next Page point waits while
+  // it is (main.ts). Without `flow` only F2 and F3 are read.
+  pending(): boolean;
+  // The flow (I3-F4..F6), when given.
+  readonly flow: FirstFlow | null;
   // The latest intro triad's showing, as the poser holds it.
   showing(): ReturnType<IntroTriadPoser["showing"]>;
   // Settles when the acts queued so far have finished (tests).
@@ -86,10 +104,15 @@ export function createIntroPresenter(o: {
   // awaited) before each wordless point, so it is made from home, as on flood and Evolution Readiness. Position only; no
   // word. Absent: exactly as before (flood, Evolution Readiness).
   readonly fromHome?: boolean;
+  // Plan 031 iteration 3 (I3-F4, F5, F6; features/first-flow.ts): the first-time flow, a part of this presenter (its act
+  // queue and its hold are shared). Absent: none of it (as before).
+  readonly flow?: FirstFlowOptions;
 }): IntroPresenter {
   const doc = o.doc ?? document;
   const timers = o.timers ?? { set: (fn: () => void, ms: number) => setTimeout(fn, ms) };
   const log: IntroPresented[] = [];
+  // Plan 031 I3-F4: a point of this presenter is held (its 10 s), so the flow waits its turn.
+  let held = false;
   let queue: Promise<void> = Promise.resolve();
   const enqueue = (f: () => Promise<void>): void => {
     queue = queue.then(f).catch((e: unknown) => console.warn("intro sequence: an act failed:", e));
@@ -107,11 +130,13 @@ export function createIntroPresenter(o: {
       // (the flood tour's `page:question`, `page:notebook`: sims/flooding-model/scripts.ts fiveSteps) ring the control
       // with `pulse`; so does this point now, cleared before he goes home. Was: lookAt and pointAt only.
       await o.dispatch({ source: "rules", action: { type: "pulse", anchor: anchor as never } }).completed;
+      held = true;
       timers.set(
         () =>
           enqueue(async () => {
             await o.dispatch({ source: "rules", action: { type: "clearPulse" } }).completed;
             await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
+            held = false;
           }),
         INTRO_POINT_HOLD_MS,
       );
@@ -162,6 +187,8 @@ export function createIntroPresenter(o: {
   const presentTriad = (decisionKey: string): boolean => {
     const entries = o.record.entries();
     const page = o.page();
+    // Plan 031 iteration 3, I3-F3: no intro triad for a student who already has a claim (pinned or posted, not discarded).
+    if (introHasClaim(entries)) return false;
     const choice = selectIntroTriad({ entries, page, rows: o.rows(page), reader: o.reader, targetOk: o.targetOk });
     if (choice === null) return false;
     const extra = o.pausedPastPeak ? { pausedPastPeak: true } : undefined;
@@ -187,7 +214,26 @@ export function createIntroPresenter(o: {
     return true;
   };
 
+  const flow: FirstFlow | null =
+    o.flow === undefined
+      ? null
+      : createFirstFlow({ ...o.flow, record: o.record, dispatch: o.dispatch, doc, timers, page: o.page, runOpen: o.runOpen, presenterHolding: () => held, enqueue });
+  const introPending = (): boolean => {
+    if (held) return true;
+    const entries = o.record.entries();
+    const page = o.page();
+    const rows = o.rows(page);
+    if (rows.length === 0 || o.flow === undefined) return false;
+    const saved = savedFrom(entries, page).length;
+    // F2 owed: a run of the page was started (a family's close may be a pause, which its lifecycle does not count as
+    // closed: Evolution Readiness), nothing saved, fewer than the cap of save points made.
+    if (saved === 0) return runStartedOn(entries, page, o.flow.lifecycle) && saveNudgesOn(entries, page) < INTRO_SAVE_NUDGES_MAX;
+    return introLiveFor(entries, rows, false);
+  };
+
   return {
+    pending: () => introPending() || (flow?.active() ?? false),
+    flow,
     present(row, decisionKey, at) {
       if (row === "R-intro-triad") return presentTriad(decisionKey);
       if (row === "R-intro-save") {
@@ -203,6 +249,7 @@ export function createIntroPresenter(o: {
     idle: () => queue,
     dispose() {
       unsubscribe();
+      flow?.dispose();
       o.poser.dispose();
     },
   };

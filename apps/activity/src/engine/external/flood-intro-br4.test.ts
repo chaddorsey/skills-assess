@@ -50,6 +50,8 @@ function visit(): { r: LiveRecord; run3: number } {
   return { r, run3 };
 }
 
+// Plan 031 iteration 3, I3-F2 (named edit): the nudge after each run is now the save point (R-intro-save), never the
+// runs point; was R-intro-runs at the runs before the save. The budget reading is unchanged.
 describe("plan 030 BR4: BR3-budget follow (intro moves are outside the visit's cap of moves)", () => {
   it("the constant is the owner's answer", () => {
     expect(INTRO_MOVES_USE_VISIT_CAP).toBe(false);
@@ -58,7 +60,7 @@ describe("plan 030 BR4: BR3-budget follow (intro moves are outside the visit's c
   it("the record reaches the cap under the old rule: with introUsesVisitCap true, run 3's ordinary cards are suppressed by the visit's cap", () => {
     const { r } = visit();
     const old = outcomes(r.entries(), { ...INTRO, introUsesVisitCap: true });
-    expect(old.filter((d) => d.startsWith("R-intro"))).toEqual(["R-intro-runs delivered", "R-intro-runs delivered", "R-intro-triad delivered"]);
+    expect(old.filter((d) => d.startsWith("R-intro"))).toEqual(["R-intro-save delivered", "R-intro-save delivered", "R-intro-triad delivered"]);
     const cards = old.filter((d) => /^R-(card|revisit|triad) /.test(d));
     expect(cards.length).toBeGreaterThan(0);
     expect(cards.every((d) => d.endsWith("budget: the visit's cap of moves already reached"))).toBe(true);
@@ -68,7 +70,7 @@ describe("plan 030 BR4: BR3-budget follow (intro moves are outside the visit's c
     const { r, run3 } = visit();
     const decided = replayFloodScaffold(r.entries(), INTRO).decisions;
     const now = decided.map((d) => `${d.candidate.row} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
-    expect(now.filter((d) => d.startsWith("R-intro"))).toEqual(["R-intro-runs delivered", "R-intro-runs delivered", "R-intro-triad delivered"]);
+    expect(now.filter((d) => d.startsWith("R-intro"))).toEqual(["R-intro-save delivered", "R-intro-save delivered", "R-intro-triad delivered"]);
     const run3Cards = decided.filter((d) => /^R-(card|revisit|triad)$/.test(d.candidate.row) && d.candidate.triggerSeq > run3);
     expect(run3Cards.map((d) => d.outcome)).toEqual(["delivered", "suppressed"]);
     expect(run3Cards[1]!.why).toBe("budget: one card already this run");

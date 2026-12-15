@@ -22,7 +22,7 @@ import { recordSignPick } from "../evidence/sign-pick";
 import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { createSurface } from "../surface";
 import type { Actions } from "./actions";
-import { mountEngine } from "./engine";
+import { introFlowPending, mountEngine } from "./engine";
 import { mountStatement, type StatementFamily } from "./statement";
 
 const IW6 = ["ST-W-001", "ST-WI-005", "ST-WI-006"];
@@ -64,6 +64,8 @@ beforeEach(() => {
   document.body.append(app);
   const save = document.createElement("button");
   save.dataset.testid = "saved-runs-save-run";
+  // Plan 031 iteration 3 (named edit): the stable anchor unit N gives it (features/saved-runs.ts).
+  save.dataset.anchor = "runs:save";
   document.body.append(save);
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   vi.setSystemTime(1_795_154_100_000);
@@ -120,7 +122,8 @@ const enginePosings = (es: readonly EvidenceEntry[]) => {
 };
 
 describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts (intro=1)", () => {
-  it("runs point at Start; save point after run 2 (supports ST-W-001); the save -> IW-6 put up, keyed by the saved run; the engine's statement row held; pick, answer citing the saved run; the family leaves at the next Start", async () => {
+  // Plan 031 iteration 3, I3-F2 (named edit): the save point after run 1 and again after run 2 (was: the runs point at Start after run 1).
+  it("I3-F2: save point after run 1 and run 2; the save -> IW-6 put up, keyed by the saved run; the engine's statement row held; pick, answer citing the saved run; the family leaves at the next Start", async () => {
     const p = page("a2p3", `${BASE}&intro=1`);
     expect(p.debug.introRefused).toBeUndefined();
     expect(p.debug.intro.rows).toEqual(["IW-6"]);
@@ -128,15 +131,15 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
 
     await p.run();
     await p.quiet(2_000);
-    expect(p.decisions()).toContain(`R-intro-runs:${p.closes()[0]} delivered`);
-    expect(pointsAt(p.record.entries())).toContain("start-button");
+    expect(p.decisions()).toContain(`R-intro-save:${p.closes()[0]} delivered`);
+    expect(pointsAt(p.record.entries())).toEqual(["runs:save"]);
     // The engine was busy while the point was held, and acts again after (its own moves are not starved).
     await p.quiet(60_000);
 
     await p.run();
     await p.quiet(90_000);
     expect(p.decisions()).toContain(`R-intro-save:${p.closes()[1]} delivered`);
-    expect(pointsAt(p.record.entries())).toContain("page:save-run");
+    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(2);
     // Nothing of the engine's statement row so far (held while the sequence is live).
     expect(enginePosings(p.record.entries())).toEqual([]);
 
@@ -199,15 +202,31 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
     expect(enginePosings(p.record.entries()).map((e) => (e as { statementId: string }).statementId).filter((id) => id !== "ST-WI-005").length).toBeGreaterThan(0);
   });
 
-  it("a run at the page's defaults (both zones Mild) does not support ST-W-001: no save point after run 2; the fallback after run 4 (save anyway)", async () => {
+  // Plan 031 iteration 3, unit F (new case): the first-time flow is part of the engine page's intro presenter; F7's
+  // pending is true from the first run until the save (the save point owed), and the flow's handle reads the record.
+  it("I3-F7 / I3-F4: the flow is mounted on a2p3; pending after run 1 (save owed) until the save point's cap or a save", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    expect(p.debug.intro.flow.status()).toMatchObject({ need: "done", celebrated: false });
+    expect(introFlowPending(p.debug)).toBe(false);
+    await p.run();
+    expect(introFlowPending(p.debug)).toBe(true);
+    await p.quiet(2_000);
+    p.save(p.starts()[0]!);
+    // Saved, no claim: the intro triad is owed (pending) until it is answered.
+    expect(introFlowPending(p.debug)).toBe(true);
+  });
+
+  // Plan 031 iteration 3, I3-F2 (named edit): runs that support no true sign bring the save point all the same, after runs 1 and 2 (the
+  // cap of two), with no runs point and no run-4 fallback. Was: three runs points, then the save point after run 4.
+  it("I3-F2: runs at the page's defaults (both zones Mild) support no true sign: the save point after runs 1 and 2 all the same; no runs point", async () => {
     const p = page("a2p3", `${BASE}&intro=1`);
     for (let i = 0; i < 4; i++) {
       await p.run([DEFAULT_ZONE, DEFAULT_ZONE]);
       await p.quiet(90_000);
     }
     const saves = p.decisions().filter((d) => d.startsWith("R-intro-save"));
-    expect(saves).toEqual([`R-intro-save:${p.closes()[3]} delivered`]);
-    expect(p.decisions().filter((d) => d.startsWith("R-intro-runs") && d.endsWith("delivered"))).toHaveLength(3);
+    expect(saves.filter((d) => d.endsWith("delivered"))).toEqual([`R-intro-save:${p.closes()[0]} delivered`, `R-intro-save:${p.closes()[1]} delivered`]);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-runs"))).toEqual([]);
     // The save of a twins run: the triad is chosen by what it settles (ST-WI-005 and 006: both discounted); the target is
     // the first settled sign the page may pose.
     p.save(p.starts()[3]!);
@@ -227,7 +246,8 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
     p.ev("SimulationRestarted");
     p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
     await p.quiet(5_000);
-    expect(pointsAt(p.record.entries())).not.toContain("page:save-run");
+    // I3-F2 (named edit): run 1's save point was delivered (it now follows run 1); run 2's was dropped by the Start.
+    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(1);
     // A save of run 2 during run 3: the triad waits for the run's end.
     p.save(p.starts()[1]!);
     await p.quiet(20_000);
@@ -265,7 +285,7 @@ describe("plan 030 WP: nothing of it without intro=1, and nothing on a page with
     const off = await walk("a2p3", BASE);
     expect(off.debug.intro).toBeUndefined();
     expect(off.debug.introRefused).toBeUndefined();
-    expect(pointsAt(off.record.entries())).not.toContain("page:save-run");
+    expect(pointsAt(off.record.entries())).not.toContain("runs:save");
     expect(showSigns(off.requests).filter((s) => s.join() === IW6.join())).toEqual([]);
     expect(off.record.entries().some((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))).toBe(false);
     const zero = await walk("a2p3", `${BASE}&intro=0`);

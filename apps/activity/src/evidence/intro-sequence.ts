@@ -284,10 +284,20 @@ export interface IntroCloseState {
   // The closing run supports a sign that counts (INTRO_SAVE_COUNTS) of a row of the page.
   readonly supports: boolean;
 }
-export function introNudgeAtClose(s: IntroCloseState, n: number = INTRO_RUNS_N): IntroNudge | null {
-  if (s.done || s.saved > 0) return null;
-  if (s.closed >= n - 1 && s.saveNudges < INTRO_SAVE_NUDGES_MAX && (s.supports || s.closed >= n + 1)) return "R-intro-save";
-  if (s.closed <= n) return "R-intro-runs";
+// Plan 031 iteration 3, I3-F2 (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "iteration 3";
+// the owner, 2026-12-14: "prompt the user to save a run (flash it and have the robot point -- pointing upward if perched
+// at home), then bring out the triad right after the run is saved"): the save nudge comes after the student's FIRST
+// closed run of the page, whatever that run shows, while nothing is saved from the page; at most INTRO_SAVE_NUDGES_MAX
+// per page (once per run: it is raised only at a run's close). R-intro-runs (the runs point at Start) is never raised
+// any more (the owner's flow puts the save first; plan 031's I3-T1 "after the tour Hazbot points at Start" is unit T's).
+// Was (plan 030 B3.1/B3.2 with B9 Q2 and Q5): R-intro-runs after runs 1..N, R-intro-save from run N-1 only when the
+// closing run supported a TRUE sign of a row, or after run N+1 anyway (the run-4 fallback); a page whose intro triad
+// was put up got neither. Rejected: keeping the true-sign wait (the owner's order is save first, then the triad, chosen
+// by whatever run was saved; selectIntroTriad's own fallback (i) still poses a row when the saved run settles none).
+// `supports`, `done` and `n` are no longer read; kept in the shape so callers still type.
+export function introNudgeAtClose(s: IntroCloseState, _n: number = INTRO_RUNS_N): IntroNudge | null {
+  if (s.saved > 0) return null;
+  if (s.closed >= 1 && s.saveNudges < INTRO_SAVE_NUDGES_MAX) return "R-intro-save";
   return null;
 }
 
@@ -323,10 +333,38 @@ export function introRunsPoint(o: {
 }
 
 // Save nudges delivered on `page`: the `pointAt` actions at the save control's page anchor there.
-export const INTRO_SAVE_ANCHOR = "page:save-run";
+// Plan 031 iteration 3 (I3-F2, I3-N9): the save control is the stable anchor `runs:save` (features/page-anchors.ts
+// FLOW_PAGE_ANCHORS, unit N). Was "page:save-run" (still counted below, so an older record's nudges still count).
+export const INTRO_SAVE_ANCHOR = "runs:save";
+export const INTRO_SAVE_ANCHOR_OLD = "page:save-run";
 export function saveNudgesOn(entries: readonly EvidenceEntry[], page: string): number {
-  return entries.filter((e) => e.kind === "action-dispatched" && e.rung === page && e.action.type === "pointAt" && (e.action as { target?: { id?: unknown } }).target?.id === INTRO_SAVE_ANCHOR).length;
+  return entries.filter((e) => {
+    if (e.kind !== "action-dispatched" || e.rung !== page || e.action.type !== "pointAt") return false;
+    const id = (e.action as { target?: { id?: unknown } }).target?.id;
+    return id === INTRO_SAVE_ANCHOR || id === INTRO_SAVE_ANCHOR_OLD;
+  }).length;
 }
+
+// ---- Plan 031 iteration 3, I3-F3: the intro triad only for a student with no claim yet. The owner: "bring out the
+// triad right after the run is saved if the user has not yet made a claim". A claim: any claim card in the record
+// (evidence/claims.ts claimsOf: a pinned statement, an "I think" or a posted "I claim", on any page) that has not been
+// discarded or removed (`removed: true`). Read from the record only, so it holds across a reload.
+// (Folded here, not through evidence/claims.ts, so the situations under engine/external keep their import rule:
+// actions/import-graph.test.ts reads evidence/saved.ts, which evidence/claims.ts imports, as touching the DOM.)
+export function introHasClaim(entries: readonly EvidenceEntry[]): boolean {
+  const latest = new Map<string, boolean>();
+  for (const e of entries) if (e.kind === "thinking" && typeof e.claim === "string") latest.set(e.claim, e.removed === true);
+  return [...latest.values()].some((removed) => !removed);
+}
+
+// Plan 030 BR2's "live" (ordinary statement cards wait while it is), with I3-F3: the page offers rows, the sequence has
+// not faded, no intro triad of the rows was answered, and the triad is still owed: put up already, or the student has no
+// claim (a student with a claim gets no triad, so nothing waits for it). Shared by every raiser.
+export function introLiveFor(entries: readonly EvidenceEntry[], rows: readonly IntroTriadRow[], faded: boolean): boolean {
+  if (rows.length === 0 || faded || introTriadAnswered(entries, rows)) return false;
+  return introShown(entries, rows).size > 0 || !introHasClaim(entries);
+}
+
 
 // ---- Step 3: the row, chosen by the saved run (B3.3), pure.
 

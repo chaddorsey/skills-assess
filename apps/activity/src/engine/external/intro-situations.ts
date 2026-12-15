@@ -21,10 +21,11 @@ import type { EvidenceEntry, IntroTriadRow } from "@hazbot/contracts";
 import {
   INTRO_SAVE_ANCHOR,
   INTRO_SAVE_COUNTS,
+  introHasClaim,
+  introLiveFor,
   introNudgeAtClose,
   introRowsOnFor,
   introShown,
-  introTriadAnswered,
   savedFrom,
   saveNudgesOn,
   settledSigns,
@@ -90,7 +91,8 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
   };
   const triad = (e: EvidenceEntry, p: string, out: FloodCandidate[]) => {
     const rows = rowsOn(p);
-    if (rows.length === 0 || done(rows) || savedFrom(seen, p).length === 0) return;
+    // Plan 031 iteration 3, I3-F3: no intro triad for a student who already has a claim (evidence/intro-sequence.ts introHasClaim).
+    if (rows.length === 0 || done(rows) || savedFrom(seen, p).length === 0 || introHasClaim(seen)) return;
     add(out, make(FLOOD_INTRO_TRIAD_ROW, e, p, { triad: rows[0]!.id }));
   };
   return {
@@ -119,8 +121,8 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
       return out;
     },
     live(p) {
-      const rows = rowsOn(p);
-      return rows.length > 0 && !faded() && !introTriadAnswered(seen, rows);
+      // Plan 031 I3-F3: not live once the student has a claim and no triad was put up (introLiveFor).
+      return introLiveFor(seen, rowsOn(p), faded());
     },
   };
 }
