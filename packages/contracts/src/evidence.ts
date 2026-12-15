@@ -914,10 +914,15 @@ export type SavedRunEntry = SavedEntry | UnsavedEntry | AttachmentEntry;
 // The text is never judged, scored or read by the page. No field is a score,
 // a verdict or a rating.
 export const NOTE_MAX_CHARS = 140;
+// Plan 031 iteration 3 (I3-N7; docs/completion/031-N.md "Iteration 3", "Record additions"): with `field: "title"` the
+// entry is not the item's note but the TITLE the student gave the saved item (the same rules: one trimmed line of at
+// most NOTE_MAX_CHARS, null going back to the generated title; written only when it changes). Absent on every note, so
+// every record written before reads exactly as before; readers of notes leave title entries out.
 export interface NoteEntry extends EntryBase {
   readonly kind: "note";
   readonly item: string;
   readonly text: string | null;
+  readonly field?: "title";
 }
 
 // ---- The central question (plan 020, unit CQ1) ------------------------------

@@ -18,6 +18,7 @@ import {
   CLAIM_FORMS,
   EVO_PROPOSED_STATEMENTS,
   FLOOD_TRIAD_STATEMENTS,
+  INTRO_STATEMENTS,
   QUESTION_MAX_CHARS,
   WILDFIRE_STATEMENTS,
   type AttachmentStance,
@@ -320,7 +321,12 @@ export function testFromIdsOf(statements: { readonly ids: readonly string[] } | 
 // by the record: evidence/claims-arc.test.ts pins that every registered curriculum's K2 ids are here. The Lab face's
 // statements are flood's; Connected Bio has none (plan 019 OD12). Widened only by evo's ids: every flood and wildfire id
 // is accepted and refused exactly as before.
-export const STATEMENT_FROM_IDS: ReadonlySet<string> = new Set<string>([...TEST_FROM_IDS, ...EVO_PROPOSED_STATEMENTS.map((r) => r.id)]);
+// Plan 031 iteration 3 (I3-N1; the owner's bug: "I chose a claim from a card, then attached a run and clicked Test this
+// claim, but the claim did not appear in the pinboard"): and the approved INTRO statements (contracts INTRO_STATEMENTS:
+// an intro triad's signs), which were missing, so a claim picked from an intro triad could not
+// be pinned (planPinStatement refused it, and the record would have refused its `from`). Every id accepted before is
+// accepted exactly as before.
+export const STATEMENT_FROM_IDS: ReadonlySet<string> = new Set<string>([...TEST_FROM_IDS, ...EVO_PROPOSED_STATEMENTS.map((r) => r.id), ...INTRO_STATEMENTS.map((r) => r.id)]);
 
 export interface TestContent {
   // The student's own words.

@@ -21,8 +21,6 @@ const SVG = "http://www.w3.org/2000/svg";
 // A notebook with a plus; and a check (the "added" state).
 const NOTEBOOK_PLUS = "M4 2.5h7.5a1 1 0 0 1 1 1V9M4 2.5v11h5M4 2.5H3M4 13.5H3M6.5 5.5h3M12.5 10.5v4M10.5 12.5h4";
 const CHECK = "M3.5 8.5l3 3 6-7";
-// Plan 031 iteration 2: the "storyboard-check": the notebook with a check in place of the plus.
-const NOTEBOOK_CHECK = "M4 2.5h7.5a1 1 0 0 1 1 1V9M4 2.5v11h5M4 2.5H3M4 13.5H3M6.5 5.5h3M9.5 12.5l1.8 1.8 3.2-3.8";
 
 function icon(doc: Document, d: string): SVGSVGElement {
   const svg = doc.createElementNS(SVG, "svg");
@@ -85,7 +83,7 @@ export function storyAddButton(item: DrawerItem, add: (item: DrawerItem) => void
     const now = inIt ? word("W-SB-added") : label;
     b.setAttribute("aria-label", now);
     b.title = now;
-    b.replaceChildren(icon(doc, inIt ? NOTEBOOK_CHECK : NOTEBOOK_PLUS));
+    b.replaceChildren(inIt ? checkedIcon(doc) : icon(doc, NOTEBOOK_PLUS));
   };
   if (probe !== null) {
     live.add(draw);
@@ -111,6 +109,31 @@ export function storyAddButton(item: DrawerItem, add: (item: DrawerItem) => void
     }, ADDED_MS);
   });
   return b;
+}
+
+// Plan 031 iteration 3 (I3-N3; the owner: "there should be a clear checkmark superimposed on the storyboard add icon"):
+// the add icon (the notebook with a plus) with a solid green badge holding a white check over its lower right. The
+// badge carries its own colours (green #1e7b34, white check: about 5.6:1; a white rim keeps it clear on any card or a
+// dark page), so it reads the same in light and dark themes.
+function checkedIcon(doc: Document): SVGSVGElement {
+  const svg = icon(doc, NOTEBOOK_PLUS);
+  const badge = doc.createElementNS(SVG, "circle");
+  badge.setAttribute("cx", "11.5");
+  badge.setAttribute("cy", "11.5");
+  badge.setAttribute("r", "4.3");
+  badge.setAttribute("fill", "#1e7b34");
+  badge.setAttribute("stroke", "#ffffff");
+  badge.setAttribute("stroke-width", "1.2");
+  badge.setAttribute("data-badge", "check");
+  const tick = doc.createElementNS(SVG, "path");
+  tick.setAttribute("d", "M9.6 11.6l1.3 1.3 2.6-2.8");
+  tick.setAttribute("fill", "none");
+  tick.setAttribute("stroke", "#ffffff");
+  tick.setAttribute("stroke-width", "1.5");
+  tick.setAttribute("stroke-linecap", "round");
+  tick.setAttribute("stroke-linejoin", "round");
+  svg.append(badge, tick);
+  return svg;
 }
 
 function injectStyle(doc: Document): void {
@@ -152,7 +175,12 @@ export const STORY_ADD_CSS = `
 }
 .story-add[data-in-storyboard] {
   opacity: 1;
-  color: #2c7a3f;
+  color: #2f2a24;
+}
+.story-add[data-in-storyboard] svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
 }
 .story-add[data-added] {
   opacity: 1;

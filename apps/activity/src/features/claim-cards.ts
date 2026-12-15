@@ -83,7 +83,7 @@ import {
 import { createAttachControl, itemTitle, type AttachControl, type TitleContext } from "./attach-control";
 import { notebookOn, notebookWords } from "./notebook";
 import { shownAs } from "./scaffold-words";
-import { runLabel, type BoxContent } from "./thinking";
+import { planAttach, pickable, runLabel, type BoxContent } from "./thinking";
 import type { WordsBoxWords } from "./words-box";
 // Plan 025, unit SB-D: the "Add to storyboard" button (only with the option `addToStoryboard`; docs/completion/025-SBD.md).
 import { storyAddButton } from "../storyboard/add-button";
@@ -145,7 +145,7 @@ const shown = (w: ClaimWord): string => (w.draft ? `${w.text} [draft]` : w.text)
 // the owner's own words for the tabs' claim section, statement cards and triads, rows of the notebook's table
 // (NOTEBOOK_WORDS, W-NB-*), every one approved by being the owner's. Read like the W-CL rows; a row not shown here (never,
 // while all are approved) falls back to no label: the control is then left out (`pinWords` gives null for it).
-export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign"] as const;
+export const PIN_WORD_IDS = ["W-NB-make-claim", "W-NB-make-another", "W-NB-view-claims", "W-NB-add-run", "W-NB-investigate", "W-NB-post", "W-NB-posted", "W-NB-wonder", "W-NB-remove", "W-NB-pick-sign", "W-NB-add-subq", "W-NB-attach-subq"] as const;
 export type PinWordId = (typeof PIN_WORD_IDS)[number];
 export type PinWords = Readonly<Record<PinWordId, ClaimWord | null>>;
 export function pinWords(search: string, rows: readonly ScaffoldWordRow[] = NOTEBOOK_WORDS): PinWords {
@@ -277,6 +277,13 @@ export interface ClaimCards {
   testing(): string | null;
   // Plan 031 iteration 2 (I2-N1): "Dismiss" on the statement card: the card pinned from that statement is discarded.
   dismiss(statementId: string): boolean;
+  // Plan 031 iteration 3 (I3-N2): the saved items the answered card's "Attach a run" offers (newest first, as the attach
+  // control's picker lists them, by the same titles); empty without the attach control.
+  savedChoices(): readonly { readonly value: string; readonly label: string }[];
+  // Plan 031 iteration 3 (I3-N2): "Attach" on the answered card: the statement is pinned (as "Test this claim") and the
+  // saved item is attached to the pin (one `attachment` entry, op attach; stance "against" for a Disagree, else
+  // "supports"). False (nothing written) when the item cannot be attached.
+  attachRun(statementId: string, item: string): boolean;
   // CQ1's question band: its `cq-attached` slot lists the claims attached to the question.
   bindQuestion(band: HTMLElement): void;
   refresh(): void;
@@ -312,6 +319,8 @@ export interface EarlierQuestionStatus {
 
 export const CLAIM_CARDS_STYLE_ID = "claim-cards-style";
 // Plan 031 iteration 2 (I2-N3): the garbage can (drawn, no glyph or word).
+// Plan 031 iteration 3 (I3-N5): the pencil (drawn, no glyph or word).
+const PENCIL_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10.8 2.7l2.5 2.5-7.6 7.6-3.1.6.6-3.1zM9.4 4.1l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TRASH_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Plan 020, unit CC1: the pinned strip's floor (the pin, "I think" and about two lines of the first card show).
@@ -424,7 +433,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
 
   // Sub-questions: the add control and the list, only with the central question on this page.
   if (subqOn) {
-    const add = button("claim-subq-add", W["W-CL-subq-add"], "claim-quiet");
+    // Plan 031 iteration 3 (I3-N6; the owner: "the link should be a button and it should read Add a sub-question"):
+    // row W-NB-add-subq, a plain button. Was the quiet link "Sub-question" (W-CL-subq-add).
+    const add = button("claim-subq-add", P["W-NB-add-subq"] ?? W["W-CL-subq-add"], "claim-button");
     const form = el("form", { class: "claim-subq-form", "data-testid": "claim-subq-form" });
     const input = el("input", { type: "text", class: "claim-subq-input", "data-testid": "claim-subq-input", maxlength: "200", autocomplete: "off", placeholder: shown(W["W-CL-subq-prompt"]), "aria-label": W["W-CL-subq-prompt"].text });
     const save = el("button", { type: "submit", class: "claim-button", "data-testid": "claim-subq-save" }, shown(W["W-CL-subq-save"]));
@@ -493,7 +504,11 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const chipsSlot = el("div", { class: "claim-chips-slot" });
     const marks = el("ul", { class: "claim-marks", "data-testid": "claim-marks" });
     const actions = el("div", { class: "claim-actions" });
-    const edit = button("claim-edit", W["W-CL-edit"], "claim-quiet");
+    // Plan 031 iteration 3 (I3-N5; the owner: "Edit links on claims should be a pencil icon and located to the left of
+    // the storyboard icon button"): a drawn pencil, named "Edit" (W-CL-edit, approved), at the card's top right, left
+    // of the storyboard button; hidden while the editor is open. Was the quiet link "Edit" among the actions.
+    const edit = el("button", { type: "button", class: "claim-edit-icon", "data-testid": "claim-edit", "aria-label": shown(W["W-CL-edit"]), title: shown(W["W-CL-edit"]) });
+    edit.innerHTML = PENCIL_SVG;
     const still = button("claim-still", W["W-CL-still"]);
     // Plan 031 unit N (N6): "Post My Claim" in place of "Make this a Claim" (the same control and test id).
     const make = button("claim-make", P["W-NB-post"] ?? W["W-CL-make-claim"], "claim-button claim-primary");
@@ -516,13 +531,14 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     fromRef.hidden = true;
     const attachRow = el("div", { class: "claim-attach-row", "data-testid": "claim-attach-row" });
     const attachQ = button("claim-attach-question", W["W-CL-attach-question"]);
-    const targetLabel = el("label", { class: "claim-attach-label" }, shown(W["W-CL-attach-to"]));
+    // Plan 031 iteration 3 (I3-N4): "Attach to subquestion" (W-NB-attach-subq), above its pulldown. Was "Attach to".
+    const targetLabel = el("label", { class: "claim-attach-label" }, P["W-NB-attach-subq"] ? shown(P["W-NB-attach-subq"]) : shown(W["W-CL-attach-to"]));
     const target = el("select", { class: "claim-attach-target", "data-testid": "claim-attach-target" });
     targetLabel.append(target);
     const attachBtn = button("claim-attach", W["W-CL-attach"]);
     const need = el("span", { class: "claim-need", "data-testid": "claim-need" }, shown(W["W-CL-need-evidence"]));
     attachRow.append(attachQ, targetLabel, attachBtn, need);
-    actions.append(make, still, edit, remove);
+    actions.append(make, still, remove);
 
     // The edit in place: the words and the run slot, Save and Cancel.
     const editForm = el("div", { class: "claim-edit", "data-testid": "claim-edit-form" });
@@ -583,6 +599,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       editRun.value = chosen === null ? "" : String(chosen);
     };
     const closeEdit = (): void => {
+      edit.hidden = false;
       editForm.hidden = true;
       text.hidden = false;
       actions.hidden = false;
@@ -611,6 +628,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       const ref = c.latest.evidence.find((x) => x.kind === "run");
       fillRuns(record.entries(), ref && ref.kind === "run" ? ref.run : null);
       editForm.hidden = false;
+      edit.hidden = true;
       text.hidden = true;
       actions.hidden = true;
       editText.focus();
@@ -688,6 +706,8 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     // delivered never had its attach control drawn (the control subscribes to the record after that entry), so it showed
     // its open-state heading and hint until the next entry. Drawn once now.
     control?.refresh();
+    li.append(edit);
+    if (o.addToStoryboard) li.dataset.storyEdit = "true";
     addStory(li, claim);
 
     const update = (entries: readonly EvidenceEntry[]): void => {
@@ -1109,6 +1129,31 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       return id !== null;
     },
     testing: () => null,
+    savedChoices: () => {
+      if (!o.attach) return [];
+      const entries = record.entries();
+      return pickable(entries).map((sv) => ({ value: sv.item, label: itemTitle(entries, sv.item, o.attach!.titles) }));
+    },
+    attachRun: (statementId, item) => {
+      if (!o.attach) return false;
+      let id = activePinFrom(record.entries(), statementId, o.page, o.activityOf);
+      if (id === null) {
+        const d = planPinStatement(record.entries(), statementId, o.page, o.activityOf);
+        if (d) id = (record.append(d) as { claim?: string }).claim ?? null;
+      }
+      if (id === null) return false;
+      const entries = record.entries();
+      const latest = claimsOf(entries).find((c) => c.claim === id)!.latest;
+      const view = claimView(entries, id);
+      const onScreenNow: BoxContent = { text: latest.text, because: "", frame: null, evidence: latest.evidence as EvidenceRef[] };
+      const stance = pinStance(entries, id) === "disagree" ? "against" : "supports";
+      const drafts = planAttach(view, onScreenNow, [{ item, stance }]);
+      if (!drafts) return false;
+      for (const d of drafts) record.append(d);
+      composing = false;
+      refresh();
+      return true;
+    },
     dismiss: (statementId) => {
       const id = activePinFrom(record.entries(), statementId, o.page, o.activityOf);
       const d = id ? planDiscard(record.entries(), id) : null;
@@ -1295,6 +1340,66 @@ export const CLAIM_CARDS_CSS = `
   font: 400 17px/1.25 var(--nb-hand, cursive);
   color: #2f2a24;
   overflow-wrap: anywhere;
+}
+/* Plan 031 iteration 3 (I3-N5): the Edit pencil, top right, left of the storyboard button (or in its place). */
+.claim-edit-icon {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #6b6157;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.claim-card[data-story-edit] > .claim-edit-icon {
+  right: 30px;
+}
+.claim-card[data-story-edit] {
+  padding-right: 54px;
+}
+.claim-edit-icon:hover, .claim-edit-icon:focus-visible {
+  opacity: 1;
+  color: #2f2a24;
+  background: rgba(255, 255, 255, 0.8);
+}
+.claim-edit-icon:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 1px;
+}
+.claim-edit-icon[hidden] {
+  display: none !important;
+}
+/* Plan 031 iteration 3 (I3-N2): the answered card's small "Attach a run" link, on its own line under the buttons. */
+.statement-card-attach-run {
+  display: block;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a5fb4;
+  font: 400 12px/1.3 system-ui, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.statement-card-attach-run[hidden], .statement-card-attach-view[hidden], .statement-card-attach-select[hidden], .statement-card-note[hidden] {
+  display: none;
+}
+.statement-card-attach-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.statement-card-attach-select {
+  max-width: 100%;
+  font: 400 13px/1.3 system-ui, sans-serif;
 }
 .claim-question-subs {
   list-style: none;
@@ -1496,12 +1601,14 @@ export const CLAIM_CARDS_CSS = `
   font: 400 12px/1.3 system-ui, sans-serif;
   color: #6b6157;
 }
+/* Plan 031 iteration 3 (I3-N4): the label above its pulldown (was beside it). */
 .claim-attach-label {
   display: inline-flex;
+  flex-direction: column;
   min-width: 0;
   max-width: 100%;
-  align-items: center;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 2px;
   font: 400 14px/1.2 var(--nb-hand, cursive);
 }
 .claim-attach-target, .claim-edit-run {

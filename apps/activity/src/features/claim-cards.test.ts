@@ -452,6 +452,8 @@ describe("plan 025 SB-D: Add to storyboard", () => {
     ]);
     for (const b of qa('[data-testid="story-add"]')) b.remove();
     for (const li of qa("[data-story-add]")) li.removeAttribute("data-story-add");
+    // Plan 031 iteration 3 (I3-N5; named edit): the Edit pencil moves left of the storyboard button by this mark.
+    for (const li of qa("[data-story-edit]")) li.removeAttribute("data-story-edit");
     document.getElementById("story-add-style")!.remove();
     expect(document.documentElement.outerHTML).toBe(without);
   });
