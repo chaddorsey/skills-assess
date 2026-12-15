@@ -120,7 +120,7 @@
         {
           "id": "T-play-ring-after",
           "text": "At the end of a tour the Play ring goes, with Hazbot going home, after its 2-3 s stop like every other stop. Should the Play ring instead STAY on after the tour, until the student presses Play?",
-          "context": "As built, \"ends with Play highlighted\" is read as: the last stop is Play, ringed, glossed where a gloss exists, Hazbot pointing at it; then the tour ends (ring cleared, Hazbot home). A ring that stays would need a rule for what ends it (the press, a page change, another ring).",
+          "context": "As built, \"ends with Play highlighted\" is read as: the last stop is Play, ringed, glossed where a gloss exists, Hazbot pointing at it; then the tour ends (ring cleared, Hazbot home). A ring that stays would need a rule for what ends it (the press, a page change, another ring). Iteration 3 (I3-T1), your words \"he should point at Start and Start should flash, but after the simulation is started, he should face forward\": built as stay (the Play ring and his point stay until the student's next act, then he goes home facing forward).",
           "recommend": "clear",
           "choices": [
             {
@@ -227,7 +227,7 @@
         {
           "id": "T-first-run-after-tour",
           "text": "Flood: the first-run nudge (Hazbot points at Start when the student has acted but not yet run) no longer comes during a tour; it now waits until the tour ends. On a1p7 the tour's last stop is Start, so a nudge that was due comes right after the tour, at Start again. Drop that nudge when the tour has just ended on Start?",
-          "context": "Measured cause of the early Start ring: the opening's answers count as the student's first act, so the nudge fell due while the tour (which waits for the opening) was playing. Now nothing the situations raise is delivered while a tour, the opening or a re-opened deck is up.",
+          "context": "Measured cause of the early Start ring: the opening's answers count as the student's first act, so the nudge fell due while the tour (which waits for the opening) was playing. Now nothing the situations raise is delivered while a tour, the opening or a re-opened deck is up. Iteration 3 (I3-T1) settles it as you asked: after the tour exactly one Start point and flash (the tour's own, kept until Start is pressed); a first-run nudge that was pending is dropped by it, and none is raised after it.",
           "recommend": "drop",
           "choices": [
             {
@@ -253,6 +253,129 @@
             {
               "id": "rewrite",
               "label": "rewrite: give the words"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-I3",
+      "title": "Plan 031 iteration 3 (tours, pointing, settings): what was built on your second-look feedback",
+      "what": "Built on branch ux031-tours (docs/completion/031-T.md, section \"Iteration 3\"). NOTHING here is approved; each row is a choice the build made.",
+      "rows": [
+        {
+          "id": "T-mark-after-tour",
+          "text": "The Maps ring that blinked after the tour was flood's \"first time the map shows\" display mark (W4-relief), not the tour's ring. Now: it is not drawn when the tour has already rung the Maps tab in the session, and any such mark ring ends after 10 s even if the student does nothing. OK?",
+          "context": "Was: drawn right after the tour (it waited for it) and kept blinking until the student's next act.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes (as built)"
+            },
+            {
+              "id": "drop-mark",
+              "label": "drop-mark: remove the Maps first-time mark altogether"
+            }
+          ]
+        },
+        {
+          "id": "T-after-tour-stay",
+          "text": "After the tour, Start stays ringed and Hazbot keeps pointing at it until the student does something on the simulation (pressing Start, or any other act); then the ring goes and he goes home, facing forward. Should anything other than Start end it (e.g. a time limit)?",
+          "context": "Any act on the simulation ends it now (moving a slider too). He also faces forward whenever a point's ring is cleared and whenever a run starts.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built: until the next act"
+            },
+            {
+              "id": "start-only",
+              "label": "start-only: only pressing Start ends it"
+            },
+            {
+              "id": "timeout",
+              "label": "timeout: also after N seconds (say N)"
+            }
+          ]
+        },
+        {
+          "id": "T-silverton-caption",
+          "text": "\"This is Silverton, a small town on a river. A big rain storm is on the way.\" (the opening's scenario caption) no longer shows under the playing video. Without the context deck it heads the Know/Wonder questions after the clip; with the deck (the defaults) it is not shown at all, because the deck's own slide says \"This is Silverton, a small town on a river, long ago. ...\". OK?",
+          "context": "Was: under the clip while it played, beside the video's own burned-in captions. Evolution Readiness and wildfire have no scenario caption.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes (as built)"
+            },
+            {
+              "id": "after-clip",
+              "label": "after-clip: show it after the clip also with the deck"
+            }
+          ]
+        },
+        {
+          "id": "T-heavy-start",
+          "text": "Flood a1p7 now opens with Amount of Rain at Heavy (the simulation's own initial-slider parameter in the page's settings; no model change). Other pages keep Medium. OK, and should any other first page do the same?",
+          "context": "Nothing in the build assumed the starting rain (every reader uses the run's own recorded settings). Other families' first pages: wildfire a2p3 starts with no spark (Start disabled until one is placed); Evolution Readiness a1p3 starts with empty boxes and needs seeds; the Lab a2p5 starts at its template's default rain. None changed.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes: a1p7 only (as built)"
+            },
+            {
+              "id": "more",
+              "label": "more: say which pages and settings"
+            }
+          ]
+        },
+        {
+          "id": "T-disabled-controls",
+          "text": "Hazbot no longer points at, moves to or rings a control that is disabled at that moment (wildfire's Start after a run, the Lab's droplet button before a run). The Lab a3p2 tour's step that pointed at \"Follow water droplet\" (disabled until the model runs) is therefore skipped. OK?",
+          "context": "The wildfire Start blink came from plan 030's intro run nudge (a point at Start after each early run's close); unit F is reworking that nudge, and until then it simply is not made while Start is disabled.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes (as built)"
+            },
+            {
+              "id": "lab-keep",
+              "label": "lab-keep: keep pointing at the Lab's droplet button though disabled"
+            }
+          ]
+        },
+        {
+          "id": "T-ladder-ring",
+          "text": "Wildfire: when Hazbot points at the Graph tab (or Setup) to draw attention, the control is now ringed at the same time, and the ring is cleared when that episode ends.",
+          "context": "Was: the point came first with no ring; the ring came only at the next step, if reached.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes (as built)"
+            },
+            {
+              "id": "no",
+              "label": "no: as before"
+            }
+          ]
+        },
+        {
+          "id": "T-seed-pots",
+          "text": "Evolution Readiness: the first time the student presses a Seeds button on a page, the flower boxes ring one after another, once each (about 0.7 s each): top to bottom on the sunlight models; on the water model the boxes run left to right, so they ring left to right; on the field models nothing rings. OK? pots=0 turns it off.",
+          "context": "Wordless, Hazbot does not move, nothing is recorded.",
+          "recommend": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "label": "yes (as built)"
+            },
+            {
+              "id": "slower",
+              "label": "slower: say the time"
             }
           ]
         }
