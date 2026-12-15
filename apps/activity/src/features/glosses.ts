@@ -110,6 +110,8 @@ export const glossesOn = (search: string): boolean => new URLSearchParams(search
 // there verbatim); re-exported here unchanged. The page reads the curriculum's `glosses` member.
 import { FLOOD_GLOSSES, type GlossLine, type GlossSpec, type GlossWhen } from "../curricula/geo-flood-678/glosses";
 import { isSeriesTimeCourse } from "../evidence/time-course";
+// Plan 031, unit Q (Q3): which glosses a control whose words a tour showed gives up (used at call time only).
+import { firstUseGlosses } from "./tour-words";
 export { FLOOD_GLOSSES, type GlossLine, type GlossSpec, type GlossWhen };
 
 // The student's acts that end a showing gloss when they are of another kind than the one that brought it.
@@ -208,10 +210,19 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
   let used = new Set<string>();
   let active = true;
   let visitSeq = 0;
+  // Plan 031, unit Q (Q3; features/tour-words.ts; docs/completion/031-Q.md): NO DOUBLING. A control whose words a page
+  // tour showed (a `tour-words` entry, on any page of this record) counts as encountered: its first-use glosses
+  // (tour-words.ts `firstUseGlosses`) never fall due again in this record. Every other gloss, and every control no tour
+  // gave words, exactly as before (unit K). Read from the entries as they are observed, so it holds after a reload.
+  const suppressed = new Set<string>();
   const anchorFor = (g: GlossSpec, value: string | null): string | null =>
     typeof g.anchor === "string" ? g.anchor : value !== null && Object.hasOwn(g.anchor, value) ? g.anchor[value]! : null;
   return {
     observe(entry, entries) {
+      if (entry.kind === "tour-words") {
+        for (const g of firstUseGlosses(glosses, entry.anchor)) suppressed.add(g.gloss);
+        return [];
+      }
       if (entry.kind === "rung") {
         active = entry.enteredRung === page;
         used = new Set();
@@ -243,7 +254,7 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
         // Before unit K no two event glosses of one act had different anchors, so every earlier due list is unchanged.
         let firstAnchor: string | null = null;
         for (const g of glosses) {
-          if (used.has(g.id) || !("event" in g.when) || g.when.event !== entry.name) continue;
+          if (used.has(g.id) || suppressed.has(g.id) || !("event" in g.when) || g.when.event !== entry.name) continue;
           const field = g.when.field;
           if (field !== undefined && !hasField(entry.data, field)) continue;
           const value = field !== undefined ? fieldOf(entry.data, field) : valueOf(entry.data);

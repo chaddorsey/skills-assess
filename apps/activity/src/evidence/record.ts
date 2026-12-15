@@ -17,6 +17,7 @@ import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { contextLinkProblem, contextProblem, orderedContext } from "./context";
 import { cmmTurnLinkProblem, cmmTurnProblem, orderedCmmTurn } from "./cmm";
 import { orderedStoryboard, storyboardLinkProblem, storyboardProblem } from "./storyboard";
+import { orderedTourWords, tourWordsProblem } from "./tour-words";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
 import { orderedQuestion, questionProblem } from "./question";
 import { claimEntryLinkProblem, claimEntryProblem, orderedClaimEntry, thinkingClaimLinkProblem, thinkingClaimProblem } from "./claims";
@@ -248,6 +249,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = cmmTurnProblem(draft) ?? cmmTurnLinkProblem(draft, log);
       if (problem !== null) throw new Error(`cmm-turn entry refused: ${problem}`);
       return orderedCmmTurn(draft);
+    }
+    if (draft.kind === "tour-words") {
+      // Plan 031, Q (Q1): words a page tour showed beside a control; refused before it takes a seq when malformed
+      // (tour-words.ts). No assistance stamp.
+      const problem = tourWordsProblem(draft);
+      if (problem !== null) throw new Error(`tour-words entry refused: ${problem}`);
+      return orderedTourWords(draft);
     }
     if (draft.kind === "storyboard") {
       // Plan 025, SB-R: a storyboard edit op, malformed, over the size cap, or not following its curriculum's `create`

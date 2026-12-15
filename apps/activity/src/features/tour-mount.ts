@@ -25,6 +25,7 @@ import { captionedTours, createCaptionBox, type CaptionBox } from "./tour-captio
 import { holdLastStop, playControlOf, shapeTours } from "./tour-stops";
 import { createTourGlossBox, type TourGlossBox } from "./tour-glosses";
 import type { GlossSpec } from "./glosses";
+import { firstWordsCaptions, firstWordsTours } from "./tour-words";
 
 // Plan 031, unit K (K1; docs/completion/031-K.md): the gloss table a page tour's box is given: none. Tours show captions
 // only; glosses are first-use notes (features/glosses.ts). Exported for its test (features/tour-glosses.test.ts).
@@ -67,6 +68,11 @@ export function mountTour(
   const lingering = new Set(Object.entries(shapedAll.endOnPlay).filter(([, how]) => how !== "no-play-control").map(([name]) => name));
   const shaped = { ...shapedAll, scripts: Object.fromEntries(Object.entries(shapedAll.scripts).map(([n, t]) => [n, lingering.has(n) ? holdLastStop(t) : t])) };
   const captioned = captionedTours(shaped.scripts, member);
+  // Plan 031, unit Q (Q1, Q2; features/tour-words.ts; docs/completion/031-Q.md): every rung control without a caption
+  // row on its page gets its first-encounter words (its approved first-use gloss wording, else a proposed draft under
+  // drafts=1), shown only the first time this record's tour rings it. Every family, the Lab included (no caption table).
+  const glossTable = curriculum?.glosses as readonly GlossSpec[] | undefined;
+  const firsts = firstWordsTours(captioned.scripts, ctx.sim.key, member, glossTable, search);
   const anchorRect = bridge.anchorRect?.bind(bridge);
   // Plan 031, unit T (T1; features/tour-glosses.ts): the ringed control's approved gloss, shown with the tour (tour=1
   // alone, not glosses=1), from the curriculum's `glosses` member. The two boxes keep off each other.
@@ -87,19 +93,33 @@ export function mountTour(
   // CAPTIONS ONLY. The box is given no gloss table, so it shows no gloss at any stop; it is kept for its ring tracking
   // (`keepClear`: Hazbot keeps off the ringed control and its ring, unit T's T3). Glosses are first-use notes again
   // (features/glosses.ts, glosses=1). Was: `curriculum?.glosses` here, a gloss beside each ringed control.
+  // Plan 031, unit Q (Q3) narrows this: a tour still never shows a gloss BESIDE a caption, but a control's approved
+  // gloss wording may now BE its caption at the first encounter (the caption box below, features/tour-words.ts).
   glossBox = anchorRect !== undefined ? createTourGlossBox(ctx, { anchorRect }, NO_TOUR_GLOSSES, { search, avoid: captionRect, placeAvoid: hazbotAt, ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}) }) : null;
+  // Plan 031, unit Q: a box also where the curriculum has no caption table but its tours have first-encounter words (the
+  // Lab). Was: only with a caption table.
   captionBox =
-    member?.framing !== undefined && anchorRect !== undefined
-      ? createCaptionBox(ctx, { anchorRect }, member.wording, {
+    (member?.framing !== undefined || firsts.byPage.size > 0) && anchorRect !== undefined
+      ? createCaptionBox(ctx, { anchorRect }, member?.wording ?? [], {
           avoid: () => {
             const g = glossBox?.rect();
             return g ? [g] : [];
           },
           placeAvoid: hazbotAt,
+          words: (anchor, row) => firsts.at(anchor, row)?.lines ?? null,
+          ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}),
         })
       : null;
-  // No caption box (no caption table, or no way to place one): the shaped scripts without captions.
-  const scripts = captionBox ? captioned.scripts : shaped.scripts;
+  // No caption box (no caption table and no first-encounter words, or no way to place one): the shaped scripts without
+  // captions.
+  const scripts = captionBox ? firsts.scripts : shaped.scripts;
+  // Plan 031, unit Q (Q1, Q3; features/tour-words.ts `firstWordsCaptions`): what the tour's caption step does. A page's
+  // caption row always shows; a control's first-encounter words show only when the record holds no words a tour showed
+  // for that control; words placed on screen are written to the record (`tour-words`).
+  const append = (actions.record as Partial<Pick<Actions["record"], "append">>).append?.bind(actions.record);
+  const tourCaptions = captionBox
+    ? firstWordsCaptions({ entries: () => actions.record.entries(), ...(append ? { append } : {}) }, captionBox, firsts, captioned.rows, glossTable)
+    : null;
   // Plan 031, unit T (T3): and when a move comes while a ring, gloss or caption shows (a tour whose ring comes before the
   // move, such as flood's `tour`), Hazbot keeps off the ringed control and its ring, its gloss and its caption.
   actions.keepClear?.(() => [...(glossBox?.keepClear() ?? []), ...captionRect()]);
@@ -119,7 +139,7 @@ export function mountTour(
     cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
     ready,
     onIdle,
-    ...(captionBox ? { captions: { rows: captioned.rows, show: captionBox.show, clear: captionBox.clear } } : {}),
+    ...(tourCaptions ? { captions: tourCaptions } : {}),
     ...(glossBox ? { rings: { ring: glossBox.ring, unring: glossBox.unring } } : {}),
     linger: (name) => lingering.has(name),
   });
@@ -127,6 +147,32 @@ export function mountTour(
     status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown,
     // Plan 020, unit FR2: the captions shown, not shown (and why) and ended, and the one showing now.
     ...(captionBox ? { captions: () => captionBox!.log(), captionShowing: () => captionBox!.showing() } : {}),
+    // Plan 031, unit Q: per page, every rung control and where its words come from; and the first-encounter stops rung
+    // without words because the record already held words for the control.
+    tourWords: () => JSON.parse(JSON.stringify(Object.fromEntries(firsts.stops))) as unknown,
+    firstSkipped: () => tourCaptions?.skipped() ?? [],
+    // Plan 031, unit Q (Q4, for measuring): each rung control's words per page (the first-encounter words, or the page's
+    // caption rows' text), and where the simulation's anchors are now, with what the caption box keeps clear of.
+    stopLines: () =>
+      Object.fromEntries(
+        [...firsts.stops].map(([page, list]) => [
+          page,
+          list.map((st) => ({
+            anchor: st.anchor,
+            from: st.from,
+            lines: st.from === "caption" ? st.rows.map((r) => ({ row: r, text: member?.wording.find((w) => w.id === r)?.text ?? null, draft: false })) : st.from === "none" ? [] : (firsts.at(st.anchor, st.rows[0]!)?.lines ?? []),
+          })),
+        ]),
+      ) as unknown,
+    anchorBoxes: () => {
+      const f = ctx.frame.getBoundingClientRect();
+      const anchors: Record<string, unknown> = {};
+      for (const id of Object.keys(ctx.sim.vocabulary.anchors)) {
+        const a = anchorRect?.(id);
+        anchors[id] = a && a.found ? a.rect : null;
+      }
+      return JSON.parse(JSON.stringify({ viewport: { width: window.innerWidth, height: window.innerHeight }, frame: { x: f.left, y: f.top, width: f.width, height: f.height }, barControls: ctx.sim.layout.barControls, panelAnchor: ctx.sim.layout.panel?.panelAnchor ?? null, anchors })) as unknown;
+    },
     // Plan 031, unit T: the tour glosses shown, not shown (and why) and ended; the one showing now; how each page tour
     // came to end on Play (features/tour-stops.ts EndOnPlay).
     ...(glossBox ? { glosses: () => glossBox!.log(), glossShowing: () => glossBox!.showing() } : {}),

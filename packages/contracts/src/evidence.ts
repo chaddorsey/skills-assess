@@ -62,6 +62,10 @@ export const EVIDENCE_KINDS = [
   "time-course",
   // Added by plan 010, unit C11 (the owner's Q6: "Its own kind, yes").
   "opening",
+  // Added by plan 031, unit Q (Q1): a page tour showed words beside a control it rang (TourWordsEntry). Placed right
+  // after `opening` and before `saved`, the one place no test pins as adjacent: `opening` stays eighteenth, the run
+  // from `attachment` to `question-set` and from `question-set` to `note` is unbroken, and `rationale` stays last.
+  "tour-words",
   // Added by plan 005, unit V1 (K3; owner's answer B1).
   "saved",
   "unsaved",
@@ -618,6 +622,26 @@ export interface CmmTurnEntry extends EntryBase {
   readonly said?: string;
 }
 
+// ---- Words a page tour showed beside a control (plan 031, unit Q) -----------
+//
+// Plan 031 iteration 6, Q1 (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Unit Q"): every
+// control a page tour rings has words the FIRST time this record's tour rings it. "First" is read from the record, so it
+// survives a reload and, with users on, follows the user: one entry is written each time a tour's caption box SHOWS
+// words beside a control it rang (apps/activity/src/features/tour-words.ts), and a control with such an entry counts as
+// encountered. `anchor` is the control's anchor as the tour rang it; `from` says where the words came from: `caption`
+// (the page's own approved caption row, shown on every visit), `gloss` (the control's approved first-use gloss wording,
+// shown at a first encounter only) or `draft` (a proposed draft, shown only with drafts=1); `rows` are the wording rows
+// shown, in order. Nothing the student did: no assistance stamp; no field is a score, a verdict or a rating. Written
+// only while a page tour plays (tour=1): a record made without it holds none, and reads exactly as before.
+export const TOUR_WORDS_FROM = ["caption", "gloss", "draft"] as const;
+export type TourWordsFrom = (typeof TOUR_WORDS_FROM)[number];
+export interface TourWordsEntry extends EntryBase {
+  readonly kind: "tour-words";
+  readonly anchor: string;
+  readonly from: TourWordsFrom;
+  readonly rows: readonly string[];
+}
+
 // ---- The storyboard (plan 025, unit SB-R; round 5, SB-record) ---------------
 //
 // The owner (verbatim): "Edits, storyboard content, and logging of storyboard creation should be saved in the logs and
@@ -1092,6 +1116,8 @@ export type EvidenceEntry =
   | SubQuestionEntry
   // Plan 024, unit CM1.
   | CmmTurnEntry
+  // Plan 031, unit Q.
+  | TourWordsEntry
   | NoteEntry
   | ContextEntry
   | RationaleEntry;

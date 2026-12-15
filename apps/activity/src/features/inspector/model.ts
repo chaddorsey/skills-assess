@@ -356,6 +356,9 @@ export function summaryOf(e: EvidenceEntry): string {
     // Plan 025, SB-R: a storyboard edit op, one line: the op and what it names (never a whole document or drawing).
     case "storyboard":
       return `storyboard ${e.curriculum}: ${storyboardSummary(e)}`;
+    // Plan 031, Q: words a page tour showed beside a control (the activity's: actorOf's default).
+    case "tour-words":
+      return `tour words at ${e.anchor} (${e.from}): ${e.rows.join(", ")}`;
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;

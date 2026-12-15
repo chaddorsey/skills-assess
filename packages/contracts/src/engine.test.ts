@@ -219,9 +219,11 @@ describe("the other closed lists", () => {
     // Plan 025, round 5, SB-record (unit SB-R; a named edit): + `storyboard` (one edit op of the storyboard), after
     // `attachment` and before `replay`, so `cmm-turn` stays right after `replay`: 30 -> 31 kinds. Every index above is
     // unchanged. Was: [..., "attachment", "replay", "cmm-turn", ...] and length 30.
-    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "storyboard", "replay", "cmm-turn", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
+    // Plan 031, unit Q (Q1; a named edit): + `tour-words` (words a page tour showed beside a control), right after
+    // `opening` and before `saved`: 31 -> 32 kinds. Every index above is unchanged. Was: ["saved", ...] and length 31.
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["tour-words", "saved", "unsaved", "attachment", "storyboard", "replay", "cmm-turn", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
-    expect(EVIDENCE_KINDS).toHaveLength(31);
+    expect(EVIDENCE_KINDS).toHaveLength(32);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

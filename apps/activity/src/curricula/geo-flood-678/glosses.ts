@@ -92,6 +92,19 @@ export const FLOOD_GLOSSES: readonly GlossSpec[] = [
   { id: "tour-start", lines: [{ row: "W4-tour-start" }], anchor: "start-stop-button", when: { event: "SimulationStarted" } },
 ];
 
+// Plan 031, unit Q (Q2(b); docs/completion/031-Q.md): the three approved round-12 gloss rows unit K could not show as
+// first-use glosses (their controls are page anchors with no student act; see the NOT SHOWN note above), given to the page
+// tour as the words of those controls at their FIRST tour encounter (features/tour-words.ts). They were approved as the
+// words for exactly these tour stops (unit G showed them there); unit Q shows them at a first encounter only, as the
+// caption. Each row is checked approved in FLOOD_TOUR_GLOSS_WORDS (features/tour-words.test.ts). A reading of Q2(b), not
+// the owner's words: listed for the owner in docs/completion/031-Q-rows.json (row Q-tour-only-glosses).
+export const FLOOD_TOUR_ONLY_WORDS: readonly { readonly anchor: string; readonly row: string }[] = [
+  { anchor: "page:question", row: "W4-tour-question" },
+  { anchor: "page:notebook", row: "W4-tour-notebook" },
+  { anchor: "model-tab:lab:a2p5", row: "W4-tour-lab-tabs" },
+  { anchor: "model-tab:lab:a3p2", row: "W4-tour-lab-tabs" },
+];
+
 // Plan 031, unit G (G1; the owner's round-12 answer W3-gloss-lab: c1, "Yes, the Lab gets glosses for these three
 // controls (reverses plan 016 OL11 for them)"): the Lab face's `glosses` member, for its three tour-stop controls only.
 // Rows W4-tour-lab-* (flood's wording table: the Lab face's wording is flood's), the owner's edits exactly.

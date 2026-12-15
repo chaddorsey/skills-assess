@@ -22,7 +22,8 @@ import type { OpenUser } from "./seam";
 // the record's tail after plain loads). Anything else (a claim, a saved run, a storyboard edit, a run, Change my mind),
 // or a content piece put or removed, is the viewer doing something (ViewState.changed): "Continue as this user" asks
 // first then. A kind missed here only skips that question; the bar says changes are not saved either way.
-export const LOAD_KINDS: ReadonlySet<string> = new Set(["session", "rung", "abandoned", "context", "question-set", "action-dispatched", "student-event"]);
+// Plan 031, unit Q: and `tour-words` (the page tour's words beside a control, written by the tour as it plays).
+export const LOAD_KINDS: ReadonlySet<string> = new Set(["session", "rung", "abandoned", "context", "question-set", "action-dispatched", "student-event", "tour-words"]);
 
 // A Storage in memory, in insertion order (the overlay's record, marks and tab marks).
 export function memoryStorage(initial: Iterable<readonly [string, string]> = []): Storage {

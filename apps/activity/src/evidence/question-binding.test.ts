@@ -224,8 +224,10 @@ describe("activity pages: nothing changes", () => {
   // written only under cmm=1). Was: "has its base length, 29" and `toHaveLength(29)`.
   // Plan 025, round 5, SB-record (unit SB-R; a named edit): the base length is 31 since SB-R added `storyboard` (one
   // edit op of the storyboard, written only under storyboard=1). Was: "has its base length, 30" and `toHaveLength(30)`.
-  it("no new evidence kind (EVIDENCE_KINDS has its base length, 31)", () => {
-    expect(EVIDENCE_KINDS).toHaveLength(31);
+  // Plan 031, unit Q (a named edit): the base length is 32 since unit Q added `tour-words` (words a page tour showed
+  // beside a control, written only while a tour plays, tour=1). Was: "has its base length, 31" and `toHaveLength(31)`.
+  it("no new evidence kind (EVIDENCE_KINDS has its base length, 32)", () => {
+    expect(EVIDENCE_KINDS).toHaveLength(32);
   });
 });
 

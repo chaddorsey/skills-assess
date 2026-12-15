@@ -41,6 +41,10 @@
 // entry; it is cleared at the next caption and when the tour ends. Without
 // `captions` (every page without tour=1 never gets here; and a simulation whose
 // curriculum has no caption table) a caption is not admitted, exactly as before.
+// Plan 031, unit Q (features/tour-words.ts): `captions.rows(page)` also admits the page's first-encounter rows (a
+// control's approved first-use gloss wording, or a draft under drafts=1); the page decides at the step whether they
+// show (the record's first encounter) and records what it showed (a `tour-words` entry, written by the page, not by
+// this file, whose code is unchanged by unit Q).
 // While a tour waits or plays, `busy()` is true,
 // and the engine (engine/index.ts, option `busy`) starts nothing, asks nothing
 // and poses nothing, and refuses a proposal's start; when it ends `onIdle`

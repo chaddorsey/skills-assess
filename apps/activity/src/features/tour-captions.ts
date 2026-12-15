@@ -31,6 +31,12 @@
 // (logged).
 //
 // Without tour=1 nothing here is created (features/tour-mount.ts returns before calling it).
+//
+// Plan 031, unit Q (docs/completion/031-Q.md; features/tour-words.ts): the same box also draws a control's
+// FIRST-ENCOUNTER words at a ringed control with no caption row on its page (`opts.words`: its approved first-use gloss
+// lines, or a proposed draft under drafts=1, marked "[draft]"), one paragraph per line; a page anchor (flood's open page)
+// is found through `opts.ringRect` and placed in the viewport; `show` returns whether the words were placed (the tour
+// then records them, `tour-words`). The caption rows above are unchanged.
 import type { AnchorLookup, CurriculumContext, Rect, ScaffoldWordRow, SimScripts } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import { GLOSS_CLEARANCE_PX, placeGloss, simBands } from "./glosses";
@@ -100,7 +106,8 @@ export type CaptionLogLine =
   | { readonly row: string; readonly ended: string };
 
 export interface CaptionBox {
-  show(anchor: string, row: string): void;
+  // Plan 031, unit Q: true when the row's words are now showing (placed), false when not (logged). Was: void.
+  show(anchor: string, row: string): boolean;
   clear(why: string): void;
   // Plan 024, round 4, FR-a4p7 (unit AP4): `rows`, every row the box shows (`row` is its first). Was without `rows`.
   showing(): { readonly row: string; readonly rows: readonly string[]; readonly anchor: string; readonly rect: Rect } | null;
@@ -116,6 +123,14 @@ export interface CaptionBoxOptions {
   // Plan 031, unit T (T3): rectangles kept clear only when the box is PLACED (shown), not when it follows its anchor
   // (Hazbot's box at the stop: he stands first, the box goes beside him; when he floats on, the box stays put).
   readonly placeAvoid?: () => readonly Rect[];
+  // Plan 031, unit Q (Q2(b), (c); features/tour-words.ts): the words of a row that is not one of `rows` (a control's
+  // first-encounter words: its approved first-use gloss lines, or a proposed draft under drafts=1, each line marked as a
+  // draft gloss line is). Null: no such words (the row is refused as before). Absent: none, as before.
+  readonly words?: (anchor: string, row: string) => readonly { readonly row: string; readonly text: string; readonly draft: boolean }[] | null;
+  // Plan 031, unit Q: where an anchor the simulation's bridge does not know is (a page anchor of flood's open page:
+  // page:question, page:notebook, model-tab:lab:*), as features/tour-glosses.ts finds it (unit G); such a box is placed
+  // in the page's viewport. Absent: the bridge only, as before.
+  readonly ringRect?: (anchor: string) => AnchorLookup | null;
 }
 
 // The box that draws a caption row's words beside its anchor (the realiser). `rows` gives the words (approved rows only).
@@ -143,6 +158,16 @@ export function createCaptionBox(
   };
   const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
   const grow = (r: Rect, d: number): Rect => ({ x: r.x - d, y: r.y - d, width: r.width + 2 * d, height: r.height + 2 * d });
+  // Plan 031, unit Q: a page anchor (not the simulation's) through `ringRect`, placed in the viewport (unit G's rule,
+  // features/tour-glosses.ts). The simulation's own anchors exactly as before.
+  const simAnchors = new Set(anchors);
+  const lookup = (anchor: string): AnchorLookup => {
+    const a = bridge.anchorRect(anchor);
+    if (a.found || simAnchors.has(anchor) || opts.ringRect === undefined) return a;
+    return opts.ringRect(anchor) ?? a;
+  };
+  const viewport = (): Rect => ({ x: 0, y: 0, width: window.innerWidth, height: window.innerHeight });
+  const boundsFor = (anchor: string): Rect => (simAnchors.has(anchor) || opts.ringRect === undefined ? frameBox() : viewport());
 
   let showing: { row: string; rows: string[]; anchor: string; element: HTMLElement; rect: Rect; anchorRect: Rect; timer: number } | null = null;
   const clear = (why: string): void => {
@@ -153,7 +178,7 @@ export function createCaptionBox(
     for (const row of showing.rows) log.push({ row, ended: why });
     showing = null;
   };
-  const show = (anchor: string, row: string): void => {
+  const show = (anchor: string, row: string): boolean => {
     const r = rows.find((w) => w.id === row);
     // Plan 024, round 4, FR-a4p7 (unit AP4): a second row for the anchor already captioned (the same step) is added to
     // the box showing, re-placed for its new size; with no free place for the larger box, the added line is taken back
@@ -166,22 +191,34 @@ export function createCaptionBox(
       p.dataset.row = row;
       s.element.appendChild(p);
       const box = s.element.getBoundingClientRect();
-      const at = placeGloss(s.anchorRect, { width: box.width, height: box.height }, obstacles(true), frameBox());
+      const at = placeGloss(s.anchorRect, { width: box.width, height: box.height }, obstacles(true), boundsFor(anchor));
       if (at === null) {
         p.remove();
-        return void log.push({ row, anchor, shown: false, why: `no free place beside ${anchor} for a second line` });
+        log.push({ row, anchor, shown: false, why: `no free place beside ${anchor} for a second line` });
+        return false;
       }
       Object.assign(s.element.style, { left: `${at.x}px`, top: `${at.y}px` });
       s.rect = at;
       s.rows.push(row);
       s.element.dataset.rows = s.rows.join(" ");
-      return void log.push({ row, anchor, shown: true, rect: at });
+      log.push({ row, anchor, shown: true, rect: at });
+      return true;
     }
     clear("the next caption");
+    // Plan 031, unit Q: a row that is not a caption row: the control's first-encounter words, when `words` gives them
+    // (approved gloss lines, or a draft under drafts=1, marked). Was: refused below.
+    const extra = r === undefined ? (opts.words?.(anchor, row) ?? null) : null;
     // Approved rows only (never a draft, never free text): the tour admits no other, so this is a guard.
-    if (r === undefined || r.status !== "approved" || typeof r.text !== "string") return void log.push({ row, anchor, shown: false, why: "the row is not an approved row" });
-    const target = bridge.anchorRect(anchor);
-    if (!target.found) return void log.push({ row, anchor, shown: false, why: `anchor ${anchor} is not on screen` });
+    const lines = extra !== null && extra.length > 0 ? extra : r !== undefined && r.status === "approved" && typeof r.text === "string" ? [{ row, text: r.text, draft: false }] : null;
+    if (lines === null) {
+      log.push({ row, anchor, shown: false, why: "the row is not an approved row" });
+      return false;
+    }
+    const target = lookup(anchor);
+    if (!target.found) {
+      log.push({ row, anchor, shown: false, why: `anchor ${anchor} is not on screen` });
+      return false;
+    }
     const element = document.createElement("div");
     element.className = "tour-caption";
     element.setAttribute("data-testid", "tour-caption");
@@ -205,18 +242,24 @@ export function createCaptionBox(
       top: "0px",
       visibility: "hidden",
     });
-    const p = document.createElement("p");
-    p.style.margin = "0";
-    p.textContent = r.text;
-    p.dataset.row = row; // Plan 024, round 4, FR-a4p7 (unit AP4): each line names its row
+    // Plan 031, unit Q: one paragraph per line (a gloss may give several: flood's gauge, the levee); a draft line ends
+    // " [draft]" with data-wording="draft", as features/glosses.ts marks one. A caption row is one line, as before.
+    lines.forEach((l, i) => {
+      const p = document.createElement("p");
+      p.style.margin = i === 0 ? "0" : "4px 0 0 0";
+      p.textContent = l.draft ? `${l.text} [draft]` : l.text;
+      p.dataset.row = l.row; // Plan 024, round 4, FR-a4p7 (unit AP4): each line names its row
+      if (l.draft) p.dataset.wording = "draft";
+      element.appendChild(p);
+    });
     element.dataset.rows = row; // Plan 024, round 4, FR-a4p7 (unit AP4): every row the box shows, in order
-    element.appendChild(p);
     (opts.host ?? document.body).appendChild(element);
     const box = element.getBoundingClientRect();
-    const at = placeGloss(target.rect, { width: box.width, height: box.height }, obstacles(true), frameBox());
+    const at = placeGloss(target.rect, { width: box.width, height: box.height }, obstacles(true), boundsFor(anchor));
     if (at === null) {
       element.remove();
-      return void log.push({ row, anchor, shown: false, why: `no free place beside ${anchor}` });
+      log.push({ row, anchor, shown: false, why: `no free place beside ${anchor}` });
+      return false;
     }
     Object.assign(element.style, { left: `${at.x}px`, top: `${at.y}px`, visibility: "visible" });
     const s = { row, rows: [row], anchor, element, rect: at, anchorRect: target.rect, timer: 0 };
@@ -224,18 +267,19 @@ export function createCaptionBox(
     log.push({ row, anchor, shown: true, rect: at });
     s.timer = window.setInterval(() => {
       if (showing !== s) return;
-      const now = bridge.anchorRect(anchor);
+      const now = lookup(anchor);
       if (!now.found || now.rect.width === 0) return clear(`anchor ${anchor} is gone`);
       const obs = obstacles();
       const moved = Math.abs(now.rect.x - s.anchorRect.x) > 1 || Math.abs(now.rect.y - s.anchorRect.y) > 1;
       const hit = obs.some((o) => overlaps(s.rect, grow(o, GLOSS_CLEARANCE_PX)));
       if (!moved && !hit) return;
-      const again = placeGloss(now.rect, { width: s.rect.width, height: s.rect.height }, obs, frameBox());
+      const again = placeGloss(now.rect, { width: s.rect.width, height: s.rect.height }, obs, boundsFor(anchor));
       if (again === null) return clear(`no free place beside ${anchor}`);
       s.rect = again;
       s.anchorRect = now.rect;
       Object.assign(s.element.style, { left: `${again.x}px`, top: `${again.y}px` });
     }, opts.pollMs ?? RING_POLL_MS);
+    return true;
   };
   return {
     show,
