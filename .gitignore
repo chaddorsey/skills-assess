@@ -14,3 +14,14 @@ playwright-report
 
 # tools/e2e/warm-server.sh
 apps/activity/.e2e-warm-*
+
+# Plan 032 (the owner, 2026-12-15: "Cloudflare and any other secrets should be gitignored"). The repo is public.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.pem
+*.key
+.npmrc

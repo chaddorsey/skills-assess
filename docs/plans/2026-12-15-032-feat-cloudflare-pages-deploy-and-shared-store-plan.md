@@ -76,3 +76,10 @@ So: the Pages project is `skills-assess` (address `skills-assess.pages.dev`); th
 remote `origin` of this repo (added by the orchestrator 2026-12-15; NOTHING has been pushed; pushing is the owner's).
 Not yet known: whether that repo is public or private, and whether the SOURCE branches are to be pushed there or only
 the deploy branch.
+
+**The owner (chat, 2026-12-15, verbatim):** "This repo is public, and we can push the source branches there. Cloudflare
+and any other secrets should be gitignored." Done on `main` the same day: `.gitignore` now ignores `.env*`, `.dev.vars*`,
+`.wrangler/`, `*.pem`, `*.key`, `.npmrc`. Checked before any push: no tracked file and no file ever added in history
+has a secret-file name; a search of the tree and of every commit's diff for common key patterns (Anthropic, GitHub,
+AWS, Google, Slack keys; private-key blocks) found nothing. The pack is 461 MiB with no blob over 50 MB. Every commit's
+author address is the owner's personal address, which a public push exposes. Nothing has been pushed.
