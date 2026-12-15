@@ -591,3 +591,49 @@ pose was a debug pose, which skips the same-claim rule). Wildfire's counterclaim
 jsdom. The reused move words were approved for flood's older readers; they pass evo's reading check but the owner has
 not read them for fourth graders. The session's own run picker is still the old checkbox list. The live site
 (`deploy` `23fef4b2`) does NOT include unit M.
+
+## Iteration 6 (2026-12-15): words at a control's first tour encounter; the users pop-up and the family
+
+### The owner's words (chat, 2026-12-15, verbatim)
+
+"I think I was just expecting captions because other activity pages have had them for all the flood controls. Can we
+move the control captions to the user's first encounter so they get captions for each control on a tour the first time
+they encounter the control (or a new caption and revisit if there is any new tool functionality that's notable for a
+given page?) I think the triad issue was evanescent; I'll keep testing it. The users popup can open over the family but
+its appearance or clicks on it should not dismiss the family."
+
+Context: unit P (`docs/completion/032-P.md` on `ux031`) found the flood a1p7 tour rings rain, storm length, water level
+and graph with no words, then Maps, the time slider and Start with captions; the owner read the wordless stops as
+missing captions.
+
+### Unit Q: what to build (branch `ux031-q` from `ux031` at `49ae76e5`)
+
+Q1. **Every control a tour rings has words the first time this user's tour rings it.** "First" is per record (the
+    user's record when users are on; the session's otherwise), across pages: a control already captioned on an earlier
+    tour is rung without words on a later page, unless that page has its own caption row for it (the existing
+    `tourCaptions` rows are exactly "a new caption for notable new functionality on this page" and always show).
+    All families (flood, wildfire, evo, Lab), one mechanism.
+Q2. **Wording.** No build writes or approves student-facing wording. In order: (a) a page's own approved caption row
+    for the control; (b) else the control's APPROVED first-use gloss wording (the owner asked for the control captions
+    "moved to the first encounter"; the orchestrator's reading is that this is the same approved text shown at an
+    earlier moment, and it is recorded here as a reading, not the owner's words); (c) else a PROPOSED draft, shown only
+    under `drafts=1`, listed for the owner in `docs/completion/031-Q-rows.json`. Without `drafts=1` such a stop rings
+    with no words, as today.
+Q3. **No doubling.** A control whose words were shown on a tour counts as encountered: its first-use gloss does not
+    show again when the student first uses it. A control never rung by a tour keeps its first-use gloss (unit K).
+    This narrows unit K's `NO_TOUR_GLOSSES` rule: tours still never show a gloss BESIDE a caption; the gloss wording
+    may now BE the caption under Q2(b).
+Q4. **Placement.** Unit P measured captions dropped for "no free place" at 1152x620 and 1024x700. Report, per family's
+    first tour, which first-encounter captions are placed at 1440x900 and 1152x620 (a unit test on the placement
+    function with the real anchor boxes is enough; no browser batch). Do not redesign placement.
+Q5. **The users pop-up never dismisses the family.** Its appearing (by itself or opened) and any click inside it must
+    not lower the signs, send the family away, write an uptake, or count as a student act that stops a tour. It may
+    cover the family. Find whether any of these happens today (unit P saw the triad stay when the panel opened by
+    itself; clicks inside it were not tried) and fix what does; add tests either way.
+
+Rejected, do not re-propose: a once-per-user rule for the whole tour (the owner asked for first-encounter words, not a
+shorter tour); dropping the wordless stops; restoring the intro triad after a reload (the owner: "evanescent; I'll keep
+testing it": no change asked).
+
+Gates: tsc x5, vitest (contracts, reporting, sim-host, stage, activity), `node scripts/pedagogy-check.mjs`, generators
+`--check`. No browser regression batch. Completion note `docs/completion/031-Q.md`.
