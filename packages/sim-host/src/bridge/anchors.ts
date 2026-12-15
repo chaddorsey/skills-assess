@@ -31,6 +31,22 @@ function cornerRadii(el: Element, width: number, height: number): [number, numbe
 // more than one, an element with a zero-size box, or a frame that cannot be
 // read — is `{found:false}`. Never a zero rectangle: a caller that walked
 // Hazbot to (0,0) would be pointing at the page corner.
+// Plan 031 iteration 3, I3-T5: whether the control is disabled: the element itself, or (a wrapper) the one button,
+// input or select inside it, is `:disabled` or aria-disabled="true".
+export function controlDisabled(el: Element): boolean {
+  const off = (x: Element): boolean => {
+    try {
+      if (x.matches(":disabled")) return true;
+    } catch {
+      // A document without :disabled support.
+    }
+    return x.getAttribute("aria-disabled") === "true";
+  };
+  if (off(el)) return true;
+  const inner = el.querySelectorAll("button, input, select, textarea");
+  return inner.length === 1 && off(inner[0]!);
+}
+
 export function anchorRect(reach: ReachIn, testId: string, locator: AnchorLocator | undefined): AnchorLookup {
   if (!locator) return { found: false, testId };
   const el = reach.find(locator);
@@ -44,5 +60,6 @@ export function anchorRect(reach: ReachIn, testId: string, locator: AnchorLocato
     testId,
     rect: { x: frame.x + inner.left, y: frame.y + inner.top, width: inner.width, height: inner.height },
     ...(radii ? { radii } : {}),
+    ...(controlDisabled(el.value) ? { disabled: true } : {}),
   };
 }

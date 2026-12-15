@@ -991,7 +991,12 @@ export function mountActions(
     change: () => pageChange?.change(),
   };
 
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort };
+  // Plan 031 iteration 3, I3-T5: a control the lookup reports disabled is not pointed at or rung (realisers).
+  const anchorDisabled = (id: string): boolean => {
+    const a = anchorRectOf(id);
+    return a.found && a.disabled === true;
+  };
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, anchorDisabled, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort };
   const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim, rungId), vocabulary: companion?.vocabulary ?? sim.vocabulary, ...(companion ? { inView: (action: Action) => companion.inView(action) } : {}) });
 
   // For tests: issue a request and read the record, as plain data.

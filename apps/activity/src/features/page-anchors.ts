@@ -86,7 +86,9 @@ export function pageAnchorRect(id: string, doc: Document = document): AnchorLook
   if (!el || !el.isConnected) return { found: false, testId: id };
   const r = el.getBoundingClientRect();
   if (r.width <= 0 || r.height <= 0) return { found: false, testId: id };
-  return { found: true, testId: id, rect: { x: r.left, y: r.top, width: r.width, height: r.height } };
+  // Plan 031 iteration 3, I3-T5: and whether it is disabled (a disabled Next page button is not pointed at).
+  const disabled = (el as HTMLElement).matches?.(":disabled") === true || el.getAttribute("aria-disabled") === "true";
+  return { found: true, testId: id, rect: { x: r.left, y: r.top, width: r.width, height: r.height }, ...(disabled ? { disabled: true } : {}) };
 }
 
 // The targets handed to the actions (features/actions.ts): with `tour=1`, the companion's (when there is one) with the

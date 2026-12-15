@@ -108,12 +108,16 @@ const BURNED: Target = { kind: "region", region: { name: "burned" } };
 const graph = (series: GraphSeries, stretch: "whole" | "steepest"): Target => ({ kind: "graph", series, stretch });
 
 // The three wordless rungs that only draw attention to a place.
+// Plan 031 iteration 3, I3-T5 (the owner: "the robot pointed at the Graph button, but there was no ring shown"): rung
+// 2's point at a CONTROL (an anchor target: the Graph tab, Setup) comes with its ring, cleared with the episode as every
+// ladder ring is; a point at a place (a graph line, the burn) has no anchor to ring. Was: moveTo and pointAt only.
 const attend = (rung: 1 | 2, t: Target): readonly Action[] =>
   rung === 1
     ? [{ type: "lookAt", target: t }]
     : [
         { type: "moveTo", target: t },
         { type: "pointAt", target: t },
+        ...(t.kind === "anchor" ? [{ type: "pulse", anchor: t.id } as Action] : []),
       ];
 
 // Runs that change what the map or the graph shows.

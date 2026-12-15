@@ -310,6 +310,8 @@ export interface RealiserPorts {
   // Where a target is right now, in viewport pixels; null when it does not
   // currently exist (no burned region yet, an anchor not on screen).
   readonly resolveTarget?: (target: Target) => Point | null;
+  // Plan 031 iteration 3, I3-T5: whether an anchor's control is disabled now. Absent: never.
+  readonly anchorDisabled?: (anchor: string) => boolean;
 
   // Unit 10.
   // A named region now (cells, boundary, bounds), or null when it does not exist.

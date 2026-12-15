@@ -178,9 +178,11 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
     }
     expect(rungs).toEqual([
       [{ type: "lookAt", target: TAB }],
+      // Plan 031 iteration 3, I3-T5 (named edit): rung 2's point at a control comes with its ring. Was moveTo and pointAt only.
       [
         { type: "moveTo", target: TAB },
         { type: "pointAt", target: TAB },
+        { type: "pulse", anchor: "right-panel-tab" },
       ],
       [{ type: "pulse", anchor: "right-panel-tab" }],
       [{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }],
@@ -229,7 +231,8 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
       .entries()
       .filter((e) => e.kind === "support" || e.kind === "uptake" || e.kind === "action-dispatched")
       .map((e) => (e.kind === "action-dispatched" ? e.action.type : e.kind === "support" ? `support@${e.ladderRung}` : `uptake:${e.outcome}`));
-    expect(kinds).toEqual(["support@1", "lookAt", "uptake:timed-out", "support@2", "moveTo", "pointAt"]);
+    // Plan 031 iteration 3, I3-T5 (named edit; was ending "pointAt"): rung 2's ring follows its point.
+    expect(kinds).toEqual(["support@1", "lookAt", "uptake:timed-out", "support@2", "moveTo", "pointAt", "pulse"]);
   });
 });
 
@@ -256,7 +259,9 @@ describe("uptake", () => {
     const n = h.requests.length;
     await h.clock.advance(120_000);
     expect(h.requests.length).toBe(n);
-    expect(h.actions().some((a) => a.type === "openGraph" || a.type === "pulse")).toBe(false);
+    // Plan 031 iteration 3, I3-T5 (named edit): rung 2's point at a control comes with its ring. Was: no pulse at all; now rung 2's one ring only (no rung 3).
+    expect(h.actions().some((a) => a.type === "openGraph")).toBe(false);
+    expect(h.actions().filter((a) => a.type === "pulse")).toHaveLength(1);
     expect(h.supports().map((s) => s.ladderRung)).toEqual([1, 2]);
   });
 
@@ -416,7 +421,8 @@ describe("budget (KE9)", () => {
     await h.clock.advance(LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2]);
     expect(h.supports().map((s) => s.ladderRung)).toEqual([1, 2]);
     expect(h.ladder.state().last).toMatchObject({ endReason: "exhausted", outcome: "timed-out" });
-    expect(h.actions().some((a) => a.type === "pulse")).toBe(false);
+    // Plan 031 iteration 3, I3-T5 (named edit): rung 2's point at a control comes with its ring. Was: no pulse at all; now rung 2's one ring only (no rung 3).
+    expect(h.actions().filter((a) => a.type === "pulse")).toHaveLength(1);
 
     // The run ends: rung 3 may start again (after the quiet interval).
     h.student("SimulationEnded", { reason: "ByItself" });
@@ -669,6 +675,8 @@ describe("the other targets", () => {
       { type: "lookAt", target: setup },
       { type: "moveTo", target: setup },
       { type: "pointAt", target: setup },
+      // Plan 031 iteration 3, I3-T5 (named edit): rung 2's point at a control comes with its ring. Was one pulse (rung 3's); now rung 2's, then rung 3's.
+      { type: "pulse", anchor: "terrain-button" },
       { type: "pulse", anchor: "terrain-button" },
     ]);
     expect(h.student("TerrainPanelButtonClicked")).toMatchObject({ assistance: "cued" });

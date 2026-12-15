@@ -291,7 +291,8 @@ describe("the M2 story at the level of the record", () => {
     expect(rung()).toEqual([1, 2]);
     await w.clock.advance(LADDER_WAIT_MS[2]);
     expect(rung()).toEqual([1, 2, 3]);
-    expect(w.actions().slice(from).map((a) => a.type)).toEqual(["lookAt", "moveTo", "pointAt", "pulse"]);
+    // Plan 031 iteration 3, I3-T5 (named edit; was one "pulse"): rung 2's point at the Graph tab comes with its ring, then rung 3's pulse.
+    expect(w.actions().slice(from).map((a) => a.type)).toEqual(["lookAt", "moveTo", "pointAt", "pulse", "pulse"]);
     expect(w.of("student-event").some((e) => e.name === "ChartTabShown")).toBe(false);
 
     await w.clock.advance(LADDER_WAIT_MS[3]);
@@ -322,6 +323,8 @@ describe("the M2 story at the level of the record", () => {
       { type: "lookAt", target: TAB },
       { type: "moveTo", target: TAB },
       { type: "pointAt", target: TAB },
+      // Plan 031 iteration 3, I3-T5 (named edit; was one pulse): rung 2's ring, then rung 3's.
+      { type: "pulse", anchor: "right-panel-tab" },
       { type: "pulse", anchor: "right-panel-tab" },
       { type: "openGraph" },
       { type: "moveTo", target: TAB },

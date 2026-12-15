@@ -35,6 +35,9 @@ export type AnchorLookup =
       // bottom-right, bottom-left (plan 004 amendment 89). Optional: absent
       // when the style cannot be read.
       readonly radii?: readonly [number, number, number, number];
+      // Plan 031 iteration 3, I3-T5: true when the control is disabled (the element, or the one control it wraps, is
+      // `:disabled` or aria-disabled="true"). Optional: absent when not disabled or not known.
+      readonly disabled?: boolean;
     }
   | { readonly found: false; readonly testId: string };
 
