@@ -401,3 +401,24 @@ The orchestrator's reading (unit W, branch `ux031-content`):
   page the Lab page belongs to (a2p5 → flood a2p5's place in flood's order; a3p2 likewise); Next Page happens from
   there. "Back to the Activity" is the owner's wording. Work out how a student reaches the Lab page today (the
   companion tab on a flood page, or the Lab's own page) and make the control appear where it makes sense.
+
+## State after iteration 3 and unit W (2026-12-14, late)
+
+- Everything is merged into `ux031` (head `ba7f056e`): units N and T through iteration 3, unit F
+  (`docs/completion/031-F.md`), unit W (`docs/completion/031-W.md`). Those notes and their rows files
+  (`031-N-rows.json`, `031-T-rows.json`, `031-F-rows.json`, `031-W-rows.json`) are on `ux031`, not on `main`.
+- Checked on the merged `ux031` tree by the orchestrator: tsc clean ×5; vitest activity (`--testTimeout=30000`, the
+  machine being heavily loaded) 468 files, 6153 passed. One unit-T evidence test that pinned the old point-at-Start
+  rule was updated to unit F's rule (`a719113c`). Pins, `test:scripts` and pedagogy-check were the units', on their
+  branches. Browser: each unit's short smoke runs, plus one walk of `f031-first-flow-smoke` on the merged tree (queue
+  label `ux031f`, 1 passed; pictures committed in `docs/completion/031-F-shots/`).
+- Seen by the orchestrator in those pictures and not fixed: a posted claim made from a Disagree reads "I claim
+  <statement>" in the pill with no sign of the disagreement; flood's floodplain gloss stays over the map through the
+  triad and the rings; Hazbot points sideways from home at targets above him (no upward-point art).
+- Unit W's drafted wording (wildfire's question, deck, tour captions; control glosses for four families) is PROPOSED;
+  the question band and deck show on wildfire only with `drafts=1`; draft captions and glosses show nowhere yet.
+- Profile changes on `ux031`: wildfire gains `tour=1`, `question=1`, `context=1`; evo gains `storyboard=1`; the Lab
+  gains `question=1`, `back=1`; every family has `next=1`; the wildfire engine's row 1 needs `predict=1` (in no
+  profile). Record additions: unit N's pin / `removed` / question drawer item, and a run-title `note` field.
+- Still served from the `ux031` worktree on port 5480. `main` has none of plan 031's code. Nothing is pushed. The
+  existing browser specs expected to break are listed in each unit's note; none is fixed.
