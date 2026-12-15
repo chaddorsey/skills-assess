@@ -24,7 +24,10 @@ export const CAPS = {
 
 // An item id (evidence/saved.ts itemIdOf: `run:<session>:<seq>`, `moment:<session>:<seq>:<seq>`) and a mark key
 // (`storyboard:<curriculum>`): letters, digits, `:`, `.`, `_`, `-`; starting with a letter or digit; no `..`.
-const ITEM_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._-]{0,199}$/;
+// `#` is allowed: a saved run's extra pieces are kept under `<item>#peak` (features/run-cards.ts peakKey) and
+// `<item>#moment:<step>` / `<item>#moments` (storyboard/moments.ts). Without it the store refused them ("not an item
+// name") and the page told the tester "A change was refused" on saving a run (seen on the deployed site, 2026-12-15).
+const ITEM_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._#-]{0,199}$/;
 const MARK_SHAPE = /^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$/;
 const PAGE_SHAPE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/;
 export const isItemName = (s: string): boolean => ITEM_SHAPE.test(s) && !s.includes("..");
