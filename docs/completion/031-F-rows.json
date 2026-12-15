@@ -1,0 +1,267 @@
+{
+  "sections": [
+    {
+      "id": "F",
+      "title": "Plan 031 F: the first-time flow (save a run, a triad claim, the guided first attach and post, the celebration, the storyboard nudge)",
+      "what": "Built in plan 031 unit F (docs/completion/031-F.md, branch ux031-flow) on your 2026-12-14 direction (iteration 3): \"In the user's first time with the simulation, our goals are to get the user to save a run and make a claim ... prompt the user to save a run (flash it and have the robot point -- pointing upward if perched at home), then bring out the triad right after the run is saved if the user has not yet made a claim. Once the user has chosen a claim, we'd ideally like to prompt them through their first attaching and claim posting process ... Once the user has posted their first claim, the posted claim pill should pulse and the robot should do a significant celebration ... if the user has not yet opened the storyboard but has accumulated three or more runs in the drawer, the storyboard button should blink and the robot should point from home toward the pulsing storyboard button until the user opens it.\" Flood, Evolution Readiness and wildfire, by the intro switch (on in each profile; intro=0 turns all of it off). Everything is wordless; no new wording was written. NOTHING here is approved; each row is a choice the build made or could not make.",
+      "rows": [
+        {
+          "id": "F-intro-only-pin",
+          "text": "Picking a triad sign whose statement is an intro-only statement (flood's ST-FI-*, wildfire's ST-WI-*) does NOT pin a claim today, so there is no first claim to guide. Should those picks pin like any other?",
+          "context": "Found while testing unit F: the notebook pins a picked statement only if it is in its list of statement ids (evidence/claims.ts planPinStatement, STATEMENT_FROM_IDS: flood's, wildfire's and evo's ordinary statements). Flood a1p7's three intro triads (IF-5, IF-6, IF-7) each hold two intro-only statements, a2p1's IF-8 two, wildfire's IW-6 two; the triad's own target on a1p7 is usually ST-FI-001. So on flood and wildfire most picks pin nothing, the card is answered, and the attach guide never starts. That code is unit N's (notebook and cards); unit F did not change it. The tests and the browser smoke pick ST-F-009, a flood statement on IF-5, to show the guide.",
+          "recommend": "pin",
+          "choices": [
+            {
+              "id": "pin",
+              "label": "pin: an intro-only statement picked from a triad pins like any statement (a change in unit N's notebook code)"
+            },
+            {
+              "id": "leave",
+              "label": "leave: intro-only picks stay unpinned (the guide only follows picks of ordinary statements)"
+            }
+          ]
+        },
+        {
+          "id": "F-no-reader",
+          "text": "A first claim that no reader can judge (written in the student's own words, or a statement whose truth in the model is unknown) gets NO attach-and-post rings at all. OK?",
+          "context": "The guide starts only when a saved run supports the claim (Agree with a true statement) or contradicts it (Disagree with a false one), read by the family's existing readers. For an own-words claim nothing can say that, so the build chose the conservative path: no rings. The student can still attach and post on their own, and the celebration still comes on their first post.",
+          "recommend": "none",
+          "choices": [
+            {
+              "id": "none",
+              "label": "none: no rings for a claim with no reader (as built)"
+            },
+            {
+              "id": "any-run",
+              "label": "any-run: ring the sequence once the student has any saved run"
+            },
+            {
+              "id": "post-only",
+              "label": "post-only: no attach rings, but ring Post My Claim once a run is attached"
+            }
+          ]
+        },
+        {
+          "id": "F-wonder",
+          "text": "A first claim answered Wonder (an \"I wonder\" card): the guide starts with any saved run that settles the statement either way. OK?",
+          "context": "Your direction names Agree (a run that supports it) and Disagree (a run that contradicts it). Wonder takes no side, and attaching a run turns the card into \"I think\", so the build takes a run that shows the statement either way.",
+          "recommend": "either-way",
+          "choices": [
+            {
+              "id": "either-way",
+              "label": "either-way: any run that settles it (as built)"
+            },
+            {
+              "id": "no-guide",
+              "label": "no-guide: no rings for a Wonder claim"
+            }
+          ]
+        },
+        {
+          "id": "F-tab-ring",
+          "text": "After the student saves a run the notebook shows My Runs, so the first claim's card is out of sight. The guide then rings the notebook's tab strip (the whole strip: My Questions, My Claims, My Runs) until the student opens My Claims, and only then rings Attach saved runs. OK?",
+          "context": "Found in the browser smoke (run f031b): saving switched the notebook to My Runs and the guide had nothing to ring. The tab strip is an existing ring target (the tour's page:notebook); a ring on the My Claims tab alone would need a new anchor from unit N. Nothing switches the tab for the student. Not yet seen in a browser (both allowed runs were used before this fix; covered by a jsdom case).",
+          "recommend": "tabs",
+          "choices": [
+            {
+              "id": "tabs",
+              "label": "tabs: ring the tab strip until My Claims is opened (as built)"
+            },
+            {
+              "id": "claims-tab",
+              "label": "claims-tab: ring only the My Claims tab (unit N adds an anchor for it)"
+            },
+            {
+              "id": "switch",
+              "label": "switch: the notebook goes back to My Claims by itself when the guide starts"
+            }
+          ]
+        },
+        {
+          "id": "F-drawer",
+          "text": "\"Three or more runs in the drawer\" is counted as the runs the student has kept: saved runs (My Runs, on any page) together with runs added to the storyboard's drawer, each counted once. OK?",
+          "context": "Runs reach the storyboard's drawer only when the student presses \"Add to storyboard\" on one; saved runs accumulate as the student saves (which the flow prompts). Counting both, once each, fires the nudge under either reading of \"the drawer\".",
+          "recommend": "kept",
+          "choices": [
+            {
+              "id": "kept",
+              "label": "kept: saved runs and drawer runs together (as built)"
+            },
+            {
+              "id": "drawer",
+              "label": "drawer: only runs added to the storyboard's drawer"
+            },
+            {
+              "id": "saved",
+              "label": "saved: only saved runs"
+            }
+          ]
+        },
+        {
+          "id": "F-storyboard-mark",
+          "text": "\"Opened the storyboard\" is remembered in the browser's per-user marks (where the storyboard keeps its own copy), not in the student's record. OK?",
+          "context": "Opening the storyboard writes nothing to the record today; any edit made inside it does, and that also counts as opened. Putting the opening itself in the record would add a new record entry (the plan prefers none). With the marks, a student who opens and closes it on another computer may see the nudge once there.",
+          "recommend": "marks",
+          "choices": [
+            {
+              "id": "marks",
+              "label": "marks: browser marks, plus any storyboard edit in the record (as built)"
+            },
+            {
+              "id": "record",
+              "label": "record: add a record entry when the storyboard is opened"
+            }
+          ]
+        },
+        {
+          "id": "F-art-point-up",
+          "text": "Hazbot has no upward point. The save prompt uses his one point clip (he turns three-quarters toward Save this run and looks at it) and the ring on the button. Commission an upward-pointing clip for when he is perched at home?",
+          "context": "His clips (assets/hazbot/clips.json): idle, travel, point, look-hold, speak, indicate-region, react-positive, react-concern, celebrate, go-home. \"point\" is one fixed clip played where he stands (packages/stage character.ts pointAt). From home, above the notebook, it points sideways, not up.",
+          "recommend": "commission",
+          "choices": [
+            {
+              "id": "commission",
+              "label": "commission: a point-up clip for the art list"
+            },
+            {
+              "id": "leave",
+              "label": "leave: the sideways point and the ring are enough"
+            }
+          ]
+        },
+        {
+          "id": "F-art-celebrate",
+          "text": "The \"significant celebration\" on the first post is composed from his existing moves: his biggest, celebrate, then react-positive, then celebrate again, with the posted pill pulsing. Commission a bigger celebration clip?",
+          "context": "celebrate is the largest existing clip; there is no jump, spin or confetti. The pill ring pulses while he celebrates and both clear after 10 seconds.",
+          "recommend": "commission",
+          "choices": [
+            {
+              "id": "commission",
+              "label": "commission: a bigger celebration clip (or confetti) for the art list"
+            },
+            {
+              "id": "leave",
+              "label": "leave: the composed celebration (as built)"
+            }
+          ]
+        },
+        {
+          "id": "F-lab",
+          "text": "The Lab face gets none of the first-time flow (no save prompt, no triad, no guide, no celebration, no storyboard nudge). OK?",
+          "context": "The flow is part of the intro presenter, which the Lab does not have (its face has no intro triads). The Lab's pages come after flood's first pages in the same curriculum, so a student's first claim and first post normally happen on flood; the Lab's profile has no storyboard. Building it for the Lab would mean mounting the presenter there without triads.",
+          "recommend": "none",
+          "choices": [
+            {
+              "id": "none",
+              "label": "none on the Lab (as built)"
+            },
+            {
+              "id": "guide-and-celebrate",
+              "label": "guide-and-celebrate: the attach guide and the celebration on the Lab too"
+            }
+          ]
+        },
+        {
+          "id": "F-save-scope",
+          "text": "The save prompt comes on the intro pages only (flood a1p7 and a2p1, Evolution Readiness a1p3 and a1p4, wildfire a2p3), after the first run and again after the second if nothing is saved yet: at most twice a page. OK?",
+          "context": "It replaced plan 030's save nudge, which lived on those pages. Elsewhere the only save prompt is the guide's: when the first claim is waiting for a run that supports or contradicts it and such a run ends unsaved, Save this run is rung once for that run.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built: intro pages, at most twice a page"
+            },
+            {
+              "id": "once",
+              "label": "once: only after the first run"
+            },
+            {
+              "id": "every-page",
+              "label": "every-page: on every page until the student has saved a run"
+            }
+          ]
+        },
+        {
+          "id": "F-page-leave",
+          "text": "The attach guide follows the first claim only on the page where it was made; leaving that page ends it for good. OK?",
+          "context": "Your direction: abandon quietly if the page is left. A reload of the same page resumes where the student is (it is read from the record).",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built: that page only"
+            },
+            {
+              "id": "follow",
+              "label": "follow: resume on later pages while the first claim is unposted"
+            }
+          ]
+        },
+        {
+          "id": "F-next-wait",
+          "text": "The Next Page point waits while the save prompt is owed or showing, while the intro triad is owed, while the attach rings are going, and while Hazbot celebrates; it does NOT wait while the first claim is still waiting for a qualifying run. OK?",
+          "context": "A claim such as Agree with a false statement can never get a supporting run, so waiting for one would hold the Next Page point for ever.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built"
+            },
+            {
+              "id": "also-await",
+              "label": "also-await: wait while a qualifying run is awaited too"
+            }
+          ]
+        },
+        {
+          "id": "F-cards-during-guide",
+          "text": "Ordinary statement cards are NOT held while the attach rings are going (they still wait while the intro triad is owed, as before). OK?",
+          "context": "The rings are in the notebook and the cards in the dock. Holding cards for the whole guide could hold them for as long as the student takes.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built: cards may come during the guide"
+            },
+            {
+              "id": "hold",
+              "label": "hold: cards wait until the first claim is posted or discarded"
+            }
+          ]
+        },
+        {
+          "id": "F-storyboard-repeat",
+          "text": "The storyboard ring stays on until the student opens the storyboard; if another of Hazbot's points clears it, it is made again no sooner than one minute later. OK?",
+          "context": "\"Until the user opens it\". Hazbot points once from home and goes home after 10 seconds; the ring itself stays.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as-built: once a minute at most"
+            },
+            {
+              "id": "once",
+              "label": "once: never re-made after it is cleared"
+            }
+          ]
+        },
+        {
+          "id": "F-runs-point-retired",
+          "text": "Plan 030's runs nudge (Hazbot pointing at Start, or at a setting after a dry run, after runs 1 to 3 on the intro pages) is retired; the save prompt after the first run takes its place. OK?",
+          "context": "Your direction puts saving first. Unit T's point at Start after the tour and the first-run nudge are separate and unchanged here.",
+          "recommend": "retire",
+          "choices": [
+            {
+              "id": "retire",
+              "label": "retire (as built)"
+            },
+            {
+              "id": "keep-after-save",
+              "label": "keep-after-save: point at Start again after the first save"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
