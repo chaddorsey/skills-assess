@@ -26,8 +26,8 @@ function world(page: string, arc = true, cards = false) {
   const r = createRecord({ store: createMemoryStore([], "evolution-readiness"), now: () => t, sessionId: "er-arc", runLifecycle: erRunLifecycle });
   r.setRung(page);
   const carried: string[] = [];
-  const present = (row: string, _key: string, anchor: string, statement: string | null) => {
-    carried.push(`${row} ${anchor}${statement === null ? "" : ` ${statement}`}`);
+  const present = (row: string, _key: string, anchor: string) => {
+    carried.push(`${row} ${anchor}`);
     return true;
   };
   const schedule = (fn: () => void, ms: number) => {
@@ -48,7 +48,7 @@ function world(page: string, arc = true, cards = false) {
     dispatch: () => undefined,
     schedule,
     now: () => t,
-    ...(arc ? { arc: { situations: { pageOrder: ER_PAGE_ORDER, stages: ARC_STAGES_DEFAULT, testFromIds: STATEMENT_FROM_IDS, reader: erArcReading }, holds: new Set(["R-er-card", "R-er-revisit"]), holdMs: 10_000, present } } : {}),
+    ...(arc ? { arc: { situations: { pageOrder: ER_PAGE_ORDER, stages: ARC_STAGES_DEFAULT, reader: erArcReading }, present } } : {}),
   });
   const until = (to: number) => {
     for (;;) {
@@ -91,7 +91,7 @@ function world(page: string, arc = true, cards = false) {
     until(t + 1000);
     r.append(planTestClaim(r.entries(), { text: `My words about ${id}.`, from: id }, STATEMENT_FROM_IDS)!);
   };
-  const decisions = () => src.decisions().filter((d) => d.row === "R-adapt" || d.row === "R-author").map((d) => `${d.row} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
+  const decisions = () => src.decisions().filter((d) => d.row === "R-author").map((d) => `${d.row} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
   return { r, carried, run, reset, resume, answer, adapt, decisions, quiet: (ms = 60_000) => until(t + ms), entries: (): readonly EvidenceEntry[] => r.entries() };
 }
 
@@ -101,8 +101,11 @@ describe("plan 030 EA: the stages of evo's pages (the default boundaries on ER_P
   });
 });
 
-describe("plan 030 EA: R-adapt on evo (stage 2)", () => {
-  it("a2p7: answered ST-E-014 citing a run; a later run shows it again -> the point at 'Test this' on ST-E-014's card", () => {
+// Plan 031 unit M (M2, named edit; the owner, 2026-12-15: "Retire the nudge"): R-adapt is retired. Was: six cases pinning
+// R-adapt on a2p7 (the point at 'Test this' on ST-E-014's card; a card waiting for the point's hold; no point for a run
+// that does not show it, an adapted statement, a statement with no reader; nothing without the arc option).
+describe("plan 031 M2: R-adapt retired on evo (stage 2)", () => {
+  it("a2p7: answered ST-E-014 citing a run; a later run shows it again -> no point (the record that raised R-adapt before M2)", () => {
     const w = world("a2p7");
     w.run({ "5": 1 }, SCRIPTED);
     w.quiet();
@@ -110,52 +113,8 @@ describe("plan 030 EA: R-adapt on evo (stage 2)", () => {
     w.reset();
     w.run({ "5": 1 }, SCRIPTED);
     w.quiet();
-    expect(w.carried).toContain("R-adapt page:test-this ST-E-014");
-    expect(w.decisions()).toContain("R-adapt delivered");
-  });
-  it("an ordinary card raised at a later close of the same run waits until the point is made and held", () => {
-    const w = world("a2p7", true, true);
-    w.run({ "5": 1 }, SCRIPTED);
-    w.quiet();
-    w.answer("ST-E-014", "agree");
-    w.reset();
-    const before = w.carried.length;
-    w.run({ "5": 1 }, SCRIPTED);
-    w.resume(SCRIPTED);
-    w.quiet(5_000);
-    const now = w.carried.slice(before);
-    w.quiet();
-    const all = w.carried.slice(before);
-    expect(all[0]).toBe("R-adapt page:test-this ST-E-014");
-    // No card within the point's hold.
-    expect(now.filter((c) => c.startsWith("card "))).toEqual([]);
-  });
-
-  it("a later run that does not show it: no point", () => {
-    const w = world("a2p7");
-    w.run({ "5": 1 }, SCRIPTED);
-    w.quiet();
-    w.answer("ST-E-014", "agree");
-    w.reset();
-    w.run({ "5": 1 }, { "5": 4 });
-    w.quiet();
-    expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
-  });
-  it("a statement already adapted: no point", () => {
-    const w = world("a2p7");
-    w.answer("ST-E-014", "disagree");
-    w.adapt("ST-E-014");
-    w.run({ "5": 1 }, SCRIPTED);
-    w.quiet();
-    expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
-  });
-  // Plan 030 ER2 (named edit; was ST-E-013, which has a reader on a2p7 now, facts/inspect.ts): ST-E-011 has none.
-  it("a2p7: a statement with no reader there (ST-E-011) never gets the point", () => {
-    const w = world("a2p7");
-    w.answer("ST-E-011", "agree");
-    w.run({ "5": 1 }, SCRIPTED);
-    w.quiet();
-    expect(w.carried.filter((c) => c.startsWith("R-adapt"))).toEqual([]);
+    expect(w.carried).toEqual([]);
+    expect(w.decisions()).toEqual([]);
   });
   it("without the arc option nothing is raised (intro off)", () => {
     const w = world("a2p7", false);
@@ -226,36 +185,9 @@ describe("plan 030 ER2: the new readers on the arc", () => {
   const c = (place: number, kind: string, total: number, flowers: number, healthy: number) => ({ place, kind, total, flowers, mature: total, healthy });
   const MOVED = [c(7, "4", 1, 1, 1), c(7, "5", 1, 0, 0), c(6, "5", 3, 3, 3), c(6, "6", 1, 0, 0)];
   const look = (x: number, y: number, age: number): [string, Record<string, unknown>] => ["AgentInspected", { species: "varied plants", properties: { gen: 2, size: 4, "root size": 5, age, health: 1 }, at: { x, y } }];
-  it("a2p7: ST-E-019 answered, a later run shows it again (size 4 flowers at light 7, where size 5 wilts) -> the point at 'Test this' of its card", () => {
-    const w = world("a2p7");
-    w.run({ "5": 1 }, SCRIPTED, [], MOVED);
-    w.quiet();
-    w.answer("ST-E-019", "agree");
-    w.reset();
-    w.run({ "5": 1 }, SCRIPTED, [], MOVED);
-    w.quiet();
-    expect(w.carried).toContain("R-adapt page:test-this ST-E-019");
-  });
-  it("a2p7: ST-E-019 answered, the later run's size 4 stays in the parent's box -> no point", () => {
-    const w = world("a2p7");
-    w.run({ "5": 1 }, SCRIPTED, [], MOVED);
-    w.quiet();
-    w.answer("ST-E-019", "agree");
-    w.reset();
-    w.run({ "5": 1 }, SCRIPTED, [], [c(6, "5", 5, 5, 5), c(6, "4", 1, 0, 0), c(6, "6", 1, 0, 0)]);
-    w.quiet();
-    expect(w.carried.filter((x) => x.startsWith("R-adapt"))).toEqual([]);
-  });
-  it("a2p7: ST-E-017 answered, a later run inspects one plant twice, older, same leaf size -> the point at 'Test this' of its card", () => {
-    const w = world("a2p7");
-    w.run({ "5": 1 }, SCRIPTED, [look(200, 230, 45), look(200, 230, 50)]);
-    w.quiet();
-    w.answer("ST-E-017", "agree");
-    w.reset();
-    w.run({ "5": 1 }, SCRIPTED, [look(200, 230, 45), look(200, 230, 52)]);
-    w.quiet();
-    expect(w.carried).toContain("R-adapt page:test-this ST-E-017");
-  });
+  // Plan 031 M2 (named edit): three R-adapt cases removed (ST-E-019 shown again on a2p7 -> the point; size 4 staying in
+  // the parent's box -> no point; ST-E-017 inspected twice -> the point). The readers themselves are pinned in
+  // sims/evolution-readiness/facts (er2-readers.test.ts, young.test.ts); R-author's use of them stays below.
   it("a3p2: ST-E-019 held (was 'cannot tell', which stopped the point): a run that does not show it -> the point at the words box", () => {
     const w = world("a3p2");
     w.answer("ST-E-019", "agree");

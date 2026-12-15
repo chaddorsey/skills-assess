@@ -45,7 +45,7 @@
 // version adds "sibling": a sibling holding a sign with the heading's words, whose pick opens this same body (the form
 // and the record are unchanged; the posing would then carry `presenter: "sibling"` and the sign's `shownSeq`, as
 // features/statement-family.ts poses). Not built.
-import { FLOOD_PROVE_WORDS, FLOOD_STATEMENTS, type EvidenceEntry, type EvidenceRef, type ScaffoldWordRow, type StatementPosedEntry } from "@hazbot/contracts";
+import { FLOOD_PROVE_WORDS, FLOOD_STATEMENTS, type EvidenceEntry, type EvidenceRef, type ScaffoldWordRow, type SimRunLifecycle, type StatementPosedEntry } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import type { EvidenceRecord } from "../evidence/record";
 import { shelf } from "../evidence/saved";
@@ -119,8 +119,10 @@ export function proveProblem(entries: readonly EvidenceEntry[], id: unknown, pag
 
 // The saved runs the student may attach now: on the shelf, a run (not a moment), completed (the statement validator's
 // own item rule, evidence/statement.ts statementItemProblem), newest first as the attach picker lists them.
-export function provePickable(entries: readonly EvidenceEntry[]): string[] {
-  const lifecycles = (frame: string | null) => (frame === null ? floodRunLifecycle : runLifecycleOf({ key: frame }));
+// Plan 031 unit M (M1): `lifecycle`, the page's own simulation's run lifecycle ("Change my mind" on wildfire and Evolution
+// Readiness passes theirs); default flood's, exactly as before.
+export function provePickable(entries: readonly EvidenceEntry[], lifecycle: SimRunLifecycle = floodRunLifecycle): string[] {
+  const lifecycles = (frame: string | null) => (frame === null ? lifecycle : runLifecycleOf({ key: frame }));
   return [...shelf(entries)]
     .reverse()
     .filter((s) => s.itemKind === "run" && statementItemProblem({ evidence: [{ kind: "item", item: s.item }] }, entries, lifecycles) === null)
@@ -143,9 +145,10 @@ export function restorableProve(entries: readonly EvidenceEntry[], page: string)
 // the statement card cites flood's completed runs, so the reporting layer reads the answer as a disagree citing a run:
 // packages/reporting/src/statements.ts counts run references only); a companion's saved run (the Lab's, on a page that
 // hosts it) as the saved item (`{kind: "item", item}`, as the card's companion choices cite it). In the order attached.
-export function proveRefs(entries: readonly EvidenceEntry[], items: readonly string[]): EvidenceRef[] {
+// Plan 031 unit M (M1): `lifecycle` as provePickable's (default flood's, as before).
+export function proveRefs(entries: readonly EvidenceEntry[], items: readonly string[], lifecycle: SimRunLifecycle = floodRunLifecycle): EvidenceRef[] {
   const saved = shelf(entries);
-  const runs = deriveRunCores(entries, floodRunLifecycle);
+  const runs = deriveRunCores(entries, lifecycle);
   return items.map((item): EvidenceRef => {
     const s = saved.find((x) => x.item === item);
     const n = s !== undefined && (s.frame ?? null) === null ? runs.find((r) => r.core.startedSeq === s.startedSeq)?.core.run : undefined;

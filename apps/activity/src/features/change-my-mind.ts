@@ -49,6 +49,17 @@
 // WORDS: the panel's and the moves' rows W-CM-* are drafts (CM-Q1), shown only with drafts=1 and marked; while any may
 // not be shown the session is refused (`window.__hazbot.cmmRefused`) and no counterclaim is presented. Reused approved
 // words come from their own tables (prove.ts PROVE_REUSED_WORDS, W-PW-evidence-heading).
+// (Since plan 024 AP4 every W-CM row is APPROVED, contracts scaffold-wording-change-my-mind.ts.)
+//
+// PLAN 031 UNIT M (M1; the owner, 2026-12-15, verbatim: "1) Yes -- build for wildfire and evo, but not for Lab";
+// docs/completion/031-M.md): the session reads its FAMILY (`CmmFamily`, `cmmFamilyOf`) instead of flood's tables: the
+// approved statement table and sign wordings, the counterable claims of a page and their counterparts, the posing rules,
+// the run lifecycle, how a cited run is read, and the rule responder over those counterparts. Flood's family is flood's
+// own functions, exactly as before (FLOOD_STATEMENTS, floodCounterable, proveProblem, cmmRunReadings, CMM_RULE_RESPONDER).
+// Wildfire's and Evolution Readiness's family is engine/external/counterclaims.ts over the curriculum's members and the
+// simulation's counterclaim port (sims/counterclaim-ports.ts: its arc reader). The Lab has no port and is refused. Every
+// word shown is a row already approved: the counterclaim is an approved statement in its approved sign words, and the
+// panel's and moves' words are the approved W-CM rows and PROVE_REUSED_WORDS. Was (plan 024 CM-D11): flood only.
 import {
   CHANGE_MY_MIND_WORDS,
   CMM_TEXT_MAX_CHARS,
@@ -56,6 +67,9 @@ import {
   FLOOD_STATEMENTS,
   SIBLINGS,
   type ActionRequest,
+  type ClaimMap,
+  type SimRunLifecycle,
+  type TriadRow,
   type CmmMove,
   type CmmTurnEntry,
   type EvidenceDraft,
@@ -68,7 +82,10 @@ import {
 import type { FeatureContext } from "../main";
 import type { EvidenceRecord } from "../evidence/record";
 import { shelf } from "../evidence/saved";
+import { deriveRunCores } from "../evidence/runs";
 import { PROVE_KEY_PREFIX, isProvePosing } from "../evidence/prove";
+import { curriculumFor, resolveSim } from "../curricula/index";
+import { counterclaimPortOf, type CounterclaimPort } from "../sims/counterclaim-ports";
 import { itemTitle, type TitleContext } from "./attach-control";
 import { cmmOn } from "./cmm-switch";
 import {
@@ -76,23 +93,138 @@ import {
   CMM_RULE_RESPONDER,
   cmmMoveProblem,
   cmmReplyParts,
+  cmmRuleResponderFor,
   cmmRunReadings,
   cmmRunShows,
+  counterclaimsOf,
   floodCounterable,
+  floodCounterpart,
   floodPosingIntent,
   FLOOD_POSING_RUNG,
   type CmmResponder,
+  type CmmRunReading,
   type CmmSnapshot,
   type FloodProvePresenter,
 } from "./engine";
-import { floodStatementsOn } from "./flood-statement";
+import { floodPoseProblem, floodStatementsOn } from "./flood-statement";
 import { PROVE_REUSED_WORDS, proveProblem, provePickable, proveRefs, proveSaveDrafts, proveWording } from "./prove";
+import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { shownAs } from "./scaffold-words";
 import { MAX_CITED_RUNS, posingDraft, rationaleDraft } from "./statement";
 import { signWordsFor } from "./statement-family";
 import { statementCurriculum } from "./statement-mount";
 
 export { CMM_PARAM, cmmOn, counterclaimFrame } from "./cmm-switch";
+
+// ---- Plan 031 unit M (M1): the family a session reads ----------------------------------------------------------------
+
+type FactsPage = (runPage: string) => { readonly entries: readonly EvidenceEntry[]; readonly page: string };
+
+export interface CmmFamily {
+  // "flood" (flood's own tables and seen-enough moments) or "port" (a counterclaim port: wildfire, Evolution Readiness).
+  readonly kind: "flood" | "port";
+  readonly table: readonly { readonly id: string; readonly words: string; readonly pages: readonly string[] }[];
+  readonly signWordings: Readonly<Record<string, string>>;
+  counterable(page: string): string[];
+  counterparts(id: string): readonly string[];
+  // Why counterclaim `id` may not be posed on `page` now (not a counterclaim of the page; the page's posing rules: a run
+  // in progress, no run completed yet), or null.
+  poseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string): string | null;
+  posingIntent(id: string): "rival" | "compare" | null;
+  readonly lifecycle: SimRunLifecycle;
+  // Each cited run read (the responder's snapshot): its run, page, set-up and the statements it bears on (`moments`).
+  readings(entries: readonly EvidenceEntry[], refs: readonly EvidenceRef[], factsPage?: FactsPage): CmmRunReading[];
+  readonly responder: CmmResponder;
+  // Whether the page needs statements=1 (the posing rules are the statement card's): flood's and Evolution Readiness's
+  // card; not wildfire's, whose card is the engine's.
+  readonly needsStatementsSwitch: boolean;
+}
+
+const floodCounterparts = (id: string): readonly string[] => {
+  const cp = floodCounterpart(id);
+  return cp === null ? [] : [cp];
+};
+
+// Flood's family: flood's own functions, exactly as the session read them before plan 031 M.
+export const FLOOD_CMM_FAMILY: CmmFamily = {
+  kind: "flood",
+  table: FLOOD_STATEMENTS,
+  signWordings: FLOOD_SIGN_WORDINGS,
+  counterable: (page) => floodCounterable(page),
+  counterparts: floodCounterparts,
+  poseProblem: (entries, id, page) => proveProblem(entries, id, page),
+  posingIntent: (id) => floodPosingIntent(id),
+  lifecycle: floodRunLifecycle,
+  readings: (entries, refs, factsPage) => cmmRunReadings(entries, refs, factsPage),
+  responder: CMM_RULE_RESPONDER,
+  needsStatementsSwitch: true,
+};
+
+// A family read through a counterclaim port (wildfire, Evolution Readiness): the curriculum's members, the port's reader.
+export function portCmmFamily(
+  m: {
+    readonly table: readonly { readonly id: string; readonly words: string; readonly pages: readonly string[] }[];
+    readonly signWordings?: Readonly<Record<string, string>>;
+    readonly map: Pick<ClaimMap, "claims">;
+    readonly triads?: readonly TriadRow[];
+  },
+  port: CounterclaimPort,
+  lifecycle: SimRunLifecycle,
+  needsStatementsSwitch: boolean,
+): CmmFamily {
+  const cc = counterclaimsOf({ table: m.table, map: m.map, ...(m.triads !== undefined ? { triads: m.triads } : {}), reads: (id, page) => port.reads(id, page) });
+  const runOpen = (entries: readonly EvidenceEntry[]): boolean => {
+    const t = lifecycle.create();
+    for (const e of entries) {
+      if (e.kind === "session") t.observeSession?.(e.seq);
+      else if (e.kind === "student-event" && (e as { frame?: unknown }).frame === undefined) t.observe(e.name, e.data, e.seq);
+    }
+    return t.openSeq !== null;
+  };
+  return {
+    kind: "port",
+    table: m.table,
+    signWordings: m.signWordings ?? {},
+    counterable: (page) => cc.counterable(page),
+    counterparts: (id) => cc.counterparts(id),
+    poseProblem: (entries, id, page) => {
+      if (typeof id !== "string" || !cc.counterable(page).includes(id)) return `${String(id)} is not a counterclaim of this page (${page})`;
+      return floodPoseProblem(entries, id, page, { beforeFirstRun: false }, { table: m.table, runOpen, runLifecycle: lifecycle });
+    },
+    // Every counterclaim is false in the model (engine/external/counterclaims.ts), so it is posed as a rival.
+    posingIntent: (id) => (m.table.some((s) => s.id === id) ? "rival" : null),
+    lifecycle,
+    readings: (entries, refs) => {
+      const runs = deriveRunCores(entries, lifecycle);
+      return refs.map((ref): CmmRunReading => {
+        const found = ref.kind === "run" ? runs.find((r) => r.core.run === ref.run) : undefined;
+        if (found === undefined) return { ref, run: null, startedSeq: null, page: null, setup: null, moments: [] };
+        const page = found.core.rung;
+        const moments = page === null ? [] : [...port.reader(entries, page, found.core.startedSeq).shown].sort();
+        return { ref, run: found.core.run, startedSeq: found.core.startedSeq, page, setup: found.start.kind === "student-event" ? found.start.data : null, moments };
+      });
+    },
+    responder: cmmRuleResponderFor((id) => cc.counterparts(id)),
+    needsStatementsSwitch,
+  };
+}
+
+// The page's family, or why there is none. Flood: its statements table is flood's. Otherwise the simulation's counterclaim
+// port (sims/counterclaim-ports.ts) with the curriculum's statements and claims map and the simulation's run lifecycle.
+export function cmmFamilyOf(sim: FeatureContext["sim"]): CmmFamily | { readonly refused: string } {
+  if (statementCurriculum(sim)?.statements?.table === FLOOD_STATEMENTS) return FLOOD_CMM_FAMILY;
+  const adapter = resolveSim(sim);
+  const port = counterclaimPortOf(adapter);
+  if (port === null) return { refused: `cmm=1 is refused: the simulation "${adapter?.key ?? "(none)"}" has no counterclaim port (sims/counterclaim-ports.ts: flood reads its own; wildfire and Evolution Readiness have one; the Lab has none, by the owner's word)` };
+  const c = curriculumFor(sim);
+  const statements = c?.statements;
+  const map = c?.claims?.map as Pick<ClaimMap, "claims"> | undefined;
+  if (statements === undefined || map === undefined) return { refused: "cmm=1 is refused: the curriculum has no statements or claims map" };
+  if (adapter?.runLifecycle === undefined) return { refused: "cmm=1 is refused: this simulation has no run lifecycle" };
+  // The engine's card (wildfire: the curriculum names the engine that poses its statements) needs no statements=1.
+  const engineCard = c?.claims?.engine !== undefined;
+  return portCmmFamily({ table: statements.table as CmmFamily["table"], ...(statements.signWordings !== undefined ? { signWordings: statements.signWordings } : {}), map, ...(c?.triads !== undefined ? { triads: c.triads as readonly TriadRow[] } : {}) }, port, adapter.runLifecycle, !engineCard);
+}
 
 // ---- Pure ---------------------------------------------------------------------------------------------------------------
 
@@ -147,10 +279,11 @@ export function cmmSiblingFor(entries: readonly EvidenceEntry[], family: readonl
   return order.find((s) => s !== last) ?? order[0]!;
 }
 
-// The sign's words for a counterclaim: its approved sign words (flood's sign wordings, else the statement's words).
-export function cmmSignWords(claim: string): string | null {
-  const row = FLOOD_STATEMENTS.find((s) => s.id === claim);
-  return row ? signWordsFor(row, FLOOD_SIGN_WORDINGS) : null;
+// The sign's words for a counterclaim: its approved sign words (the family's sign wordings, else the statement's words).
+// Plan 031 M1: `family` (default flood's, as before).
+export function cmmSignWords(claim: string, family: Pick<CmmFamily, "table" | "signWordings"> = FLOOD_CMM_FAMILY): string | null {
+  const row = family.table.find((s) => s.id === claim);
+  return row ? signWordsFor(row, family.signWordings) : null;
 }
 
 // Whether a session for `claim` was already posed on the current visit (since the last `rung` entry).
@@ -203,7 +336,8 @@ export function cmmTurnsOf(entries: readonly EvidenceEntry[], posedSeq: number):
 }
 
 // The responder's snapshot of a session, from the record.
-export function cmmSnapshot(entries: readonly EvidenceEntry[], posing: Pick<StatementPosedEntry, "seq" | "statementId">, page: string, factsPage?: Parameters<typeof cmmRunReadings>[2]): CmmSnapshot {
+// Plan 031 M1: `family` (default flood's, as before) reads the cited runs.
+export function cmmSnapshot(entries: readonly EvidenceEntry[], posing: Pick<StatementPosedEntry, "seq" | "statementId">, page: string, factsPage?: Parameters<typeof cmmRunReadings>[2], family: Pick<CmmFamily, "readings"> = FLOOD_CMM_FAMILY): CmmSnapshot {
   return {
     claim: posing.statementId,
     page,
@@ -212,7 +346,7 @@ export function cmmSnapshot(entries: readonly EvidenceEntry[], posing: Pick<Stat
       move: t.move,
       // CM2: a sibling turn's own words (`said`), when its responder wrote them.
       text: t.who === "student" ? t.text : (t.said ?? null),
-      runs: t.who === "student" ? cmmRunReadings(entries, t.cited, factsPage) : [],
+      runs: t.who === "student" ? family.readings(entries, t.cited, factsPage) : [],
     })),
   };
 }
@@ -291,8 +425,10 @@ export interface CmmOptions {
   readonly dispatch: Dispatch;
   // Plan 021, unit OX4's open view (as the PW1 card reads it): the rules' entries and page on the open page.
   readonly view?: { entries(raw: readonly EvidenceEntry[]): readonly EvidenceEntry[]; page(raw: readonly EvidenceEntry[]): string } | null;
-  // The responder (default the rule responder). Tests pass a recorded stand-in.
+  // The responder (default the family's rule responder). Tests pass a recorded stand-in.
   readonly responder?: CmmResponder;
+  // Plan 031 M1: the family (default: the page's, cmmFamilyOf). Tests may pass one.
+  readonly cmmFamily?: CmmFamily;
   readonly root?: HTMLElement;
   readonly rows?: readonly ScaffoldWordRow[];
 }
@@ -345,8 +481,10 @@ function titlesOf(sim: FeatureContext["sim"]): TitleContext {
 }
 
 // Called from main.ts in place of mountProve when cmm=1 is on; null, and nothing created, without it. Refused with a
-// stated reason (`window.__hazbot.cmmRefused`) on a page whose statements are not flood's, without statements=1, without
-// a family, or while a W-CM row may not be shown (no drafts=1).
+// stated reason (`window.__hazbot.cmmRefused`) on a page with no family to read (plan 031 M1: flood, wildfire and
+// Evolution Readiness have one; the Lab has none; was: any page whose statements are not flood's), without statements=1
+// where the family's posing rules are the statement card's, without a family of siblings, or while a W-CM row may not be
+// shown (no drafts=1).
 export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, record: EvidenceRecord, page: string, search: string, o: CmmOptions): ChangeMyMind | null {
   if (!cmmOn(search)) return null;
   const refuse = (reason: string): null => {
@@ -354,8 +492,9 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     console.warn(reason);
     return null;
   };
-  if (statementCurriculum(ctx.sim)?.statements?.table !== FLOOD_STATEMENTS) return refuse("cmm=1 is refused: a Change my mind session reads flood's statements and claims map for now (plan 024 CM-D11), and this simulation's statements are not those");
-  if (!floodStatementsOn(search)) return refuse("cmm=1 is refused: it needs statements=1 as well (the session's posing rules are the statement card's)");
+  const fam = o.cmmFamily ?? cmmFamilyOf(ctx.sim);
+  if ("refused" in fam) return refuse(fam.refused);
+  if (fam.needsStatementsSwitch && !floodStatementsOn(search)) return refuse("cmm=1 is refused: it needs statements=1 as well (the session's posing rules are the statement card's)");
   if (!o.family || o.family.ids.length === 0) return refuse("cmm=1 is refused: it needs a family on the page (family=)");
   const got = cmmWords(search, o.rows);
   if ("refused" in got) return refuse(got.refused);
@@ -382,7 +521,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
   const rulesEntries = (): readonly EvidenceEntry[] => (view === null ? record.entries() : view.entries(record.entries()));
   const rulesPage = (): string => (view === null ? page : view.page(record.entries()));
   // The seen-enough facts of a run: on the host page with the open view, the view's entries and page.
-  const factsPage = (runPage: string): { entries: readonly EvidenceEntry[]; page: string } =>
+  const factsPage: FactsPage = (runPage: string): { entries: readonly EvidenceEntry[]; page: string } =>
     view !== null && runPage === page ? { entries: rulesEntries(), page: rulesPage() } : { entries: record.entries(), page: runPage };
 
   interface Session {
@@ -414,8 +553,8 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
   } | null = null;
 
   const api: ChangeMyMind = {
-    responder: o.responder ?? CMM_RULE_RESPONDER,
-    poseable: (p, claim) => p === rulesPage() && floodCounterable(p).includes(claim),
+    responder: o.responder ?? fam.responder,
+    poseable: (p, claim) => p === rulesPage() && fam.counterable(p).includes(claim),
     present: (claim, decisionKey) => put(claim, decisionKey) !== null,
     whyNot: (id) => whyNot(id),
     pose: (id) => (typeof id === "string" ? (put(id, `${PROVE_KEY_PREFIX}debug:${id}`)?.seq ?? null) : null),
@@ -427,11 +566,11 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
   const whyNot = (id: unknown): string | null => {
     if (session !== null) return "a Change my mind session is already up on this page";
     if (!familyReady) return "the family is not on the page yet";
-    const problem = proveProblem(rulesEntries(), id, rulesPage());
+    const problem = fam.poseProblem(rulesEntries(), id, rulesPage());
     if (problem !== null) return problem;
     if (cmmHeldThisVisit(rulesEntries(), id as string)) return `a Change my mind session for ${String(id)} was already held on this visit`;
     if (cmmSiblingFor(record.entries(), family.ids) === null) return "no sibling to hold the table";
-    if (cmmSignWords(id as string) === null) return `${String(id)} has no approved sign words`;
+    if (cmmSignWords(id as string, fam) === null) return `${String(id)} has no approved sign words`;
     return null;
   };
 
@@ -454,7 +593,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
         const entries = record.entries();
         // Each cited run named as the shelf names it (the saved item found back from its reference).
         const items = shelf(entries).map((x) => x.item);
-        const byRef = new Map(proveRefs(entries, items).map((r, i) => [JSON.stringify(r), items[i]!]));
+        const byRef = new Map(proveRefs(entries, items, fam.lifecycle).map((r, i) => [JSON.stringify(r), items[i]!]));
         for (const r of t.cited) {
           const item = byRef.get(JSON.stringify(r));
           ul.append(el("li", {}, item !== undefined ? itemTitle(entries, item, titles) : r.kind === "run" ? String(r.run) : ""));
@@ -474,7 +613,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
   const refresh = (): void => {
     if (!parts || !session) return;
     const entries = record.entries();
-    const pickable = provePickable(entries);
+    const pickable = provePickable(entries, fam.lifecycle);
     attached = attached.filter((x) => pickable.includes(x));
     for (const x of [...picks]) if (!pickable.includes(x) || attached.includes(x)) picks.delete(x);
     parts.list.replaceChildren(
@@ -590,7 +729,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     });
     pickerAttach.addEventListener("click", () => {
       const room = MAX_CITED_RUNS - attached.length;
-      const chosen = provePickable(record.entries()).filter((x) => picks.has(x)).slice(0, room);
+      const chosen = provePickable(record.entries(), fam.lifecycle).filter((x) => picks.has(x)).slice(0, room);
       attached = [...attached, ...chosen];
       closePicker();
       refresh();
@@ -618,7 +757,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     const s = session;
     if (!s) return false;
     for (let i = 0; i < CMM_MAX_REPLY_MOVES; i++) {
-      const snap = cmmSnapshot(record.entries(), s.posing, rulesPage(), factsPage);
+      const snap = cmmSnapshot(record.entries(), s.posing, rulesPage(), factsPage, fam);
       let reply: unknown;
       try {
         reply = api.responder.respond(snap);
@@ -651,7 +790,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
   const sendTurn = (): void => {
     const s = session;
     if (!s || s.phase !== "open" || !parts) return;
-    const d = cmmStudentTurnDraft(s.posing, parts.reason.value, proveRefs(record.entries(), attached));
+    const d = cmmStudentTurnDraft(s.posing, parts.reason.value, proveRefs(record.entries(), attached, fam.lifecycle));
     if (d === null) return;
     record.append(d);
     parts.reason.value = "";
@@ -698,10 +837,10 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
 
   const put = (claim: string, decisionKey: string): StatementPosedEntry | null => {
     if (whyNot(claim) !== null) return null;
-    const row = FLOOD_STATEMENTS.find((x) => x.id === claim)!;
+    const row = fam.table.find((x) => x.id === claim)!;
     const sibling = cmmSiblingFor(record.entries(), family.ids)!;
-    const signWords = cmmSignWords(claim)!;
-    const intent = floodPosingIntent(claim)!;
+    const signWords = cmmSignWords(claim, fam)!;
+    const intent = fam.posingIntent(claim)!;
     const support = record.append({ kind: "support", intent, target: claim as never, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "activity", decisionKey });
     const p = record.append(posingDraft(row, support.seq)) as StatementPosedEntry;
     const s: Session = { posing: p, sibling, phase: "setting-up", restored: false };
@@ -723,7 +862,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
   // responder is not asked until the student's next turn.
   const open = cmmRestorable(rulesEntries(), rulesPage());
   if (open !== null) {
-    const signWords = cmmSignWords(open.posing.statementId);
+    const signWords = cmmSignWords(open.posing.statementId, fam);
     if (signWords !== null) {
       const s: Session = { posing: open.posing, sibling: open.sibling, phase: "setting-up", restored: true };
       session = s;
@@ -751,14 +890,16 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     whyNot: (id: unknown) => api.whyNot(id),
     status: () => JSON.parse(JSON.stringify(api.status())) as CmmStatus | null,
     turns: () => JSON.parse(JSON.stringify(api.turns())) as CmmTurnEntry[],
-    counterable: () => floodCounterable(rulesPage()),
+    counterable: () => fam.counterable(rulesPage()),
+    // Plan 031 M1: which family the session reads ("flood" or "port").
+    family: fam.kind,
     // The readings of the saved runs the panel offers now, each with its item and, during a session, whether it shows
     // evidence against the session's claim (the rule responder's reading).
     readings: () => {
       const entries = record.entries();
-      const items = provePickable(entries);
+      const items = provePickable(entries, fam.lifecycle);
       const claim = session?.posing.statementId ?? null;
-      return JSON.parse(JSON.stringify(cmmRunReadings(entries, proveRefs(entries, items), factsPage).map((x, i) => ({ item: items[i], ...x, shows: claim === null ? null : cmmRunShows(claim, x) })))) as unknown;
+      return JSON.parse(JSON.stringify(fam.readings(entries, proveRefs(entries, items, fam.lifecycle), factsPage).map((x, i) => ({ item: items[i], ...x, shows: claim === null ? null : cmmRunShows(claim, x, fam.counterparts) })))) as unknown;
     },
     get responder() {
       return api.responder;

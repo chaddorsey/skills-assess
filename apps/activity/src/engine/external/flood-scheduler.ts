@@ -281,8 +281,8 @@ export type FloodSuppression =
   | "did it unaided first (a question set)"
   // Plan 030, unit U7: the intro save point, when the student saves a run of the page first.
   | "did it unaided first (a save)"
-  // Plan 030 Part C: R-adapt, when the student adapts the statement first; R-author, when the student writes on the page first.
-  | "did it unaided first (adapted)"
+  // Plan 030 Part C: R-author, when the student writes on the page first. (Plan 031 M2: R-adapt's "did it unaided first
+  // (adapted)" removed with the row.)
   | "did it unaided first (wrote)";
 
 export interface FloodDecision {
@@ -386,12 +386,7 @@ export interface FloodSchedulerOptions {
   // (R-intro-runs, R-intro-save, R-intro-triad) count against, and are held back by, the visit's cap of moves. True is
   // the rule before BR4.
   readonly introUsesVisitCap?: boolean;
-  // Plan 030 LB2 (the owner's round-8 LB-budget = exempt, "the adapt point does not count against the Lab's visit budget
-  // and is not held back by it"; docs/completion/030-LB2.md): true makes R-adapt no move of the budget: not counted in
-  // the moves (per visit or per run) or the visit's cap, and never suppressed by them. Its other rules stay (never
-  // during a run, dropped by an adaptation). Set by the rows source only from a port that asks for it (the Lab:
-  // sims/intro-ports.ts `arcAdaptOverBudget`). Absent or false: exactly as before (C-point: within the budget).
-  readonly arcAdaptOverBudget?: boolean;
+  // (Plan 030 LB2's `arcAdaptOverBudget`, R-adapt outside the budget for the Lab, is removed with R-adapt: plan 031 M2.)
   // Plan 030 EP (the owner's round-4 R4-card-over-signs = wait, "Yes: the ordinary card waits until the signs are
   // cleared"): whether a pending candidate WAITS now (it is not due while this says so, and is due again, at its own
   // time, once it stops). Set by createFloodScaffold and the rows source only with intro=1: an ordinary statement card
@@ -411,12 +406,12 @@ const isResource = (c: FloodCandidate): boolean => c.row === "R-resource";
 const isProve = (c: FloodCandidate): boolean => c.row === "R-prove";
 // Plan 030, unit U7.
 const isIntroTriad = (c: FloodCandidate): boolean => c.row === "R-intro-triad";
-// Plan 030 Part C (flood-situations.ts FLOOD_ADAPT_ROW, FLOOD_AUTHOR_ROW; raised only with the arc option, intro=1): the
-// arc's two wordless points. Moves of the run's budget and the visit's cap like any point, but, unlike the other points,
-// NEVER delivered while a run is open (not even paused past the peak: the brief's "never during a run"), due no earlier
-// than the run's close, as a counterclaim is; R-adapt dropped by an adaptation of its statement, R-author by a think-box
-// entry on its page (the student did it unaided first).
-const isArcPoint = (c: FloodCandidate): boolean => c.row === "R-adapt" || c.row === "R-author";
+// Plan 030 Part C (flood-situations.ts FLOOD_AUTHOR_ROW; raised only with the arc option, intro=1): the arc's wordless
+// point. A move of the run's budget and the visit's cap like any point, but, unlike the other points, NEVER delivered
+// while a run is open (not even paused past the peak: the brief's "never during a run"), due no earlier than the run's
+// close, as a counterclaim is; dropped by a think-box entry on its page (the student did it unaided first). Plan 031 M2:
+// R-adapt, the arc's other point, is retired.
+const isArcPoint = (c: FloodCandidate): boolean => c.row === "R-author";
 
 interface Pending {
   readonly c: FloodCandidate;
@@ -450,9 +445,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const introNudgesUseMoves = options.introNudgesUseMoves ?? INTRO_NUDGES_USE_MOVES;
   const introTriadTakesCard = options.introTriadTakesCard ?? INTRO_TRIAD_TAKES_CARD;
   const introFree = (c: FloodCandidate): boolean => ((c.row === "R-intro-runs" || c.row === "R-intro-save") && !introNudgesUseMoves) || (isIntroTriad(c) && !introTriadTakesCard);
-  // Plan 030 LB2 (LB-budget = exempt): R-adapt outside the budget, only with the option (usesVisitCap follows usesMoves).
-  const arcAdaptOverBudget = options.arcAdaptOverBudget === true;
-  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c) && !(arcAdaptOverBudget && c.row === "R-adapt");
+  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c);
   // Plan 030 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
   const introTriadOverBudget = options.introTriadOverBudget ?? INTRO_TRIAD_OVER_BUDGET;
   const overBudget = (c: FloodCandidate): boolean => introTriadOverBudget && isIntroTriad(c);
@@ -608,11 +601,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         return true;
       });
     }
-    // Plan 030 Part C: an adaptation of its statement drops a pending R-adapt; a think-box entry on its page, R-author.
+    // Plan 030 Part C: a think-box entry on its page drops a pending R-author.
     if (e.kind === "thinking" && pend.some((x) => isArcPoint(x.c))) {
-      const from = (e as { from?: unknown }).from;
       pend = pend.filter((x) => {
-        if (x.c.row === "R-adapt" && typeof from === "string" && from === x.c.claim) return out.push(decide(x.c, "suppressed", "did it unaided first (adapted)", e.at)), false;
         if (x.c.row === "R-author" && e.rung === x.c.page) return out.push(decide(x.c, "suppressed", "did it unaided first (wrote)", e.at)), false;
         return true;
       });

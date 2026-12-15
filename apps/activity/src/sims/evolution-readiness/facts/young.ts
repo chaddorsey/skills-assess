@@ -1,6 +1,6 @@
 // Plan 030 EA (docs/completion/030-EA.md; the owner's round-4 answer BR4-E-adapt = after-intro): readers of what ONE
 // Evolution Readiness run showed about the leaf sizes of the young of ONE parent, for two a2 statements that had no
-// reader (BR4-E-adapt's list: ST-E-011, 013, 014, 015, 016, 017, 019). Used only by the arc (R-adapt, R-author) with
+// reader (BR4-E-adapt's list: ST-E-011, 013, 014, 015, 016, 017, 019). Used only by the arc (R-author; R-adapt retired, plan 031 M2) and "Change my mind" (plan 031 M1) with
 // intro on; NOT added to facts/shown.ts ER_SHOWN_RULES, whose claims list the ordinary nudges read (R-er-revisit,
 // R-er-suggest), so nothing else changes. Pure: entries in, plain data out.
 //

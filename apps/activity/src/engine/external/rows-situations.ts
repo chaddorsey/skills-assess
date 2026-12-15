@@ -29,6 +29,7 @@ import { createFloodScheduler, introCardWaits, type FloodDecision } from "./floo
 import { isArcRow, isFloodStudentAct, isIntroRow, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
 import { createIntroRaiser, type IntroClose, type IntroRowsOptions } from "./intro-situations";
 import { createArcRaiser, type ArcRowsOptions } from "./arc-situations";
+import type { CounterclaimRaiser } from "./counterclaims";
 import type { FloodTriggerFired } from "./flood-triggers";
 import { recordable } from "./propose";
 import { BUSY_RETRY_MS } from "./flood-situations-source";
@@ -72,22 +73,27 @@ export interface RowsIntro {
   present(row: "R-intro-runs" | "R-intro-save" | "R-intro-triad", decisionKey: string, point?: string): boolean;
 }
 
-// Plan 030 EA (the owner's round-4 BR4-E-adapt and BR4-E-author = after-intro): the arc's two points on the rows path,
-// only with intro on (features/engine.ts). `situations`: the page list, stage boundaries, "Test this"'s statements and
-// the family's per-run reader (./arc-situations.ts); `holds`: the face's ordinary card rows, dropped when raised at the
-// same entry as an R-adapt on the same page, and waiting while one is pending there or its point is held (a new card
-// would replace the card whose "Test this" the point needs);
-// `present`: the page's arc presenter (features/arc.ts createArcPresenter, family-neutral), given the statement whose
-// card must show "Test this" (null for R-author).
+// Plan 030 EA (the owner's round-4 BR4-E-author = after-intro): the arc's point on the rows path, only with intro on
+// (features/engine.ts). `situations`: the page list, stage boundaries and the family's per-run reader
+// (./arc-situations.ts); `present`: the page's arc presenter (features/arc.ts createArcPresenter, family-neutral).
+// Plan 031 unit M (M2; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): R-adapt is retired, and with
+// it `holds` and `holdMs` (the card rows that waited while an R-adapt was pending or its point held) and
+// `adaptOverBudget` (plan 030 LB2: R-adapt outside the Lab's budget) are removed.
 export interface RowsArc {
   readonly situations: ArcRowsOptions;
-  readonly holds: ReadonlySet<string>;
-  // How long a made R-adapt point stays (features/arc.ts ARC_POINT_HOLD_MS); the held cards wait that long after it.
-  readonly holdMs?: number;
-  // Plan 030 LB2 (the owner's LB-budget = exempt): R-adapt outside the face's move budget (the scheduler's option
-  // `arcAdaptOverBudget`). Absent: within it, as before.
-  readonly adaptOverBudget?: boolean;
-  present(row: "R-adapt" | "R-author", decisionKey: string, anchor: string, statement: string | null): boolean;
+  present(row: "R-author", decisionKey: string, anchor: string): boolean;
+}
+
+// Plan 031 unit M (M1; the owner, 2026-12-15: "build for wildfire and evo, but not for Lab"; docs/completion/031-M.md):
+// "Change my mind" on the rows path (Evolution Readiness). `raiser`: the family-neutral counterclaim raiser
+// (./counterclaims.ts, at the family's run closes, as the arc reads them); `present`: the page's session
+// (features/change-my-mind.ts `present`). Its candidates are the row R-prove, so the COMMON scheduler applies flood's
+// counterclaim limits unchanged (flood-scheduler.ts: maxProves 1 per visit, never during a run, after the quiet
+// interval and the visit's last card, dropped by a card naming it or an answer first, priority 8). As on flood
+// (flood-situations.ts INTRO_LIVE_HOLDS), none is raised while the intro sequence is live on its page.
+export interface RowsCounterclaims {
+  readonly raiser: CounterclaimRaiser;
+  present(claim: string, decisionKey: string): boolean;
 }
 
 export interface RowsCardPoser {
@@ -114,6 +120,8 @@ export interface RowsSituationsOptions {
   readonly intro?: RowsIntro;
   // Plan 030 EA: the arc (intro on). Absent, or a reader with no run closes: exactly as before.
   readonly arc?: RowsArc;
+  // Plan 031 M1: "Change my mind" (cmm=1). Absent, or a reader with no run closes: exactly as before.
+  readonly counterclaims?: RowsCounterclaims;
   // Plan 031 iteration 2, I2-T2 (docs/completion/031-T.md): whether the page is busy now (a page tour waits or plays, the
   // opening or a re-opened deck is up: main.ts `busyOf`). While it is, nothing due is delivered: the delivery waits,
   // checked again every BUSY_RETRY_MS, so no situation (as on flood's path, flood-situations-source.ts) acts during a tour. Absent: never busy, as before.
@@ -152,20 +160,11 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
   let introPage: string | null = null;
   // Plan 030 EA: the arc raiser and its own watcher of the family's run closes, only with the arc option.
   const arc = opts.arc !== undefined && reader.introCloses !== undefined ? { o: opts.arc, raiser: createArcRaiser(opts.arc.situations), closes: reader.introCloses() } : null;
-  // Plan 030 EA: the face's ordinary card rows (`arc.holds`) WAIT on a page while an R-adapt is pending there, and for the
-  // point's hold after it is made (`arc.holdMs`), so a new card does not replace the card whose "Test this" Hazbot points
-  // at (measured in the browser, it030ea3/ea4: a card raised at a later close of the same run took the card's place and
-  // the point was refused). The intro's wait, as before, with or without it.
-  const adaptMadeAt = new Map<string, number>();
-  const introWaits = intro !== null ? introCardWaits(intro.o.situations, () => seenAll, intro.o.holds) : null;
-  const arcWaits =
-    arc !== null
-      ? (c: FloodCandidate): boolean =>
-          arc.o.holds.has(c.row as string) &&
-          (scheduler.pending().some((p) => p.row === "R-adapt" && p.page === c.page) || opts.now() < (adaptMadeAt.get(c.page) ?? -Infinity) + (arc.o.holdMs ?? 0))
-      : null;
-  const waitsFor = introWaits === null && arcWaits === null ? null : (c: FloodCandidate): boolean => introWaits?.(c) === true || arcWaits?.(c) === true;
-  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(waitsFor !== null ? { waitsFor } : {}), ...(arc?.o.adaptOverBudget === true ? { arcAdaptOverBudget: true } : {}) });
+  // Plan 031 M1: the counterclaim raiser and its own watcher of the family's run closes, only with the option.
+  const counter = opts.counterclaims !== undefined && reader.introCloses !== undefined ? { o: opts.counterclaims, closes: reader.introCloses() } : null;
+  // The intro's wait (plan 030 EP). (Plan 031 M2: the arc's wait for an R-adapt point, plan 030 EA, is removed.)
+  const waitsFor = intro !== null ? introCardWaits(intro.o.situations, () => seenAll, intro.o.holds) : null;
+  const scheduler = createFloodScheduler(opts.defaults, { rows: reader.rows, ...(waitsFor !== null ? { waitsFor } : {}) });
   const log: RowsSourceDecision[] = [];
   const results = new Map<string, RowsCarryResult>();
   // Supports awaiting their uptake: support seq -> the posing's seq.
@@ -201,17 +200,13 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
     }
     // Plan 030 EA: an arc point is the page's arc presenter's to carry (as on flood: flood-situations-source.ts).
     if (isArcRow(c.row)) {
-      const ok = arc !== null && c.points[0] !== undefined && arc.o.present(c.row as "R-adapt" | "R-author", decisionKey, c.points[0], c.claim);
-      if (ok && c.row === "R-adapt" && arc !== null) {
-        adaptMadeAt.set(c.page, opts.now());
-        // Look again once the hold is over, so the waiting card is offered then.
-        const stop = opts.schedule(() => {
-          timers.delete(stop);
-          reschedule();
-        }, (arc.o.holdMs ?? 0) + 1);
-        timers.add(stop);
-      }
+      const ok = arc !== null && c.points[0] !== undefined && arc.o.present("R-author", decisionKey, c.points[0]);
       return ok ? { ok: true, form: "actions", supportSeq: null } : { ok: false, code: "arc-refused", reason: "arc-refused: the arc presenter could not show it now (its control is not shown)" };
+    }
+    // Plan 031 M1: a counterclaim is the page's "Change my mind" session's to carry (as on flood: flood-situations-source.ts).
+    if (c.row === "R-prove") {
+      const ok = counter !== null && c.claim !== null && counter.o.present(c.claim, decisionKey);
+      return ok ? { ok: true, form: "card", supportSeq: null } : { ok: false, code: "prove-refused", reason: "prove-refused: the Change my mind session could not pose it now" };
     }
     const entries = record.entries();
     const plan = reader.plan(c);
@@ -285,10 +280,10 @@ export function createRowsSituationsSource(opts: RowsSituationsOptions): RowsSit
       // BR2 on this path: no ordinary statement card while the intro sequence is live on its page.
       candidates = [...candidates.filter((c) => !(intro.o.holds.has(c.row as string) && intro.raiser.live(c.page))), ...raised];
     }
-    if (arc !== null) {
-      const raised = arc.raiser.observe(e, arc.closes.observe(e));
-      const adaptOn = new Set(raised.filter((c) => c.row === "R-adapt").map((c) => c.page));
-      candidates = [...candidates.filter((c) => !(arc.o.holds.has(c.row as string) && adaptOn.has(c.page))), ...raised];
+    if (arc !== null) candidates = [...candidates, ...arc.raiser.observe(e, arc.closes.observe(e))];
+    if (counter !== null) {
+      const raised = counter.o.raiser.observe(e, counter.closes.observe(e));
+      candidates = [...candidates, ...(intro !== null ? raised.filter((c) => !intro.raiser.live(c.page)) : raised)];
     }
     const { decisions, reoffer } = scheduler.observe(e, fired, [], candidates);
     for (const d of decisions) log.push(logged(d));

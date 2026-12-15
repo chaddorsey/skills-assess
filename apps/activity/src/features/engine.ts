@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan 028 SI: + scaffoldWording
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type IntroTriadRow, type PageSwitch, type SimAdapter, type SimRunLifecycle, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type IntroTriadRow, type PageSwitch, type SimAdapter, type SimRunLifecycle, type Target, type TriadRow } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
@@ -45,7 +45,6 @@ import { createFloodSituationsSource, type FloodArcPresenter, type FloodIntroPre
 // Plan 030 Part C: the arc after the intro pages.
 import { ARC_POINT_HOLD_MS, createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
-import { testFromIdsOf } from "../evidence/claims";
 // Plan 030, unit U8: the intro sequence (only with intro=1).
 import type { FirstFlow, FirstFlowOptions } from "./first-flow";
 import { userMarks } from "../users/seam";
@@ -64,7 +63,7 @@ import { fadeOn } from "../engine/external/flood-fade";
 import { floodOpenMapSwitch } from "../engine/external/open-hazbot";
 import { questionOn, questionPlace } from "./question-switch";
 import { createQuestionPoint } from "./question-point";
-import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
+import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, floodScaffoldDecisions, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
@@ -80,6 +79,9 @@ import { impliedSwitchOn } from "./situations-implies";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
 import { curriculumFor, introScopeListOf, resolveSim } from "../curricula/index";
+import { counterclaimPortOf } from "../sims/counterclaim-ports";
+import { counterclaimsOf, createCounterclaimRaiser, type CounterclaimRaiser } from "../engine/external/counterclaims";
+import { createEngineCounterclaimSource, type EngineCounterclaimSource } from "../engine/external/engine-counterclaims";
 import { ENGINE_POSES, engineFreeFacts } from "../curricula/parts";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
@@ -346,8 +348,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // Plan 030 WA: and, with intro on only, an arc point held (mountEngineArc); without it `arc` is null, as before.
     busy: () => paused.open() || busy?.() === true || intro?.source.holding() === true || arc?.holding() === true,
     // Plan 030 WP: with intro=1 only, the intro sequence's hold on the statement row (mountEngineIntro).
-    // Plan 030 WA: then the arc's (an adapt point pending or held on the page: EA-adapt-card-hold = wait).
-    ...(introOn(pageSearch()) ? { statementHold: () => intro?.statementHold() ?? arc?.statementHold(currentPage(actions.record.entries())) ?? null } : {}),
+    // (Plan 030 WA added the arc's hold for an adapt point; plan 031 M2 retired R-adapt and removed it.)
+    ...(introOn(pageSearch()) ? { statementHold: () => intro?.statementHold() ?? null } : {}),
   });
   // When the viewer closes, the engine reads the record again (as when the
   // tour ends), on its own clock: a debounce later.
@@ -416,7 +418,56 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   intro = mountEngineIntro(ctx, actions, statements, e, pageSearch(), () => paused.open() || busy?.() === true);
   // Plan 030 WA: the arc's two points, only with intro on and what they need (mountEngineArc states its refusals).
   arc = mountEngineArc(ctx, actions, e, pageSearch(), () => paused.open() || busy?.() === true, () => intro?.source.holding() === true);
+  // Plan 031 unit M (M1): what "Change my mind" on this page reads of the engine (mountEngineCounterclaims, called by
+  // main.ts once the session is mounted): the engine, the page's busy, and the other points held.
+  ENGINE_COUNTERCLAIM_PORTS.set(ctx.debug, { engine: e, pageBusy: () => paused.open() || busy?.() === true, otherHolding: () => intro?.source.holding() === true || arc?.holding() === true });
   return engine;
+}
+
+// ---- Plan 031 unit M (M1): "Change my mind" on a page whose causal engine chooses the moves (wildfire) ----
+//
+// docs/completion/031-M.md; the owner, 2026-12-15, verbatim: "1) Yes -- build for wildfire and evo, but not for Lab".
+// Wildfire's profile has no situations scheduler, so the counterclaims are scheduled on the engine's page by
+// engine/external/engine-counterclaims.ts (flood's counterclaim limits restated over the record), raised by the
+// family-neutral raiser (engine/external/counterclaims.ts, counterclaimRaiserFor) and posed by the page's session
+// (features/change-my-mind.ts). It needs: the engine mounted here (mountEngine), the session (cmm=1, not refused), a
+// counterclaim port and the simulation's run lifecycle. Otherwise null, and nothing of it exists. Debug:
+// __hazbot.counterclaims = { decisions(), pending() }.
+const ENGINE_COUNTERCLAIM_PORTS = new WeakMap<object, { readonly engine: Pick<Engine, "ladder" | "status" | "evaluate">; readonly pageBusy: () => boolean; readonly otherHolding: () => boolean }>();
+export function mountEngineCounterclaims(ctx: Pick<FeatureContext, "sim" | "debug">, actions: Pick<Actions, "record">, prove: FloodProvePresenter | null): EngineCounterclaimSource | null {
+  const ports = ENGINE_COUNTERCLAIM_PORTS.get(ctx.debug);
+  const lifecycle = resolveSim(ctx.sim)?.runLifecycle;
+  if (ports === undefined || prove === null || lifecycle === undefined) return null;
+  const raiser = counterclaimRaiserFor(ctx.sim, prove);
+  if (raiser === null) return null;
+  const situations = curriculumFor(ctx.sim)?.situations as { readonly defaults?: FloodScaffoldDecisions } | undefined;
+  const quietMs = floodScaffoldDecisions(situations?.defaults ?? {}).d4.quietMs;
+  const runOpen = (entries: readonly EvidenceEntry[]): boolean => {
+    const t = lifecycle.create();
+    for (const e of entries) if (e.kind === "student-event" && (e as { frame?: unknown }).frame === undefined) t.observe(e.name, e.data, e.seq);
+    return t.openSeq !== null;
+  };
+  const source = createEngineCounterclaimSource({
+    raiser,
+    record: actions.record,
+    lifecycle,
+    engineIdle: engineIdleOf(ports.engine, ports.pageBusy, INTRO_ENGINE_SETTLE_MS),
+    otherHolding: ports.otherHolding,
+    runOpen,
+    present: (claim, key) => {
+      const ok = prove.present(claim, key);
+      if (ok) window.setTimeout(() => ports.engine.evaluate(), 0);
+      return ok;
+    },
+    quietMs,
+    now: Date.now,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+  });
+  ctx.debug.counterclaims = { decisions: () => source.decisions(), pending: () => source.pending() };
+  return source;
 }
 
 // ---- Plan 030 WP: the intro sequence on a page whose causal engine chooses the moves (wildfire) ----
@@ -575,23 +626,21 @@ function engineIdleOf(engine: Pick<Engine, "ladder" | "status">, pageBusy: () =>
   };
 }
 
-// ---- Plan 030 WA: the arc's two points on a page whose causal engine chooses the moves (wildfire) ----
+// ---- Plan 030 WA: the arc's point on a page whose causal engine chooses the moves (wildfire) ----
 //
 // docs/completion/030-WA.md; the owner's round-10 answer R10-wf-arc = here (docs/pedagogy/review/answers-2026-12-14-intro-
-// round-10/responses.json), with the owner's arc answers (plan 030, "Owner's answers on the arc": C-stages yes, C-adapt
-// test-this, C-point yes, C-author-trigger both, C-wildfire one-each: intro a2p3, adapt a2p4, write a2p5; "Owner's answers
-// on Part C's seven choices": C-early-stage1 pages-3-4, C-unprompted and C-author-held as-built; round 6: EA-adapt-moment
-// = run-end, EA-adapt-card-hold = wait, EA-author-cantell = keep). The SAME raiser as the rows path
-// (engine/external/arc-situations.ts createArcRaiser, scheduled by engine/external/engine-arc.ts), the SAME presenter and
-// refusals (mountArcPresenter: features/arc.ts, the point at "Test this" only on the named statement's card, held behind
-// "Why?"), the curriculum's stages (wildfire-830 `arcStages` { introPages 1, adaptUntilPage 2 }) and the simulation's arc
-// reader (sims/intro-ports.ts `arcReader`: sims/wildfire-model/facts/arc-reader.ts). R-adapt at the CLOSE of the run that
-// shows again a statement answered before it (EA-adapt-moment = run-end, as Evolution Readiness and the Lab): wildfire's
-// engine never poses a statement twice (engine/policy/causal.ts: "it has been posed before in this record"), so flood's
-// second-answer moment (C-adapt-when) cannot come on its page; row WA-adapt-moment asks the owner to confirm. No word.
+// round-10/responses.json), with the owner's arc answers (plan 030, "Owner's answers on the arc": C-stages yes, C-point
+// yes, C-author-trigger both, C-wildfire one-each: intro a2p3, adapt a2p4, write a2p5; "Owner's answers on Part C's seven
+// choices": C-early-stage1 pages-3-4, C-unprompted and C-author-held as-built; round 6: EA-author-cantell = keep). The
+// SAME raiser as the rows path (engine/external/arc-situations.ts createArcRaiser, scheduled by
+// engine/external/engine-arc.ts), the SAME presenter and refusals (mountArcPresenter: features/arc.ts), the curriculum's
+// stages (wildfire-830 `arcStages` { introPages 1, adaptUntilPage 2 }) and the simulation's arc reader
+// (sims/intro-ports.ts `arcReader`: sims/wildfire-model/facts/arc-reader.ts). No word.
+// Plan 031 unit M (M2; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): R-adapt (the point at "Test
+// this" on a2p4) is retired; R-author (a2p5, or a2p4 after two unprompted adaptations) is the arc's only point here.
 // It needs: intro on; an arc reader; the simulation's run lifecycle; a page list (mountArcPresenter). Otherwise the
 // reason is on `__hazbot.arcRefused` and nothing of it exists. Debug: __hazbot.arc = { stages, carried(), decisions(),
-// pending(), hold() }.
+// pending() }.
 export function mountEngineArc(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "record" | "dispatcher">,
@@ -618,7 +667,7 @@ export function mountEngineArc(
     for (const e of entries) if (e.kind === "student-event" && (e as { frame?: unknown }).frame === undefined) t.observe(e.name, e.data, e.seq);
     return t.openSeq !== null;
   };
-  const arcP = mountArcPresenter(ctx, actions, search, null, { fromHome: true, runOpen: () => runOpenNow(actions.record.entries()) });
+  const arcP = mountArcPresenter(ctx, actions, search, null, { fromHome: true });
   if (arcP === null) return null;
   const evaluateLater = (ms: number) => window.setTimeout(() => engine.evaluate(), ms);
   const source = createEngineArcSource({
@@ -628,8 +677,8 @@ export function mountEngineArc(
     engineIdle: engineIdleOf(engine, pageBusy, o.quietMs ?? INTRO_ENGINE_SETTLE_MS),
     otherHolding,
     runOpen: runOpenNow,
-    present: (row, key, anchor, statement) => {
-      const ok = arcP.present(row, key, anchor, statement);
+    present: (row, key, anchor) => {
+      const ok = arcP.present(row, key, anchor);
       // The engine was busy while the point was held; it evaluates again after (its own moves are not starved).
       if (ok) evaluateLater(ARC_POINT_HOLD_MS + 50);
       return ok;
@@ -642,20 +691,12 @@ export function mountEngineArc(
     },
     ...(o.pollMs !== undefined ? { pollMs: o.pollMs } : {}),
   });
-  // When the statement row's hold ends, the engine reads the record again.
-  let wasHeld = false;
-  const recheck = () => {
-    const held = source.statementHold(currentPage(actions.record.entries())) !== null;
-    if (wasHeld && !held) evaluateLater(0);
-    wasHeld = held;
-  };
-  actions.record.subscribe(recheck);
+  // (Plan 031 M2: the statement row's hold for an adapt point, and its debug `hold()`, are removed with R-adapt.)
   const arcDebug = ctx.debug.arc as Record<string, unknown> | undefined;
   ctx.debug.arc = {
     ...(arcDebug ?? {}),
     decisions: () => source.decisions(),
     pending: () => source.pending(),
-    hold: () => source.statementHold(currentPage(actions.record.entries())),
   };
   return source;
 }
@@ -932,7 +973,7 @@ export function mountSituations(
       console.warn(reason);
       return null;
     }
-    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page, pageBusy);
+    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader, page, pageBusy, prove);
   }
   if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView, prove, pageBusy);
   if (!claimsOn(search)) return null;
@@ -1023,11 +1064,7 @@ export function mountSituations(
 // Plan 030 EP: the rows path's ordinary statement rows held by the intro sequence (BR2) and waiting for its signs
 // (R4-card-over-signs): Evolution Readiness's card and its revisit (curricula/evolution-readiness/situations.ts).
 export const ROWS_INTRO_HOLDS: ReadonlySet<string> = new Set(["R-er-card", "R-er-revisit"]);
-// Plan 030 LB: the ordinary card rows the arc holds on the rows path (dropped when raised at the same entry as an R-adapt
-// on the same page; waiting while one is pending there or its point is held): the intro's, and the Lab face's card
-// (R-lab-card), so a new Lab card does not replace the card whose "Test this" the point needs. Was ROWS_INTRO_HOLDS
-// (Evolution Readiness's rows only; no Lab row could be raised beside an R-adapt before LB).
-export const ROWS_ARC_HOLDS: ReadonlySet<string> = new Set([...ROWS_INTRO_HOLDS, "R-lab-card"]);
+// (Plan 030 LB's ROWS_ARC_HOLDS, the card rows that waited for an R-adapt point, is removed with R-adapt: plan 031 M2.)
 function mountRowsSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "record" | "dispatcher">,
@@ -1040,6 +1077,9 @@ function mountRowsSituations(
   page: string = "",
   // Plan 031 iteration 2, I2-T2: the page's busy (mountSituations).
   pageBusy?: () => boolean,
+  // Plan 031 unit M (M1): the page's "Change my mind" session (features/change-my-mind.ts, cmm=1). Absent or null: no
+  // counterclaim is raised, as before.
+  prove: FloodProvePresenter | null = null,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -1067,18 +1107,20 @@ function mountRowsSituations(
   const introP = reader.introCloses !== undefined && curriculum.introTriads !== undefined ? mountIntroPresenter(ctx, actions, search, fs as Partial<Pick<FloodStatement, "intro">>, decisions, () => page, null, pageBusy) : null;
   const port = introPortOf(resolveSim(ctx.sim));
   const rowsIntro = introP !== null && port?.intro !== undefined ? { situations: { ...introP.situations, reader: introP.situations.reader!, startAnchor: port.intro.startAnchor }, holds: ROWS_INTRO_HOLDS, present: introP.present } : null;
-  // Plan 030 EA (the owner's round-4 BR4-E-adapt and BR4-E-author = after-intro): the arc's two points on this path, only
-  // with intro on and a family arc reader (sims/intro-ports.ts `arcReader`): the same presenter and refusals as flood's
-  // (mountArcPresenter); the ordinary card rows held at an R-adapt's close are the intro's (ROWS_INTRO_HOLDS).
+  // Plan 030 EA (the owner's round-4 BR4-E-author = after-intro): the arc's point on this path, only with intro on and a
+  // family arc reader (sims/intro-ports.ts `arcReader`): the same presenter and refusals as flood's (mountArcPresenter).
+  // Plan 031 M2: R-adapt retired (was: two points, with the card rows held at an R-adapt's close).
   const arcReader = port?.arcReader;
   const arcP = reader.introCloses !== undefined && arcReader !== undefined ? mountArcPresenter(ctx, actions, search, null) : null;
-  const rowsArc =
-    arcP !== null && arcReader !== undefined
-      ? { situations: { ...arcP.situations, reader: arcReader, ...(port?.arcAdaptAt !== undefined ? { adaptAt: port.arcAdaptAt } : {}) }, holds: ROWS_ARC_HOLDS, holdMs: ARC_POINT_HOLD_MS, ...(port?.arcAdaptOverBudget === true ? { adaptOverBudget: true } : {}), present: (row: "R-adapt" | "R-author", key: string, anchor: string, statement: string | null) => arcP.present(row, key, anchor, statement) }
-      : null;
+  const rowsArc = arcP !== null && arcReader !== undefined ? { situations: { ...arcP.situations, reader: arcReader }, present: (row: "R-author", key: string, anchor: string) => arcP.present(row, key, anchor) } : null;
+  // Plan 031 unit M (M1): "Change my mind" on this path (Evolution Readiness), with the session mounted and the family's
+  // counterclaim port: the family-neutral raiser at the reader's run closes, carried out by the session.
+  const counterRaiser = reader.introCloses !== undefined ? counterclaimRaiserFor(ctx.sim, prove) : null;
+  const rowsCounter = counterRaiser !== null && prove !== null ? { raiser: counterRaiser, present: (claim: string, key: string) => prove.present(claim, key) } : null;
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),
     ...(rowsArc !== null ? { arc: rowsArc } : {}),
+    ...(rowsCounter !== null ? { counterclaims: rowsCounter } : {}),
     // Plan 031 iteration 2, I2-T2: nothing is delivered while the page is busy (a tour plays).
     ...(pageBusy ? { busy: pageBusy } : {}),
     record: actions.record,
@@ -1167,7 +1209,7 @@ function mountFloodSituations(
   // Plan 030, unit U8: the intro sequence, only with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off) and its requirements met; a
   // refusal is stated on `__hazbot.introRefused` and the chooser mounts without it, exactly as before.
   const intro = mountIntroPresenter(ctx, actions, search, fs, decisions, pageNow, openView, pageBusy);
-  // Plan 030 Part C: the arc (R-adapt, R-author), only with intro=1; independent of the intro presenter's refusals (the
+  // Plan 030 Part C: the arc (R-author; plan 031 M2 retired R-adapt), only with intro=1; independent of the intro presenter's refusals (the
   // arc's rows are points at existing controls, not intro rows).
   const arc = mountArcPresenter(ctx, actions, search, openView);
   const external = createFloodExternal({
@@ -1304,16 +1346,16 @@ function mountIntroPresenter(
 // Plan 030, Part C (docs/plans/2026-12-10-030-intro-triads-investigation.md C3; docs/completion/030-C.md): the arc's
 // presenter for the flood situations (features/arc.ts), or null. Only with intro=1 (in flood's and evo's defaults profiles since plan 030 EA; intro=0 turns it off). It needs a
 // page list the stages are counted on (curricula/index.ts introScopeListOf) and not the open page (in no page order).
-// The stage boundaries are the curriculum's (`arcStages`, else the default); "Test this" takes the curriculum's own
-// statements (evidence/claims.ts testFromIdsOf). Otherwise the reason is on `__hazbot.arcRefused`. Debug: __hazbot.arc.
+// The stage boundaries are the curriculum's (`arcStages`, else the default). Otherwise the reason is on
+// `__hazbot.arcRefused`. Debug: __hazbot.arc. (Plan 031 M2: R-adapt retired; the presenter carries R-author only.)
 function mountArcPresenter(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "dispatcher" | "record">,
   search: string,
   openView: OpenView | null,
-  // Plan 030 WA (the engine's page): the presenter's `fromHome` and the run-open reader (the facts member's otherwise;
-  // a simulation with an engine has none). Absent: exactly as before.
-  po: { readonly fromHome?: boolean; readonly runOpen?: () => boolean } = {},
+  // Plan 030 WA (the engine's page): the presenter's `fromHome`. Absent: exactly as before. (Plan 031 M2: the run-open
+  // reader served only R-adapt's hold behind "Why?" and is removed.)
+  po: { readonly fromHome?: boolean } = {},
 ): FloodArcPresenter | null {
   if (!introOn(search)) return null;
   const refuse = (reason: string): null => {
@@ -1325,14 +1367,26 @@ function mountArcPresenter(
   const pageOrder = curriculum === null ? undefined : introScopeListOf(curriculum);
   if (curriculum === null || pageOrder === undefined) return refuse("the curriculum has no page list (K12, K1)");
   const stages = arcStagesOf(curriculum);
-  // Plan 030 EP (R4-adapt-why = retry): a point held behind "Why?" is dropped if a run is open when "Why?" closes.
-  const facts = engineFreeFacts(resolveSim(ctx.sim)).facts;
-  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never), runOpen: po.runOpen ?? (() => facts?.runOpen(actions.record.entries()) ?? false), ...(po.fromHome === true ? { fromHome: true } : {}) });
+  const presenter = createArcPresenter({ dispatch: (request) => actions.dispatcher.dispatch(request as never), ...(po.fromHome === true ? { fromHome: true } : {}) });
   ctx.debug.arc = { stages, carried: () => presenter.carried() };
-  return { situations: { pageOrder, stages, testFromIds: testFromIdsOf(curriculum.statements) }, present: (row, key, anchor, statement) => presenter.present(row, key, anchor, statement) };
+  return { situations: { pageOrder, stages }, present: (row, key, anchor) => presenter.present(row, key, anchor) };
 }
 
 export const mountFloodChooser = mountSituations;
+
+// Plan 031 unit M (M1; docs/completion/031-M.md): the family-neutral counterclaim raiser (engine/external/counterclaims.ts)
+// for a simulation with a counterclaim port (sims/counterclaim-ports.ts: wildfire, Evolution Readiness) and the page's
+// "Change my mind" session, over the curriculum's statements, claims map and triads. Null otherwise (no session, flood,
+// the Lab, a curriculum without those members).
+export function counterclaimRaiserFor(sim: FeatureContext["sim"], prove: FloodProvePresenter | null): CounterclaimRaiser | null {
+  if (prove === null) return null;
+  const port = counterclaimPortOf(resolveSim(sim));
+  const c = curriculumFor(sim);
+  const map = c?.claims?.map as ClaimMap | undefined;
+  if (port === null || c?.statements === undefined || map === undefined) return null;
+  const counterclaims = counterclaimsOf({ table: c.statements.table, map, ...(c.triads !== undefined ? { triads: c.triads as readonly TriadRow[] } : {}), reads: (id, page) => port.reads(id, page) });
+  return createCounterclaimRaiser({ counterclaims, reader: port.reader, poseable: (page, claim) => prove.poseable(page, claim) });
+}
 
 // ---- Plan 031 iteration 3, unit F: the first-time flow's options for the intro presenter (features/first-flow.ts) ----
 // The F4 reader is the intro port's over the curriculum's eligible rows (it reads every statement the port reads, and
@@ -1363,10 +1417,13 @@ export const introFlowPending = (debug: object): boolean => INTRO_FLOW_PENDING.g
 // Plan 020, unit PW1: what the "Prove me wrong" card (features/prove.ts) reads of the flood external, through this file,
 // the one feature that mounts it (actions/import-graph.test.ts): the counterable claims of a page, and a card posing's
 // intent and rung.
-export { floodCounterable } from "../engine/external/flood-situations";
+export { floodCounterable, floodCounterpart } from "../engine/external/flood-situations";
 export { FLOOD_POSING_RUNG, floodPosingIntent } from "../engine/external/flood";
 export type { FloodProvePresenter };
 // Plan 024, unit CM1: what the "Change my mind" session (features/change-my-mind.ts) reads of the flood external, through
 // this file: the port and its rule responder, the proposal check, the recorded stand-in, and the runs' readings.
-export { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmReplyParts, cmmRunReadings, cmmRunShows, recordedCmmResponder } from "../engine/external/cmm-responder";
+export { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmReplyParts, cmmRuleResponderFor, cmmRunReadings, cmmRunShows, recordedCmmResponder } from "../engine/external/cmm-responder";
+// Plan 031 unit M (M1): the family-neutral counterclaims (engine/external/counterclaims.ts), for "Change my mind" on
+// wildfire and Evolution Readiness.
+export { counterclaimsOf, createCounterclaimRaiser } from "../engine/external/counterclaims";
 export type { CmmMoveResponder, CmmReply, CmmResponder, CmmRunReading, CmmSnapshot, CmmSnapshotTurn } from "../engine/external/cmm-responder";

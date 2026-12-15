@@ -1,15 +1,17 @@
 // Plan 030 WA: the arc's schedule on an engine's page (./engine-arc.ts), pure, on a REAL record with a fake clock and a
 // stand-in engine state and presenter. Each case is one rule of the schedule: raised at a run's close (completed or
 // cut); it waits for the engine and for another held point, and holds the engine while its point is held; never during a
-// run; the drops (a Start, a page change, the statement adapted, the page written on); a refusal is final; one R-adapt
-// point per close; the statement row waits while an R-adapt is pending or held (EA-adapt-card-hold = wait). The last
-// case runs the REAL shared raiser with wildfire's reader and stages (a2p4: ST-W-006 answered citing a calm run, a 20 mph
-// run's close).
+// run; the drops (a Start, a page change, the page written on); a refusal is final. The last case runs the REAL shared
+// raiser with wildfire's reader and stages (a2p4: ST-W-006 answered citing a calm run, a 20 mph run's close).
+// Plan 031 unit M (M2, named edits; the owner's "Retire the nudge"): R-adapt is retired. Removed cases: "R-adapt dropped
+// when the student adapts its statement first", "of two R-adapt points one close raised ...", "the statement row waits
+// ... (EA-adapt-card-hold = wait)". Changed: the refusal case is R-author's; the real raiser's a2p4 case now raises
+// NOTHING (was: R-adapt naming ST-W-006).
 import { WILDFIRE_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { createRecord, type EvidenceRecord } from "../../evidence/record";
 import { createMemoryStore } from "../../evidence/store";
-import { planTestClaim, TEST_FROM_IDS } from "../../evidence/claims";
+import { planTestClaim } from "../../evidence/claims";
 import { wildfireRunLifecycle } from "../../sims/wildfire-model/run-lifecycle";
 import { wildfireArcReading } from "../../sims/wildfire-model/facts/arc-reader";
 import { createArcRaiser, type ArcRaiser } from "./arc-situations";
@@ -36,24 +38,24 @@ const START = (mph = 0) => ({
 const zone = (zoneIndex: number, burnRates: number[], pct: number) => ({ zoneIndex, burnPercentage: pct, burnedAcres: pct * 1100, burnRates, maxBurnRate: Math.max(...burnRates), timeOfMaxBurnRate: 2 });
 const END = (k = 1) => ({ reason: "ByItself", outcome: { durationMinutes: 3000, durationHours: 50, zones: [zone(0, [0.01 * k, 0.06 * k, 0.13 * k, 0], 3 * k), zone(1, [0.01 * k, 0.07 * k, 0.12 * k, 0], 3 * k)], towns: [] } });
 
-// A stand-in raiser: at each close, the candidates `script` gives for it (R-adapt names a statement; R-author none).
+// A stand-in raiser: at each close, the candidates `script` gives for it.
 const stub = (script: (close: IntroClose, e: EvidenceEntry) => readonly { row: EngineArcRow; claim?: string }[]): ArcRaiser => ({
   observe(e, closes) {
     return closes.flatMap((c) =>
       script(c, e).map(
-        (x): FloodCandidate => ({ row: x.row, situation: x.row === "R-adapt" ? "AD" : "AU", folded: null, move: "", claim: x.claim ?? null, page: c.page, triggerSeq: e.seq, at: e.at, card: false, check: "reach", moment: null, points: [x.row === "R-adapt" ? "page:test-this" : "page:words"], signPair: null }),
+        (x): FloodCandidate => ({ row: x.row, situation: "AU", folded: null, move: "", claim: x.claim ?? null, page: c.page, triggerSeq: e.seq, at: e.at, card: false, check: "reach", moment: null, points: ["page:words"], signPair: null }),
       ),
     );
   },
 });
 
-function world(o: { raiser?: ArcRaiser; idle?: () => { why: string; until?: number } | null; other?: () => boolean; present?: (row: EngineArcRow, statement: string | null) => boolean; page?: string; runOpen?: () => boolean } = {}) {
+function world(o: { raiser?: ArcRaiser; idle?: () => { why: string; until?: number } | null; other?: () => boolean; present?: (row: EngineArcRow) => boolean; page?: string; runOpen?: () => boolean } = {}) {
   const t = { now: 1_000_000 };
   const timers: { at: number; fn: () => void; id: number }[] = [];
   let id = 0;
   const record: EvidenceRecord = createRecord({ store: createMemoryStore(), now: () => t.now, sessionId: "wa-unit" });
   record.setRung(o.page ?? "a2p5");
-  const presented: { row: EngineArcRow; key: string; anchor: string; statement: string | null; at: number }[] = [];
+  const presented: { row: EngineArcRow; key: string; anchor: string; at: number }[] = [];
   const source = createEngineArcSource({
     raiser: o.raiser ?? stub(() => [{ row: "R-author" }]),
     record,
@@ -66,9 +68,9 @@ function world(o: { raiser?: ArcRaiser; idle?: () => { why: string; until?: numb
       for (const e of es) if (e.kind === "student-event") tr.observe(e.name, e.data, e.seq);
       return tr.openSeq !== null;
     },
-    present: (row, key, anchor, statement) => {
-      presented.push({ row, key, anchor, statement, at: t.now });
-      return o.present?.(row, statement) ?? true;
+    present: (row, key, anchor) => {
+      presented.push({ row, key, anchor, at: t.now });
+      return o.present?.(row) ?? true;
     },
     holdMs: 10_000,
     now: () => t.now,
@@ -112,9 +114,9 @@ describe("plan 030 WA: the arc's schedule on the engine's page", () => {
   it("raised at a run's close and made at once when the engine is idle; held 10 s (the engine's busy); once made, not again", () => {
     const w = world();
     const { end } = w.run();
-    expect(w.source.pending()).toEqual([{ row: "R-author", decisionKey: `R-author:${end}`, statement: null }]);
+    expect(w.source.pending()).toEqual([{ row: "R-author", decisionKey: `R-author:${end}` }]);
     w.advance(0);
-    expect(w.presented).toEqual([{ row: "R-author", key: `R-author:${end}`, anchor: "page:words", statement: null, at: w.t.now }]);
+    expect(w.presented).toEqual([{ row: "R-author", key: `R-author:${end}`, anchor: "page:words", at: w.t.now }]);
     expect(w.outcomes()).toEqual(["R-author delivered"]);
     expect(w.source.holding()).toBe(true);
     w.advance(9_999);
@@ -175,51 +177,31 @@ describe("plan 030 WA: the arc's schedule on the engine's page", () => {
     expect(w.presented).toEqual([]);
   });
 
-  it("R-author dropped when the student writes on the page first; R-adapt dropped when the student adapts its statement first", () => {
+  it("R-author dropped when the student writes on the page first", () => {
     const busy = { on: true };
-    const w = world({ idle: () => (busy.on ? { why: "busy" } : null), raiser: stub(() => [{ row: "R-author" }, { row: "R-adapt", claim: "ST-W-006" }]), page: "a2p4" });
-    // ST-W-006 answered (the card's answer), so "Test this" may take it up.
+    const w = world({ idle: () => (busy.on ? { why: "busy" } : null), raiser: stub(() => [{ row: "R-author" }]), page: "a2p4" });
     const posing = w.record.append({ kind: "statement", statementId: "ST-W-006", presenter: "activity", words: "w", response: null, supportSeq: null } as never);
     w.record.append({ kind: "statement", statementId: "ST-W-006", posedSeq: posing.seq, response: "agree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "unaided", supportSeq: null } as never);
     w.run();
-    expect(w.source.pending().map((p) => p.row)).toEqual(["R-author", "R-adapt"]);
+    expect(w.source.pending().map((p) => p.row)).toEqual(["R-author"]);
     w.record.append(planTestClaim(w.record.entries(), { text: "my words", from: "ST-W-006" })! as never);
-    expect(w.outcomes()).toEqual(["R-adapt dropped: the student adapted the statement", "R-author dropped: the student wrote on the page"]);
+    expect(w.outcomes()).toEqual(["R-author dropped: the student wrote on the page"]);
     busy.on = false;
     w.advance(5_000);
     expect(w.presented).toEqual([]);
   });
 
-  it("a refusal is final (not retried); of two R-adapt points one close raised, the first refused, the second made, and then none other", () => {
-    const w = world({ raiser: stub(() => [{ row: "R-adapt", claim: "ST-A" }, { row: "R-adapt", claim: "ST-B" }, { row: "R-adapt", claim: "ST-C" }]), present: (_r, s) => s !== "ST-A", page: "a2p4" });
-    const { end } = w.run();
+  it("a refusal is final (not retried)", () => {
+    const w = world({ present: () => false });
+    w.run();
     w.advance(0);
-    expect(w.presented.map((p) => p.statement)).toEqual(["ST-A", "ST-B"]);
-    expect(w.outcomes()).toEqual(["R-adapt refused", "R-adapt delivered", "R-adapt dropped: another R-adapt point of the same run's close was made"]);
-    expect(w.source.decisions().map((d) => d.decisionKey)).toEqual([`R-adapt:${end}:ST-A`, `R-adapt:${end}:ST-B`, `R-adapt:${end}:ST-C`]);
+    expect(w.outcomes()).toEqual(["R-author refused"]);
     w.advance(60_000);
-    expect(w.presented).toHaveLength(2);
+    expect(w.presented).toHaveLength(1);
   });
 
-  it("the statement row waits on the page while an R-adapt is pending there and for its 10 s hold (EA-adapt-card-hold = wait); not for R-author, not on another page", () => {
-    const busy = { on: true };
-    const w = world({ idle: () => (busy.on ? { why: "busy" } : null), raiser: stub((c) => (c.page === "a2p4" ? [{ row: "R-adapt", claim: "ST-W-006" }] : [{ row: "R-author" }])), page: "a2p4" });
-    expect(w.source.statementHold("a2p4")).toBeNull();
-    w.run();
-    expect(w.source.statementHold("a2p4")).toMatch(/adapt point is pending/);
-    expect(w.source.statementHold("a2p5")).toBeNull();
-    busy.on = false;
-    w.advance(0);
-    expect(w.source.statementHold("a2p4")).toMatch(/adapt point is held/);
-    w.advance(10_000);
-    expect(w.source.statementHold("a2p4")).toBeNull();
-    w.record.setRung("a2p5");
-    w.run();
-    expect(w.source.statementHold("a2p5")).toBeNull();
-  });
-
-  it("the REAL shared raiser with wildfire's reader and stages: a2p4, ST-W-006 answered citing a calm run; a 20 mph run's close -> R-adapt naming ST-W-006; a calm run's close -> nothing; a2p3 (stage 1) -> nothing", () => {
-    const raiser = () => createArcRaiser({ pageOrder: ["a2p3", "a2p4", "a2p5"], stages: { introPages: 1, adaptUntilPage: 2 }, testFromIds: TEST_FROM_IDS, reader: wildfireArcReading });
+  it("the REAL shared raiser with wildfire's reader and stages: a2p4, ST-W-006 answered citing a calm run; a 20 mph run's close -> nothing (plan 031 M2: R-adapt retired); a calm run's close -> nothing; a2p3 (stage 1) -> nothing", () => {
+    const raiser = () => createArcRaiser({ pageOrder: ["a2p3", "a2p4", "a2p5"], stages: { introPages: 1, adaptUntilPage: 2 }, reader: wildfireArcReading });
     expect(WILDFIRE_STATEMENTS.some((s) => s.id === "ST-W-006" && s.pages.includes("a2p4"))).toBe(true);
     const answer = (w: ReturnType<typeof world>) => {
       const posing = w.record.append({ kind: "statement", statementId: "ST-W-006", presenter: "activity", words: "w", response: null, supportSeq: null } as never);
@@ -228,9 +210,9 @@ describe("plan 030 WA: the arc's schedule on the engine's page", () => {
     const windy = world({ raiser: raiser(), page: "a2p4" });
     windy.run(0, 1);
     answer(windy);
-    const { end } = windy.run(20, 4);
+    windy.run(20, 4);
     windy.advance(0);
-    expect(windy.presented).toEqual([{ row: "R-adapt", key: `R-adapt:${end}:ST-W-006`, anchor: "page:test-this", statement: "ST-W-006", at: windy.t.now }]);
+    expect(windy.presented).toEqual([]);
     const calm = world({ raiser: raiser(), page: "a2p4" });
     calm.run(0, 1);
     answer(calm);

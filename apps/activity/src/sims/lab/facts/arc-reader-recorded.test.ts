@@ -8,6 +8,9 @@
 // Each reader is asserted on the real reads, then on a copy of the record with ONE value moved across its threshold
 // (the mutation check). The arc's rows (engine/external/arc-situations.ts, "answer" mode as the Lab's port sets it) are
 // replayed over the a3p2 record: R-adapt is raised at the second answer, as the page raised it.
+// Plan 031 unit M (M2, named edit; the owner's "Retire the nudge"): R-adapt is retired; the replay over the a3p2 record
+// now raises nothing (was: R-adapt for ST-F-035 at seq 23 by the port, seq 26 in "answer" mode). The readers' cases are
+// unchanged.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { EvidenceEntry } from "@hazbot/contracts";
@@ -16,7 +19,6 @@ import { labFace } from "../../../curricula/geo-flood-678/lab";
 import { LAB_SITUATION_ROWS } from "../../../curricula/geo-flood-678/situations";
 import { introScopeListOf } from "../../../curricula/index";
 import { arcStagesOf } from "../../../evidence/arc-stages";
-import { testFromIdsOf } from "../../../evidence/claims";
 import { createArcRaiser } from "../../../engine/external/arc-situations";
 import { createLabSituationsReader } from "../../../engine/external/lab-situations-reader";
 import { INTRO_PORTS } from "../../intro-ports";
@@ -67,22 +69,12 @@ describe("plan 030 LB: the Lab's readers on real recorded runs", () => {
     expect([...labRunShown(dryHigh, "a2p5", 13)]).toEqual([]);
   });
 
-  // Plan 030 LB2 (named edit; was "(the Lab's port: answer mode): R-adapt for ST-F-035 at the second answer (seq 26)"):
-  // the Lab's port is run-close now (the owner's LB-bring-back = run-end). Over the same real record the port raises it
-  // at run 2's Reset (seq 23), before the second answer that LB's browser run made by the card's debug handle; the
-  // "answer" option, which no port uses since LB2, still raises it at seq 26, as LB's page did.
-  it("the arc's rows over the a3p2 record: the Lab's port (run-close) raises R-adapt for ST-F-035 at run 2's Reset (seq 23); the \"answer\" option at the second answer (seq 26)", () => {
+  it("the arc's rows over the a3p2 record (both Lab pages are stage 2): nothing raised (plan 031 M2: R-adapt retired; was R-adapt for ST-F-035 at seq 23)", () => {
     const port = INTRO_PORTS.lab!;
-    expect(port.arcAdaptAt).toBe("run-close");
-    const raise = (adaptAt: "run-close" | "answer" | undefined) => {
-      const raiser = createArcRaiser({ pageOrder: introScopeListOf(labFace)!, stages: arcStagesOf(labFace), testFromIds: testFromIdsOf(labFace.statements), reader: port.arcReader!, ...(adaptAt !== undefined ? { adaptAt } : {}) });
-      const closes = createLabSituationsReader(LAB_SITUATION_ROWS).introCloses!();
-      return A3P2.flatMap((e) => raiser.observe(e, closes.observe(e)).map((c) => [c.row, c.claim, c.triggerSeq, c.points]));
-    };
-    expect(A3P2.find((e) => e.seq === 23)).toMatchObject({ kind: "student-event", name: "ReloadedModel" });
-    expect(raise(port.arcAdaptAt)).toEqual([["R-adapt", "ST-F-035", 23, ["page:test-this"]]]);
-    expect(raise("answer")).toEqual([["R-adapt", "ST-F-035", 26, ["page:test-this"]]]);
-    // LB's page made the point after its second answer (the record's own dispatches).
+    const raiser = createArcRaiser({ pageOrder: introScopeListOf(labFace)!, stages: arcStagesOf(labFace), reader: port.arcReader! });
+    const closes = createLabSituationsReader(LAB_SITUATION_ROWS).introCloses!();
+    expect(A3P2.flatMap((e) => raiser.observe(e, closes.observe(e)).map((c) => [c.row, c.claim, c.triggerSeq, c.points]))).toEqual([]);
+    // LB's page made the point after its second answer (the record's own dispatches, kept as recorded).
     expect(A3P2.filter((e) => e.kind === "action-dispatched").map((e) => (e as { seq: number }).seq)).toEqual([27, 28, 29]);
   });
 });

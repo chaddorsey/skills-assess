@@ -5,7 +5,10 @@
 //
 //   Stage 1, model pages 1..introPages:            intro triads (built: evidence/intro-sequence.ts).
 //   Stage 2, model pages introPages+1..adaptUntil:  ADAPT a given claim: rewrite an answered statement in one's own words
-//                                                   through the existing "Test this" control (row R-adapt points at it).
+//                                                   through the existing "Test this" control. Plan 031 unit M (M2; the
+//                                                   owner, 2026-12-15: "Retire the nudge"): row R-adapt, which pointed at
+//                                                   it, is RETIRED; a stage-2 page raises no point of its own now (the
+//                                                   early trigger below can still make it a stage-3 page).
 //   Stage 3, model pages after adaptUntil:          WRITE one's own claim (row R-author points at the words box); or
 //                                                   EARLIER, on a stage-2 page, once the student has made
 //                                                   ARC_EARLY_AUTHOR_ADAPTATIONS unprompted adaptations.
@@ -64,10 +67,12 @@ export function effectiveStage(stage: ArcStage | null, unprompted: number, need:
 
 // ---- Adaptations ("Test this", plan 021 OX9: evidence/claims.ts planTestClaim).
 
-// The adapt control's page anchor (features/page-anchors.ts ARC_PAGE_ANCHORS: the card's "Test this" button) and the
-// words box's (the claim composer).
-export const ARC_ADAPT_ANCHOR = "page:test-this";
+// The words box's page anchor (the claim composer; features/page-anchors.ts ARC_PAGE_ANCHORS).
 export const ARC_AUTHOR_ANCHOR = "page:words";
+// Plan 031 unit M (M2): the anchor R-adapt pointed at ("Test this"). R-adapt is retired and nothing points there any
+// more; the constant stays ONLY so that a record made before the retirement reads as before (adaptationsOf: an
+// adaptation right after such a point was prompted). Was exported as ARC_ADAPT_ANCHOR.
+const RETIRED_ADAPT_POINT = "page:test-this";
 
 const CLAIM_ID = /^claim-[1-9]\d*$/;
 
@@ -86,7 +91,7 @@ export interface Adaptation {
 // UNPROMPTED, with the same "unaided" notion the intro fade uses (evidence/intro-sequence.ts introFaded: an entry is
 // unprompted when it carries no support, `supportSeq` null), PLUS the brief's "not ones made right after Hazbot's
 // point": a wordless point writes no `support`, so it cannot set the stamp. An adaptation is PROMPTED when its stamp names
-// a support, or when the record holds a `pointAt` at ARC_ADAPT_ANCHOR after the latest posing of its statement (the
+// a support, or when the record holds a `pointAt` at the retired R-adapt anchor (records made before plan 031 M) after the latest posing of its statement (the
 // card whose "Test this" it came from) and before the adaptation. Every other adaptation is unprompted.
 export function adaptationsOf(entries: readonly EvidenceEntry[]): Adaptation[] {
   const out: Adaptation[] = [];
@@ -95,7 +100,7 @@ export function adaptationsOf(entries: readonly EvidenceEntry[]): Adaptation[] {
   const pinned = new Map<string, { from: string; adapted: boolean }>();
   for (const e of entries) {
     if (e.kind === "statement" && e.response === null) lastPosing.set(e.statementId, e.seq);
-    else if (e.kind === "action-dispatched" && e.action.type === "pointAt" && (e.action as { target?: { id?: unknown } }).target?.id === ARC_ADAPT_ANCHOR) points.push(e.seq);
+    else if (e.kind === "action-dispatched" && e.action.type === "pointAt" && (e.action as { target?: { id?: unknown } }).target?.id === RETIRED_ADAPT_POINT) points.push(e.seq);
     else if (e.kind === "thinking") {
       const x = e as unknown as { version?: number; from?: unknown; supportSeq?: number | null; claim?: unknown; text?: unknown };
       // Plan 031 unit N: a PINNED statement (no words: Agree, Disagree, Wonder or a triad's pick pinned it) is not an
@@ -140,23 +145,4 @@ export function heldStatements(entries: readonly EvidenceEntry[]): Set<string> {
   for (const e of entries) if (e.kind === "statement" && (e.response === "agree" || e.response === "disagree")) out.add(e.statementId);
   for (const a of adaptationsOf(entries)) out.add(a.from);
   return out;
-}
-
-// R-adapt's moment (Part C C3 option (a): "a statement the student ANSWERED (Agree or Disagree, citing a run) has a
-// seen-enough moment on a later run"), read at the student's answer, when the card shows "Test this": the answer at
-// `answer` (Agree or Disagree, citing a run) to statement `id`, an EARLIER Agree or Disagree citing a run to the same
-// statement, and a seen-enough moment for it (or its counterpart) on a run started after that earlier answer. `moments`
-// are the moments seen so far, by claim and the run that made them.
-// Plan 030 BR4 (the owner's BR3-adapt-cmm "count": "Yes: a 'Change my mind' answer counts"): an answer in a "Change my
-// mind" session is one of these answers. The session records it as a statement answer (a `disagree` citing the runs the
-// student attached, on the counterclaim's posing: features/change-my-mind.ts), so it is read here like a card's, with no
-// rule of its own; a session closed with no run cited writes no answer and counts for nothing. Measured in BR4: this
-// function already read it so before the ruling (features/arc-a2p6-cmm.test.ts; docs/completion/030-BR4.md).
-export function adaptMomentAt(entries: readonly EvidenceEntry[], answer: EvidenceEntry, moments: readonly { readonly claim: string; readonly startedSeq: number }[], counterpart: (id: string) => string | null): boolean {
-  if (answer.kind !== "statement" || (answer.response !== "agree" && answer.response !== "disagree") || answer.evidence.length === 0) return false;
-  const id = answer.statementId;
-  const first = entries.find((e) => e.kind === "statement" && e.seq < answer.seq && e.statementId === id && (e.response === "agree" || e.response === "disagree") && e.evidence.length > 0);
-  if (first === undefined) return false;
-  const cp = counterpart(id);
-  return moments.some((m) => (m.claim === id || (cp !== null && m.claim === cp)) && m.startedSeq > first.seq && m.startedSeq < answer.seq);
 }

@@ -73,7 +73,9 @@ describe("plan 021, unit T2: every approved statement on the table's sign", () =
     expect(TABLE_SIGN_CELL).toBe(0.5);
     expect(SIGN_DEFAULTS.cellSize).toBe(0.5);
     expect(TABLE_SIGN_TEXT).toEqual({ aspect: 2.4, maxCols: 16, maxRows: 6 });
-    expect(APPROVED_SIGN_WORDS.size).toBe(100);
+    // Plan 031 unit M (M1, named edit): Evolution Readiness's 50 approved statements join the table (was 100: wildfire's
+    // and flood's), so the next case checks every evo statement on the table's sign too.
+    expect(APPROVED_SIGN_WORDS.size).toBe(150);
   });
 
   it("every statement fits every sibling's table sign, no overflow, at >= 14 px (measured where the metrics allow, bounded otherwise)", () => {

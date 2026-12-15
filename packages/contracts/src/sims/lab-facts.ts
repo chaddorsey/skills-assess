@@ -115,7 +115,8 @@ export const LAB_SEEN_ENOUGH_RULES: readonly LabSeenEnoughRule[] = [
 
 // ---- Per-run readers for the arc (plan 030 LB; docs/completion/030-LB.md; not student-facing; no wording) --------------
 //
-// The arc's adapt point (plan 030 Part C, R-adapt; the owner's C-lab-pages = stage-2) needs to know which statements ONE
+// The arc (plan 030 Part C; the owner's C-lab-pages = stage-2; its adapt point R-adapt, for which this was built, retired
+// in plan 031 M2; R-author still reads it) needs to know which statements ONE
 // Lab run (an observation span) showed. The four seen-enough rules above are read per span for that (a span showed a
 // rule's claim when one of its reads meets the rule's condition: the same single-read conditions the ordinary card's
 // moment uses, but per span, not only the first on the page). The fifth Lab statement, ST-F-010 (misconception), has an

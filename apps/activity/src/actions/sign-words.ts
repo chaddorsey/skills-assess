@@ -18,8 +18,11 @@
 //    `PROP-F-…`) with `FLOOD_SIGN_WORDINGS` (features/flood-statement.ts).
 // Wildfire's proposals (`PROP-W-…`) are in no statement table, so they have no approved sign words
 // here and a `changeMyMind` naming one is refused (as the triad poser refuses a wildfire proposal sign).
+//  - Evolution Readiness (plan 031 unit M, M1: "Change my mind" on evo sets a table up with an evo counterclaim): its
+//    approved statements `EVO_PROPOSED_STATEMENTS` (every row approved 2026-12-10; the export keeps plan 023's name) with
+//    its approved sign wordings `EVO_SIGN_WORDINGS` (curricula/evolution-readiness `statements`). Appended after flood's.
 // A test (features/sign-words.test.ts) checks this table against `signWordsFor` row by row.
-import { FLOOD_SIGN_WORDINGS, FLOOD_TRIAD_STATEMENTS, WILDFIRE_SIGN_WORDINGS, WILDFIRE_STATEMENTS } from "@hazbot/contracts";
+import { EVO_PROPOSED_STATEMENTS, EVO_SIGN_WORDINGS, FLOOD_SIGN_WORDINGS, FLOOD_TRIAD_STATEMENTS, WILDFIRE_SIGN_WORDINGS, WILDFIRE_STATEMENTS } from "@hazbot/contracts";
 
 const has = (o: Readonly<Record<string, string>>, id: string): boolean => Object.prototype.hasOwnProperty.call(o, id);
 
@@ -33,10 +36,11 @@ const build = (): ReadonlyMap<string, string> => {
   };
   add(WILDFIRE_STATEMENTS, WILDFIRE_SIGN_WORDINGS);
   add(FLOOD_TRIAD_STATEMENTS, FLOOD_SIGN_WORDINGS);
+  add(EVO_PROPOSED_STATEMENTS, EVO_SIGN_WORDINGS);
   return out;
 };
 
-/** Statement id -> the words its sign shows (wildfire's and flood's approved tables). */
+/** Statement id -> the words its sign shows (wildfire's, flood's and Evolution Readiness's approved tables). */
 export const APPROVED_SIGN_WORDS: ReadonlyMap<string, string> = build();
 
 /** The approved sign words for statement `id`, or null when no approved table holds it. */

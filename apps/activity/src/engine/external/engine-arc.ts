@@ -1,10 +1,9 @@
 // Plan 030 WA (docs/completion/030-WA.md; the owner's round-10 answer R10-wf-arc = here; docs/pedagogy/review/
 // answers-2026-12-14-intro-round-10/responses.json): the arc's SCHEDULE on a page whose causal engine chooses the moves
-// (wildfire), family-neutral. The arc's two rows (R-adapt: a wordless point at "Test this"; R-author: a wordless point at
-// the words box) are raised by the SAME shared raiser as the rows path (./arc-situations.ts createArcRaiser, over
-// evidence/arc-close.ts and evidence/arc-stages.ts: the curriculum's stages, the family's per-run reader, R-adapt at the
-// close of the run that shows again a statement answered before it, R-author at a run's close on a stage-3 page with
-// nothing written there when the run showed none of the statements the student holds and the family can tell for each)
+// (wildfire), family-neutral. The arc's row (R-author: a wordless point at the words box) is raised by the SAME shared
+// raiser as the rows path (./arc-situations.ts createArcRaiser, over evidence/arc-close.ts and evidence/arc-stages.ts: the
+// curriculum's stages, the family's per-run reader, R-author at a run's close on a stage-3 page with nothing written
+// there when the run showed none of the statements the student holds and the family can tell for each)
 // and handed, when due, to the page's arc presenter (features/arc.ts createArcPresenter, the same presenter as flood's,
 // Evolution Readiness's and the Lab's). Pure: no DOM, no clock, no timer of its own; time is `now()` and `schedule()`,
 // the record is read through its port, the engine's state through `engineIdle`.
@@ -15,31 +14,28 @@
 //    page busy, or 2 s after the engine's last episode ended), nor while another point of the page is held
 //    (`otherHolding`: the intro sequence's), nor while a run is open (the arc's points never come during a run);
 //  - while one of its points is held (ARC_POINT_HOLD_MS, 10 s) `holding()` is true: the page gives the engine that as
-//    `busy`, so the engine starts nothing over the point and evaluates again after;
-//  - the engine's statement row (a card or an ordinary triad) WAITS on the page while an R-adapt is pending there and for
-//    the point's hold after it is made (`statementHold`; the owner's round-6 EA-adapt-card-hold = wait: "the point first,
-//    the card after its hold"), so a new card does not replace the card whose "Test this" Hazbot points at.
+//    `busy`, so the engine starts nothing over the point and evaluates again after.
 // The arc's points are outside the engine's per-visit episode count (the engine's budget counts its own episodes; nothing
 // here is counted there or held back by it), as the intro points on this page (row WA-budget asks the owner).
-// DROPS (the rows path's, ./flood-situations.ts FLOOD_ADAPT_ROW dropWhen "adapted", FLOOD_AUTHOR_ROW "authored"): a
-// pending point is dropped when the student starts a run, at a page change, R-adapt when the student adapts that
-// statement, R-author when the student writes on the page. A refusal (the presenter could not point: "Test this" not on
-// that statement's card, the control hidden) is final, as on the rows path. Of the R-adapt points one run's close raises
-// (latest answer first) at most one is made; the rest are dropped then.
+// DROPS (the rows path's, ./flood-situations.ts FLOOD_AUTHOR_ROW dropWhen "authored"): a pending point is dropped when
+// the student starts a run, at a page change, and when the student writes on the page. A refusal (the presenter could
+// not point: the control hidden) is final, as on the rows path.
+// Plan 031 unit M (M2; the owner, 2026-12-15, verbatim: "2) Retire the nudge"; docs/completion/031-M.md): R-adapt (the
+// point at "Test this") is RETIRED: removed here with what served it only: `statementHold` (the engine's statement row
+// waiting while an adapt point was pending or held, EA-adapt-card-hold = wait), the drop "the student adapted the
+// statement", and "at most one R-adapt point of a run's close".
 import type { EvidenceEntry, SimRunLifecycle, SimRunTracker } from "@hazbot/contracts";
-import { adaptedFrom, wroteOn } from "../../evidence/arc-stages";
+import { wroteOn } from "../../evidence/arc-stages";
 import type { ArcRaiser } from "./arc-situations";
 import type { FloodCandidate } from "./flood-situations";
 import type { IntroClose } from "./intro-situations";
 
-export type EngineArcRow = "R-adapt" | "R-author";
+export type EngineArcRow = "R-author";
 
 export interface EngineArcDecision {
   readonly row: EngineArcRow;
   readonly decisionKey: string;
   readonly page: string;
-  // R-adapt: the statement whose card's "Test this" is pointed at.
-  readonly statement: string | null;
   readonly outcome: "delivered" | "refused" | "dropped";
   readonly why?: string;
 }
@@ -54,7 +50,7 @@ export interface EngineArcOptions {
   readonly otherHolding?: () => boolean;
   readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
   // The presenter (features/arc.ts): true when it carried the row out (or held it behind "Why?"); false when it could not.
-  readonly present: (row: EngineArcRow, decisionKey: string, anchor: string, statement: string | null) => boolean;
+  readonly present: (row: EngineArcRow, decisionKey: string, anchor: string) => boolean;
   // How long a point is held (the presenter's ARC_POINT_HOLD_MS); the engine waits for it.
   readonly holdMs: number;
   readonly now: () => number;
@@ -66,10 +62,8 @@ export interface EngineArcOptions {
 export interface EngineArcSource {
   // Whether one of its points is held now (the engine's `busy`).
   holding(): boolean;
-  // The engine's statement row's hold on page `page`, or null (EA-adapt-card-hold = wait).
-  statementHold(page: string | null): string | null;
   decisions(): readonly EngineArcDecision[];
-  pending(): readonly { readonly row: EngineArcRow; readonly decisionKey: string; readonly statement: string | null }[];
+  pending(): readonly { readonly row: EngineArcRow; readonly decisionKey: string }[];
   dispose(): void;
 }
 
@@ -86,15 +80,13 @@ export function createEngineArcSource(o: EngineArcOptions): EngineArcSource {
   const log: EngineArcDecision[] = [];
   let pending: Pending[] = [];
   let heldUntil = 0;
-  // The page whose R-adapt point was made last, and until when its hold lasts (the statement row waits that long).
-  let adaptHeld: { readonly page: string; readonly until: number } | null = null;
   let timer: (() => void) | null = null;
   let disposed = false;
   const pollMs = o.pollMs ?? 1000;
 
   const row = (p: Pending): EngineArcRow => p.c.row as EngineArcRow;
   const record = (p: Pending, outcome: EngineArcDecision["outcome"], why?: string) =>
-    log.push({ row: row(p), decisionKey: p.key, page: p.c.page, statement: p.c.claim, outcome, ...(why !== undefined ? { why } : {}) });
+    log.push({ row: row(p), decisionKey: p.key, page: p.c.page, outcome, ...(why !== undefined ? { why } : {}) });
   const drop = (keep: (p: Pending) => boolean, why: string) => {
     for (const p of pending) if (!keep(p)) record(p, "dropped", why);
     pending = pending.filter(keep);
@@ -141,13 +133,9 @@ export function createEngineArcSource(o: EngineArcOptions): EngineArcSource {
     }
     for (const p of [...pending]) {
       pending = pending.filter((x) => x !== p);
-      const ok = o.present(row(p), p.key, p.c.points[0]!, p.c.claim);
+      const ok = o.present(row(p), p.key, p.c.points[0]!);
       record(p, ok ? "delivered" : "refused");
       if (!ok) continue;
-      if (row(p) === "R-adapt") {
-        adaptHeld = { page: p.c.page, until: o.now() + o.holdMs };
-        drop((x) => !(row(x) === "R-adapt" && x.c.triggerSeq === p.c.triggerSeq), "another R-adapt point of the same run's close was made");
-      }
       heldUntil = o.now() + o.holdMs;
       return wake(o.holdMs);
     }
@@ -163,26 +151,16 @@ export function createEngineArcSource(o: EngineArcOptions): EngineArcSource {
     if (started) drop(() => false, "the student started a run");
     if (e.kind === "thinking") {
       const entries = o.record.entries();
-      drop((p) => !(row(p) === "R-adapt" && p.c.claim !== null && adaptedFrom(entries, p.c.claim)), "the student adapted the statement");
       drop((p) => !(row(p) === "R-author" && wroteOn(entries, p.c.page)), "the student wrote on the page");
     }
-    for (const c of raised) {
-      const key = c.row === "R-adapt" ? `${c.row}:${c.triggerSeq}:${c.claim}` : `${c.row}:${c.triggerSeq}`;
-      pending.push({ c, key });
-    }
+    for (const c of raised) pending.push({ c, key: `${c.row}:${c.triggerSeq}` });
     if (pending.length > 0 && timer === null) wake(0);
   });
 
   return {
     holding: () => o.now() < heldUntil,
-    statementHold(page) {
-      if (page === null) return null;
-      if (pending.some((p) => row(p) === "R-adapt" && p.c.page === page)) return "an adapt point is pending on this page: statement cards wait (plan 030 EA-adapt-card-hold = wait)";
-      if (adaptHeld !== null && adaptHeld.page === page && o.now() < adaptHeld.until) return "an adapt point is held on this page: statement cards wait for its hold (plan 030 EA-adapt-card-hold = wait)";
-      return null;
-    },
     decisions: () => log.map((d) => ({ ...d })),
-    pending: () => pending.map((p) => ({ row: row(p), decisionKey: p.key, statement: p.c.claim })),
+    pending: () => pending.map((p) => ({ row: row(p), decisionKey: p.key })),
     dispose() {
       disposed = true;
       timer?.();

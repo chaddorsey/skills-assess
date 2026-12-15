@@ -23,7 +23,7 @@ import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountWildfireClaimTest, mountWildfireClaims, type WildfireClaims } from "./features/wildfire-claims";
 import { mountStatement, type StatementPoser } from "./features/statement";
-import { chooseEngine, introFlowPending, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
+import { chooseEngine, introFlowPending, mountEngine, mountEngineCounterclaims, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
 import { createNextPresenter, nextOn } from "./features/next-point";
@@ -389,6 +389,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
       : mountProve(ctx, actions.record, page.id, search, { ...(openView !== null ? { view: openView } : {}), ...viewSaved });
   // Plan 031 iteration 2, I2-T2: and the page's busy, so no situation acts while a tour plays (the a1p7 tour's early Start).
   const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove, busy);
+  // Plan 031 unit M (M1): on a page whose engine chooses the moves (wildfire), "Change my mind"'s counterclaims are
+  // scheduled on the engine's page (features/engine.ts mountEngineCounterclaims); null and nothing created without the
+  // engine, the session or a counterclaim port. (Evolution Readiness's go through its situations, in mountFloodChooser.)
+  mountEngineCounterclaims(ctx, actions, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read

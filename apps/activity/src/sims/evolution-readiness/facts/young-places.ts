@@ -2,7 +2,7 @@
 // three-sunlight and build ST-E-019's reader"): the reader of ST-E-019 ("A young plant that differs from its parent can
 // grow well where the parent would wilt.", true in the model) over the per-box places three-sunlight now records (shell/
 // run.js `places()`: per (light of the box, leaf size), how many plants, with flowers, mature, healthy). Used only by the
-// arc (R-adapt, R-author) with intro on, through ./arc-reader.ts; not in facts/shown.ts's list. Pure.
+// arc (R-author; R-adapt retired in plan 031 M2) and "Change my mind" (plan 031 M1), through ./arc-reader.ts; not in facts/shown.ts's list. Pure.
 //
 // Its reveal (reveal-evo.json): "a young plant of another leaf size flowering where its parent wilted", outcome
 // `flowers`, within one run. The reading, for ONE closed run of a three-sunlight page:

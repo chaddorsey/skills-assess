@@ -1,0 +1,55 @@
+{
+  "evo cmm at load": {
+    "refused": null,
+    "family": "port",
+    "counterable": [
+      "ST-E-015",
+      "ST-E-016",
+      "ST-E-018"
+    ],
+    "status": null
+  },
+  "evo messages": [
+    "Two of the new plants are wilted.\nUse the Informat"
+  ],
+  "evo by itself": true,
+  "evo R-prove decisions": [
+    "ST-E-015 delivered",
+    "ST-E-018 suppressed: budget: one counterclaim already this visit"
+  ],
+  "evo panel": {
+    "status": {
+      "statementId": "ST-E-015",
+      "posedSeq": 23,
+      "sibling": "chick",
+      "phase": "open",
+      "attached": [],
+      "restored": false
+    },
+    "claim": "All the young of one plant are just like each other.",
+    "turns": [
+      "ChickShow me a run that changes my mind."
+    ]
+  },
+  "wildfire cmm at load": {
+    "refused": null,
+    "family": "port",
+    "counterable": [
+      "ST-W-012",
+      "ST-W-013",
+      "ST-W-014",
+      "ST-W-015"
+    ],
+    "status": null
+  },
+  "wildfire end": "ByItself",
+  "wildfire counterclaim decisions": [],
+  "ST-W-012 whyNot": "no cmm handle",
+  "ST-W-012 pose": 21,
+  "ST-W-012 panel": {
+    "claim": "Fire runs faster downhill because gravity pulls it down.",
+    "turns": [
+      "ChickShow me a run that changes my mind."
+    ]
+  }
+}

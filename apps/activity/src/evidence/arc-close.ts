@@ -1,10 +1,13 @@
 // Plan 030 EA (docs/completion/030-EA.md; the owner's round-4 answers BR4-E-adapt and BR4-E-author = after-intro): the
-// arc's two moments read at a run's CLOSE from a family's per-statement reading of that run, family-neutral and pure. Used
+// arc's moment read at a run's CLOSE from a family's per-statement reading of that run, family-neutral and pure. Used
 // by the rows path (engine/external/arc-situations.ts) for a family whose seen-enough moments are not per statement
-// (Evolution Readiness: per page). Flood's own R-adapt and R-author (engine/external/flood-situations.ts adaptAt,
-// authorAtClose) are unchanged and do not read this module.
+// (Evolution Readiness: per page). Flood's own R-author (engine/external/flood-situations.ts authorAtClose) is unchanged
+// and does not read this module.
+// Plan 031 unit M (M2; the owner, 2026-12-15, verbatim: "2) Retire the nudge"; docs/completion/031-M.md): R-adapt is
+// retired, so `adaptAtRunClose` (R-adapt at a run's close) is removed. Plan 031 unit M (M1): the family's per-run reader
+// (`ArcReader`) is also read by "Change my mind" on wildfire and Evolution Readiness (engine/external/counterclaims.ts).
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { adaptedFrom, heldStatements } from "./arc-stages";
+import { heldStatements } from "./arc-stages";
 
 // What a family's reader says of ONE closed run of a page.
 export interface ArcRunReading {
@@ -15,22 +18,6 @@ export interface ArcRunReading {
   canTell(id: string): boolean;
 }
 export type ArcReader = (entries: readonly EvidenceEntry[], page: string, startedSeq: number) => ArcRunReading;
-
-// R-adapt at a run's close (the brief: "the point at 'Test this' when a later run shows again a statement the student has
-// answered"; Part C C3 option (a)): the statements, latest answer first, that the student answered Agree or Disagree
-// citing a run BEFORE this run started, that this run showed, that "Test this" may take up (`testFromIds`) and that the
-// student has not adapted yet. The answer cites a run, as flood's adaptMomentAt reads an answer.
-export function adaptAtRunClose(entries: readonly EvidenceEntry[], startedSeq: number, reading: ArcRunReading, testFromIds: ReadonlySet<string>): string[] {
-  const out: string[] = [];
-  for (let i = entries.length - 1; i >= 0; i--) {
-    const e = entries[i]!;
-    if (e.kind !== "statement" || e.seq >= startedSeq || (e.response !== "agree" && e.response !== "disagree") || e.evidence.length === 0) continue;
-    const id = e.statementId;
-    if (out.includes(id) || !reading.shown.has(id) || !testFromIds.has(id) || adaptedFrom(entries, id)) continue;
-    out.push(id);
-  }
-  return out;
-}
 
 // R-author at a run's close (Part C C3: "a run that showed enough of NO statement the student holds"): "show-none" when
 // the run showed none of the statements the student holds (answered Agree or Disagree, or adapted) and the family can

@@ -155,31 +155,22 @@ async function a2p4ToSt006(search: string, o: { readonly skipWhy?: boolean } = {
   return p;
 }
 
-describe("plan 030 WA: the adapt point on a2p4 (R-adapt at the run's close, EA-adapt-moment = run-end)", () => {
-  it("ST-W-006 answered citing a calm run; a 20 mph run ends -> the wordless ring on that card's \"Test this\", from home; the statement row waits while it is pending and held", async () => {
+// Plan 031 unit M (M2, named edits; the owner, 2026-12-15: "Retire the nudge"; docs/completion/031-M.md): R-adapt is
+// retired. The first case (the ring on ST-W-006's "Test this", the statement row held while it is pending and held) is
+// rewritten: the same walk now raises no point and holds nothing. Removed: "the card closed before the run's end:
+// refused". The other cases (no point) stand as they were.
+describe("plan 031 M2: no adapt point on a2p4 (was plan 030 WA, R-adapt at the run's close)", () => {
+  it("ST-W-006 answered citing a calm run; a 20 mph run ends -> no point, no ring, and the engine's statement row is not held", async () => {
     const p = await a2p4ToSt006(`${BASE}&intro=1`);
     expect(p.debug.arcRefused).toBeUndefined();
     expect(p.test).not.toBeNull();
     await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.WINDY, 20);
-    const close = p.closes().at(-1)!;
-    expect(p.debug.arc.pending()).toEqual([{ row: "R-adapt", decisionKey: `R-adapt:${close}:ST-W-006`, statement: "ST-W-006" }]);
-    expect(p.debug.arc.hold()).toMatch(/adapt point is pending/);
-    // The engine's statement row waits meanwhile (an outside start is refused with the hold's reason).
-    expect(p.engine.startStatement("ST-W-007", "rival", { source: "rules" })).toMatchObject({ ok: false, reason: "not-poseable", detail: expect.stringMatching(/adapt point is pending/) });
-    for (let k = 0; k < 60 && !p.decisions().includes(`R-adapt:${close}:ST-W-006 delivered`); k++) await p.quiet(500);
-    expect(p.decisions()).toContain(`R-adapt:${close}:ST-W-006 delivered`);
-    // While the point is held (10 s) the engine is busy: it starts nothing.
-    expect(p.engine.startStatement("ST-W-007", "rival", { source: "rules" })).toMatchObject({ ok: false, reason: "episode-open" });
-    await p.quiet(5_000);
-    expect(p.debug.arc.carried()).toEqual([{ row: "R-adapt", decisionKey: `R-adapt:${close}:ST-W-006`, at: "page:test-this" }]);
-    const acts = p.record.entries().filter((e) => e.kind === "action-dispatched" && e.seq > close).map((e) => (e as { action: { type: string } }).action.type);
-    const i = acts.indexOf("pulse");
-    expect(acts.slice(i - 3, i + 1)).toEqual(["goHome", "lookAt", "pointAt", "pulse"]);
-    expect(pointsAt(p.record.entries())).toContain("page:test-this");
-    expect(pulses(p.record.entries())).toContain("page:test-this");
-    // Home after the hold; the hold on the statement row is over.
-    await p.quiet(15_000);
-    expect(p.debug.arc.hold()).toBeNull();
+    expect(p.debug.arc.pending()).toEqual([]);
+    expect(p.debug.arc.hold).toBeUndefined();
+    await p.quiet(30_000);
+    expect(p.decisions()).toEqual([]);
+    expect(pointsAt(p.record.entries())).not.toContain("page:test-this");
+    expect(pulses(p.record.entries())).not.toContain("page:test-this");
   });
 
   // Plan 031 unit H (H1, named edit): was '"Why?" left open over the run: the point is held, and made when the student
@@ -226,16 +217,6 @@ describe("plan 030 WA: the adapt point on a2p4 (R-adapt at the run's close, EA-a
     await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.WINDY, 20);
     await p.quiet(30_000);
     expect(p.decisions()).toEqual([]);
-    expect(pulses(p.record.entries())).not.toContain("page:test-this");
-  });
-
-  it("the card closed before the run's end: refused (the presenter needs ST-W-006's card on screen)", async () => {
-    const p = await a2p4ToSt006(`${BASE}&intro=1`);
-    cardEl()!.querySelector<HTMLButtonElement>('[data-testid="statement-close"]')?.click();
-    await p.run([PLAINS, PLAINS], [FLAT_A, FLAT_B], OUT.WINDY, 20);
-    await p.quiet(30_000);
-    const close = p.closes().at(-1)!;
-    expect(p.decisions()).toEqual([`R-adapt:${close}:ST-W-006 refused`]);
     expect(pulses(p.record.entries())).not.toContain("page:test-this");
   });
 });
