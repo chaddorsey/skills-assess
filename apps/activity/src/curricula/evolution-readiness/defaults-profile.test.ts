@@ -61,17 +61,20 @@ function erRecord(page: string): EvidenceRecord {
 describe("plan 028 AP2: Evolution Readiness's defaults profile", () => {
   // Plan 030 EA (named edit; the owner's round-5 R5-merge, "Merge and leave intro=1 on for testing"): intro=1 appended
   // last, as in flood's profile. Was: no intro, the list ending at tour=1.
-  it("is flood's switches for evo's released members, in flood's order; no drafts, storyboard, opening, cmm, ladder, fade or companion", () => {
+  // Plan 031, unit W5 (named edit; the owner, "Put storyboards and replay on for evo by default."; was "no drafts,
+  // storyboard, opening ..." with "storyboard" in the not-contained list below): storyboard=1 after tour=1, in flood's order.
+  it("is flood's switches for evo's released members, in flood's order; no drafts, opening, cmm, ladder, fade or companion", () => {
     expect(DEFAULTS_PROFILE[SIM]!.map(([k, v]) => `${k}=${v}`)).toEqual([
       "claims=1", "statements=1", "situations=1", "glosses=1", "resources=1", "triads=1", "family=1", "starters=1", "nextpage=1",
       // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending "intro=1".
-      "attach=1", "question=1", "context=1", "notebook=1", "tour=1", "intro=1", "next=1",
+      // Plan 031, unit W5 (named edit): "storyboard=1" after "tour=1". Was "tour=1", "intro=1".
+      "attach=1", "question=1", "context=1", "notebook=1", "tour=1", "storyboard=1", "intro=1", "next=1",
     ]);
     const flood = DEFAULTS_PROFILE["flooding-model"]!.map(([k]) => k);
     const keys = DEFAULTS_PROFILE[SIM]!.map(([k]) => k);
     for (const k of keys) expect([k, flood.includes(k)]).toEqual([k, true]);
     expect(keys).toEqual(flood.filter((k) => keys.includes(k)));
-    for (const k of ["drafts", "storyboard", "opening", "cmm", "prove", "flood-ladder", "fade", "companion", "open", "ask", "revisit", "open-statements"]) expect([k, keys.includes(k)]).toEqual([k, false]);
+    for (const k of ["drafts", "opening", "cmm", "prove", "flood-ladder", "fade", "companion", "open", "ask", "revisit", "open-statements"]) expect([k, keys.includes(k)]).toEqual([k, false]);
   });
 
   it("with no switch in the address every switch of the profile reads on and drafts stays off; a switch the URL names wins", () => {

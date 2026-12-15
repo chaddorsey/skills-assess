@@ -35,6 +35,7 @@ import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { acrossRunWordsFor } from "./engine-words";
 import { cardsOn } from "./cards-switch";
+import { predictOn } from "./predict-switch";
 import { createExternal, type External } from "../engine/external/propose";
 import { createWildfireSituationsSource, type WildfireSituationsMember } from "../engine/external/wildfire-situations";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
@@ -332,6 +333,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     ...(situationsHere ? { statementPosing: "external" as const } : {}),
     // Plan 020, unit AP2 (WF2's F1): the approved W-EN-W words rows 2, 3 and 4 speak on a page compared across runs.
     acrossRunWords: acrossRunWordsFor(pageSearch()),
+    // Plan 031, unit W4 (the owner: "Let's put predictions behind a switch and off by default."): row 1, the prediction
+    // invitation, only with predict=1 (in no profile); otherwise the engine behaves as if row 1 were already spent.
+    predict: predictOn(pageSearch()),
     // Plan 020, unit WF5: with cards=1 the rules read the claim cards card by card (engine/state/cards.ts).
     ...(cardsOn(pageSearch()) ? { claimReading: "cards" as const } : {}),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.

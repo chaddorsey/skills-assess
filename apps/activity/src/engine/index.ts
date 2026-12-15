@@ -147,6 +147,9 @@ export interface EngineOptions {
   // compared across runs (policy/causal.ts AcrossRunWords), given by features/engine.ts from the approved W-EN-W rows.
   // Absent (every caller before AP2 and every test that does not name it), the policy is exactly as before.
   readonly acrossRunWords?: AcrossRunWords;
+  // Plan 031, unit W4 (features/predict-switch.ts): false turns the causal policy's row 1 (the prediction invitation)
+  // off, as if already spent. Absent (every caller before W4) or true: exactly as before.
+  readonly predict?: boolean;
   // Plan 020, unit WF5 (docs/completion/020-WF5.md; the review sheet docs/pedagogy/review/wildfire-engine-claim-cards-
   // 2026-12-11.md, WE-1, WE-2 B, WE-3 B, WE-5 B, WE-6 B, approved by the owner 2026-12-11): how the rules read the
   // claim cards. "page" (the default; every caller before WF5): every `think` version on the page is one standing
@@ -314,6 +317,7 @@ export function createEngine(opts: EngineOptions): Engine {
     signals,
     elicitTimeoutMs: timing.elicitTimeoutMs,
     ...(opts.acrossRunWords ? { acrossRunWords: opts.acrossRunWords } : {}),
+    ...(opts.predict === false ? { predict: false } : {}),
   });
 
   // After a reload the record says what was already acted on.
