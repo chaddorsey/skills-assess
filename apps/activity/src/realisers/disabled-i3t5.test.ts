@@ -39,12 +39,12 @@ describe("no point and no ring at a disabled control", () => {
   });
 });
 
-describe("for unit F: the intro sequence's run nudge still comes after a completed run (evidence, not a fix)", () => {
-  // The owner's rule "the first-run nudge does not fire after a run has been completed" is not met by R-intro-runs,
-  // which by design (plan 030 B3.1) points at Start after each of the first INTRO_RUNS_N run closes. Unit F's I3-F2
-  // replaces this wait; this test pins today's behaviour so that change is seen.
-  it("one closed run, nothing saved: R-intro-runs (a point at Start)", () => {
+describe("unit F replaced the intro sequence's run nudge (plan 031 I3-F2)", () => {
+  // Was (unit T, evidence): after one closed run with nothing saved, R-intro-runs pointed at Start, against the owner's
+  // rule "the first-run nudge does not fire after a run has been completed". Unit F's I3-F2 replaced that wait: after
+  // the first completed run the prompt is at "Save this run" (R-intro-save), never at Start.
+  it("one closed run, nothing saved: R-intro-save (a point at Save this run), not a point at Start", () => {
     expect(INTRO_RUNS_N).toBeGreaterThanOrEqual(2);
-    expect(introNudgeAtClose({ closed: 1, saved: 0, done: false, saveNudges: 0, supports: false })).toBe("R-intro-runs");
+    expect(introNudgeAtClose({ closed: 1, saved: 0, done: false, saveNudges: 0, supports: false })).toBe("R-intro-save");
   });
 });
