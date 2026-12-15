@@ -464,3 +464,11 @@ graph gloss to "Shows the number of acres burned in each zone."" So: slide B2 us
 photos (download of exactly those two files allowed; listed in `public/resource-media/SOURCES.md`), not the drought
 map; and wildfire's Graph-tab gloss is "Shows the number of acres burned in each zone." (this supersedes the
 `W3-gloss-wf-graph` answer in responses.json).
+
+**State after unit G (2026-12-15).** Unit G is merged into `ux031` (merge `f872d377`); on the merged tree tsc is clean
+for the five packages, activity vitest is 468 files / 6,158 passed, stage vitest 359 passed. Note and open rows:
+`docs/completion/031-G.md` on `ux031`. One file was downloaded, not two (the activity stores both hill photos as one
+side-by-side picture, `wildfire/DryandRainySeasons2.jpg`). Open for the owner: the posted card in My Posted Claims
+still reads "I claim" above its DISAGREE stamp (only pills changed); the Lab's three glosses show only with `tour=1`,
+which the Lab's profile lacks; Hazbot's upward look (head pitch cap 8 -> 20 degrees when pointing above his head) is
+unit-tested but unseen in a browser; alt texts for slides B1 and B2 are still drafts (the pictures show with empty alt).
