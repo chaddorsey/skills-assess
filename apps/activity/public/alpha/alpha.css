@@ -1,18 +1,51 @@
-/* Plan 032, unit CF4: the /alpha pages (docs/completion/032-CF.md). Plain and self-contained: no web fonts, no scripts. */
-:root { color-scheme: light; --ink: #1d2433; --muted: #5a6475; --line: #d9dee7; --accent: #1f5fbf; --bg: #f7f8fa; }
+/* Plan 032: the /alpha landing pages and gallery (the owner's design, 2026-12-15). */
+@import url("https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&family=Fraunces:opsz,wght@9..144,600&display=swap");
+:root { --paper: #efe9df; --ink: #2b2620; --red: #c1272d; --sticker: #f6c343; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
-main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-h1 { font-size: 1.75rem; margin: 0 0 8px; }
-p { margin: 0 0 16px; color: var(--muted); }
-a { color: var(--accent); }
-.back { display: inline-block; margin-bottom: 20px; font-size: 0.95rem; }
-.grid { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
-.card:hover, .card:focus-visible { border-color: var(--accent); }
-.card img, .card .noimg { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9edf3; }
-.card .noimg { display: flex; align-items: center; justify-content: center; color: var(--muted); }
-.card span { display: block; padding: 12px 14px; font-weight: 600; }
-.hero { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 8px 0 20px; }
-.start { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
-.start:hover, .start:focus-visible { background: #174a96; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: "Fraunces", Georgia, "Times New Roman", serif; min-height: 100vh;
+  background-image: radial-gradient(rgba(60, 45, 20, 0.06) 1px, transparent 1px); background-size: 18px 18px; }
+a { color: inherit; }
+main { max-width: 980px; margin: 0 auto; padding: 40px 24px 64px; text-align: center; position: relative; }
+h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; margin: 8px 0 28px; letter-spacing: -0.01em; }
+.back { display: inline-block; font: 600 15px/1 system-ui, sans-serif; text-decoration: none; opacity: 0.65; margin-bottom: 14px; }
+.back:hover, .back:focus-visible { opacity: 1; text-decoration: underline; }
+
+/* The screenshot, as a print on the desk. */
+.shot { position: relative; display: block; max-width: 860px; margin: 0 auto; padding: 14px; background: #fff; border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(40, 30, 10, 0.18), 0 18px 40px rgba(40, 30, 10, 0.22); transform: rotate(-0.8deg); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 3px; }
+
+/* The rubber stamp. */
+.stamp { font-family: "Stardos Stencil", "Stencil", Impact, "Arial Black", sans-serif; font-weight: 700; text-transform: uppercase;
+  color: var(--red); border: 0.09em solid var(--red); outline: 0.035em solid var(--red); outline-offset: 0.06em; border-radius: 0.12em;
+  padding: 0.08em 0.3em 0.02em; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; opacity: 0.92; mix-blend-mode: multiply;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.6 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.6 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.shot .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-16deg); font-size: clamp(34px, 9.5vw, 104px); pointer-events: none; }
+
+/* The sticker. */
+.sticker { display: inline-block; font: 800 1em/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.02em; color: #2b2620;
+  background: var(--sticker); border: 0.16em solid #fff; border-radius: 0.55em; padding: 0.32em 0.7em 0.36em;
+  box-shadow: 0 2px 3px rgba(40, 30, 10, 0.3), 0 8px 16px rgba(40, 30, 10, 0.18); }
+.shot .sticker { position: absolute; left: -22px; bottom: -20px; transform: rotate(6deg); font-size: clamp(20px, 3.4vw, 34px); pointer-events: none; }
+
+.explore { display: inline-block; margin-top: 44px; font-size: clamp(34px, 6vw, 60px); font-weight: 600; text-decoration: none;
+  border-bottom: 0.07em solid var(--red); padding: 0 0.1em 0.02em; transition: transform 0.15s ease; }
+.explore::after { content: " \2192"; }
+.explore:hover, .explore:focus-visible { transform: translateX(6px); color: var(--red); }
+
+/* The gallery. */
+.gallery { max-width: 1040px; padding-top: 110px; padding-bottom: 130px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; margin-top: 12px; }
+.card { display: block; background: #fff; padding: 12px 12px 0; border-radius: 6px; text-decoration: none;
+  box-shadow: 0 2px 4px rgba(40, 30, 10, 0.16), 0 12px 26px rgba(40, 30, 10, 0.18); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.card:nth-child(odd) { transform: rotate(-0.7deg); }
+.card:nth-child(even) { transform: rotate(0.6deg); }
+.card:hover, .card:focus-visible { transform: translateY(-4px) rotate(0deg); box-shadow: 0 4px 6px rgba(40, 30, 10, 0.18), 0 20px 38px rgba(40, 30, 10, 0.24); }
+.card img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.card span { display: block; padding: 14px 6px 16px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; }
+.gallery > .stamp { position: absolute; top: 34px; right: 18px; transform: rotate(-8deg); font-size: clamp(26px, 4.6vw, 46px); }
+.gallery > .sticker { position: absolute; left: 14px; bottom: 46px; transform: rotate(6deg); font-size: clamp(20px, 3vw, 30px); }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .shot .sticker { left: -8px; bottom: -14px; } }
+@media (prefers-reduced-motion: reduce) { .card, .explore { transition: none; } }
