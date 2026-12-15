@@ -164,6 +164,25 @@ export function shapeTour(text: string, play: string | null): { readonly text: s
   return { text: withMoves(ended.text), endOnPlay: ended.how };
 }
 
+// Plan 031 iteration 3, I3-T1: the tour without its closing `clearPulse` (the last line of its last stop) and its tail
+// (`goHome` and after), so its last ring and point stand when it finishes (features/tour.ts `linger`). Used only on a
+// tour that ends on Play.
+export function holdLastStop(text: string): string {
+  const parts = tourParts(text);
+  const stops = [...parts.stops];
+  const last = stops.length - 1;
+  if (last < 0) return text;
+  const lines = [...stops[last]!.lines];
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const t = lines[i]!.trim();
+    if (t === "" || t.startsWith("#")) continue;
+    if (t === "clearPulse") lines.splice(i, 1);
+    break;
+  }
+  stops[last] = { target: stops[last]!.target, lines };
+  return joinParts({ stops, tail: [] });
+}
+
 // Every `tour-*` script of `scripts` shaped (any other script unchanged), and how each came to end on Play.
 export function shapeTours(scripts: { readonly [name: string]: string }, play: string | null): { readonly scripts: { readonly [name: string]: string }; readonly endOnPlay: { readonly [name: string]: EndOnPlay } } {
   const out: Record<string, string> = {};

@@ -22,7 +22,7 @@ import { checkReady, placed, READY_POLL_MS, startReady, tourTargets, type ReadyV
 import { pageSearch } from "../defaults";
 import { curriculumFor } from "../curricula/index";
 import { captionedTours, createCaptionBox, type CaptionBox } from "./tour-captions";
-import { playControlOf, shapeTours } from "./tour-stops";
+import { holdLastStop, playControlOf, shapeTours } from "./tour-stops";
 import { createTourGlossBox, type TourGlossBox } from "./tour-glosses";
 import type { GlossSpec } from "./glosses";
 
@@ -57,7 +57,11 @@ export function mountTour(
   // Plan 031, unit T (T2, T3; features/tour-stops.ts): every page tour shaped on the page: it ends on the simulation's
   // Play/Start control (its layout's `playControl`; none: unchanged), and Hazbot moves to each anchor he points at, the
   // ring first. Before the captions are put in, so a caption follows the (moved) ring of its control.
-  const shaped = shapeTours(simScripts, playControlOf(ctx.sim.layout));
+  const shapedAll = shapeTours(simScripts, playControlOf(ctx.sim.layout));
+  // Plan 031 iteration 3, I3-T1 (features/tour.ts `linger`): a tour that ends on Play keeps its Play ring and Hazbot's
+  // point at it when it finishes, until the student acts (Start): its closing clearPulse and goHome are taken off.
+  const lingering = new Set(Object.entries(shapedAll.endOnPlay).filter(([, how]) => how !== "no-play-control").map(([name]) => name));
+  const shaped = { ...shapedAll, scripts: Object.fromEntries(Object.entries(shapedAll.scripts).map(([n, t]) => [n, lingering.has(n) ? holdLastStop(t) : t])) };
   const captioned = captionedTours(shaped.scripts, member);
   const anchorRect = bridge.anchorRect?.bind(bridge);
   // Plan 031, unit T (T1; features/tour-glosses.ts): the ringed control's approved gloss, shown with the tour (tour=1
@@ -108,6 +112,7 @@ export function mountTour(
     onIdle,
     ...(captionBox ? { captions: { rows: captioned.rows, show: captionBox.show, clear: captionBox.clear } } : {}),
     ...(glossBox ? { rings: { ring: glossBox.ring, unring: glossBox.unring } } : {}),
+    linger: (name) => lingering.has(name),
   });
   ctx.debug.tour = {
     status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown,

@@ -91,7 +91,15 @@ export function createRealisers(context: RealiserContext): RealiserTable {
       context.character ? accept(context.character.play(action.name)) : refuse(NO_CHARACTER),
     goHome: (_action, context) => (context.character ? accept(context.character.goHome()) : refuse(NO_CHARACTER)),
     pulse: (action, context) => (context.surface ? accept(context.surface.pulse(action.anchor)) : refuse(NO_SURFACE)),
-    clearPulse: (_action, context) => (context.surface ? accept(context.surface.clearPulse()) : refuse(NO_SURFACE)),
+    // Plan 031 iteration 3, I3-T1 (the owner: "The robot stays pointing right after the tour"): a point's hold ends with
+    // its ring, so clearing the rings also puts Hazbot back in his neutral pose facing forward (every point path: the
+    // tour's stops, the arc's, the intro's, the first-run nudge's, the next-page point's). He is never left pointing.
+    clearPulse: (_action, context) => {
+      if (!context.surface) return refuse(NO_SURFACE);
+      const r = accept(context.surface.clearPulse());
+      context.character?.faceForward?.();
+      return r;
+    },
     say: words,
     setPrompt: words,
     clearPrompt: (_action, context) => {

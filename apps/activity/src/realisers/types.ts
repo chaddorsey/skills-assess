@@ -53,6 +53,9 @@ export interface CharacterPort {
   pointAt(point: Point): PortResult;
   play(emote: Emote): PortResult;
   goHome(): PortResult;
+  // Plan 031 iteration 3, I3-T1: back to the neutral pose facing forward (a held point released). Optional: a port
+  // without it leaves the pose as it was.
+  faceForward?(): void;
   // A bubble at Hazbot's head. May throw or reject to refuse (e.g. quieted).
   say(text: string): PortResult;
 }

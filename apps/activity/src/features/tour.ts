@@ -121,6 +121,8 @@ export interface TourStatus {
   readonly state: "idle" | "waiting" | "playing";
   readonly visits: readonly TourVisit[];
   readonly reward: { readonly armed: boolean; readonly fired: boolean };
+  // Plan 031 iteration 3, I3-T1: a finished tour's last stop still standing (`linger`). Absent in older readers' data.
+  readonly lingering?: boolean;
 }
 
 export interface TourOptions {
@@ -148,6 +150,13 @@ export interface TourOptions {
   readonly captions?: TourCaptions;
   // Plan 031, unit T: the page's tour rings (TourRings). Absent: nothing is told.
   readonly rings?: TourRings;
+  // Plan 031 iteration 3, I3-T1 (the owner: "he should point at Start and Start should flash, but after the simulation is
+  // started, he should face forward until needed again"): whether the script named `name`, once FINISHED, leaves its last
+  // ring and point standing (features/tour-mount.ts: a page tour shaped to end on Play, its closing clearPulse and goHome
+  // taken off). They stand, with the stop's caption, until the student's next act on the simulation (a Start among
+  // them) or another page is entered; then the ring and caption are cleared and Hazbot goes home (tidy), where he faces
+  // forward. The tour is idle meanwhile (the engine may act). Absent: nothing lingers, as before.
+  readonly linger?: (name: string) => boolean;
 }
 
 export interface Tour {
@@ -176,6 +185,16 @@ export function createTour(o: TourOptions): Tour {
     o.dispatch({ source: "script", action: { type: "goHome" }, owner });
   };
   // Ends the current tour, if any.
+  // Plan 031 iteration 3, I3-T1: a finished tour's last ring and point, standing until the student acts (`linger`).
+  let lingering: { readonly owner: string } | null = null;
+  const endLinger = (why: string) => {
+    const l = lingering;
+    if (l === null) return;
+    lingering = null;
+    tidy(l.owner);
+    o.captions?.clear(why);
+    o.rings?.unring(why);
+  };
   const end = (how: TourEnd, by: string | null = null, notify = true) => {
     const c = current;
     if (!c) return;
@@ -186,10 +205,12 @@ export function createTour(o: TourOptions): Tour {
       if (wasPlaying) tidy(c.owner);
     }
     state = "idle";
-    // Plan 020, unit FR2: a caption ends with its tour, however it ends.
-    o.captions?.clear(`the tour ${how}`);
+    const stays = how === "finished" && o.linger?.(visits[c.index]!.script) === true;
+    if (stays) lingering = { owner: c.owner };
+    // Plan 020, unit FR2: a caption ends with its tour, however it ends (Plan 031 I3-T1: but a lingering last stop's).
+    if (!stays) o.captions?.clear(`the tour ${how}`);
     // Plan 031, unit T: and so does a ring's gloss.
-    o.rings?.unring(`the tour ${how}`);
+    if (!stays) o.rings?.unring(`the tour ${how}`);
     patch(c.index, { end: how, stoppedBy: by, endSeq: visits[c.index]!.startSeq === null ? null : lastSeq() });
     if (notify) o.onIdle?.();
   };
@@ -198,6 +219,8 @@ export function createTour(o: TourOptions): Tour {
     if (disposed) return;
     const name = tourScriptName(page);
     const text = Object.hasOwn(o.scripts, name) ? o.scripts[name] : undefined;
+    // Plan 031 iteration 3, I3-T1: another page entered ends a lingering last stop.
+    endLinger("another page was entered");
     // The page left ends its tour; the engine hears of it only if no tour follows.
     if (current) end("left", null, text === undefined);
     if (text === undefined) return;
@@ -262,6 +285,8 @@ export function createTour(o: TourOptions): Tour {
   // The student's first act on the simulation stops the tour (waiting or playing).
   const acts: ReadonlySet<string> = new Set(o.studentActs ?? DEFAULT_STUDENT_ACTS);
   const unsubStream = o.stream.subscribe((e: StreamEvent) => {
+    // Plan 031 iteration 3, I3-T1: the student's act ends a lingering last stop (Start pressed, or anything else).
+    if (!disposed && lingering !== null && isStudentAct(e.name, acts)) defer(() => endLinger(`the student's ${e.name}`));
     if (disposed || !current || !isStudentAct(e.name, acts)) return;
     const mine = current.token;
     defer(() => {
@@ -292,10 +317,11 @@ export function createTour(o: TourOptions): Tour {
 
   return {
     busy: () => state !== "idle",
-    status: () => ({ state, visits: visits.map((v) => ({ ...v })), reward: { armed: reward !== null && !rewardFired, fired: rewardFired } }),
+    status: () => ({ state, visits: visits.map((v) => ({ ...v })), reward: { armed: reward !== null && !rewardFired, fired: rewardFired }, lingering: lingering !== null }),
     dispose() {
       if (disposed) return;
       end("left");
+      endLinger("the tour was disposed");
       disposed = true;
       unsubStream();
       unsubRecord();

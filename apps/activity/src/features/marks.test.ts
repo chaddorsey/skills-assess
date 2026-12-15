@@ -7,7 +7,7 @@ import { LiveRecord } from "../sims/flooding-model/seen-enough.testkit";
 import { floodAdapter } from "../sims/flooding-model/adapter";
 import { FLOOD_MARKS } from "../sims/flooding-model/marks";
 import { FLOOD_GLOSSES } from "./glosses";
-import { checkMarks, graphPeak, MARK_RING_CLASS, mountMarks, settingValue, shownOnEarlierPage, type MarksBridge } from "./marks";
+import { checkMarks, graphPeak, MARK_POINT_HOLD_MS, MARK_RING_CLASS, mountMarks, settingValue, shownOnEarlierPage, type MarksBridge } from "./marks";
 
 const PLOT: Rect = { x: 900, y: 130, width: 480, height: 560 };
 const FRAME: Rect = { x: 300, y: 16, width: 1120, height: 700 };
@@ -186,6 +186,26 @@ describe("the page: mountMarks", () => {
         { mark: "W4-relief", shown: true, rect: expect.anything() },
         { mark: "W4-relief", ended: "the student's SidePanelTabChanged" },
       ]);
+    });
+    // Plan 031 iteration 3, I3-T1 (the owner: "The Maps ring stays and keeps blinking until clicked"; "After the tour, the
+    // robot points toward Start but Maps blinks instead"): the cause was this mark, held while the tour played and drawn
+    // at the Maps tab right after it, until the student's next act. Now it is not drawn once the tour has rung the Maps
+    // tab in the session, and any point's ring ends after MARK_POINT_HOLD_MS.
+    it("I3-T1: not drawn after the page tour rang the Maps tab in this session", () => {
+      const r = new LiveRecord("a1p7", "i3t1-after-tour");
+      r.record.append({ kind: "action-dispatched", source: "script", action: { type: "pulse", anchor: "maps-tab" } } as never);
+      const { h } = mount("?glosses=1", "a1p7", { mapType: "topo" }, {}, r);
+      tick();
+      expect(rings()).toHaveLength(0);
+      expect(h!.log().filter((l) => l.mark === "W4-relief")).toEqual([{ mark: "W4-relief", shown: false, why: "maps-tab was already rung in this session (the page tour)" }]);
+    });
+    it("I3-T1: drawn without a tour, it ends after MARK_POINT_HOLD_MS when the student does not act", () => {
+      const { h } = mount("?glosses=1");
+      tick();
+      expect(rings()).toHaveLength(1);
+      vi.advanceTimersByTime(MARK_POINT_HOLD_MS);
+      expect(rings()).toHaveLength(0);
+      expect(h!.log().filter((l) => l.mark === "W4-relief").at(-1)).toEqual({ mark: "W4-relief", ended: "its hold ended" });
     });
     it("waits for the opening, the bridge and any tour", async () => {
       let dismiss!: () => void;

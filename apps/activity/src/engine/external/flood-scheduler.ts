@@ -260,6 +260,8 @@ export type FloodSuppression =
   // Plan 020, unit PA1: D4 maxVisitMoves (flood: 4) reached on this visit.
   | "budget: the visit's cap of moves already reached"
   | "did it unaided first (a run started)"
+  // Plan 031 iteration 3, I3-T1: the page tour's last stop pointed at the same control (R-first-run's Start).
+  | "the page tour pointed at it"
   | "did it unaided first (looked)"
   | "no quiet moment before the student left"
   | "a run in progress until the student left"
@@ -589,6 +591,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         if (!sameQuestion(capQuestion, e)) visitMoves = 0;
         capQuestion = e;
       }
+    }
+    // Plan 031 iteration 3, I3-T1: the page tour ringing a control a pending point names (its last stop at Start) drops
+    // that point (R-first-run raised before the tour, held while it played): one Start point after the tour, not two.
+    if (e.kind === "action-dispatched" && e.source === "script" && e.action.type === "pulse") {
+      const anchor = (e.action as { readonly anchor?: string }).anchor;
+      pend = pend.filter((x) => {
+        if (x.c.row === "R-first-run" && anchor !== undefined && x.c.points.includes(anchor)) return out.push(decide(x.c, "suppressed", "the page tour pointed at it", e.at)), false;
+        return true;
+      });
     }
     // Plan 030, unit U7: a save of a run of its page drops the pending intro save point.
     if (e.kind === "saved" && pend.some((x) => rowFor(x.c.row).dropWhen === "saved")) {

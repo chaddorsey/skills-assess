@@ -38,6 +38,17 @@ import { shownAs, wordingRow } from "./scaffold-words";
 import { DEFAULT_STUDENT_ACTS, isStudentAct } from "./tour";
 
 export const MARKS_POLL_MS = 250;
+// Plan 031 iteration 3, I3-T1 (docs/completion/031-T.md; the owner, 2026-12-14: "The Maps ring stays and keeps blinking
+// until clicked"): a point's ring ends after this long even when the student does not act (it ended only at the
+// student's next act before, so after a tour it blinked on until a click). The same hold as Hazbot's points (arc.ts).
+export const MARK_POINT_HOLD_MS = 10_000;
+
+// Plan 031 iteration 3, I3-T1: whether the record shows `anchor` already rung in this session (a `pulse` of it was
+// dispatched, by the page tour or any point): the first-time point at it is then not made, its purpose served. Measured
+// cause of the owner's after-tour Maps ring: the W4-relief mark waits while the tour plays (`busy`), then rang the Maps
+// tab right after the tour, which had just rung it, while Hazbot pointed at Start (marks-i3t1.test.ts).
+export const rungInSession = (entries: readonly EvidenceEntry[], anchor: string): boolean =>
+  entries.some((e) => e.kind === "action-dispatched" && e.action.type === "pulse" && (e.action as { readonly anchor?: string }).anchor === anchor);
 // The side of the square a graph point's ring is drawn around.
 export const MARK_POINT_PX = 16;
 // The gap between the simulation's frame and a key under it, and between two keys.
@@ -155,6 +166,8 @@ export interface MarksOptions {
   readonly busy?: () => boolean;
   readonly pollMs?: number;
   readonly host?: HTMLElement;
+  // Plan 031 iteration 3, I3-T1: how long a point's ring lasts at most (tests). Default MARK_POINT_HOLD_MS.
+  readonly holdMs?: number;
 }
 
 // The tour ring's look (index.html `.pulse-ring`), given inline so a mark's ring is drawn as Hazbot's is without
@@ -264,6 +277,12 @@ export function mountMarks(
     const m = p.mark;
     if (m.kind === "point-first-shown") {
       if (!bridge.ready() || (opts.busy?.() ?? false)) return;
+      // Plan 031 iteration 3, I3-T1: not after the tour (or any point) has rung the anchor in this session.
+      if (rungInSession(record.entries(), m.anchor)) {
+        p.done = true;
+        log.push({ mark: m.id, shown: false, why: `${m.anchor} was already rung in this session (the page tour)` });
+        return;
+      }
       const a = bridge.anchorRect(m.anchor);
       if (!a.found || a.rect.width === 0) return;
       p.done = true;
@@ -275,6 +294,11 @@ export function mountMarks(
       p.ring = placeRing({ anchor: m.id, lookup, host, className: MARK_RING_CLASS });
     } else return;
     ringStyle(p.ring.element);
+    // Plan 031 iteration 3, I3-T1: and it ends after MARK_POINT_HOLD_MS, whatever the student does.
+    const mine = p.ring;
+    window.setTimeout(() => {
+      if (p.ring === mine) endRing(p, "its hold ended");
+    }, opts.holdMs ?? MARK_POINT_HOLD_MS);
     p.ring.element.dataset.mark = m.id;
     p.ring.element.dataset.testid = "mark-point";
     log.push({ mark: m.id, shown: true, rect: rectOf(p.ring.element) });

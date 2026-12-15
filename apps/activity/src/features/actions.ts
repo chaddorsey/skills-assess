@@ -383,6 +383,18 @@ export function mountActions(
   // (features/page-arrival.ts); every other load writes it here, as before.
   if (takeArrival(ctx.sim.key, rungId, record.entries()) === null) record.setRung(rungId);
   host.subscribe((event) => void record.appendStreamEvent(event));
+  // Plan 031 iteration 3, I3-T1 (the owner: "after the simulation is started, he should face forward until needed
+  // again"): when a run starts (the simulation's own run lifecycle), Hazbot goes back to his neutral pose facing forward
+  // (a held point released). Nothing else changes; a simulation without a lifecycle is as before.
+  {
+    const tracker = ctx.sim.runLifecycle?.create() ?? null;
+    if (tracker) {
+      record.subscribe((e) => {
+        if (e.kind === "session") tracker.observeSession?.(e.seq);
+        else if (e.kind === "student-event" && tracker.observe(e.name, e.data, e.seq).kind === "started") hazbot?.character.faceForward();
+      });
+    }
+  }
 
   let hazbot: Hazbot | null = null;
   const hazbotReady = hazbotLoading.then(
@@ -714,6 +726,10 @@ export function mountActions(
     },
     async play(emote) {
       await onStage().character.play(emote);
+    },
+    // Plan 031 iteration 3, I3-T1: the neutral pose (realisers' clearPulse, and a run started: below).
+    faceForward() {
+      hazbot?.character.faceForward();
     },
     async goHome() {
       const h = onStage();
