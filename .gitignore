@@ -14,3 +14,18 @@ playwright-report
 
 # tools/e2e/warm-server.sh
 apps/activity/.e2e-warm-*
+
+# Plan 032 (the owner, 2026-12-15: "Cloudflare and any other secrets should be gitignored"). The repo is public.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.pem
+*.key
+.npmrc
+# Plan 032 CF: the owner's copy of apps/activity/wrangler.toml holding the real D1 database id (docs/DEPLOY-CLOUDFLARE.md)
+wrangler.remote.toml
+# Plan 032 CF: the deploy build's scratch output (scripts/build-deploy.mjs)
+.deploy-build/

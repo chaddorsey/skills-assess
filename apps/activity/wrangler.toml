@@ -1,0 +1,23 @@
+# Plan 032, unit CF (docs/completion/032-CF.md, docs/DEPLOY-CLOUDFLARE.md): Wrangler's configuration for LOCAL work
+# only (`npx wrangler pages dev`, `npx wrangler d1 migrations apply skills-assess --local`). The repo is public: this
+# file holds NO account id, token or real database id. The deployed project's bindings are set in the Pages dashboard
+# (docs/DEPLOY-CLOUDFLARE.md, step 5), and this file is NOT copied to the deploy branch (scripts/build-deploy.mjs), so
+# it never becomes the deployed project's configuration. For remote D1 commands the owner keeps an untracked copy,
+# `wrangler.remote.toml` (gitignored), with the real database id.
+"$schema" = "../../node_modules/wrangler/config-schema.json"
+# The Pages project's name (the owner, 2026-12-15: skills-assess, at skills-assess.pages.dev). One value; the deploy
+# script reads its own constant (scripts/build-deploy.mjs PROJECT).
+name = "skills-assess"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skills-assess"
+# A placeholder: local emulation keys its database by this value and never contacts Cloudflare.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PIECES"
+bucket_name = "skills-assess-pieces"

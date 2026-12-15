@@ -1,0 +1,4 @@
+# Plan 032, unit CF4 (docs/completion/032-CF.md): Cloudflare Pages redirects. `/` (no query) is redirected by the
+# Function apps/activity/functions/index.ts, not here: a rule for `/` would also catch the activity page's `/?sim=...`.
+/alpha /alpha/sims/ 302
+/alpha/ /alpha/sims/ 302

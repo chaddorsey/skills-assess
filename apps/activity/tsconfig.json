@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": { "noEmit": true },
-  "include": ["src", "e2e", "*.ts"]
+  "include": ["src", "e2e", "functions", "*.ts"]
 }
