@@ -695,3 +695,14 @@ Move `W-Q-E-tour-mountains` out of `features/tour-words-drafts.ts` into evo's wo
 `approvedBy` ("1) approve", chat 2026-12-15, in answer to the question quoted above), read from there, shown without
 `drafts=1`. Mark answers 2 to 4 as the owner's in `docs/completion/031-Q-rows.json`. Check whether evo's intro
 presenter can lose a triad to a pointer move as flood's did; fix with a test if so. Gates as unit Q.
+
+### State after unit R (2026-12-15)
+
+Merged into `ux031` (fast-forward to `e02ee304`), pushed, deployed (`deploy` 2b7c35e7). Gates on the merged tree: tsc clean x5;
+vitest contracts 55, reporting 183, sim-host 243, stage 364, activity 478 files / 6,241 passed / 23 skipped;
+pedagogy-check 33; `pedagogy-scaffold-wording.mjs --check` exit 0. Note: `docs/completion/031-R.md`.
+- `W-Q-E-tour-mountains` is approved in `docs/pedagogy/store/authored/scaffold-wording-evo.json` (new list `tourWords`)
+  and shows without `drafts=1`. Answers 1 to 4 are recorded in `docs/completion/031-Q-rows.json`.
+- Evo cannot lose an intro triad as flood did (a pause closes an evo run; evo logs no pointer events):
+  `features/intro-evo-paused.test.ts`. Unit tests only; not seen in a browser.
+- Still open for the owner: `Q-caption-counts`; whether the flood fix holds on the live site.
