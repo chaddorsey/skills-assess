@@ -84,12 +84,16 @@ export function mountLabBack(o: {
   const root = document.createElement("div");
   root.className = "page-change lab-back";
   root.dataset.testid = "lab-back";
+  // Plan 031, unit W6 (smoke run 1, docs/completion/031-W-shots/lab-01-band-back.png: the owner's four words wrapped onto
+  // two lines in `.page-change`'s 140 px): one line; the gutter cell is wide enough (about 170 px at 1280x800).
+  root.style.maxWidth = "none";
   const button = document.createElement("button");
   button.type = "button";
   button.className = "page-change-next";
   button.dataset.testid = "lab-back-button";
   button.dataset.target = `${target.sim}:${target.page}`;
   button.textContent = LAB_BACK_WORD;
+  button.style.whiteSpace = "nowrap";
   root.append(button);
   o.host.append(root);
   const view: LabBackView = { el: root, target, href, press: () => go(href) };

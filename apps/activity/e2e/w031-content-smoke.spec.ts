@@ -42,7 +42,9 @@ test.afterAll(() => {
   writeFileSync(new URL("notes.json", SHOTS).pathname, JSON.stringify(notes, null, 2) + "\n");
 });
 
-const WF_PREFIX = "hazbot.evidence.wildfire-model.v1.";
+// Wildfire keeps the original, unkeyed prefix (evidence/store.ts storagePrefix). Run 1 used
+// "hazbot.evidence.wildfire-model.v1.", so the seed was never read and the pill step found no saved run.
+const WF_PREFIX = "hazbot.evidence.v1.";
 const WF_START = {
   zones: [
     { vegetation: "Grass", terrainType: "Plains", droughtLevel: "Severe Drought" },
@@ -110,6 +112,7 @@ test("wildfire a2p3 with drafts=1: the Activity 2 deck, the question band, a pos
     await page.waitForTimeout(1_500);
     await shot(page, "wf-03-band.png");
   });
+  note("wf seeded record", (await record(page)).slice(0, 6).map((e) => e.kind));
   await step("wf-pill", async () => {
     await page.getByTestId("wildfire-words-text").fill("Dry grass makes a fire spread faster.");
     await page.getByTestId("wildfire-words-save").click();
