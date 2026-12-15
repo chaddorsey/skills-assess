@@ -458,3 +458,9 @@ page sources `docs/pedagogy/review/glosses-round-12-2026-12-15/`). That file is 
   above him? Do it if the existing rig or clips allow it without new art; otherwise report what art it would need.
 
 Testing mode is unchanged (tsc x5 + vitest + generator checks; at most one short smoke spec; no regression batches).
+
+**Two follow-up decisions (the owner, chat, 2026-12-15, verbatim):** "OK to download the two image files; Change the
+graph gloss to "Shows the number of acres burned in each zone."" So: slide B2 uses the activity's own two a2p3 hill
+photos (download of exactly those two files allowed; listed in `public/resource-media/SOURCES.md`), not the drought
+map; and wildfire's Graph-tab gloss is "Shows the number of acres burned in each zone." (this supersedes the
+`W3-gloss-wf-graph` answer in responses.json).
