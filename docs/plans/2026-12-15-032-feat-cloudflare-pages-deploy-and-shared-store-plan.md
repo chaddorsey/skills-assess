@@ -67,3 +67,12 @@ no downloads beyond `npm ci`/`npm install` of wrangler and its local emulator as
 wording approved by the build. Stage by explicit path. Gates: tsc for the five packages and vitest (contracts,
 reporting `--testTimeout=60000`, sim-host, stage, activity `--testTimeout=30000`) stay green; the new API's tests pass.
 Completion note: `docs/completion/032-CF.md` on the branch.
+
+## Answers (the owner, chat, 2026-12-15, verbatim)
+
+> skills-assess is correct. I've created a Github repo at https://github.com/chaddorsey/skills-assess.git
+
+So: the Pages project is `skills-assess` (address `skills-assess.pages.dev`); the GitHub repo exists and is set as the
+remote `origin` of this repo (added by the orchestrator 2026-12-15; NOTHING has been pushed; pushing is the owner's).
+Not yet known: whether that repo is public or private, and whether the SOURCE branches are to be pushed there or only
+the deploy branch.
