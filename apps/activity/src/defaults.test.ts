@@ -164,7 +164,8 @@ describe("mergeDefaults: precedence", () => {
     // Plan 031, unit W3 (named edit; was "tour" checked for wildfire too): the owner lifted FR-tour's flood-only ruling for
     // wildfire ("Turn on wildfire tour by default."), so "tour" is checked here only for the Lab.
     for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
-      for (const [k] of rows) expect([...(sim === "flooding-model" || sim === "evolution-readiness" || sim === "wildfire-model" ? [] : ["tour"]), "signs", "model", "script", "opening", "affordance", "inspect", "sim", "page", "facts", "tiers", "certainty"]).not.toContain(k);
+      // Plan 031, unit K (K1; named edit; was "tour" checked for the Lab): the owner's "1) Yes" puts tour=1 in the Lab's profile too.
+      for (const [k] of rows) expect([...(sim === "flooding-model" || sim === "evolution-readiness" || sim === "wildfire-model" || sim === "lab" ? [] : ["tour"]), "signs", "model", "script", "opening", "affordance", "inspect", "sim", "page", "facts", "tiers", "certainty"]).not.toContain(k);
     }
   });
 });
@@ -287,10 +288,13 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending at "intro=1".
     // Plan 031, unit W2 and W6 (named edit; was ending at "next=1"): question=1 (the owner, "Fine with pointing Lab at the
     // approved questions.") and back=1 (the "Back to the Activity" control, the Lab's own: not in flood's profile) appended.
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1", "intro=1", "next=1", "question=1", "back=1"]);
+    // Plan 031, unit K (K1; named edit; was ending at "back=1"): tour=1 and glosses=1 appended (the owner's "1) Yes"; the Lab's tour and its three
+    // first-use glosses on by default).
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1", "notebook=1", "intro=1", "next=1", "question=1", "back=1", "tour=1", "glosses=1"]);
     for (const k of keys("lab").filter((x) => x !== "back")) expect(keys("flooding-model")).toContain(k);
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
-    for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
+    // Plan 031, unit K (K1; named edit; was with "glosses" in this list): glosses=1 is in the Lab's profile.
+    for (const k of ["triads", "open", "open-statements", "nextpage", "resources"]) {
       expect(keys("lab")).not.toContain(k);
     }
   });
@@ -318,7 +322,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
       // Plan 031, unit W3 (named edit; was wildfire with the Lab's list, "tour" included): wildfire's profile holds tour=1.
       // Plan 031, unit W2 (named edit; was the Lab with "question" in its list): the Lab's profile holds question=1.
       // Plan 031, unit W1 (named edit; was wildfire with "question", "context" in its list): wildfire's profile holds both.
-      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : sim === "wildfire-model" ? ["companion", "cmm", "fade"] : ["tour", "context", "companion", "cmm", "fade"];
+      // Plan 031, unit K (K1; named edit; was the Lab with "tour" in its list): the Lab's profile holds tour=1.
+      const floodLike = sim === "flooding-model" ? [] : sim === "evolution-readiness" ? ["companion", "cmm", "fade"] : sim === "wildfire-model" ? ["companion", "cmm", "fade"] : ["context", "companion", "cmm", "fade"];
       // Plan 030 BR (named edit; was `...(sim === "lab" ? ["notebook"] : [])` at the end): the owner put notebook=1 in the
       // Lab's profile, so "notebook" is checked for no profile here.
       for (const k of ["signs", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", "prove", ...floodLike]) {
@@ -362,7 +367,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 030 LB2 (named edit; was ending at "&notebook=1"): + "&intro=1" (the owner's LB-default, round 8).
     // Plan 031 iteration 2, I2-P1 (named edit): next=1 appended last (features/next-point.ts). Was ending "&intro=1".
     // Plan 031, unit W2 and W6 (named edit): question=1 and back=1 appended last. Was ending "&next=1".
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1&intro=1&next=1&question=1&back=1");
+    // Plan 031, unit K (K1; named edit): tour=1 and glosses=1 appended last. Was ending "&back=1".
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1&notebook=1&intro=1&next=1&question=1&back=1&tour=1&glosses=1");
     // Plan 030 LB2 (added): intro reads as on from the profile, and intro=0 in the address turns it off.
     expect(introOn(s)).toBe(true);
     const introOff = mergeDefaults("?sim=lab&page=a2p5&intro=0", "lab", ON);
@@ -382,7 +388,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     expect(floodRevisitOn(s)).toBe(true);
     expect(startersOn(s)).toBe(true);
     expect(signsOn(s)).toBe(false);
-    expect(tourOn(s)).toBe(false);
+    // Plan 031, unit K (K1; named edit; was false): tour=1 is in the Lab's profile (the owner's "1) Yes").
+    expect(tourOn(s)).toBe(true);
     // Off is still byte-identical for the Lab.
     expect(mergeDefaults("?sim=lab&page=a2p5", "lab", OFF).search).toBe("?sim=lab&page=a2p5");
   });
@@ -463,7 +470,9 @@ describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile
     // in wildfire's profile; the Lab's is unchanged.
     // Plan 031, unit W3 (named edit; was "tour" in this list for wildfire too): wildfire's profile holds tour=1 (the owner,
     // "Turn on wildfire tour by default."); the Lab's does not.
-    for (const sim of ["wildfire-model", "lab"]) for (const k of ["prove", "companion", "cmm", ...(sim === "lab" ? ["tour"] : [])]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
+    // Plan 031, unit K (K1; named edit; was "tour" checked for the Lab): the Lab's profile holds tour=1 (the owner's "1) Yes").
+    for (const sim of ["wildfire-model", "lab"]) for (const k of ["prove", "companion", "cmm"]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
+    expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).toContain("tour");
     expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([x]) => x)).toContain("tour");
     expect(DEFAULTS_PROFILE["lab"]!.map(([x]) => x)).toContain("notebook");
     expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([x]) => x)).toContain("notebook");

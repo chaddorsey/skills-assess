@@ -5,6 +5,7 @@ import { FLOOD_ANCHORS, FLOOD_FRAMING_WORDS, FLOOD_SCAFFOLD_WORDS, FLOOD_TOUR_GL
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { curveSeries, HEAVY_LONG, LiveRecord, prefixOf, type Curve } from "../sims/flooding-model/seen-enough.testkit";
+import { LAB_GLOSSES } from "../curricula/geo-flood-678/glosses";
 import {
   FLOOD_GLOSSES,
   GLOSS_CLEARANCE_PX,
@@ -42,7 +43,8 @@ function allActs(r: LiveRecord): Record<string, number> {
   ev("AddRemoveLeveeModeEnabled", undefined, "levee");
   ev("AddRemoveLeveeModeDisabled");
   ev("AddRemoveLeveeModeEnabled");
-  ev("SidePanelTabChanged", { value: "maps" });
+  // Plan 031, unit K (K1; named edit; was without the key "maps"): the Maps tab's press brings the tour-maps gloss.
+  ev("SidePanelTabChanged", { value: "maps" }, "maps");
   ev("SidePanelTabChanged", { value: "gauge2" }, "gauge");
   ev("SidePanelTabChanged", { value: "gauge1" });
   ev("MapLayerChanged", { value: "street" });
@@ -52,6 +54,9 @@ function allActs(r: LiveRecord): Record<string, number> {
   ev("MapLayerChanged", { value: "permeability" });
   ev("TimePeriodChanged", { value: "past" }, "period");
   ev("TimePeriodChanged", { value: "future" });
+  // Plan 031, unit K (K1; added): the time slider (tour-time-slider), twice.
+  ev("TimeSliderChanged", { value: 5 }, "slider");
+  ev("TimeSliderChanged", { value: 9 });
   return at;
 }
 
@@ -66,20 +71,27 @@ describe("when: each gloss at the first matching student event, never again in t
     r.ev("SimulationEnded", { reason: "SimulationRestarted", outcome: {} });
     r.ev("SimulationRestarted");
     r.start();
+    at.start2 = seqOf(r);
     r.ev("SimulationEnded", { reason: "ByItself", outcome: {} });
     at.end = seqOf(r);
     r.restart().start().ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    // Plan 031, unit K (K1; named edit; was the eleven glosses without tour-maps, tour-time-slider and tour-start): the
+    // round-12 glosses are first-use glosses now. Start brings two anchors' glosses; one control's per act (table order):
+    // the graph tab's at the first Start, the Start button's at the second.
     expect(short(glossesDue(r.entries(), "open", FLOOD_GLOSSES, none))).toEqual([
       ["amount-of-rain", at.rain, "rain-intensity", "Heavy"],
       ["extreme", at.ext, "rain-intensity", "Ext"],
       ["storm-duration", at.storm, "rain-duration", "Long"],
       ["starting-water-level", at.water, "starting-water-level", "High"],
       ["levee", at.levee, "levees-button", null],
+      ["tour-maps", at.maps, "maps-tab", "maps"],
       ["gauge", at.gauge, "gauge-2-tab", "gauge2"],
       ["topographic", at.topo, "maps-tab", "topo"],
       ["permeability", at.perm, "maps-tab", "permeability"],
       ["map-title", at.period, "maps-tab", "past"],
+      ["tour-time-slider", at.slider, "time-slider", null],
       ["graph", at.start, "graph-tab", null],
+      ["tour-start", at.start2, "start-stop-button", null],
       ["graph-end", at.end, "graph-tab", null],
     ]);
   });
@@ -184,7 +196,9 @@ describe("what: words only through the wording table (TD5)", () => {
     // under the graph now (features/marks.ts), not a line of the graph gloss.
     // Named edit (plan 020, unit FR2): the two invitations' rows, last (was the list ending "W10-floodplain").
     // Plan 031, unit G (named edit; was the list ending "W-FR-a5p4-aff-1"): the six tour-only glosses' rows, last.
-    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain", "W-FR-a3p4-aff-1", "W-FR-a5p4-aff-1", "W4-tour-maps", "W4-tour-time-slider", "W4-tour-start", "W4-tour-question", "W4-tour-notebook", "W4-tour-lab-tabs"]);
+    // Plan 031, unit K (K1; named edit; was ending "W4-tour-start", "W4-tour-question", "W4-tour-notebook", "W4-tour-lab-tabs"): the three rows
+    // on page anchors are not in the table (no first use can be read there; curricula/geo-flood-678/glosses.ts).
+    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain", "W-FR-a3p4-aff-1", "W-FR-a5p4-aff-1", "W4-tour-maps", "W4-tour-time-slider", "W4-tour-start"]);
     for (const id of rows) expect(byId.get(id)!.status).toBe("approved");
     for (const g of FLOOD_GLOSSES) {
       const lines = glossLines(g, g.id === "map-title" ? "future" : null, "?glosses=1&drafts=1");
@@ -217,28 +231,49 @@ describe("what: words only through the wording table (TD5)", () => {
 
   // Plan 031, unit G (named edit; was every anchor in the flood vocabulary): or, for a tour-only gloss, a page anchor
   // (page:question, page:notebook) or a companion model tab (model-tab:lab:*) that the open page's tour rings.
-  it("every anchor the table names is in the flood vocabulary (a tour-only gloss: or a page / companion anchor)", () => {
+  // Plan 031, unit K (K1; named edit; was with the tour-only exception): no tour-only gloss is left, so every anchor is the simulation's.
+  it("every anchor the table names is in the flood vocabulary", () => {
     for (const g of FLOOD_GLOSSES)
-      for (const a of typeof g.anchor === "string" ? [g.anchor] : Object.values(g.anchor)) {
-        if ("tour" in g.when && /^(page:[a-z-]+|model-tab:lab:a\dp\d)$/.test(a)) continue;
-        expect(Object.keys(FLOOD_ANCHORS)).toContain(a);
-      }
+      for (const a of typeof g.anchor === "string" ? [g.anchor] : Object.values(g.anchor)) expect(Object.keys(FLOOD_ANCHORS)).toContain(a);
   });
 
-  // Plan 031, unit G (G1): the tour-only glosses never fall due as first-use glosses (glosses=1 is unchanged by them).
-  it("plan 031 G1: a tour-only gloss is never due, whatever the record", () => {
-    const tourIds = new Set(FLOOD_GLOSSES.filter((g) => "tour" in g.when).map((g) => g.id));
-    expect(tourIds.size).toBe(7);
-    const r = new LiveRecord("a1p7", "g031-tour-never-due");
-    allActs(r);
-    r.start();
-    r.ev("SimulationEnded", { reason: "ByItself", outcome: {} });
-    r.ev("SimulationStopped");
-    const due = glossesDue(r.entries(), "a1p7", FLOOD_GLOSSES, none);
-    expect(due.length).toBeGreaterThan(0);
-    expect(due.filter((d) => tourIds.has(d.gloss))).toEqual([]);
-    // and they add no event that ends a showing gloss
-    expect(glossActEvents(FLOOD_GLOSSES)).toEqual(glossActEvents(FLOOD_GLOSSES.filter((g) => !("tour" in g.when))));
+  // Plan 031, unit K (K1; replaces unit G's "a tour-only gloss is never due"): the round-12 glosses are first-use
+  // glosses, each due at its control's first act in a visit; the page-anchor rows have no entry; the Lab's three are due
+  // at the Lab's own acts.
+  it("plan 031 K1: the round-12 glosses are first-use glosses (flood's three, the Lab's three)", () => {
+    expect(FLOOD_GLOSSES.filter((g) => g.id.startsWith("tour-")).map((g) => [g.id, g.anchor, g.when])).toEqual([
+      ["tour-maps", "maps-tab", { event: "SidePanelTabChanged", values: ["maps"] }],
+      ["tour-time-slider", "time-slider", { event: "TimeSliderChanged" }],
+      ["tour-start", "start-stop-button", { event: "SimulationStarted" }],
+    ]);
+    for (const row of ["W4-tour-question", "W4-tour-notebook", "W4-tour-lab-tabs"]) expect(FLOOD_GLOSSES.some((g) => g.lines.some((l) => l.row === row))).toBe(false);
+    const r = new LiveRecord("a1p7", "k031-first-use");
+    r.ev("TimeSliderChanged", { value: 4 });
+    const slid = seqOf(r);
+    r.ev("TimeSliderChanged", { value: 6 });
+    r.ev("SidePanelTabChanged", { value: "maps" });
+    const maps = seqOf(r);
+    expect(short(glossesDue(r.entries(), "a1p7", FLOOD_GLOSSES, none))).toEqual([
+      ["tour-time-slider", slid, "time-slider", null],
+      ["tour-maps", maps, "maps-tab", "maps"],
+    ]);
+    expect(LAB_GLOSSES.map((g) => [g.id, g.anchor, g.when])).toEqual([
+      ["tour-lab-water", "template-pulldown", { event: "PulldownChanged" }],
+      ["tour-lab-rain", "rain-slider", { event: "SliderChanged" }],
+      ["tour-lab-start", "start-pause", { event: "StartedModel" }],
+    ]);
+    const lab = new LiveRecord("a2p5", "k031-lab");
+    lab.ev("SliderChanged", { id: "rainSlider" });
+    const rain = seqOf(lab);
+    lab.ev("StartedModel", {});
+    const started = seqOf(lab);
+    lab.ev("StartedModel", {});
+    expect(short(glossesDue(lab.entries(), "a2p5", LAB_GLOSSES, none))).toEqual([
+      ["tour-lab-rain", rain, "rain-slider", null],
+      ["tour-lab-start", started, "start-pause", null],
+    ]);
+    // and the Lab's acts end a showing gloss (the table's own triggers)
+    for (const e of ["PulldownChanged", "SliderChanged", "StartedModel"]) expect(glossActEvents(LAB_GLOSSES).has(e)).toBe(true);
   });
 });
 
@@ -355,7 +390,9 @@ describe("the page: mountGlosses", () => {
     expect(plain).toEqual(run("?glosses=1&drafts=1"));
     expect(plain.marked).toBe(0);
     // 17 log lines now that glosses are shown (shown and ended lines; was 10, every gloss refused).
-    expect(plain.log.length).toBe(17);
+    // Plan 031, unit K (K1; named edit; was 17): + the Maps tab's gloss (shown, ended) and the time slider's (shown;
+    // ended by the next gloss's showing, counted once with it): 20.
+    expect(plain.log.length).toBe(20);
     for (const l of plain.log) expect(l).not.toMatchObject({ why: "no words of its rows may be shown (TD5)" });
   });
 
@@ -503,7 +540,9 @@ describe("the invitations (plan 020, unit FR2)", () => {
     end(r);
     r.start({ period: "present" });
     end(r);
-    expect(ids(r, "a3p4")).toEqual([["graph", "graph-tab"], ["invite-past", "maps-tab"], ["graph-end", "graph-tab"]]);
+    // Plan 031, unit K (K1; named edit; was without tour-start): the second Start brings the Start button's first-use gloss (the first
+    // brought the graph tab's: one control's glosses per act).
+    expect(ids(r, "a3p4")).toEqual([["graph", "graph-tab"], ["invite-past", "maps-tab"], ["tour-start", "start-stop-button"], ["graph-end", "graph-tab"]]);
   });
 
   it("a3p4: not due after a cut, nor on a past-map run, nor once the record holds a past-map run on a3p4, nor on another page", () => {

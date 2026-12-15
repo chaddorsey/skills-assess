@@ -1,6 +1,11 @@
 // Plan 031, unit T (T1; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Tours (unit T)";
 // docs/completion/031-T.md): while a page tour rings a control, that control's approved gloss shows beside it.
 //
+// Plan 031, unit K (K1; docs/completion/031-K.md): NO LONGER USED FOR GLOSSES. The owner (2026-12-15): glosses are
+// first-use notes, tours show captions only. features/tour-mount.ts gives this box an empty table, so `ring` shows
+// nothing; the box still tracks the ringed control for `keepClear` (Hazbot's stand-aside). `controlGlossLines` and
+// `tourGlossStops` remain as pure readers (their tests). The text below is unit T's design, kept as the record.
+//
 // The owner, 2026-12-14 (verbatim in the plan): "when a tour happens, the appropriate glosses should show up along with
 // each ring/highlight." So a tour gloss shows WITH THE TOUR, by default: it needs only tour=1 (whatever turns the tour
 // on), not glosses=1. glosses=1 still governs only the first-use glosses (features/glosses.ts) and the term glosses

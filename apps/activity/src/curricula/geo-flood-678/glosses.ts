@@ -20,17 +20,14 @@ export type GlossLine =
 // (`SimulationEnded`, reason `ByItself`) on the map `period` (the end's `outcome.activeTimePeriod`), on one of `pages`,
 // when the record holds no run (`SimulationStarted` with `activeTimePeriod`) on the map `unlessRunOn` on that page. Once
 // per page visit, as every gloss; never during a run (a run has just ended); it ends at the student's next act.
-// Plan 031, unit G (G1; docs/completion/031-G.md): `tour`, a TOUR-ONLY control gloss. It is shown only by a page tour,
-// beside the control the tour rings (features/tour-glosses.ts), and never falls due as a first-use gloss
-// (features/glosses.ts `createGlossReader` reads only `event`, `seenFlooded` and `runEnded`), so glosses=1 is unchanged
-// by it. Used for the owner's round-12 glosses (2026-12-15), answered as tour glosses; several of their controls log no
-// student event at all (the question field, the notebook, the Lab tabs). Rejected: giving each an event trigger, which
-// would also show it as a first-use gloss under glosses=1 (in flood's, wildfire's and Evolution Readiness's profiles),
-// a change the owner did not ask for.
+// Plan 031, unit G (G1) added `tour`, a TOUR-ONLY control gloss shown only by a page tour beside the ringed control.
+// Plan 031, unit K (K1; the owner, 2026-12-15, verbatim in the plan's "Iteration 4": "Are they intended to be first-use
+// notes? If so, let's return that functionality and not show them on tours."; docs/completion/031-K.md): REMOVED. Tours
+// show captions only (features/tour-mount.ts no longer shows any gloss), and every approved gloss is a first-use gloss
+// again (glosses=1), with an ordinary `event` trigger. Was: `| { readonly tour: true }` in the union below.
 export type GlossWhen =
   | { readonly event: string; readonly values?: readonly string[]; readonly reason?: string; readonly field?: string }
   | { readonly seenFlooded: true }
-  | { readonly tour: true }
   | { readonly runEnded: { readonly period: string; readonly unlessRunOn: string; readonly pages: readonly string[] } };
 
 export interface GlossSpec {
@@ -39,6 +36,10 @@ export interface GlossSpec {
   // The anchor id, or one per event value (the gauge tabs).
   readonly anchor: string | { readonly [value: string]: string };
   readonly when: GlossWhen;
+  // Plan 031, unit K (K1): other anchors of the same control, tried in order when `anchor` (a string) is not on screen
+  // (features/glosses.ts mountGlosses). Evolution Readiness's seed and grass buttons carry different ids on different
+  // incarnations (add-seeds, add-seeds-1, add-seeds-x). Absent in every flood, Lab and wildfire entry.
+  readonly orAt?: readonly string[];
 }
 
 export const FLOOD_GLOSSES: readonly GlossSpec[] = [
@@ -73,23 +74,32 @@ export const FLOOD_GLOSSES: readonly GlossSpec[] = [
   { id: "invite-past", lines: [{ row: "W-FR-a3p4-aff-1" }], anchor: "maps-tab", when: { runEnded: { period: "present", unlessRunOn: "past", pages: ["a3p4"] } } },
   { id: "invite-present", lines: [{ row: "W-FR-a5p4-aff-1" }], anchor: "maps-tab", when: { runEnded: { period: "future", unlessRunOn: "present", pages: ["a5p5"] } } },
   // Plan 031, unit G (G1; the owner's round-12 answers, 2026-12-15, docs/pedagogy/review/answers-2026-12-15-round-12/
-  // responses.json, rows W3-gloss-flood-*): tour-only glosses (`when: { tour: true }`, above) for the flood page tours'
-  // stops that had none. Each line is an approved W4-tour-* row (the owner's edit, exactly). The question field, the
-  // notebook and the Lab tabs are page / companion anchors, found by the tour's own lookup (features/tour-glosses.ts).
-  { id: "tour-maps", lines: [{ row: "W4-tour-maps" }], anchor: "maps-tab", when: { tour: true } },
-  { id: "tour-time-slider", lines: [{ row: "W4-tour-time-slider" }], anchor: "time-slider", when: { tour: true } },
-  { id: "tour-start", lines: [{ row: "W4-tour-start" }], anchor: "start-stop-button", when: { tour: true } },
-  { id: "tour-question", lines: [{ row: "W4-tour-question" }], anchor: "page:question", when: { tour: true } },
-  { id: "tour-notebook", lines: [{ row: "W4-tour-notebook" }], anchor: "page:notebook", when: { tour: true } },
-  { id: "tour-lab-tab-a2p5", lines: [{ row: "W4-tour-lab-tabs" }], anchor: "model-tab:lab:a2p5", when: { tour: true } },
-  { id: "tour-lab-tab-a3p2", lines: [{ row: "W4-tour-lab-tabs" }], anchor: "model-tab:lab:a3p2", when: { tour: true } },
+  // responses.json, rows W3-gloss-flood-*): glosses for the flood page tours' stops that had none, each line an approved
+  // W4-tour-* row (the owner's edit, exactly). Unit G made them tour-only.
+  // Plan 031, unit K (K1; docs/completion/031-K.md): first-use glosses now, each at its control's student act, the event
+  // flood logs for it: the Maps tab's SidePanelTabChanged "maps" (engine/external/flood-triggers.ts: "tab-shown ... maps"),
+  // the time slider's TimeSliderChanged, Start's SimulationStarted. SimulationStarted also brings the `graph` gloss
+  // above (at the graph tab): features/glosses.ts shows one control's glosses per act, in table order, so the graph
+  // gloss shows at a visit's first Start and the Start gloss at its second (both once per visit, as every gloss).
+  // NOT SHOWN (rows kept approved in scaffold-wording-flood.json `tourGlosses`): W4-tour-question (anchor
+  // page:question), W4-tour-notebook (page:notebook) and W4-tour-lab-tabs (model-tab:lab:a2p5 / a3p2). They stand on
+  // page anchors (features/page-anchors.ts), not the simulation's, which the first-use glosses cannot place (they look
+  // anchors up through the simulation's bridge), and the question band and the notebook log no student act at all; the
+  // Lab tabs log ModelShown, but as the Lab's frame replaces flood's. Giving them a first use would be new behaviour.
+  // Was (unit G): seven entries, `when: { tour: true }`, three of them on those page anchors.
+  { id: "tour-maps", lines: [{ row: "W4-tour-maps" }], anchor: "maps-tab", when: { event: "SidePanelTabChanged", values: ["maps"] } },
+  { id: "tour-time-slider", lines: [{ row: "W4-tour-time-slider" }], anchor: "time-slider", when: { event: "TimeSliderChanged" } },
+  { id: "tour-start", lines: [{ row: "W4-tour-start" }], anchor: "start-stop-button", when: { event: "SimulationStarted" } },
 ];
 
 // Plan 031, unit G (G1; the owner's round-12 answer W3-gloss-lab: c1, "Yes, the Lab gets glosses for these three
-// controls (reverses plan 016 OL11 for them)"): the Lab face's `glosses` member, for its three tour-stop controls only,
-// tour-only. Rows W4-tour-lab-* (flood's wording table: the Lab face's wording is flood's), the owner's edits exactly.
+// controls (reverses plan 016 OL11 for them)"): the Lab face's `glosses` member, for its three tour-stop controls only.
+// Rows W4-tour-lab-* (flood's wording table: the Lab face's wording is flood's), the owner's edits exactly.
+// Plan 031, unit K (K1; docs/completion/031-K.md): first-use glosses (glosses=1, now in the Lab's profile), each at the
+// act the Lab logs for its control (contracts LAB_STUDENT_ACTS; each Lab page has one menu and one slider): the
+// Starting Water Level menu's PulldownChanged, the rain slider's SliderChanged, Start's StartedModel. Was: tour-only.
 export const LAB_GLOSSES: readonly GlossSpec[] = [
-  { id: "tour-lab-water", lines: [{ row: "W4-tour-lab-water" }], anchor: "template-pulldown", when: { tour: true } },
-  { id: "tour-lab-rain", lines: [{ row: "W4-tour-lab-rain" }], anchor: "rain-slider", when: { tour: true } },
-  { id: "tour-lab-start", lines: [{ row: "W4-tour-lab-start" }], anchor: "start-pause", when: { tour: true } },
+  { id: "tour-lab-water", lines: [{ row: "W4-tour-lab-water" }], anchor: "template-pulldown", when: { event: "PulldownChanged" } },
+  { id: "tour-lab-rain", lines: [{ row: "W4-tour-lab-rain" }], anchor: "rain-slider", when: { event: "SliderChanged" } },
+  { id: "tour-lab-start", lines: [{ row: "W4-tour-lab-start" }], anchor: "start-pause", when: { event: "StartedModel" } },
 ];

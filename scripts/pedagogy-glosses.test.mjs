@@ -90,9 +90,28 @@ test('EC8: as counted, none of the eight words occurs in the 50 statements, our 
   // tour-only control glosses (`tourGlosses`, the owner's round-12 words), one entry per anchor, `when: {tour: true}`.
   const ts = evoG.renderEvoTs(input);
   const entries = [...ts.matchAll(/^  (\{.*\}),$/gm)].map((m) => JSON.parse(m[1]));
-  assert.equal(entries.length, 20);
-  assert.ok(entries.every((g) => g.id.startsWith('tour-') && JSON.stringify(g.when) === '{"tour":true}'));
-  assert.ok(!entries.some((g) => g.anchor === 'mountains1'));
+  // Plan 031, unit K (K1; named edit; was 20 entries, one per anchor, each `when: {tour: true}`): one FIRST-USE entry per
+  // round-12 gloss (16), each with a student act (contracts ER_STUDENT_ACTS); several anchors render as `anchor` + `orAt`.
+  assert.equal(entries.length, 16);
+  assert.ok(entries.every((g) => g.id.startsWith('tour-') && typeof g.when.event === 'string' && !('tour' in g.when)));
+  assert.ok(!entries.some((g) => JSON.stringify(g.anchor).includes('mountains1')));
+  assert.deepEqual(entries.find((g) => g.id === 'tour-seeds'), { id: 'tour-seeds', lines: [{ row: 'W4-E-tour-seeds' }], anchor: 'add-seeds', orAt: ['add-seeds-1', 'add-seeds-x'], when: { event: 'OrganismsAdded', field: 'species', values: ['varied plants'] } });
+  assert.deepEqual(entries.find((g) => g.id === 'tour-remove').anchor, { foxes: 'remove-foxes', hawks: 'remove-hawks' });
+});
+
+// Plan 031, unit K (K1): a round-12 gloss's first-use trigger is checked: a student act of the simulation, read keys
+// only, and anchorByValue's keys exactly when.values, each one of the entry's anchors.
+test('K1 (plan 031): a round-12 gloss with no when, a non-act event, an unread key or a wrong anchorByValue is refused', () => {
+  const mut = (f) => { const x = structuredClone(evoG.loadEvo()); f(x); return evoG.checkEvoGlosses(x).join('\n'); };
+  assert.match(mut((x) => { delete x.doc.tourGlosses[0].when; }), /no when/);
+  assert.match(mut((x) => { x.doc.tourGlosses[0].when = { event: 'ModelLoaded' }; }), /not one of the simulation's student acts/);
+  assert.match(mut((x) => { x.doc.tourGlosses[0].when.tour = true; }), /when.tour is not read/);
+  const remove = (x) => x.doc.tourGlosses.find((g) => g.id === 'tour-remove');
+  assert.match(mut((x) => { remove(x).anchorByValue = { foxes: 'remove-foxes' }; }), /keys are not exactly when.values/);
+  assert.match(mut((x) => { remove(x).anchorByValue.hawks = 'play'; }), /is not one of its anchors/);
+  const wf = structuredClone(load());
+  wf.doc.tourGlosses[0].when = { event: 'SimulationMouseEnter' };
+  assert.match(checkGlosses(wf).join('\n'), /not one of the simulation's student acts/);
 });
 
 // Plan 031, unit G (G1): tourGlosses are checked: approved rows of the file's form, used once, anchors the simulation's.

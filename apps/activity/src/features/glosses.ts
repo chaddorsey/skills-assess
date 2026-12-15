@@ -236,6 +236,12 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
           }
         }
         if (invites.length > 0) return invites;
+        // Plan 031, unit K (K1; docs/completion/031-K.md): ONE control's glosses per act. When glosses for different
+        // anchors fall due at one entry (flood's Start brings the graph-tab gloss and the Start gloss; wildfire's graph
+        // tab brings the panel's and the tab's), only those at the first one's anchor, in table order, are used now; the
+        // others are not used, so they fall due again at their next trigger (the rule the invitations above follow).
+        // Before unit K no two event glosses of one act had different anchors, so every earlier due list is unchanged.
+        let firstAnchor: string | null = null;
         for (const g of glosses) {
           if (used.has(g.id) || !("event" in g.when) || g.when.event !== entry.name) continue;
           const field = g.when.field;
@@ -245,6 +251,8 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
           if (g.when.reason !== undefined && reasonOf(entry.data) !== g.when.reason) continue;
           const anchor = anchorFor(g, value);
           if (anchor === null) continue;
+          if (firstAnchor !== null && anchor !== firstAnchor) continue;
+          firstAnchor = anchor;
           used.add(g.id);
           due.push({ gloss: g.id, seq: entry.seq, anchor, value });
         }
@@ -506,13 +514,18 @@ export function mountGlosses(
     const first = due[0]!;
     const lines = due.flatMap((d) => glossLines(table.find((g) => g.id === d.gloss)!, d.value, search));
     if (lines.length === 0) return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: "no words of its rows may be shown (TD5)" });
-    const target = bridge.anchorRect(first.anchor);
-    if (!target.found) return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: `anchor ${first.anchor} is not on screen` });
+    // Plan 031, unit K (K1): the first of the anchor and the gloss's `orAt` anchors that is on screen (one control with
+    // different ids on different incarnations, Evolution Readiness's seed and grass buttons). Was: `first.anchor` only.
+    const spec = table.find((g) => g.id === first.gloss);
+    const candidates = [first.anchor, ...(typeof spec?.anchor === "string" ? (spec.orAt ?? []) : [])];
+    const anchorId = candidates.find((a) => bridge.anchorRect(a).found) ?? first.anchor;
+    const target = bridge.anchorRect(anchorId);
+    if (!target.found) return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: `anchor ${candidates.join(" / ")} is not on screen` });
     const element = document.createElement("div");
     element.className = "gloss";
     element.setAttribute("data-testid", "gloss");
     element.dataset.gloss = ids.join(" ");
-    element.dataset.anchor = first.anchor;
+    element.dataset.anchor = anchorId;
     element.setAttribute("role", "note");
     // Plan 028, unit OG: the box's look is GLOSS_BOX_STYLE (shared with features/vocabulary.ts); the same values as before.
     Object.assign(element.style, {
@@ -535,11 +548,11 @@ export function mountGlosses(
     const at = placeGloss(target.rect, size, obstacles(), frameBox());
     if (at === null) {
       element.remove();
-      return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: `no free place beside ${first.anchor}` });
+      return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: `no free place beside ${anchorId}` });
     }
     setRect(element, at);
     element.style.visibility = "visible";
-    const s: Showing = { glosses: ids, trigger, anchor: first.anchor, element, rect: at, anchorRect: target.rect, timer: 0, hold: 0 };
+    const s: Showing = { glosses: ids, trigger, anchor: anchorId, element, rect: at, anchorRect: target.rect, timer: 0, hold: 0 };
     showing = s;
     // Plan 031, unit G (G2): a moment-timed gloss (flood's floodplain) goes by itself after the display period.
     if (due.some((d) => { const g = table.find((x) => x.id === d.gloss); return g !== undefined && "seenFlooded" in g.when; })) {
@@ -548,7 +561,7 @@ export function mountGlosses(
         if (showing === s) end(`the display period (${holdMs} ms)`);
       }, holdMs);
     }
-    log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: true, rect: at, anchorRect: target.rect, rows: lines.map((l) => l.row) });
+    log.push({ glosses: ids, seq: first.seq, anchor: anchorId, shown: true, rect: at, anchorRect: target.rect, rows: lines.map((l) => l.row) });
     s.timer = window.setInterval(() => {
       if (showing !== s) return;
       const now = bridge.anchorRect(s.anchor);

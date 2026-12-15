@@ -57,7 +57,7 @@
    "why": "The messages are the model's, kept verbatim (plan 023 section 4); the plan's rule counts statements, questions and wording rows only."
   }
  ],
- "_aboutTourGlosses": "Plan 031, unit G (G1; docs/completion/031-G.md): tour-only CONTROL glosses, one entry per line the owner approved on the round-12 page (2026-12-15; docs/pedagogy/review/answers-2026-12-15-round-12/responses.json, rows W3-gloss-evo-*), each with the anchors of the tour stops it serves. Not scientist's-word glosses: the rule above (a gloss iff its word occurs) does not apply to them, and the file's PROPOSED status (plan 023 D3) is about those. Each row is approved with the owner's mark. scripts/pedagogy-glosses.mjs writes one GlossSpec per anchor, `when: {tour: true}`: shown only by a page tour beside the ringed control, never as a first-use gloss. White/Sandy/Brown (anchor mountains1) was rejected: no entry.",
+ "_aboutTourGlosses": "Plan 031, unit G (G1; docs/completion/031-G.md): tour-only CONTROL glosses, one entry per line the owner approved on the round-12 page (2026-12-15; docs/pedagogy/review/answers-2026-12-15-round-12/responses.json, rows W3-gloss-evo-*), each with the anchors of the tour stops it serves. Not scientist's-word glosses: the rule above (a gloss iff its word occurs) does not apply to them, and the file's PROPOSED status (plan 023 D3) is about those. Each row is approved with the owner's mark. scripts/pedagogy-glosses.mjs writes one GlossSpec per anchor, `when: {tour: true}`: shown only by a page tour beside the ringed control, never as a first-use gloss. White/Sandy/Brown (anchor mountains1) was rejected: no entry. Plan 031, unit K (K1; the owner, 2026-12-15: glosses are first-use notes, tours show captions only; docs/completion/031-K.md): each entry is now a FIRST-USE gloss (glosses=1): `when` is the control's student act as the shell logs it (packages/contracts/src/sims/evolution-readiness.ts ER_EVENTS: a page control's ControlChanged {id: its data-testid}; a toolbar add's OrganismsAdded {species}, seeds 'varied plants' (species/varied-plants.js on every seed incarnation), grass 'fast plants' (the fast-plants species files; engine/external/er-nudges.test.ts counts grass under that name); a remove's OrganismsRemoved {species}; the info and carry tools' ToolSelected {tool}; Play's ModelStarted). `anchorByValue`: the remove buttons by species. Several anchors without it: the box stands beside the first one on screen (the seed and grass buttons' ids differ by incarnation). Was: tour-only.",
  "tourGlosses": [
   {
    "id": "tour-seeds",
@@ -69,6 +69,13 @@
     "add-seeds-1",
     "add-seeds-x"
    ],
+   "when": {
+    "event": "OrganismsAdded",
+    "field": "species",
+    "values": [
+     "varied plants"
+    ]
+   },
    "owner": "W3-gloss-evo-seeds: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -80,6 +87,13 @@
     "add-grass",
     "add-grass-a"
    ],
+   "when": {
+    "event": "OrganismsAdded",
+    "field": "species",
+    "values": [
+     "fast plants"
+    ]
+   },
    "owner": "W3-gloss-evo-grass: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -90,6 +104,13 @@
    "anchors": [
     "add-rabbits"
    ],
+   "when": {
+    "event": "OrganismsAdded",
+    "field": "species",
+    "values": [
+     "rabbits"
+    ]
+   },
    "owner": "W3-gloss-evo-rabbits: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -100,6 +121,13 @@
    "anchors": [
     "add-foxes"
    ],
+   "when": {
+    "event": "OrganismsAdded",
+    "field": "species",
+    "values": [
+     "foxes"
+    ]
+   },
    "owner": "W3-gloss-evo-foxes: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -111,6 +139,18 @@
     "remove-foxes",
     "remove-hawks"
    ],
+   "when": {
+    "event": "OrganismsRemoved",
+    "field": "species",
+    "values": [
+     "foxes",
+     "hawks"
+    ]
+   },
+   "anchorByValue": {
+    "foxes": "remove-foxes",
+    "hawks": "remove-hawks"
+   },
    "owner": "W3-gloss-evo-remove: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -121,6 +161,13 @@
    "anchors": [
     "build-button"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "build-button"
+    ]
+   },
    "owner": "W3-gloss-evo-build-dam: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -131,6 +178,13 @@
    "anchors": [
     "remove-button"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "remove-button"
+    ]
+   },
    "owner": "W3-gloss-evo-remove-dam: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -141,6 +195,13 @@
    "anchors": [
     "make-graph"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "make-graph"
+    ]
+   },
    "owner": "W3-gloss-evo-graph: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -151,6 +212,13 @@
    "anchors": [
     "info"
    ],
+   "when": {
+    "event": "ToolSelected",
+    "field": "tool",
+    "values": [
+     "info"
+    ]
+   },
    "owner": "W3-gloss-evo-info: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -161,6 +229,13 @@
    "anchors": [
     "carry"
    ],
+   "when": {
+    "event": "ToolSelected",
+    "field": "tool",
+    "values": [
+     "carry"
+    ]
+   },
    "owner": "W3-gloss-evo-carry: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -171,6 +246,13 @@
    "anchors": [
     "chart-visibility"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "chart-visibility"
+    ]
+   },
    "owner": "W3-gloss-evo-show-graph: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -181,6 +263,16 @@
    "anchors": [
     "up"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "up",
+     "down",
+     "left",
+     "right"
+    ]
+   },
    "owner": "W3-gloss-evo-arrows: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -191,6 +283,13 @@
    "anchors": [
     "hunger-slider"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "hunger-slider"
+    ]
+   },
    "owner": "W3-gloss-evo-hunger: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -201,6 +300,13 @@
    "anchors": [
     "water-level-select"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "water-level-select"
+    ]
+   },
    "owner": "W3-gloss-evo-rainfall: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -211,6 +317,13 @@
    "anchors": [
     "rain-ok"
    ],
+   "when": {
+    "event": "ControlChanged",
+    "field": "id",
+    "values": [
+     "rain-ok"
+    ]
+   },
    "owner": "W3-gloss-evo-ok: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   },
   {
@@ -221,6 +334,9 @@
    "anchors": [
     "play"
    ],
+   "when": {
+    "event": "ModelStarted"
+   },
    "owner": "W3-gloss-evo-play: edit (docs/pedagogy/review/answers-2026-12-15-round-12/responses.json)"
   }
  ]

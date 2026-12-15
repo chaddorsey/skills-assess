@@ -26,6 +26,10 @@ import { holdLastStop, playControlOf, shapeTours } from "./tour-stops";
 import { createTourGlossBox, type TourGlossBox } from "./tour-glosses";
 import type { GlossSpec } from "./glosses";
 
+// Plan 031, unit K (K1; docs/completion/031-K.md): the gloss table a page tour's box is given: none. Tours show captions
+// only; glosses are first-use notes (features/glosses.ts). Exported for its test (features/tour-glosses.test.ts).
+export const NO_TOUR_GLOSSES: readonly GlossSpec[] = [];
+
 export function mountTour(
   ctx: FeatureContext,
   // Plan 031, unit T: and `keepClear` when given (features/actions.ts; main.ts gives it): Hazbot stands clear of the
@@ -78,7 +82,12 @@ export function mountTour(
     const c = captionBox?.showing();
     return c ? [c.rect] : [];
   };
-  glossBox = anchorRect !== undefined ? createTourGlossBox(ctx, { anchorRect }, curriculum?.glosses as readonly GlossSpec[] | undefined, { search, avoid: captionRect, placeAvoid: hazbotAt, ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}) }) : null;
+  // Plan 031, unit K (K1; the owner, 2026-12-15, verbatim in the plan's "Iteration 4": "Are they intended to be first-use
+  // notes? If so, let's return that functionality and not show them on tours."; docs/completion/031-K.md): TOURS SHOW
+  // CAPTIONS ONLY. The box is given no gloss table, so it shows no gloss at any stop; it is kept for its ring tracking
+  // (`keepClear`: Hazbot keeps off the ringed control and its ring, unit T's T3). Glosses are first-use notes again
+  // (features/glosses.ts, glosses=1). Was: `curriculum?.glosses` here, a gloss beside each ringed control.
+  glossBox = anchorRect !== undefined ? createTourGlossBox(ctx, { anchorRect }, NO_TOUR_GLOSSES, { search, avoid: captionRect, placeAvoid: hazbotAt, ...(actions.anchorRect ? { ringRect: actions.anchorRect } : {}) }) : null;
   captionBox =
     member?.framing !== undefined && anchorRect !== undefined
       ? createCaptionBox(ctx, { anchorRect }, member.wording, {

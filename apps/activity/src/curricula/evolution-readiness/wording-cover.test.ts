@@ -247,7 +247,10 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
   });
   // Plan 031, unit G (named edits of the next two tests): the table also holds tour-only CONTROL glosses (`when:
   // { tour: true }`, the owner's round-12 words), which are not scientist's-word glosses; the rule reads the others.
-  const wordGlosses = ER_GLOSSES.filter((g) => !("tour" in g.when));
+  // Plan 031, unit K (K1; named edit; was `!("tour" in g.when)`): the round-12 control glosses are first-use glosses now
+  // (an event trigger, as a word gloss would have); they are told apart by their id form, tour-<words> (the generator
+  // requires it, scripts/pedagogy-glosses.mjs checkTourGlosses).
+  const wordGlosses = ER_GLOSSES.filter((g) => !g.id.startsWith("tour-"));
   it("a gloss is present if and only if its word occurs", () => {
     const glossed = (word: string): boolean => wordGlosses.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));
     for (const w of SCIENTISTS_WORDS) expect([w, glossed(w)]).toEqual([w, occurs(w)]);
@@ -260,7 +263,8 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
   it("as counted today: none of the eight words occurs in our words, so there is no word gloss (only the tour glosses)", () => {
     expect(SCIENTISTS_WORDS.filter(occurs)).toEqual([]);
     expect(wordGlosses).toEqual([]);
-    expect(ER_GLOSSES.every((g) => "tour" in g.when)).toBe(true);
+    // Plan 031, unit K (K1; named edit; was every entry `"tour" in g.when`): every entry is a round-12 control gloss.
+    expect(ER_GLOSSES.every((g) => g.id.startsWith("tour-"))).toBe(true);
     expect(ER_GLOSSES.map((g) => g.anchor)).not.toContain("mountains1");
   });
   // Plan 028, unit SQ: measured, so the owner sees it: the real words that hold a scientist's word (no gloss shows them).
