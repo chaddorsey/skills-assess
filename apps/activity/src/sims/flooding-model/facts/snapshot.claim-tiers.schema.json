@@ -2155,6 +2155,7 @@
         "tour:a2p5",
         "script:first-run-reward",
         "script:cue-a2p3-start",
+        "script:cue-a2p3-setup",
         "script:fixture-cross",
         "script:family-demo",
         "script:change-my-mind-demo",

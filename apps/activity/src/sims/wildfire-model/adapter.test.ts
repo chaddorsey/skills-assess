@@ -14,7 +14,6 @@ import nextPage from "../../scripts/next-page.hazbot?raw";
 import tourA2p3 from "../../scripts/tour-a2p3.hazbot?raw";
 import tourA2p4 from "../../scripts/tour-a2p4.hazbot?raw";
 import tourA2p5 from "../../scripts/tour-a2p5.hazbot?raw";
-import firstRunReward from "../../scripts/first-run-reward.hazbot?raw";
 import { wildfireAdapter } from "./adapter";
 
 const FIX = new URL("../../../../../fixtures/wildfire-model/", import.meta.url);
@@ -122,11 +121,15 @@ describe("the wildfire adapter wraps the existing modules", () => {
       "tour-a2p3": tourA2p3,
       "tour-a2p4": tourA2p4,
       "tour-a2p5": tourA2p5,
-      "first-run-reward": firstRunReward,
+      // Plan 031, unit V (V3; named edit, removed): "first-run-reward": firstRunReward (the celebration; no longer registered).
       // Plan 031, unit S (S4; named edit, added): the Start cue's stop (sims/wildfire-model/scripts.ts).
       "cue-a2p3-start": wildfireAdapter.scripts!["cue-a2p3-start"],
+      // Plan 031, unit V (V4; named edit, added): the Setup cue's stop.
+      "cue-a2p3-setup": wildfireAdapter.scripts!["cue-a2p3-setup"],
     });
-    expect(wildfireAdapter.scripts!["cue-a2p3-start"]).toBe("# Plan 031 (S4): after two sparks, Hazbot rings Start. Wordless but for its first-encounter words.\nlookAt anchor:start-button\nmoveTo anchor:start-button\npointAt anchor:start-button\npulse start-button\n");
+    // Plan 031, unit V (V2; named edit, was "...(S4): after two sparks, Hazbot rings Start. ..." with a moveTo line).
+    expect(wildfireAdapter.scripts!["cue-a2p3-start"]).toBe("# Plan 031 (S4, V2): after two sparks, Hazbot rings Start from home. Wordless but for its first-encounter words.\nlookAt anchor:start-button\npointAt anchor:start-button\npulse start-button\n");
+    expect(wildfireAdapter.scripts!["cue-a2p3-setup"]).toBe("# Plan 031 (V4): at the first run's close, Hazbot rings Setup. Wordless but for its first-encounter words.\nlookAt anchor:terrain-button\nmoveTo anchor:terrain-button\npointAt anchor:terrain-button\npulse terrain-button\n");
     expect(wildfireAdapter.engine).toEqual({ name: "causal" });
   });
 

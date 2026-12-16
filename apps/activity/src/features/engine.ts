@@ -563,6 +563,8 @@ export function mountEngineIntro(
     reader,
     faded,
     startAnchor: port.startAnchor,
+    // Plan 031, unit V (V5): wildfire's save nudge and triad from the second closed run (sims/intro-ports.ts).
+    ...(port.saveFromRun !== undefined ? { saveFromRun: port.saveFromRun } : {}),
     record: actions.record,
     lifecycle,
     engineIdle: engineIdleOf(engine, pageBusy, quietMs),

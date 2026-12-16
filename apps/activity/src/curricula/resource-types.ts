@@ -90,6 +90,12 @@ export interface ResourceCard {
   // wording row whose one string is the tray item's short label. Absent: the tray item shows the title, as before. The
   // larger view always shows the title and lines; the label changes nothing of the card's own words.
   readonly trayRow?: string;
+  // Plan 031, unit V (V3, with the owner's amendment of 2026-12-16, verbatim: "Fire triangle after the triads and a pinned
+  // claim have resulted in at least one run."; docs/completion/031-V.md): "intro-triad-pinned-run": none of the card's
+  // triggers fires until the record shows the curriculum's intro triad put up, a claim card on the board (a pinned claim,
+  // not removed or discarded) and a run STARTED after that claim was first pinned (features/resources.ts
+  // `introTriadPinnedRun`). A trigger at an entry before that is simply not counted; a later one may fire. Absent: no hold.
+  readonly holdUntil?: "intro-triad-pinned-run";
 }
 
 export interface ResourceNoteSpec {

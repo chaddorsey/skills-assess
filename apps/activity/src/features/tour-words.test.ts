@@ -1,12 +1,13 @@
 // Plan 031, unit Q (Q1-Q3; docs/completion/031-Q.md): words at a control's FIRST tour encounter (features/tour-words.ts),
 // read from the record (evidence/tour-words.ts), with no doubling by the first-use gloss (features/glosses.ts).
 import { readdirSync, readFileSync } from "node:fs";
-import { EVO_TOUR_WORDS, FLOOD_TOUR_GLOSS_WORDS, WORDING_ROW_ID_PATTERN, type EvidenceEntry } from "@hazbot/contracts";
+import { EVO_TOUR_WORDS, FLOOD_TOUR_GLOSS_WORDS, WILDFIRE_TOUR_WORDS, WORDING_ROW_ID_PATTERN, type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { SIMS } from "../sims/index";
 import { curriculumFor } from "../curricula/index";
 import { FLOOD_GLOSSES, FLOOD_TOUR_ONLY_WORDS, LAB_GLOSSES } from "../curricula/geo-flood-678/glosses";
 import { ER_TOUR_ONLY_WORDS } from "../curricula/evolution-readiness/tour-words";
+import { WILDFIRE_TOUR_ONLY_WORDS } from "../curricula/wildfire-830/tour-words";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
 import { tourWordsProblem, tourWordsShown } from "../evidence/tour-words";
@@ -122,7 +123,9 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
       .join("\n");
     // Plan 031, unit R (named edit; was `toBeGreaterThan(0)`): the one draft was approved and moved to the evo store.
     // Plan 031, unit S (S4; named edit; was `toEqual([])`): one new draft, the words of wildfire's Start cue.
-    expect(TOUR_WORD_DRAFTS.map((d) => [d.sim, d.anchor, d.id])).toEqual([["wildfire-model", "start-button", "W-S-W-tour-start"]]);
+    // Plan 031, unit V (V1; named edit; was [["wildfire-model", "start-button", "W-S-W-tour-start"]]): approved and moved to
+    // wildfire's store (the owner, 2026-12-16, "1) approve").
+    expect(TOUR_WORD_DRAFTS.map((d) => [d.sim, d.anchor, d.id])).toEqual([]);
     for (const d of TOUR_WORD_DRAFTS) {
       expect(d.status).toBe("draft");
       expect(Object.keys(d)).not.toContain("approvedBy");
@@ -150,6 +153,20 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
     expect(EVO_TOUR_WORDS.find((r) => r.id === "W-Q-E-tour-mountains")!.text).toBe(row.proposed);
     expect(row.proposed).toBe("Click a height to make the mountains taller or shorter.");
     expect(row.answer).toMatchObject({ choice: "approve", words: "1) approve", date: "2026-12-15" });
+  });
+  // Plan 031, unit V (V1, V4): the owner's approval of unit S's draft (words unchanged, recorded in 031-S-rows.json) and the
+  // owner's own Setup sentence.
+  it("wildfire's tour-only words are approved store rows: W-S-W-tour-start (unit S's draft, approved) and W-V-W-tour-setup (the owner's sentence)", () => {
+    expect(WILDFIRE_TOUR_ONLY_WORDS).toEqual([
+      { anchor: "start-button", row: "W-S-W-tour-start" },
+      { anchor: "terrain-button", row: "W-V-W-tour-setup" },
+    ]);
+    for (const w of WILDFIRE_TOUR_ONLY_WORDS) expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === w.row)?.status, w.row).toBe("approved");
+    const sheet = JSON.parse(readFileSync(new URL("../../../../docs/completion/031-S-rows.json", import.meta.url), "utf8")) as { sections: { rows: { id: string; proposed?: string; answer?: { choice: string; words: string; date: string } }[] }[] };
+    const row = sheet.sections.flatMap((x) => x.rows).find((r) => r.id === "W-S-W-tour-start")!;
+    expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-S-W-tour-start")!.text).toBe(row.proposed);
+    expect(row.answer).toMatchObject({ choice: "approve", words: "1) approve", date: "2026-12-16" });
+    expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-V-W-tour-setup")!.text).toBe("Use Setup to adjust conditions in each zone before sparking a wildfire.");
   });
   it("a draft gloss line is never used as (b), even with drafts=1", () => {
     // Plan 031, unit R (named edit; was the row W-Q-E-tour-mountains, approved since): a row no table holds.

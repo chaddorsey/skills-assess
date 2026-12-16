@@ -1928,8 +1928,26 @@ export function checkWildfireContext(doc, readFile = readRoot) {
     }
   }
   for (const id of framingIds) if (!placed.has(id)) e(`${id}: placed on no tour stop or card`);
+  // Plan 031, unit V (docs/completion/031-V.md): `tourWords`, the words at a control's first tour encounter (rows
+  // W-S-W-* of unit S, W-V-W-* of unit V; generated into WILDFIRE_TOUR_WORDS; which anchor shows which row:
+  // apps/activity/src/curricula/wildfire-830/tour-words.ts). W0's row rules; draft or approved only; the reading bar; and
+  // an approved row's words are quoted exactly in its approvedBy answer (the owner's words, as the framing rows' rule).
+  if (doc.tourWords !== undefined) {
+    if (!Array.isArray(doc.tourWords)) e('tourWords is not a list');
+    else {
+      checkRows(doc.tourWords, { idRe: WILDFIRE_TOUR_WORDS_ID, idShape: 'W-<unit>-W-tour-<name>', sections: new Set(WILDFIRE_TOUR_WORDS_SECTIONS), seen, statementWords: () => new Map(), readFile, e });
+      for (const r of doc.tourWords) {
+        if (!['draft', 'approved'].includes(r.status)) e(`${r.id}: status "${r.status}" is neither draft nor approved`);
+        if ((r.parts ?? []).length) e(`${r.id}: a tour-words row is one line (no parts)`);
+        if (r.status === 'approved' && typeof r.text === 'string' && !String(r.approvedBy?.answer ?? '').includes(`"${r.text}"`)) e(`${r.id}: its approvedBy answer does not quote its words exactly`);
+      }
+      for (const x of evoReading(doc.tourWords.map((r) => r.text).filter((x) => typeof x === 'string'), EVO_READING_BAR).errs) e(`reading bar (plan 023 D9): ${x}`);
+    }
+  }
   return errs;
 }
+export const WILDFIRE_TOUR_WORDS_ID = /^W-[A-Z]-W-tour-[a-z0-9-]+$/;
+export const WILDFIRE_TOUR_WORDS_SECTIONS = ['W-S-W', 'W-V-W'];
 
 export function renderWildfireContextWordsTs(doc) {
   return [
@@ -1949,6 +1967,13 @@ export function renderWildfireContextWordsTs(doc) {
     '',
     'export const WILDFIRE_FRAMING_WORDS: readonly ScaffoldWordRow[] = [',
     ...(doc.framing ?? []).map(rowLine),
+    '];',
+    '',
+    // Plan 031, unit V: the words at a control's first tour encounter (the table's `tourWords`).
+    '// Plan 031, unit V: the words at a control\'s first tour encounter (rows W-S-W-*, W-V-W-*; the table\'s `tourWords`),',
+    '// read by apps/activity/src/features/tour-words.ts through apps/activity/src/curricula/wildfire-830/tour-words.ts.',
+    'export const WILDFIRE_TOUR_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.tourWords ?? []).map(rowLine),
     '];',
     '',
   ].join('\n');

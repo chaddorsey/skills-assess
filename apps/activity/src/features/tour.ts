@@ -59,7 +59,7 @@
 // armed across a page change until it fires.
 //
 // Debug: window.__hazbot.tour.status() (plain data).
-import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type Action, type SimScripts, type SimTourCue, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
+import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type Action, type SimRunLifecycle, type SimRunTracker, type SimScripts, type SimTourCue, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
 import type { EventStreamPort, Timers } from "../actions/holds";
 import { statementSignals } from "../engine/facts/statements";
 import { parseScript, type Script } from "../sources/script/language";
@@ -168,6 +168,9 @@ export interface TourOptions {
   // lingers until the student's next act. Its captions are admitted by `captions.rows(<the cue's script name>)`. Absent:
   // none, as before.
   readonly cues?: readonly SimTourCue[];
+  // Plan 031, unit V (V4): the simulation's run lifecycle, for a cue that counts run closes (`count.runCloses`). Absent: such
+  // a cue is never armed.
+  readonly lifecycle?: SimRunLifecycle;
 }
 
 export interface Tour {
@@ -229,15 +232,33 @@ export function createTour(o: TourOptions): Tour {
   // Plan 031, unit S (S2; features/tour-stops.ts dropSilentStops): every script a tour plays loses its stops that neither
   // ring a control nor show words. Was: the script's text as given.
   const scriptText = (name: string): string | undefined => (Object.hasOwn(o.scripts, name) ? dropSilentStops(o.scripts[name]!).text : undefined);
-  // Plan 031, unit S (S4): the cue armed for the page entered (one at a time), and its count.
-  let cue: { readonly def: SimTourCue; count: number; readonly rungSeq: number } | null = null;
+  // Plan 031, unit S (S4): the cues armed for the page entered, each with its count. Plan 031, unit V (V4): several may be
+  // armed on one page (wildfire a2p3: Start after two sparks, Setup at the first run's close), each counted alone; a cue
+  // counting run closes has its own run tracker (the simulation's lifecycle), fed the visit's events. Was: one cue at a
+  // time (`cue`).
+  type ArmedCue = { readonly def: SimTourCue; count: number; readonly rungSeq: number; readonly runs: SimRunTracker | null };
+  let armed: ArmedCue[] = [];
   const armCue = (page: string, rungSeq: number) => {
-    cue = null;
-    const def = o.cues?.find((c) => c.page === page);
-    if (def === undefined || !Object.hasOwn(o.scripts, def.script)) return;
-    if (o.record.entries().some((e) => e.kind === "student-event" && e.frame === undefined && def.notAfter.includes(e.name))) return;
-    cue = { def, count: 0, rungSeq };
+    armed = [];
+    for (const def of o.cues?.filter((c) => c.page === page) ?? []) {
+      if (!Object.hasOwn(o.scripts, def.script)) continue;
+      const entries = o.record.entries();
+      if (entries.some((e) => e.kind === "student-event" && e.frame === undefined && def.notAfter.includes(e.name))) continue;
+      if (def.notArmedWhen?.(entries, page) === true) continue;
+      const closes = "runCloses" in def.count;
+      if (closes && o.lifecycle === undefined) continue;
+      armed.push({ def, count: 0, rungSeq, runs: closes ? o.lifecycle!.create() : null });
+    }
   };
+  // Whether stream event `e` is one the cue counts.
+  const counts = (c: ArmedCue, e: StreamEvent): boolean => {
+    if (c.runs !== null) {
+      const t = c.runs.observe(e.name, e.data, 0);
+      return t.kind === "completed" || t.kind === "abandoned";
+    }
+    return "event" in c.def.count && e.name === c.def.count.event;
+  };
+  const needed = (def: SimTourCue): number => ("runCloses" in def.count ? def.count.runCloses : def.count.n);
   const enter = (page: string, rungSeq: number) => {
     if (disposed) return;
     const name = tourScriptName(page);
@@ -341,13 +362,14 @@ export function createTour(o: TourOptions): Tour {
     }
     // Plan 031, unit S (S4): the armed cue counts, resets, is cancelled, or fires (after the stop above, so the tour the
     // act stopped is ended first).
-    const c = cue;
-    if (disposed || c === null) return;
-    if (c.def.cancelBy.includes(e.name)) cue = null;
-    else if (c.def.resetBy.includes(e.name)) c.count = 0;
-    else if (e.name === c.def.count.event && ++c.count >= c.def.count.n) {
-      cue = null;
-      defer(() => playCue(c.def, c.rungSeq));
+    if (disposed) return;
+    for (const c of [...armed]) {
+      if (c.def.cancelBy.includes(e.name)) armed = armed.filter((x) => x !== c);
+      else if (c.def.resetBy.includes(e.name)) c.count = 0;
+      else if (counts(c, e) && ++c.count >= needed(c.def)) {
+        armed = armed.filter((x) => x !== c);
+        defer(() => playCue(c.def, c.rungSeq));
+      }
     }
   });
 

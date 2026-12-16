@@ -29,6 +29,11 @@ import { RESULTS, SPARK_A, SPARK_B, endPayload, guardNetwork, load, startPayload
 guardNetwork();
 
 const SCRIPTS = wildfireAdapter.scripts!;
+// Plan 031, unit V (V3; docs/completion/031-V.md): wildfire no longer registers `first-run-reward` (the owner, 2026-12-16:
+// "that celebration shouldn't happen"). The reward mechanism of features/tour.ts is still tested, on wildfire's scripts
+// plus the script file itself (WITH_REWARD); that wildfire's own scripts arm nothing is tested below.
+const REWARD_TEXT = readFileSync(new URL(`../scripts/${REWARD_SCRIPT}.hazbot`, import.meta.url), "utf8");
+const WITH_REWARD: Record<string, string> = { ...SCRIPTS, [REWARD_SCRIPT]: REWARD_TEXT };
 const parsed = (name: string): Script => {
   const r = parseScript(SCRIPTS[name]!, wildfireAdapter.vocabulary);
   if (!r.ok) throw new Error(`${name}: ${JSON.stringify(r.errors)}`);
@@ -68,17 +73,23 @@ function targetsOf(s: Script): string[] {
 }
 
 describe("the tour scripts (plan 009, M2)", () => {
-  it("one per page in the order A2P3, A2P4, A2P5, registered with the simulation, and the reward", () => {
+  // Plan 031, unit V (V3; named edit, was "... registered with the simulation, and the reward", looping over the reward
+  // too): the reward is not registered.
+  it("one per page in the order A2P3, A2P4, A2P5, registered with the simulation; the reward is not registered (plan 031 V3)", () => {
     expect([...WILDFIRE_PAGE_ORDER]).toEqual(["a2p3", "a2p4", "a2p5"]);
-    for (const name of [...TOURS, REWARD_SCRIPT]) {
+    expect(Object.hasOwn(SCRIPTS, REWARD_SCRIPT)).toBe(false);
+    for (const name of TOURS) {
       expect(Object.hasOwn(SCRIPTS, name), name).toBe(true);
       expect(SCRIPTS[name]).toBe(readFileSync(new URL(`../scripts/${name}.hazbot`, import.meta.url), "utf8"));
     }
   });
 
   it("each holds only wordless actions, by the vocabulary's own `words` flag, all of tier indicate (no hold, cover or operate)", () => {
+    // Plan 031, unit V (named edit, was [...TOURS, REWARD_SCRIPT]): the reward is read from its file (WITH_REWARD).
     for (const name of [...TOURS, REWARD_SCRIPT]) {
-      const s = parsed(name);
+      const r0 = parseScript(WITH_REWARD[name]!, wildfireAdapter.vocabulary);
+      if (!r0.ok) throw new Error(name);
+      const s = r0.script;
       const actions = actionsOf(s);
       expect(actions.length, name).toBeGreaterThan(0);
       for (const a of actions) {
@@ -101,7 +112,9 @@ describe("the tour scripts (plan 009, M2)", () => {
       // Each tour tidies up at its end: the pulse cleared, Hazbot home.
       expect(actionsOf(parsed(name)).slice(-2).map((a) => a.type), name).toEqual(["clearPulse", "goHome"]);
     }
-    expect(parsed(REWARD_SCRIPT).steps.map((s) => (s.kind === "action" ? s.action : s.kind === "waitFor" ? `wait for ${s.predicate}` : s.kind))).toEqual([
+    const reward = parseScript(REWARD_TEXT, wildfireAdapter.vocabulary);
+    if (!reward.ok) throw new Error("reward");
+    expect(reward.script.steps.map((s) => (s.kind === "action" ? s.action : s.kind === "waitFor" ? `wait for ${s.predicate}` : s.kind))).toEqual([
       "wait for sim.runEnded",
       { type: "emote", name: "celebrate" },
     ]);
@@ -408,8 +421,20 @@ describe("statements and tours (amendment 12)", () => {
 });
 
 describe("the reward (R24)", () => {
-  it("at the sitting's first completed run, Hazbot emotes celebrate (script source), after the run's end", async () => {
+  // Plan 031, unit V (V3): the fix's test. Fails with "first-run-reward" registered in sims/wildfire-model/scripts.ts.
+  it("plan 031 V3: on wildfire's own scripts nothing is armed, and the first completed run brings no emote", async () => {
     const w = tourWorld({ page: "a2p3" });
+    await flush();
+    expect(w.tour.status().reward).toEqual({ armed: false, fired: false });
+    sparks(w);
+    await run(w);
+    await flush();
+    expect(w.record.entries().filter((e) => e.kind === "action-dispatched" && e.action.type === "emote")).toEqual([]);
+  });
+
+  // Plan 031, unit V (named edit: scripts WITH_REWARD; was wildfire's own, which registered the reward).
+  it("at the sitting's first completed run, Hazbot emotes celebrate (script source), after the run's end", async () => {
+    const w = tourWorld({ page: "a2p3", scripts: WITH_REWARD });
     await flush();
     expect(w.tour.status().reward).toEqual({ armed: true, fired: false });
     sparks(w);
@@ -433,7 +458,8 @@ describe("the reward (R24)", () => {
     const again = createTour({
       record: w.record,
       stream: { subscribe: () => () => {} },
-      scripts: SCRIPTS,
+      // Plan 031, unit V (named edit, was SCRIPTS).
+      scripts: WITH_REWARD,
       vocabulary: wildfireAdapter.vocabulary,
       dispatch: worldDispatch(w),
       cancelOwner: () => 0,

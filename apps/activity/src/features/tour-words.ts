@@ -30,7 +30,9 @@
 //   3. else the table's approved tour-only rows: flood's round-12 rows for page anchors unit K could not make first-use
 //      glosses (curricula/geo-flood-678/glosses.ts FLOOD_TOUR_ONLY_WORDS, rows of FLOOD_TOUR_GLOSS_WORDS); Evolution
 //      Readiness's owner-approved first-encounter rows (plan 031 unit R, docs/completion/031-R.md:
-//      curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS, rows of EVO_TOUR_WORDS; was a draft of (c)).
+//      curricula/evolution-readiness/tour-words.ts ER_TOUR_ONLY_WORDS, rows of EVO_TOUR_WORDS; was a draft of (c)); wildfire's
+//      (plan 031 unit V, docs/completion/031-V.md: curricula/wildfire-830/tour-words.ts WILDFIRE_TOUR_ONLY_WORDS, rows of
+//      WILDFIRE_TOUR_WORDS: Start, was unit S's draft; Setup, the owner's own sentence).
 // Only approved lines (features/glosses.ts `glossLines` with no drafts=1): a draft gloss line is never used for (b).
 //
 // One control, several anchors: Evolution Readiness's seed and grass packets (add-seeds / add-seeds-1 / add-seeds-x;
@@ -39,10 +41,12 @@
 // gauge tabs ("once for all three gauges"); once its words are given up (a tour showed words for any of the three, a2p6's
 // caption at Gauge 1 among them, "To see how high the river got, open Gauge 1, 2 or 3."), the other tabs ring without
 // words instead of repeating the same four lines (`firstWordsCaptions`).
-import { EVO_TOUR_WORDS, FLOOD_TOUR_GLOSS_WORDS, type CurriculumContext, type EvidenceDraft, type EvidenceEntry, type ScaffoldWordRow } from "@hazbot/contracts";
+import { EVO_TOUR_WORDS, FLOOD_TOUR_GLOSS_WORDS, WILDFIRE_TOUR_WORDS, type CurriculumContext, type EvidenceDraft, type EvidenceEntry, type ScaffoldWordRow } from "@hazbot/contracts";
 import { FLOOD_GLOSSES, FLOOD_TOUR_ONLY_WORDS } from "../curricula/geo-flood-678/glosses";
 import { ER_GLOSSES } from "../curricula/evolution-readiness/glosses";
 import { ER_TOUR_ONLY_WORDS } from "../curricula/evolution-readiness/tour-words";
+import { WILDFIRE_GLOSSES } from "../curricula/wildfire-830/glosses";
+import { WILDFIRE_TOUR_ONLY_WORDS } from "../curricula/wildfire-830/tour-words";
 import { tourWordsShown } from "../evidence/tour-words";
 import { glossLines, type GlossSpec } from "./glosses";
 import { approvedCaptions } from "./tour-captions";
@@ -92,7 +96,14 @@ export function controlOf(anchor: string, table: readonly GlossSpec[] | undefine
 // FLOOD_TOUR_GLOSS_WORDS): + Evolution Readiness's.
 type TourOnly = { readonly list: readonly { readonly anchor: string; readonly row: string }[]; readonly rows: readonly ScaffoldWordRow[] };
 const tourOnlyRows = (table: readonly GlossSpec[] | undefined): TourOnly | null =>
-  table === FLOOD_GLOSSES ? { list: FLOOD_TOUR_ONLY_WORDS, rows: FLOOD_TOUR_GLOSS_WORDS } : table === ER_GLOSSES ? { list: ER_TOUR_ONLY_WORDS, rows: EVO_TOUR_WORDS } : null;
+  table === FLOOD_GLOSSES
+    ? { list: FLOOD_TOUR_ONLY_WORDS, rows: FLOOD_TOUR_GLOSS_WORDS }
+    : table === ER_GLOSSES
+      ? { list: ER_TOUR_ONLY_WORDS, rows: EVO_TOUR_WORDS }
+      : // Plan 031, unit V (V1, V4): + wildfire's (the Start cue's and the Setup cue's words).
+        table === WILDFIRE_GLOSSES
+        ? { list: WILDFIRE_TOUR_ONLY_WORDS, rows: WILDFIRE_TOUR_WORDS }
+        : null;
 
 // The control's first-use glosses (steps 1 and 2 above), with the approved lines each gives at this control.
 export function firstUseGlosses(table: readonly GlossSpec[] | undefined, anchor: string): readonly { readonly gloss: string; readonly lines: readonly TourWordLine[] }[] {

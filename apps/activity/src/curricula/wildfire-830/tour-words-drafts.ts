@@ -9,6 +9,8 @@
 // NOT approved. The cue's script name stands where a page tour's page would (the owner's list names it).
 import type { TourWordDraft } from "../../features/tour-words-drafts";
 
-export const WILDFIRE_TOUR_WORD_DRAFTS: readonly TourWordDraft[] = [
-  { sim: "wildfire-model", anchor: "start-button", id: "W-S-W-tour-start", text: "Press Start to run the model and watch the fire spread.", status: "draft", pages: ["cue-a2p3-start"] },
-];
+// Plan 031, unit V (V1; docs/completion/031-V.md): EMPTY. Its one row, W-S-W-tour-start ("Press Start to run the model and
+// watch the fire spread."), was approved by the owner in chat on 2026-12-16 ("1) approve") and moved, words unchanged, into
+// docs/pedagogy/store/authored/scaffold-wording-wildfire.json `tourWords` (contracts WILDFIRE_TOUR_WORDS), read through
+// curricula/wildfire-830/tour-words.ts. Old value: that one row here, status "draft", pages ["cue-a2p3-start"].
+export const WILDFIRE_TOUR_WORD_DRAFTS: readonly TourWordDraft[] = [];

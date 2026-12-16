@@ -116,6 +116,7 @@
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
 import { isSeriesTimeCourse } from "../evidence/time-course";
+import { introShown } from "../evidence/intro-sequence";
 import {
   FLOOD_SCAFFOLD_WORDS,
   FLOOD_STATEMENTS,
@@ -219,6 +220,39 @@ export interface ResourceReaderOptions {
   readonly lifecycle?: SimRunLifecycle;
   // Plan 019, unit R2: pictures=1 is on, so a card marked `onlyWithPictures` may fall due (absent or false: never).
   readonly pictures?: boolean;
+  // Plan 031, unit V (V3): the curriculum's intro rows (K18 `introTriads`), read by a card's `holdUntil`
+  // "intro-triad-pinned-run". Absent or empty: such a card never falls due (its hold can never be met).
+  readonly introRows?: readonly { readonly id: string; readonly signs: readonly string[] }[];
+}
+
+// Plan 031, unit V (V3, the owner's amendment of 2026-12-16: "Fire triangle after the triads and a pinned claim have
+// resulted in at least one run."): whether the record shows (1) an intro triad of `introRows` put up (evidence/
+// intro-sequence.ts introShown: a showSigns of exactly a row's signs), (2) a claim card on the board: a `thinking` entry with
+// a `claim` whose latest version is not removed or discarded (`removed`; the reading introHasClaim uses), and (3) a run
+// STARTED, by the simulation's run lifecycle (a resume is not a new run), after the earliest first version of such a claim:
+// "resulted in a run" read as a run started after the claim was pinned (docs/completion/031-V-rows.json, V-fire-triangle).
+export function introTriadPinnedRun(
+  entries: readonly EvidenceEntry[],
+  introRows: readonly { readonly id: string; readonly signs: readonly string[] }[],
+  lifecycle: SimRunLifecycle,
+): boolean {
+  if (introRows.length === 0 || introShown(entries, introRows).size === 0) return false;
+  const pinned = new Map<string, number>();
+  const removed = new Map<string, boolean>();
+  for (const e of entries) {
+    if (e.kind !== "thinking" || typeof e.claim !== "string") continue;
+    if (!pinned.has(e.claim)) pinned.set(e.claim, e.seq);
+    removed.set(e.claim, e.removed === true);
+  }
+  const pins = [...pinned].filter(([c]) => removed.get(c) !== true).map(([, seq]) => seq);
+  if (pins.length === 0) return false;
+  const pin = Math.min(...pins);
+  const t = lifecycle.create();
+  for (const e of entries) {
+    if (e.kind !== "student-event" || (e as { frame?: unknown }).frame !== undefined) continue;
+    if (t.observe(e.name, e.data, e.seq).kind === "started" && e.seq > pin) return true;
+  }
+  return false;
 }
 
 export interface ResourceReader {
@@ -305,7 +339,11 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
       };
       for (const o of table) {
         if (offered.has(o.id) || pending.has(o.id) || hasArrived(o) || !usable(o)) continue;
-        if (o.triggers.some((t) => fires(t, entry, exposed))) pending.set(o.id, entry.seq);
+        if (!o.triggers.some((t) => fires(t, entry, exposed))) continue;
+        // Plan 031, unit V (V3): a card held until the intro triad, a pinned claim and a run after it: its trigger here is
+        // not counted (a later one may be).
+        if (o.kind === "card" && o.holdUntil === "intro-triad-pinned-run" && !introTriadPinnedRun(entries, opts.introRows ?? [], lifecycle)) continue;
+        pending.set(o.id, entry.seq);
       }
       const due: ResourceDue[] = [];
       const withheld: ResourceWithheld[] = [];
@@ -574,6 +612,8 @@ export function mountResources(
     ...(opts.bearsOnRuns ? { bearsOnRuns: opts.bearsOnRuns } : {}),
     lifecycle: adapter.runLifecycle,
     pictures,
+    // Plan 031, unit V (V3): the intro rows a card's `holdUntil` reads.
+    ...(curriculum?.introTriads ? { introRows: curriculum.introTriads } : {}),
   };
   const siblings = opts.siblings ?? [];
   const dispatch = opts.dispatch ?? null;

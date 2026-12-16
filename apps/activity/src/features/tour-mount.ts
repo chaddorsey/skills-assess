@@ -156,6 +156,8 @@ export function mountTour(
     ...(glossBox ? { rings: { ring: glossBox.ring, unring: glossBox.unring } } : {}),
     linger: (name) => lingering.has(name),
     ...(cues.length > 0 ? { cues } : {}),
+    // Plan 031, unit V (V4): for a cue that counts run closes (wildfire's Setup cue).
+    ...(ctx.sim.runLifecycle ? { lifecycle: ctx.sim.runLifecycle } : {}),
   });
   ctx.debug.tour = {
     status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown,

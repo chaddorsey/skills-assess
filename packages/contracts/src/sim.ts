@@ -91,13 +91,19 @@ export interface SimPages<P extends SimPage = SimPage> {
 // in `resetBy` sets the count back to 0, one in `cancelBy` ends the cue for the visit (nothing is shown). It is not armed
 // at all when the record already holds a student event named in `notAfter`. Its last stop stands (its ring, Hazbot's
 // point, its words) until the student's next act on the simulation, as a page tour that ends on Play does.
+// Plan 031, unit V (V4; docs/completion/031-V.md): `count` may instead be `{ runCloses: n }`: the n-th close of a run in the
+// page visit, read by the simulation's own run lifecycle (`runLifecycle`: a run completed, or cut by the student; the same
+// close the intro save nudge was raised at), from the visit's own events. And `notArmedWhen`, when given: the cue is not
+// armed when it returns true for the record at the page's entry (a reading of the record the event names alone cannot
+// give, such as "this record already saw the cue's words" or "a run of this page has already closed").
 export interface SimTourCue {
   readonly page: string;
   readonly script: string;
-  readonly count: { readonly event: string; readonly n: number };
+  readonly count: { readonly event: string; readonly n: number } | { readonly runCloses: number };
   readonly resetBy: readonly string[];
   readonly cancelBy: readonly string[];
   readonly notAfter: readonly string[];
+  readonly notArmedWhen?: (entries: readonly EvidenceEntry[], page: string) => boolean;
 }
 
 // Plan 018, unit P2: one page behind a switch (see `SimPages.behindSwitch`).

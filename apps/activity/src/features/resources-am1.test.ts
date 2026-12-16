@@ -16,6 +16,7 @@ import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
 import { erRunLifecycle } from "../sims/evolution-readiness/run-lifecycle";
 import { createSurface } from "../surface";
 import { WILDFIRE_RESOURCES } from "../curricula/wildfire-830/resources";
+import { wildfireCurriculum } from "../curricula/wildfire-830/index";
 import { WILDFIRE_CONTEXT_DECKS } from "../curricula/wildfire-830/context";
 import { ER_RESOURCES } from "../curricula/evolution-readiness/resources";
 import { floodCurriculum } from "../curricula/geo-flood-678/index";
@@ -52,7 +53,13 @@ function mountWildfire(page: string, search: string) {
     record.appendStreamEvent({ name: "SimulationStarted", data: {}, at: t } as StreamEvent);
     record.appendStreamEvent({ name: "SimulationEnded", data: { reason: "ByItself" }, at: t } as StreamEvent);
   };
-  return { h, run };
+  // Plan 031, unit V (V3): the card waits for the intro triad (IW-6 shown), a pinned claim and a run started after the pin.
+  const prime = () => {
+    const iw6 = wildfireCurriculum.introTriads!.find((r) => r.id === "IW-6")!;
+    record.append({ kind: "action-dispatched", source: "rules", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: iw6.signs.map((idea, i) => ({ idea, sibling: ["chick", "crocodile", "rabbit"][i], text: "t" })) } } as never);
+    record.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "Dry land burns faster.", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, claim: "claim-1", form: "think" } as never);
+  };
+  return { h, run, prime };
 }
 function mountFlood(page: string, search: string) {
   const r = new LiveRecord(page, "am1-flood");
@@ -177,6 +184,8 @@ describe("AM1: each \"About this model\" note has a picture of the model", () =>
 describe("AM1: a card's view is marked a card and keeps its layout", () => {
   it("wildfire a2p3, pictures=1: the fire-triangle card's view is data-kind card, its picture after its words; no tray thumbnail", async () => {
     const m = mountWildfire("a2p3", "?resources=1&pictures=1");
+    // Plan 031, unit V (V3; named edit): primed first (was a bare run).
+    m.prime();
     m.run();
     await m.h.idle();
     const item = app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement;

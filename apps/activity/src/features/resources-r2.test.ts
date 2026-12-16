@@ -41,8 +41,25 @@ function wildfireRecord(page: string) {
     const rest = response === "wonder" ? { prediction: { text: "an invented guess", frame: null } } : { noEvidence: "not-seen-yet", prediction: null };
     record.append({ kind: "statement", statementId: id, posedSeq: p, response, evidence: [], ...rest, assistance: "prompted-content", supportSeq: null } as never);
   };
-  return { record, ev, run, answer };
+  // Plan 031, unit V (V3, with the owner's amendment of 2026-12-16: "Fire triangle after the triads and a pinned claim have
+  // resulted in at least one run."): the intro triad IW-6 put up (a showSigns of its signs) and a claim card pinned, so the
+  // next run STARTED brings the fire-triangle card (features/resources.ts introTriadPinnedRun).
+  const showTriad = () =>
+    record.append({ kind: "action-dispatched", source: "rules", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: IW6.signs.map((idea, i) => ({ idea, sibling: ["chick", "crocodile", "rabbit"][i], text: "t" })) } } as never);
+  const pins = new Map<string, number>();
+  const pin = (claim = "claim-1", removed = false) => {
+    const prev = pins.get(claim) ?? null;
+    const e = record.append({ kind: "thinking", box: "think", version: prev === null ? 1 : 2, previousSeq: prev, text: "Dry land burns faster.", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, claim, form: "think", ...(removed ? { removed: true } : {}) } as never);
+    pins.set(claim, e.seq);
+    return e;
+  };
+  const prime = () => {
+    showTriad();
+    pin();
+  };
+  return { record, ev, run, answer, showTriad, pin, prime };
 }
+const IW6 = wildfireCurriculum.introTriads!.find((r) => r.id === "IW-6")!;
 
 function fakeDispatch() {
   const requests: ActionRequest[] = [];
@@ -150,8 +167,11 @@ describe("R2: wildfire's cards and note in the tray", () => {
     expect(m.requests).toEqual([]);
   });
 
+  // Plan 031, unit V (V3; named edit): primed first (the intro triad shown, a claim pinned), so this run is one started after
+  // the pin. Was: a bare first run brought the card.
   it("a run's natural end on a2p3 brings the fire-triangle card, ushered by Hazbot; opening it shows its approved words", async () => {
     const m = mountWildfire("a2p3", "?resources=1");
+    m.prime();
     m.run();
     await m.h.idle();
     expect(trayTitles()).toEqual(["The Fire Triangle"]);
@@ -169,15 +189,56 @@ describe("R2: wildfire's cards and note in the tray", () => {
     await cut.h.idle();
     expect(trayTitles()).toEqual([]);
     document.body.replaceChildren((app = document.createElement("div")));
+    // Plan 031, unit V (V3; named edit): primed (was a bare run).
     const plain = mountWildfire("a2p5", "?resources=1");
+    plain.prime();
     plain.run();
     await plain.h.idle();
     expect(trayTitles()).toEqual(["The Fire Triangle"]);
     document.body.replaceChildren((app = document.createElement("div")));
     const pics = mountWildfire("a2p5", `?resources=1&${PICTURES_PARAM}=1`);
+    pics.prime();
     pics.run();
     await pics.h.idle();
     expect(trayTitles()).toEqual(["The matchstick experiment", "The Fire Triangle"]);
+  });
+
+  // Plan 031, unit V (V3): the fix's test. Fails without the card's `holdUntil` (wildfire-830/resources.ts).
+  it("plan 031 V3: the fire-triangle card waits for the intro triad, a pinned claim and a run started after the pin", async () => {
+    const m = mountWildfire("a2p3", "?resources=1");
+    m.run();
+    await m.h.idle();
+    expect(trayTitles()).toEqual([]);
+    expect(m.requests).toEqual([]);
+    m.showTriad();
+    m.run();
+    await m.h.idle();
+    expect(trayTitles()).toEqual([]);
+    // A run that was started before the pin and ends after it does not count.
+    m.ev("SimulationStarted", {});
+    m.pin();
+    m.ev("SimulationEnded", { reason: "ByItself" });
+    await m.h.idle();
+    expect(trayTitles()).toEqual([]);
+    m.run();
+    await m.h.idle();
+    expect(trayTitles()).toEqual(["The Fire Triangle"]);
+    expect(m.requests.map((r) => r.action.type)).toEqual(["lookAt", "moveTo", "pointAt"]);
+  });
+  it("plan 031 V3: a claim pinned and then removed does not count; with no triad shown nothing counts", async () => {
+    const a = mountWildfire("a2p3", "?resources=1");
+    a.showTriad();
+    a.pin();
+    a.pin("claim-1", true);
+    a.run();
+    await a.h.idle();
+    expect(trayTitles()).toEqual([]);
+    document.body.replaceChildren((app = document.createElement("div")));
+    const b = mountWildfire("a2p3", "?resources=1");
+    b.pin();
+    b.run();
+    await b.h.idle();
+    expect(trayTitles()).toEqual([]);
   });
 
   it("never as a correction: the suppression card is withheld while the latest stance on ST-W-022 is agree (the owner's B)", () => {
@@ -229,6 +290,8 @@ describe("R2: the module pictures, internal testing only (pictures=1)", () => {
 
   it("without pictures=1 no picture or video is drawn, in the tray or the view", async () => {
     const m = mountWildfire("a2p3", "?resources=1");
+    // Plan 031, unit V (V3; named edit): primed (was a bare run).
+    m.prime();
     m.run();
     await m.h.idle();
     (app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement).click();
@@ -238,6 +301,8 @@ describe("R2: the module pictures, internal testing only (pictures=1)", () => {
   // Named edit (plan 019, the owner's answer on AM2, 2026-12-11: no thumbnail in the tray; a tray item is its words only). Was: "a card has a thumbnail".
   it("with pictures=1 a card's tray item is its words only, and its view has the pictures after its words, each alt=\"\" and marked; the words are unchanged", async () => {
     const m = mountWildfire("a2p3", "?resources=1&pictures=1");
+    // Plan 031, unit V (V3; named edit): primed (was a bare run).
+    m.prime();
     m.run();
     await m.h.idle();
     const item = app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement;
@@ -258,6 +323,8 @@ describe("R2: the module pictures, internal testing only (pictures=1)", () => {
 
   it("a picture whose file does not load is removed, and the card keeps its words with nothing said about it", async () => {
     const m = mountWildfire("a2p3", "?resources=1&pictures=1");
+    // Plan 031, unit V (V3; named edit): primed (was a bare run).
+    m.prime();
     m.run();
     await m.h.idle();
     const item = app.querySelector('[data-card="fire-triangle"]') as HTMLButtonElement;

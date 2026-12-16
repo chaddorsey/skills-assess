@@ -61,6 +61,14 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     triggers: [{ runCompleted: { pages: OUR_PAGES } }, { answer: { statements: ["ST-W-007", "ST-W-038"], responses: WONDER } }],
     contradicts: [],
     media: [media("CI-a2p2-369406", "FireTriangle.png")],
+    // Plan 031, unit V (V3; docs/completion/031-V.md). The owner (2026-12-16, verbatim): "After the first wildfire run,
+    // Hazbot moved to the about this model and celebrated -- that celebration shouldn't happen, and if the fire triangle is
+    // slated to appear that early, we should change it to appear later." and (the amendment, same day) "Fire triangle
+    // after the triads and a pinned claim have resulted in at least one run." This card WAS what that move presented: at
+    // the first run that ended on a2p3 it arrived in the tray beside the "About this model" note and Hazbot walked to the
+    // tray and pointed at it (features/resources.ts, the usher). Now none of its triggers counts until the intro triad
+    // has been put up, the student has a pinned claim, and a run has been started after that pin. Was: no hold.
+    holdUntil: "intro-triad-pinned-run",
   },
   {
     kind: "card",

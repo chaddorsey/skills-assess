@@ -123,7 +123,10 @@ const enginePosings = (es: readonly EvidenceEntry[]) => {
 
 describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts (intro=1)", () => {
   // Plan 031 iteration 3, I3-F2 (named edit): the save point after run 1 and again after run 2 (was: the runs point at Start after run 1).
-  it("I3-F2: save point after run 1 and run 2; the save -> IW-6 put up, keyed by the saved run; the engine's statement row held; pick, answer citing the saved run; the family leaves at the next Start", async () => {
+  // Plan 031, unit V (V5, the owner's amendment of 2026-12-16: "The second run should aim to trigger the run saving loop and
+  // triad regardless."; named edit): no save point after run 1 (its close brings the Setup cue, a tour's, not mounted
+  // here); the save point after run 2. Was: "save point after run 1 and run 2", with runs:save pointed at twice.
+  it("V5: no save point after run 1; the save point after run 2; the save -> IW-6 put up, keyed by the saved run; the engine's statement row held; pick, answer citing the saved run; the family leaves at the next Start", async () => {
     const p = page("a2p3", `${BASE}&intro=1`);
     expect(p.debug.introRefused).toBeUndefined();
     expect(p.debug.intro.rows).toEqual(["IW-6"]);
@@ -131,15 +134,15 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
 
     await p.run();
     await p.quiet(2_000);
-    expect(p.decisions()).toContain(`R-intro-save:${p.closes()[0]} delivered`);
-    expect(pointsAt(p.record.entries())).toEqual(["runs:save"]);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save"))).toEqual([]);
+    expect(pointsAt(p.record.entries())).not.toContain("runs:save");
     // The engine was busy while the point was held, and acts again after (its own moves are not starved).
     await p.quiet(60_000);
 
     await p.run();
     await p.quiet(90_000);
     expect(p.decisions()).toContain(`R-intro-save:${p.closes()[1]} delivered`);
-    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(2);
+    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(1);
     // Nothing of the engine's statement row so far (held while the sequence is live).
     expect(enginePosings(p.record.entries())).toEqual([]);
 
@@ -218,14 +221,15 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
 
   // Plan 031 iteration 3, I3-F2 (named edit): runs that support no true sign bring the save point all the same, after runs 1 and 2 (the
   // cap of two), with no runs point and no run-4 fallback. Was: three runs points, then the save point after run 4.
-  it("I3-F2: runs at the page's defaults (both zones Mild) support no true sign: the save point after runs 1 and 2 all the same; no runs point", async () => {
+  // Plan 031, unit V (V5; named edit): the save points after runs 2 and 3 (was 1 and 2).
+  it("I3-F2 / V5: runs at the page's defaults (both zones Mild, Setup never changed) support no true sign: the save point after runs 2 and 3 all the same; no runs point", async () => {
     const p = page("a2p3", `${BASE}&intro=1`);
     for (let i = 0; i < 4; i++) {
       await p.run([DEFAULT_ZONE, DEFAULT_ZONE]);
       await p.quiet(90_000);
     }
     const saves = p.decisions().filter((d) => d.startsWith("R-intro-save"));
-    expect(saves.filter((d) => d.endsWith("delivered"))).toEqual([`R-intro-save:${p.closes()[0]} delivered`, `R-intro-save:${p.closes()[1]} delivered`]);
+    expect(saves.filter((d) => d.endsWith("delivered"))).toEqual([`R-intro-save:${p.closes()[1]} delivered`, `R-intro-save:${p.closes()[2]} delivered`]);
     expect(p.decisions().filter((d) => d.startsWith("R-intro-runs"))).toEqual([]);
     // The save of a twins run: the triad is chosen by what it settles (ST-WI-005 and 006: both discounted); the target is
     // the first settled sign the page may pose.
@@ -246,8 +250,9 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
     p.ev("SimulationRestarted");
     p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
     await p.quiet(5_000);
-    // I3-F2 (named edit): run 1's save point was delivered (it now follows run 1); run 2's was dropped by the Start.
-    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(1);
+    // Plan 031, unit V (V5; named edit, was toHaveLength(1): run 1's save point delivered): run 1 raises none, and run 2's
+    // was dropped by the Start.
+    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(0);
     // A save of run 2 during run 3: the triad waits for the run's end.
     p.save(p.starts()[1]!);
     await p.quiet(20_000);
@@ -256,6 +261,35 @@ describe("plan 030 WP: wildfire's intro sequence on a2p3 through the real mounts
     // The engine's own graph prompt comes at the run's end; the triad waits for it and for the engine's quiet interval.
     await p.quiet(120_000);
     expect(showSigns(p.requests)).toEqual([IW6]);
+  });
+});
+
+// Plan 031, unit V (V5): the fix's tests. Each fails with wildfire's intro port given no `saveFromRun` (sims/intro-ports.ts).
+describe("plan 031 V5: wildfire's save point and intro triad wait for the second run", () => {
+  it("run 1 raises no save point; a save of run 1 brings no triad; run 2's close brings the triad (by the saved run)", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    await p.run();
+    await p.quiet(30_000);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save"))).toEqual([]);
+    const run1 = p.starts()[0]!;
+    p.save(run1);
+    await p.quiet(60_000);
+    expect(showSigns(p.requests)).toEqual([]);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-triad"))).toEqual([]);
+    await p.run();
+    await p.quiet(120_000);
+    // Saved already: no save point at run 2, and the triad comes, keyed by the saved run 1.
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save"))).toEqual([]);
+    expect(showSigns(p.requests)).toEqual([IW6]);
+    expect(p.record.entries().find((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))).toMatchObject({ decisionKey: `intro:IW-6:run:wp:${run1}` });
+  });
+  it("whether or not Setup was changed: two runs at the page's own settings bring the save point at run 2", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    await p.run([DEFAULT_ZONE, DEFAULT_ZONE]);
+    await p.quiet(60_000);
+    await p.run([DEFAULT_ZONE, DEFAULT_ZONE]);
+    await p.quiet(60_000);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save") && d.endsWith("delivered"))).toEqual([`R-intro-save:${p.closes()[1]} delivered`]);
   });
 });
 

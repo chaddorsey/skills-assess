@@ -42,6 +42,12 @@ export interface IntroRowsOptions {
   readonly faded?: (entries: readonly EvidenceEntry[]) => boolean;
   // The family's Start anchor (Evolution Readiness: "play", the anchor R-er-first-run points at).
   readonly startAnchor: string;
+  // Plan 031, unit V (V5, with the owner's amendment of 2026-12-16, verbatim: "The second run should aim to trigger the run
+  // saving loop and triad regardless."; docs/completion/031-V.md): the ordinal of the first closed run of the page that may
+  // raise the save nudge; no intro triad is raised on the page before that many of its runs have closed either. Wildfire: 2
+  // (its first run brings the Setup cue instead, sims/wildfire-model/scripts.ts cue-a2p3-setup). Absent: 1, as before
+  // (Evolution Readiness on the rows path, unchanged).
+  readonly saveFromRun?: number;
 }
 
 // A run closing at an entry: its page, its start, and a key naming the run (to count each run once).
@@ -63,6 +69,7 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
   const seen: EvidenceEntry[] = [];
   const closedRuns = new Map<string, Set<string>>();
   const once = new Set<string>();
+  const from = o.saveFromRun ?? 1;
   // Plan 030 EA (the owner's round-5 EP-scope-per-page = once): one intro triad per activity (introRowsOnFor).
   const rowsOn = (p: string) => introRowsOnFor(seen, o.rows, p, o.pageOrder, o.questionPages);
   const faded = () => o.faded?.(seen) ?? false;
@@ -93,6 +100,8 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
     const rows = rowsOn(p);
     // Plan 031 iteration 3, I3-F3: no intro triad for a student who already has a claim (evidence/intro-sequence.ts introHasClaim).
     if (rows.length === 0 || done(rows) || savedFrom(seen, p).length === 0 || introHasClaim(seen)) return;
+    // Plan 031, unit V (V5): not before the page's `saveFromRun`-th run has closed.
+    if ((closedRuns.get(p)?.size ?? 0) < from) return;
     add(out, make(FLOOD_INTRO_TRIAD_ROW, e, p, { triad: rows[0]!.id }));
   };
   return {
@@ -105,7 +114,8 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
         const runs = closedRuns.get(c.page) ?? closedRuns.set(c.page, new Set()).get(c.page)!;
         runs.add(c.run);
         const saved = savedFrom(seen, c.page).length;
-        const nudge = introNudgeAtClose({
+        // Plan 031, unit V (V5): a close before the page's `saveFromRun`-th raises no nudge.
+        const nudge = runs.size < from ? null : introNudgeAtClose({
           closed: runs.size,
           saved,
           done: done(rows),

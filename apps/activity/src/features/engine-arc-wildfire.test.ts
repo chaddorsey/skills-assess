@@ -352,14 +352,18 @@ describe("plan 030 WA: nothing of it with intro=0 (wildfire as before this plan)
 describe("plan 030 WA: a2p3 (stage 1, the intro page): no arc point; the intro's runs point is made from home", () => {
   // Plan 031 iteration 3, I3-F2 (named edit): the point at run 1's close is the save point at runs:save (the shelf's
   // "Save this run", stood in for here with unit N's anchor), still made from home. Was: the runs point at Start.
-  it("I3-F2: run 1's close: the save point at runs:save, preceded by goHome (WP's picture w01: he pointed from where the engine left him); no arc decision", async () => {
+  // Plan 031, unit V (V5; named edit): the save point now follows run 2's close (run 1's brings the Setup cue, a tour's);
+  // was run 1's close.
+  it("I3-F2 / V5: run 2's close: the save point at runs:save, preceded by goHome (WP's picture w01: he pointed from where the engine left him); no arc decision", async () => {
     const save = document.createElement("button");
     save.dataset.anchor = "runs:save";
     document.body.append(save);
     const p = page("a2p3", `${BASE}&intro=1`);
     await p.run([PLAINS, ["Plains", "Shrub", "Medium Drought"]], [FLAT_A, FLAT_B], OUT.SLOPE);
+    await p.quiet(60_000);
+    await p.run([PLAINS, ["Plains", "Shrub", "Medium Drought"]], [FLAT_A, FLAT_B], OUT.SLOPE);
     await p.quiet(30_000);
-    const close = p.closes()[0]!;
+    const close = p.closes()[1]!;
     const after = p.record.entries().filter((e) => e.kind === "action-dispatched" && e.seq > close).map((e) => e as unknown as { action: { type: string; target?: { id: string } } });
     const i = after.findIndex((e) => e.action.type === "pointAt" && e.action.target?.id === "runs:save");
     expect(i).toBeGreaterThan(1);
