@@ -919,9 +919,15 @@ test('AP2: W-CQ-earlier approved and W-CL-on carries its confirmed place "On: <q
 // every approved row's text is its A or B cell's words, but a2p1's frame, which is the owner's combined text quoted in
 // its approvedBy answer; written to their own table; every other table and the review sheet unchanged.
 import { FRAMING_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdrawn); a2p1\'s frame is the owner\'s text; their table is rowLine of each; the check refuses unapproved words', () => {
+// Plan 031, unit S (S1; named edit; was "29 W-FR-* ... (27 approved" and `length, 29`): + W-FR-a1p7-aff-graph, the owner's
+// own sentence for the a1p7 Graph-tab caption (chat, 2026-12-15, answer 4), approved by those words (docs/completion/031-S.md).
+test('FR2: the framing rows are 30 W-FR-* under framing (28 approved, 2 withdrawn); a2p1\'s frame is the owner\'s text; their table is rowLine of each; the check refuses unapproved words', () => {
   const d = doc();
-  assert.equal(d.framing.length, 29);
+  assert.equal(d.framing.length, 30);
+  const S1 = d.framing.find((x) => x.id === 'W-FR-a1p7-aff-graph');
+  assert.equal(S1.text, 'The graph shows the number of acres of land submerged during a flood.');
+  assert.equal(S1.approvedBy.sheet, 'docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md');
+  assert.ok(S1.approvedBy.answer.includes('4) Use "The graph shows the number of acres of land submerged during a flood."'));
   assert.deepEqual(d.framing.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-FR-a1p7-aff-4', 'withdrawn'], ['W-FR-a3p4-aff-2', 'withdrawn']]);
   const PLAN = 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md';
   // Plan 031 iteration 2, I2-T1 (named edit): five rows lost their lead-in "To find out, " / "To look closer, " by the
@@ -934,7 +940,7 @@ test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdraw
     assert.equal(r.text, words, id);
     assert.ok(r.approvedBy.answer.includes('I3-T3') && r.approvedBy.answer.includes(`Now: "${words}"`) && r.approvedBy.answer.includes('Was: "To look again, '), id);
   }
-  for (const r of d.framing.filter((x) => x.status === 'approved' && !Object.hasOwn(I2T1, x.id) && !Object.hasOwn(I3T3, x.id))) {
+  for (const r of d.framing.filter((x) => x.status === 'approved' && !Object.hasOwn(I2T1, x.id) && !Object.hasOwn(I3T3, x.id) && x.id !== 'W-FR-a1p7-aff-graph')) {
     assert.equal(r.approvedBy.sheet, PLAN, r.id);
     assert.match(r.approvedBy.answer, /untouched items = best guess/, r.id);
   }
@@ -954,7 +960,8 @@ test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdraw
   // Every line's words are in the F1 sheet, quoted (whitespace folded: the sheet wraps), but the owner's combined text.
   const sheet = read('docs/pedagogy/review/framing-flood-2026-12-09.md').replace(/\s+/g, ' ');
   // Plan 031 I2-T1 (named edit): the five edited rows' words are the sheet's without the lead-in.
-  for (const r of d.framing.filter((x) => x.id !== 'W-FR-a2p1-frame' && !Object.hasOwn(I2T1, x.id) && !Object.hasOwn(I3T3, x.id))) assert.ok(sheet.includes(`"${r.text}"`), r.id);
+  // Plan 031, unit S (named edit; was without the W-FR-a1p7-aff-graph exception): that row is the owner's own sentence from chat, not the F1 sheet's.
+  for (const r of d.framing.filter((x) => x.id !== 'W-FR-a2p1-frame' && x.id !== 'W-FR-a1p7-aff-graph' && !Object.hasOwn(I2T1, x.id) && !Object.hasOwn(I3T3, x.id))) assert.ok(sheet.includes(`"${r.text}"`), r.id);
   for (const id of Object.keys(I2T1)) assert.ok(/"To (find out|look closer), /.test(sheet), id);
   assert.deepEqual(checkTable(d), []);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.questionWords, d.prove, d.context, d.claimTest]) assert.ok(list.every((r) => !r.id.startsWith('W-FR-')));
