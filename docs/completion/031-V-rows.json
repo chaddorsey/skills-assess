@@ -95,7 +95,14 @@
               "id": "as-built",
               "label": "keep it at the run's end (words only, no ring, until Restart)"
             }
-          ]
+          ],
+          "answer": {
+            "choice": "ring-restart-first",
+            "words": "Ring Restart and then Setup. Restart should say \"Use restart to erase this run and set up a new one.\" Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart.",
+            "date": "2026-12-16",
+            "source": "the owner in chat, 2026-12-16, verbatim: \"Ring Restart and then Setup. Restart should say \"Use restart to erase this run and set up a new one.\" Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart. Agreed that we should only tour/ring the Setup button for now, and prompt for run saving after the first run following the Setup tour regardless of whether Setup was used.\" (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", \"The owner's words\"). Recorded by plan 031 unit W (docs/completion/031-W.md).",
+            "applied": "unit W (W1, W2): at the first a2p3 run's natural end Hazbot rings Restart with the owner's sentence (row W-W-W-tour-restart, approved by this message, in docs/pedagogy/store/authored/scaffold-wording-wildfire.json `tourWords`); the Setup stop plays at the student's first Restart or Clear All after that run (Setup enabled then); a first run cut by Restart or Clear All skips the Restart stop; Clear All is never rung. Readings the owner may reverse: docs/completion/031-W-rows.json."
+          }
         },
         {
           "id": "V-second-run",
@@ -143,7 +150,14 @@
               "id": "yes",
               "label": "yes: a tour once Setup is open (words would be drafted for you)"
             }
-          ]
+          ],
+          "answer": {
+            "choice": "no",
+            "words": "Agreed that we should only tour/ring the Setup button for now",
+            "date": "2026-12-16",
+            "source": "the owner in chat, 2026-12-16, verbatim: \"Ring Restart and then Setup. Restart should say \"Use restart to erase this run and set up a new one.\" Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart. Agreed that we should only tour/ring the Setup button for now, and prompt for run saving after the first run following the Setup tour regardless of whether Setup was used.\" (docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", \"The owner's words\"). Recorded by plan 031 unit W (docs/completion/031-W.md).",
+            "applied": "unit W (W4): nothing built inside the Setup dialog."
+          }
         }
       ]
     }

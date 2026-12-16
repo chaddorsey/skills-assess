@@ -501,6 +501,77 @@
      ]
     }
    ]
+  },
+  {
+   "id": "W10",
+   "title": "Plan 031 W (iteration 10): wildfire's Restart stop, then Setup",
+   "what": "Built in plan 031 unit W of iteration 10 (docs/completion/031-W.md, section \"Iteration 10\"; branch ux031-q; NOT the earlier unit W of 2026-12-14 whose rows are the sections above) on your 2026-12-16 words (verbatim in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\"). One row is approved by your words and stored: W-W-W-tour-restart, your sentence \"Use restart to erase this run and set up a new one.\" No new wording was drafted. NOTHING in this list is approved; every row is a reading you may reverse. Your answer to unit V's V-setup-disabled is recorded in docs/completion/031-V-rows.json.",
+   "rows": [
+    {
+     "id": "W10-restart-natural-end",
+     "text": "Wildfire a2p3: the Restart stop (Hazbot moves to Restart, points, rings it, your sentence) comes only when the student's FIRST run there burns out by itself. If the student cuts that run short with Restart or Clear All, there is no Restart stop and the Setup stop comes at once. Once per user. OK?",
+     "context": "You said: \"Ring Restart and then Setup.\" The plan (Unit W, W1-W2) reads it as: the Restart stop when the first run ends by itself; a cut first run skips it. Readings, not your words: \"first run\" = this user's first run on a2p3 (not repeated on a later visit, nor after a reload once a run there has closed); a run paused and resumed is still one run.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "after-reload",
+       "label": "also after a reload, until the student has seen it"
+      }
+     ]
+    },
+    {
+     "id": "W10-restart-to-setup-direct",
+     "text": "When the student presses Restart (or Clear All) while Hazbot is pointing at Restart, the Restart ring and words go and Hazbot moves straight on to Setup, without going home first. OK?",
+     "context": "Not your words; a choice made in the build so the Setup ring comes without an extra trip home (unit V measured the trip home at about 3.4 s). If the student does something else first (opens the graph, say), the Restart stop ends there and Hazbot goes home; the Setup stop still comes at the student's first Restart or Clear All. The times seen in the browser are in docs/completion/031-W.md (Iteration 10).",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built: straight on to Setup"
+      },
+      {
+       "id": "home-first",
+       "label": "go home first, then to Setup"
+      }
+     ]
+    },
+    {
+     "id": "W10-restart-lowercase",
+     "text": "Your Restart sentence is stored and shown exactly as you wrote it: \"Use restart to erase this run and set up a new one.\" The button reads \"Restart\" (capital R), and the Setup sentence writes \"Setup\". Keep it as written, or capitalise it?",
+     "context": "Your words are never changed in a build. Beside the button, a lower-case \"restart\" may read as a verb rather than the button's name. Asked, not changed.",
+     "recommend": "decide",
+     "choices": [
+      {
+       "id": "keep",
+       "label": "keep as written"
+      },
+      {
+       "id": "capital",
+       "label": "use \"Use Restart to erase this run and set up a new one.\""
+      }
+     ]
+    },
+    {
+     "id": "W10-save-after-setup",
+     "text": "Wildfire a2p3: the save point (ring on Save this run) and then the intro triad come at the first run that closes AFTER the Setup stop was shown, whether or not Setup was opened. If the Setup stop was never shown (the student reloaded or left after the first run), the second closed run brings the save point instead, so there is no dead end. OK?",
+     "context": "Your words: \"prompt for run saving after the first run following the Setup tour regardless of whether Setup was used.\" In the ordinary walk this is the same run as unit V's \"second closed run\" (the Setup stop always comes after the first run). They differ only when the record counted a close the tour did not count as this page's: e.g. a run started on a2p4 and still open when the student came to a2p3; then the run following the Setup stop brings the save point although by the record's count it is a2p3's first closed run. One case is NOT handled the new way (the fall-back wins there): after a page reload in the middle of the first run, a Clear All before the next Start closes that old run for the record, so the record's second close is the run whose end brings the Restart stop, and the save point is raised there too, before the Setup stop. Readings, not your words.",
+     "recommend": "as-built",
+     "choices": [
+      {
+       "id": "as-built",
+       "label": "as built"
+      },
+      {
+       "id": "setup-only",
+       "label": "only after the Setup stop, never the fall-back"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
