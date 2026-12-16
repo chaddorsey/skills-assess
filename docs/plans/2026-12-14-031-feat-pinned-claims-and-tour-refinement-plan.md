@@ -846,3 +846,25 @@ This overrides unit V's V3 and V5 readings above:
 - V5: the student's SECOND wildfire run brings the save-run highlight and then the triad, whether or not Setup was
   changed. The first run brings neither (it brings the Setup stop, V4). The "setup-modified run" reading is dropped.
 Sent to the unit's agent the same day.
+
+### State after unit V (2026-12-16)
+
+Merged into `ux031` (fast-forward to `afad2e4a`), pushed, deployed (`deploy` 521959e0). Gates on the merged tree: tsc clean
+x5; vitest contracts 55, reporting 183, sim-host 243, stage 364, activity 479 files / 6,269 passed / 23 skipped;
+pedagogy-check 33. Note `docs/completion/031-V.md`; owner rows `docs/completion/031-V-rows.json`.
+- V1: `W-S-W-tour-start` and `W-V-W-tour-setup` approved in `scaffold-wording-wildfire.json` (`tourWords`).
+- V2: the Start cue is look, point, ring from home. Second spark to ring: 3.4 to 3.7 s in four smokes (the stopped
+  tour's float home from the Spark button). Words 1 to 3 s after the ring. Not fixed: the Start caption is drawn over
+  the sparks first-use note.
+- V3: the "about this model" move was the Fire Triangle resource card arriving in the tray at the first natural run
+  end; the celebration was the `first-run-reward` script (no longer registered). The card now needs: intro triad
+  shown, a pinned claim not removed, and a run started after the pin. Not seen in a browser.
+- V4: the Setup cue plays at the close of the first a2p3 run, once per record. DEFECT OF FIT, open for the owner (row
+  `V-setup-disabled`): the simulation disables its Setup button when a run ends, until Restart or Clear All, so the
+  words show beside a greyed Setup with no ring and Hazbot at home.
+- V5: wildfire's save highlight and intro triad start from the SECOND closed run (flood and evo: the first, unchanged).
+  Smoke ux031v4: second run to highlight 9 to 25 s; save to triad 14 s.
+- V6: there is no tour of the Setup dialog; inside it only approved first-use notes (drought, vegetation, terrain,
+  wind speed and direction).
+- Labels used: ux031v1 to ux031v4. Specs expected to break: `s031-smoke` (wildfire), `wordless-tour`,
+  `wp1-wildfire-intro`.
