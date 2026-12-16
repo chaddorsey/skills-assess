@@ -919,3 +919,13 @@ is the EARLIER unit W of 2026-12-14); rows section `W10` in `031-W-rows.json`.
 - Not seen in a browser: cutting the first run short; reload and once-per-user cases; the triad after the save; the
   Fire Triangle's new timing. Specs expected to break: `v031-smoke`, `wordless-tour`, `wp1-wildfire-intro`,
   `s031-smoke`; possibly other wildfire specs (list in the note).
+
+### Iteration 10, amendment (the owner, chat, 2026-12-16, verbatim)
+
+"1) Capital R; 2) Yes; 3) Leave it."
+
+In answer to: (1) the Restart caption's lower-case "restart" against the button's "Restart"; (2) the Restart stop
+playing only when the first run ends by itself; (3) the reload-mid-first-run-then-Clear-All case that brings the save
+point one run early. Applied: `W-W-W-tour-restart` is now "Use Restart to erase this run and set up a new one."
+(`ux031` 88eb099c, deployed as `deploy` d4a5cdc1; contracts and activity tsc clean; activity vitest 479 files / 6,277 passed;
+pedagogy-check 33; scaffold-wording `--check` exit 0). 2 and 3: no change.
