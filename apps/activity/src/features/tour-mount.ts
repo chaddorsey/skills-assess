@@ -191,6 +191,9 @@ export function mountTour(
     // came to end on Play (features/tour-stops.ts EndOnPlay).
     ...(glossBox ? { glosses: () => glossBox!.log(), glossShowing: () => glossBox!.showing() } : {}),
     endOnPlay: () => ({ ...shaped.endOnPlay }),
+    // Plan 031, unit S (for measuring the Start cue in a browser): how many character actions wait behind the one in
+    // progress on Hazbot's queue (actions/dispatcher.ts `queued`); null when the dispatcher does not say.
+    queued: () => (typeof (actions.dispatcher as Partial<Pick<Actions["dispatcher"], "queued">>).queued === "function" ? actions.dispatcher.queued() : null),
   };
   return tour;
 }

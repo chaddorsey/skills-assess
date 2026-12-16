@@ -19,7 +19,7 @@ import { WILDFIRE_TOUR_CUES } from "../sims/wildfire-model/scripts";
 import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
 import { parseScript } from "../sources/script/language";
 import { mountTour } from "./tour-mount";
-import type { Tour } from "./tour";
+import { createTour, type Tour } from "./tour";
 import { captionedTours } from "./tour-captions";
 import { firstWordsTours } from "./tour-words";
 import { curriculumFor } from "../curricula/index";
@@ -221,5 +221,92 @@ describe("plan 031 S4: the cue on the page (mountTour, tour=1)", () => {
     spark(p);
     await settle();
     expect(p.tour.status().visits.map((x) => x.script)).not.toContain("cue-a2p3-start");
+  });
+});
+
+// Plan 031, unit S follow-up (docs/completion/031-S.md, "The Start cue in a real page"): the real order the browser
+// showed (smoke ux031s2). The dispatcher runs Hazbot's character actions one at a time and writes `action-dispatched`
+// only when a job starts; the tour stopped at the first spark leaves its `moveTo` running and its tidy-up `goHome`
+// queued behind it, so the cue's first request waits on the lane. Here a lane that starts each job only when the one
+// before it is released: the cue's actions wait behind the held goHome (nothing of the cue in the record), and once it
+// is released they play to the ring and the stop lingers. Nothing cancels the cue meanwhile.
+describe("plan 031 S4: the cue behind Hazbot's queue (a dispatcher that does not act at once)", () => {
+  it("waits behind the stopped tour's goHome, then rings Start and lingers", async () => {
+    const record = createRecord({ store: createMemoryStore([], "wildfire-model"), now: () => (t += 1000), sessionId: "s-lane", runLifecycle: wildfireRunLifecycle });
+    record.setRung("a2p3");
+    const listeners = new Set<(e: StreamEvent) => void>();
+    const CHARACTER = new Set(["moveTo", "stepTo", "lookAt", "pointAt", "emote", "goHome"]);
+    const lane: { run: () => void }[] = [];
+    let busy = false;
+    let held: (() => void) | null = null;
+    const pump = () => {
+      if (busy) return;
+      const next = lane.shift();
+      if (next) next.run();
+    };
+    const dispatch = (r: { source: "script"; action: Action }) => {
+      let done!: (v: unknown) => void;
+      const completed = new Promise((res) => (done = res));
+      const start = () => {
+        const e = record.append({ kind: "action-dispatched", source: r.source, action: r.action });
+        return { ok: true as const, seq: e.seq };
+      };
+      if (!CHARACTER.has(r.action.type)) {
+        const o = start();
+        return { accepted: Promise.resolve(o), completed: Promise.resolve(o) };
+      }
+      lane.push({
+        run: () => {
+          busy = true;
+          const o = start();
+          const finish = () => {
+            busy = false;
+            done(o);
+            pump();
+          };
+          // The stopped tour's goHome is held (Hazbot still floating home); everything else finishes at once.
+          if (r.action.type === "goHome") held = finish;
+          else queueMicrotask(finish);
+        },
+      });
+      pump();
+      return { accepted: completed, completed };
+    };
+    const tour = createTour({
+      record,
+      stream: { subscribe: (l) => (listeners.add(l), () => listeners.delete(l)) },
+      scripts: wildfireAdapter.scripts!,
+      vocabulary: wildfireAdapter.vocabulary,
+      dispatch,
+      cancelOwner: () => 0,
+      ready: () => Promise.resolve(),
+      cues: WILDFIRE_TOUR_CUES,
+      linger: (n) => n === "cue-a2p3-start",
+    });
+    const emit = (name: string) => {
+      const e = { name, data: null, at: t };
+      record.appendStreamEvent(e);
+      for (const l of [...listeners]) l(e);
+    };
+    const cueActions = () => record.entries().flatMap((e) => (e.kind === "action-dispatched" && "target" in e.action && (e.action.target as { id?: string }).id === "start-button") || (e.kind === "action-dispatched" && e.action.type === "pulse" && e.action.anchor === "start-button") ? [e.action.type] : []);
+    await settle();
+    emit("SparkButtonClicked");
+    emit("SparkPlaced");
+    await settle();
+    expect(tour.status().visits.map((v) => [v.script, v.end])).toEqual([["tour-a2p3", "stopped"]]);
+    emit("SparkButtonClicked");
+    emit("SparkPlaced");
+    await settle();
+    // The cue's visit has begun, but its first request waits behind the held goHome: nothing of it is in the record.
+    expect(held).not.toBeNull();
+    expect(tour.status().visits.map((v) => [v.script, v.end])).toEqual([["tour-a2p3", "stopped"], ["cue-a2p3-start", null]]);
+    expect(tour.status().state).toBe("playing");
+    expect(cueActions()).toEqual([]);
+    held!();
+    await settle();
+    expect(cueActions()).toEqual(["lookAt", "moveTo", "pointAt", "pulse"]);
+    expect(tour.status().visits[1]!.end).toBe("finished");
+    expect(tour.status().lingering).toBe(true);
+    tour.dispose();
   });
 });

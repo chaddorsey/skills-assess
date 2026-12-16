@@ -75,25 +75,41 @@ async function placeSpark(page: Page, sim: FrameLocator, zone: number): Promise<
   throw new Error(`no spark could be placed in zone ${zone}`);
 }
 
-test("s031 wildfire a2p3: the Spark stop only; after two sparks, Start rung with the draft words (drafts=1)", async ({ page }) => {
-  test.setTimeout(400_000);
-  const errors = await fresh(page, "/?sim=wildfire-model&page=a2p3&tour=1&drafts=1&engine=causal");
-  await page.waitForFunction(() => (window as any).__hazbot?.tour?.status().state === "playing" || !!(window as any).__hazbot?.tour?.status().visits[0]?.end, null, { timeout: LOAD_MS });
-  const sim = page.frameLocator(SIM);
-  await placeSpark(page, sim, 0);
-  await placeSpark(page, sim, 1);
-  await expect.poll(async () => (await hz(page, "window.__hazbot.tour.status()")).visits.map((v: any) => v.script), { timeout: 30_000 }).toContain("cue-a2p3-start");
-  await page.waitForTimeout(2500);
-  await page.screenshot({ path: `${SHOTS}/w1-start-cue.png` });
-  const out = await hz(page, "({ status: window.__hazbot.tour.status(), captions: window.__hazbot.tour.captions(), showing: window.__hazbot.tour.captionShowing(), words: window.__hazbot.record().filter((e) => e.kind === 'tour-words'), script: window.__hazbot.record().filter((e) => e.kind === 'action-dispatched' && e.source === 'script').map((e) => e.action) })");
-  note("wildfire", out);
-  note("wildfire-errors", errors);
-  const targets = out.script.map((a: any) => a.target?.id ?? a.target?.region?.name ?? a.anchor ?? a.type);
-  expect(targets).not.toContain("terrain-button");
-  expect(targets).not.toContain("zone");
-  expect(out.status.lingering).toBe(true);
-  expect(out.words.map((e: any) => [e.anchor, e.from])).toEqual([["start-button", "draft"]]);
-});
+// Plan 031, unit S follow-up (the cue's first smoke, ux031s1, saw the cue visit start and nothing dispatched in 2.5 s):
+// after the second real spark, 30 s sampled each second: the record entries since the second spark (kind, name or
+// action, code/reason), Hazbot's queue length, the tour's status, the caption showing. With and without drafts=1.
+// Run alone with EXTRA="--grep=wildfire".
+for (const drafts of [true, false]) {
+  test(`s031 wildfire a2p3 Start cue, ${drafts ? "drafts=1" : "no drafts"}: 30 s after the second spark`, async ({ page }) => {
+    test.setTimeout(400_000);
+    const tag = drafts ? "d" : "n";
+    const errors = await fresh(page, `/?sim=wildfire-model&page=a2p3&tour=1&engine=causal${drafts ? "&drafts=1" : ""}`);
+    await page.waitForFunction(() => (window as any).__hazbot?.tour?.status().state === "playing" || !!(window as any).__hazbot?.tour?.status().visits[0]?.end, null, { timeout: LOAD_MS });
+    const sim = page.frameLocator(SIM);
+    await placeSpark(page, sim, 0);
+    const before = await hz(page, "window.__hazbot.record().at(-1).seq");
+    await placeSpark(page, sim, 1);
+    const brief = "(e) => ({ seq: e.seq, kind: e.kind, name: e.name, action: e.action ? (e.action.type + ' ' + (e.action.target ? (e.action.target.id ?? (e.action.target.region && e.action.target.region.name)) : (e.action.anchor ?? ''))) : undefined, code: e.code, reason: e.reason, anchor: e.anchor, from: e.from })";
+    let shotAt = -1;
+    for (let i = 0; i <= 30; i++) {
+      const s = await hz(page, `({ t: ${i}, queued: window.__hazbot.tour.queued(), status: window.__hazbot.tour.status(), showing: window.__hazbot.tour.captionShowing(), entries: window.__hazbot.record().filter((e) => e.seq > ${before} && e.kind !== 'student-event' || (e.seq > ${before} && e.kind === 'student-event')).map(${brief}) })`);
+      note(`wildfire-${tag}-t${i}`, { queued: s.queued, state: s.status.state, lingering: s.status.lingering, visits: s.status.visits.map((v: any) => [v.script, v.startSeq, v.end, v.stoppedBy]), showing: s.showing?.row ?? null, entries: s.entries });
+      const pulsed = s.entries.some((e: any) => e.kind === "action-dispatched" && e.action === "pulse start-button");
+      if (pulsed && shotAt < 0) {
+        shotAt = i;
+        await page.waitForTimeout(800);
+        await page.screenshot({ path: `${SHOTS}/w-${tag}-start-rung.png` });
+      }
+      await page.waitForTimeout(1000);
+    }
+    await page.screenshot({ path: `${SHOTS}/w-${tag}-30s.png` });
+    const out = await hz(page, "({ status: window.__hazbot.tour.status(), captions: window.__hazbot.tour.captions(), words: window.__hazbot.record().filter((e) => e.kind === 'tour-words') })");
+    note(`wildfire-${tag}-end`, { ...out, shotAt });
+    note(`wildfire-${tag}-errors`, errors);
+    expect(shotAt, "Start rung within 30 s").toBeGreaterThanOrEqual(0);
+    expect(out.words.map((e: any) => [e.anchor, e.from])).toEqual(drafts ? [["start-button", "draft"]] : []);
+  });
+}
 
 test("s031 flood a1p7: the Graph tab's caption is the owner's sentence; no motion at the gauge regions", async ({ page }) => {
   test.setTimeout(400_000);
