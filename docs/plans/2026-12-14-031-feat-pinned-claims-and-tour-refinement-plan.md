@@ -900,3 +900,22 @@ W4. No tour inside the Setup dialog (the owner: "only tour/ring the Setup button
 Gates as unit Q. Browser: wildfire-only queued smokes, labels `ux031w1` to `ux031w4` at most, sampling each second:
 first run to its end, Restart ring and words, Restart pressed, Setup ring and words, second run, save highlight; and
 once with Clear All instead of Restart. Note `docs/completion/031-W.md`.
+
+### State after iteration 10's unit W (2026-12-16)
+
+Merged into `ux031` (fast-forward to `62f56362`), pushed, deployed (`deploy` 3a280719). Gates on the merged tree: tsc clean
+x5; vitest contracts 55, reporting 183, sim-host 243, stage 364, activity 479 files / 6,277 passed / 23 skipped;
+pedagogy-check 33. Notes: the "Iteration 10" section at the end of `docs/completion/031-W.md` (the file's first part
+is the EARLIER unit W of 2026-12-14); rows section `W10` in `031-W-rows.json`.
+- Approved row `W-W-W-tour-restart`, "Use restart to erase this run and set up a new one."
+- Seen in a real page (smoke ux031w1, 2 of 2; the orchestrator viewed the Setup picture): Restart rung with words about
+  4.1 s after the first run's end; Setup rung with words about 2.6 to 2.7 s after Restart or Clear All; Clear All never
+  rung; no save point at run 1; save point after run 2 with Setup never opened.
+- The save point and triad come at the first run ending after the Setup stop's words (fallback: the second run).
+- The agent also marked `V6-setup-tour` answered "no" from the owner's "only tour/ring the Setup button for now".
+- Readings open for the owner (rows `W10`): the Restart stop only when the first run ends by itself; lower-case
+  "restart" in the caption vs the button's "Restart"; a reload mid-first-run then Clear All brings the save point at
+  the same run end as the Restart stop.
+- Not seen in a browser: cutting the first run short; reload and once-per-user cases; the triad after the save; the
+  Fire Triangle's new timing. Specs expected to break: `v031-smoke`, `wordless-tour`, `wp1-wildfire-intro`,
+  `s031-smoke`; possibly other wildfire specs (list in the note).
