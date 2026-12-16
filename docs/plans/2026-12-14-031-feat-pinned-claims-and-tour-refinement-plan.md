@@ -834,3 +834,15 @@ everywhere (answer 4).
 Gates as unit Q. Browser: wildfire-only queued smokes, labels `ux031v1` to `ux031v4` at most, walking: two sparks,
 Start cue, run to its end, Setup stop, a Setup change, second run, save highlight, triad. Report what was seen and what
 was not. Note `docs/completion/031-V.md`.
+
+### Iteration 9, amendment (the owner, chat, 2026-12-16, verbatim)
+
+"Fire triangle after the triads and a pinned claim have resulted in at least one run. The second run should aim to
+trigger the run saving loop and triad regardless."
+
+This overrides unit V's V3 and V5 readings above:
+- V3: the fire triangle is not raised until the intro triad has been shown, the student has a pinned claim, and at
+  least one run has been made after that pin. (Reading: "resulted in a run" = a run started after the claim was pinned.)
+- V5: the student's SECOND wildfire run brings the save-run highlight and then the triad, whether or not Setup was
+  changed. The first run brings neither (it brings the Setup stop, V4). The "setup-modified run" reading is dropped.
+Sent to the unit's agent the same day.
