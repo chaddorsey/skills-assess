@@ -706,3 +706,53 @@ pedagogy-check 33; `pedagogy-scaffold-wording.mjs --check` exit 0. Note: `docs/c
 - Evo cannot lose an intro triad as flood did (a pause closes an evo run; evo logs no pointer events):
   `features/intro-evo-paused.test.ts`. Unit tests only; not seen in a browser.
 - Still open for the owner: `Q-caption-counts`; whether the flood fix holds on the live site.
+
+## Iteration 8 (2026-12-15): the graph caption; tour gestures at nothing; evo's link; wildfire's Start
+
+### The owner's words (chat, 2026-12-15, verbatim)
+
+"Those four decisions are okay, yes. 1) approve; 2) keep; 3) OK; 4) Use "The graph shows the number of acres of land
+submerged during a flood."
+
+In the middle of the first tour on floods, Hazbot turns to the left and motions twice toward something that's not there
+or highlighted -- can we remove that?
+
+And in evo, it doesn't look as if the link goes to a version with the intro and tour?
+
+In the wildfire tour, the Hazbot gestures at something (setup?) that it doesn't ring or caption before it moves to the
+spark. If it's the setup, should we ring and caption that? If not, can we skip it? Maybe first get the user to run the
+simulation even once with two sparks? After the user's first two sparks are placed and the play is enabled, can we have
+Hazbot point, ring the Start button, and display a caption?"
+
+Readings (the orchestrator's, not the owner's words): answers 1 to 3 repeat iteration 7's. Answer 4 REPLACES the words
+at the flood a1p7 tour's Graph-tab stop with the owner's sentence, verbatim, approved by these words. It was asked
+about that stop only; the first-use gloss row `W4-flood-size` keeps its own words (it no longer shows after the tour,
+Q3). `Q-caption-counts` was described to the owner in the message these words answer; "Those four decisions are okay"
+does not clearly cover it, so it stays as built and is NOT marked answered.
+
+Known from the owner's live record (iteration 7): after the Maps stop the a1p7 tour dispatches `lookAt`/`pointAt` at
+the regions `river-at-gauge-1` and `river-at-gauge-2` with no `pulse` and no words (two motions at nothing).
+
+### Unit S (branch `ux031-q`, fast-forwarded to `ux031` first)
+
+S1. Flood a1p7 tour's Graph-tab stop shows "The graph shows the number of acres of land submerged during a flood." as
+    an approved caption row (new row in flood's authored store, `approvedBy` the owner's answer 4 above).
+S2. One rule for every tour in every family: **a tour stop that neither rings a control nor shows words is not
+    played.** Remove flood a1p7's two gauge-region motions under it. List every stop the rule removes, per family and
+    page, in the note.
+S3. Evo: find why `/?sim=evolution-readiness&defaults=on&users=1` (the landing page's Explore link; also check what a
+    new user is redirected to by `users/boot.ts`) shows no intro (opening) and no tour, and what flood's link does
+    differently. Report the cause with evidence. If the cause is a defect (a switch missing from evo's defaults
+    profile, the landing page, the redirect), fix it. If evo's first page has no opening or tour by design, change
+    nothing and report what exists, on which pages, for the owner to decide.
+S4. Wildfire's first tour: find the stop that gestures with no ring and no words before the spark stop and say what it
+    is. Under S2 it goes. Then: once the student has placed two sparks and the simulation's Start is enabled, Hazbot
+    points at Start, rings it, and shows a caption (first encounter, recorded as `tour-words`, per unit Q). Words: an
+    approved row for wildfire's Start if one exists; else a PROPOSED draft, shown only under `drafts=1`, listed in
+    `docs/completion/031-S-rows.json`; without `drafts=1` the stop then rings with no words. Read "two sparks placed and
+    Start enabled" from the simulation's own events/state, not a timer. If the student starts a run first, nothing is
+    shown.
+
+Rejected: ringing and captioning wildfire's setup control (the owner offered it only "if it's the setup ... if not,
+can we skip it"; S2 skips it; if it IS a setup control with approved words, report that and still skip, for the owner
+to reverse). Gates as unit Q. No browser batch; at most one queued smoke per family. Note `docs/completion/031-S.md`.
