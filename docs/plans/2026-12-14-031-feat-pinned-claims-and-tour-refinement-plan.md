@@ -781,3 +781,56 @@ pedagogy-check 33. Note `docs/completion/031-S.md`; owner rows `docs/completion/
   armed; `Q-caption-counts`.
 - Labels used: ux031s1, ux031s2. Browser specs expected to break (not fixed): `wordless-tour`, `ec-tours`,
   `lab-tours`, `t031-tour-smoke`, `g031-round12-smoke`, `p032-captions`, `fr2-framing`.
+
+## Iteration 9 (2026-12-16): wildfire's first runs
+
+### The owner's words (chat, 2026-12-16, verbatim)
+
+"1) approve; 2) Hazbot can stay at home and point for the first ringing of Start after the sparks. 3) keep only on the
+first page before the first run; 4) Silent stops should be removed from any tour.
+
+After the first wildfire run, Hazbot moved to the about this model and celebrated -- that celebration shouldn't happen,
+and if the fire triangle is slated to appear that early, we should change it to appear later.
+
+Also, can we not ring save this run after the first wildfire run but add a Setup caption so that becomes a stop on an
+immediately triggered second wildfire tour after the user's first run? "Use Setup to adjust conditions in each zone
+before sparking a wildfire." Hazbot should move to setup and ring it so the user opens and adjusts it before a run. The
+run saving highlighting and triad should come after the first setup-modified run. And remind me: Do we have a tour for
+the Setup menu?"
+
+The numbers answer, in order: (1) the draft `W-S-W-tour-start`, "Press Start to run the model and watch the fire
+spread.": APPROVED; (2) the 9 s wait before the Start cue; (3) `S-start-cue-once`: as built; (4)
+`S2-removed-elsewhere`: the removals stand, in every tour.
+
+### Unit V (branch `ux031-q`, fast-forwarded to `ux031` at `e945a3dc` first)
+
+V1. Move `W-S-W-tour-start` from `curricula/wildfire-830/tour-words-drafts.ts` into wildfire's authored wording store
+    with the owner's "1) approve" as `approvedBy` (as unit R did for evo); shown without `drafts=1`.
+V2. The Start cue: Hazbot does NOT travel. From home he looks at Start, points at it, and Start is rung with its
+    caption. It should come promptly after the second spark (no wait behind a `goHome` that changes nothing: if the
+    stopped tour is still floating to the Spark button, Hazbot goes home and then points; measure and report the time
+    from the second spark to the ring).
+V3. After the first wildfire run, Hazbot "moved to the about this model and celebrated". Find what that is (which
+    rule or script, which card, whether the fire triangle is what it shows) from the code and, if useful, from a
+    record. The celebration there is removed. If the fire triangle (or whatever that move presents) is raised by the
+    first run, make it later: not before the student's first setup-modified run has ended (the orchestrator's reading
+    of "later"; list it for the owner in `031-V-rows.json` with what the rule was and is).
+V4. Wildfire's second tour. On the first sparks page (a2p3), when the student's FIRST run ends: no ring on "Save this
+    run" and no intro save nudge. Instead, at once, Hazbot moves to Setup, rings it, and shows the caption "Use Setup
+    to adjust conditions in each zone before sparking a wildfire." (the owner's words, verbatim, approved by the
+    message above; a new approved row in wildfire's store). The stop lingers until the student acts, as a tour's last
+    stop does. Once per record (a `tour-words` entry for it means it is not repeated).
+V5. The save-run highlight (the intro save nudge) and the intro triad come only after the student's first
+    SETUP-MODIFIED run: a run made after the student changed something in Setup (read from the simulation's own
+    events/state: the run's setup differs from the page's starting setup, or a setup-change event precedes its start;
+    say which you used and why). Runs before that raise neither. If the student never opens Setup, neither comes
+    (report this consequence plainly; list it for the owner). Wildfire only: flood's and evo's flows are unchanged.
+V6. Answer for the owner, with evidence: is there a tour of the Setup dialog itself (its controls, once open)? On
+    which pages, what stops, what words. Build nothing for this.
+
+Not changing: the Start cue stays a2p3-only and before the first run only (answer 3); silent stops stay removed
+everywhere (answer 4).
+
+Gates as unit Q. Browser: wildfire-only queued smokes, labels `ux031v1` to `ux031v4` at most, walking: two sparks,
+Start cue, run to its end, Setup stop, a Setup change, second run, save highlight, triad. Report what was seen and what
+was not. Note `docs/completion/031-V.md`.
