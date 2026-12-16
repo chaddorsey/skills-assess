@@ -1,4 +1,4 @@
-import{c as e,o as t,r as n}from"./question-CrAHG_2-.js";import{a as r,i,t as a}from"./question-variables-CHrZuPdw.js";import{r as o}from"./scaffold-words-DqfCYvR4.js";var s=`central-question-feature-style`,c=`
+import{c as e,o as t,r as n}from"./question-BODjQLOY.js";import{a as r,i,t as a}from"./question-variables-CHrZuPdw.js";import{r as o}from"./scaffold-words-BkmTHj1b.js";var s=`central-question-feature-style`,c=`
 .cq-band {
   position: fixed;
   top: 6px;
