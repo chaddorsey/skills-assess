@@ -171,7 +171,7 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
     expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-V-W-tour-setup")!.text).toBe("Use Setup to adjust conditions in each zone before sparking a wildfire.");
     // Plan 031, unit W (W1): the owner's sentence (plan 031 "Iteration 10"), approved by that message, quoted in approvedBy.
     const restart = WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-W-W-tour-restart")!;
-    expect(restart.text).toBe("Use restart to erase this run and set up a new one.");
+    expect(restart.text).toBe("Use Restart to erase this run and set up a new one.");
     expect(restart.status).toBe("approved");
   });
   it("a draft gloss line is never used as (b), even with drafts=1", () => {

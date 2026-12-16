@@ -331,7 +331,7 @@ describe("plan 031 S4: the cue behind Hazbot's queue (a dispatcher that does not
 
 // Plan 031, unit V (V4; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Iteration 9", "Unit V";
 // docs/completion/031-V.md) and unit W (W1, W2; same plan, "Iteration 10", "Unit W"; docs/completion/031-W.md). The owner
-// (2026-12-16, verbatim): "Ring Restart and then Setup. Restart should say "Use restart to erase this run and set up a new
+// (2026-12-16, verbatim): "Ring Restart and then Setup. Restart should say "Use Restart to erase this run and set up a new
 // one." Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart." When the record's
 // first a2p3 run ends BY ITSELF, Hazbot moves to Restart, points and rings it, the owner's Restart sentence shows and is
 // recorded, and the stop lingers. At the student's first Restart or Clear All after that run (Setup is enabled again then),
@@ -361,7 +361,7 @@ describe("plan 031 V4, W1-W2: wildfire's Restart stop, then Setup", () => {
   });
   const caption = () => document.querySelector<HTMLElement>("[data-testid=tour-caption]");
   const SETUP = "Use Setup to adjust conditions in each zone before sparking a wildfire.";
-  const RESTART = "Use restart to erase this run and set up a new one.";
+  const RESTART = "Use Restart to erase this run and set up a new one.";
   const at = (id: string) => ({ kind: "anchor", id });
   const stopAt = (id: string): Action[] => [
     { type: "lookAt", target: at(id) } as Action,

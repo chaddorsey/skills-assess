@@ -81,7 +81,7 @@ pulse terrain-button
 `;
 
 // Plan 031, unit W (W1; plan "Iteration 10", "Unit W"; docs/completion/031-W.md). The owner (2026-12-16, verbatim): "Ring
-// Restart and then Setup. Restart should say "Use restart to erase this run and set up a new one." Don't ring Clear All,
+// Restart and then Setup. Restart should say "Use Restart to erase this run and set up a new one." Don't ring Clear All,
 // but do show the Setup ring after Clear All in the same way as for Restart." Unit V's Setup stop at the first run's end
 // could not ring Setup: the simulation disables Setup once a run has started, until Restart or Clear All (upstream
 // simulation.ts `setupEnabled = !simulationStarted`; row V-setup-disabled). So when the record's first a2p3 run ends BY

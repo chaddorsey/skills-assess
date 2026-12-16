@@ -1314,16 +1314,16 @@
       "id": "W-W-W-tour-restart",
       "section": "W-W-W",
       "where": "Words at the FIRST tour encounter of Restart (restart-button) in wildfire's Restart cue (sims/wildfire-model/scripts.ts cue-a2p3-restart: on a2p3, when the student's first run ends by itself, Hazbot moves to Restart, points at it and rings it). Not a first-use gloss; the cue is played once per record. Clear All is never rung.",
-      "a": "\"Use restart to erase this run and set up a new one.\"",
+      "a": "\"Use Restart to erase this run and set up a new one.\"",
       "b": "",
-      "source": "A: the owner's own sentence, verbatim (chat, 2026-12-16, docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", \"The owner's words\").",
+      "source": "A: the owner's own sentence, verbatim (chat, 2026-12-16, docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", \"The owner's words\"), then a capital R by the owner's answer \"1) Capital R\" (chat, 2026-12-16; plan 031 \"Iteration 10, amendment\"). Was: \"Use restart to erase this run and set up a new one.\".",
       "flag": "instruction",
-      "text": "Use restart to erase this run and set up a new one.",
+      "text": "Use Restart to erase this run and set up a new one.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
         "sheet": "docs/completion/031-W.md",
-        "answer": "row W-W-W-tour-restart: approve — the owner's own words in chat, 2026-12-16: \"Ring Restart and then Setup. Restart should say \\\"Use restart to erase this run and set up a new one.\\\" Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart. Agreed that we should only tour/ring the Setup button for now, and prompt for run saving after the first run following the Setup tour regardless of whether Setup was used.\" (the caption: \"Use restart to erase this run and set up a new one.\"; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", the owner's words verbatim)"
+        "answer": "row W-W-W-tour-restart: approve — the owner's own words in chat, 2026-12-16: \"Ring Restart and then Setup. Restart should say \\\"Use restart to erase this run and set up a new one.\\\" Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart. Agreed that we should only tour/ring the Setup button for now, and prompt for run saving after the first run following the Setup tour regardless of whether Setup was used.\" (the caption: \"Use restart to erase this run and set up a new one.\"; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", the owner's words verbatim). Then the owner, chat, 2026-12-16, asked whether \"restart\" should have a capital R as the button does: \"1) Capital R; 2) Yes; 3) Leave it.\" The row's text is now \"Use Restart to erase this run and set up a new one.\")"
       }
     }
   ]

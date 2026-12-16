@@ -31,5 +31,5 @@ export const WILDFIRE_FRAMING_WORDS: readonly ScaffoldWordRow[] = [
 export const WILDFIRE_TOUR_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-S-W-tour-start","status":"approved","text":"Press Start to run the model and watch the fire spread.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-V-W-tour-setup","status":"approved","text":"Use Setup to adjust conditions in each zone before sparking a wildfire.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-W-W-tour-restart","status":"approved","text":"Use restart to erase this run and set up a new one.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-W-W-tour-restart","status":"approved","text":"Use Restart to erase this run and set up a new one.","parts":[],"statement":null,"placeConfirmed":false},
 ];
