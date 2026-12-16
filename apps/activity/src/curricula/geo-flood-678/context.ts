@@ -179,7 +179,11 @@ export const FLOOD_FRAMING: ContextFraming = {
     // `endOnPlay`, tour=1 only), so W-FR-a1p7-aff-1 ("Start the storm and watch the map as the water
     // spreads."), approved and until now "not shown: no tour step rings Start" (docs/completion/020-FR2.md), is shown on
     // that step. Listed for the owner (031-T-rows.json, T-a1p7-start-caption). Was: maps-tab and time-slider only.
+    // Plan 031, unit S (S1; the owner, 2026-12-15, answer 4: "Use \"The graph shows the number of acres of land submerged
+    // during a flood.\""; docs/completion/031-S.md): the Graph tab's caption row W-FR-a1p7-aff-graph (approved, the
+    // owner's sentence). Was: no row for graph-tab, so unit Q gave that stop the first-use gloss wording W4-flood-size.
     a1p7: [
+      { anchor: "graph-tab", row: "W-FR-a1p7-aff-graph" },
       { anchor: "maps-tab", row: "W-FR-a1p7-aff-3" },
       { anchor: "time-slider", row: "W-FR-a1p7-aff-2" },
       { anchor: "start-stop-button", row: "W-FR-a1p7-aff-1" },

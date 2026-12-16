@@ -30,7 +30,7 @@
 // the pages whose model draws one, and are refused, saying why, on the pages whose model draws none; setGraphRange is
 // refused on every page (no range control). The region `highlight` and `camera` stay absent (K11).
 
-import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_REGION_NAMES, ER_STUDENT_ACTS, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
+import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_PAGE_ORDER, ER_REGION_NAMES, ER_STUDENT_ACTS, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
 import { erLayout, erSurface } from "./layout";
 import { erRunLifecycle } from "./run-lifecycle";
@@ -73,7 +73,11 @@ export const erAdapter: SimAdapter<ErParts> = {
   title: "Evolution Readiness simulation",
   interactiveName: "Evolution Readiness",
   vocabulary,
-  pages: { list: ER_PAGES, query: erQuery },
+  // Plan 031, unit S (S3; docs/completion/031-S.md): `first`, the page an address that names none opens: the curriculum's
+  // first page (contracts ER_PAGE_ORDER[0], a1p3, the page of the opening and of the first tour). Was absent, so such an
+  // address (the landing page's Explore link, /?sim=evolution-readiness&defaults=on&users=1) opened the first listed
+  // page, plan 022's bare model "five-sunlight-one-plant": no opening, no tour.
+  pages: { list: ER_PAGES, query: erQuery, first: ER_PAGE_ORDER[0]! },
   layout: erLayout,
   // Plan 022, unit ER4 (K11): graphRead and regions.
   ...erSurface,

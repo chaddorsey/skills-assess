@@ -21,7 +21,7 @@ import { createTour, tourOn, type Tour } from "./tour";
 import { checkReady, placed, READY_POLL_MS, startReady, tourTargets, type ReadyVerdict } from "./tour-ready";
 import { pageSearch } from "../defaults";
 import { curriculumFor } from "../curricula/index";
-import { captionedTours, createCaptionBox, type CaptionBox } from "./tour-captions";
+import { approvedCaptions, captionedTours, createCaptionBox, withCaptions, type CaptionBox } from "./tour-captions";
 import { holdLastStop, playControlOf, shapeTours } from "./tour-stops";
 import { createTourGlossBox, type TourGlossBox } from "./tour-glosses";
 import type { GlossSpec } from "./glosses";
@@ -67,12 +67,25 @@ export function mountTour(
   // point at it when it finishes, until the student acts (Start): its closing clearPulse and goHome are taken off.
   const lingering = new Set(Object.entries(shapedAll.endOnPlay).filter(([, how]) => how !== "no-play-control").map(([name]) => name));
   const shaped = { ...shapedAll, scripts: Object.fromEntries(Object.entries(shapedAll.scripts).map(([n, t]) => [n, lingering.has(n) ? holdLastStop(t) : t])) };
-  const captioned = captionedTours(shaped.scripts, member);
+  // Plan 031, unit S (S4; contracts SimTourCue, features/tour.ts `cues`): the simulation's tour cues (wildfire a2p3: Start
+  // after two sparks). A cue's script is written to end on its stop (no clearPulse, no goHome), and it lingers until the
+  // student's next act; it gets its page's caption rows (asked by the cue's script name) and its first-encounter words.
+  const cues = (ctx.sim.tourCues ?? []).filter((c) => Object.hasOwn(simScripts, c.script));
+  for (const c of cues) lingering.add(c.script);
+  const pageCaptioned = captionedTours(shaped.scripts, member);
+  const cueRows = new Map<string, ReadonlySet<string>>();
+  const cueScripts: Record<string, string> = {};
+  for (const c of cues) {
+    const caps = member?.framing !== undefined ? approvedCaptions(member, c.page) : [];
+    cueScripts[c.script] = withCaptions(shaped.scripts[c.script]!, caps);
+    cueRows.set(c.script, new Set(caps.map((x) => x.row)));
+  }
+  const captioned = { scripts: { ...pageCaptioned.scripts, ...cueScripts }, rows: (key: string): ReadonlySet<string> => cueRows.get(key) ?? pageCaptioned.rows(key) };
   // Plan 031, unit Q (Q1, Q2; features/tour-words.ts; docs/completion/031-Q.md): every rung control without a caption
   // row on its page gets its first-encounter words (its approved first-use gloss wording, else a proposed draft under
   // drafts=1), shown only the first time this record's tour rings it. Every family, the Lab included (no caption table).
   const glossTable = curriculum?.glosses as readonly GlossSpec[] | undefined;
-  const firsts = firstWordsTours(captioned.scripts, ctx.sim.key, member, glossTable, search);
+  const firsts = firstWordsTours(captioned.scripts, ctx.sim.key, member, glossTable, search, cues);
   const anchorRect = bridge.anchorRect?.bind(bridge);
   // Plan 031, unit T (T1; features/tour-glosses.ts): the ringed control's approved gloss, shown with the tour (tour=1
   // alone, not glosses=1), from the curriculum's `glosses` member. The two boxes keep off each other.
@@ -142,6 +155,7 @@ export function mountTour(
     ...(tourCaptions ? { captions: tourCaptions } : {}),
     ...(glossBox ? { rings: { ring: glossBox.ring, unring: glossBox.unring } } : {}),
     linger: (name) => lingering.has(name),
+    ...(cues.length > 0 ? { cues } : {}),
   });
   ctx.debug.tour = {
     status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown,

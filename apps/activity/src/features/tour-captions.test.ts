@@ -34,7 +34,8 @@ describe("the caption table (G-2 B)", () => {
     }
     expect(placed).toEqual({
       // Plan 031, unit T (named edit; was without W-FR-a1p7-aff-1): the Start line on the tour's new last stop.
-      a1p7: ["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2", "W-FR-a1p7-aff-1"],
+      // Plan 031, unit S (S1; named edit; was without W-FR-a1p7-aff-graph): the owner's Graph-tab line first.
+      a1p7: ["W-FR-a1p7-aff-graph", "W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2", "W-FR-a1p7-aff-1"],
       a2p6: ["W-FR-a2p6-aff-2"],
       // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was ["W-FR-a4p5-aff-1"]): a4p7's line second on the Levees step.
       a4p5: ["W-FR-a4p5-aff-1", "W-FR-a4p7-aff-1"],
@@ -77,7 +78,9 @@ describe("the tour text with captions (tour=1 only)", () => {
     expect(scripts["tour-open"]).toBe(floodScripts["tour-open"]);
     // Plan 031, unit T (named edit; was without W-FR-a1p7-aff-1): the table's third a1p7 row. On the simulation's own
     // (unshaped) tour no step rings Start, so its line is not placed there; on the shaped tour it is (below).
-    expect([...rows("a1p7")]).toEqual(["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2", "W-FR-a1p7-aff-1"]);
+    // Plan 031, unit S (S1; named edit; was without W-FR-a1p7-aff-graph): the owner's Graph-tab row, first in the table.
+    expect([...rows("a1p7")]).toEqual(["W-FR-a1p7-aff-graph", "W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2", "W-FR-a1p7-aff-1"]);
+    expect(scripts["tour-a1p7"]).toContain("pulse graph-tab\ncaption activity graph-tab W-FR-a1p7-aff-graph\n");
     expect(scripts["tour-a1p7"]).not.toContain("W-FR-a1p7-aff-1");
     expect(captionedTours(SHAPED_PAGE_TOURS, FLOOD_CONTEXT).scripts["tour-a1p7"]).toContain("pulse start-stop-button\ncaption activity start-stop-button W-FR-a1p7-aff-1\n");
     expect([...rows("a2p1")]).toEqual([]);
@@ -169,10 +172,11 @@ describe("the tour draws its captions and dispatches nothing for them", () => {
     expect(h.dispatched.some((r) => r.action.type === "caption")).toBe(false);
   });
 
-  it("a1p7: two captions, each replacing the one before (the box replaces on show), then cleared", async () => {
+  // Plan 031, unit S (S1; named edit; was "two captions", without the Graph tab's): three on the simulation's own tour.
+  it("a1p7: three captions, each replacing the one before (the box replaces on show), then cleared", async () => {
     const h = harness("a1p7");
     await settle();
-    expect(h.log).toEqual(["show maps-tab W-FR-a1p7-aff-3", "show time-slider W-FR-a1p7-aff-2", "clear the tour finished"]);
+    expect(h.log).toEqual(["show graph-tab W-FR-a1p7-aff-graph", "show maps-tab W-FR-a1p7-aff-3", "show time-slider W-FR-a1p7-aff-2", "clear the tour finished"]);
   });
 
   it("the student's act stops the tour and clears its caption at once", async () => {

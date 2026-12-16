@@ -131,9 +131,11 @@ export function resolveFrame(search: string, lookup: (key?: string | null) => Si
   // written under the surviving id.
   const wanted = asked !== null && adapter.pages.retired?.[asked] !== undefined ? adapter.pages.retired[asked]! : asked;
   // Plan 018, unit P2: a page behind a switch exists only with `<param>=1`.
+  // Plan 031, unit S (S3): no page named opens the simulation's `first` page when it declares one (Evolution
+  // Readiness: its curriculum's first page, a1p3), else the first of its list. Was: always `list[0]`.
   const page =
     wanted === null
-      ? list[0]
+      ? ((adapter.pages.first !== undefined ? list.find((p) => p.id === adapter.pages.first) : undefined) ?? list[0])
       : (list.find((p) => p.id === wanted) ??
         adapter.pages.behindSwitch?.find((s) => s.page.id === wanted && q.get(s.param) === "1")?.page);
   if (page === undefined) {

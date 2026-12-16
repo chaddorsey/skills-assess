@@ -39,7 +39,8 @@ describe("plan 031 Q1/Q2: where each rung control's words come from, per family 
         "rain-intensity gloss W4-amount-of-rain",
         "rain-duration gloss W4-storm-duration",
         "starting-water-level gloss W4-starting-water-level",
-        "graph-tab gloss W4-flood-size",
+        // Plan 031, unit S (S1; named edit; was "graph-tab gloss W4-flood-size"): the owner's caption row.
+        "graph-tab caption W-FR-a1p7-aff-graph",
         "maps-tab caption W-FR-a1p7-aff-3",
         "time-slider caption W-FR-a1p7-aff-2",
         "start-stop-button caption W-FR-a1p7-aff-1",
@@ -120,7 +121,8 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
       .map((f) => readFileSync(new URL(`../../../../packages/contracts/src/statements/${f}`, import.meta.url), "utf8"))
       .join("\n");
     // Plan 031, unit R (named edit; was `toBeGreaterThan(0)`): the one draft was approved and moved to the evo store.
-    expect(TOUR_WORD_DRAFTS).toEqual([]);
+    // Plan 031, unit S (S4; named edit; was `toEqual([])`): one new draft, the words of wildfire's Start cue.
+    expect(TOUR_WORD_DRAFTS.map((d) => [d.sim, d.anchor, d.id])).toEqual([["wildfire-model", "start-button", "W-S-W-tour-start"]]);
     for (const d of TOUR_WORD_DRAFTS) {
       expect(d.status).toBe("draft");
       expect(Object.keys(d)).not.toContain("approvedBy");
@@ -129,9 +131,10 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
     }
     expect(new Set(TOUR_WORD_DRAFTS.map((d) => d.id)).size).toBe(TOUR_WORD_DRAFTS.length);
   });
-  it("the drafts are listed for the owner in docs/completion/031-Q-rows.json, with the same words", () => {
-    const sheet = JSON.parse(readFileSync(new URL("../../../../docs/completion/031-Q-rows.json", import.meta.url), "utf8")) as { sections: { rows: { id: string; text: string; proposed?: string }[] }[] };
-    const rows = sheet.sections.flatMap((s) => s.rows);
+  // Plan 031, unit S (named edit; was 031-Q-rows.json only): and docs/completion/031-S-rows.json, unit S's list.
+  it("the drafts are listed for the owner in docs/completion/031-Q-rows.json or 031-S-rows.json, with the same words", () => {
+    const sheet = (f: string) => JSON.parse(readFileSync(new URL(`../../../../docs/completion/${f}`, import.meta.url), "utf8")) as { sections: { rows: { id: string; text: string; proposed?: string }[] }[] };
+    const rows = ["031-Q-rows.json", "031-S-rows.json"].flatMap((f) => sheet(f).sections.flatMap((s) => s.rows));
     for (const d of TOUR_WORD_DRAFTS) expect(rows.find((r) => r.id === d.id)?.proposed, d.id).toBe(d.text);
   });
   it("flood's tour-only words are approved round-12 rows", () => {

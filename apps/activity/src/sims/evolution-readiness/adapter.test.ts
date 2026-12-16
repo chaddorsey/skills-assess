@@ -78,8 +78,15 @@ describe("the Evolution Readiness adapter", () => {
       expect(r.ok && r.params, p.id).toBe(`model=${p.id}`);
       expect(simUrl(`model=${p.id}`, ER_KEY)).toBe(`/sim/evolution-readiness/index.html?model=${p.id}`);
     }
+    // Plan 031, unit S (S3; named edit; was "five-sunlight-one-plant", the first listed page): an address that names no
+    // page opens the adapter's `first` page, the curriculum's first page a1p3 (its opening's and first tour's page), as
+    // the landing page's Explore link (/?sim=evolution-readiness&defaults=on&users=1) does. The bare model pages still
+    // load by name (above).
     const none = resolveFrame("?sim=evolution-readiness", simByKey);
-    expect(none.ok && none.page.id).toBe("five-sunlight-one-plant");
+    expect(none.ok && none.page.id).toBe("a1p3");
+    expect(erAdapter.pages.first).toBe("a1p3");
+    const landing = resolveFrame("?sim=evolution-readiness&defaults=on&users=1", simByKey);
+    expect(landing.ok && [landing.page.id, landing.params]).toEqual(["a1p3", `model=${ER_PAGES.find((p) => p.id === "a1p3")!.params.model}`]);
   });
 
   it("has none of the capabilities later units or the parallel session build (absent, not stubbed)", () => {

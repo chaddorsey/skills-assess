@@ -33,6 +33,8 @@
 // Rejected: rewriting the approved tours in their authored tables (affordances-*.json and the generators): the owner
 // approved those tours' stops; the shaping changes only order and movement on the page, and is one family-neutral rule.
 
+import { ACTION_SPECS } from "@hazbot/contracts";
+
 const TARGET_LINE = /^(lookAt|pointAt|moveTo|stepTo)\s+(\S+)\s*$/;
 const PULSE_LINE = /^pulse\s+(\S+)\s*$/;
 
@@ -158,9 +160,51 @@ export function withMoves(text: string): string {
   return joinParts({ stops, tail: parts.tail });
 }
 
-// Both shapings, T2 then T3.
+// Plan 031, unit S (S2; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Iteration 8", "Unit
+// S"; docs/completion/031-S.md): ONE RULE FOR EVERY TOUR IN EVERY FAMILY: a tour stop that neither rings a control (a
+// `pulse` line) nor shows words (a line whose verb is word-bearing, ACTION_SPECS `words`: a `caption`, a `say`...) is not
+// played. The owner (2026-12-15, verbatim in the plan): "In the middle of the first tour on floods, Hazbot turns to the
+// left and motions twice toward something that's not there or highlighted -- can we remove that?" (flood a1p7's two
+// gauge-region motions, the approved "map" affordance tour), and wildfire's "the Hazbot gestures at something (setup?)
+// that it doesn't ring or caption before it moves to the spark ... can we skip it?".
+// A stop's lines go with it, its comments included. When a dropped stop held a `clearPulse` (a2p3's last stop, which
+// clears the Spark's ring), one `clearPulse` is put at the end of the stop kept before it, unless that stop already ends
+// with one, so no ring is left on. Lines before any target (comments, a leading wait) are not a stop and are kept.
+// Captions come only after a ring (features/tour-captions.ts, features/tour-words.ts), so a stop with no ring cannot gain
+// words later: the rule may run before they are put in. Applied on the page side (`shapeTour`, tour=1) and again by
+// features/tour.ts to every script it plays (the companion's model-tab tour, an affordance tour), so it holds for every
+// tour; the simulations' own scripts (`script=tour-<page>`) stay byte-identical.
+const isWordLine = (l: string): boolean => {
+  const verb = l.trim().split(/\s+/)[0] ?? "";
+  return Object.hasOwn(ACTION_SPECS, verb) && (ACTION_SPECS as Record<string, { readonly words?: boolean }>)[verb]!.words === true;
+};
+const ringsAny = (s: TourStop): boolean => s.lines.some((l) => PULSE_LINE.test(l.trim()));
+const showsWords = (s: TourStop): boolean => s.lines.some((l) => !isComment(l) && isWordLine(l));
+export const silentStop = (s: TourStop): boolean => s.target !== null && !ringsAny(s) && !showsWords(s);
+
+export function dropSilentStops(text: string): { readonly text: string; readonly dropped: readonly string[] } {
+  const parts = tourParts(text);
+  if (!parts.stops.some(silentStop)) return { text, dropped: [] };
+  const kept: TourStop[] = [];
+  const dropped: string[] = [];
+  for (const s of parts.stops) {
+    if (!silentStop(s)) {
+      kept.push(s);
+      continue;
+    }
+    dropped.push(s.target!);
+    if (!s.lines.some((l) => l.trim() === "clearPulse")) continue;
+    let i = kept.length - 1;
+    while (i >= 0 && kept[i]!.target === null) i--;
+    if (i >= 0 && lastLine(kept[i]!) !== "clearPulse") kept[i] = { target: kept[i]!.target, lines: [...kept[i]!.lines, "clearPulse"] };
+  }
+  return { text: joinParts({ stops: kept, tail: parts.tail }), dropped };
+}
+
+// The shapings, S2 then T2 then T3. Plan 031, unit S: S2 first (was T2 then T3), so a dropped stop is never the stop
+// T2 counts as the last.
 export function shapeTour(text: string, play: string | null): { readonly text: string; readonly endOnPlay: EndOnPlay } {
-  const ended = endOnPlay(text, play);
+  const ended = endOnPlay(dropSilentStops(text).text, play);
   return { text: withMoves(ended.text), endOnPlay: ended.how };
 }
 

@@ -59,11 +59,12 @@
 // armed across a page change until it fires.
 //
 // Debug: window.__hazbot.tour.status() (plain data).
-import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type Action, type SimScripts, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
+import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type Action, type SimScripts, type SimTourCue, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
 import type { EventStreamPort, Timers } from "../actions/holds";
 import { statementSignals } from "../engine/facts/statements";
 import { parseScript, type Script } from "../sources/script/language";
 import { runScript, type DispatchHandleLike, type ScriptRequest, type ScriptRun } from "../sources/script/runner";
+import { dropSilentStops } from "./tour-stops";
 
 export const TOUR_PARAM = "tour";
 export const tourOn = (search: string): boolean => new URLSearchParams(search).get(TOUR_PARAM) === "1";
@@ -161,6 +162,12 @@ export interface TourOptions {
   // them) or another page is entered; then the ring and caption are cleared and Hazbot goes home (tidy), where he faces
   // forward. The tour is idle meanwhile (the engine may act). Absent: nothing lingers, as before.
   readonly linger?: (name: string) => boolean;
+  // Plan 031, unit S (S4; contracts SimTourCue; docs/completion/031-S.md): the simulation's tour cues. Each is armed at an
+  // entry of its page (unless the record holds a student event of its `notAfter`), counts the simulation's events from
+  // there, and at its count plays its script as a visit of its own (state "playing", `busy()` true), whose last stop
+  // lingers until the student's next act. Its captions are admitted by `captions.rows(<the cue's script name>)`. Absent:
+  // none, as before.
+  readonly cues?: readonly SimTourCue[];
 }
 
 export interface Tour {
@@ -219,12 +226,26 @@ export function createTour(o: TourOptions): Tour {
     if (notify) o.onIdle?.();
   };
 
+  // Plan 031, unit S (S2; features/tour-stops.ts dropSilentStops): every script a tour plays loses its stops that neither
+  // ring a control nor show words. Was: the script's text as given.
+  const scriptText = (name: string): string | undefined => (Object.hasOwn(o.scripts, name) ? dropSilentStops(o.scripts[name]!).text : undefined);
+  // Plan 031, unit S (S4): the cue armed for the page entered (one at a time), and its count.
+  let cue: { readonly def: SimTourCue; count: number; readonly rungSeq: number } | null = null;
+  const armCue = (page: string, rungSeq: number) => {
+    cue = null;
+    const def = o.cues?.find((c) => c.page === page);
+    if (def === undefined || !Object.hasOwn(o.scripts, def.script)) return;
+    if (o.record.entries().some((e) => e.kind === "student-event" && e.frame === undefined && def.notAfter.includes(e.name))) return;
+    cue = { def, count: 0, rungSeq };
+  };
   const enter = (page: string, rungSeq: number) => {
     if (disposed) return;
     const name = tourScriptName(page);
-    const text = Object.hasOwn(o.scripts, name) ? o.scripts[name] : undefined;
+    const text = scriptText(name);
     // Plan 031 iteration 3, I3-T1: another page entered ends a lingering last stop.
     endLinger("another page was entered");
+    // Plan 031, unit S (S4): and arms the page's cue, if it has one.
+    armCue(page, rungSeq);
     // The page left ends its tour; the engine hears of it only if no tour follows.
     if (current) end("left", null, text === undefined);
     if (text === undefined) return;
@@ -236,49 +257,7 @@ export function createTour(o: TourOptions): Tour {
     o.ready(name).then(
       () => {
         if (disposed || current?.token !== mine || state !== "waiting") return;
-        const parsed = parseScript(text, o.vocabulary);
-        if (!parsed.ok || !wordlessOnly(parsed.script, o.captions?.rows(page))) {
-          end("failed");
-          return;
-        }
-        patch(index, { startSeq: lastSeq() });
-        state = "playing";
-        // Plan 020, unit FR2: a caption is drawn here, never dispatched (no record entry); every other action as before.
-        // Plan 031, unit T: a `pulse` and a `clearPulse` are told to the page's rings (after the pulse is dispatched); a
-        // `moveTo` that Hazbot could not make (refused: its target is not on screen) sends him home, so a stop he cannot
-        // be placed for is pointed at from home (T3's fall-back) and the tour goes on.
-        const captions = o.captions;
-        const rings = o.rings;
-        const dispatch =
-          captions || rings
-            ? (request: ScriptRequest): DispatchHandleLike => {
-                const a = request.action;
-                if (a.type === "caption" && captions) {
-                  if (current?.token === mine) captions.show(a.anchor, a.row);
-                  return DONE;
-                }
-                const handle = o.dispatch(request);
-                if (rings && current?.token === mine) {
-                  if (a.type === "pulse") rings.ring(a.anchor);
-                  else if (a.type === "clearPulse") rings.unring("the tour cleared its ring");
-                  else if (a.type === "moveTo") return withHomeFallback(handle, request.owner);
-                }
-                return handle;
-              }
-            : o.dispatch;
-        const withHomeFallback = (handle: DispatchHandleLike, owner: string): DispatchHandleLike => ({
-          accepted: handle.accepted,
-          completed: Promise.resolve(handle.completed).then(async (r) => {
-            const ok = (r as { readonly ok?: unknown } | null | undefined)?.ok;
-            if (ok === false && current?.token === mine) await o.dispatch({ source: "script", action: { type: "goHome" }, owner }).completed;
-            return r;
-          }),
-        });
-        const run = runScript(parsed.script, { dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner, ...(o.timers ? { timers: o.timers } : {}) });
-        current.run = run;
-        void run.done.then((r) => {
-          if (r.completed && current?.token === mine) end("finished");
-        });
+        play(index, mine, owner, text, page);
       },
       () => {
         if (current?.token === mine) end("failed");
@@ -286,16 +265,90 @@ export function createTour(o: TourOptions): Tour {
     );
   };
 
+  // Plan 031, unit S (S4): a cue's count reached: its script is played now (the page is long ready: the student has
+  // been acting on it), as a visit of its own.
+  const playCue = (def: SimTourCue, rungSeq: number) => {
+    if (disposed) return;
+    const text = scriptText(def.script);
+    if (text === undefined) return;
+    endLinger("a tour cue began");
+    if (current) end("left", null, false);
+    const index = visits.push({ page: def.page, script: def.script, rungSeq, startSeq: null, endSeq: null, end: null, stoppedBy: null }) - 1;
+    const mine = ++token;
+    const owner = `tour-${def.script}-${++tourCounter}`;
+    current = { index, token: mine, owner, run: null };
+    play(index, mine, owner, text, def.script);
+  };
+
+  // Plays `text` as the current visit. `rowsKey`: what the captions' rows are asked by (the page; a cue's script name).
+  const play = (index: number, mine: number, owner: string, text: string, rowsKey: string) => {
+    if (current?.token !== mine) return;
+    const parsed = parseScript(text, o.vocabulary);
+    if (!parsed.ok || !wordlessOnly(parsed.script, o.captions?.rows(rowsKey))) {
+      end("failed");
+      return;
+    }
+    patch(index, { startSeq: lastSeq() });
+    state = "playing";
+    // Plan 020, unit FR2: a caption is drawn here, never dispatched (no record entry); every other action as before.
+    // Plan 031, unit T: a `pulse` and a `clearPulse` are told to the page's rings (after the pulse is dispatched); a
+    // `moveTo` that Hazbot could not make (refused: its target is not on screen) sends him home, so a stop he cannot
+    // be placed for is pointed at from home (T3's fall-back) and the tour goes on.
+    const captions = o.captions;
+    const rings = o.rings;
+    const dispatch =
+      captions || rings
+        ? (request: ScriptRequest): DispatchHandleLike => {
+            const a = request.action;
+            if (a.type === "caption" && captions) {
+              if (current?.token === mine) captions.show(a.anchor, a.row);
+              return DONE;
+            }
+            const handle = o.dispatch(request);
+            if (rings && current?.token === mine) {
+              if (a.type === "pulse") rings.ring(a.anchor);
+              else if (a.type === "clearPulse") rings.unring("the tour cleared its ring");
+              else if (a.type === "moveTo") return withHomeFallback(handle, request.owner);
+            }
+            return handle;
+          }
+        : o.dispatch;
+    const withHomeFallback = (handle: DispatchHandleLike, owner: string): DispatchHandleLike => ({
+      accepted: handle.accepted,
+      completed: Promise.resolve(handle.completed).then(async (r) => {
+        const ok = (r as { readonly ok?: unknown } | null | undefined)?.ok;
+        if (ok === false && current?.token === mine) await o.dispatch({ source: "script", action: { type: "goHome" }, owner }).completed;
+        return r;
+      }),
+    });
+    const run = runScript(parsed.script, { dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner, ...(o.timers ? { timers: o.timers } : {}) });
+    current.run = run;
+    void run.done.then((r) => {
+      if (r.completed && current?.token === mine) end("finished");
+    });
+  };
+
   // The student's first act on the simulation stops the tour (waiting or playing).
   const acts: ReadonlySet<string> = new Set(o.studentActs ?? DEFAULT_STUDENT_ACTS);
   const unsubStream = o.stream.subscribe((e: StreamEvent) => {
     // Plan 031 iteration 3, I3-T1: the student's act ends a lingering last stop (Start pressed, or anything else).
     if (!disposed && lingering !== null && isStudentAct(e.name, acts)) defer(() => endLinger(`the student's ${e.name}`));
-    if (disposed || !current || !isStudentAct(e.name, acts)) return;
-    const mine = current.token;
-    defer(() => {
-      if (current?.token === mine) end("stopped", e.name);
-    });
+    if (!disposed && current && isStudentAct(e.name, acts)) {
+      const mine = current.token;
+      defer(() => {
+        if (current?.token === mine) end("stopped", e.name);
+      });
+    }
+    // Plan 031, unit S (S4): the armed cue counts, resets, is cancelled, or fires (after the stop above, so the tour the
+    // act stopped is ended first).
+    const c = cue;
+    if (disposed || c === null) return;
+    if (c.def.cancelBy.includes(e.name)) cue = null;
+    else if (c.def.resetBy.includes(e.name)) c.count = 0;
+    else if (e.name === c.def.count.event && ++c.count >= c.def.count.n) {
+      cue = null;
+      defer(() => playCue(c.def, c.rungSeq));
+    }
   });
 
   // Every page entry; the page already entered at mount first.

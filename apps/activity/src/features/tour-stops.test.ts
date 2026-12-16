@@ -6,7 +6,7 @@ import { EVO_PAGE_TOURS, LAB_PAGE_TOURS } from "@hazbot/contracts";
 import { SIMS } from "../sims/index";
 import { floodScripts, FLOOD_PAGE_TOURS, floodPageTour } from "../sims/flooding-model/scripts";
 import { parseScript } from "../sources/script/language";
-import { endOnPlay, lineTarget, playControlOf, shapeTour, shapeTours, tourParts, withMoves } from "./tour-stops";
+import { dropSilentStops, endOnPlay, lineTarget, playControlOf, shapeTour, shapeTours, silentStop, tourParts, withMoves } from "./tour-stops";
 
 const tours = (key: string): Record<string, string> => Object.fromEntries(Object.entries(SIMS[key]!.scripts ?? {}).filter(([n]) => n.startsWith("tour-")));
 const steps = (text: string): string[] => text.split("\n").map((l) => l.trim()).filter((l) => l !== "" && !l.startsWith("#"));
@@ -24,12 +24,18 @@ describe("each family's Play control (the layout's playControl)", () => {
 });
 
 describe("T2: every page tour ends on Play (tour=1)", () => {
-  it("how each tour got there: flood's five tours gain a Play stop; every Evolution Readiness and Lab tour's Play stop is moved last; wildfire is unchanged", () => {
+  // Plan 031, unit S (named edit of the title; was "every Evolution Readiness and Lab tour's Play stop is moved last").
+  it("how each tour got there: flood's five tours gain a Play stop; every Evolution Readiness and Lab tour already ends on Play once S2 drops its stops after Play, but evo a6p2 and a6p4 (moved); wildfire is unchanged", () => {
     const how = (key: string) => shapeTours(tours(key), playControlOf(SIMS[key]!.layout)).endOnPlay;
     expect(how("flooding-model")).toEqual({ "tour-a1p7": "added", "tour-a2p6": "added", "tour-a4p5": "added", "tour-a5p5": "added", "tour-open": "added" });
-    expect(new Set(Object.values(how("evolution-readiness")))).toEqual(new Set(["moved"]));
-    expect(Object.keys(how("evolution-readiness"))).toHaveLength(21);
-    expect(how("lab")).toEqual({ "tour-a2p5": "moved", "tour-a3p2": "moved" });
+    // Plan 031, unit S (S2; named edit; was every evo tour "moved", and the Lab's two "moved"): each evo and Lab tour's
+    // stops after Play (a look and point at the field; the Lab's places in the model and a3p2's Follow a droplet) ring
+    // nothing and show no words and are dropped first, so Play is already last; but a6p2 and a6p4, which ring the arrows
+    // and the hunger slider after Play.
+    const evo = how("evolution-readiness");
+    expect(Object.keys(evo)).toHaveLength(21);
+    expect(Object.entries(evo).filter(([, h]) => h !== "already")).toEqual([["tour-a6p2", "moved"], ["tour-a6p4", "moved"]]);
+    expect(how("lab")).toEqual({ "tour-a2p5": "already", "tour-a3p2": "already" });
     expect(how("wildfire-model")).toEqual({ "tour-a2p3": "no-play-control", "tour-a2p4": "no-play-control", "tour-a2p5": "no-play-control" });
   });
 
@@ -112,14 +118,59 @@ describe("T3: Hazbot moves to each anchor he points at, then the ring comes on",
     }
   });
 
-  it("wildfire a2p3: Hazbot moves to Setup and to the Spark (then rings it); the zones and Start are as before", () => {
+  // Plan 031, unit S (S2; named edit; was "Hazbot moves to Setup and to the Spark (then rings it); the zones and Start are
+  // as before", with Setup's look/move/point/wait, the two zones' look/point/wait, and "lookAt anchor:start-button",
+  // "wait 3s" before the closing clearPulse): only the Spark stop is left, and the Start stop's clearPulse ends it.
+  it("wildfire a2p3: only the Spark stop is played (Setup, the zones and the look at Start ring nothing and show no words)", () => {
     const s = steps(shapeTour(tours("wildfire-model")["tour-a2p3"]!, null).text);
-    expect(s).toEqual([
-      "lookAt anchor:terrain-button", "moveTo anchor:terrain-button", "pointAt anchor:terrain-button", "wait 1500ms",
-      "lookAt region:zone:0", "pointAt region:zone:0", "wait 1s", "lookAt region:zone:1", "pointAt region:zone:1", "wait 1500ms",
-      "lookAt anchor:spark-button", "moveTo anchor:spark-button", "pointAt anchor:spark-button", "pulse spark-button", "wait 1500ms",
-      "lookAt anchor:start-button", "wait 3s", "clearPulse", "goHome",
-    ]);
+    expect(s).toEqual(["lookAt anchor:spark-button", "moveTo anchor:spark-button", "pointAt anchor:spark-button", "pulse spark-button", "wait 1500ms", "clearPulse", "goHome"]);
+  });
+});
+
+// Plan 031, unit S (S2; docs/completion/031-S.md): a tour stop that neither rings a control nor shows words is not played,
+// in every tour of every family. The list of what the rule removes is pinned here (the note's table).
+describe("S2: stops that neither ring nor show words are not played", () => {
+  const SIM_KEYS = ["flooding-model", "wildfire-model", "evolution-readiness", "lab"] as const;
+  it("removes exactly these stops, per family and page tour", () => {
+    const removed: Record<string, Record<string, readonly string[]>> = {};
+    for (const key of SIM_KEYS) {
+      removed[key] = {};
+      for (const [name, text] of Object.entries(tours(key))) {
+        const d = dropSilentStops(text).dropped;
+        if (d.length > 0) removed[key]![name] = d;
+      }
+    }
+    expect(removed).toEqual({
+      "flooding-model": { "tour-a1p7": ["region:river-at-gauge-1:0", "region:river-at-gauge-2:0"] },
+      "wildfire-model": {
+        "tour-a2p3": ["anchor:terrain-button", "region:zone:0", "region:zone:1", "anchor:start-button"],
+        "tour-a2p4": ["anchor:terrain-button"],
+        "tour-a2p5": ["region:zone:0", "region:zone:1"],
+      },
+      // Every one of the 21 page tours: the look and point at the field after Play (no ring, no words).
+      "evolution-readiness": Object.fromEntries(Object.keys(tours("evolution-readiness")).map((n) => [n, ["region:field:0"]])),
+      // The look and point at places in the model after Start, and a3p2's look and point at Follow a droplet (no ring).
+      lab: { "tour-a2p5": ["region:left-bank:0", "region:river:0"], "tour-a3p2": ["anchor:follow-droplet", "region:farm:0", "region:pavement:0"] },
+    });
+  });
+
+  it("every stop left rings a control or shows words; the scripts still parse; the simulations' own scripts are unchanged", () => {
+    for (const key of SIM_KEYS) {
+      const own = { ...(SIMS[key]!.scripts ?? {}) };
+      for (const [name, text] of Object.entries(shapeTours(tours(key), playControlOf(SIMS[key]!.layout)).scripts)) {
+        for (const st of tourParts(text).stops) expect(silentStop(st), `${key} ${name} ${st.target}`).toBe(false);
+        if (name !== "tour-open") expect(parseScript(text, SIMS[key]!.vocabulary).ok, `${key} ${name}`).toBe(true);
+      }
+      expect(SIMS[key]!.scripts).toEqual(own);
+    }
+  });
+
+  it("a dropped stop's clearPulse is kept at the end of the stop before it; words keep a stop; lines before any target stay", () => {
+    expect(dropSilentStops("# head\npulse a\nwait 1s\nlookAt anchor:b\nwait 1s\nclearPulse\ngoHome\n").text).toBe("# head\npulse a\nwait 1s\nclearPulse\ngoHome\n");
+    expect(dropSilentStops("pulse a\nclearPulse\nlookAt anchor:b\nclearPulse\ngoHome").text).toBe("pulse a\nclearPulse\ngoHome");
+    const worded = "lookAt anchor:b\ncaption activity b W-X-y\ngoHome";
+    expect(dropSilentStops(worded)).toEqual({ text: worded, dropped: [] });
+    expect(dropSilentStops("wait 2s\nlookAt anchor:b\ngoHome")).toEqual({ text: "wait 2s\ngoHome", dropped: ["anchor:b"] });
   });
 });
 

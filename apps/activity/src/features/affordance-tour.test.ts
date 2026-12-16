@@ -73,20 +73,21 @@ describe("the switch", () => {
 // it was refused "it has no tour (no anchor)". The flood "no tour" refusal stays
 // covered above by time-period, which still has none.
 describe("flood's map tour (plan 013)", () => {
-  it("floodAdapter a2p1 affordance=map: looks at and points at the river at gauge 1, then at gauge 2, clears and goes home", async () => {
+  // Plan 031, unit S (S2; named edit; was "looks at and points at the river at gauge 1, then at gauge 2, clears and goes
+  // home", the requests lookAt, pointAt, lookAt, pointAt, clearPulse, goHome and their two regions): a stop that neither
+  // rings a control nor shows words is not played, in every tour (features/tour.ts applies features/tour-stops.ts
+  // dropSilentStops to every script it plays); the map tour's two stops are both such, so only its goHome is left.
+  it("floodAdapter a2p1 affordance=map: both stops ring nothing and show no words, so only goHome is played", async () => {
     expect(FLOOD_AFFORDANCES.find((a) => a.id === "time-period")!.tour).toBeNull();
     const p = page(floodAdapter, "a2p1");
     const tour = p.mount("?affordance=map");
     expect(tour, String(p.debug.affordanceTourRefused)).not.toBeNull();
     await expect.poll(() => tour!.status().visits[0]?.end ?? null, { timeout: 15_000, interval: 100 }).toBe("finished");
-    expect(p.requests.map((r) => r.action.type)).toEqual(["lookAt", "pointAt", "lookAt", "pointAt", "clearPulse", "goHome"]);
+    expect(p.requests.map((r) => r.action.type)).toEqual(["goHome"]);
     for (const r of p.requests) {
       expect(r.source).toBe("script");
       expect(ACTION_SPECS[r.action.type].words).toBe(false);
     }
-    expect(p.requests.slice(0, 4).map((r) => (r.action as { target: { region: { name: string } } }).target.region.name)).toEqual([
-      "river-at-gauge-1", "river-at-gauge-1", "river-at-gauge-2", "river-at-gauge-2",
-    ]);
     expect(p.debug.affordanceTourRefused).toBeUndefined();
     tour!.dispose();
   }, 20_000);

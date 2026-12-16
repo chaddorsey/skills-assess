@@ -23,6 +23,7 @@ import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { WILDFIRE_PAGE_ORDER } from "./page-change";
 import { REWARD_SCRIPT, createTour, isStudentAct, tourScriptName, wordlessOnly, type Tour } from "./tour";
 import { mountTour } from "./tour-mount";
+import { dropSilentStops } from "./tour-stops";
 import { RESULTS, SPARK_A, SPARK_B, endPayload, guardNetwork, load, startPayload, type World } from "../engine/external/world.testkit";
 
 guardNetwork();
@@ -272,7 +273,11 @@ describe("a tour on page entry", () => {
     const v = w.tour.status().visits[0]!;
     expect(v).toMatchObject({ end: "finished", stoppedBy: null });
     expect(w.tour.busy()).toBe(false);
-    expect(w.scriptActions(v.startSeq!, v.endSeq!)).toEqual(actionsOf(parsed("tour-a2p4")));
+    // Plan 031, unit S (S2; named edit; was `actionsOf(parsed("tour-a2p4"))`): the tour plays the script without its stops
+    // that neither ring nor show words (features/tour-stops.ts dropSilentStops): a2p4's look and point at Setup go.
+    const played = parseScript(dropSilentStops(SCRIPTS["tour-a2p4"]!).text, wildfireAdapter.vocabulary);
+    expect(played.ok && actionsOf(played.script).some((a) => "target" in a && targetName(a.target as Target) === "anchor:terrain-button")).toBe(false);
+    expect(w.scriptActions(v.startSeq!, v.endSeq!)).toEqual(played.ok ? actionsOf(played.script) : null);
     expect(w.window(0).every((e) => e.kind === "action-dispatched" && e.source === "script" && !WORDS(e.action))).toBe(true);
     expect(w.idle).toBe(1);
   });
@@ -328,7 +333,9 @@ describe("a tour on page entry", () => {
 
 describe("statements and tours (amendment 12)", () => {
   // A long test tour, so that the statement row would pose while it plays.
-  const LONG = "lookAt anchor:spark-button\nwait 300s\nwait 300s\ngoHome\n";
+  // Plan 031, unit S (S2; named edit; was "lookAt anchor:spark-button\nwait 300s\nwait 300s\ngoHome\n"): it rings the
+  // Spark first, since a stop that neither rings nor shows words is no longer played (features/tour-stops.ts).
+  const LONG = "pulse spark-button\nlookAt anchor:spark-button\nwait 300s\nwait 300s\ngoHome\n";
 
   it("no statement is posed while a tour plays, though the row would pose; one is posed after it, once a run has completed", async () => {
     const w = tourWorld({ page: "a2p5", scripts: { ...SCRIPTS, "tour-a2p5": LONG } });

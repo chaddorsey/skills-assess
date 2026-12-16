@@ -15,6 +15,7 @@ export const FLOOD_FRAMING_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-FR-a1p7-aff-2","status":"approved","text":"Drag the time slider to any moment of the flood.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a1p7-aff-3","status":"approved","text":"The Maps tab shows the land in other ways.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a1p7-aff-4","status":"withdrawn","text":"To try another storm, change the Amount of Rain or the Storm Duration.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-FR-a1p7-aff-graph","status":"approved","text":"The graph shows the number of acres of land submerged during a flood.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a2p1-frame","status":"approved","text":"Every storm is different. What changes how big the flood gets?","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a2p1-aff-1","status":"approved","text":"You can change how hard it rains and how long the storm lasts.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-FR-a2p1-aff-2","status":"approved","text":"To compare floods, open the Graph after each run. Your runs are kept in My runs.","parts":[],"statement":null,"placeConfirmed":false},

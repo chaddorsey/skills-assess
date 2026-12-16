@@ -37,7 +37,7 @@ import { wildfireLayout, wildfireSurface, type WildfireLayout } from "./layout";
 import { wildfireRunData } from "./run-data";
 import { wildfireRunLifecycle, wildfireRunPhases } from "./run-lifecycle";
 import { wildfireRunRecord } from "./run-record";
-import { wildfireScripts } from "./scripts";
+import { WILDFIRE_TOUR_CUES, wildfireScripts } from "./scripts";
 import { wildfireCurriculum } from "../../curricula/wildfire-830/index";
 import { wildfireFacts } from "./facts/index";
 import { WILDFIRE_STARTER_VOCABULARY } from "./starter-vocabulary";
@@ -99,6 +99,8 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   // Plan 019, unit M2: wildfire's student acts (contracts WILDFIRE_STUDENT_ACTS, the list features/tour.ts held for every
   // simulation before M2, unchanged).
   studentActs: WILDFIRE_STUDENT_ACTS,
+  // Plan 031, unit S (S4): after two sparks on a2p3, Hazbot rings Start (./scripts.ts WILDFIRE_TOUR_CUES; tour=1 only).
+  tourCues: WILDFIRE_TOUR_CUES,
   engine: { name: "causal" },
   // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
   curriculum: wildfireCurriculum,

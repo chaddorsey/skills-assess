@@ -5565,6 +5565,22 @@
       }
     },
     {
+      "id": "W-FR-a1p7-aff-graph",
+      "section": "W-FR",
+      "where": "A caption beside the Graph tab (anchor graph-tab) on the a1p7 page tour's step that rings it (features/tour-captions.ts, the curriculum's `tourCaptions`), only with tour=1; a page caption row, so it shows at every a1p7 tour (plan 031 unit Q). Plan 031 unit S (S1; docs/completion/031-S.md): REPLACES at that stop the first-encounter words unit Q put there (the first-use gloss row W4-flood-size, \"Flood size here is shown as the area under water, in acres.\"), which keeps its own words.",
+      "a": "\"The graph shows the number of acres of land submerged during a flood.\"",
+      "b": "",
+      "source": "The owner's own words, chat 2026-12-15, verbatim in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 8 (2026-12-15)\", \"The owner's words\": answer 4.",
+      "flag": "fact",
+      "text": "The graph shows the number of acres of land submerged during a flood.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md",
+        "answer": "The owner, 2026-12-15, in chat, verbatim (plan 031, \"Iteration 8 (2026-12-15)\", \"The owner's words\"): \"Those four decisions are okay, yes. 1) approve; 2) keep; 3) OK; 4) Use \"The graph shows the number of acres of land submerged during a flood.\"\" Answer 4 answers the question on the flood a1p7 tour's Graph-tab stop (unit Q's Q-which-gloss, the Graph part); the plan's reading: it replaces the words at that stop with the owner's sentence, verbatim, approved by these words. Text: \"The graph shows the number of acres of land submerged during a flood.\""
+      }
+    },
+    {
       "id": "W-FR-a2p1-frame",
       "section": "W-FR",
       "where": "The question card of the context deck shown on a2p1 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3).",

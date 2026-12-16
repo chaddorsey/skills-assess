@@ -1,0 +1,68 @@
+{
+  "sections": [
+    {
+      "id": "S",
+      "title": "Plan 031 S: the graph caption, tour gestures at nothing, evo's link, wildfire's Start",
+      "what": "Built in plan 031 unit S (docs/completion/031-S.md, branch ux031-q) on your 2026-12-15 words (verbatim in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 8\"). NOTHING in this list is approved. The first row is the one new piece of wording (a draft, shown only with drafts=1); the others are readings and choices the build made that you may want to reverse. Your answer 4 (the Graph-tab sentence) is applied as your approved words and is not asked again here.",
+      "rows": [
+        {
+          "id": "W-S-W-tour-start",
+          "text": "Wildfire a2p3: after the student's first two sparks, Hazbot moves to Start, points at it and rings it. No approved words exist for wildfire's Start. Approve this draft, edit it, or leave the stop wordless?",
+          "control": "start-button (wildfire's Start, in the bottom bar)",
+          "family": "wildfire-model",
+          "page": "a2p3 (the cue cue-a2p3-start)",
+          "proposed": "Press Start to run the model and watch the fire spread.",
+          "why": "No caption row of wildfire's names start-button (a2p3's only caption is W-FR-W-a2p3-cap-spark, \"Place one spark in each zone. Then start the model and watch the fire spread.\", at the Spark), no gloss of glosses-wildfire.json is on start-button, and wildfire has no tour-only rows. Flood's and the Lab's Start rows (W4-tour-start, W-FR-a1p7-aff-1, W4-tour-lab-start) and evo's W4-E-tour-play name a storm or another model, so none was reused. The draft echoes the words of the approved spark caption (\"watch the fire spread\").",
+          "where": "apps/activity/src/curricula/wildfire-830/tour-words-drafts.ts WILDFIRE_TOUR_WORD_DRAFTS (read by features/tour-words-drafts.ts TOUR_WORD_DRAFTS); shown only with drafts=1, marked \"[draft]\", at the first time this user's tour rings Start. Without drafts=1 the stop rings with no words.",
+          "recommend": "approve",
+          "choices": [
+            { "id": "approve", "label": "approve: use the proposed words (they move into scaffold-wording-wildfire.json with your approvedBy)" },
+            { "id": "edit", "label": "edit: give the words" },
+            { "id": "wordless", "label": "wordless: the stop rings with no words" }
+          ]
+        },
+        {
+          "id": "S-start-cue-once",
+          "text": "Wildfire's Start cue comes only on a2p3 and only before the student's first run (it is not armed when this user's record already holds a run started). OK?",
+          "context": "You asked: \"After the user's first two sparks are placed and the play is enabled, can we have Hazbot point, ring the Start button, and display a caption?\". The build reads \"the user's first two sparks\" as: before any run of this user, on the first wildfire page (a2p3, the first tour). So a student who comes back to a2p3 after running the model, or who reaches a2p5 (which also asks for sparks), sees no Start cue. Two sparks are counted from the simulation's own SparkPlaced events in the page visit; Clear All (and the top bar's reload) set the count back; a Start before the second spark ends the cue for the visit. This is a reading, not your words.",
+          "recommend": "as-built",
+          "choices": [
+            { "id": "as-built", "label": "as built: a2p3, before the first run only" },
+            { "id": "every-visit", "label": "every a2p3 visit where two sparks are placed before a Start" },
+            { "id": "a2p5-too", "label": "also on a2p5" }
+          ]
+        },
+        {
+          "id": "S-setup-skipped",
+          "text": "Wildfire: the stop that gestured with no ring and no words before the Spark was Setup (the a2p3 tour looked and pointed at the Setup button, anchor terrain-button, for 1.5 s). It is skipped now, with the two zones and the look at Start. Keep it skipped?",
+          "context": "You offered: \"If it's the setup, should we ring and caption that? If not, can we skip it?\". The plan chose to skip it (the one rule: a stop that neither rings nor shows words is not played) and to report whether Setup has approved words: it has none for a tour (no caption row names terrain-button; wildfire's glosses on Setup's panel, W4-W-drought, W4-W-vegetation, W4-W-terrain, are first-use notes beside the open panel, anchor terrain-panel-container, shown when a value is changed). Wildfire's approved affordance tours do ring Setup (affordances-wildfire.json), but the page tours were written without that ring. Ringing and captioning Setup would need words (a draft) and is yours to ask for.",
+          "recommend": "keep-skipped",
+          "choices": [
+            { "id": "keep-skipped", "label": "keep skipped (as built)" },
+            { "id": "ring-and-caption", "label": "ring Setup and caption it (a new draft would be written for you)" }
+          ]
+        },
+        {
+          "id": "S2-removed-elsewhere",
+          "text": "The one rule (a tour stop that neither rings a control nor shows words is not played) also removes stops you did not name: in every Evolution Readiness page tour (21) the look and point at the field after Play; in the Lab, a2p5's look and point at the left bank and the river, and a3p2's at Follow a droplet, the farm and the pavement; on wildfire a2p4 the point at Setup and on a2p5 at the two zones. OK?",
+          "context": "The plan asked for one rule for every tour in every family and for the list of what it removes (docs/completion/031-S.md, S2). Flood loses only a1p7's two gauge-region motions, the ones you described. As a consequence the evo and Lab tours now end on Play by themselves (the Play stop was moved last before).",
+          "recommend": "ok",
+          "choices": [
+            { "id": "ok", "label": "OK (as built)" },
+            { "id": "flood-wildfire-only", "label": "only where I named it (flood a1p7, wildfire); keep the others" }
+          ]
+        },
+        {
+          "id": "S3-first-page",
+          "text": "Evolution Readiness: an address that names no page (the landing page's Explore link) now opens a1p3, the curriculum's first page, with the opening and the first tour. Was: plan 022's bare model page five-sunlight-one-plant, which has neither. OK?",
+          "context": "The cause: evo's page list puts plan 022's 24 bare model pages before the curriculum's 21, and an address without page= opened the first listed page (flood's first listed page is its curriculum's first, a1p7). Fixed by naming evo's default page (the adapter's pages.first = a1p3) rather than by adding page=a1p3 to the landing link, so a returning user is still taken to the page they were last on, as on flood. Known consequence: a user whose last page IS the bare model page (anyone who used the old link) is still taken back there by that rule; a New user, or the link with &page=a1p3, starts at a1p3.",
+          "recommend": "ok",
+          "choices": [
+            { "id": "ok", "label": "OK (as built)" },
+            { "id": "link-too", "label": "also put page=a1p3 on the landing link (every visit from the link starts at a1p3; no resume)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

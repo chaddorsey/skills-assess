@@ -5,6 +5,8 @@
 // Approving one means moving it into that family's wording store (docs/pedagogy/store/authored/) with the owner's
 // `approvedBy`, and reading it from there; nothing in the app treats a row here as approved (features/tour-words.ts
 // shows a row only when its status is "draft" and drafts=1 is on).
+import { WILDFIRE_TOUR_WORD_DRAFTS } from "../curricula/wildfire-830/tour-words-drafts";
+
 export interface TourWordDraft {
   // The simulation's key and the anchor the tour rings.
   readonly sim: string;
@@ -22,4 +24,6 @@ export interface TourWordDraft {
 // 2026-12-15 ("1) approve") and moved, words unchanged, into docs/pedagogy/store/authored/scaffold-wording-evo.json
 // `tourWords` (contracts EVO_TOUR_WORDS), read through curricula/evolution-readiness/tour-words.ts. Old value: that one
 // row here, status "draft".
-export const TOUR_WORD_DRAFTS: readonly TourWordDraft[] = [];
+// Plan 031, unit S (S4; docs/completion/031-S.md): wildfire's one draft, W-S-W-tour-start (the words of its Start cue),
+// kept in curricula/wildfire-830/tour-words-drafts.ts (a feature names no simulation's key). Was: empty.
+export const TOUR_WORD_DRAFTS: readonly TourWordDraft[] = [...WILDFIRE_TOUR_WORD_DRAFTS];

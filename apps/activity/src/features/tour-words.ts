@@ -178,14 +178,21 @@ export function firstWordsTours(
   member: Pick<CurriculumContext, "framing" | "wording"> | null,
   table: readonly GlossSpec[] | undefined,
   search: string,
+  // Plan 031, unit S (S4; contracts SimTourCue): the simulation's tour cues. A cue's script gets its words as a page
+  // tour does, from its page's caption rows and first-encounter words, kept under the cue's SCRIPT NAME (in `byPage` and
+  // `stops`), which is what features/tour.ts asks the rows by. Absent: none (was: `tour-<page>` scripts only).
+  cues: readonly { readonly script: string; readonly page: string }[] = [],
 ): PageTourWords {
   const out: Record<string, string> = { ...scripts };
   const byPage = new Map<string, Map<string, FirstWords>>();
   const stops = new Map<string, StopWords[]>();
   for (const [name, text] of Object.entries(scripts)) {
-    if (!name.startsWith("tour-")) continue;
-    const page = name.slice("tour-".length);
-    const caps = member?.framing !== undefined ? approvedCaptions(member, page) : [];
+    const cue = cues.find((c) => c.script === name);
+    if (!name.startsWith("tour-") && cue === undefined) continue;
+    // `page` is the key the words are kept under; `captionPage` the page whose caption rows apply.
+    const page = cue !== undefined ? cue.script : name.slice("tour-".length);
+    const captionPage = cue !== undefined ? cue.page : page;
+    const caps = member?.framing !== undefined ? approvedCaptions(member, captionPage) : [];
     const words: FirstWords[] = [];
     const list: StopWords[] = [];
     for (const anchor of rungAnchors(text)) {

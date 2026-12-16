@@ -78,6 +78,26 @@ export interface SimPages<P extends SimPage = SimPage> {
   // `page=<retired>` loads the survivor, and a reader that names a stored record's page (a saved run's label) reads
   // the survivor's row. Absent: no page is retired.
   readonly retired?: { readonly [retiredId: string]: string };
+  // Plan 031, unit S (S3; docs/completion/031-S.md): the page an address that names none opens, when it is not the
+  // first of `list` (Evolution Readiness lists plan 022's 24 bare model pages before its curriculum's pages, so its
+  // first listed page has no opening and no tour). Must be the id of a page in `list`. Absent: the first of `list`.
+  readonly first?: string;
+}
+
+// Plan 031, unit S (S4; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, "Iteration 8", "Unit
+// S"; docs/completion/031-S.md): a TOUR CUE. On `page`, with tour=1, the script `script` (one of the simulation's
+// `scripts`, wordless but for the page's caption and first-encounter words, as a page tour) is played once the student
+// has done `count.event` `count.n` times in this page visit, counted from the simulation's own logged events: an event
+// in `resetBy` sets the count back to 0, one in `cancelBy` ends the cue for the visit (nothing is shown). It is not armed
+// at all when the record already holds a student event named in `notAfter`. Its last stop stands (its ring, Hazbot's
+// point, its words) until the student's next act on the simulation, as a page tour that ends on Play does.
+export interface SimTourCue {
+  readonly page: string;
+  readonly script: string;
+  readonly count: { readonly event: string; readonly n: number };
+  readonly resetBy: readonly string[];
+  readonly cancelBy: readonly string[];
+  readonly notAfter: readonly string[];
 }
 
 // Plan 018, unit P2: one page behind a switch (see `SimPages.behindSwitch`).
@@ -322,6 +342,9 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   // first. Each simulation declares its own (wildfire WILDFIRE_STUDENT_ACTS, flood FLOOD_STUDENT_ACTS, the Lab
   // LAB_STUDENT_ACTS). Absent: WILDFIRE_STUDENT_ACTS, the one list every simulation used before M2.
   readonly studentActs?: readonly string[];
+  // Plan 031, unit S (S4; docs/completion/031-S.md): tour cues, a page tour's stop played later, when the simulation's
+  // own events say the moment has come (apps/activity/src/features/tour.ts). Absent: none.
+  readonly tourCues?: readonly SimTourCue[];
   // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): the simulation's display marks, wordless
   // points and keys (contracts marks.ts), read by apps/activity/src/features/marks.ts behind glosses=1. Absent: none.
   readonly marks?: readonly DisplayMark[];

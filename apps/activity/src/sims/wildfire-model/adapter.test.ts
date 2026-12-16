@@ -123,7 +123,10 @@ describe("the wildfire adapter wraps the existing modules", () => {
       "tour-a2p4": tourA2p4,
       "tour-a2p5": tourA2p5,
       "first-run-reward": firstRunReward,
+      // Plan 031, unit S (S4; named edit, added): the Start cue's stop (sims/wildfire-model/scripts.ts).
+      "cue-a2p3-start": wildfireAdapter.scripts!["cue-a2p3-start"],
     });
+    expect(wildfireAdapter.scripts!["cue-a2p3-start"]).toBe("# Plan 031 (S4): after two sparks, Hazbot rings Start. Wordless but for its first-encounter words.\nlookAt anchor:start-button\nmoveTo anchor:start-button\npointAt anchor:start-button\npulse start-button\n");
     expect(wildfireAdapter.engine).toEqual({ name: "causal" });
   });
 
