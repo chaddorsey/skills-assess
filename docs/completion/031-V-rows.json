@@ -1,0 +1,151 @@
+{
+  "sections": [
+    {
+      "id": "V",
+      "title": "Plan 031 V: wildfire's first runs",
+      "what": "Built in plan 031 unit V (docs/completion/031-V.md, branch ux031-q) on your 2026-12-16 words and amendment (verbatim in docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 9\" and \"Iteration 9, amendment\"). Two rows are approved by your words and stored: W-S-W-tour-start (your \"1) approve\") and W-V-W-tour-setup (your own sentence). NOTHING in this list is approved; every row is a reading or a question.",
+      "rows": [
+        {
+          "id": "V-start-cue-wait",
+          "text": "Wildfire's Start cue (after the second spark): Hazbot now points at Start from home and does not travel. If the page tour (stopped by the first spark's press) is still floating Hazbot to the Spark button, he finishes that float, goes home, and then points. OK, or should the float be cut short?",
+          "context": "You said: \"2) Hazbot can stay at home and point for the first ringing of Start after the sparks.\" The cue's own float to Start (about 5 s in unit S's smoke) is gone. What remains is any tidy-up of the stopped tour: the dispatcher plays Hazbot's actions one at a time and cannot cut a float already under way (doing so would be a change to the dispatcher and the stage, not built). The measured time from the second spark to the ring is in docs/completion/031-V.md (V2). When Hazbot is already home the ring follows at once. Reading, not your words.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as built: finish the float, go home, then point"
+            },
+            {
+              "id": "cut-float",
+              "label": "cut a float under way short (a dispatcher/stage change, a later unit)"
+            }
+          ]
+        },
+        {
+          "id": "V-celebration",
+          "text": "The celebration after the first wildfire run is removed. It was the script first-run-reward (\"emote celebrate\" when the first run burns out by itself), armed by the tour at every sitting with no completed run. It is no longer registered, so it never plays. Nothing replaces it. OK?",
+          "context": "You said: \"that celebration shouldn't happen\". The script was wildfire's only (plan 009 unit M2, plan 001's R24 \"a visible reward when the student first makes a fire run\"). Its file stays (apps/activity/src/scripts/first-run-reward.hazbot) and plays nowhere. A different celebration, the first-time flow's celebration when a student POSTS their first claim (plan 031 I3-F5), is unchanged.",
+          "recommend": "ok",
+          "choices": [
+            {
+              "id": "ok",
+              "label": "OK (as built)"
+            },
+            {
+              "id": "keep-later",
+              "label": "keep a reward, but at a later moment (say which)"
+            }
+          ]
+        },
+        {
+          "id": "V-fire-triangle",
+          "text": "The \"move to About this model\" after the first run was Hazbot walking to the resource tray (where the About this model note sits) and pointing at a new card arriving there: the Fire Triangle card. It no longer comes after the first run. It now comes at a run's natural end only once (1) the intro triad has been put up, (2) you have a pinned claim, and (3) a run was STARTED after that claim was pinned. OK?",
+          "context": "Your amendment: \"Fire triangle after the triads and a pinned claim have resulted in at least one run.\" WAS: the card was offered at the first run that ended by itself on a2p3, a2p4 or a2p5, or on a Wonder on ST-W-007 or ST-W-038 (R0's trigger, plan 019 R2), and Hazbot ushered it (lookAt, moveTo, pointAt at the tray). IS: the same triggers, but none of them counts until all three hold. Readings (not your words): \"a pinned claim\" = any claim card on the board (an \"I think\"/\"I wonder\"/posted claim, a pinned statement included) not removed or discarded; \"resulted in a run\" = a run STARTED after the claim was first pinned (a run already going when you pinned does not count); \"the triads\" = wildfire's one intro triad (IW-6) put up; the hold covers the Wonder trigger too. If the intro triad is never shown (intro=0, or the student already had a claim so no triad is owed), the card never comes.",
+          "recommend": "ok",
+          "choices": [
+            {
+              "id": "ok",
+              "label": "OK (as built)"
+            },
+            {
+              "id": "run-ended",
+              "label": "count a run that ENDED after the pin, even if it started before"
+            },
+            {
+              "id": "no-wonder-hold",
+              "label": "let a Wonder on ST-W-007 / ST-W-038 bring it any time"
+            }
+          ]
+        },
+        {
+          "id": "V-setup-cue",
+          "text": "Wildfire a2p3: at the close of the student's first run, Hazbot moves to Setup, points at it, rings it and shows your sentence \"Use Setup to adjust conditions in each zone before sparking a wildfire.\"; it stays until the student's next act. It counts a run cut short by Restart or Clear All as \"ended\" too, comes once per user, and comes even if the student already opened Setup before that run. OK?",
+          "context": "You asked for \"a Setup caption so that becomes a stop on an immediately triggered second wildfire tour after the user's first run\". Readings (not your words): \"the first run ends\" = the run lifecycle's close (it burns out, or the student restarts or clears it), the same moment the save point used to come; \"once\" = not again once the record holds the words at Setup (a tour-words entry) or a closed a2p3 run (so a reload after the first run does not bring it); it is a2p3 only. It is not skipped when the student opened Setup before running.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as built"
+            },
+            {
+              "id": "natural-end-only",
+              "label": "only when the first run burns out by itself"
+            },
+            {
+              "id": "skip-if-setup-used",
+              "label": "skip it if the student already changed Setup"
+            }
+          ]
+        },
+        {
+          "id": "V-setup-disabled",
+          "text": "FOUND IN THE BROWSER, NOT DECIDED: when a wildfire run has ended, the simulation's Setup button is DISABLED until the student presses Restart or Clear All. So at the first run's end the Setup stop cannot ring Setup or point at it (a disabled control is never pointed at or rung, iteration 3's I3-T5): the student sees your sentence beside a greyed-out Setup and Hazbot at home. Which do you want?",
+          "context": "Upstream wildfire-model src/models/simulation.ts: setupEnabled = !simulationStarted; Restart and Clear All clear simulationStarted. Seen in smoke ux031v1 (picture v2-setup-rung.png, docs/completion/031-V.md V4): the cue played at once at the run's end, the caption W-V-W-tour-setup showed beside Setup (recorded as tour-words), the gate refused Hazbot's point and the ring at the disabled button, and the student could not open Setup until Restart; Restart (a student act) then ends the stop. Built as you asked (\"immediately\" at the first run's end); nothing was changed for this.",
+          "recommend": "after-restart",
+          "choices": [
+            {
+              "id": "after-restart",
+              "label": "play the Setup stop at the student's first Restart or Clear All after the first run (Setup is enabled then), so the ring and point work"
+            },
+            {
+              "id": "ring-restart-first",
+              "label": "at the run's end ring Restart first (words would be drafted for you), then Setup once it is enabled"
+            },
+            {
+              "id": "as-built",
+              "label": "keep it at the run's end (words only, no ring, until Restart)"
+            }
+          ]
+        },
+        {
+          "id": "V-second-run",
+          "text": "Wildfire a2p3: the save point (ring on Save this run) comes at the close of the student's SECOND run, whether or not Setup was changed, and again at the third if nothing is saved (the cap of two is unchanged). The intro triad still needs a saved run, and it does not come before the second run has closed even if the student saved run 1 by themselves. OK?",
+          "context": "Your amendment: \"The second run should aim to trigger the run saving loop and triad regardless.\" Built as: wildfire's intro port names saveFromRun 2 (sims/intro-ports.ts); flood's and Evolution Readiness's flows are unchanged (the first run's close still brings their save point). Readings (not your words): a run cut short counts as a run; a save of run 1 is used for the triad once run 2 closes (the triad is chosen by the saved run); with nothing saved, no triad, as since iteration 3 (\"bring out the triad right after the run is saved\"). The earlier \"setup-modified run\" reading is dropped, so there is no dead end if Setup is never opened.",
+          "recommend": "as-built",
+          "choices": [
+            {
+              "id": "as-built",
+              "label": "as built"
+            },
+            {
+              "id": "triad-without-save",
+              "label": "bring the triad after run 2 even with nothing saved"
+            }
+          ]
+        },
+        {
+          "id": "V-setup-glosses",
+          "text": "After the Setup stop's words, Setup's own first-use notes (drought, vegetation, terrain, wind speed, wind direction, approved) still show the first time the student changes each value inside Setup. OK?",
+          "context": "Unit Q's rule suppresses a control's first-use gloss once a tour showed words for that control. The Setup button (terrain-button) has no first-use gloss of its own; the notes are on the open panel (terrain-panel-container, terrain-wind), a different control, so they are not suppressed. Reading, not your words.",
+          "recommend": "ok",
+          "choices": [
+            {
+              "id": "ok",
+              "label": "OK (as built)"
+            },
+            {
+              "id": "suppress",
+              "label": "suppress them after the Setup stop"
+            }
+          ]
+        },
+        {
+          "id": "V6-setup-tour",
+          "text": "There is NO tour of the Setup dialog itself (its zone, terrain, vegetation, drought and wind controls once open). Build one?",
+          "context": "Evidence (docs/completion/031-V.md, V6): no page tour (tour-a2p3, -a2p4, -a2p5) or cue names an anchor inside the dialog (terrain-panel-container, terrain-next, terrain-wind); tour-a2p4's comment says the tour cannot open Setup without operating the simulation, so it only pointed at the Setup button (that stop is silent and removed since unit S). The approved affordance tours (affordance=drought, vegetation, terrain, wind-speed, wind-direction; in no defaults profile) each ring only the Setup button, wordless. Inside the dialog there are only first-use notes (glosses=1): W4-W-drought, W4-W-vegetation, W4-W-terrain beside the panel when a zone value changes; W4-W-wind-speed, W4-W-wind-direction beside the wind step when the wind changes; all approved. Nothing was built for this.",
+          "recommend": "decide",
+          "choices": [
+            {
+              "id": "no",
+              "label": "no tour of the dialog"
+            },
+            {
+              "id": "yes",
+              "label": "yes: a tour once Setup is open (words would be drafted for you)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1194,3 +1194,17 @@ test('CX-W (plan 031 W1): the check refuses a picture not in SOURCES.md, an unus
   mut((x) => { x.contextDecks[0].slides[0].sentences = ['W-CX-W-nope']; }, /neither a context row nor an approved row/);
   mut((x) => { x.framingPlaces.tourCaptions.a2p4 = []; }, /placed on no tour stop/);
 });
+// Plan 031, unit V (V1, V4; docs/completion/031-V.md): wildfire's `tourWords`, the two approved rows, and the check's refusals.
+test('CX-W (plan 031 V): wildfire tourWords: W-S-W-tour-start and W-V-W-tour-setup, approved, each quoted in its approvedBy; the check refuses a bad id, parts, and words its answer does not quote', () => {
+  const doc = () => JSON.parse(readFileSync(path.join(ROOT, W1_WILDFIRE), 'utf8'));
+  const d = doc();
+  assert.deepEqual(d.tourWords.map((r) => [r.id, r.status, r.text, r.approvedBy.sheet]), [
+    ['W-S-W-tour-start', 'approved', 'Press Start to run the model and watch the fire spread.', 'docs/completion/031-V.md'],
+    ['W-V-W-tour-setup', 'approved', 'Use Setup to adjust conditions in each zone before sparking a wildfire.', 'docs/completion/031-V.md'],
+  ]);
+  assert.match(d.tourWords[0].approvedBy.answer, /"1\) approve"/);
+  const mut = (fn, re) => { const x = doc(); fn(x); const errs = checkWildfireContext(x); assert.ok(errs.some((e) => re.test(e)), `${re}: ${errs.join(' | ')}`); };
+  mut((x) => { x.tourWords[0].id = 'W-S-W-start'; }, /is not W-<unit>-W-tour-<name>/);
+  mut((x) => { x.tourWords[1].parts = ['x']; }, /one line \(no parts\)/);
+  mut((x) => { x.tourWords[1].text = 'Use Setup now.'; }, /does not quote its words exactly/);
+});

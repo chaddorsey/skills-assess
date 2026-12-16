@@ -86,7 +86,7 @@ async function sample(page: Page, tag: string, since: number, limit: number, don
   for (let i = 0; i <= limit; i++) {
     const s = await hz(page, `({ status: window.__hazbot.tour.status(), showing: window.__hazbot.tour.captionShowing(), queued: window.__hazbot.tour.queued(), entries: window.__hazbot.record().filter((e) => e.seq > ${since}).map(${BRIEF}) })`);
     es = s.entries.filter((e: any) => !NOISE.has(e.name));
-    note(`${tag}-t${i}`, { queued: s.queued, state: s.status.state, lingering: s.status.lingering, visits: s.status.visits.map((v: any) => [v.script, v.end]), showing: s.showing?.row ?? null, entries: es.map((e: any) => `${e.seq} ${e.kind === "student-event" ? e.name : e.kind === "action-dispatched" ? `${e.source}:${e.action}` : e.kind}${e.anchor ? ` ${e.anchor}` : ""}${e.rows ? ` ${e.rows}` : ""}`) });
+    note(`${tag}-t${i}`, { queued: s.queued, state: s.status.state, lingering: s.status.lingering, visits: s.status.visits.map((v: any) => [v.script, v.end]), showing: s.showing?.row ?? null, entries: es.map((e: any) => `${e.seq} ${e.kind === "student-event" ? e.name : e.kind === "action-dispatched" || e.kind === "action-rejected" ? `${e.kind === "action-rejected" ? "REJECTED " : ""}${e.source}:${e.action}${e.reason ? ` (${e.reason})` : ""}` : e.kind}${e.anchor ? ` ${e.anchor}` : ""}${e.rows ? ` ${e.rows}` : ""}`) });
     if (done(es)) return { at: i, entries: es };
     await page.waitForTimeout(1000);
   }
@@ -123,6 +123,15 @@ test("v031 wildfire a2p3: Start cue from home, first run -> Setup stop, Setup ch
   note("start-cue", out.startCue);
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${SHOTS}/v1-start-rung.png` });
+  // The cue's words come after its ring (smokes ux031v1/v2 pressed Start ~1 s after the ring and saw none): a student's
+  // pause, sampled each second for up to 12 s, with the caption box's log and the first-use gloss on screen.
+  for (let i = 0; i <= 12; i++) {
+    const w = await hz(page, "({ status: window.__hazbot.tour.status(), showing: window.__hazbot.tour.captionShowing(), captions: window.__hazbot.tour.captions().slice(-4), skipped: window.__hazbot.tour.firstSkipped(), words: window.__hazbot.record().filter((e) => e.kind === 'tour-words').map((e) => e.anchor + ' ' + e.from + ' ' + e.rows), gloss: [...document.querySelectorAll('[data-testid=gloss], .gloss')].map((g) => g.textContent) })");
+    note(`start-words-t${i}`, { visits: w.status.visits.map((v: any) => [v.script, v.end]), lingering: w.status.lingering, showing: w.showing, captions: w.captions, skipped: w.skipped, words: w.words, gloss: w.gloss });
+    if (w.words.some((x: string) => x.startsWith("start-button"))) break;
+    await page.waitForTimeout(1000);
+  }
+  await page.screenshot({ path: `${SHOTS}/v1b-start-words.png` });
 
   // 2. Start; the run to its end -> the Setup cue.
   const s2 = await lastSeq(page);
@@ -130,10 +139,14 @@ test("v031 wildfire a2p3: Start cue from home, first run -> Setup stop, Setup ch
   await page.mouse.move(5, 5);
   await expect.poll(() => ended(page), { timeout: 240_000, intervals: [1000] }).toBeGreaterThan(0);
   const e1 = await lastSeq(page);
-  const setup = await sample(page, "setup", e1, 30, (es) => !!dispatched(es, "pulse terrain-button"));
+  const endAt = (await record(page)).find((e) => e.kind === "student-event" && e.name === "SimulationEnded")?.at ?? null;
+  const setup = await sample(page, "setup", s2, 30, (es) => !!dispatched(es, "pulse terrain-button") || es.some((e) => e.kind === "action-rejected" && e.action.trim() === "pulse terrain-button"));
   const afterRun1 = (await record(page)).filter((e) => e.seq > s2);
   out.setupCue = {
     sampledAt: setup.at,
+    msEndToFirstCueAction: endAt === null ? null : (setup.entries.find((e) => (e.kind === "action-dispatched" || e.kind === "action-rejected") && /terrain-button/.test(e.action))?.at ?? endAt) - endAt,
+    setupDisabled: await sim.locator('[data-testid="terrain-button"]').isDisabled(),
+    rejected: setup.entries.filter((e) => e.kind === "action-rejected").map((e) => `${e.action} (${e.reason})`),
     actions: setup.entries.filter((e) => e.kind === "action-dispatched").map((e) => `${e.source}:${e.action}`),
     words: setup.entries.filter((e) => e.kind === "tour-words"),
     caption: await hz(page, "window.__hazbot.tour.captionShowing()"),
@@ -145,7 +158,12 @@ test("v031 wildfire a2p3: Start cue from home, first run -> Setup stop, Setup ch
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${SHOTS}/v2-setup-rung.png` });
 
-  // 3. A Setup change, Restart, the second run -> the save point.
+  // 3. Restart (Setup is disabled once a run has started, upstream simulation.ts setupEnabled = !simulationStarted, until
+  // Restart or Clear All), a Setup change, the second run -> the save point.
+  await sim.locator('[data-testid="restart-button"]').click({ timeout: STEP_MS });
+  await page.waitForTimeout(2000);
+  out.afterRestart = { setupDisabled: await sim.locator('[data-testid="terrain-button"]').isDisabled(), lingering: await hz(page, "window.__hazbot.tour.status().lingering"), caption: await hz(page, "window.__hazbot.tour.captionShowing()") };
+  note("after-restart", out.afterRestart);
   await sim.locator('[data-testid="terrain-button"]').click({ timeout: STEP_MS });
   await expect(sim.locator('[data-testid="terrain-panel-container"]')).toBeVisible({ timeout: STEP_MS });
   await sim.locator('[data-testid="zone-option"]').nth(1).locator("xpath=ancestor::label[1]").click({ timeout: STEP_MS });
@@ -158,8 +176,6 @@ test("v031 wildfire a2p3: Start cue from home, first run -> Setup stop, Setup ch
   const afterSetup = (await record(page)).filter((e) => e.seq > e1);
   out.setupChange = { events: afterSetup.filter((e) => e.kind === "student-event" && !NOISE.has(e.name)).map((e) => `${e.name} ${JSON.stringify(e.data ?? null)}`), lingering: await hz(page, "window.__hazbot.tour.status().lingering") };
   note("setup-change", out.setupChange);
-  await sim.locator('[data-testid="restart-button"]').click({ timeout: STEP_MS });
-  await page.waitForTimeout(1500);
   if ((await sparkCount(page)) < 2) {
     note("sparks-after-setup", await sparkCount(page));
     await placeSpark(page, sim, 0);
@@ -197,5 +213,10 @@ test("v031 wildfire a2p3: Start cue from home, first run -> Setup stop, Setup ch
   writeFileSync(`${SHOTS}/v031.json`, `${JSON.stringify(out, null, 1)}\n`);
   note("end", out);
   expect(ring, "Start rung").toBeTruthy();
-  expect(dispatched(setup.entries, "pulse terrain-button"), "Setup rung").toBeTruthy();
+  // The Setup cue played and its words were placed and recorded. Its ring and point are REFUSED in a real page (Setup is
+  // disabled once a run has started, until Restart or Clear All; smokes ux031v1-v3; docs/completion/031-V.md V4,
+  // docs/completion/031-V-rows.json V-setup-disabled): logged in out.setupCue.rejected, not asserted either way.
+  expect(setup.entries.some((e) => e.kind === "tour-words" && e.anchor === "terrain-button"), "Setup words recorded").toBe(true);
+  expect((out.savePoint as { sampledAt: number | null }).sampledAt, "save point after run 2").not.toBeNull();
+  expect((out.triad as { showSigns: string[][] }).showSigns, "the intro triad after the save").toEqual([["ST-W-001", "ST-WI-005", "ST-WI-006"]]);
 });
