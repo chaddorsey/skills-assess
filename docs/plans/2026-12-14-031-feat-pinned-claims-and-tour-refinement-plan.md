@@ -868,3 +868,35 @@ pedagogy-check 33. Note `docs/completion/031-V.md`; owner rows `docs/completion/
   wind speed and direction).
 - Labels used: ux031v1 to ux031v4. Specs expected to break: `s031-smoke` (wildfire), `wordless-tour`,
   `wp1-wildfire-intro`.
+
+## Iteration 10 (2026-12-16): wildfire's Restart stop, then Setup
+
+### The owner's words (chat, 2026-12-16, verbatim)
+
+"Ring Restart and then Setup. Restart should say "Use restart to erase this run and set up a new one." Don't ring Clear
+All, but do show the Setup ring after Clear All in the same way as for Restart. Agreed that we should only tour/ring the
+Setup button for now, and prompt for run saving after the first run following the Setup tour regardless of whether
+Setup was used."
+
+Context: unit V's open row `V-setup-disabled` (the simulation disables Setup when a run ends, until Restart or Clear
+All, so the Setup stop at the run's end could not ring it).
+
+### Unit W (branch `ux031-q`, fast-forwarded to `ux031` at `afad2e4a` first). Wildfire only.
+
+W1. When the student's first a2p3 run ends by itself (burns out): Hazbot goes to Restart, points, rings it, with the
+    caption "Use restart to erase this run and set up a new one." (the owner's words, verbatim, approved by the
+    message above; a new approved row in wildfire's `tourWords`). It lingers until the student acts. Once per record.
+    Clear All is never rung.
+W2. The Setup stop (unit V's V4: move to Setup, ring, "Use Setup to adjust conditions in each zone before sparking a
+    wildfire.") plays when the student presses Restart OR Clear All after that first run, when Setup is enabled, not at
+    the run's end. If the student cuts the first run short with Restart or Clear All, the Restart stop is skipped and
+    the Setup stop plays at once. Once per record. It must actually ring Setup in a real page (unit V's did not).
+W3. The save-run highlight and then the intro triad come at the first run that closes AFTER the Setup stop has been
+    shown, whether or not Setup was opened or changed. (This replaces unit V's "second closed run" where the two
+    differ; say where they differ, if anywhere.) No dead end: if the Setup stop could not be shown (no free place, the
+    student left the page), the second closed run still brings the save highlight.
+W4. No tour inside the Setup dialog (the owner: "only tour/ring the Setup button for now"). Build nothing there.
+
+Gates as unit Q. Browser: wildfire-only queued smokes, labels `ux031w1` to `ux031w4` at most, sampling each second:
+first run to its end, Restart ring and words, Restart pressed, Setup ring and words, second run, save highlight; and
+once with Clear All instead of Restart. Note `docs/completion/031-W.md`.
