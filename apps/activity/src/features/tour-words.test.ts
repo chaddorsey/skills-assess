@@ -160,6 +160,8 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
     expect(WILDFIRE_TOUR_ONLY_WORDS).toEqual([
       { anchor: "start-button", row: "W-S-W-tour-start" },
       { anchor: "terrain-button", row: "W-V-W-tour-setup" },
+      // Plan 031, unit W (W1; named edit, added): the owner's Restart sentence.
+      { anchor: "restart-button", row: "W-W-W-tour-restart" },
     ]);
     for (const w of WILDFIRE_TOUR_ONLY_WORDS) expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === w.row)?.status, w.row).toBe("approved");
     const sheet = JSON.parse(readFileSync(new URL("../../../../docs/completion/031-S-rows.json", import.meta.url), "utf8")) as { sections: { rows: { id: string; proposed?: string; answer?: { choice: string; words: string; date: string } }[] }[] };
@@ -167,6 +169,10 @@ describe("plan 031 Q2: no build writes or approves wording", () => {
     expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-S-W-tour-start")!.text).toBe(row.proposed);
     expect(row.answer).toMatchObject({ choice: "approve", words: "1) approve", date: "2026-12-16" });
     expect(WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-V-W-tour-setup")!.text).toBe("Use Setup to adjust conditions in each zone before sparking a wildfire.");
+    // Plan 031, unit W (W1): the owner's sentence (plan 031 "Iteration 10"), approved by that message, quoted in approvedBy.
+    const restart = WILDFIRE_TOUR_WORDS.find((r) => r.id === "W-W-W-tour-restart")!;
+    expect(restart.text).toBe("Use restart to erase this run and set up a new one.");
+    expect(restart.status).toBe("approved");
   });
   it("a draft gloss line is never used as (b), even with drafts=1", () => {
     // Plan 031, unit R (named edit; was the row W-Q-E-tour-mountains, approved since): a row no table holds.

@@ -1276,7 +1276,7 @@
       ]
     }
   },
-  "_aboutTourWords": "Plan 031, unit V (docs/completion/031-V.md; plan docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 9\", \"Unit V\"): the words wildfire's tours show at a control's FIRST tour encounter when the control has neither a caption row on its page nor approved first-use gloss wording (apps/activity/src/features/tour-words.ts, step 3 of \"Which first-use gloss\"; which anchor shows which row: apps/activity/src/curricula/wildfire-830/tour-words.ts WILDFIRE_TOUR_ONLY_WORDS). Rows W-S-W-* (unit S) and W-V-W-* (unit V), generated into WILDFIRE_TOUR_WORDS (packages/contracts/src/statements/scaffold-wording-wildfire-context.ts). Both rows are approved by the owner in chat, 2026-12-16; their approvedBy quotes the owner's message and names docs/completion/031-V.md, where each is marked.",
+  "_aboutTourWords": "Plan 031, unit V (docs/completion/031-V.md; plan docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 9\", \"Unit V\"): the words wildfire's tours show at a control's FIRST tour encounter when the control has neither a caption row on its page nor approved first-use gloss wording (apps/activity/src/features/tour-words.ts, step 3 of \"Which first-use gloss\"; which anchor shows which row: apps/activity/src/curricula/wildfire-830/tour-words.ts WILDFIRE_TOUR_ONLY_WORDS). Rows W-S-W-* (unit S), W-V-W-* (unit V) and W-W-W-* (unit W, docs/completion/031-W.md), generated into WILDFIRE_TOUR_WORDS (packages/contracts/src/statements/scaffold-wording-wildfire-context.ts). All three rows are approved by the owner in chat, 2026-12-16; each approvedBy quotes the owner's message and names the completion note where it is marked (031-V.md: W-S-W, W-V-W; 031-W.md: W-W-W).",
   "tourWords": [
     {
       "id": "W-S-W-tour-start",
@@ -1297,7 +1297,7 @@
     {
       "id": "W-V-W-tour-setup",
       "section": "W-V-W",
-      "where": "Words at the FIRST tour encounter of Setup (terrain-button) in wildfire's Setup cue (sims/wildfire-model/scripts.ts cue-a2p3-setup: on a2p3, at the end of the student's first run, Hazbot moves to Setup, points at it and rings it). Not a first-use gloss; the cue is played once per record.",
+      "where": "Words at the FIRST tour encounter of Setup (terrain-button) in wildfire's Setup cue (sims/wildfire-model/scripts.ts cue-a2p3-setup: on a2p3, at the student's first Restart or Clear All after the first run (plan 031 unit W, W2; was unit V: at the end of the first run, when Setup is still disabled), Hazbot moves to Setup, points at it and rings it). Not a first-use gloss; the cue is played once per record.",
       "a": "\"Use Setup to adjust conditions in each zone before sparking a wildfire.\"",
       "b": "",
       "source": "A: the owner's own sentence, verbatim (chat, 2026-12-16, docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 9\", \"The owner's words\").",
@@ -1308,6 +1308,22 @@
       "approvedBy": {
         "sheet": "docs/completion/031-V.md",
         "answer": "row W-V-W-tour-setup: approve — the owner's own words in chat, 2026-12-16: \"Also, can we not ring save this run after the first wildfire run but add a Setup caption so that becomes a stop on an immediately triggered second wildfire tour after the user's first run? \\\"Use Setup to adjust conditions in each zone before sparking a wildfire.\\\" Hazbot should move to setup and ring it so the user opens and adjusts it before a run.\" (the caption: \"Use Setup to adjust conditions in each zone before sparking a wildfire.\"; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 9\", the owner's words verbatim)"
+      }
+    },
+    {
+      "id": "W-W-W-tour-restart",
+      "section": "W-W-W",
+      "where": "Words at the FIRST tour encounter of Restart (restart-button) in wildfire's Restart cue (sims/wildfire-model/scripts.ts cue-a2p3-restart: on a2p3, when the student's first run ends by itself, Hazbot moves to Restart, points at it and rings it). Not a first-use gloss; the cue is played once per record. Clear All is never rung.",
+      "a": "\"Use restart to erase this run and set up a new one.\"",
+      "b": "",
+      "source": "A: the owner's own sentence, verbatim (chat, 2026-12-16, docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", \"The owner's words\").",
+      "flag": "instruction",
+      "text": "Use restart to erase this run and set up a new one.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/031-W.md",
+        "answer": "row W-W-W-tour-restart: approve — the owner's own words in chat, 2026-12-16: \"Ring Restart and then Setup. Restart should say \\\"Use restart to erase this run and set up a new one.\\\" Don't ring Clear All, but do show the Setup ring after Clear All in the same way as for Restart. Agreed that we should only tour/ring the Setup button for now, and prompt for run saving after the first run following the Setup tour regardless of whether Setup was used.\" (the caption: \"Use restart to erase this run and set up a new one.\"; docs/plans/2026-12-14-031-feat-pinned-claims-and-tour-refinement-plan.md, \"Iteration 10\", the owner's words verbatim)"
       }
     }
   ]

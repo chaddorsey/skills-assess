@@ -126,10 +126,15 @@ describe("the wildfire adapter wraps the existing modules", () => {
       "cue-a2p3-start": wildfireAdapter.scripts!["cue-a2p3-start"],
       // Plan 031, unit V (V4; named edit, added): the Setup cue's stop.
       "cue-a2p3-setup": wildfireAdapter.scripts!["cue-a2p3-setup"],
+      // Plan 031, unit W (W1; named edit, added): the Restart cue's stop.
+      "cue-a2p3-restart": wildfireAdapter.scripts!["cue-a2p3-restart"],
     });
     // Plan 031, unit V (V2; named edit, was "...(S4): after two sparks, Hazbot rings Start. ..." with a moveTo line).
     expect(wildfireAdapter.scripts!["cue-a2p3-start"]).toBe("# Plan 031 (S4, V2): after two sparks, Hazbot rings Start from home. Wordless but for its first-encounter words.\nlookAt anchor:start-button\npointAt anchor:start-button\npulse start-button\n");
-    expect(wildfireAdapter.scripts!["cue-a2p3-setup"]).toBe("# Plan 031 (V4): at the first run's close, Hazbot rings Setup. Wordless but for its first-encounter words.\nlookAt anchor:terrain-button\nmoveTo anchor:terrain-button\npointAt anchor:terrain-button\npulse terrain-button\n");
+    // Plan 031, unit W (W2; named edit, was "# Plan 031 (V4): at the first run's close, Hazbot rings Setup. ..."): the comment line only.
+    expect(wildfireAdapter.scripts!["cue-a2p3-setup"]).toBe("# Plan 031 (V4, W2): at the first Restart or Clear All after the first run, Hazbot rings Setup. Wordless but for its first-encounter words.\nlookAt anchor:terrain-button\nmoveTo anchor:terrain-button\npointAt anchor:terrain-button\npulse terrain-button\n");
+    // Plan 031, unit W (W1): the Restart cue's stop.
+    expect(wildfireAdapter.scripts!["cue-a2p3-restart"]).toBe("# Plan 031 (W1): when the first run ends by itself, Hazbot rings Restart. Wordless but for its first-encounter words.\nlookAt anchor:restart-button\nmoveTo anchor:restart-button\npointAt anchor:restart-button\npulse restart-button\n");
     expect(wildfireAdapter.engine).toEqual({ name: "causal" });
   });
 

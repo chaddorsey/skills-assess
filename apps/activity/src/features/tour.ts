@@ -201,11 +201,13 @@ export function createTour(o: TourOptions): Tour {
   // Ends the current tour, if any.
   // Plan 031 iteration 3, I3-T1: a finished tour's last ring and point, standing until the student acts (`linger`).
   let lingering: { readonly owner: string } | null = null;
-  const endLinger = (why: string) => {
+  // Plan 031, unit W (W2): `home` false: the ring is cleared but Hazbot is not sent home (a cue follows at once).
+  const endLinger = (why: string, home = true) => {
     const l = lingering;
     if (l === null) return;
     lingering = null;
-    tidy(l.owner);
+    if (home) tidy(l.owner);
+    else o.dispatch({ source: "script", action: { type: "clearPulse" }, owner: l.owner });
     o.captions?.clear(why);
     o.rings?.unring(why);
   };
@@ -236,7 +238,8 @@ export function createTour(o: TourOptions): Tour {
   // armed on one page (wildfire a2p3: Start after two sparks, Setup at the first run's close), each counted alone; a cue
   // counting run closes has its own run tracker (the simulation's lifecycle), fed the visit's events. Was: one cue at a
   // time (`cue`).
-  type ArmedCue = { readonly def: SimTourCue; count: number; readonly rungSeq: number; readonly runs: SimRunTracker | null };
+  // Plan 031, unit W (W2): `primed`: a cue with `count.then` whose closes are counted, waiting for one of its `then` events.
+  type ArmedCue = { readonly def: SimTourCue; count: number; readonly rungSeq: number; readonly runs: SimRunTracker | null; primed: boolean };
   let armed: ArmedCue[] = [];
   const armCue = (page: string, rungSeq: number) => {
     armed = [];
@@ -247,18 +250,32 @@ export function createTour(o: TourOptions): Tour {
       if (def.notArmedWhen?.(entries, page) === true) continue;
       const closes = "runCloses" in def.count;
       if (closes && o.lifecycle === undefined) continue;
-      armed.push({ def, count: 0, rungSeq, runs: closes ? o.lifecycle!.create() : null });
+      armed.push({ def, count: 0, rungSeq, runs: closes ? o.lifecycle!.create() : null, primed: false });
     }
-  };
-  // Whether stream event `e` is one the cue counts.
-  const counts = (c: ArmedCue, e: StreamEvent): boolean => {
-    if (c.runs !== null) {
-      const t = c.runs.observe(e.name, e.data, 0);
-      return t.kind === "completed" || t.kind === "abandoned";
-    }
-    return "event" in c.def.count && e.name === c.def.count.event;
   };
   const needed = (def: SimTourCue): number => ("runCloses" in def.count ? def.count.runCloses : def.count.n);
+  // What stream event `e` does to armed cue `c`: nothing, ends it unplayed ("drop"), or plays it ("fire").
+  // Plan 031, unit W (W1, W2): a run-closes cue with `only: "completed"` is dropped when its n-th close is a cut run; one with
+  // `then` is primed at its n-th close and fires at the next event named in `then` (the same event included). Was: `counts`,
+  // and the cue fired at its n-th counted event.
+  const step = (c: ArmedCue, e: StreamEvent): "none" | "drop" | "fire" => {
+    if (c.def.cancelBy.includes(e.name)) return "drop";
+    if (c.def.resetBy.includes(e.name)) {
+      c.count = 0;
+      return "none";
+    }
+    const def = c.def.count;
+    if (!("runCloses" in def)) return e.name === def.event && ++c.count >= def.n ? "fire" : "none";
+    if (!c.primed) {
+      const t = c.runs!.observe(e.name, e.data, 0);
+      if (t.kind !== "completed" && t.kind !== "abandoned") return "none";
+      if (++c.count < def.runCloses) return "none";
+      if (def.only === "completed" && t.kind !== "completed") return "drop";
+      if (def.then === undefined) return "fire";
+      c.primed = true;
+    }
+    return def.then!.includes(e.name) ? "fire" : "none";
+  };
   const enter = (page: string, rungSeq: number) => {
     if (disposed) return;
     const name = tourScriptName(page);
@@ -352,25 +369,31 @@ export function createTour(o: TourOptions): Tour {
   // The student's first act on the simulation stops the tour (waiting or playing).
   const acts: ReadonlySet<string> = new Set(o.studentActs ?? DEFAULT_STUDENT_ACTS);
   const unsubStream = o.stream.subscribe((e: StreamEvent) => {
+    if (disposed) return;
+    // Plan 031, unit S (S4): the armed cues count, reset, are cancelled, or fire. Plan 031, unit W: worked out first (the
+    // firing cues are played after the stop below, as before), so that a lingering stop ended by the very act that fires a
+    // cue hands Hazbot straight on to it (W2: from the Restart stop to Setup, at the student's Restart).
+    const firing: ArmedCue[] = [];
+    for (const c of [...armed]) {
+      const s = step(c, e);
+      if (s === "none") continue;
+      armed = armed.filter((x) => x !== c);
+      if (s === "fire") firing.push(c);
+    }
     // Plan 031 iteration 3, I3-T1: the student's act ends a lingering last stop (Start pressed, or anything else).
-    if (!disposed && lingering !== null && isStudentAct(e.name, acts)) defer(() => endLinger(`the student's ${e.name}`));
-    if (!disposed && current && isStudentAct(e.name, acts)) {
+    // Plan 031, unit W (W2): when the act also fires a cue, the ring and words are cleared but Hazbot is not sent home: the
+    // cue's own moves take him from where he stands. Was: always the full tidy (clearPulse, goHome).
+    if (lingering !== null && isStudentAct(e.name, acts)) {
+      const home = firing.length === 0;
+      defer(() => endLinger(`the student's ${e.name}`, home));
+    }
+    if (current && isStudentAct(e.name, acts)) {
       const mine = current.token;
       defer(() => {
         if (current?.token === mine) end("stopped", e.name);
       });
     }
-    // Plan 031, unit S (S4): the armed cue counts, resets, is cancelled, or fires (after the stop above, so the tour the
-    // act stopped is ended first).
-    if (disposed) return;
-    for (const c of [...armed]) {
-      if (c.def.cancelBy.includes(e.name)) armed = armed.filter((x) => x !== c);
-      else if (c.def.resetBy.includes(e.name)) c.count = 0;
-      else if (counts(c, e) && ++c.count >= needed(c.def)) {
-        armed = armed.filter((x) => x !== c);
-        defer(() => playCue(c.def, c.rungSeq));
-      }
-    }
+    for (const c of firing) defer(() => playCue(c.def, c.rungSeq));
   });
 
   // Every page entry; the page already entered at mount first.

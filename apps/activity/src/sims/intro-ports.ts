@@ -43,6 +43,8 @@ export interface IntroPort {
     readonly startAnchor: string;
     // Plan 031, unit V (V5): engine/external/intro-situations.ts IntroRowsOptions.saveFromRun. Absent: 1.
     readonly saveFromRun?: number;
+    // Plan 031, unit W (W3): engine/external/intro-situations.ts IntroRowsOptions.saveAfterWordsAt. Absent: none.
+    readonly saveAfterWordsAt?: string;
   };
   // Plan 030 EA: the family's per-run statement reader for the arc's two points on the rows path
   // (engine/external/arc-situations.ts). Absent: the rows path raises no arc point (flood raises its own).
@@ -56,7 +58,10 @@ export const INTRO_PORTS: Readonly<Record<string, IntroPort>> = {
   // Plan 031, unit V (V5; the owner, 2026-12-16: "The second run should aim to trigger the run saving loop and triad
   // regardless."): wildfire's save nudge and intro triad wait for the page's second closed run; the first brings the Setup
   // cue (sims/wildfire-model/scripts.ts). Was: no saveFromRun (the first run's close raised the save nudge).
-  "wildfire-model": { intro: { reader: (rows) => wildfireIntroReaderFor(rows), startAnchor: "start-button", saveFromRun: 2 }, arcReader: wildfireArcReading },
+  // Plan 031, unit W (W3; the owner, 2026-12-16: "prompt for run saving after the first run following the Setup tour
+  // regardless of whether Setup was used."): and at the first close after the Setup stop's words were shown (terrain-button),
+  // whichever comes first; saveFromRun 2 is the fall-back when the Setup stop was never shown.
+  "wildfire-model": { intro: { reader: (rows) => wildfireIntroReaderFor(rows), startAnchor: "start-button", saveFromRun: 2, saveAfterWordsAt: "terrain-button" }, arcReader: wildfireArcReading },
 };
 
 export const introPortOf = (adapter: { readonly key?: string } | null | undefined): IntroPort | null => INTRO_PORTS[adapter?.key ?? ""] ?? null;

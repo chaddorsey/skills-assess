@@ -72,18 +72,40 @@ pulse start-button
 // curricula/wildfire-830/tour-words.ts). Its last stop lingers (features/tour.ts) until the student's next act (opening
 // Setup among them). The save nudge does not come at that close (features/engine.ts: wildfire's save nudge waits for the
 // second run, the owner's amendment of 2026-12-16).
-const cueA2p3Setup = `# Plan 031 (V4): at the first run's close, Hazbot rings Setup. Wordless but for its first-encounter words.
+// Plan 031, unit W (W2): no longer at the close itself but at the first Restart or Clear All after it (WILDFIRE_TOUR_CUES).
+const cueA2p3Setup = `# Plan 031 (V4, W2): at the first Restart or Clear All after the first run, Hazbot rings Setup. Wordless but for its first-encounter words.
 lookAt anchor:terrain-button
 moveTo anchor:terrain-button
 pointAt anchor:terrain-button
 pulse terrain-button
 `;
 
-// The Setup cue is played once per record and only at the close of the record's FIRST run on its page: not armed when the
-// record already holds words a tour showed at Setup (a `tour-words` entry naming terrain-button: the plan's "Once per
-// record") or a run of a2p3 that has already closed (a reload or a return to a2p3 after the first run).
-export const setupCueDone = (entries: readonly EvidenceEntry[], page: string): boolean =>
-  tourWordsShown(entries).includes("terrain-button") || closedRunsOn(entries, page, wildfireRunLifecycle).length > 0;
+// Plan 031, unit W (W1; plan "Iteration 10", "Unit W"; docs/completion/031-W.md). The owner (2026-12-16, verbatim): "Ring
+// Restart and then Setup. Restart should say "Use restart to erase this run and set up a new one." Don't ring Clear All,
+// but do show the Setup ring after Clear All in the same way as for Restart." Unit V's Setup stop at the first run's end
+// could not ring Setup: the simulation disables Setup once a run has started, until Restart or Clear All (upstream
+// simulation.ts `setupEnabled = !simulationStarted`; row V-setup-disabled). So when the record's first a2p3 run ends BY
+// ITSELF, Hazbot looks at Restart (enabled while a run has started: `restartEnabled = simulationStarted`), moves to it,
+// points and rings it; its first-encounter words are the owner's sentence (W-W-W-tour-restart,
+// curricula/wildfire-830/tour-words.ts). It lingers until the student's next act. Clear All is never rung. A first run CUT
+// by Restart or Clear All brings no Restart stop (the Setup stop plays at once).
+const cueA2p3Restart = `# Plan 031 (W1): when the first run ends by itself, Hazbot rings Restart. Wordless but for its first-encounter words.
+lookAt anchor:restart-button
+moveTo anchor:restart-button
+pointAt anchor:restart-button
+pulse restart-button
+`;
+
+// A first-run cue (Restart, Setup) is played once per record and only after the record's FIRST run on its page: not armed
+// when the record already holds words a tour showed at its control (a `tour-words` entry naming the anchor: the plan's
+// "Once per record") or a run of a2p3 that has already closed (a reload or a return to a2p3 after the first run).
+const firstRunCueDone =
+  (anchor: string) =>
+  (entries: readonly EvidenceEntry[], page: string): boolean =>
+    tourWordsShown(entries).includes(anchor) || closedRunsOn(entries, page, wildfireRunLifecycle).length > 0;
+export const setupCueDone = firstRunCueDone("terrain-button");
+// Plan 031, unit W (W1).
+export const restartCueDone = firstRunCueDone("restart-button");
 
 // The reading of "the user's first two sparks" (the orchestrator's, recorded in docs/completion/031-S-rows.json,
 // S-start-cue-once): the cue is armed only while this record holds no run started (no SimulationStarted student event),
@@ -97,11 +119,26 @@ export const WILDFIRE_TOUR_CUES: readonly SimTourCue[] = [
     cancelBy: ["SimulationStarted"],
     notAfter: ["SimulationStarted"],
   },
-  // Plan 031, unit V (V4): Setup at the close of the first run on a2p3.
+  // Plan 031, unit W (W1): Restart when the first run on a2p3 ends by itself (a cut first run drops it).
+  {
+    page: "a2p3",
+    script: "cue-a2p3-restart",
+    count: { runCloses: 1, only: "completed" },
+    resetBy: [],
+    cancelBy: [],
+    notAfter: [],
+    notArmedWhen: restartCueDone,
+  },
+  // Plan 031, unit V (V4): Setup after the first run on a2p3. Plan 031, unit W (W2; the owner: "do show the Setup ring after
+  // Clear All in the same way as for Restart"): played at the student's first Restart or Clear All once that run has closed
+  // (SimulationRestarted / SimulationReloaded, logged by upstream bottom-bar.tsx after `restart()` / `reload()` have
+  // cleared `simulationStarted`, so Setup is enabled again); a Restart or Clear All that CUTS the first run is that close
+  // and its own trigger, so the stop plays at once. Was (unit V): `count: { runCloses: 1 }`, played at the close itself,
+  // when Setup is still disabled.
   {
     page: "a2p3",
     script: "cue-a2p3-setup",
-    count: { runCloses: 1 },
+    count: { runCloses: 1, then: ["SimulationRestarted", "SimulationReloaded"] },
     resetBy: [],
     cancelBy: [],
     notAfter: [],
@@ -122,4 +159,5 @@ export const wildfireScripts: SimScripts = {
   "tour-a2p5": tourA2p5,
   "cue-a2p3-start": cueA2p3Start,
   "cue-a2p3-setup": cueA2p3Setup,
+  "cue-a2p3-restart": cueA2p3Restart,
 };

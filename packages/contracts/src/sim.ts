@@ -96,10 +96,19 @@ export interface SimPages<P extends SimPage = SimPage> {
 // close the intro save nudge was raised at), from the visit's own events. And `notArmedWhen`, when given: the cue is not
 // armed when it returns true for the record at the page's entry (a reading of the record the event names alone cannot
 // give, such as "this record already saw the cue's words" or "a run of this page has already closed").
+// Plan 031, unit W (W1, W2; docs/completion/031-W.md): a run-closes count may also name
+//  - `only: "completed"`: the n-th close must be a run that ended by itself; if it was cut (abandoned), the cue ends for the
+//    visit unplayed (wildfire's Restart stop: skipped when the student cuts the first run short);
+//  - `then`: once the n-th close has come, the cue is played at the next event named here (the event right after the
+//    closing one included), not at the close itself (wildfire's Setup stop: at the Restart or Clear All after the first
+//    run, once the simulation has enabled Setup again).
+// Absent: played at the n-th close, of either kind, as in unit V.
 export interface SimTourCue {
   readonly page: string;
   readonly script: string;
-  readonly count: { readonly event: string; readonly n: number } | { readonly runCloses: number };
+  readonly count:
+    | { readonly event: string; readonly n: number }
+    | { readonly runCloses: number; readonly only?: "completed"; readonly then?: readonly string[] };
   readonly resetBy: readonly string[];
   readonly cancelBy: readonly string[];
   readonly notAfter: readonly string[];

@@ -293,6 +293,65 @@ describe("plan 031 V5: wildfire's save point and intro triad wait for the second
   });
 });
 
+// Plan 031, unit W (W3; plan "Iteration 10", "Unit W"; the owner, 2026-12-16, verbatim: "prompt for run saving after the first
+// run following the Setup tour regardless of whether Setup was used."; docs/completion/031-W.md): the save point comes at the
+// first a2p3 run that closes AFTER the Setup stop's words were shown (a `tour-words` entry at terrain-button; the tour is not
+// mounted here, so the entry is written as features/tour-mount.ts writes it), with "the page's second closed run" (unit V)
+// kept as the fall-back. In the ordinary walk the two are the same run (the Setup stop always comes after the first close).
+// They differ when the record counted the first close on ANOTHER page: a run started on a2p4 and still open when the student
+// came to a2p3 (the record's run tracker carries an open run across pages and loads; its first a2p3 Start is a resume, and
+// its end closes a run of a2p4), while the tour's cue counted that end as a2p3's first close and showed Restart, then Setup.
+describe("plan 031 W3: wildfire's save point at the first close after the Setup stop", () => {
+  it("a run left open on a2p4 ends on a2p3 (an a2p4 close); Setup's words shown; the next a2p3 run, the page's FIRST closed run, brings the save point", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    p.record.setRung("a2p4");
+    p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
+    await p.quiet(1_000);
+    p.record.setRung("a2p3");
+    await p.quiet(1_000);
+    // On a2p3 the student's Start resumes the open run (for the record); its natural end closes it, a run of a2p4.
+    p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
+    await p.quiet(40_000);
+    p.ev("SimulationEnded", endPayload(RESULTS.MEDIUM));
+    await p.quiet(30_000);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save"))).toEqual([]);
+    // The tour's Restart stop, then at the Restart its Setup stop: Setup's words recorded.
+    p.record.append({ kind: "tour-words", anchor: "terrain-button", from: "gloss", rows: ["W-V-W-tour-setup"] } as never);
+    // The next run: a2p3's first closed run, the first after the Setup stop.
+    await p.run();
+    await p.quiet(90_000);
+    expect(p.decisions()).toContain(`R-intro-save:${p.closes().at(-1)} delivered`);
+    expect(pointsAt(p.record.entries()).filter((x) => x === "runs:save")).toHaveLength(1);
+  });
+  it("without the Setup stop's words the same walk brings no save point at that run (the fall-back: a2p3's second closed run)", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    p.record.setRung("a2p4");
+    p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
+    await p.quiet(1_000);
+    p.record.setRung("a2p3");
+    await p.quiet(1_000);
+    p.ev("SimulationStarted", startPayload({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: [SPARK_A, SPARK_B] }));
+    await p.quiet(40_000);
+    p.ev("SimulationEnded", endPayload(RESULTS.MEDIUM));
+    await p.quiet(30_000);
+    await p.run();
+    await p.quiet(90_000);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save"))).toEqual([]);
+    await p.run();
+    await p.quiet(90_000);
+    expect(p.decisions()).toContain(`R-intro-save:${p.closes().at(-1)} delivered`);
+  });
+  it("the ordinary walk: run 1, the Setup stop's words, run 2: the save point at run 2 (as unit V's second closed run)", async () => {
+    const p = page("a2p3", `${BASE}&intro=1`);
+    await p.run();
+    await p.quiet(30_000);
+    p.record.append({ kind: "tour-words", anchor: "terrain-button", from: "gloss", rows: ["W-V-W-tour-setup"] } as never);
+    await p.run();
+    await p.quiet(90_000);
+    expect(p.decisions().filter((d) => d.startsWith("R-intro-save") && d.endsWith("delivered"))).toEqual([`R-intro-save:${p.closes()[1]} delivered`]);
+  });
+});
+
 describe("plan 030 WP: nothing of it without intro=1, and nothing on a page with no intro row", () => {
   // The same walk: two runs, a save of run 2, quiet moments.
   // The walk's moves and posings are read at its end (each walk's engine stays mounted; a later walk's clock would run on).

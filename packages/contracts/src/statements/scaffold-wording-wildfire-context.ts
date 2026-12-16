@@ -26,9 +26,10 @@ export const WILDFIRE_FRAMING_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-FR-W-a2p5-cap-spark","status":"approved","text":"Try placing sparks at different places on the mountains.","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
-// Plan 031, unit V: the words at a control's first tour encounter (rows W-S-W-*, W-V-W-*; the table's `tourWords`),
+// Plan 031, unit V: the words at a control's first tour encounter (rows W-S-W-*, W-V-W-*, W-W-W-*; the table's `tourWords`),
 // read by apps/activity/src/features/tour-words.ts through apps/activity/src/curricula/wildfire-830/tour-words.ts.
 export const WILDFIRE_TOUR_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-S-W-tour-start","status":"approved","text":"Press Start to run the model and watch the fire spread.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-V-W-tour-setup","status":"approved","text":"Use Setup to adjust conditions in each zone before sparking a wildfire.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-W-W-tour-restart","status":"approved","text":"Use restart to erase this run and set up a new one.","parts":[],"statement":null,"placeConfirmed":false},
 ];

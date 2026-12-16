@@ -1947,7 +1947,7 @@ export function checkWildfireContext(doc, readFile = readRoot) {
   return errs;
 }
 export const WILDFIRE_TOUR_WORDS_ID = /^W-[A-Z]-W-tour-[a-z0-9-]+$/;
-export const WILDFIRE_TOUR_WORDS_SECTIONS = ['W-S-W', 'W-V-W'];
+export const WILDFIRE_TOUR_WORDS_SECTIONS = ['W-S-W', 'W-V-W', 'W-W-W']; // Plan 031, unit W: + W-W-W (Restart).
 
 export function renderWildfireContextWordsTs(doc) {
   return [
@@ -1970,7 +1970,7 @@ export function renderWildfireContextWordsTs(doc) {
     '];',
     '',
     // Plan 031, unit V: the words at a control's first tour encounter (the table's `tourWords`).
-    '// Plan 031, unit V: the words at a control\'s first tour encounter (rows W-S-W-*, W-V-W-*; the table\'s `tourWords`),',
+    '// Plan 031, unit V: the words at a control\'s first tour encounter (rows W-S-W-*, W-V-W-*, W-W-W-*; the table\'s `tourWords`),',
     '// read by apps/activity/src/features/tour-words.ts through apps/activity/src/curricula/wildfire-830/tour-words.ts.',
     'export const WILDFIRE_TOUR_WORDS: readonly ScaffoldWordRow[] = [',
     ...(doc.tourWords ?? []).map(rowLine),

@@ -48,6 +48,13 @@ export interface IntroRowsOptions {
   // (its first run brings the Setup cue instead, sims/wildfire-model/scripts.ts cue-a2p3-setup). Absent: 1, as before
   // (Evolution Readiness on the rows path, unchanged).
   readonly saveFromRun?: number;
+  // Plan 031, unit W (W3; the owner, 2026-12-16, verbatim: "prompt for run saving after the first run following the Setup tour
+  // regardless of whether Setup was used."; docs/completion/031-W.md): the anchor of a tour stop whose words, once shown (a
+  // `tour-words` entry naming it), let the next close raise the save nudge and the triad: a run of a page that closes after
+  // that entry counts as if it were the page's `saveFromRun`-th. `saveFromRun` still holds as the fall-back (the stop never
+  // shown: the student left the page, or the words were never placed). Wildfire: "terrain-button" (the Setup stop,
+  // sims/wildfire-model/scripts.ts cue-a2p3-setup). Absent: only `saveFromRun`, as in unit V.
+  readonly saveAfterWordsAt?: string;
 }
 
 // A run closing at an entry: its page, its start, and a key naming the run (to count each run once).
@@ -70,6 +77,15 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
   const closedRuns = new Map<string, Set<string>>();
   const once = new Set<string>();
   const from = o.saveFromRun ?? 1;
+  // Plan 031, unit W (W3): the runs of each page closed after the words at `saveAfterWordsAt` were shown.
+  const closedAfterWords = new Map<string, Set<string>>();
+  const wordsSeq = (): number | null => {
+    if (o.saveAfterWordsAt === undefined) return null;
+    const w = seen.find((x) => x.kind === "tour-words" && x.anchor === o.saveAfterWordsAt);
+    return w === undefined ? null : w.seq;
+  };
+  // Whether page `p`'s save nudge and triad are released: `saveFromRun` runs of it have closed, or (W3) one closed after the words.
+  const released = (p: string, closed: number): boolean => closed >= from || (closedAfterWords.get(p)?.size ?? 0) > 0;
   // Plan 030 EA (the owner's round-5 EP-scope-per-page = once): one intro triad per activity (introRowsOnFor).
   const rowsOn = (p: string) => introRowsOnFor(seen, o.rows, p, o.pageOrder, o.questionPages);
   const faded = () => o.faded?.(seen) ?? false;
@@ -101,7 +117,8 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
     // Plan 031 iteration 3, I3-F3: no intro triad for a student who already has a claim (evidence/intro-sequence.ts introHasClaim).
     if (rows.length === 0 || done(rows) || savedFrom(seen, p).length === 0 || introHasClaim(seen)) return;
     // Plan 031, unit V (V5): not before the page's `saveFromRun`-th run has closed.
-    if ((closedRuns.get(p)?.size ?? 0) < from) return;
+    // Plan 031, unit W (W3): or a run of it has closed after the words at `saveAfterWordsAt`.
+    if (!released(p, closedRuns.get(p)?.size ?? 0)) return;
     add(out, make(FLOOD_INTRO_TRIAD_ROW, e, p, { triad: rows[0]!.id }));
   };
   return {
@@ -113,9 +130,13 @@ export function createIntroRaiser(o: IntroRowsOptions): IntroRaiser {
         if (rows.length === 0) continue;
         const runs = closedRuns.get(c.page) ?? closedRuns.set(c.page, new Set()).get(c.page)!;
         runs.add(c.run);
+        // Plan 031, unit W (W3): a close after the words at `saveAfterWordsAt`.
+        const w = wordsSeq();
+        if (w !== null && e.seq > w) (closedAfterWords.get(c.page) ?? closedAfterWords.set(c.page, new Set()).get(c.page)!).add(c.run);
         const saved = savedFrom(seen, c.page).length;
         // Plan 031, unit V (V5): a close before the page's `saveFromRun`-th raises no nudge.
-        const nudge = runs.size < from ? null : introNudgeAtClose({
+        // Plan 031, unit W (W3): or one closing after the words at `saveAfterWordsAt` may. Was: `runs.size < from ? null : ...`.
+        const nudge = !released(c.page, runs.size) ? null : introNudgeAtClose({
           closed: runs.size,
           saved,
           done: done(rows),
