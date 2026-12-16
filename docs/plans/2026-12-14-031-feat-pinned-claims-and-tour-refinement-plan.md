@@ -756,3 +756,28 @@ S4. Wildfire's first tour: find the stop that gestures with no ring and no words
 Rejected: ringing and captioning wildfire's setup control (the owner offered it only "if it's the setup ... if not,
 can we skip it"; S2 skips it; if it IS a setup control with approved words, report that and still skip, for the owner
 to reverse). Gates as unit Q. No browser batch; at most one queued smoke per family. Note `docs/completion/031-S.md`.
+
+### State after unit S (2026-12-16)
+
+Merged into `ux031` (fast-forward to `e945a3dc`), pushed, deployed (`deploy` af05ef41). Gates on the merged tree: tsc clean
+x5; vitest contracts 55, reporting 183, sim-host 243, stage 364, activity 479 files / 6,255 passed / 23 skipped;
+pedagogy-check 33. Note `docs/completion/031-S.md`; owner rows `docs/completion/031-S-rows.json`.
+- S1: approved row `W-FR-a1p7-aff-graph` is the a1p7 Graph-tab caption (seen in smoke ux031s1).
+- S2: `dropSilentStops` (`features/tour-stops.ts`). Removed: flood a1p7's two gauge-region motions; wildfire a2p3
+  Setup, zone 0, zone 1, the look at Start; a2p4 Setup; a2p5 zones 0 and 1; evo's look at `region:field:0` after Play
+  on all 21 page tours; Lab a2p5 left-bank and river; Lab a3p2 follow-droplet, farm, pavement; flood's
+  `affordance=map` tour's two stops.
+- S3: cause: no `page=` in the link, and evo's page list starts with plan 022's bare model pages
+  (`five-sunlight-one-plant`: no opening, no tour). Fix: optional `SimPages.first`; evo's is a1p3. A returning user
+  whose saved place is the bare page still resumes there.
+- S4: the wildfire gesture was Setup (`terrain-button`, no approved words): skipped. Start cue (`SimTourCue`,
+  `tourCues`): after the second `SparkPlaced` on a2p3 before any run, Hazbot goes to Start, points, rings; seen in a
+  real page (smoke ux031s2, with and without `drafts=1`), about 9 s after the second spark because Hazbot first
+  finishes the stopped tour's `goHome`. Words: only the PROPOSED draft `W-S-W-tour-start`, "Press Start to run the
+  model and watch the fire spread.", under `drafts=1`.
+- Waiting on the owner (asked in chat 2026-12-15/16, unanswered as of this note): approve or reword
+  `W-S-W-tour-start`; whether the cue is before the first run on a2p3 only (`S-start-cue-once`); whether the evo and
+  Lab removals stand (`S2-removed-elsewhere`); whether the 9 s is acceptable or Hazbot should skip home when a cue is
+  armed; `Q-caption-counts`.
+- Labels used: ux031s1, ux031s2. Browser specs expected to break (not fixed): `wordless-tour`, `ec-tours`,
+  `lab-tours`, `t031-tour-smoke`, `g031-round12-smoke`, `p032-captions`, `fr2-framing`.
