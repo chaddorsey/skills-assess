@@ -2595,6 +2595,35 @@ var MOVES = [
       { file: "apps/activity/src/scripts/first-run-reward.hazbot", symbol: null }
     ]
   },
+  // Plan 031, unit S (S4; docs/completion/031-S.md): wildfire a2p3's Start cue.
+  {
+    id: "script:cue-a2p3-start",
+    kind: "script",
+    who: "hazbot",
+    what: "On a2p3, once two sparks are placed and no run has started, Hazbot moves to Start, points at it and rings it; its words are Start's first-encounter words (a draft, shown only with drafts=1). It stands until the student's next act.",
+    tier: "indicate",
+    actions: ["lookAt", "moveTo", "pointAt", "pulse"],
+    rung: null,
+    channels: ["page-entry"],
+    trigger: "Armed by the tour (tour=1) at an a2p3 entry when the record holds no SimulationStarted; played at the second SparkPlaced of the visit (Clear All resets the count; a Start cancels it).",
+    switches: ["tour=1"],
+    writes: ["action-dispatched", "action-rejected", "tour-words"],
+    assistance: null,
+    assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+    words: "draft-rows",
+    where: [{ sim: "wildfire-model", pages: ["a2p3"] }],
+    aimsAt: ["produced"],
+    aimsAtNone: null,
+    scope: "none",
+    reaches: [],
+    reachesBasis: "",
+    menu: { offered: false, why: "Plays only at its count on its page (features/tour.ts, the adapter's tourCues); a chooser cannot start it." },
+    limits: [],
+    code: [
+      { file: F.tour, symbol: "createTour" },
+      { file: F.wildfireScripts, symbol: "WILDFIRE_TOUR_CUES" }
+    ]
+  },
   {
     id: "script:fixture-cross",
     kind: "script",
