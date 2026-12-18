@@ -556,6 +556,8 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
           debug,
           search,
           server: prepared.server,
+          // Unit T1 (docs/completion/033-T1.md): where the tutor window sits, when the session has a tutor route.
+          tutorAnchor: () => surface.rectOf("sim"),
           // Unit Q1 (docs/completion/033-Q1.md): on a page with the owl, a question of the reviewed allowlist may be
           // asked through the page's single gate (source `rules`), and a "Not now" is heard from the owl's own event.
           owl: owl !== undefined,

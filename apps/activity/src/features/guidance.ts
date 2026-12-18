@@ -23,11 +23,14 @@ import { createMemorySink } from "../guidance/journal";
 import type { ResolvedGuidance } from "../guidance/mode";
 import { createGuidanceClient, createJournalUploader, readReviewCode, writeReviewCode, type FetchLike, type GuidanceClient, type StorageLike } from "../guidance/client";
 import { PILOT_PAGE, PILOT_SIM, pilotExclusivityProblem, type ResolvedGuidance as Resolved } from "../guidance/mode";
+import { tutorRouteOf, type TutorSurface } from "./tutor-surface";
 import { asCode, createObserver, type ObservedRecord, type Observer } from "../guidance/observe";
 
 export interface GuidanceHandle {
   readonly sink: JournalSink;
   readonly observer: Observer;
+  // Unit T1: the tutor window once it is there, or null in a session with no tutor route.
+  readonly tutor: Promise<TutorSurface | null>;
   dispose(): void;
 }
 
@@ -37,6 +40,18 @@ export interface GuidanceHandle {
 export function stableSessionOf(entries: readonly EvidenceEntry[], sessionId: string): string {
   const first = entries.find((e) => e.kind === "session");
   return first && typeof (first as { sessionId?: unknown }).sessionId === "string" ? (first as { sessionId: string }).sessionId : sessionId;
+}
+
+// Unit T1: the tutor messages of a recorded exchange (fixtures/guidance/partner/*.exchange.json): the text of each
+// recorded response's `learner_message`, as it is. Anything else in the file is ignored.
+export const GUIDANCE_EXCHANGE_PARAM = "guidance-exchange";
+export function recordedTutorTexts(exchange: unknown): string[] {
+  const wire = (exchange as { wire?: unknown } | null)?.wire;
+  if (!Array.isArray(wire)) return [];
+  return wire.flatMap((w) => {
+    const text = (w as { kind?: unknown; raw?: { learner_message?: { text?: unknown } } } | null)?.kind === "response" ? (w as { raw?: { learner_message?: { text?: unknown } } }).raw?.learner_message?.text : undefined;
+    return typeof text === "string" && text.trim() !== "" ? [text] : [];
+  });
 }
 
 // Plan 033, unit Q1: every question in the catalog is a DRAFT (no wording review). This build is for reviewers and
@@ -86,7 +101,7 @@ const composing = (): boolean => {
 };
 
 export function mountGuidance(
-  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart; readonly owl?: boolean; readonly onOwlDismissed?: (listener: (askedSeq: number) => void) => () => void },
+  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart; readonly tutorAnchor?: () => { readonly x: number; readonly y: number; readonly width: number; readonly height: number }; readonly owl?: boolean; readonly onOwlDismissed?: (listener: (askedSeq: number) => void) => () => void },
 ): GuidanceHandle {
   const header = guidanceHeader(o.record.entries(), o.record.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev");
   // Unit G5: a reloaded page continues the journal the server holds for this visit, so what was already decided and
@@ -184,8 +199,31 @@ export function mountGuidance(
   o.debug.guidance = {
     session: () => JSON.parse(JSON.stringify(sink.header)) as JournalHeader,
     journal: () => JSON.parse(JSON.stringify(sink.rows())) as JournalRow[],
-    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null }),
+    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null }),
   };
+  // Unit T1 (features/tutor-surface.ts): the tutor window, only in a session with a tutor route (a recorded partner
+  // transport, or a live Learn route this session may use). Loaded on demand; without a route nothing of it exists.
+  let tutor: TutorSurface | null = null;
+  const route = o.tutorAnchor ? tutorRouteOf(inner.header.session, o.server?.status.live ?? false) : null;
+  const tutorReady: Promise<TutorSurface | null> =
+    route !== null && o.tutorAnchor
+      ? import("./tutor-surface").then((m) => {
+          tutor = m.mountTutorSurface({ anchor: o.tutorAnchor! });
+          return tutor;
+        })
+      : Promise.resolve(null);
+  // A recorded exchange named in the URL (`guidance-exchange=<name>`, one of fixtures/guidance/partner/*.exchange.json)
+  // has its tutor message shown in the window, marked as a recording. Only with a recorded transport.
+  const exchangeName = new URLSearchParams(search).get(GUIDANCE_EXCHANGE_PARAM);
+  if (inner.header.session.transport === "recorded" && exchangeName !== null && /^[a-z0-9-]{1,60}$/.test(exchangeName)) {
+    const all = import.meta.glob("../../../../fixtures/guidance/partner/*.exchange.json") as Record<string, () => Promise<unknown>>;
+    const loader = all[`../../../../fixtures/guidance/partner/${exchangeName}.exchange.json`];
+    if (loader) {
+      void Promise.all([tutorReady, loader()]).then(([surface, mod]) => {
+        for (const text of recordedTutorTexts((mod as { default: unknown }).default)) surface?.show({ text, source: "recorded" });
+      });
+    }
+  }
   let panel: { dispose(): void } | null = null;
   if (new URLSearchParams(search).get("inspect") === "1") {
     void import("./guidance-panel").then((m) => {
@@ -195,12 +233,14 @@ export function mountGuidance(
   return {
     sink,
     observer,
+    tutor: tutorReady,
     dispose() {
       unsubscribe();
       stopDismissals?.();
       // The off switch: the settle timer is cancelled and only an episode guidance itself started is ended.
       deliverer?.dispose();
       observer.dispose();
+      tutor?.dispose();
       panel?.dispose();
       delete o.debug.guidance;
     },
