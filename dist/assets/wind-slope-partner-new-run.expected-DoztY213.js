@@ -1,0 +1,1 @@
+var e=`wind-slope-partner-new-run`,t=[{label:`second-run-ended`,code:`route:partner`},{label:`new-run-started`,code:`cancel:new-run`}],n=`wait:goal-optimization`,r=0,i={id:e,steps:t,localAtFirstStep:n,reservations:0};export{i as default,e as id,n as localAtFirstStep,r as reservations,t as steps};

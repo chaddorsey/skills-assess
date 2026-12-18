@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Water Model</title>
+  <script>
+    // Seeded draws (for a reproducible run). With ?seed=<n> in this page's URL (0 to 4294967295), every random draw
+    // the water model makes while it steps comes from a seeded generator (mulberry32) whose state can be read and put
+    // back (window.hazbotRandom.state() / restore()). The droplet that "Follow water droplet" picks when no drop is
+    // near the top draws from a SEPARATE generator, so following a droplet never changes the model. Draws made outside
+    // both (jQuery, iframe-phone) stay on the browser's own Math.random. Without a seed nothing changes.
+    (function () {
+      var m = /[?&]seed=(\d{1,10})(?:&|$)/.exec(window.location.search);
+      if (!m || Number(m[1]) > 4294967295) return;
+      var seed = Number(m[1]);
+      var model = { s: seed | 0 };
+      var droplet = { s: (seed ^ 0x9e3779b9) | 0 };
+      var next = function (g) {
+        g.s = (g.s + 0x6d2b79f5) | 0;
+        var t = g.s;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      var active = null;
+      var browserRandom = Math.random;
+      Math.random = function () { return active ? next(active) : browserRandom(); };
+      var within = function (g, fn, self, args) {
+        var was = active;
+        active = g;
+        try { return fn.apply(self, args); } finally { active = was; }
+      };
+      window.hazbotRandom = {
+        seed: seed,
+        state: function () { return { model: model.s, droplet: droplet.s }; },
+        restore: function (st) { model.s = st.model | 0; droplet.s = st.droplet | 0; },
+        // The model's step draws from the model's generator; the droplet to follow from the droplet's.
+        wrap: function (app) {
+          var step = app.step;
+          var spotlight = app.addRainSpotlight;
+          app.step = function () { return within(model, step, this, arguments); };
+          app.addRainSpotlight = function () { return within(droplet, spotlight, this, arguments); };
+        }
+      };
+    })();
+  </script>
+  <link href="../air-pollution/bower_components/jqueryui/themes/smoothness/jquery-ui.css" rel="stylesheet" type="text/css" />
+  <link href="css/water.css" rel="stylesheet" type="text/css" />
+  <script src="../air-pollution/bower_components/jquery/dist/jquery.min.js"></script>
+  <script src="../air-pollution/bower_components/jqueryui/ui/minified/jquery-ui.min.js"></script>
+  <script src="../lib/agentscript/agentscript.js"></script>
+  <script src="../lib/agentscript/coffee-script.js"></script>
+  <script src="../lib/import-export.coffee" type="text/coffeescript"></script>
+  <script src="../lib/well.coffee" type="text/coffeescript"></script>
+  <script src="../lib/iframe-phone/dist/iframe-phone.js"></script>
+  <script src="js/lab-integration.coffee" type="text/coffeescript"></script>
+  <script src="js/water-model.coffee" type="text/coffeescript"></script>
+  <script src="js/water-controls.coffee" type="text/coffeescript"></script>
+  <script src="../lib/shutterbug.js/dist/shutterbug.js"></script>
+  <script type="text/javascript">Shutterbug.enable('body');</script>
+  <style >
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    #model, #layers, #layers canvas {
+      width: 100%;
+      height: 100%;
+    }
+    #model {
+      position: absolute;
+      top: 0;
+      left: auto;
+      right: 0;
+    }
+    #layers {
+      top: 0;
+      left: 0;
+    }
+    #controls {
+      position: absolute;
+      top: auto;
+      bottom: 2px;
+      left: 0.4em;
+      z-index: 1000;
+    }
+    #buttons {
+      margin: 0;
+    }
+    #buttons > div {
+      display: inline-block;
+      margin: 0 5px;
+    }
+    div#draw-button-set, div#remove-button-set, div#add-wells-button-set {
+      margin-right: 10px;
+    }
+    #irrigation-well-button-icon, #removal-well-button-icon, #remove-well-icon, #add-water-icon, #remove-water-icon, #remove-icon {
+      height: 1.2em;
+      width: auto;
+    }
+    #add-water-icon {
+      margin-bottom: -3px;
+    }
+    span.remove-option, span.well-option {
+      text-align: center;
+    }
+    label span.remove-option, label span.layer-option, label span.well-option {
+      padding-top: 0;
+      vertical-align: top;
+    }
+    .remove-option img {
+      margin-top: 0;
+    }
+    .ui-button-text-only .ui-button-text {
+      padding: 0.3em 0.7em;
+    }
+    label {
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    #draw-button-type, #remove-button-type, #add-wells-button-type {
+      width: 1.5em;
+      height: 1.8em;
+    }
+    #draw-button-type-options {
+      width: 12em;
+    }
+    #remove-button-type-options {
+      width: 8em;
+    }
+    #add-wells-button-type-options {
+      width: 15em;
+    }
+    .hidden {
+      display: none !important;
+    }
+    #sprites {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div id="sprites">
+  <img id="city-sprite" src="img/city.png"/>
+  <img id="farm-sprite" src="img/farm.png"/>
+</div>
+<div id="model">
+  <canvas id="testCanvas" style="height:0;width:0;">Your browser does not support HTML5 Canvas.</canvas>
+  <div id="layers"></div>
+  <div id="mouse-catcher"></div>
+</div>
+<div id="controls">
+  <div id="buttons">
+    <div id="draw-button-set" class="draw-group hidden">
+      <input type="checkbox" id="fill-button"/>
+      <label for="fill-button" title="Add layers to the model">
+        Add layers
+        <span class="layer-option rock1"></span>
+      </label>
+      <button id="draw-button-type">Select a layer type</button>
+    </div>
+    <ul id="draw-button-type-options">
+      <li class="header">Permeability</li>
+      <li><a href="#"><span class="layer-option soil"></span><span class="label">Easy flow</span></a></li>
+      <li><a href="#"><span class="layer-option rock1"></span></a></li>
+      <li><a href="#"><span class="layer-option rock2"></span></a></li>
+      <li><a href="#"><span class="layer-option rock3"></span></a></li>
+      <li><a href="#"><span class="layer-option rock4"></span><span class="label">No flow</span></a></li>
+    </ul>
+    <div id="add-wells-button-set" class="wells-group hidden">
+      <input type="checkbox" id="add-wells-button"/>
+      <label for="add-wells-button" title="Add wells to the model">
+        Add well
+        <span class="well-option layer"><img id="irrigation-well-button-icon" src="img/new-icons/flowback-b.png"/></span>
+      </label>
+      <button id="add-wells-button-type">Select a well type</button>
+    </div>
+    <ul id="add-wells-button-type-options">
+      <li class="header">Wells</li>
+      <li><a href="#"><span class="well-option irrigation"><img id="irrigation-well-button-icon" src="img/new-icons/flowback-b.png"/></span><span class="label">Flowback well</span></a></li>
+      <li><a href="#"><span class="well-option removal"><img id="removal-well-button-icon" src="img/new-icons/nonflow-b.png"/></span><span class="label">Non-flowback well</span></a></li>
+    </ul>
+    <div class="water-btn hidden">
+      <input type="checkbox" id="water-button"/>
+      <label for="water-button" title="Add water to model">Add water <img id="add-water-icon" src="img/new-icons/water-b.png"/></label>
+    </div>
+    <div id="remove-button-set" class="remove-group hidden">
+      <input type="checkbox" id="remove-button"/>
+      <label for="remove-button" title="Remove components from the model">
+        Remove
+        <span class="remove-option layer"><img id="remove-icon" src="img/new-icons/remove-b.png"/></span>
+      </label>
+      <button id="remove-button-type">Select a layer type</button>
+    </div>
+    <ul id="remove-button-type-options">
+      <li class="header">Remove</li>
+      <li><a href="#"><span class="remove-option layer"><img id="remove-icon" src="img/new-icons/remove-b.png"/></span><span class="label">Layer</span></a></li>
+      <li><a href="#"><span class="remove-option water"><img id="remove-water-icon" src="img/new-icons/remove-water-b.png"/></span><span class="label">Water</span></a></li>
+      <li><a href="#"><span class="remove-option well"><img id="remove-well-icon" src="img/new-icons/remove-flowback-b.png"/></span><span class="label">Well</span></a></li>
+    </ul>
+  </div>
+</div>
+<script>
+  function hashParam(name) {
+    var hash = document.location.hash.substring(1); // rm #
+    var result = null;
+    if (hash === "") return null;
+    hash.split("&").forEach(function (prop) {
+      var nameValue = prop.split("=");
+      if (nameValue[0] == name) result = nameValue[1];
+    });
+    return result;
+  }
+
+  $(document).one('controls-ready', function () {
+    var xMin = Number(hashParam("xMin")) || -200;
+    var xMax = Number(hashParam("xMax")) || 199;
+    APP = new WaterModel("layers", 2, xMin, xMax, -65, 64, false);
+    APP.setRootVars();
+    if (window.hazbotRandom) window.hazbotRandom.wrap(APP);
+    WaterControls.localStoragePrefix = "water-lab-embeddable";
+    WaterControls.setup();
+  });
+
+  $(document).one('model-ready', function () {
+    setupLabCommunication(APP, WaterControls);
+  });
+</script>
+</body>
+</html>

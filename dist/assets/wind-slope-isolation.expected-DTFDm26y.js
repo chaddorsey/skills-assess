@@ -1,0 +1,1 @@
+var e=`wind-slope-isolation`,t=[{label:`second-run-ended`,code:`pick:identify-extra-difference`},{label:`before-the-move`,code:`pick:identify-extra-difference`}],n=1,r={id:e,steps:t,reservations:1};export{r as default,e as id,n as reservations,t as steps};

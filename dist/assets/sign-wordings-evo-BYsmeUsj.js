@@ -1,0 +1,1 @@
+var e={"ST-E-030":`When a rabbit eats grass, that grass is gone from the field.`,"ST-E-035":`Not all grass plants are alike. Some are small and some are big.`,"ST-E-039":`With less water, the grass changes first. Then the new mix of grass changes the rabbits.`,"ST-E-043":`A hawk catches brown rabbits and white rabbits just as easily.`};export{e as t};

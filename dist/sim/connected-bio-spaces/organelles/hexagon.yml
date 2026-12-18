@@ -1,0 +1,148 @@
+---
+name: hexagon
+image: assets/cell-zoom/hexagon.svg
+spawn:
+  'on':
+    selector: "#intercellular-paths path"
+    which: random
+    at: 0.05
+  every: world.hormone_spawn_period
+  # never: true
+dieWhenExitingWorld: false
+properties:
+  size: 1
+  rand: [0, 100]
+rules:
+  initialization:
+  - if:
+      fact: rand
+      greaterThan: 85
+    then:
+      switch_state: heading_to_receptor_1
+    else:
+      if:
+        fact: rand
+        greaterThan: 70
+      then:
+        switch_state: heading_to_receptor_2
+      else:
+        switch_state: flowing
+  flowing:
+  - follow:
+      selector: "#intercellular-paths path"
+      which:
+        any_of_nearest: 3
+      at: nearest
+      direction: forward
+      finally:
+        die: true
+  heading_to_receptor_1:
+  - follow:
+      selector: "#intercellular-path-to-receptor path"
+      which: 0
+      direction: forward
+      finally:
+        switch_state: check_if_bound_1
+  heading_to_receptor_2:
+  - follow:
+      selector: "#intercellular-path-to-second-receptor path"
+      which: 0
+      direction: forward
+      finally:
+        switch_state: check_if_bound_2
+  check_if_bound_1:
+  - if:
+      fact: world.hormone_1_bound
+    then:
+      switch_state: heading_away_from_receptor_1
+    else:
+      switch_state: waiting_on_receptor_1
+  check_if_bound_2:
+  - if:
+      fact: world.hormone_2_bound
+    then:
+      switch_state: heading_away_from_receptor_2
+    else:
+      switch_state: waiting_on_receptor_2
+  waiting_on_receptor_1:
+  - set:
+      world.hormone_1_bound: true
+  - notify: "bound"
+  - wait:
+      for: 300
+      finally:
+        switch_state: unbind_1
+  waiting_on_receptor_2:
+  - set:
+      world.hormone_2_bound: true
+  - notify: "bound"
+  - wait:
+      for: 300
+      finally:
+        switch_state: unbind_2
+  unbind_1:
+  - set:
+      world.hormone_1_bound: false
+  - notify: "unbound"
+  - switch_state: heading_away_from_receptor_1
+  unbind_2:
+  - set:
+      world.hormone_2_bound: false
+  - notify: "unbound"
+  - switch_state: heading_away_from_receptor_2
+  heading_away_from_receptor_1:
+  - follow:
+      selector: "#intercellular-path-away-from-receptor path"
+      which: nearest
+      direction: forward
+      finally:
+        die: true
+  heading_away_from_receptor_2:
+  - follow:
+      selector: "#intercellular-path-away-from-second-receptor path"
+      which: nearest
+      direction: forward
+      finally:
+        die: true
+  # *** click functions ***
+  find_path_from_anywhere:
+  - if:
+      fact: rand
+      greaterThan: 80
+    then:
+      switch_state: find_receptor_path
+    else:
+      switch_state: find_flowing_path
+  find_flowing_path:
+  - move_to:
+      selector: "#intercellular-paths path"
+      which:
+        any_of_nearest: 2
+      at: nearest
+      direction: random
+      finally:
+        switch_state: flowing
+  find_receptor_path:
+  - move_to:
+      selector: "#intercellular-path-to-receptor path"
+      which: 0
+      at: nearest
+      direction: forward
+      finally:
+        switch_state: heading_to_receptor_from_nearest
+  heading_to_receptor_from_nearest:
+  - follow:
+      selector: "#intercellular-path-to-receptor path"
+      which: nearest
+      at: nearest
+      direction: forward
+      finally:
+        switch_state: check_if_bound_1
+  diffuse:
+  - diffuse:
+      for: 300
+      bounding_paths:
+        - "#intercell_zoom_bounds path"
+      finally:
+        die: true
+  # *** end click functions ***

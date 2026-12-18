@@ -1,0 +1,1 @@
+var e=`flood-storyboard-drawer-only`,t=[{label:`story-reviewed`,code:`wait:drawer-only`}],n=0,r={id:e,steps:t,reservations:0};export{r as default,e as id,n as reservations,t as steps};

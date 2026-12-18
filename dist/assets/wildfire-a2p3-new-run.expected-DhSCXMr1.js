@@ -1,0 +1,1 @@
+var e=`wildfire-a2p3-new-run`,t=[{label:`run-ended`,code:`pick:glance-graph-tab`},{label:`new-run-started`,code:`cancel:new-run`}],n=0,r={id:e,steps:t,reservations:0};export{r as default,e as id,n as reservations,t as steps};

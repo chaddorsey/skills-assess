@@ -1,0 +1,1 @@
+var e=`wind-slope-new-test`,t=[{label:`second-run-ended`,code:`pick:identify-extra-difference`},{label:`new-test-started`,code:`cancel:new-run`}],n=0,r={id:e,steps:t,reservations:0};export{r as default,e as id,n as reservations,t as steps};

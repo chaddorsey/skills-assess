@@ -1,0 +1,1 @@
+var e=`flood-storyboard-synthesize`,t=[{label:`story-reviewed`,code:`pick:invite-frame-comparison`},{label:`before-the-move`,code:`pick:invite-frame-comparison`}],n=1,r={id:e,steps:t,reservations:1};export{r as default,e as id,n as reservations,t as steps};

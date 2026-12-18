@@ -1,0 +1,1 @@
+var e=`wildfire-a2p3-base`,t=[{label:`run-ended`,code:`pick:glance-graph-tab`},{label:`before-the-glance`,code:`pick:glance-graph-tab`}],n=1,r={id:e,steps:t,reservations:1};export{r as default,e as id,n as reservations,t as steps};

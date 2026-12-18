@@ -1,0 +1,1 @@
+var e=`flood-storyboard-claim-revised`,t=[{label:`story-reviewed`,code:`pick:invite-frame-comparison`},{label:`claim-rewritten`,code:`cancel:claim-revised`}],n=0,r={id:e,steps:t,reservations:0};export{r as default,e as id,n as reservations,t as steps};

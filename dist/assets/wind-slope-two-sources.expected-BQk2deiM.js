@@ -1,0 +1,1 @@
+var e=`wind-slope-two-sources`,t=[{label:`second-run-ended`,code:`route:partner`},{label:`before-the-move`,code:`partner:reply`}],n=`pick:identify-extra-difference`,r=1,i={id:e,steps:t,localAtFirstStep:n,reservations:1};export{i as default,e as id,n as localAtFirstStep,r as reservations,t as steps};

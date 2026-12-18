@@ -1,0 +1,1 @@
+var e=`flood-storyboard-cite`,t=[{label:`story-reviewed`,code:`pick:indicate-evidence-shelf`},{label:`before-the-move`,code:`pick:indicate-evidence-shelf`}],n=1,r={id:e,steps:t,reservations:1};export{r as default,e as id,n as reservations,t as steps};

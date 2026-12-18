@@ -1,0 +1,21 @@
+(function() {
+  var Environment, Rule, env;
+
+  Environment = require('models/environment');
+
+  Rule = require('models/rule');
+
+  env = new Environment({
+    columns: 45,
+    rows: 45,
+    imgPath: "images/environments/grass-field.png",
+    barriers: [],
+    wrapEastWest: false,
+    wrapNorthSouth: false
+  });
+
+  require.register("environments/grass-field", function(exports, require, module) {
+    return module.exports = env;
+  });
+
+}).call(this);
