@@ -204,6 +204,26 @@ describe("Wildfire a2p3, live", () => {
     expect(delivery[0]!.payload).toMatchObject({ presenter: "sibling", target: "owl-card", render: "unknown", nativeSeq: w.asks[0]!.seq });
   });
 
+  it("the pointer crossing the simulation after the run (as it does in real use) loses neither the gesture's moment nor the question's", async () => {
+    const w = world();
+    await w.run();
+    w.ev("SimulationMouseEnter");
+    w.ev("SimulationMouseLeave");
+    await flush();
+    expect(w.codes()).toContain("pick:glance-graph-tab");
+    expect(w.codes().some((c) => c.startsWith("withdrawn"))).toBe(false);
+    w.ev("SimulationMouseEnter");
+    w.ev("ChartTabShown");
+    w.ev("GraphDataRangeToggled", { showAll: true });
+    w.ev("SimulationMouseLeave");
+    await w.advance(25_000);
+    expect(w.asks.map((a) => a.text)).toEqual([FIRST.text]);
+    // A real new step (opening Setup) does move on.
+    w.ev("TerrainPanelButtonClicked");
+    await flush();
+    expect(w.codes().at(-1)).toBe("wait:no-opportunity");
+  });
+
   it("the question is withheld when the run does not contrast what the student is studying, and without the graph having been looked at", async () => {
     const w = world();
     await w.run(SAME);

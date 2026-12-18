@@ -118,6 +118,11 @@ export interface Investigation {
   readonly unknown: readonly string[];
 }
 
+// Student events that are not a new step of the investigation: the pointer crossing the simulation's frame, and
+// looking at (or away from) the graph. They leave the boundary where it was. Found in the first hosted review
+// (2026-12-18): the pointer entering the simulation a moment after a run ended turned the boundary to "none", so the
+// gesture just decided on was withdrawn and no question was ever asked. (Was: only ChartTabShown and ChartTabHidden.)
+export const PASSIVE_EVENTS: readonly string[] = ["ChartTabShown", "ChartTabHidden", "GraphDataRangeToggled", "SimulationMouseEnter", "SimulationMouseLeave"];
 const isRunEvent = (e: EvidenceEntry, name: string): boolean => e.kind === "student-event" && e.name === name;
 
 export function readInvestigation(
@@ -163,7 +168,7 @@ export function readInvestigation(
   // The boundary: the student's last own entry on this page.
   let boundary: Investigation["boundary"] = { kind: "none", seq: 0 };
   for (const e of here) {
-    if (e.kind === "student-event" && e.actor === "student") boundary = isRunEvent(e, "SimulationEnded") ? { kind: "run-end", seq: e.seq } : isRunEvent(e, "ChartTabShown") || isRunEvent(e, "ChartTabHidden") ? boundary : { kind: "none", seq: e.seq };
+    if (e.kind === "student-event" && e.actor === "student") boundary = isRunEvent(e, "SimulationEnded") ? { kind: "run-end", seq: e.seq } : PASSIVE_EVENTS.includes(e.name) ? boundary : { kind: "none", seq: e.seq };
     else if (e.kind === "thinking" && e.claim !== undefined) boundary = e.form === "claim" ? { kind: "claim-commit", seq: e.seq } : { kind: "none", seq: e.seq };
     else if (e.kind === "storyboard") boundary = { kind: "story-review", seq: e.seq };
     else if (e.kind === "attachment" || e.kind === "claim-attached" || e.kind === "claim-detached") boundary = { kind: "claim-commit", seq: e.seq };
