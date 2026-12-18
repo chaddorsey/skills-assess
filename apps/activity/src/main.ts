@@ -19,6 +19,7 @@ import { SIM_KEYS, simByKey } from "./sims/index";
 import { mountHazbot } from "./features/hazbot";
 import { mountActions, surfaceTables, type PageFamily } from "./features/actions";
 import { parseFamily } from "./features/family-port";
+import { resolveGuidance } from "./guidance/mode";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountWildfireClaimTest, mountWildfireClaims, type WildfireClaims } from "./features/wildfire-claims";
@@ -503,6 +504,16 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     const familyPlace = introOn(search) && introPlace !== undefined && scopeList !== undefined && introScopePages(scopeList).includes(page.id) && offeredHere ? introPlace : null;
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam, (request) => actions.dispatcher.dispatch(request), familyPlace)));
   }
+  // Plan 033, unit G2 (docs/completion/033-G2.md): guidance, only when the URL carries a known `guidance=` mode other
+  // than off (guidance/mode.ts); loaded on demand, so without the switch none of it exists and the page is unchanged.
+  // In this build it only observes: a passive journal beside the record, nothing shown, dispatched or timed.
+  // Debug: __hazbot.guidance, __hazbot.guidanceRefused.
+  const guidance = resolveGuidance(search);
+  if (guidance.problem !== null) debug.guidanceRefused = guidance.problem;
+  const guidanceMounted = guidance.mounted
+    ? import("./features/guidance").then((m) => m.mountGuidance({ record: actions.record, sim: key, page: page.id, resolved: guidance, debug }))
+    : null;
+  void guidanceMounted?.catch((e: unknown) => console.warn("guidance could not be mounted:", e));
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
   if (new URLSearchParams(search).get("inspect") === "1") {
