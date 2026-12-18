@@ -2,7 +2,7 @@
 
 Give a chooser the whole investigation and a menu of every move possible now, let a stand-in pick, stage its choice, and report how its choices differ from our rules'.
 
-**Repo and branch:** worktree `/Users/chaddorsey/.hazbot-worktrees/033-foreverlearning`, branch `feat/033-foreverlearning`, from commit `daa2759f`. Venue: local only. Baselines on `daa2759f`: `apps/activity` 6596 tests passed, `packages/reporting` 192, `packages/contracts` 55; `node --test scripts/guidance-catalog.test.mjs scripts/wildfire-editions.test.mjs` 27 pass; typechecks exit 0.
+**Repo and branch:** worktree `/Users/chaddorsey/.hazbot-worktrees/033-foreverlearning`, branch `feat/033-foreverlearning`, from commit `daa2759f`. Venue: local only. Baselines on `daa2759f`: `apps/activity` 6596 tests passed, `packages/reporting` 192, `packages/contracts` 55; typechecks exit 0.
 
 **Read before starting:** `docs/plans/2026-12-18-033-goal-S1-R1.md` in that worktree. It governs; this statement does not. Where they differ, the document wins.
 
