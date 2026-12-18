@@ -55,7 +55,9 @@ export function resolveGuidance(search: string, catalogDigest = ""): ResolvedGui
     case "local":
       return { session: session("local", "local", "none", "reviewed-experiment", EXPERIMENT_ALLOWANCE_PER_VISIT), mounted: true, problem: null };
     case "pilot":
-      return { session: session("local", "local", "none", "g5-wait", PILOT_ALLOWANCE_PER_VISIT), mounted: true, problem: "the pilot's arm is assigned by the server, which is not built: this session waits" };
+      // Unit G5: the arm and the permission to deliver come from the server (features/guidance.ts asks it); here, from
+      // the URL alone, the session waits and delivers nothing.
+      return { session: session("local", "local", "none", "g5-wait", PILOT_ALLOWANCE_PER_VISIT), mounted: true, problem: null };
     case "partner":
     case "collaborative": {
       const owner = value === "partner" ? "partner" : "local";
@@ -67,4 +69,26 @@ export function resolveGuidance(search: string, catalogDigest = ""): ResolvedGui
     default:
       return { session: ORIGINAL, mounted: false, problem: `guidance=${value} is not a known mode: nothing is mounted and delivery is disabled` };
   }
+}
+
+// ---- Plan 033, unit G5 (docs/completion/033-G5.md): the pilot's scope ----------------------------------------------
+//
+// `guidance=pilot` is the one mode that may deliver, and only when the SERVER says so (features/guidance.ts). In its
+// scope competing automatic guidance is off in BOTH arms: the engine's built-in policy does not act
+// (features/engine.ts reads `pilotScope`), and the page must carry no other switch that helps of its own accord.
+// The check is an allowlist, not a list of known helpers: any page parameter this list does not name refuses delivery
+// (the session then observes and decides, and shows nothing), so a helper added later cannot slip in beside the pilot.
+// The pilot delivers on ONE reviewed page (Plan 033 G5: "Start with one supported Wildfire page").
+export const PILOT_SIM = "wildfire-model";
+export const PILOT_PAGE = "a2p3";
+export const pilotScope = (search: string): boolean => new URLSearchParams(search).get(GUIDANCE_PARAM) === "pilot";
+export const PILOT_ALLOWED_PARAMS = ["sim", "page", "engine", "guidance", "guidance-goal", "guidance-replay", "guidance-transport", "inspect", "defaults", "owl", "pictures"] as const;
+// Why a pilot page may not deliver, or null. `merged` is the page's parameters AFTER the defaults profile was applied
+// (defaults.ts pageSearch()): the profile's switches count, so a reviewer's pilot address carries `defaults=off`.
+export function pilotExclusivityProblem(merged: string): string | null {
+  const params = new URLSearchParams(merged);
+  if (params.get("engine") !== "causal") return "the pilot needs engine=causal (the ladder the glance goes through)";
+  const others = [...new Set([...params.keys()])].filter((k) => !(PILOT_ALLOWED_PARAMS as readonly string[]).includes(k)).sort();
+  if (others.length > 0) return `other switches are on beside the pilot (${others.join(", ")}): use defaults=off and only the pilot's parameters`;
+  return null;
 }

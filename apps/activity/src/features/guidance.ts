@@ -16,10 +16,13 @@ import { INTERACTION_SCHEMA, type EvidenceEntry, type JournalHeader, type Journa
 import { GUIDANCE_CATALOG_DIGEST } from "../guidance/catalog";
 import { readingFor } from "../guidance/adapters/index";
 import { alias } from "../guidance/alias";
-import { createCoordinator } from "../guidance/coordinator";
+import { createCoordinator, type StepInput } from "../guidance/coordinator";
+import { createDeliverer, type Deliverer, type DeliveryPorts } from "../guidance/delivery";
 import { UI_AT_REST, type StatedGoal } from "../guidance/read";
 import { createMemorySink } from "../guidance/journal";
 import type { ResolvedGuidance } from "../guidance/mode";
+import { createGuidanceClient, createJournalUploader, readReviewCode, writeReviewCode, type FetchLike, type GuidanceClient, type StorageLike } from "../guidance/client";
+import { PILOT_PAGE, PILOT_SIM, pilotExclusivityProblem, type ResolvedGuidance as Resolved } from "../guidance/mode";
 import { asCode, createObserver, type ObservedRecord, type Observer } from "../guidance/observe";
 
 export interface GuidanceHandle {
@@ -55,14 +58,29 @@ export function statedGoalOf(search: string): StatedGoal | null {
 
 // Whether the student is composing now: a text field has the focus. Read when asked; no listener is added.
 const composing = (): boolean => {
-  const a = typeof document === "undefined" ? null : document.activeElement;
+  if (typeof document === "undefined" || typeof HTMLElement === "undefined") return false;
+  const a = document.activeElement;
   return a instanceof HTMLElement && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && (a as HTMLInputElement).type === "text") || a.isContentEditable);
 };
 
 export function mountGuidance(
-  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string },
+  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart },
 ): GuidanceHandle {
-  const inner = createMemorySink(guidanceHeader(o.record.entries(), o.record.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev"));
+  const header = guidanceHeader(o.record.entries(), o.record.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev");
+  // Unit G5: a reloaded page continues the journal the server holds for this visit, so what was already decided and
+  // shown (and the visit's allowance) survives the reload. Rows the sink refuses mean the journal cannot be continued:
+  // the session then starts an empty one, is marked unhealthy, and delivers nothing.
+  let inner = createMemorySink(header);
+  let restoredOk = true;
+  if (o.server?.restored && o.server.restored.length > 0) {
+    try {
+      inner = createMemorySink(header, o.server.restored);
+    } catch {
+      restoredOk = false;
+    }
+  }
+  const uploader = o.server?.client && restoredOk ? createJournalUploader(o.server.client, () => inner.rows(), inner.rows().length) : null;
+  const healthy = (): boolean => restoredOk && (uploader ? uploader.healthy() : true) && (o.healthy ? o.healthy() : true);
   // The panel is told when a row is written (no timer polls the journal).
   const listeners = new Set<() => void>();
   const sink: JournalSink = {
@@ -72,11 +90,16 @@ export function mountGuidance(
     append(draft) {
       const before = inner.rows().length;
       const row = inner.append(draft);
-      if (inner.rows().length !== before) for (const l of [...listeners]) l();
+      if (inner.rows().length !== before) {
+        uploader?.push();
+        for (const l of [...listeners]) l();
+      }
       return row;
     },
   };
-  const observer = createObserver(o.record, sink);
+  // Unit G5: a native support a guidance decision started is that opportunity's own episode (observe.ts `owned`).
+  let deliverer: Deliverer | null = null;
+  const observer = createObserver(o.record, sink, { owned: (support) => deliverer?.owned(support.decisionKey) ?? null });
   // Live coordination on the two simulations that have bindings: at each native entry the coordinator reads the
   // record and decides, exactly as the replay does. No session can deliver, so the most it does is reserve ("planned
   // only") and write the journal. Nothing is dispatched and no timer is set.
@@ -86,13 +109,29 @@ export function mountGuidance(
   const coordinator = reading ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: reading.capabilities }) : null;
   const t0 = o.record.entries()[0]?.at ?? 0;
   let queued = false;
+  // The reading as it is now. `at`: the page's clock when a timer asks (unit G5); otherwise the last entry's time.
+  const stepNow = (at?: number): StepInput => {
+    const prefix = o.record.entries();
+    const end = prefix.at(-1);
+    return { prefix, ui: { ...UI_AT_REST, revision: `seq-${end?.seq ?? 0}`, editing: composing(), foreground: typeof document === "undefined" || document.visibilityState !== "hidden" }, goal, elapsedMs: Math.max(0, (at ?? end?.at ?? t0) - t0) };
+  };
+  // Unit G5 (guidance/delivery.ts): only a session the SERVER allowed to deliver, on a page that gave the ladder's
+  // bounded start, has a deliverer. Every other session is exactly as before: it plans and shows nothing.
+  const ports = o.delivery;
+  if (coordinator && ports && inner.header.session.delivery) {
+    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy });
+  }
   const consider = (): void => {
     queued = false;
     if (!coordinator) return;
     try {
-      const prefix = o.record.entries();
-      const end = prefix.at(-1);
-      const step = { prefix, ui: { ...UI_AT_REST, revision: `seq-${end?.seq ?? 0}`, editing: composing(), foreground: typeof document === "undefined" || document.visibilityState !== "hidden" }, goal, elapsedMs: Math.max(0, (end?.at ?? t0) - t0) };
+      const step = stepNow();
+      if (deliverer) {
+        // A delivering session rechecks when its settle time is up (delivery.ts), not at every entry: a recheck here
+        // would reserve at once. A pick arms that timer; anything else changes nothing.
+        deliverer.decided(coordinator.decide(step));
+        return;
+      }
       // A decision still pending from an earlier entry is rechecked first: the learner may have moved on.
       if (coordinator.pending() !== null) coordinator.recheck(step);
       const r = coordinator.decide(step);
@@ -109,12 +148,12 @@ export function mountGuidance(
   o.debug.guidance = {
     session: () => JSON.parse(JSON.stringify(sink.header)) as JournalHeader,
     journal: () => JSON.parse(JSON.stringify(sink.rows())) as JournalRow[],
-    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null }),
+    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null }),
   };
   let panel: { dispose(): void } | null = null;
   if (new URLSearchParams(search).get("inspect") === "1") {
     void import("./guidance-panel").then((m) => {
-      panel = m.mountGuidancePanel({ sink, search, onChange: (l) => void listeners.add(l), problem: o.resolved.problem });
+      panel = m.mountGuidancePanel({ sink, search, onChange: (l) => void listeners.add(l), problem: o.resolved.problem, server: o.server?.status ?? null, setReviewCode: o.server?.setReviewCode ?? null });
     });
   }
   return {
@@ -122,9 +161,91 @@ export function mountGuidance(
     observer,
     dispose() {
       unsubscribe();
+      // The off switch: the settle timer is cancelled and only an episode guidance itself started is ended.
+      deliverer?.dispose();
       observer.dispose();
       panel?.dispose();
       delete o.debug.guidance;
     },
   };
+}
+
+// ---- Plan 033, unit G5: what the server allows, asked once at load --------------------------------------------------
+
+export interface ServerStatus {
+  // Whether the guidance endpoints answered.
+  readonly reached: boolean;
+  readonly reviewCode: "set" | "missing";
+  readonly serverDelivery: boolean;
+  readonly arm: "wait" | "glance" | null;
+  // Why this session does not deliver, as a code, or null when it does.
+  readonly why: string | null;
+  readonly journal: "kept" | "unavailable" | "not-kept";
+  readonly live: boolean;
+}
+export interface ServerPart {
+  readonly client: GuidanceClient | null;
+  readonly restored: readonly JournalRow[] | null;
+  readonly status: ServerStatus;
+  // Keeps (or, with null, forgets) the reviewer code for this tab; it takes effect at the next page load.
+  readonly setReviewCode: (code: string | null) => boolean;
+}
+
+/**
+ * Asks the page's own server what this session may do, before guidance is mounted. Only `guidance=pilot` can come
+ * back able to deliver, and only when ALL of these hold: the server's config says delivery is on; a reviewer code is
+ * kept in this tab; the server holds (or can start) this visit's journal; the page is the pilot's page with the
+ * engine's ladder and no other automatic helper (mode.ts pilotExclusivityProblem); and the server assigned the arm
+ * `glance`. Anything else, including any failure to reach the server, leaves `delivery` false. Never throws.
+ */
+export async function prepareGuidance(o: {
+  readonly resolved: Resolved;
+  readonly entries: readonly EvidenceEntry[];
+  readonly sessionId: string;
+  readonly sim: string;
+  readonly page: string;
+  // The page's parameters after the defaults profile (defaults.ts pageSearch()).
+  readonly merged: string;
+  readonly hasBoundedStart: boolean;
+  readonly fetchFn: FetchLike | null;
+  readonly storage: StorageLike | null;
+  readonly build?: string;
+}): Promise<{ readonly resolved: Resolved; readonly server: ServerPart }> {
+  const setReviewCode = (code: string | null): boolean => writeReviewCode(o.storage, code);
+  const none = (why: string): { resolved: Resolved; server: ServerPart } => ({
+    resolved: o.resolved,
+    server: { client: null, restored: null, setReviewCode, status: { reached: false, reviewCode: readReviewCode(o.storage) === null ? "missing" : "set", serverDelivery: false, arm: null, why, journal: "not-kept", live: false } },
+  });
+  try {
+    if (o.fetchFn === null) return none("no-server");
+    const code = readReviewCode(o.storage);
+    const client = createGuidanceClient(o.fetchFn, code);
+    const config = await client.config();
+    if (config === null) return none("server-unreachable");
+    const header = guidanceHeader(o.entries, o.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev");
+    const restored = code === null ? null : await client.restore(header.generation, header.visit);
+    const journal: ServerStatus["journal"] = code === null ? "not-kept" : restored === null ? "unavailable" : "kept";
+    const pilot = o.resolved.session.condition === "g5-wait";
+    let why: string | null = null;
+    let arm: "wait" | "glance" | null = null;
+    if (!pilot) why = "mode-does-not-deliver";
+    else if (!config.delivery) why = "server-delivery-off";
+    else if (code === null) why = "no-reviewer-code";
+    else if (journal !== "kept") why = "journal-unavailable";
+    else if (o.sim !== PILOT_SIM || o.page !== PILOT_PAGE) why = "outside-the-pilot-page";
+    else if (!o.hasBoundedStart) why = "no-engine";
+    else if (pilotExclusivityProblem(o.merged) !== null) why = "other-switches-on";
+    if (pilot && why === null) {
+      arm = await client.assignment(alias("lrn", o.sessionId));
+      if (arm === null) why = "no-assignment";
+      else if (arm === "wait") why = "arm-wait";
+    }
+    const session = pilot ? { ...o.resolved.session, condition: arm === "glance" ? ("g5-glance" as const) : ("g5-wait" as const), delivery: why === null } : o.resolved.session;
+    return {
+      resolved: { ...o.resolved, session },
+      server: { client: journal === "kept" ? client : null, restored, setReviewCode, status: { reached: true, reviewCode: code === null ? "missing" : "set", serverDelivery: config.delivery, arm, why, journal, live: config.live.learn } },
+    };
+  } catch {
+    return none("server-unreachable");
+  }
 }

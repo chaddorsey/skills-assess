@@ -6,6 +6,8 @@
 // A strictly enumerated namespace; anything else under it is 404:
 //   GET  /api/guidance/config      what this server allows. Nothing secret: no key, no code, no upstream address.
 //   POST /api/guidance/journal     append rows of one interaction journal (interaction.v1, codes only)
+//   GET  /api/guidance/journal?generation=&visit=   that journal's rows, in order (unit G5: a reloaded page restores
+//                                  its own journal, so the visit's allowance survives a reload)
 //   POST /api/guidance/assignment  the pilot arm of a learner, assigned once and the same ever after
 // (unit L1 adds POST /api/guidance/turns, in ./turns.ts.)
 //
@@ -208,6 +210,14 @@ export function createEdgeGuidanceApi(o: GuidanceOptions = {}) {
       if (name === "config") {
         if (req.method !== "GET") throw new HttpError(405, "config is read with GET");
         return await config(env);
+      }
+      if (name === "journal" && req.method === "GET") {
+        requireReviewer(req, env);
+        const q = new URL(req.url).searchParams;
+        const [generation, visit] = [q.get("generation"), q.get("visit")];
+        if (!isAlias(generation) || !isAlias(visit)) throw new HttpError(400, "generation and visit are needed, as aliases");
+        const stored = await env.DB.prepare("SELECT line FROM guidance_journal WHERE generation = ? AND visit = ? ORDER BY j").bind(generation, visit).all<{ line: string }>();
+        return send(200, { ok: true, rows: stored.results.map((r) => JSON.parse(r.line) as JournalRow) });
       }
       if (name === "journal" || name === "assignment") {
         if (req.method !== "POST") throw new HttpError(405, `${name} takes POST`);

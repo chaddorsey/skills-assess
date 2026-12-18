@@ -218,6 +218,15 @@ export interface Engine {
   // rung-0 support; `elicit` is refused (the ladder realises neither). The
   // caller records a refusal (`intent-refused`). Never throws.
   startIntent(intent: Intent, o: { source: Source; ask?: LadderWords; tell?: LadderWords }): StartResult;
+  // Plan 033, unit G5 (docs/completion/033-G5.md): a start with a hard CEILING, for the guidance coordinator's one
+  // reviewed gesture. It is `startIntent` (the same ladder, the same page budget and quiet interval, the same busy
+  // check) except that the episode can never climb above `ceiling`, it carries no words (so rungs 6 and 7 do not
+  // exist for it), fading never moves its start, and its supports carry `decisionKey`. Not part of the external API
+  // (engine/external): only the page's guidance feature is handed it. `holdBack` and `elicit` are refused. Never throws.
+  startBounded(intent: Intent, o: { source: Source; ceiling: LadderRung; decisionKey: string }): StartResult;
+  // Ends the open episode if, and only if, `startBounded` started it with this `decisionKey` (the guidance off
+  // switch). False when no such episode is open; another owner's episode is never touched.
+  cancelBounded(decisionKey: string, reason: string): boolean;
   // Plan 009, unit M1: pose an approved statement chosen by someone other than
   // the policy (an external proposer names its id; never its words). Bound by
   // the SAME checks as the statement row (`decideStatementFor` in
@@ -268,6 +277,8 @@ export function createEngine(opts: EngineOptions): Engine {
   const maxInterventions = opts.ladder?.budget?.maxInterventionsPerPageVisit ?? ENGINE_BUDGET.maxInterventionsPerPageVisit;
   const quietMs = opts.ladder?.budget?.minQuietIntervalMs ?? ENGINE_BUDGET.minQuietIntervalMs;
 
+  // Plan 033, unit G5: the episode `startBounded` started last, so `cancelBounded` ends only its own.
+  let bounded: { readonly episode: number; readonly decisionKey: string } | null = null;
   const ladder: Ladder = createLadder({
     dispatch: opts.dispatch,
     append: (d) => record.append(d),
@@ -682,6 +693,28 @@ export function createEngine(opts: EngineOptions): Engine {
       } catch (e) {
         return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
       }
+    },
+    startBounded(intent, o) {
+      try {
+        if (disposed) return { ok: false, reason: "invalid-request", detail: "the engine is disposed" };
+        if (busy()) return BUSY;
+        if (intent.name === "holdBack" || intent.name === "elicit") return { ok: false, reason: "invalid-request", detail: `${intent.name} is not a bounded start` };
+        if (intent.rung > o.ceiling) return { ok: false, reason: "invalid-request", detail: `rung ${intent.rung} is above the ceiling ${o.ceiling}` };
+        if (questionsAsked > 0 && interventions() >= maxInterventions) {
+          return { ok: false, reason: "budget", detail: `${interventions()} interventions already on this page visit` };
+        }
+        const started = ladder.start(intent, { fade: false, source: o.source, ceiling: o.ceiling, decisionKey: o.decisionKey });
+        if (started.ok) bounded = { episode: started.episode, decisionKey: o.decisionKey };
+        return started;
+      } catch (e) {
+        return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
+      }
+    },
+    cancelBounded(decisionKey, reason) {
+      const open = ladder.state().open;
+      if (bounded === null || open === null || bounded.decisionKey !== decisionKey || open.id !== bounded.episode) return false;
+      bounded = null;
+      return ladder.cancel(reason);
     },
     nextPage() {
       return opts.dispatch({ source: "rules", action: { type: "nextPage" } });

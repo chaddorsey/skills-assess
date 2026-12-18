@@ -119,7 +119,10 @@ export function foldHistory(journal: readonly JournalRow[], evidence: readonly E
       }
       case "reservation":
         if (p.held && !o.reserved) accepted++;
-        o.reserved = o.reserved || p.held;
+        // Unit G5: a reservation the native host refused is RELEASED (`held: false` after a held one): the visit's
+        // allowance is given back. The opportunity stays decided, so nothing is retried for it.
+        if (!p.held && o.reserved) accepted--;
+        o.reserved = p.held;
         break;
       case "delivery":
         o.deliveries.push({ episodeId: r.episodeId!, j: r.j, atSeq: r.atSeq, realization: p.realization, render: p.render, closure: null });

@@ -526,7 +526,50 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const guidance = resolveGuidance(search);
   if (guidance.problem !== null) debug.guidanceRefused = guidance.problem;
   const guidanceMounted = guidance.mounted
-    ? import("./features/guidance").then((m) => m.mountGuidance({ record: actions.record, sim: key, page: page.id, resolved: guidance, debug, search }))
+    ? import("./features/guidance").then(async (m) => {
+        // Unit G5 (docs/completion/033-G5.md): the page's own server is asked once what this session may do. Only
+        // `guidance=pilot`, with the server's permission, a reviewer code and the arm `glance`, can deliver; then the
+        // one reviewed gesture goes through the engine's ladder under a hard ceiling (engine `startBounded`).
+        const prepared = await m.prepareGuidance({
+          resolved: guidance,
+          entries: actions.record.entries(),
+          sessionId: actions.record.sessionId,
+          sim: key,
+          page: page.id,
+          merged: search,
+          hasBoundedStart: engine !== null,
+          fetchFn: typeof fetch === "function" ? (input, init) => fetch(input, init) : null,
+          storage: (() => {
+            try {
+              return window.sessionStorage;
+            } catch {
+              return null;
+            }
+          })(),
+        });
+        return m.mountGuidance({
+          record: actions.record,
+          sim: key,
+          page: page.id,
+          resolved: prepared.resolved,
+          debug,
+          search,
+          server: prepared.server,
+          ...(engine !== null
+            ? {
+                delivery: {
+                  startBounded: (intent, o) => engine.startBounded(intent, o),
+                  cancelBounded: (k, r) => engine.cancelBounded(k, r),
+                  schedule: (fn, ms) => {
+                    const t = window.setTimeout(fn, ms);
+                    return () => window.clearTimeout(t);
+                  },
+                  now: () => Date.now(),
+                },
+              }
+            : {}),
+        });
+      })
     : null;
   void guidanceMounted?.catch((e: unknown) => console.warn("guidance could not be mounted:", e));
   if (owl) owlLoaded(import("./features/owl").then((m) => m.mountOwl(ctx, hazbot, actions.record, page.id, (request) => actions.dispatcher.dispatch(request))));

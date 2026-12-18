@@ -76,7 +76,22 @@ export function panelRows(rows: readonly JournalRow[]): PanelRow[] {
 
 type FixtureLoader = () => Promise<unknown>;
 
-export function mountGuidancePanel(o: { readonly sink: JournalSink; readonly search: string; readonly onChange: (listener: () => void) => void; readonly problem: string | null }): { dispose(): void } {
+// Unit G5: what the server said at load (features/guidance.ts ServerStatus), for the panel's one line about it.
+export interface PanelServer {
+  readonly reached: boolean;
+  readonly reviewCode: "set" | "missing";
+  readonly serverDelivery: boolean;
+  readonly arm: "wait" | "glance" | null;
+  readonly why: string | null;
+  readonly journal: "kept" | "unavailable" | "not-kept";
+  readonly live: boolean;
+}
+export const serverLine = (v: PanelServer): string =>
+  v.reached
+    ? `server: delivery ${v.serverDelivery ? "allowed" : "off"} · reviewer code ${v.reviewCode} · arm ${v.arm ?? "none"} · journal ${v.journal} · this session ${v.why === null ? "DELIVERS" : `does not deliver (${v.why})`}`
+    : `server: not reached (${v.why ?? "unknown"}) · reviewer code ${v.reviewCode} · this session does not deliver`;
+
+export function mountGuidancePanel(o: { readonly sink: JournalSink; readonly search: string; readonly onChange: (listener: () => void) => void; readonly problem: string | null; readonly server?: PanelServer | null; readonly setReviewCode?: ((code: string | null) => boolean) | null }): { dispose(): void } {
   if (!document.getElementById(STYLE_ID)) {
     const style = document.createElement("style");
     style.id = STYLE_ID;
@@ -103,6 +118,30 @@ export function mountGuidancePanel(o: { readonly sink: JournalSink; readonly sea
   replayBar.append(el("span", "label", "Replay a synthetic investigation: "), select);
   panel.append(summary, mode);
   if (o.problem !== null) panel.append(el("p", "note", `unavailable: ${o.problem}`));
+  if (o.server) panel.append(el("p", "server", serverLine(o.server)));
+  // The reviewer code: typed once, kept for this tab only, used from the next page load. Never shown back.
+  if (o.setReviewCode) {
+    const keep = o.setReviewCode;
+    const bar = el("form", "code-bar");
+    const field = el("input", "code-field");
+    field.type = "password";
+    field.autocomplete = "off";
+    field.placeholder = "reviewer code";
+    field.setAttribute("aria-label", "Reviewer code");
+    const save = el("button", "code-save", "Keep for this tab and reload");
+    save.type = "submit";
+    const forget = el("button", "code-forget", "Forget");
+    forget.type = "button";
+    bar.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (field.value.trim().length >= 8 && keep(field.value)) window.location.reload();
+    });
+    forget.addEventListener("click", () => {
+      if (keep(null)) window.location.reload();
+    });
+    bar.append(field, save, forget);
+    panel.append(bar);
+  }
   panel.append(table, replayBar, out);
   document.body.append(panel);
 

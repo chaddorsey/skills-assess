@@ -165,7 +165,19 @@ describe("POST /api/guidance/journal", () => {
     expect((await call("POST", "/api/guidance/journal", { rows: [rows[0], { ...rows[1]!, generation: "gen-other" }] })).status).toBe(400);
     expect((await call("POST", "/api/guidance/journal", { rows: [{ ...rows[0]!, schema: "interaction.v0" }] })).status).toBe(400);
     expect((await call("POST", "/api/guidance/journal", { rows, pad: "x".repeat(300 * 1024) })).status).toBe(413);
-    expect((await call("GET", "/api/guidance/journal")).status).toBe(405);
+    expect((await call("PUT", "/api/guidance/journal", { rows })).status).toBe(405);
+  });
+
+  it("GET gives one journal's rows back in order, behind the gate (unit G5: a reloaded page restores its journal)", async () => {
+    const rows = journalOf("gen-read");
+    await call("POST", "/api/guidance/journal", { rows });
+    const r = await call("GET", `/api/guidance/journal?generation=gen-read&visit=${rows[0]!.visit}`);
+    expect(r.status).toBe(200);
+    expect(r.body).toEqual({ ok: true, rows });
+    expect((await call("GET", "/api/guidance/journal?generation=gen-none&visit=visit-0")).body).toEqual({ ok: true, rows: [] });
+    expect((await call("GET", `/api/guidance/journal?generation=gen-read&visit=${rows[0]!.visit}`, undefined, { code: null })).status).toBe(401);
+    expect((await call("GET", "/api/guidance/journal")).status).toBe(400);
+    expect((await call("GET", "/api/guidance/journal?generation=a%20b&visit=v")).status).toBe(400);
   });
 });
 
