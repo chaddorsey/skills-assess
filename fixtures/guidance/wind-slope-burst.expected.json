@@ -1,0 +1,10 @@
+{
+  "id": "wind-slope-burst",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "pick:identify-extra-difference"
+    }
+  ],
+  "reservations": 0
+}

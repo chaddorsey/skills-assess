@@ -169,6 +169,23 @@ function wildfireFixtures(): [GuidanceFixture, FixtureExpected][] {
     ]);
   }
   {
+    // The same two runs as a BURST: a slider sweep before each run, and everything inside 1.4 seconds of record time.
+    // It is the stress case for compact evidence (unit F1): what a three-second forwarding window keeps of it.
+    const s = new Session("guidance-wind-slope-burst", "a2p3");
+    s.sparks(SPARKS);
+    s.setup([{ zone: 0, moisture: "Mild Drought" }, { zone: 1, moisture: "Mild Drought" }], { mph: 10 });
+    s.ev("WindUpdated", { speed: 0 });
+    s.run({ zones: [DEFAULT_ZONE, DEFAULT_ZONE], sparks: SPARKS, mph: 0 }, [RESULTS.FLAT_1, RESULTS.FLAT_2]);
+    s.ev("SimulationRestarted");
+    s.setup([{ zone: 0, terrain: "Mountains" }, { zone: 1, terrain: "Mountains" }], { mph: 20 });
+    s.run({ zones: [MOUNTAIN_ZONE, MOUNTAIN_ZONE], sparks: SPARKS, mph: 20 }, [RESULTS.MEDIUM, RESULTS.MEDIUM]);
+    const entries = plain(s.entries());
+    const t0 = entries[0]!.at;
+    const burst = entries.map((e, i) => ({ ...e, at: t0 + Math.round((1400 * i) / (entries.length - 1)) })) as EvidenceEntry[];
+    const f = wildfire("wind-slope-burst", "Two runs that differ in wind and terrain, with slider changes before each, all inside 1.4 seconds of record time. Under the causal goal.", s, [{ label: "second-run-ended", throughSeq: lastSeq(burst), phase: "decide", goal: WIND }]);
+    out.push([{ ...f, entries: burst }, { id: "wind-slope-burst", steps: [{ label: "second-run-ended", code: "pick:identify-extra-difference" }], reservations: 0 }]);
+  }
+  {
     const s = windSlope("wind-slope-partner");
     out.push([
       wildfire(
