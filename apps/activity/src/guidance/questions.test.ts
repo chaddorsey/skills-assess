@@ -224,6 +224,21 @@ describe("Wildfire a2p3, live", () => {
     expect(w.codes().at(-1)).toBe("wait:no-opportunity");
   });
 
+  it("a page load is not the moment after the run: on a reloaded page nothing is asked about the run from before", async () => {
+    const w = world();
+    await w.run();
+    w.ev("ChartTabShown");
+    // The page is entered again (a reload appends a `rung` entry for the same page) before anything was asked.
+    w.record.setRung("a2p3");
+    w.ev("SimulationMouseEnter");
+    await w.advance(60_000);
+    expect(w.asks).toEqual([]);
+    // A new run on the reloaded page, the graph still open: its moment is a moment again.
+    await w.run();
+    await w.advance(25_000);
+    expect(w.asks.map((a) => a.text)).toEqual([FIRST.text]);
+  });
+
   it("the question is withheld when the run does not contrast what the student is studying, and without the graph having been looked at", async () => {
     const w = world();
     await w.run(SAME);

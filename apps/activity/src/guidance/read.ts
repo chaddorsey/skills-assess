@@ -171,6 +171,10 @@ export function readInvestigation(
     if (e.kind === "student-event" && e.actor === "student") boundary = isRunEvent(e, "SimulationEnded") ? { kind: "run-end", seq: e.seq } : PASSIVE_EVENTS.includes(e.name) ? boundary : { kind: "none", seq: e.seq };
     else if (e.kind === "thinking" && e.claim !== undefined) boundary = e.form === "claim" ? { kind: "claim-commit", seq: e.seq } : { kind: "none", seq: e.seq };
     else if (e.kind === "storyboard") boundary = { kind: "story-review", seq: e.seq };
+    // A page load (the page entered again: a reload, or coming back to it) is not the moment after the run, the claim
+    // or the story edit that came before it: the boundary is spent. Found in the first hosted review (2026-12-18): a
+    // reloaded page asked its question at once, about a run from before the reload.
+    else if (e.kind === "rung") boundary = { kind: "none", seq: e.seq };
     else if (e.kind === "attachment" || e.kind === "claim-attached" || e.kind === "claim-detached") boundary = { kind: "claim-commit", seq: e.seq };
   }
   if (ui.editing && boundary.kind !== "none") boundary = { kind: "none", seq: boundary.seq };
