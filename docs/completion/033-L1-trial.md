@@ -1,7 +1,7 @@
 # 033-L1 · The live synthetic trial: transcript
 
 2026-12-18, local machine, the BUILT experimental site under `wrangler pages dev`, ForeverLearning **Learn**,
-production origin, the owner's key (never printed, never in a file here). Three governed turns, US$0.15 in all, by
+production origin, the owner's key (never printed, never in a file here). Four governed turns, US$0.20 in all (the fourth added later the same day), by
 the server's ledger and by each reply's own `commercial.charge`. Every learner is synthetic; every answer below was
 written by me for the trial. The replies are ForeverLearning's, verbatim, as the server returned them.
 
@@ -59,6 +59,23 @@ The synthetic answer:
 The reply:
 
 > Your comparison—“Zone 2 had medium drought and burned more area” and its line rose faster than Zone 1’s—holds as evidence of a difference. To strengthen it, add what this pattern suggests about drought and burned area: does greater drought appear linked to more area burned, or is another factor still possible?
+
+## Turn 4 · Wildfire · `q-w-a2p3-difference` · the browser path again, with the request ID kept
+
+Run after the fix that keeps each turn's request ID (see `033-L1.md`, "Turn 3's request ID"). The same spec, the same
+synthetic answer as turn 3.
+
+- Result: HTTP **200**; 17.4 s from Send to the reply on screen. Learner alias `lrn-hop76i`. Request ID
+  `req_1dc2bc6254ec06f3e6653af74369dfec3fa535fd22de802b4bdf1af726b90ab4` (from the page and from the ledger's row).
+  Ledger after: 200000.
+
+The reply:
+
+> Both statements identify the comparison you are making, but they are unchecked because the graph or data is not included. “Zone 2 had medium drought and burned more area” needs the graph or values to verify the burned-area comparison; “Its line on the graph rose faster than zone 1's” needs the two slopes or visible line angles to verify the rate comparison. What to practice: connect each claim to one specific piece of evidence from the graph, such as a plotted value, slope, or labeled trend.
+
+The same answer to the same question got a noticeably different reply from turn 3's (which accepted the comparison
+and asked whether another factor was possible). This one says the claims are "unchecked because the graph or data is
+not included": ForeverLearning cannot see the graph the learner is looking at, and here it says so.
 
 ## What I make of the replies (my reading, not a review)
 
