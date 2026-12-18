@@ -121,3 +121,70 @@ test("without a reviewer code the same page decides and shows nothing", async ({
   expect((await journal(page)).some((r: any) => r.payload.type === "decision" && r.payload.code === "pick:glance-graph-tab")).toBe(true);
   await expect(page.locator('[data-guidance="server"]')).toContainText("does not deliver (no-reviewer-code)");
 });
+
+// ---- Plan 033, unit Q1 (docs/completion/033-Q1.md): a library question through the owl, on the built site ------------
+const URL_QUESTIONS = `${BASE}/?page=a2p3&defaults=off&owl=1&guidance=local&guidance-goal=causal:drought&inspect=1`;
+const Q1_SHOTS = "../../docs/completion/033-Q1-shots";
+const FIRST_QUESTION = "What difference between zones can you point to in your evidence?";
+const SECOND_QUESTION = "How could the moisture in the plants account for the difference you saw?";
+const CANARY = "CANARY-LEARNER-TEXT-7f3a the drier zone burned faster";
+async function loadQuestions(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.addInitScript((c) => window.sessionStorage.setItem("hazbot.guidance.reviewCode", c), CODE);
+  await page.goto(URL_QUESTIONS, { waitUntil: "commit" });
+  await page.waitForFunction(() => typeof (window as any).__hazbot?.guidance?.status === "function" && typeof (window as any).__hazbot?.owl?.status === "function" && (window as any).__hazbot.bridge?.ready(), undefined, { timeout: 180_000, polling: 500 });
+  await expect(page.frameLocator('[data-testid="sim-frame"]').locator('[data-testid="start-button"]')).toBeVisible({ timeout: 180_000 });
+}
+const owl = (page: Page): Promise<any> => page.evaluate(() => (window as any).__hazbot.owl.status());
+
+test("the reviewer experiment asks a library question through the owl; the answer is captured; the next one carries a picture and can be put away", async ({ page, request }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await loadQuestions(page);
+  expect(await status(page)).toMatchObject({ delivery: true, server: { why: null, journal: "kept", arm: null } });
+  expect((await owl(page)).question).toBeNull();
+
+  // A run that contrasts drought, then the student looks at the graph: the first question's moment.
+  await droughtRun(page);
+  await log(page, "ChartTabShown", {});
+  await expect.poll(async () => (await owl(page)).question, { intervals: [500], timeout: 60_000 }).toBe(FIRST_QUESTION);
+  const card = page.locator('[data-testid="owl-card"]');
+  await expect(card.locator('[data-testid="owl-not-now"]')).toHaveText("Not now");
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${Q1_SHOTS}/q1-question.png` });
+  await card.locator('[data-testid="owl-response"]').fill(CANARY);
+  await card.locator('[data-testid="owl-send"]').click();
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "owl-response").length, POLL).toBe(1);
+  const response = (await record(page)).find((e) => e.kind === "owl-response");
+  expect(response).toMatchObject({ actor: "student", question: FIRST_QUESTION, text: CANARY });
+  // The journal knows a response arrived and where; it holds no word of it and no word of the question.
+  await expect.poll(async () => (await journal(page)).some((r: any) => r.payload.type === "learner" && r.payload.what === "owl-response" && r.payload.seq === response.seq), POLL).toBe(true);
+  const rows = await journal(page);
+  expect(JSON.stringify(rows)).not.toContain("CANARY");
+  expect(JSON.stringify(rows)).not.toContain("difference between zones");
+  expect(rows.filter((r: any) => r.payload.type === "delivery").map((r: any) => r.payload.realization)).toEqual(["ask-owl-q-w-a2p3-difference"]);
+
+  // Another such run, the graph looked at again (after the quiet interval): the second question, with its picture.
+  await page.waitForTimeout(21_000);
+  await droughtRun(page);
+  await log(page, "ChartTabHidden", {});
+  await log(page, "ChartTabShown", {});
+  await expect.poll(async () => (await owl(page)).question, { intervals: [500], timeout: 60_000 }).toBe(SECOND_QUESTION);
+  expect((await owl(page)).picture).toBe("wildfire-drought-and-normal");
+  await expect.poll(() => card.locator('[data-testid="owl-picture"] img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), POLL).toBe(true);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${Q1_SHOTS}/q1-question-with-picture.png` });
+  await card.locator('[data-testid="owl-not-now"]').click();
+  await expect.poll(async () => (await owl(page)).question, POLL).toBeNull();
+  await expect.poll(async () => (await journal(page)).filter((r: any) => r.payload.type === "closure").map((r: any) => r.payload.cause), POLL).toEqual(["student-acted", "declined"]);
+  expect((await record(page)).filter((e) => e.kind === "owl-response")).toHaveLength(1);
+  // The server's copy of the journal has no word of the answer either.
+  const all = await journal(page);
+  await expect.poll(async () => (await status(page)).journal, POLL).toMatchObject({ acked: all.length, failure: null });
+  const held = await (await request.get(`${BASE}/api/guidance/journal?generation=${all[0].generation}&visit=${all[0].visit}`, { headers: { "X-Guidance-Review-Code": CODE } })).text();
+  expect(held).not.toContain("CANARY");
+  // A reload: the question that was put away does not come back.
+  await loadQuestions(page);
+  expect((await owl(page)).question).toBeNull();
+  expect(errors).toEqual([]);
+});

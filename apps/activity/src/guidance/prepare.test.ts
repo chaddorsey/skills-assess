@@ -55,7 +55,13 @@ describe("prepareGuidance", () => {
       ["outside-the-pilot-page", server(), { sim: "flooding-model" }],
       ["no-engine", server(), { hasBoundedStart: false }],
       ["other-switches-on", server(), { merged: `${MERGED}&tour=1` }],
-      ["mode-does-not-deliver", server(), { resolved: resolveGuidance("?guidance=local") }],
+      ["mode-does-not-deliver", server(), { resolved: resolveGuidance("?guidance=shadow") }],
+      // Unit Q1 (this test is G5's own; was one `guidance=local` case expecting "mode-does-not-deliver"): the reviewer
+      // experiment may deliver questions, and needs the owl, the server's permission, a code and a kept journal.
+      ["no-owl", server(), { resolved: resolveGuidance("?guidance=local") }],
+      ["server-delivery-off", server({ delivery: false }), { resolved: resolveGuidance("?guidance=local"), hasOwl: true }],
+      ["no-reviewer-code", server(), { resolved: resolveGuidance("?guidance=local"), hasOwl: true, storage: storageOf(null) }],
+      ["journal-unavailable", server({ rows: "fail" }), { resolved: resolveGuidance("?guidance=local"), hasOwl: true }],
     ];
     for (const [why, s, over] of cases) {
       const r = await prepare(s, over);
@@ -63,6 +69,14 @@ describe("prepareGuidance", () => {
       expect(r.server.status.why, why).toBe(why);
       if (why !== "arm-wait") expect(s?.calls.some((c) => c.url === "/api/guidance/assignment") ?? false, why).toBe(false);
     }
+  });
+
+  it("the reviewer experiment with the owl, the server's permission, a code and a kept journal delivers (questions only); it asks for no arm", async () => {
+    const s = server();
+    const r = await prepare(s, { resolved: resolveGuidance("?guidance=local"), hasOwl: true, page: "a2p1", sim: "flooding-model", merged: "?sim=flooding-model&page=a2p1&owl=1&guidance=local&tour=1" });
+    expect(r.resolved.session).toMatchObject({ mode: "local", condition: "reviewed-experiment", delivery: true, allowancePerVisit: 3 });
+    expect(r.server.status).toMatchObject({ why: null, arm: null, journal: "kept" });
+    expect(s.calls.some((c) => c.url === "/api/guidance/assignment")).toBe(false);
   });
 
   it("a wrong code is 401 at the journal: unavailable, no delivery; the code is never put in a URL or a body", async () => {

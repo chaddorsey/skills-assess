@@ -39,6 +39,10 @@ export function stableSessionOf(entries: readonly EvidenceEntry[], sessionId: st
   return first && typeof (first as { sessionId?: unknown }).sessionId === "string" ? (first as { sessionId: string }).sessionId : sessionId;
 }
 
+// Plan 033, unit Q1: every question in the catalog is a DRAFT (no wording review). This build is for reviewers and
+// synthetic learners only (the owner, 2026-12-18), so drafts may be asked. A build for a classroom must set this false.
+export const DRAFT_QUESTIONS_ALLOWED = true;
+
 export function guidanceHeader(entries: readonly EvidenceEntry[], sessionId: string, sim: string, task: string, resolved: ResolvedGuidance, build: string): JournalHeader {
   // The visit: the seq of the `rung` entry that ENTERED the page the learner is on now. A reload re-enters the same
   // page with a new `rung` entry (the convention of evidence/owl.ts and change-my-mind's restore); that is the same
@@ -82,7 +86,7 @@ const composing = (): boolean => {
 };
 
 export function mountGuidance(
-  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart },
+  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart; readonly owl?: boolean; readonly onOwlDismissed?: (listener: (askedSeq: number) => void) => () => void },
 ): GuidanceHandle {
   const header = guidanceHeader(o.record.entries(), o.record.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev");
   // Unit G5: a reloaded page continues the journal the server holds for this visit, so what was already decided and
@@ -124,20 +128,29 @@ export function mountGuidance(
   const reading = readingFor(o.sim);
   const search = o.search ?? "";
   const goal = statedGoalOf(search);
-  const coordinator = reading ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: reading.capabilities }) : null;
+  // Unit Q1: on a page with the owl, a question of the catalog's draft allowlist may be chosen. Drafts are allowed
+  // because this is the reviewer build (DRAFT_QUESTIONS_ALLOWED); a session that cannot deliver only plans them.
+  const coordinator = reading
+    ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: { ...reading.capabilities, owl: o.owl === true }, drafts: DRAFT_QUESTIONS_ALLOWED })
+    : null;
   const t0 = o.record.entries()[0]?.at ?? 0;
   let queued = false;
   // The reading as it is now. `at`: the page's clock when a timer asks (unit G5); otherwise the last entry's time.
   const stepNow = (at?: number): StepInput => {
     const prefix = o.record.entries();
     const end = prefix.at(-1);
-    return { prefix, ui: { ...UI_AT_REST, revision: `seq-${end?.seq ?? 0}`, editing: composing(), foreground: typeof document === "undefined" || document.visibilityState !== "hidden" }, goal, elapsedMs: Math.max(0, (at ?? end?.at ?? t0) - t0) };
+    // Unit Q1: a question still open on the owl's card makes the page busy for every decision maker, so a second
+    // question (or any other move) is never put beside it.
+    const busy = deliverer && deliverer.openQuestions().length > 0 ? ["owl-question"] : [];
+    return { prefix, ui: { ...UI_AT_REST, busy, revision: `seq-${end?.seq ?? 0}`, editing: composing(), foreground: typeof document === "undefined" || document.visibilityState !== "hidden" }, goal, elapsedMs: Math.max(0, (at ?? end?.at ?? t0) - t0) };
   };
   // Unit G5 (guidance/delivery.ts): only a session the SERVER allowed to deliver, on a page that gave the ladder's
   // bounded start, has a deliverer. Every other session is exactly as before: it plans and shows nothing.
   const ports = o.delivery;
   if (coordinator && ports && inner.header.session.delivery) {
-    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy });
+    // The pilot's glance arm delivers the native gesture only; the reviewer experiment delivers questions only.
+    const delivers = inner.header.session.condition === "g5-glance" ? { native: true, questions: false } : { native: false, questions: true };
+    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy, page: o.page, delivers, reconsider: () => consider() });
   }
   const consider = (): void => {
     queued = false;
@@ -158,7 +171,12 @@ export function mountGuidance(
       console.warn("guidance: the coordinator could not read this entry:", e);
     }
   };
-  const unsubscribe = o.record.subscribe(() => {
+  const stopDismissals = o.onOwlDismissed?.((askedSeq) => {
+    const end = o.record.entries().at(-1);
+    deliverer?.dismissed(askedSeq, end?.seq ?? 0, Math.max(0, (o.delivery?.now() ?? end?.at ?? t0) - t0));
+  });
+  const unsubscribe = o.record.subscribe((entry) => {
+    deliverer?.entry(entry, Math.max(0, entry.at - t0));
     if (queued) return;
     queued = true;
     queueMicrotask(consider);
@@ -179,6 +197,7 @@ export function mountGuidance(
     observer,
     dispose() {
       unsubscribe();
+      stopDismissals?.();
       // The off switch: the settle timer is cancelled and only an episode guidance itself started is ended.
       deliverer?.dispose();
       observer.dispose();
@@ -225,6 +244,8 @@ export async function prepareGuidance(o: {
   // The page's parameters after the defaults profile (defaults.ts pageSearch()).
   readonly merged: string;
   readonly hasBoundedStart: boolean;
+  // Unit Q1: whether the page has the owl (`owl=1`).
+  readonly hasOwl?: boolean;
   readonly fetchFn: FetchLike | null;
   readonly storage: StorageLike | null;
   readonly build?: string;
@@ -244,8 +265,22 @@ export async function prepareGuidance(o: {
     const restored = code === null ? null : await client.restore(header.generation, header.visit);
     const journal: ServerStatus["journal"] = code === null ? "not-kept" : restored === null ? "unavailable" : "kept";
     const pilot = o.resolved.session.condition === "g5-wait";
+    // Unit Q1: the reviewer experiment (`guidance=local`) may deliver QUESTIONS through the owl, and nothing else. It
+    // needs the server's permission, a reviewer code, a kept journal and the owl. It does not switch other helpers
+    // off (the pilot does): it is coordinated with them by the hard checks, which see their supports in the journal.
+    const experiment = o.resolved.session.mode === "local" && o.resolved.session.condition === "reviewed-experiment";
     let why: string | null = null;
     let arm: "wait" | "glance" | null = null;
+    if (experiment) {
+      if (!config.delivery) why = "server-delivery-off";
+      else if (code === null) why = "no-reviewer-code";
+      else if (journal !== "kept") why = "journal-unavailable";
+      else if (o.hasOwl !== true) why = "no-owl";
+      return {
+        resolved: { ...o.resolved, session: { ...o.resolved.session, delivery: why === null } },
+        server: { client: journal === "kept" ? client : null, restored, setReviewCode, status: { reached: true, reviewCode: code === null ? "missing" : "set", serverDelivery: config.delivery, arm: null, why, journal, live: config.live.learn } },
+      };
+    }
     if (!pilot) why = "mode-does-not-deliver";
     else if (!config.delivery) why = "server-delivery-off";
     else if (code === null) why = "no-reviewer-code";

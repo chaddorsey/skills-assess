@@ -129,6 +129,24 @@ export function check(data, { root = ROOT } = {}) {
     if (!bindings.some((b) => b.id === d.binding)) e(`probe ${d.id}: dangling reference to binding ${JSON.stringify(d.binding)}`);
     if (d.reviewed !== true || typeof d.wordingRow !== 'string') e(`probe ${d.id}: on the allowlist without a review and an approved wording row`);
   }
+  // Plan 033, unit Q1: the reviewer build's draft questions. Closed fields, so a draft can never pass as reviewed.
+  const DRAFT_BOUNDARIES = ['run-end', 'claim-commit', 'story-review'];
+  const DRAFT_NEEDS = /^(focal-contrast|graph-inspected|claim-committed|story-frame|runs-2|asked:[a-z0-9-]+)$/;
+  const drafts = probes.drafts ?? [];
+  if (!Array.isArray(drafts)) e('probes.json: drafts is not a list');
+  for (const id of dupes([...(probes.deliverable ?? []).map((x) => x.id), ...(Array.isArray(drafts) ? drafts : []).map((x) => x.id)])) e(`duplicate probe id ${JSON.stringify(id)}`);
+  for (const q of Array.isArray(drafts) ? drafts : []) {
+    if (typeof q.id !== 'string' || !/^q-[a-z0-9-]{3,40}$/.test(q.id)) { e(`draft question ${JSON.stringify(q.id)}: its id is not q-<lowercase words>`); continue; }
+    if (q.review !== 'draft') e(`draft question ${q.id}: review must be "draft" (a reviewed question belongs in deliverable)`);
+    if (typeof q.library !== 'string' || q.library.trim() === '') e(`draft question ${q.id}: names no library entry`);
+    if (!SIMS.includes(q.sim)) e(`draft question ${q.id}: unknown simulation ${JSON.stringify(q.sim)}`);
+    if (typeof q.page !== 'string' || !/^a\dp\d$/.test(q.page)) e(`draft question ${q.id}: page is not a page id`);
+    if (!DRAFT_BOUNDARIES.includes(q.boundary)) e(`draft question ${q.id}: unknown boundary ${JSON.stringify(q.boundary)}`);
+    if (!Array.isArray(q.needs) || q.needs.length === 0 || q.needs.some((n) => typeof n !== 'string' || !DRAFT_NEEDS.test(n))) e(`draft question ${q.id}: needs must be a non-empty list of known evidence codes`);
+    for (const n of Array.isArray(q.needs) ? q.needs : []) if (typeof n === 'string' && n.startsWith('asked:') && !drafts.some((x) => x.id === n.slice(6))) e(`draft question ${q.id}: dangling reference to question ${JSON.stringify(n.slice(6))}`);
+    if (typeof q.text !== 'string' || q.text.trim() === '' || q.text !== q.text.trim() || q.text.length > 280) e(`draft question ${q.id}: text is empty, untrimmed or over 280 characters`);
+    if (q.picture !== null && (typeof q.picture !== 'string' || !/^[a-z0-9-]+$/.test(q.picture))) e(`draft question ${q.id}: picture is neither null nor a picture id`);
+  }
   return errs;
 }
 

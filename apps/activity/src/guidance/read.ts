@@ -43,6 +43,8 @@ export interface Capabilities {
   readonly claims: boolean;
   readonly savedRuns: boolean;
   readonly storyboard: boolean;
+  // Unit Q1: the page has the owl (`owl=1`), so a question can be put to the student. Absent: it cannot.
+  readonly owl?: boolean;
 }
 
 // How one simulation's native events read (guidance/adapters/*.ts).

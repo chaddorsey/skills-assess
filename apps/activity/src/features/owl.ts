@@ -121,7 +121,8 @@ export const OWL_CSS = `
 .owl-question{margin:0;font-weight:650;overflow-wrap:anywhere;overflow:auto;flex:0 1 auto}
 .owl-response{width:100%;box-sizing:border-box;min-height:62px;max-height:110px;resize:none;padding:6px 8px;border-radius:8px;
   border:2px solid #B0703A;background:#fff;color:inherit;font:inherit;flex:1 1 auto}
-.owl-actions{display:flex;justify-content:flex-end}
+.owl-actions{display:flex;justify-content:flex-end;gap:8px}
+.owl-not-now{font:inherit;padding:4px 12px;border-radius:999px;border:2px solid transparent;background:transparent;color:inherit;text-decoration:underline;cursor:pointer}
 .owl-send{font:inherit;font-weight:650;padding:4px 16px;border-radius:999px;border:2.5px solid #070D28;background:#F5B41B;color:#070D28;cursor:pointer}
 .owl-send:disabled{background:#ece3d2;color:#7b7466;border-color:#a59d8e;cursor:default}
 .owl-card :focus-visible{outline:3px solid #2BB3EF;outline-offset:1px}
@@ -145,7 +146,12 @@ interface Card {
   readonly send: HTMLButtonElement;
 }
 
-function buildCard(question: string, onSend: () => void, picture: OwlPicture | null = null): Card {
+// Plan 033, unit Q1: the card's second word, "Not now": the student puts the question away without answering, and
+// nothing is asked of them to go on (Plan 033 A3: "Never require a response to continue"). A DRAFT word: it has no
+// wording row and no review yet (docs/completion/033-Q1.md).
+export const OWL_NOT_NOW_WORD = "Not now";
+
+function buildCard(question: string, onSend: () => void, picture: OwlPicture | null = null, onNotNow: (() => void) | null = null): Card {
   const root = el("section", { class: "owl-card", role: "group", "aria-labelledby": "owl-question", "data-testid": "owl-card", "data-unroll": "" });
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "owl-cords");
@@ -174,6 +180,11 @@ function buildCard(question: string, onSend: () => void, picture: OwlPicture | n
     }
   });
   send.addEventListener("click", onSend);
+  if (onNotNow) {
+    const notNow = el("button", { class: "owl-not-now", type: "button", "data-testid": "owl-not-now" }, OWL_NOT_NOW_WORD);
+    notNow.addEventListener("click", onNotNow);
+    actions.append(notNow);
+  }
   actions.append(send);
   if (picture) {
     root.setAttribute("data-picture", picture.id);
@@ -224,7 +235,7 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
   };
   const openCard = (question: string, origin: SignOrigin, picture: OwlPicture | null = null): void => {
     closeCard();
-    const card = buildCard(question, () => void send(), picture);
+    const card = buildCard(question, () => void send(), picture, () => void notNow());
     held = { question, picture, origin, card };
     layoutCard();
     document.body.append(card.root);
@@ -294,6 +305,18 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
     closeCard();
     return depart();
   };
+
+  // Unit Q1: "Not now". The question is put away and the owl leaves. The page hears it first (the window event
+  // `owl:dismissed`, with the question's seq), then the owl is sent off through the page's gate as `owlLeave`, so the
+  // record shows the card was put away and a reload does not bring the question back. Nothing else is written: the
+  // record has no entry that says WHO put it away; the guidance journal does (a closure, `declined`).
+  async function notNow(): Promise<void> {
+    const h = held;
+    if (!h) return;
+    window.dispatchEvent(new CustomEvent("owl:dismissed", { detail: { askedSeq: h.origin.seq } }));
+    if (gate) await gate({ source: "rules", action: { type: "owlLeave" } }).completed;
+    else await leave();
+  }
 
   async function send(): Promise<boolean> {
     const h = held;
@@ -387,6 +410,7 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
     askPicture: (text: string, picture: string) => (gate ? gate({ source: "script", action: { type: "owlAskPicture", presenter: "sibling", text, picture } }).completed : Promise.resolve(cannot)),
     leave: () => (gate ? gate({ source: "script", action: { type: "owlLeave" } }).completed : Promise.resolve(cannot)),
     respond: (text: string) => owl.respond(text),
+    notNow: () => notNow(),
   };
   return owl;
 }

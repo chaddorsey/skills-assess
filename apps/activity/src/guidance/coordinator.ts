@@ -21,6 +21,7 @@ import { foldHistory } from "./history";
 import { detect, invalidation, opportunityKey, type Finding } from "./opportunities";
 import { ownerOf } from "./ownership";
 import { readInvestigation, type Capabilities, type Investigation, type SimAdapterReading, type StatedGoal, type UiState } from "./read";
+import { ASK_OWL_PREFIX } from "./questions";
 import { hardChecks, selectLocal, type LocalDecision } from "./selection";
 
 export interface StepInput {
@@ -60,7 +61,7 @@ export interface Coordinator {
   reservations(): number;
 }
 
-export function createCoordinator(o: { readonly sink: JournalSink; readonly session: GuidanceSession; readonly adapter: SimAdapterReading; readonly page: string; readonly capabilities: Capabilities }): Coordinator {
+export function createCoordinator(o: { readonly sink: JournalSink; readonly session: GuidanceSession; readonly adapter: SimAdapterReading; readonly page: string; readonly capabilities: Capabilities; readonly drafts?: boolean }): Coordinator {
   const { sink, session } = o;
   let pending: Pending | null = null;
   let reservations = 0;
@@ -78,10 +79,17 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       const inv = reading(step);
       const history = historyAt(step, inv);
       const detections = detect(inv);
-      const local = selectLocal(inv, detections, (f) => hardChecks(inv, history, session, step.elapsedMs, f));
+      // Unit Q1: the questions this visit has already decided on and not withdrawn (asked, answered or declined).
+      const asked = history.opportunities.flatMap((x) => (x.withdrawn === null ? x.decisions.flatMap((d) => (d.code.startsWith(`pick:${ASK_OWL_PREFIX}`) ? [d.code.slice(5 + ASK_OWL_PREFIX.length)] : [])) : []));
+      const local = selectLocal(inv, detections, (f) => hardChecks(inv, history, session, step.elapsedMs, f), o.drafts === true ? { asked, drafts: true } : undefined);
       const own = ownerOf(session, inv.boundary.kind);
       const finding = local.finding;
-      const opp = finding ? alias("opp", opportunityKey(sink.header.generation, sink.header.visit, inv.goal.revision, finding)) : `bnd-${inv.boundary.seq}-${inv.goal.revision}`;
+      // A question is its own opportunity: one question at one boundary (unit Q1).
+      const opp = finding
+        ? alias("opp", opportunityKey(sink.header.generation, sink.header.visit, inv.goal.revision, finding))
+        : local.question
+          ? alias("opp", [sink.header.generation, sink.header.visit, "ask", local.question.id, inv.boundary.seq].join("|"))
+          : `bnd-${inv.boundary.seq}-${inv.goal.revision}`;
       const before = sink.rows().length;
       const result = (code: DecisionCode): StepResult => ({ code, owner: own.owner, local: local.code, opportunityId: opp, reading: inv, decision: local, rows: sink.rows().length - before });
       // One relevant state is one opportunity: already decided on, nothing is written again.

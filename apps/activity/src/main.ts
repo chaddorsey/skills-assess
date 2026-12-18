@@ -538,6 +538,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
           page: page.id,
           merged: search,
           hasBoundedStart: engine !== null,
+          hasOwl: owl !== undefined,
           fetchFn: typeof fetch === "function" ? (input, init) => fetch(input, init) : null,
           storage: (() => {
             try {
@@ -555,11 +556,31 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
           debug,
           search,
           server: prepared.server,
-          ...(engine !== null
+          // Unit Q1 (docs/completion/033-Q1.md): on a page with the owl, a question of the reviewed allowlist may be
+          // asked through the page's single gate (source `rules`), and a "Not now" is heard from the owl's own event.
+          owl: owl !== undefined,
+          onOwlDismissed: (listener) => {
+            const heard = (e: Event): void => {
+              const seq = (e as CustomEvent<{ askedSeq: number | null }>).detail?.askedSeq;
+              if (typeof seq === "number") listener(seq);
+            };
+            window.addEventListener("owl:dismissed", heard);
+            return () => window.removeEventListener("owl:dismissed", heard);
+          },
+          ...(engine !== null || owl !== undefined
             ? {
                 delivery: {
-                  startBounded: (intent, o) => engine.startBounded(intent, o),
-                  cancelBounded: (k, r) => engine.cancelBounded(k, r),
+                  startBounded: (intent, o) => (engine !== null ? engine.startBounded(intent, o) : { ok: false, reason: "invalid-request", detail: "this page has no engine" }),
+                  cancelBounded: (k, r) => (engine !== null ? engine.cancelBounded(k, r) : false),
+                  ...(owl !== undefined
+                    ? {
+                        askOwl: async (q: { readonly text: string; readonly picture: string | null }) => {
+                          const action = q.picture === null ? ({ type: "owlAsk", presenter: "sibling", text: q.text } as const) : ({ type: "owlAskPicture", presenter: "sibling", text: q.text, picture: q.picture } as const);
+                          const outcome = await actions.dispatcher.dispatch({ source: "rules", action }).accepted;
+                          return outcome.ok ? { ok: true as const, seq: outcome.seq } : { ok: false as const, reason: outcome.code };
+                        },
+                      }
+                    : {}),
                   schedule: (fn, ms) => {
                     const t = window.setTimeout(fn, ms);
                     return () => window.clearTimeout(t);

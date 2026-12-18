@@ -13,6 +13,7 @@ import { offerFor, type Offer } from "./capabilities";
 import type { History } from "./history";
 import type { Detection, Finding } from "./opportunities";
 import type { Investigation } from "./read";
+import { askOwlMove, questionFor, type OwlQuestion } from "./questions";
 
 // The least time between two supports from participating sources (the native ENGINE_BUDGET.minQuietIntervalMs; a
 // longer native hold still wins, because the native host checks its own).
@@ -54,6 +55,8 @@ export interface LocalDecision {
   readonly offer: Offer;
   // Findings that lost to the chosen one (recorded, never queued to drain later).
   readonly losing: readonly string[];
+  // Unit Q1: the question picked (the code is then `pick:ask-owl-<id>`), else null or absent.
+  readonly question?: OwlQuestion | null;
 }
 
 // The order a focus is preferred in when two rules find something: a missing prerequisite before a later step
@@ -62,13 +65,31 @@ const RULE_ORDER = ["cite", "inspect", "isolate", "synthesize"] as const;
 // Which reason to give when nothing is found: the most informative one a rule reported.
 const REASON_ORDER: readonly WaitReason[] = ["goal-uncertain", "goal-optimization", "missing-evidence", "drawer-only", "no-claim", "already-inspected", "alternative-representation", "no-opportunity"];
 
-export function selectLocal(inv: Investigation, detections: readonly Detection[], check: (finding: Finding | null) => HardCheck): LocalDecision {
+// Unit Q1: what the selector may know about questions. `asked`: the questions this visit has already decided on;
+// `drafts`: whether draft questions may be asked at all (the reviewer build). Absent: no question is ever chosen, and
+// the selector is exactly as it was.
+export interface QuestionContext {
+  readonly asked: readonly string[];
+  readonly drafts: boolean;
+}
+
+export function selectLocal(inv: Investigation, detections: readonly Detection[], check: (finding: Finding | null) => HardCheck, questions?: QuestionContext): LocalDecision {
   const found = detections.filter((d): d is Finding => d.kind === "opportunity").sort((a, b) => RULE_ORDER.indexOf(a.rule) - RULE_ORDER.indexOf(b.rule));
   const finding = found[0] ?? null;
   const offer = offerFor(finding?.rule ?? null, inv.sim, "local");
   if (finding === null) {
     const reasons = detections.flatMap((d) => (d.kind === "none" ? [d.reason] : []));
     const reason = REASON_ORDER.find((r) => reasons.includes(r)) ?? "no-opportunity";
+    // Unit Q1: with nothing for a practice rule to do, a question bound to this boundary may be asked through the owl,
+    // under the same hard checks as any move. Hard checks failing is silence, with their reason.
+    const question = questions ? questionFor(inv, questions.asked, questions.drafts) : null;
+    if (question !== null) {
+      const hard = check(null);
+      const move = askOwlMove(question.id);
+      const asking: Offer = { legal: ["wait", move], offered: [...offer.offered.filter((x) => x.move === "wait"), { move, realization: move, assistance: 3, nto: null, apV1: null }], omitted: [] };
+      if (!hard.eligible) return { code: `wait:${hard.wait!}`, finding: null, realization: null, nto: null, offer: asking, losing: [], question: null };
+      return { code: `pick:${move}`, finding: null, realization: move, nto: null, offer: asking, losing: [], question };
+    }
     // With nothing found the hard checks add nothing: the answer is already silence, and the reason is the teaching one.
     return { code: `wait:${reason}`, finding: null, realization: null, nto: null, offer: { legal: ["wait"], offered: offer.offered.filter((x) => x.move === "wait"), omitted: [] }, losing: [] };
   }

@@ -24,6 +24,12 @@ export interface OpportunityRow {
   readonly reached: "boundary" | "decided" | "routed" | "reserved" | "exposed";
   readonly withdrawn: string | null;
   readonly exposures: number;
+  // Plan 033, unit Q1: the question this opportunity was about (the catalog's question id, from the owner's decision
+  // `pick:ask-owl-<id>`), or null when it was about no question.
+  readonly question: string | null;
+  // For a question: "none" (not put to the learner), "asked" (put, no response yet or page left), "answered" (a
+  // response arrived; its words are in the native record, never here) or "declined" ("Not now"). Null with no question.
+  readonly response: "none" | "asked" | "answered" | "declined" | null;
 }
 export interface DecisionRow {
   readonly opportunityId: string;
@@ -80,6 +86,8 @@ export interface GuidanceTables {
 }
 
 const isExposure = (render: string): boolean => render !== "absent";
+// The decision code of a question put through the owl (apps/activity/src/guidance/questions.ts).
+const ASK_OWL = "pick:ask-owl-";
 
 export function joinGuidance(journal: readonly JournalRow[], evidence: readonly EvidenceEntry[]): GuidanceTables {
   const ids: string[] = [];
@@ -109,6 +117,8 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
     let reserved = false;
     let routed = false;
     let decided = false;
+    let question: string | null = null;
+    let answered = false;
     const mine: ExposureRow[] = [];
     const ex = new Map<string, ExchangeRow>();
     for (const r of rows) {
@@ -127,6 +137,7 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
         mode = p.mode;
       } else if (p.type === "decision") {
         decisions.push({ opportunityId: id, decisionId: r.decisionId ?? "", j: r.j, source: p.source, code: p.code, passive: p.passive, throughSeq: p.cutoff.throughSeq });
+        if (!p.passive && p.code.startsWith(ASK_OWL)) question = p.code.slice(ASK_OWL.length);
         if (!p.passive) {
           decided = decided || p.code.startsWith("pick:") || p.code === "route:partner";
           routed = routed || p.code === "route:partner";
@@ -139,12 +150,15 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
       else if (p.type === "closure") {
         for (let i = 0; i < mine.length; i++) if (mine[i]!.episodeId === r.episodeId) mine[i] = { ...mine[i]!, closure: p.cause };
       } else if (p.type === "withdrawal") withdrawn = p.code;
-      else if (p.type === "learner") learner.push({ opportunityId: id, seq: p.seq, relation: p.relation, what: p.what });
+      else if (p.type === "learner") {
+        learner.push({ opportunityId: id, seq: p.seq, relation: p.relation, what: p.what });
+        if (p.what === "owl-response") answered = true;
+      }
     }
     exchanges.push(...ex.values());
     exposures.push(...mine);
     const shown = mine.filter((m) => isExposure(m.render)).length;
-    return { opportunityId: id, generation: rows[0]!.generation, visit: rows[0]!.visit, boundary, boundarySeq, rule, focus, owner, mode, eligible, exclusions, reached: shown > 0 ? "exposed" : reserved ? "reserved" : routed ? "routed" : decided ? "decided" : "boundary", withdrawn, exposures: shown };
+    return { opportunityId: id, generation: rows[0]!.generation, visit: rows[0]!.visit, boundary, boundarySeq, rule, focus, owner, mode, eligible, exclusions, reached: shown > 0 ? "exposed" : reserved ? "reserved" : routed ? "routed" : decided ? "decided" : "boundary", withdrawn, exposures: shown, question, response: question === null ? null : answered ? "answered" : mine.some((m) => m.closure === "declined") ? "declined" : shown > 0 ? "asked" : "none" };
   });
   // The learner's later artifacts, from the native record: each is linked to EVERY exposure written before it.
   const shown = exposures.filter((x) => isExposure(x.render));

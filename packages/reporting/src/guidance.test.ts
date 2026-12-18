@@ -97,3 +97,44 @@ describe("the guidance join", () => {
     expect(joinGuidance([], []).funnel.opportunities).toBe(0);
   });
 });
+
+// Plan 033, unit Q1: a question put through the owl, in the opportunity table.
+describe("questions in the join (plan 033, unit Q1)", () => {
+  const ask = (opp: string, atSeq: number, id: string): JournalRow[] => [
+    row(opp, atSeq, { type: "boundary", trigger: "run-end", actor: "student", cutoff: cut(atSeq, j - 1) }),
+    decision(opp, atSeq, "local", `pick:ask-owl-${id}`),
+  ];
+  const shown = (opp: string, atSeq: number, id: string): JournalRow =>
+    row(opp, atSeq, { type: "delivery", realization: `ask-owl-${id}`, presenter: "sibling", target: "owl-card", render: "unknown", step: null, nativeSeq: atSeq }, { episodeId: `${opp}.ep` });
+  const closed = (opp: string, atSeq: number, cause: "student-acted" | "declined"): JournalRow => row(opp, atSeq, { type: "closure", cause }, { episodeId: `${opp}.ep` });
+
+  it("lists the question id and whether a response arrived, per opportunity; never the words", () => {
+    j = 0;
+    const journal: JournalRow[] = [
+      ...ask("opp-a", 10, "q-w-a2p3-difference"),
+      row("opp-a", 11, { type: "reservation", held: true, reason: null }),
+      shown("opp-a", 12, "q-w-a2p3-difference"),
+      row("opp-a", 14, { type: "learner", actor: "student", relation: "on-target", seq: 14, what: "owl-response" }),
+      closed("opp-a", 14, "student-acted"),
+      ...ask("opp-b", 20, "q-w-a2p3-moisture"),
+      row("opp-b", 21, { type: "reservation", held: true, reason: null }),
+      shown("opp-b", 22, "q-w-a2p3-moisture"),
+      closed("opp-b", 25, "declined"),
+      ...ask("opp-c", 30, "q-f-a2p1-together"),
+      row("opp-c", 31, { type: "reservation", held: true, reason: null }),
+      shown("opp-c", 32, "q-f-a2p1-together"),
+      ...ask("opp-d", 40, "q-f-a2p1-combinations"),
+      row("opp-e", 50, { type: "boundary", trigger: "run-end", actor: "student", cutoff: cut(50, j - 1) }),
+      decision("opp-e", 50, "local", "pick:glance-graph-tab"),
+    ];
+    const t = joinGuidance(journal, []);
+    expect(t.opportunities.map((o) => [o.opportunityId, o.question, o.response])).toEqual([
+      ["opp-a", "q-w-a2p3-difference", "answered"],
+      ["opp-b", "q-w-a2p3-moisture", "declined"],
+      ["opp-c", "q-f-a2p1-together", "asked"],
+      ["opp-d", "q-f-a2p1-combinations", "none"],
+      ["opp-e", null, null],
+    ]);
+    expect(t.learner.filter((l) => l.what === "owl-response")).toEqual([{ opportunityId: "opp-a", seq: 14, relation: "on-target", what: "owl-response" }]);
+  });
+});

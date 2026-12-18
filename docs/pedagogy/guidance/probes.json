@@ -1,7 +1,66 @@
 {
   "schema": "guidance.probes.v1",
   "version": 1,
-  "source": "The reviewer library of 147 proposed probes (docs/design/guidance-v1/probes/, untracked: 033-D0.md open question 1) is NOT in the application. This allowlist is the only part compiled in. A probe enters it only with a reviewed binding and approved words (Plan 033 A2). It starts empty.",
+  "source": "The reviewer library of 147 proposed probes (docs/design/guidance-v1/probes/, untracked: 033-D0.md open question 1) is NOT in the application. Only the two lists below are compiled in. `deliverable`: a probe with a reviewed binding and approved words (Plan 033 A2); it is still empty. `drafts` (plan 033, unit Q1, docs/completion/033-Q1.md): questions copied from the library's `probe` wording for the REVIEWER build only; none has the owner's wording review, each is marked review: draft, and a classroom build must refuse them. A draft's `library` is the library entry it was copied from.",
   "libraryTotal": 147,
-  "deliverable": []
+  "deliverable": [],
+  "drafts": [
+    {
+      "id": "q-w-a2p3-difference",
+      "library": "W-A2P3-Q07",
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "boundary": "run-end",
+      "needs": [
+        "focal-contrast",
+        "graph-inspected"
+      ],
+      "text": "What difference between zones can you point to in your evidence?",
+      "picture": null,
+      "review": "draft"
+    },
+    {
+      "id": "q-w-a2p3-moisture",
+      "library": "W-A2P3-Q09",
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "boundary": "run-end",
+      "needs": [
+        "focal-contrast",
+        "graph-inspected",
+        "asked:q-w-a2p3-difference"
+      ],
+      "text": "How could the moisture in the plants account for the difference you saw?",
+      "picture": "wildfire-drought-and-normal",
+      "review": "draft"
+    },
+    {
+      "id": "q-f-a2p1-together",
+      "library": "F-A2P1-Q04",
+      "sim": "flooding-model",
+      "page": "a2p1",
+      "boundary": "claim-commit",
+      "needs": [
+        "claim-committed",
+        "runs-2"
+      ],
+      "text": "What do your trials suggest about how rainfall and duration work together?",
+      "picture": null,
+      "review": "draft"
+    },
+    {
+      "id": "q-f-a2p1-combinations",
+      "library": "F-A2P1-Q03",
+      "sim": "flooding-model",
+      "page": "a2p1",
+      "boundary": "story-review",
+      "needs": [
+        "story-frame",
+        "runs-2"
+      ],
+      "text": "Which other combinations flooded the town? Which did not?",
+      "picture": "flood-turkey-river-town",
+      "review": "draft"
+    }
+  ]
 }
