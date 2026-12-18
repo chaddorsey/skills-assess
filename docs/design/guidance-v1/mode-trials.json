@@ -1,0 +1,45 @@
+{
+  "note": "Offline, synthetic. These are acceptance examples for a proposed host, not live permissions or enablement flags.",
+  "modes": ["original","local","partner","collaborative","shadow"],
+  "owners": [
+    ["original","review","native"],
+    ["local","review","local"],
+    ["partner","review","partner"],
+    ["collaborative","tool-request","local"],
+    ["collaborative","review","partner"],
+    ["collaborative","storyboard-local","local"],
+    ["shadow","review","native-observed"]
+  ],
+  "inventory": [
+    ["wait","no_reply"],
+    ["highlight-comparison","highlight"],
+    ["focus-settings","focus"],
+    ["tour-run-settings","tour"],
+    ["look-graph",null],
+    ["point-sibling",null],
+    ["show-forest-pair",null],
+    ["compare-two-runs",null],
+    ["save-moment-invitation",null],
+    ["ask-owl",null],
+    ["pose-counterclaim",null],
+    ["debate-ask-which",null],
+    ["review-storyboard",null],
+    ["invite-synthesis",null]
+  ],
+  "columns": ["ms","name","run","zone","field","value"],
+  "events": [
+    [0,"WindUpdated","A","east","mph",0],
+    [50,"WindUpdated","A","east","mph",10],
+    [100,"WindUpdated","A","west","mph",5],
+    [120,"WindUpdated","A","east","mph",0],
+    [140,"SimulationStarted","A",null,null,null],
+    [600,"SimulationEnded","A",null,null,null],
+    [820,"WindUpdated","B","east","mph",20],
+    [860,"ZoneUpdated","B","east","slope","uphill"],
+    [870,"SimulationStarted","B",null,null,null],
+    [1400,"SimulationEnded","B",null,null,null],
+    [1500,"ClaimCommitted","B",null,"revision",1],
+    [1600,"EvidenceAttached","B",null,"claimRevision",1],
+    [1700,"ClaimCommitted","B",null,"revision",2]
+  ]
+}

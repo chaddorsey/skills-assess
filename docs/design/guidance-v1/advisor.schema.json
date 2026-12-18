@@ -1,0 +1,464 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Hazbot guidance advisor v1 · proposed design",
+  "definitions": {
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "practice",
+        "channel",
+        "ceiling",
+        "dialogue",
+        "ct",
+        "onSuccess",
+        "facts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "practice": {
+          "enum": [
+            "plan",
+            "predict",
+            "isolate",
+            "inspect",
+            "cite",
+            "connect",
+            "synthesize",
+            "reconsider",
+            "replicate",
+            "baseline"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "gesture",
+            "card",
+            "sibling"
+          ]
+        },
+        "ceiling": {
+          "enum": [
+            "cue",
+            "ask"
+          ]
+        },
+        "dialogue": {
+          "enum": [
+            null,
+            "ASKING_TO_CLARIFY_CONTEXT",
+            "PROMPTING_NEXT_STEP",
+            "PROMPTING_SELF_EXPLANATION",
+            "GIVING_HINT",
+            "STRATEGIZING"
+          ]
+        },
+        "ct": {
+          "enum": [
+            "1.1",
+            "1.3",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2"
+          ]
+        },
+        "onSuccess": {
+          "enum": [
+            "question-set",
+            "prediction-saved",
+            "comparison-made",
+            "graph-opened",
+            "evidence-linked",
+            "reasoning-reviewed",
+            "story-revised",
+            "rival-addressed",
+            "run-repeated",
+            "baseline-added"
+          ]
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "value",
+        "origin",
+        "seqs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "key": {
+          "enum": [
+            "fair-contrast",
+            "graph-inspected",
+            "run-linked",
+            "claim-asserted",
+            "comparable-run",
+            "available-baseline",
+            "repeated-configuration",
+            "multiple-changes",
+            "conflicting-outcome",
+            "story-paired",
+            "warrant-present",
+            "question-selected"
+          ]
+        },
+        "value": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "event",
+            "fold",
+            "student",
+            "reviewer",
+            "estimate"
+          ]
+        },
+        "seqs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "request",
+        "revision",
+        "choice",
+        "reason",
+        "basis"
+      ],
+      "properties": {
+        "version": {
+          "const": "guidance.v1"
+        },
+        "request": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "choice": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "reason": {
+          "enum": [
+            "follow-goal",
+            "locate-evidence",
+            "invite-reasoning",
+            "protect-work",
+            "uncertain"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "request",
+        "revision",
+        "throughSeq",
+        "expiresInMs",
+        "policy",
+        "catalog",
+        "activity",
+        "moment",
+        "agenda",
+        "focus",
+        "facts",
+        "history",
+        "remaining",
+        "options",
+        "canWait"
+      ],
+      "properties": {
+        "version": {
+          "const": "guidance.v1"
+        },
+        "request": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "throughSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expiresInMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "policy": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "catalog": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "activity": {
+          "enum": [
+            "wildfire",
+            "flood"
+          ]
+        },
+        "moment": {
+          "enum": [
+            "planning",
+            "run-review",
+            "claim-review",
+            "story-review",
+            "reflection",
+            "sibling-turn"
+          ]
+        },
+        "agenda": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "goal",
+            "origin",
+            "confidence",
+            "alternatives"
+          ],
+          "properties": {
+            "goal": {
+              "enum": [
+                "explore",
+                "causal",
+                "design",
+                "frequency",
+                "communicate",
+                "unknown"
+              ]
+            },
+            "origin": {
+              "enum": [
+                "student",
+                "rule",
+                "estimate",
+                "unknown"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "confirmed",
+                "plausible",
+                "unknown"
+              ]
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "explore",
+                  "causal",
+                  "design",
+                  "frequency",
+                  "communicate",
+                  "unknown"
+                ]
+              },
+              "maxItems": 4,
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          }
+        },
+        "focus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "question",
+            "claim",
+            "runs",
+            "story"
+          ],
+          "properties": {
+            "question": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "claim": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "maxItems": 6,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "story": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/fact"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "practice",
+              "delivery",
+              "response",
+              "sameFocus"
+            ],
+            "properties": {
+              "practice": {
+                "enum": [
+                  "plan",
+                  "predict",
+                  "isolate",
+                  "inspect",
+                  "cite",
+                  "connect",
+                  "synthesize",
+                  "reconsider",
+                  "replicate",
+                  "baseline"
+                ]
+              },
+              "delivery": {
+                "enum": [
+                  "cue",
+                  "ask",
+                  "reveal",
+                  "tell"
+                ]
+              },
+              "response": {
+                "enum": [
+                  "observed",
+                  "unobserved",
+                  "unknown",
+                  "declined"
+                ]
+              },
+              "sameFocus": {
+                "type": "boolean"
+              }
+            }
+          },
+          "maxItems": 5,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/candidate"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "canWait": {
+          "const": true
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/request"
+    },
+    {
+      "$ref": "#/definitions/response"
+    }
+  ]
+}

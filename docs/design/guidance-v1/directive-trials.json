@@ -1,0 +1,299 @@
+{
+  "note": "Synthetic alternatives for the same evidence prefix. Reset between cases. No live assignment, provider response, host connection or permission implied. Never submit the wrapper.",
+  "context": {
+    "schema_version": "ap.context_packet.v1",
+    "envelope": {
+      "catalog_version": "wildfire-20261201-v2",
+      "policy_ref": "wildfire-protection-v2",
+      "trace": {
+        "client_request_id": "test-request",
+        "investigation_id": "test-wind",
+        "turn": 1
+      }
+    },
+    "trigger": {
+      "kind": "system_event",
+      "origin": "activity_player",
+      "opportunity_id": "opportunity-test-1",
+      "reason": "run_completed"
+    },
+    "activity_context": {
+      "source": {
+        "system": "concord.activity-player",
+        "lesson_id": "https://authoring.concord.org/api/v1/activities/14389.json"
+      },
+      "sequence_id": "856",
+      "activity_id": "14389",
+      "page_id": "164363",
+      "page_visit_id": "sample-visit",
+      "content_sha256": "fb000d0fedf2c9675fe448ec1eb2b7e8e271acf2b67c9a86b0445c0305a51258",
+      "task_id": "375087-ManagedInteractive",
+      "task_prompt": "Experiment with different wind speeds. Watch how the wildfires spread. How does wind speed affect the spread of wildfires?"
+    },
+    "interactive_context": {
+      "interactive_id": "synthetic-wind",
+      "model_url": "https://wildfire.concord.org/index.html?preset=plainsTwoZone&helitackAvailable=false&fireLineAvailable=false&showBurnIndex=false&severeDroughtAvailable=false&forestWithSuppressionAvailable=false",
+      "basis": {
+        "state_epoch": "example-state",
+        "state_cursor": "1"
+      },
+      "snapshot": {
+        "runA": "A",
+        "runB": "B",
+        "windChanged": true,
+        "slopeChanged": true,
+        "otherSettingsMatched": null,
+        "comparisonAvailable": true,
+        "comparisonInspected": null,
+        "claimRevision": 2,
+        "claimLinkedRunCount": 1,
+        "storyboardEditActive": false,
+        "priorToolHelp": true,
+        "simulationConnected": false
+      },
+      "capabilities": {
+        "target_ids": [
+          "run-comparison",
+          "run-settings"
+        ],
+        "operations": [
+          "highlight",
+          "focus",
+          "tour"
+        ]
+      }
+    },
+    "between_turn_activity": {
+      "capture_epoch": "example-state",
+      "from_revision": "0",
+      "to_revision": "1",
+      "events": [
+        {
+          "event_id": "opportunity-test-1",
+          "observation_cursor": "1",
+          "name": "APOpportunityObserved",
+          "actor": "system",
+          "occurred_at": "2026-12-04T18:48:57.059Z",
+          "run_id": "B",
+          "details": {
+            "current": true,
+            "completed_run": true,
+            "run_active": false,
+            "learner_request_active": false,
+            "typing": false,
+            "guidance_active": false
+          }
+        }
+      ],
+      "provenance": {
+        "producer": "concord.activity-player",
+        "capture": "synthetic",
+        "adapter_version": "hazbot-synthetic-1"
+      },
+      "completeness": {
+        "collection_active": true,
+        "coalesced": 0,
+        "dropped": 0,
+        "unknown_periods": false
+      }
+    },
+    "feedback_context": []
+  },
+  "choices": {
+    "highlight": {
+      "schema_version": "ap.response_packet.v1",
+      "disposition": "reply",
+      "reason": "useful_intervention",
+      "learner_message": {
+        "text": "Which differences between these two runs make it hard to tell what wind did?",
+        "format": "text_bold"
+      },
+      "directives": [
+        {
+          "directive_id": "show-comparison",
+          "tier": "observe",
+          "op": "highlight",
+          "basis": {
+            "state_epoch": "example-state",
+            "state_cursor": "1"
+          },
+          "evidence_refs": [
+            "capabilities:run-comparison"
+          ],
+          "target": {
+            "interactive_id": "synthetic-wind",
+            "target_id": "run-comparison"
+          },
+          "label": "Compare runs"
+        }
+      ],
+      "in_reply_to": {
+        "client_request_id": "test-request",
+        "investigation_id": "test-wind",
+        "page_id": "164363",
+        "trigger_kind": "system_event",
+        "trigger": {
+          "kind": "system_event",
+          "origin": "activity_player",
+          "opportunity_id": "opportunity-test-1",
+          "reason": "run_completed"
+        },
+        "accepted_activity": {
+          "capture_epoch": "example-state",
+          "to_revision": "1"
+        }
+      },
+      "delivery": {
+        "surface": "chat",
+        "page_id": "164363",
+        "interactive_id": null,
+        "fallback": "history_only"
+      }
+    },
+    "focus": {
+      "schema_version": "ap.response_packet.v1",
+      "disposition": "reply",
+      "reason": "useful_intervention",
+      "learner_message": {
+        "text": "Which differences between these two runs make it hard to tell what wind did?",
+        "format": "text_bold"
+      },
+      "directives": [
+        {
+          "directive_id": "inspect-settings",
+          "tier": "observe",
+          "op": "focus",
+          "basis": {
+            "state_epoch": "example-state",
+            "state_cursor": "1"
+          },
+          "evidence_refs": [
+            "capabilities:run-settings"
+          ],
+          "target": {
+            "interactive_id": "synthetic-wind",
+            "target_id": "run-settings"
+          },
+          "label": "View settings"
+        }
+      ],
+      "in_reply_to": {
+        "client_request_id": "test-request",
+        "investigation_id": "test-wind",
+        "page_id": "164363",
+        "trigger_kind": "system_event",
+        "trigger": {
+          "kind": "system_event",
+          "origin": "activity_player",
+          "opportunity_id": "opportunity-test-1",
+          "reason": "run_completed"
+        },
+        "accepted_activity": {
+          "capture_epoch": "example-state",
+          "to_revision": "1"
+        }
+      },
+      "delivery": {
+        "surface": "chat",
+        "page_id": "164363",
+        "interactive_id": null,
+        "fallback": "history_only"
+      }
+    },
+    "tour": {
+      "schema_version": "ap.response_packet.v1",
+      "disposition": "reply",
+      "reason": "useful_intervention",
+      "learner_message": {
+        "text": "Which differences between these two runs make it hard to tell what wind did?",
+        "format": "text_bold"
+      },
+      "directives": [
+        {
+          "directive_id": "review-two-runs",
+          "op": "tour",
+          "tier": "observe",
+          "basis": {
+            "state_epoch": "example-state",
+            "state_cursor": "1"
+          },
+          "evidence_refs": [
+            "capabilities:run-comparison",
+            "capabilities:run-settings"
+          ],
+          "steps": [
+            {
+              "step_id": "compare",
+              "target": {
+                "interactive_id": "synthetic-wind",
+                "target_id": "run-comparison"
+              },
+              "caption": "Find the two runs you are comparing.",
+              "advance": "learner_next"
+            },
+            {
+              "step_id": "settings",
+              "target": {
+                "interactive_id": "synthetic-wind",
+                "target_id": "run-settings"
+              },
+              "caption": "Which settings changed between them?",
+              "advance": "learner_next"
+            }
+          ]
+        }
+      ],
+      "in_reply_to": {
+        "client_request_id": "test-request",
+        "investigation_id": "test-wind",
+        "page_id": "164363",
+        "trigger_kind": "system_event",
+        "trigger": {
+          "kind": "system_event",
+          "origin": "activity_player",
+          "opportunity_id": "opportunity-test-1",
+          "reason": "run_completed"
+        },
+        "accepted_activity": {
+          "capture_epoch": "example-state",
+          "to_revision": "1"
+        }
+      },
+      "delivery": {
+        "surface": "chat",
+        "page_id": "164363",
+        "interactive_id": null,
+        "fallback": "history_only"
+      }
+    },
+    "no_reply": {
+      "schema_version": "ap.response_packet.v1",
+      "disposition": "no_reply",
+      "reason": "no_intervention_needed",
+      "learner_message": null,
+      "directives": [],
+      "in_reply_to": {
+        "client_request_id": "test-request",
+        "investigation_id": "test-wind",
+        "page_id": "164363",
+        "trigger_kind": "system_event",
+        "trigger": {
+          "kind": "system_event",
+          "origin": "activity_player",
+          "opportunity_id": "opportunity-test-1",
+          "reason": "run_completed"
+        },
+        "accepted_activity": {
+          "capture_epoch": "example-state",
+          "to_revision": "1"
+        }
+      },
+      "delivery": {
+        "surface": "chat",
+        "page_id": "164363",
+        "interactive_id": null,
+        "fallback": "history_only"
+      }
+    }
+  }
+}

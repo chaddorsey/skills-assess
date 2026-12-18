@@ -1,0 +1,207 @@
+{
+  "version": "agency-cases.v1",
+  "cases": [
+    {
+      "id": "quiet-all",
+      "route": "shared",
+      "initial": "Quiet in current investigation",
+      "event": "Run ends. Owl, tray, siblings and partner qualify",
+      "expected": "No unsolicited dispatch or effect",
+      "forbidden": "Partner send, usher, badge or tour"
+    },
+    {
+      "id": "explicit",
+      "route": "shared",
+      "initial": "Quiet active",
+      "event": "Learner asks where the graph is",
+      "expected": "Requested tool help. Quiet remains on",
+      "forbidden": "Resume automatic suggestions"
+    },
+    {
+      "id": "first-cue",
+      "route": "G5",
+      "initial": "Testing glance arm. Goal and comparison confirmed. Quiet interval passed",
+      "event": "Review eligible drought graph",
+      "expected": "One look only",
+      "forbidden": "Graph reveal, question, AP traffic or retry",
+      "probe": "W-A2P3-Q07"
+    },
+    {
+      "id": "wait-arm",
+      "route": "G5",
+      "initial": "Same opportunity assigned to wait",
+      "event": "Review graph",
+      "expected": "No autonomous actor. Manual help remains",
+      "forbidden": "Compensating sibling, tray or provider cue",
+      "probe": "W-A2P3-Q07"
+    },
+    {
+      "id": "prior-action",
+      "route": "G5",
+      "initial": "Graph already inspected",
+      "event": "Eligibility reevaluated",
+      "expected": "Record progress and wait",
+      "forbidden": "Second look",
+      "probe": "W-A2P3-Q07"
+    },
+    {
+      "id": "race",
+      "route": "shared",
+      "initial": "Owl answer in progress",
+      "event": "Sibling and partner become eligible",
+      "expected": "Keep typing and draft. Suppress competing help",
+      "forbidden": "Question replacement or focus theft"
+    },
+    {
+      "id": "decline",
+      "route": "shared",
+      "initial": "Topic declined at owl",
+      "event": "A sibling proposes same practice reworded",
+      "expected": "Suppress across actors for investigation",
+      "forbidden": "Retry through another channel"
+    },
+    {
+      "id": "legacy",
+      "route": "shared",
+      "initial": "Automatic script cannot yield",
+      "event": "Pilot initialization",
+      "expected": "Do not activate proactive trial",
+      "forbidden": "Concurrent schedulers"
+    },
+    {
+      "id": "tab",
+      "route": "shared",
+      "initial": "One accepted intervention",
+      "event": "Reload, map switch or foreground tab handoff",
+      "expected": "Carry forward budget and suppression",
+      "forbidden": "New slot or second exposure"
+    },
+    {
+      "id": "image",
+      "route": "A2",
+      "initial": "No question selected",
+      "event": "Learner opens forest pair",
+      "expected": "Neutral accessible view available",
+      "forbidden": "Explanation or automatic usher",
+      "probe": "W-A3P3-Q11"
+    },
+    {
+      "id": "dismiss",
+      "route": "A3",
+      "initial": "Photo pinned. Optional question present",
+      "event": "Learner chooses Not now",
+      "expected": "Close question only. Keep photo",
+      "forbidden": "Resummon on reload or erase pin",
+      "probe": "W-A3P3-Q12"
+    },
+    {
+      "id": "missing",
+      "route": "A2",
+      "initial": "Final footprint only",
+      "event": "Candidate asks for peak evidence",
+      "expected": "Unknown. Wait for valid evidence",
+      "forbidden": "Infer peak from acreage",
+      "probe": "W-A3P4-Q21"
+    },
+    {
+      "id": "action",
+      "route": "A3",
+      "initial": "Wind comparison question offered",
+      "event": "Student conducts a controlled trial",
+      "expected": "Record possible uptake. Wait",
+      "forbidden": "Invent a text answer or infer mastery",
+      "probe": "W-A2P4-Q12"
+    },
+    {
+      "id": "alternate",
+      "route": "A4",
+      "initial": "Learner optimizing wind and slope together",
+      "event": "Two variables changed",
+      "expected": "Respect interaction goal",
+      "forbidden": "Force one-variable test"
+    },
+    {
+      "id": "switch",
+      "route": "A4",
+      "initial": "Wind claim and saved run",
+      "event": "Explore vegetation then return",
+      "expected": "Preserve evidence. Invalidate old pending cue",
+      "forbidden": "Gate navigation or reset allowance"
+    },
+    {
+      "id": "three-trials",
+      "route": "A5",
+      "initial": "Three valid identical outcomes",
+      "event": "Review town risk",
+      "expected": "Allow a qualified account of no observed variation",
+      "forbidden": "Require different outcomes",
+      "probe": "W-A4P1-Q06"
+    },
+    {
+      "id": "banks",
+      "route": "A5",
+      "initial": "Only one riverbank visible",
+      "event": "Review levee success",
+      "expected": "Record uncertainty about opposite bank",
+      "forbidden": "Infer protection for both",
+      "probe": "F-A4P7-Q23"
+    },
+    {
+      "id": "late",
+      "route": "AP",
+      "initial": "Event awaiting response",
+      "event": "Run C starts before reply about B",
+      "expected": "Stale. No optional render. Reconcile receipt",
+      "forbidden": "Deliver answer over C"
+    },
+    {
+      "id": "silence",
+      "route": "AP",
+      "initial": "Event eligible",
+      "event": "no_reply",
+      "expected": "Record intentional silence",
+      "forbidden": "Local family fallback"
+    },
+    {
+      "id": "bad-tour",
+      "route": "AP",
+      "initial": "Tour step two undeclared",
+      "event": "Validate before rendering",
+      "expected": "Reject whole tour",
+      "forbidden": "Render first step"
+    },
+    {
+      "id": "stop",
+      "route": "AP",
+      "initial": "Tour step one visible",
+      "event": "Learner chooses Stop",
+      "expected": "Dismiss. Preserve completed component history",
+      "forbidden": "Advance or restart"
+    },
+    {
+      "id": "native-only",
+      "route": "extension",
+      "initial": "Provider requests owlAsk through AP v1",
+      "event": "Parse",
+      "expected": "Reject unsupported operation",
+      "forbidden": "Dispatch trusted script or family edit"
+    },
+    {
+      "id": "actor",
+      "route": "extension",
+      "initial": "Registered synthetic indication with sibling visible",
+      "event": "Host validates request",
+      "expected": "At most one allowed gesture. Log host presenter choice",
+      "forbidden": "New claim, sign text or fabricated provider authorship"
+    },
+    {
+      "id": "transfer",
+      "route": "A5",
+      "initial": "Earlier wind support and later independent Flood work",
+      "event": "Duration comparison at fixed rain and water",
+      "expected": "Score transfer before prompting",
+      "forbidden": "Prompt first and credit independent reasoning",
+      "probe": "F-A2P1-Q02"
+    }
+  ]
+}

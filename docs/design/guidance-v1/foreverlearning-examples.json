@@ -1,0 +1,137 @@
+{
+  "note": "Synthetic, independent examples. Each body is for its named route. Never send this wrapper. Replace session, persona and attachment IDs from the appropriate service. No values are credentials.",
+  "learnSetup": {
+    "setup": {
+      "task": {
+        "kind": "open",
+        "subject": "Wildfire risk",
+        "assignment": "Use three completed runs with the same setup to compare towns. Distinguish how often fire reached a town from how predictable its outcome was. Base conclusions on the runs available to the learner. If no outcome varies, invite more evidence."
+      },
+      "learner": {
+        "grade_band": "middle",
+        "language": "en"
+      },
+      "team_dialog": false
+    }
+  },
+  "attachmentText": "Completed fires with matching settings. Fire reached town (Y/N), in run order A, B, C. Hillsboro N N N. Rolling Rock N N N. Sunrise Y Y Y.",
+  "learnTurn": {
+    "session_id": "synthetic-teaching",
+    "prompt": "I can't pick one yet. It was the same every time for each town. I would try more runs.",
+    "posture": "feedback",
+    "quest": {
+      "operation": "turn",
+      "requested_support": "auto",
+      "team_dialog": false,
+      "attachment_ids": [
+        "00000000-0000-4000-8000-000000000001"
+      ]
+    }
+  },
+  "diagnosticSetup": {
+    "setup": {
+      "task": {
+        "kind": "open",
+        "subject": "Wildfire risk",
+        "assignment": "Use three completed runs with the same setup to compare towns. Distinguish how often fire reached a town from how predictable its outcome was. Base conclusions on the runs available to the learner. If no outcome varies, invite more evidence."
+      },
+      "learner": {
+        "grade_band": "middle",
+        "language": "en"
+      },
+      "team_dialog": false,
+      "posture": "diagnostic",
+      "assessment": {
+        "schema_version": "fl.quest.assessment-input.v1",
+        "goal": "Check whether the learner distinguishes observed frequency from uncertainty and recognizes limits of three trials.",
+        "sources": [
+          {
+            "id": "claim-v2",
+            "origin": "submitted_work",
+            "text": "I can't pick one yet. It was the same every time for each town. I would try more runs.",
+            "attachment_id": null,
+            "locator": "Claim v2",
+            "availability": "available"
+          },
+          {
+            "id": "runs-abc",
+            "origin": "application_context",
+            "text": "Completed fires with matching settings. Fire reached town (Y/N), in run order A, B, C. Hillsboro N N N. Rolling Rock N N N. Sunrise Y Y Y.",
+            "attachment_id": null,
+            "locator": "Run summary A-C",
+            "availability": "available"
+          },
+          {
+            "id": "rubric",
+            "origin": "teacher_reference",
+            "text": "Judge the explanation against observed variation. With no variation, a request for more runs can be warranted. Three observations do not establish certainty.",
+            "attachment_id": null,
+            "locator": "Wildfire Task 41, adapted reasoning criterion",
+            "availability": "available"
+          }
+        ],
+        "items": [
+          {
+            "id": "reasoning",
+            "source_id": "claim-v2",
+            "question": "Which town was hardest to predict in these runs? Explain how you decided.",
+            "answer": "I can't pick one yet. It was the same every time for each town. I would try more runs.",
+            "work": "",
+            "supplied_mark": "",
+            "reference_answer": ""
+          }
+        ],
+        "targets": [
+          {
+            "reference": "evidence.frequency",
+            "origin": "Concord draft Wildfire Task 41 at 49c90f5",
+            "description": "Summarize how often each town burned out of the observed trials.",
+            "shared_skill_id": null
+          },
+          {
+            "reference": "argue.uncertainty",
+            "origin": "Concord draft Wildfire Task 41 at 49c90f5",
+            "description": "Explain the limits of a forecast using the variation observed in matched trials.",
+            "shared_skill_id": null
+          }
+        ],
+        "original_result": "",
+        "limitations": [
+          "No differing outcomes within towns in this sample. No observation of the next trial.",
+          "The run summary was computed by the application. It does not show that the learner counted or inspected every run."
+        ]
+      }
+    }
+  },
+  "diagnosticOpening": {
+    "session_id": "synthetic-diagnostic",
+    "prompt": "",
+    "quest": {
+      "operation": "opening"
+    }
+  },
+  "practiceSetup": {
+    "setup": {
+      "kind": "open",
+      "mode": "open_practice",
+      "cast_shape": "one_on_one",
+      "participants": [
+        {
+          "persona_id": "replace_from_catalog"
+        }
+      ],
+      "topic": "Discuss whether three identical results are enough to declare a town safe from wildfire.",
+      "high_care": true
+    },
+    "controls": {
+      "challenge": "supportive",
+      "emotional_heat": "calm"
+    }
+  },
+  "practiceOpening": {
+    "session_id": "synthetic-practice",
+    "conversation": {
+      "operation": "opening"
+    }
+  }
+}

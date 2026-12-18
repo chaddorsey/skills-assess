@@ -1,0 +1,268 @@
+[
+  {
+    "scenario": "Wildfire controlled comparison",
+    "request": {
+      "version": "guidance.v1",
+      "request": "sample_w1",
+      "revision": "rev_a",
+      "throughSeq": 41,
+      "expiresInMs": 1500,
+      "policy": "pilot_1",
+      "catalog": "moves_1",
+      "activity": "wildfire",
+      "moment": "run-review",
+      "agenda": {
+        "goal": "causal",
+        "origin": "student",
+        "confidence": "confirmed",
+        "alternatives": [
+          "explore"
+        ]
+      },
+      "focus": {
+        "question": null,
+        "claim": "c1",
+        "runs": [
+          "r1"
+        ],
+        "story": null
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "key": "fair-contrast",
+          "value": "yes",
+          "origin": "fold",
+          "seqs": [
+            36,
+            41
+          ]
+        },
+        {
+          "id": "f2",
+          "key": "graph-inspected",
+          "value": "no",
+          "origin": "fold",
+          "seqs": [
+            36,
+            41
+          ]
+        }
+      ],
+      "history": [],
+      "remaining": 1,
+      "options": [
+        {
+          "id": "o1",
+          "practice": "inspect",
+          "channel": "gesture",
+          "ceiling": "cue",
+          "dialogue": null,
+          "ct": "3.2",
+          "onSuccess": "graph-opened",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        }
+      ],
+      "canWait": true
+    },
+    "response": {
+      "version": "guidance.v1",
+      "request": "sample_w1",
+      "revision": "rev_a",
+      "choice": "o1",
+      "reason": "locate-evidence",
+      "basis": [
+        "f1",
+        "f2"
+      ]
+    },
+    "journal": [
+      {
+        "j": 1,
+        "atSeq": 41,
+        "kind": "detected",
+        "opportunity": "p1",
+        "practice": "inspect",
+        "basis": [
+          36,
+          41
+        ]
+      },
+      {
+        "j": 2,
+        "atSeq": 41,
+        "kind": "decided",
+        "opportunity": "p1",
+        "decision": "d1",
+        "source": "advisor",
+        "choice": "o1",
+        "reason": "locate-evidence"
+      },
+      {
+        "j": 3,
+        "atSeq": 41,
+        "kind": "reserved",
+        "decision": "d1",
+        "episode": "e1",
+        "ceiling": 1
+      },
+      {
+        "j": 4,
+        "atSeq": 42,
+        "kind": "accepted",
+        "episode": "e1",
+        "supportSeq": 42
+      },
+      {
+        "j": 5,
+        "atSeq": 43,
+        "kind": "rendered",
+        "episode": "e1",
+        "channel": "gesture",
+        "step": 1,
+        "actionSeq": 43
+      },
+      {
+        "j": 6,
+        "atSeq": 44,
+        "kind": "observed",
+        "episode": "e1",
+        "outcome": "graph-opened",
+        "actor": "student",
+        "evidenceSeq": 44
+      },
+      {
+        "j": 7,
+        "atSeq": 45,
+        "kind": "closed",
+        "episode": "e1",
+        "reason": "taken",
+        "uptakeSeq": 45
+      },
+      {
+        "j": 8,
+        "atSeq": 58,
+        "kind": "linked",
+        "episode": "e1",
+        "artifactSeq": 58,
+        "relation": "later-explanation",
+        "intervening": [],
+        "quality": "unknown"
+      }
+    ]
+  },
+  {
+    "scenario": "Flood shadow suggestion invalidated when learner removes a block",
+    "request": {
+      "version": "guidance.v1",
+      "request": "sample_f1",
+      "revision": "rev_b",
+      "throughSeq": 92,
+      "expiresInMs": 1500,
+      "policy": "pilot_1",
+      "catalog": "moves_1",
+      "activity": "flood",
+      "moment": "story-review",
+      "agenda": {
+        "goal": "communicate",
+        "origin": "student",
+        "confidence": "confirmed",
+        "alternatives": []
+      },
+      "focus": {
+        "question": "q1",
+        "claim": "c1",
+        "runs": [
+          "r1",
+          "r2"
+        ],
+        "story": "b1"
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "key": "story-paired",
+          "value": "yes",
+          "origin": "fold",
+          "seqs": [
+            67,
+            88,
+            92
+          ]
+        },
+        {
+          "id": "f2",
+          "key": "warrant-present",
+          "value": "no",
+          "origin": "reviewer",
+          "seqs": [
+            92
+          ]
+        }
+      ],
+      "history": [
+        {
+          "practice": "cite",
+          "delivery": "ask",
+          "response": "observed",
+          "sameFocus": true
+        }
+      ],
+      "remaining": 1,
+      "options": [
+        {
+          "id": "o2",
+          "practice": "synthesize",
+          "channel": "card",
+          "ceiling": "ask",
+          "dialogue": "PROMPTING_SELF_EXPLANATION",
+          "ct": "2.1",
+          "onSuccess": "story-revised",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        }
+      ],
+      "canWait": true
+    },
+    "response": {
+      "version": "guidance.v1",
+      "request": "sample_f1",
+      "revision": "rev_b",
+      "choice": "o2",
+      "reason": "invite-reasoning",
+      "basis": [
+        "f1",
+        "f2"
+      ]
+    },
+    "journal": [
+      {
+        "j": 1,
+        "atSeq": 92,
+        "kind": "detected",
+        "opportunity": "p2",
+        "practice": "synthesize",
+        "basis": [
+          67,
+          88,
+          92
+        ]
+      },
+      {
+        "j": 2,
+        "atSeq": 93,
+        "kind": "decided",
+        "opportunity": "p2",
+        "decision": "d2",
+        "source": "host",
+        "choice": "wait",
+        "reason": "stale-revision"
+      }
+    ]
+  }
+]
