@@ -1,0 +1,10 @@
+{
+  "id": "wind-slope-optimization",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "wait:goal-optimization"
+    }
+  ],
+  "reservations": 0
+}

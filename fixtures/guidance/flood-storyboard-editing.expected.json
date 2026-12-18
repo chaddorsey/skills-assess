@@ -1,0 +1,14 @@
+{
+  "id": "flood-storyboard-editing",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "typing-began",
+      "code": "cancel:editing"
+    }
+  ],
+  "reservations": 0
+}

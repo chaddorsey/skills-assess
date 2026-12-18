@@ -1,0 +1,14 @@
+{
+  "id": "flood-storyboard-evidence-detached",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "runs-detached",
+      "code": "cancel:evidence-detached"
+    }
+  ],
+  "reservations": 0
+}

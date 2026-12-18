@@ -1,0 +1,10 @@
+{
+  "id": "wildfire-a2p3-alternative",
+  "steps": [
+    {
+      "label": "run-ended",
+      "code": "wait:alternative-representation"
+    }
+  ],
+  "reservations": 0
+}

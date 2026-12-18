@@ -1,0 +1,14 @@
+{
+  "id": "flood-storyboard-claim-revised",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "claim-rewritten",
+      "code": "cancel:claim-revised"
+    }
+  ],
+  "reservations": 0
+}

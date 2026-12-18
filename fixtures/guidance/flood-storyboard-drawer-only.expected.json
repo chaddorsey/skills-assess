@@ -1,0 +1,10 @@
+{
+  "id": "flood-storyboard-drawer-only",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "wait:drawer-only"
+    }
+  ],
+  "reservations": 0
+}

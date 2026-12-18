@@ -1,0 +1,14 @@
+{
+  "id": "wind-slope-isolation",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "pick:identify-extra-difference"
+    },
+    {
+      "label": "before-the-move",
+      "code": "pick:identify-extra-difference"
+    }
+  ],
+  "reservations": 1
+}

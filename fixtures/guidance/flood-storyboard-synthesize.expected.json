@@ -1,0 +1,14 @@
+{
+  "id": "flood-storyboard-synthesize",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "before-the-move",
+      "code": "pick:invite-frame-comparison"
+    }
+  ],
+  "reservations": 1
+}

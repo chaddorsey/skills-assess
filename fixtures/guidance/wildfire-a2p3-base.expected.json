@@ -1,0 +1,14 @@
+{
+  "id": "wildfire-a2p3-base",
+  "steps": [
+    {
+      "label": "run-ended",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "before-the-glance",
+      "code": "pick:glance-graph-tab"
+    }
+  ],
+  "reservations": 1
+}

@@ -1,0 +1,10 @@
+{
+  "id": "wind-slope-goal-uncertain",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "wait:goal-uncertain"
+    }
+  ],
+  "reservations": 0
+}

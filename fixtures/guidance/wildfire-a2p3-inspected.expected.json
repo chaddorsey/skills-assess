@@ -1,0 +1,10 @@
+{
+  "id": "wildfire-a2p3-inspected",
+  "steps": [
+    {
+      "label": "run-ended",
+      "code": "wait:already-inspected"
+    }
+  ],
+  "reservations": 0
+}

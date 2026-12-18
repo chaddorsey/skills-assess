@@ -1,0 +1,294 @@
+{
+  "id": "wildfire-a2p3-base",
+  "synthetic": true,
+  "about": "A confirmed drought investigation; two zones of one run differ only in drought; the run has ended; the graph is available and the student has not looked at it.",
+  "sim": "wildfire-model",
+  "page": "a2p3",
+  "mode": "local",
+  "partner": null,
+  "capabilities": {
+    "graph": true,
+    "graphTelemetry": true,
+    "claims": false,
+    "savedRuns": false,
+    "storyboard": false
+  },
+  "steps": [
+    {
+      "label": "run-ended",
+      "throughSeq": 8,
+      "phase": "decide",
+      "ui": {
+        "revision": "ui-0",
+        "editing": false,
+        "alternativeView": null,
+        "quiet": false,
+        "busy": [],
+        "foreground": true
+      },
+      "goal": {
+        "status": "confirmed",
+        "kind": "causal",
+        "focal": "drought",
+        "revision": "goal-1"
+      }
+    },
+    {
+      "label": "before-the-glance",
+      "throughSeq": 8,
+      "phase": "recheck",
+      "ui": {
+        "revision": "ui-0",
+        "editing": false,
+        "alternativeView": null,
+        "quiet": false,
+        "busy": [],
+        "foreground": true
+      },
+      "goal": {
+        "status": "confirmed",
+        "kind": "causal",
+        "focal": "drought",
+        "revision": "goal-1"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "seq": 1,
+      "at": 1795154101500,
+      "rung": null,
+      "kind": "session",
+      "sessionId": "fixture-guidance-base",
+      "persisted": false
+    },
+    {
+      "seq": 2,
+      "at": 1795154103000,
+      "rung": "a2p3",
+      "kind": "rung",
+      "enteredRung": "a2p3"
+    },
+    {
+      "seq": 3,
+      "at": 1795154106000,
+      "rung": "a2p3",
+      "kind": "student-event",
+      "name": "SparkButtonClicked",
+      "actor": "student",
+      "causeSeq": null,
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 4,
+      "at": 1795154109000,
+      "rung": "a2p3",
+      "kind": "student-event",
+      "name": "SparkPlaced",
+      "data": {
+        "x": 0.25,
+        "y": 0.5,
+        "elevation": 600
+      },
+      "actor": "student",
+      "causeSeq": null,
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 5,
+      "at": 1795154112000,
+      "rung": "a2p3",
+      "kind": "student-event",
+      "name": "SparkButtonClicked",
+      "actor": "student",
+      "causeSeq": null,
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 6,
+      "at": 1795154115000,
+      "rung": "a2p3",
+      "kind": "student-event",
+      "name": "SparkPlaced",
+      "data": {
+        "x": 0.75,
+        "y": 0.5,
+        "elevation": 600
+      },
+      "actor": "student",
+      "causeSeq": null,
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 7,
+      "at": 1795154118000,
+      "rung": "a2p3",
+      "kind": "student-event",
+      "name": "SimulationStarted",
+      "data": {
+        "preset": "plainsTwoZone",
+        "modelWidth": 120000,
+        "modelHeight": 80000,
+        "gridWidth": 240,
+        "cellSize": 500,
+        "gridHeight": 160,
+        "sparks": [
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "zoneIdx": 0,
+            "tpi": [
+              -3.25,
+              -1.5,
+              0.75
+            ]
+          },
+          {
+            "x": 0.75,
+            "y": 0.5,
+            "zoneIdx": 1,
+            "tpi": [
+              2.5,
+              1.25,
+              -0.5
+            ]
+          }
+        ],
+        "maxTimeStep": 180,
+        "modelDayInSeconds": 8,
+        "windSpeed": 0,
+        "windDirection": 0,
+        "neighborsDist": 2.5,
+        "minCellBurnTime": 200,
+        "heightmapMaxElevation": 20000,
+        "tpiBands": [
+          3,
+          8,
+          15
+        ],
+        "tpiMarginFraction": 0.02,
+        "tpiDebug": false,
+        "zonesCount": 2,
+        "zones": [
+          {
+            "vegetation": "Shrub",
+            "terrainType": "Plains",
+            "droughtLevel": "Mild Drought"
+          },
+          {
+            "vegetation": "Shrub",
+            "terrainType": "Plains",
+            "droughtLevel": "Medium Drought"
+          }
+        ],
+        "towns": [],
+        "fillTerrainEdges": true,
+        "riverData": "data/river-texmap.png",
+        "windScaleFactor": 0.2,
+        "showModelDimensions": false,
+        "fireLineDelay": 1440,
+        "helitackDelay": 240,
+        "maxFireLineLength": 15000,
+        "helitackDropRadius": 2640,
+        "showBurnIndex": false,
+        "showVegetationKey": false,
+        "terrainGlyphContrast": [
+          6,
+          6,
+          6,
+          7
+        ],
+        "terrainGlyphContrastBurnt": 6,
+        "showZoneLines": true,
+        "showCoordsOnClick": false,
+        "unburntIslandProbability": 0.5,
+        "fireSurvivalProbability": 0.1,
+        "droughtIndexLocked": false,
+        "severeDroughtAvailable": false,
+        "riverColor": [
+          0.067,
+          0.529,
+          0.882,
+          1
+        ],
+        "fireLineAvailable": false,
+        "helitackAvailable": false,
+        "forestWithSuppressionAvailable": false,
+        "logMonitor": false,
+        "hazbotRules": 23,
+        "hazbotSidebar": false,
+        "bottomBarBaseline": false,
+        "topLines": false,
+        "cameraSettings": false,
+        "fireLineMarkers": [],
+        "wind": {
+          "speed": 0,
+          "direction": 0,
+          "scaleFactor": 0.2
+        },
+        "speedMultiplier": 1,
+        "speedLabel": "1x"
+      },
+      "actor": "student",
+      "causeSeq": null,
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 8,
+      "at": 1795154121000,
+      "rung": "a2p3",
+      "kind": "student-event",
+      "name": "SimulationEnded",
+      "data": {
+        "reason": "ByItself",
+        "outcome": {
+          "durationMinutes": 402.5,
+          "durationHours": 6.7083,
+          "zones": [
+            {
+              "zoneIndex": 0,
+              "burnPercentage": 10.0826,
+              "burnedAcres": 11202.9385,
+              "burnRates": [
+                0.0114,
+                0.0342,
+                0.0455,
+                0.0797,
+                0.1252,
+                0.0683
+              ],
+              "maxBurnRate": 0.1252,
+              "timeOfMaxBurnRate": 5
+            },
+            {
+              "zoneIndex": 1,
+              "burnPercentage": 19.2875,
+              "burnedAcres": 21430.5,
+              "burnRates": [
+                0.0228,
+                0.0683,
+                0.1366,
+                0.2049,
+                0.2618,
+                0.1935,
+                0.0911
+              ],
+              "maxBurnRate": 0.2618,
+              "timeOfMaxBurnRate": 5
+            }
+          ],
+          "towns": []
+        }
+      },
+      "actor": "student",
+      "causeSeq": null,
+      "assistance": "unaided",
+      "supportSeq": null
+    }
+  ]
+}

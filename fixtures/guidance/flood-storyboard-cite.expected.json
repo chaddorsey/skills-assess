@@ -1,0 +1,14 @@
+{
+  "id": "flood-storyboard-cite",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "pick:indicate-evidence-shelf"
+    },
+    {
+      "label": "before-the-move",
+      "code": "pick:indicate-evidence-shelf"
+    }
+  ],
+  "reservations": 1
+}

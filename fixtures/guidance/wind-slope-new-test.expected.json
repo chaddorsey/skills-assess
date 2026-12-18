@@ -1,0 +1,14 @@
+{
+  "id": "wind-slope-new-test",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "pick:identify-extra-difference"
+    },
+    {
+      "label": "new-test-started",
+      "code": "cancel:new-run"
+    }
+  ],
+  "reservations": 0
+}

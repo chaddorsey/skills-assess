@@ -1,0 +1,10 @@
+{
+  "id": "flood-storyboard-missing-frames",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "wait:missing-evidence"
+    }
+  ],
+  "reservations": 0
+}

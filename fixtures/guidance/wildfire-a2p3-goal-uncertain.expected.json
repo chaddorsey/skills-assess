@@ -1,0 +1,10 @@
+{
+  "id": "wildfire-a2p3-goal-uncertain",
+  "steps": [
+    {
+      "label": "run-ended",
+      "code": "wait:goal-uncertain"
+    }
+  ],
+  "reservations": 0
+}

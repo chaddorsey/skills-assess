@@ -1,0 +1,14 @@
+{
+  "id": "wildfire-a2p3-new-run",
+  "steps": [
+    {
+      "label": "run-ended",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "new-run-started",
+      "code": "cancel:new-run"
+    }
+  ],
+  "reservations": 0
+}

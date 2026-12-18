@@ -1,0 +1,10 @@
+{
+  "id": "flood-storyboard-no-claim",
+  "steps": [
+    {
+      "label": "story-reviewed",
+      "code": "wait:no-claim"
+    }
+  ],
+  "reservations": 0
+}
