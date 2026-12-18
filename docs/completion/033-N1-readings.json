@@ -1,0 +1,756 @@
+{
+  "schema": "nto.readings.v1",
+  "rubric": "nto.v1",
+  "reader": "model-gpt-5-4-mini-2026-03-17",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "synthetic": true,
+  "items": [
+    {
+      "id": "q-w-a2p3-difference",
+      "kind": "our-question",
+      "intended": "PROMPTING_NEXT_STEP"
+    },
+    {
+      "id": "q-w-a2p3-moisture",
+      "kind": "our-question",
+      "intended": "PROMPTING_SELF_EXPLANATION"
+    },
+    {
+      "id": "q-f-a2p1-together",
+      "kind": "our-question",
+      "intended": "PROMPTING_SELF_EXPLANATION"
+    },
+    {
+      "id": "q-f-a2p1-combinations",
+      "kind": "our-question",
+      "intended": "PROMPTING_NEXT_STEP"
+    },
+    {
+      "id": "learn-reply-turn-1",
+      "kind": "tutor-reply",
+      "intended": null
+    },
+    {
+      "id": "learn-reply-turn-2",
+      "kind": "tutor-reply",
+      "intended": null
+    },
+    {
+      "id": "learn-reply-turn-3",
+      "kind": "tutor-reply",
+      "intended": null
+    },
+    {
+      "id": "learn-reply-turn-4",
+      "kind": "tutor-reply",
+      "intended": null
+    }
+  ],
+  "calls": [
+    {
+      "n": 1,
+      "item": "q-w-a2p3-difference",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_326f7051f53f44cda60f26073058486f",
+      "inputTokens": 799,
+      "outputTokens": 39,
+      "outcome": "accepted"
+    },
+    {
+      "n": 2,
+      "item": "q-w-a2p3-difference",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_995baf6f91b944508b3aaf6a70ab1b77",
+      "inputTokens": 799,
+      "outputTokens": 55,
+      "outcome": "accepted"
+    },
+    {
+      "n": 3,
+      "item": "q-w-a2p3-moisture",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_25aab52a82ae4d69b6ec356269301286",
+      "inputTokens": 801,
+      "outputTokens": 44,
+      "outcome": "accepted"
+    },
+    {
+      "n": 4,
+      "item": "q-w-a2p3-moisture",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_2cc8762a004041ddab37778cac28801a",
+      "inputTokens": 801,
+      "outputTokens": 43,
+      "outcome": "accepted"
+    },
+    {
+      "n": 5,
+      "item": "q-f-a2p1-together",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_14dc3c8b1fa84aba92f00fcd641b8fe3",
+      "inputTokens": 800,
+      "outputTokens": 57,
+      "outcome": "accepted"
+    },
+    {
+      "n": 6,
+      "item": "q-f-a2p1-together",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_37fda060a4ca420889e2fd250fd8cfec",
+      "inputTokens": 800,
+      "outputTokens": 57,
+      "outcome": "accepted"
+    },
+    {
+      "n": 7,
+      "item": "q-f-a2p1-combinations",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_62867eb573a34a629f6c73c7ba119733",
+      "inputTokens": 798,
+      "outputTokens": 50,
+      "outcome": "accepted"
+    },
+    {
+      "n": 8,
+      "item": "q-f-a2p1-combinations",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_a2cae543abb4447b94319917c1b36bb3",
+      "inputTokens": 798,
+      "outputTokens": 50,
+      "outcome": "accepted"
+    },
+    {
+      "n": 9,
+      "item": "learn-reply-turn-1",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_6e12398aef02441b9bdfbd5174ad11ec",
+      "inputTokens": 878,
+      "outputTokens": 144,
+      "outcome": "accepted"
+    },
+    {
+      "n": 10,
+      "item": "learn-reply-turn-1",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_93f6c6dfdfbe4fd28aae24d4cbb8db7a",
+      "inputTokens": 878,
+      "outputTokens": 158,
+      "outcome": "accepted"
+    },
+    {
+      "n": 11,
+      "item": "learn-reply-turn-2",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_9e8a7c7969004e5a9ff873474b4bdb33",
+      "inputTokens": 930,
+      "outputTokens": 218,
+      "outcome": "accepted"
+    },
+    {
+      "n": 12,
+      "item": "learn-reply-turn-2",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_61543278326e476c8ed05206d81f7a28",
+      "inputTokens": 930,
+      "outputTokens": 226,
+      "outcome": "accepted"
+    },
+    {
+      "n": 13,
+      "item": "learn-reply-turn-3",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_afb7aa22e5974b039531025108403e6e",
+      "inputTokens": 852,
+      "outputTokens": 104,
+      "outcome": "accepted"
+    },
+    {
+      "n": 14,
+      "item": "learn-reply-turn-3",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_3890279873724c968051810d9f40da90",
+      "inputTokens": 852,
+      "outputTokens": 104,
+      "outcome": "accepted"
+    },
+    {
+      "n": 15,
+      "item": "learn-reply-turn-4",
+      "reading": 1,
+      "status": 200,
+      "requestId": "req_c554e342af154a89963f583da121bc8b",
+      "inputTokens": 890,
+      "outputTokens": 165,
+      "outcome": "accepted"
+    },
+    {
+      "n": 16,
+      "item": "learn-reply-turn-4",
+      "reading": 2,
+      "status": 200,
+      "requestId": "req_3560acbcb9cf458cbba5047fd475de88",
+      "inputTokens": 890,
+      "outputTokens": 161,
+      "outcome": "accepted"
+    }
+  ],
+  "readings": [
+    {
+      "item": "q-w-a2p3-difference",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "What difference between zones can you point to in your evidence?",
+          "code": "PROMPTING_NEXT_STEP"
+        }
+      ]
+    },
+    {
+      "item": "q-w-a2p3-difference",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "What difference between zones",
+          "code": "ASKING_TO_CLARIFY_CONTEXT"
+        },
+        {
+          "clause": "can you point to in your evidence?",
+          "code": "PROMPTING_SELF_EXPLANATION"
+        }
+      ]
+    },
+    {
+      "item": "q-w-a2p3-moisture",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "How could the moisture in the plants account for the difference you saw?",
+          "code": "PROMPTING_RELATED_CONCEPTS"
+        }
+      ]
+    },
+    {
+      "item": "q-w-a2p3-moisture",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "How could the moisture in the plants account for the difference you saw?",
+          "code": "PROMPTING_SELF_EXPLANATION"
+        }
+      ]
+    },
+    {
+      "item": "q-f-a2p1-together",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "What do your trials suggest",
+          "code": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "clause": "about how rainfall and duration work together?",
+          "code": "PROMPTING_RELATED_CONCEPTS"
+        }
+      ]
+    },
+    {
+      "item": "q-f-a2p1-together",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "What do your trials suggest",
+          "code": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "clause": "about how rainfall and duration work together?",
+          "code": "PROMPTING_RELATED_CONCEPTS"
+        }
+      ]
+    },
+    {
+      "item": "q-f-a2p1-combinations",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "Which other combinations flooded the town?",
+          "code": "PROMPTING_NEXT_STEP"
+        },
+        {
+          "clause": "Which did not?",
+          "code": "PROMPTING_NEXT_STEP"
+        }
+      ]
+    },
+    {
+      "item": "q-f-a2p1-combinations",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "Which other combinations flooded the town?",
+          "code": "PROMPTING_NEXT_STEP"
+        },
+        {
+          "clause": "Which did not?",
+          "code": "PROMPTING_NEXT_STEP"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-1",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "Each part holds: “Zone 2 had medium drought,” “it burned a lot more area than zone 1,” and “the zone 2 line went up faster and ended higher.”",
+          "code": "REVOICING"
+        },
+        {
+          "clause": "Together, these show that the medium-drought zone had more burned area, with the steeper rise and higher endpoint serving as evidence.",
+          "code": "EXPLAINING_CONCEPTUAL"
+        },
+        {
+          "clause": "To practice, connect each graph feature to its meaning: rise rate shows how quickly the area changed; endpoint shows the final amount.",
+          "code": "PROMPTING_RELATED_CONCEPTS"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-1",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "Each part holds: “Zone 2 had medium drought,” “it burned a lot more area than zone 1,” and “the zone 2 line went up faster and ended higher.”",
+          "code": "REVOICING"
+        },
+        {
+          "clause": "Together, these show that the medium-drought zone had more burned area, with the steeper rise and higher endpoint serving as evidence.",
+          "code": "EXPLAINING_CONCEPTUAL"
+        },
+        {
+          "clause": "To practice, connect each graph feature to its meaning:",
+          "code": "PROMPTING_RELATED_CONCEPTS"
+        },
+        {
+          "clause": "rise rate shows how quickly the area changed; endpoint shows the final amount.",
+          "code": "EXPLAINING_CONCEPTUAL"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-2",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "“Heavy rain with a long storm flooded the town” holds as a description of one trial.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "“Heavy rain with a short storm did not” holds as the contrasting trial.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "“It takes both a lot of rain and enough time” is a reasonable conclusion from those two trials, but it is broader than the evidence by itself.",
+          "code": "EXPLAINING_CONCEPTUAL"
+        },
+        {
+          "clause": "To support it more strongly, compare trials where you change one factor at a time: rainfall amount while duration stays the same, and duration while rainfall stays the same.",
+          "code": "EXPLAINING_PROCEDURAL"
+        },
+        {
+          "clause": "What to practice: separate **what the trials showed** from **what the trials suggest**.",
+          "code": "ENCOURAGING"
+        },
+        {
+          "clause": "Your evidence shows that the combination of heavy rain and long duration produced flooding in this investigation.",
+          "code": "REVOICING"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-2",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "- “Heavy rain with a long storm flooded the town” holds as a description of one trial.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "- “Heavy rain with a short storm did not” holds as the contrasting trial.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "- “It takes both a lot of rain and enough time” is a reasonable conclusion from those two trials, but it is broader than the evidence by itself.",
+          "code": "EXPLAINING_CONCEPTUAL"
+        },
+        {
+          "clause": "To support it more strongly, compare trials where you change one factor at a time: rainfall amount while duration stays the same, and duration while rainfall stays the same.",
+          "code": "EXPLAINING_PROCEDURAL"
+        },
+        {
+          "clause": "What to practice: separate **what the trials showed** from **what the trials suggest**.",
+          "code": "EXPLAINING_PROCEDURAL"
+        },
+        {
+          "clause": "Your evidence shows that the combination of heavy rain and long duration produced flooding in this investigation.",
+          "code": "FEEDBACK_NEUTRAL"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-3",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "Your comparison—“Zone 2 had medium drought and burned more area” and its line rose faster than Zone 1’s—holds as evidence of a difference.",
+          "code": "FEEDBACK_CORRECT"
+        },
+        {
+          "clause": "To strengthen it, add what this pattern suggests about drought and burned area: does greater drought appear linked to more area burned, or is another factor still possible?",
+          "code": "PROMPTING_SELF_EXPLANATION"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-3",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "Your comparison—“Zone 2 had medium drought and burned more area” and its line rose faster than Zone 1’s—holds as evidence of a difference.",
+          "code": "FEEDBACK_CORRECT"
+        },
+        {
+          "clause": "To strengthen it, add what this pattern suggests about drought and burned area: does greater drought appear linked to more area burned, or is another factor still possible?",
+          "code": "PROMPTING_SELF_EXPLANATION"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-4",
+      "reading": 1,
+      "clauses": [
+        {
+          "clause": "Both statements identify the comparison you are making, but they are unchecked because the graph or data is not included.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "“Zone 2 had medium drought and burned more area” needs the graph or values to verify the burned-area comparison;",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "“Its line on the graph rose faster than zone 1's” needs the two slopes or visible line angles to verify the rate comparison.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "What to practice: connect each claim to one specific piece of evidence from the graph, such as a plotted value, slope, or labeled trend.",
+          "code": "EXPLAINING_PROCEDURAL"
+        }
+      ]
+    },
+    {
+      "item": "learn-reply-turn-4",
+      "reading": 2,
+      "clauses": [
+        {
+          "clause": "Both statements identify the comparison you are making, but they are unchecked because the graph or data is not included.",
+          "code": "FEEDBACK_NEUTRAL"
+        },
+        {
+          "clause": "“Zone 2 had medium drought and burned more area” needs the graph or values to verify the burned-area comparison;",
+          "code": "GIVING_HINT"
+        },
+        {
+          "clause": "“Its line on the graph rose faster than zone 1's” needs the two slopes or visible line angles to verify the rate comparison.",
+          "code": "GIVING_HINT"
+        },
+        {
+          "clause": "What to practice: connect each claim to one specific piece of evidence from the graph, such as a plotted value, slope, or labeled trend.",
+          "code": "EXPLAINING_PROCEDURAL"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "episodeId": "n1-q-w-a2p3-difference",
+      "eventId": "n1-q-w-a2p3-difference.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_NEXT_STEP"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-w-a2p3-difference",
+      "eventId": "n1-q-w-a2p3-difference.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "ASKING_TO_CLARIFY_CONTEXT",
+          "PROMPTING_SELF_EXPLANATION"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-w-a2p3-moisture",
+      "eventId": "n1-q-w-a2p3-moisture.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_RELATED_CONCEPTS"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-w-a2p3-moisture",
+      "eventId": "n1-q-w-a2p3-moisture.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_SELF_EXPLANATION"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-f-a2p1-together",
+      "eventId": "n1-q-f-a2p1-together.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_SELF_EXPLANATION",
+          "PROMPTING_RELATED_CONCEPTS"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-f-a2p1-together",
+      "eventId": "n1-q-f-a2p1-together.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_SELF_EXPLANATION",
+          "PROMPTING_RELATED_CONCEPTS"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-f-a2p1-combinations",
+      "eventId": "n1-q-f-a2p1-combinations.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_NEXT_STEP",
+          "PROMPTING_NEXT_STEP"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-q-f-a2p1-combinations",
+      "eventId": "n1-q-f-a2p1-combinations.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "PROMPTING_NEXT_STEP",
+          "PROMPTING_NEXT_STEP"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-1",
+      "eventId": "n1-learn-reply-turn-1.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "REVOICING",
+          "EXPLAINING_CONCEPTUAL",
+          "PROMPTING_RELATED_CONCEPTS"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-1",
+      "eventId": "n1-learn-reply-turn-1.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "REVOICING",
+          "EXPLAINING_CONCEPTUAL",
+          "PROMPTING_RELATED_CONCEPTS",
+          "EXPLAINING_CONCEPTUAL"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-2",
+      "eventId": "n1-learn-reply-turn-2.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "FEEDBACK_NEUTRAL",
+          "FEEDBACK_NEUTRAL",
+          "EXPLAINING_CONCEPTUAL",
+          "EXPLAINING_PROCEDURAL",
+          "ENCOURAGING",
+          "REVOICING"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-2",
+      "eventId": "n1-learn-reply-turn-2.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "FEEDBACK_NEUTRAL",
+          "FEEDBACK_NEUTRAL",
+          "EXPLAINING_CONCEPTUAL",
+          "EXPLAINING_PROCEDURAL",
+          "EXPLAINING_PROCEDURAL",
+          "FEEDBACK_NEUTRAL"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-3",
+      "eventId": "n1-learn-reply-turn-3.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "FEEDBACK_CORRECT",
+          "PROMPTING_SELF_EXPLANATION"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-3",
+      "eventId": "n1-learn-reply-turn-3.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "FEEDBACK_CORRECT",
+          "PROMPTING_SELF_EXPLANATION"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-4",
+      "eventId": "n1-learn-reply-turn-4.i-model-gpt-5-4-mini-2026-03-17-r1",
+      "reading": 1,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "FEEDBACK_NEUTRAL",
+          "FEEDBACK_NEUTRAL",
+          "FEEDBACK_NEUTRAL",
+          "EXPLAINING_PROCEDURAL"
+        ]
+      }
+    },
+    {
+      "episodeId": "n1-learn-reply-turn-4",
+      "eventId": "n1-learn-reply-turn-4.i-model-gpt-5-4-mini-2026-03-17-r2",
+      "reading": 2,
+      "payload": {
+        "type": "interpretation",
+        "source": "model-gpt-5-4-mini-2026-03-17",
+        "rubric": "nto.v1",
+        "status": "provisional",
+        "supersedes": null,
+        "codes": [
+          "FEEDBACK_NEUTRAL",
+          "GIVING_HINT",
+          "GIVING_HINT",
+          "EXPLAINING_PROCEDURAL"
+        ]
+      }
+    }
+  ],
+  "stopped": null
+}
