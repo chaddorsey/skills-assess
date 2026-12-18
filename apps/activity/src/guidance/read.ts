@@ -45,6 +45,9 @@ export interface Capabilities {
   readonly storyboard: boolean;
   // Unit Q1: the page has the owl (`owl=1`), so a question can be put to the student. Absent: it cannot.
   readonly owl?: boolean;
+  // Unit M1: the siblings of the page's family (`family=`), in the family's order. Absent or empty: the page has no
+  // family, and no sign or triad can be shown.
+  readonly family?: readonly string[];
 }
 
 // How one simulation's native events read (guidance/adapters/*.ts).
@@ -114,6 +117,9 @@ export interface Investigation {
   readonly claims: readonly ClaimRead[];
   readonly shelf: readonly { readonly item: string; readonly startedSeq: number; readonly page: string | null }[];
   readonly story: StoryRead | null;
+  // Unit M1: the ideas (statement ids) any sign has shown on this page so far, by whoever put it up, in first-shown
+  // order. Ids only; never a sign's words.
+  readonly signsShown: readonly string[];
   // What could not be read, by code.
   readonly unknown: readonly string[];
 }
@@ -207,6 +213,13 @@ export function readInvestigation(
       story = { frames, drawer: doc.drawer.map((d) => ({ kind: d.kind, ref: d.ref })), lastOpSeq: prefix.filter((e) => e.kind === "storyboard").at(-1)?.seq ?? 0 };
     }
   }
+  const signsShown: string[] = [];
+  for (const e of here) {
+    if (e.kind !== "action-dispatched") continue;
+    const a = e.action;
+    const ideas = a.type === "showSigns" || a.type === "familyDeliberate" ? a.signs.map((x) => x.idea) : a.type === "changeSign" || a.type === "changeMyMind" ? [a.idea] : [];
+    for (const idea of ideas) if (!signsShown.includes(idea)) signsShown.push(idea);
+  }
   return {
     sim: o.adapter.sim,
     page: o.page,
@@ -222,6 +235,7 @@ export function readInvestigation(
     claims,
     shelf: saved,
     story,
+    signsShown,
     unknown,
   };
 }

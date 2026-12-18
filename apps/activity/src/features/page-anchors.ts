@@ -17,6 +17,7 @@
 import type { AnchorLookup, AnchorLocator, SimVocabulary } from "@hazbot/contracts";
 import type { CompanionTargets } from "./actions";
 import { tourOn } from "./tour";
+import { GUIDANCE_PAGE_ANCHORS } from "../guidance/page-anchors";
 
 export const PAGE_ANCHOR_PREFIX = "page:";
 // Plan 031 iteration 3 (I3-N9; docs/completion/031-N.md "Iteration 3"): the first-time flow's anchors (unit F) are named
@@ -98,7 +99,7 @@ export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Recor
 
 // A page anchor's rectangle on our page, in viewport pixels; not found when the control is absent, hidden or empty.
 export function pageAnchorRect(id: string, doc: Document = document): AnchorLookup {
-  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id] ?? NEXT_PAGE_ANCHORS[id] ?? FLOW_PAGE_ANCHORS[id];
+  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id] ?? ARC_PAGE_ANCHORS[id] ?? NEXT_PAGE_ANCHORS[id] ?? FLOW_PAGE_ANCHORS[id] ?? GUIDANCE_PAGE_ANCHORS[id];
   if (loc === undefined || loc.by !== "css") return { found: false, testId: id };
   const el = doc.querySelector(loc.selector);
   if (!el || !el.isConnected) return { found: false, testId: id };
@@ -124,10 +125,13 @@ export function withPageTargets(
   intro: boolean = false,
   // Plan 031 iteration 2, I2-P1: with next=1, the Next page button (NEXT_PAGE_ANCHORS), with the page anchors. Default false.
   next: boolean = false,
+  // Plan 033, unit M1: with a guidance mode on the page, the places Hazbot may attend to for guidance
+  // (guidance/page-anchors.ts GUIDANCE_PAGE_ANCHORS), with the page anchors. Default false: exactly as before.
+  guidance: boolean = false,
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
-  if (!tourOn(search) && !also && !intro && !next) return { targets: base, refused: null };
+  if (!tourOn(search) && !also && !intro && !next && !guidance) return { targets: base, refused: null };
   // Plan 030 Part C: the arc's anchors with the intro's (intro=1 only). Plan 031 I2-P1: the Next page button (next=1).
-  const added = withPageAnchors(base?.vocabulary ?? vocabulary, { ...(intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS, ...FLOW_PAGE_ANCHORS } : {}), ...(next ? NEXT_PAGE_ANCHORS : {}) });
+  const added = withPageAnchors(base?.vocabulary ?? vocabulary, { ...(intro ? { ...INTRO_PAGE_ANCHORS, ...ARC_PAGE_ANCHORS, ...FLOW_PAGE_ANCHORS } : {}), ...(next ? NEXT_PAGE_ANCHORS : {}), ...(guidance ? GUIDANCE_PAGE_ANCHORS : {}) });
   if (!added.ok) return { targets: base, refused: added.reason };
   return {
     refused: null,

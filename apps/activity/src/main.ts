@@ -12,7 +12,7 @@
 // lacks is a stated start-up error, K3), its scripts, and whether it has the
 // engine the URL asks for (`engine=causal`; features/engine.ts).
 import { createBridge, createLaraHost, type LaraHost, type RecordedMessage } from "@hazbot/sim-host";
-import type { Rect, SimAdapter, StreamEvent, SurfaceId } from "@hazbot/contracts";
+import type { AnyAnchorId, Rect, SiblingId, SimAdapter, StreamEvent, SurfaceId } from "@hazbot/contracts";
 import { createSurface, type Surface } from "./surface";
 import { bootSim, createSimFrame, showStartError } from "./sim-frame";
 import { SIM_KEYS, simByKey } from "./sims/index";
@@ -220,7 +220,9 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const questionPoint = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null;
   // Plan 030, unit U7: with intro=1, the intro sequence's page anchor `page:save-run` (features/page-anchors.ts
   // INTRO_PAGE_ANCHORS) as well, for the wordless point at "Save this run". Without it, exactly as before.
-  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint, introOn(search), nextOn(search));
+  // Plan 033, unit M1: with a guidance mode, the places of our page Hazbot may attend to for guidance as well
+  // (guidance/page-anchors.ts). Without a `guidance` parameter, exactly as before.
+  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint, introOn(search), nextOn(search), resolveGuidance(search).mounted);
   if (paged.refused !== null) debug.pageAnchorsRefused = paged.refused;
   const actions = mountActions(ctx, bridge, hazbot, page.id, family, paged.targets);
   companion?.mount(actions.record);
@@ -561,6 +563,8 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
           // Unit Q1 (docs/completion/033-Q1.md): on a page with the owl, a question of the reviewed allowlist may be
           // asked through the page's single gate (source `rules`), and a "Not now" is heard from the owl's own event.
           owl: owl !== undefined,
+          // Unit M1 (docs/completion/033-M1.md): the page's family, when it has one (`family=`).
+          ...(family ? { family: family.ids } : {}),
           onOwlDismissed: (listener) => {
             const heard = (e: Event): void => {
               const seq = (e as CustomEvent<{ askedSeq: number | null }>).detail?.askedSeq;
@@ -569,7 +573,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
             window.addEventListener("owl:dismissed", heard);
             return () => window.removeEventListener("owl:dismissed", heard);
           },
-          ...(engine !== null || owl !== undefined
+          ...(engine !== null || owl !== undefined || family !== undefined
             ? {
                 delivery: {
                   startBounded: (intent, o) => (engine !== null ? engine.startBounded(intent, o) : { ok: false, reason: "invalid-request", detail: "this page has no engine" }),
@@ -583,6 +587,34 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
                         },
                       }
                     : {}),
+                  // Unit M1: a sign or a triad through the page's single gate, with the existing family actions (the
+                  // siblings enter, then ONE showSigns in the layout statement signs use); and their leaving.
+                  ...(family !== undefined
+                    ? {
+                        showSigns: async (signs: readonly { readonly sibling: string; readonly idea: string; readonly text: string }[]) => {
+                          const siblings = signs.map((x) => x.sibling) as SiblingId[];
+                          const enter = await actions.dispatcher.dispatch({ source: "rules", action: { type: "familyEnter", siblings } }).completed;
+                          if (!enter.ok) return { ok: false as const, reason: enter.code };
+                          const shown = await actions.dispatcher.dispatch({ source: "rules", action: { type: "showSigns", presenter: "sibling", signs: signs.map((x) => ({ sibling: x.sibling as SiblingId, idea: x.idea, text: x.text })), layout: "stagger" } }).accepted;
+                          return shown.ok ? { ok: true as const, seq: shown.seq } : { ok: false as const, reason: shown.code };
+                        },
+                        dismissSigns: (siblings: readonly string[]) => void actions.dispatcher.dispatch({ source: "rules", action: { type: "familyLeave", siblings: siblings as SiblingId[] } }),
+                      }
+                    : {}),
+                  // Unit M1: Hazbot attends to a place of our page outside the ladder (the native move attend:hazbot):
+                  // he goes there, the place pulses, he points; and lets go.
+                  attend: async (anchor: string) => {
+                    const id = anchor as AnyAnchorId;
+                    const moved = await actions.dispatcher.dispatch({ source: "rules", action: { type: "moveTo", target: { kind: "anchor", id } } }).accepted;
+                    if (!moved.ok) return { ok: false as const, reason: moved.code };
+                    void actions.dispatcher.dispatch({ source: "rules", action: { type: "pulse", anchor: id } });
+                    void actions.dispatcher.dispatch({ source: "rules", action: { type: "pointAt", target: { kind: "anchor", id } } });
+                    return { ok: true as const, seq: moved.seq };
+                  },
+                  release: () => {
+                    void actions.dispatcher.dispatch({ source: "rules", action: { type: "clearPulse" } });
+                    void actions.dispatcher.dispatch({ source: "rules", action: { type: "goHome" } });
+                  },
                   schedule: (fn, ms) => {
                     const t = window.setTimeout(fn, ms);
                     return () => window.clearTimeout(t);

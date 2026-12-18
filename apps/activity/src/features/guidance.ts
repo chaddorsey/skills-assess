@@ -101,7 +101,9 @@ const composing = (): boolean => {
 };
 
 export function mountGuidance(
-  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart; readonly tutorAnchor?: () => { readonly x: number; readonly y: number; readonly width: number; readonly height: number }; readonly owl?: boolean; readonly onOwlDismissed?: (listener: (askedSeq: number) => void) => () => void },
+  o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart; readonly tutorAnchor?: () => { readonly x: number; readonly y: number; readonly width: number; readonly height: number }; readonly owl?: boolean; readonly onOwlDismissed?: (listener: (askedSeq: number) => void) => () => void;
+    // Unit M1: the siblings of the page's family (`family=`), in its order; absent: the page has no family.
+    readonly family?: readonly string[] },
 ): GuidanceHandle {
   const header = guidanceHeader(o.record.entries(), o.record.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev");
   // Unit G5: a reloaded page continues the journal the server holds for this visit, so what was already decided and
@@ -145,8 +147,10 @@ export function mountGuidance(
   const goal = statedGoalOf(search);
   // Unit Q1: on a page with the owl, a question of the catalog's draft allowlist may be chosen. Drafts are allowed
   // because this is the reviewer build (DRAFT_QUESTIONS_ALLOWED); a session that cannot deliver only plans them.
+  // Unit M1: on a page with the family, a sign or a triad of the catalog may be chosen (last, after the questions).
+  const familyIds = o.family ?? [];
   const coordinator = reading
-    ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: { ...reading.capabilities, owl: o.owl === true }, drafts: DRAFT_QUESTIONS_ALLOWED })
+    ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: { ...reading.capabilities, owl: o.owl === true, ...(familyIds.length > 0 ? { family: familyIds } : {}) }, drafts: DRAFT_QUESTIONS_ALLOWED, family: familyIds.length > 0 })
     : null;
   const t0 = o.record.entries()[0]?.at ?? 0;
   let queued = false;
@@ -156,7 +160,8 @@ export function mountGuidance(
     const end = prefix.at(-1);
     // Unit Q1: a question still open on the owl's card makes the page busy for every decision maker, so a second
     // question (or any other move) is never put beside it.
-    const busy = deliverer && deliverer.openQuestions().length > 0 ? ["owl-question"] : [];
+    // Unit M1: so do signs guidance put up that are still up, and Hazbot attending to a place for guidance.
+    const busy = [...(deliverer && deliverer.openQuestions().length > 0 ? ["owl-question"] : []), ...(deliverer && deliverer.openShowings().length > 0 ? ["family-signs"] : []), ...(deliverer && deliverer.attending() ? ["hazbot-attending"] : [])];
     return { prefix, ui: { ...UI_AT_REST, busy, revision: `seq-${end?.seq ?? 0}`, editing: composing(), foreground: typeof document === "undefined" || document.visibilityState !== "hidden" }, goal, elapsedMs: Math.max(0, (at ?? end?.at ?? t0) - t0) };
   };
   // Unit G5 (guidance/delivery.ts): only a session the SERVER allowed to deliver, on a page that gave the ladder's
@@ -164,8 +169,9 @@ export function mountGuidance(
   const ports = o.delivery;
   if (coordinator && ports && inner.header.session.delivery) {
     // The pilot's glance arm delivers the native gesture only; the reviewer experiment delivers questions only.
-    const delivers = inner.header.session.condition === "g5-glance" ? { native: true, questions: false } : { native: false, questions: true };
-    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy, page: o.page, delivers, reconsider: () => consider() });
+    // Unit M1: the reviewer experiment also delivers a sign or a triad, on a page with the family.
+    const delivers = inner.header.session.condition === "g5-glance" ? { native: true, questions: false, family: false } : { native: false, questions: true, family: true };
+    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy, page: o.page, delivers, family: familyIds, reconsider: () => consider() });
   }
   const consider = (): void => {
     queued = false;

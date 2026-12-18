@@ -1,0 +1,63 @@
+{
+  "schema": "guidance.family.v1",
+  "version": 1,
+  "source": "Plan 033, unit M1 (docs/completion/033-M1.md): the family's guidance moves. A SIGN is one sibling holding one approved statement; a TRIAD is three siblings each holding one. Each is bound to one page, one boundary and the evidence it needs, as the owl's draft questions are (probes.json). Only ids that exist and are approved in the product: `statements` are rows of the approved statement tables (packages/contracts/src/statements/wildfire.ts, flood.ts); `triad` is a row of the dispute triad tables (triads.ts) that is not retired, holds no proposal, and whose target is a statement of that page. The intro triads and the intro-only statements (intro-triads.ts) are NOT allowed here: the product keeps them to the intro modules, and two of its tests pin that (apps/activity/src/engine/external/flood-intro-r4.test.ts, apps/activity/src/sims/wildfire-model/facts/intro-statements.test.ts). So Wildfire a2p3 has NO triad bound: its dispute triads (TR-W-01, TR-W-02) each hold proposals that are in no statement table, and its only approved triad is the intro triad IW-6 (docs/completion/033-M1.md, for the owner). The words on a sign are never written here: they are the product's approved sign words for that id. `purpose` is plain language for a chooser and a reviewer; it is not shown to a learner. `nto` is null: no intended act has been assigned to a sign or a triad (docs/completion/033-NTO.md). The bindings (which statement, which boundary, which needs) are best guesses of 2026-12-18 without a curriculum review; `review` says so.",
+  "moves": [
+    {
+      "id": "sign-w-a2p3-two-factors",
+      "form": "sign",
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "boundary": "run-end",
+      "needs": [
+        "focal-contrast",
+        "graph-inspected"
+      ],
+      "statements": [
+        "ST-W-005"
+      ],
+      "triad": null,
+      "purpose": "One sibling holds up a rival idea about telling two changed factors apart, for the learner to weigh, test or dismiss.",
+      "nto": null,
+      "review": "binding-unreviewed"
+    },
+    {
+      "id": "sign-f-a2p1-heavy-rain",
+      "form": "sign",
+      "sim": "flooding-model",
+      "page": "a2p1",
+      "boundary": "claim-commit",
+      "needs": [
+        "claim-committed",
+        "runs-2"
+      ],
+      "statements": [
+        "ST-F-005"
+      ],
+      "triad": null,
+      "purpose": "One sibling holds up a rival idea about heavy rain and short storms, for the learner to weigh against their claim.",
+      "nto": null,
+      "review": "binding-unreviewed"
+    },
+    {
+      "id": "triad-f-a2p1-tr03",
+      "form": "triad",
+      "sim": "flooding-model",
+      "page": "a2p1",
+      "boundary": "run-end",
+      "needs": [
+        "runs-1",
+        "no-claim"
+      ],
+      "statements": [
+        "ST-F-008",
+        "ST-F-005",
+        "ST-F-006"
+      ],
+      "triad": "TR-F-03",
+      "purpose": "Three siblings each hold a different idea about how the amount of rain and the storm's length decide the flood; the learner may pick one to look into.",
+      "nto": null,
+      "review": "binding-unreviewed"
+    }
+  ]
+}

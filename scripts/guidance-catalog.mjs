@@ -19,7 +19,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '..');
 export const DATA_DIR = path.join(ROOT, 'docs/pedagogy/guidance');
 export const OUT_FILE = path.join(ROOT, 'apps/activity/src/guidance/catalog.ts');
-export const FILES = ['shapes', 'bindings', 'moves', 'producers', 'probes', 'nto'];
+export const FILES = ['shapes', 'bindings', 'moves', 'producers', 'probes', 'nto', 'family'];
 export const SCHEMAS = {
   shapes: 'guidance.shapes.v1',
   bindings: 'guidance.bindings.v1',
@@ -27,6 +27,7 @@ export const SCHEMAS = {
   producers: 'guidance.producers.v1',
   probes: 'guidance.probes.v1',
   nto: 'guidance.nto.v1',
+  family: 'guidance.family.v1',
 };
 // The closed decision codes' forms (the governing document lists the exact strings).
 const CODE = /^(pick|wait|defer|cancel|route|partner):[a-z0-9-]+$/;
@@ -133,6 +134,8 @@ export function check(data, { root = ROOT } = {}) {
   // Plan 033, unit Q1: the reviewer build's draft questions. Closed fields, so a draft can never pass as reviewed.
   const DRAFT_BOUNDARIES = ['run-end', 'claim-commit', 'story-review'];
   const DRAFT_NEEDS = /^(focal-contrast|graph-inspected|claim-committed|story-frame|runs-2|asked:[a-z0-9-]+)$/;
+  // Plan 033, unit M2: what a question's WORDS presuppose, for a chooser's menu (a subset of `needs`; absent: all of them).
+  const subsetOfNeeds = (q) => q.menuNeeds === undefined || (Array.isArray(q.menuNeeds) && q.menuNeeds.every((n) => (q.needs ?? []).includes(n)));
   const drafts = probes.drafts ?? [];
   if (!Array.isArray(drafts)) e('probes.json: drafts is not a list');
   for (const id of dupes([...(probes.deliverable ?? []).map((x) => x.id), ...(Array.isArray(drafts) ? drafts : []).map((x) => x.id)])) e(`duplicate probe id ${JSON.stringify(id)}`);
@@ -147,6 +150,8 @@ export function check(data, { root = ROOT } = {}) {
     for (const n of Array.isArray(q.needs) ? q.needs : []) if (typeof n === 'string' && n.startsWith('asked:') && !drafts.some((x) => x.id === n.slice(6))) e(`draft question ${q.id}: dangling reference to question ${JSON.stringify(n.slice(6))}`);
     if (typeof q.text !== 'string' || q.text.trim() === '' || q.text !== q.text.trim() || q.text.length > 280) e(`draft question ${q.id}: text is empty, untrimmed or over 280 characters`);
     if (q.picture !== null && (typeof q.picture !== 'string' || !/^[a-z0-9-]+$/.test(q.picture))) e(`draft question ${q.id}: picture is neither null nor a picture id`);
+    if (!subsetOfNeeds(q)) e(`draft question ${q.id}: menuNeeds must be a subset of needs`);
+    if (q.purpose !== undefined && (typeof q.purpose !== 'string' || q.purpose.trim() === '' || q.purpose.length > 200)) e(`draft question ${q.id}: purpose is empty or over 200 characters`);
     // Curriculum editions (docs/design/guidance-v1/wildfire/wildfire-sequence-handoff.md): a Wildfire draft names the
     // authored question in 830 and its verified 855 counterpart; an 856 prompt may only ever be listed as related.
     if (q.sim === 'wildfire-model') {
@@ -190,6 +195,55 @@ export function check(data, { root = ROOT } = {}) {
     else if (q.nto !== null && !(heading.links ?? []).some((l) => l.code === q.nto)) e(`draft question ${q.id}: NTO code ${q.nto} contradicts the crosswalk for the heading ${JSON.stringify(q.heading)}`);
     if (q.ntoReview !== 'proposed' && q.ntoReview !== 'reviewed') e(`draft question ${q.id}: ntoReview must be "proposed" or "reviewed"`);
   }
+  // Plan 033, unit M1: the family's guidance moves (docs/pedagogy/guidance/family.json). Closed fields; every statement
+  // and triad id must exist AND be approved in the product's own tables (read as text, as claim-moves.ts is above).
+  const FAMILY_NEEDS = /^(focal-contrast|graph-inspected|claim-committed|story-frame|runs-1|runs-2|no-claim)$/;
+  const read = (rel) => (existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null);
+  const tables = { wildfire: read('packages/contracts/src/statements/wildfire.ts'), flood: read('packages/contracts/src/statements/flood.ts'), intro: read('packages/contracts/src/statements/intro-triads.ts'), triads: read('packages/contracts/src/statements/triads.ts') };
+  const haveTables = Object.values(tables).every((t) => t !== null);
+  // One generated row of a table, by its id: the text from `id: "<id>"` to the end of that row.
+  const rowOf = (text, id) => { const i = text.indexOf(`id: "${id}"`); if (i < 0) return null; const end = text.indexOf('\n  },', i); const line = text.indexOf('\n', i); return text.slice(i, end > i && end - i < 600 ? end : line); };
+  const familyMoves = data.family.moves ?? [];
+  if (!Array.isArray(familyMoves)) e('family.json: moves is not a list');
+  for (const id of dupes((Array.isArray(familyMoves) ? familyMoves : []).map((m) => m.id))) e(`duplicate family move id ${JSON.stringify(id)}`);
+  for (const m of Array.isArray(familyMoves) ? familyMoves : []) {
+    if (typeof m.id !== 'string' || !/^(sign|triad)-[a-z0-9-]{3,40}$/.test(m.id)) { e(`family move ${JSON.stringify(m.id)}: its id is not sign-<words> or triad-<words>`); continue; }
+    if (m.form !== 'sign' && m.form !== 'triad') e(`family move ${m.id}: form must be sign or triad`);
+    if (!m.id.startsWith(`${m.form}-`)) e(`family move ${m.id}: its id does not begin with its form`);
+    if (!SIMS.includes(m.sim)) e(`family move ${m.id}: unknown simulation ${JSON.stringify(m.sim)}`);
+    if (typeof m.page !== 'string' || !/^a\dp\d$/.test(m.page)) e(`family move ${m.id}: page is not a page id`);
+    if (!DRAFT_BOUNDARIES.includes(m.boundary)) e(`family move ${m.id}: unknown boundary ${JSON.stringify(m.boundary)}`);
+    if (!Array.isArray(m.needs) || m.needs.length === 0 || m.needs.some((n) => typeof n !== 'string' || !FAMILY_NEEDS.test(n))) e(`family move ${m.id}: needs must be a non-empty list of known evidence codes`);
+    if (typeof m.purpose !== 'string' || m.purpose.trim() === '' || m.purpose.length > 200) e(`family move ${m.id}: purpose is empty or over 200 characters`);
+    if (m.nto !== null && !codeIds.includes(m.nto)) e(`family move ${m.id}: unknown NTO code ${JSON.stringify(m.nto)}`);
+    const want = m.form === 'sign' ? 1 : 3;
+    if (!Array.isArray(m.statements) || m.statements.length !== want) { e(`family move ${m.id}: a ${m.form} holds ${want} statement${want === 1 ? '' : 's'}`); continue; }
+    if (m.form === 'sign' && m.triad !== null) e(`family move ${m.id}: a sign names no triad`);
+    if (m.form === 'triad' && typeof m.triad !== 'string') e(`family move ${m.id}: a triad names its triad row`);
+    if (!haveTables) continue;
+    const table = m.sim === 'wildfire-model' ? tables.wildfire : m.sim === 'flooding-model' ? tables.flood : null;
+    for (const s of m.statements) {
+      // The intro-only statements are the intro's own: the product keeps them to the intro modules (two of its tests pin that).
+      if (rowOf(tables.intro, s) !== null && (table === null || rowOf(table, s) === null)) { e(`family move ${m.id}: statement ${s} is an intro-only statement (kept to the intro modules)`); continue; }
+      if (table === null || rowOf(table, s) === null) e(`family move ${m.id}: dangling reference to statement ${JSON.stringify(s)} (in no approved statement table)`);
+    }
+    if (m.form === 'sign') {
+      const row = table === null ? null : rowOf(table, m.statements[0]);
+      if (row !== null && !row.includes(`"${m.page}"`)) e(`family move ${m.id}: statement ${m.statements[0]} is not a statement of page ${m.page}`);
+    }
+    if (m.form === 'triad' && typeof m.triad === 'string') {
+      if (rowOf(tables.intro, m.triad) !== null) { e(`family move ${m.id}: ${m.triad} is an intro triad (kept to the intro modules)`); continue; }
+      const row = rowOf(tables.triads, m.triad);
+      if (row === null) { e(`family move ${m.id}: dangling reference to triad ${JSON.stringify(m.triad)}`); continue; }
+      if (row.includes('retired: true') || row.includes('proposed: true')) e(`family move ${m.id}: triad ${m.triad} is retired or holds a proposal`);
+      for (const s of m.statements) if (!row.includes(`"${s}"`)) e(`family move ${m.id}: statement ${s} is not a sign of triad ${m.triad}`);
+      if (table !== null) {
+        const target = /target: "([^"]+)"/.exec(row)?.[1];
+        const targetRow = target ? rowOf(table, target) : null;
+        if (targetRow === null || !targetRow.includes(`"${m.page}"`)) e(`family move ${m.id}: the target of triad ${m.triad} is not a statement of page ${m.page}`);
+      }
+    }
+  }
   return errs;
 }
 
@@ -203,6 +257,7 @@ export function compile(data) {
     producers: strip(data.producers),
     probes: strip(data.probes),
     nto: strip(data.nto),
+    family: strip(data.family),
   };
   const digest = createHash('sha256').update(FILES.map((f) => JSON.stringify(data[f])).join('\n')).digest('hex').slice(0, 16);
   return [

@@ -21,9 +21,14 @@ import type { DecisionCode, EvidenceEntry, JournalSink, LadderRung } from "@hazb
 import type { Intent } from "@hazbot/contracts";
 import { GUIDANCE_CATALOG } from "./catalog";
 import type { Coordinator, StepInput, StepResult } from "./coordinator";
+import { familyMoveOfMove, signsFor, type FamilySign } from "./family-moves";
 import { questionOfMove } from "./questions";
+import { GUIDANCE_PAGE_ANCHORS, REALIZATION_TARGETS } from "./targets";
 
 export const SETTLE_MS = 1500;
+// Unit M1: how long Hazbot stays at a place he attends to outside the ladder before he lets go and goes home (about
+// what the ladder's rung-2 gesture lasts on Wildfire: docs/completion/033-G5.md, "about 19 s later he goes home").
+export const ATTEND_MS = 19_000;
 export const GUIDANCE_KEY_PREFIX = "guidance:";
 
 export type BoundedStart = { readonly ok: true; readonly episode: number; readonly rung: number } | { readonly ok: false; readonly reason: string; readonly detail: string };
@@ -35,6 +40,18 @@ export interface DeliveryPorts {
   // Unit Q1: puts a question to the student through the owl (the page's single gate, source `rules`). Resolves with
   // the `action-dispatched` seq, or the refusal. Absent on a page without the owl: a question is then never delivered.
   askOwl?(question: { readonly text: string; readonly picture: string | null }): Promise<{ readonly ok: true; readonly seq: number } | { readonly ok: false; readonly reason: string }>;
+  // Unit M1: puts a sign or a triad up through the page's single gate with the existing family actions (`familyEnter`
+  // for those siblings, then ONE `showSigns`, source `rules`). Resolves with the showSigns' `action-dispatched` seq, or
+  // the refusal. Absent on a page without a family: a sign or a triad is then never shown.
+  showSigns?(signs: readonly FamilySign[]): Promise<{ readonly ok: true; readonly seq: number } | { readonly ok: false; readonly reason: string }>;
+  // Sends those siblings off (`familyLeave`), when the showing is over.
+  dismissSigns?(siblings: readonly string[]): void;
+  // Unit M1: Hazbot attends to a place of our own page outside any ladder episode (the native move `attend:hazbot`:
+  // `moveTo`, `pulse`, `pointAt` at a guidance page anchor, through the gate, source `rules`). Resolves with the first
+  // action's seq, or the refusal. Absent on a page that cannot do it.
+  attend?(anchor: string): Promise<{ readonly ok: true; readonly seq: number } | { readonly ok: false; readonly reason: string }>;
+  // Hazbot lets go and goes home (`clearPulse`, `goHome`).
+  release?(): void;
 }
 
 // What a realization is on the native ladder: `ladder:<target>` and its ceiling, from the reviewed catalog. Null for a
@@ -47,6 +64,21 @@ export function nativeOf(realization: string, sim: string): { readonly target: s
       const target = /^ladder:([a-z-]+)$/.exec(z.native ?? "")?.[1];
       if (!target || z.nativeCeiling === null || !Number.isInteger(z.nativeCeiling) || z.nativeCeiling < 1 || z.nativeCeiling > 5) return null;
       return { target, ceiling: z.nativeCeiling as LadderRung };
+    }
+  }
+  return null;
+}
+
+// Unit M1: the guidance page anchor a reviewed, wordless realization whose native move is `attend:hazbot` goes to, or
+// null (unreviewed, worded, not for this simulation, or a place with no page anchor).
+export function attendOf(realization: string, sim: string): { readonly target: string; readonly anchor: string } | null {
+  for (const m of GUIDANCE_CATALOG.moves.moves) {
+    for (const z of m.realizations as readonly { id: string; native: string | null; status: string; sims: readonly string[]; wording: string | null }[]) {
+      if (z.id !== realization) continue;
+      if (z.status !== "reviewed" || !z.sims.includes(sim) || z.wording !== null || z.native !== "attend:hazbot") return null;
+      const target = REALIZATION_TARGETS[realization];
+      const anchor = target === "saved-runs-shelf" ? "page:saved-runs" : target === "story-frames" ? "page:story-paper" : null;
+      return target !== undefined && anchor !== null && Object.hasOwn(GUIDANCE_PAGE_ANCHORS, anchor) ? { target, anchor } : null;
     }
   }
   return null;
@@ -70,6 +102,10 @@ export interface Deliverer {
   openQuestions(): number[];
   // Unit L1: the catalog ID of the question a dispatch seq put up (also after it closed), or null.
   questionAsked(askedSeq: number): string | null;
+  // Unit M1: sign showings guidance put up and that are still up (their showSigns seqs), and whether Hazbot is
+  // attending to a place for guidance now.
+  openShowings(): number[];
+  attending(): boolean;
   dispose(): void;
 }
 
@@ -90,7 +126,10 @@ export function createDeliverer(o: {
   readonly page?: string;
   // Which kinds this session's condition delivers. The pilot's glance arm: the native gesture only. The reviewer
   // experiment: questions only. Default: the native gesture only (as unit G5).
-  readonly delivers?: { readonly native: boolean; readonly questions: boolean };
+  readonly delivers?: { readonly native: boolean; readonly questions: boolean; readonly family?: boolean };
+  // Unit M1: the siblings of the page's family, in its order (absent or empty: no family).
+  readonly family?: readonly string[];
+  readonly attendMs?: number;
 }): Deliverer {
   const realizations = new Map<string, string>();
   let cancelTimer: (() => void) | null = null;
@@ -107,6 +146,26 @@ export function createDeliverer(o: {
     if (!q) return;
     asking.delete(askedSeq);
     o.sink.append({ atSeq, elapsedMs, opportunityId: q.opp, eventId: `${q.opp}.x`, episodeId: `${q.opp}.ep`, payload: { type: "closure", cause } });
+  };
+  // Unit M1: sign showings guidance put up and that are still up: the showSigns seq -> the opportunity and who holds.
+  const showing = new Map<number, { readonly opp: string; readonly siblings: readonly string[] }>();
+  // `leave`: whether guidance sends the siblings off (not when another action already replaced or removed the signs).
+  const closeShowing = (shownSeq: number, cause: "student-acted" | "withdrawn" | "target-removed", atSeq: number, elapsedMs: number, leave: boolean): void => {
+    const sh = showing.get(shownSeq);
+    if (!sh) return;
+    showing.delete(shownSeq);
+    o.sink.append({ atSeq, elapsedMs, opportunityId: sh.opp, eventId: `${sh.opp}.x`, episodeId: `${sh.opp}.ep`, payload: { type: "closure", cause } });
+    if (leave) o.ports.dismissSigns?.(sh.siblings);
+  };
+  // Unit M1: the one place Hazbot is attending to for guidance (outside the ladder), if any.
+  let attend: { readonly opp: string; readonly seq: number; readonly cancel: () => void } | null = null;
+  const closeAttend = (cause: "student-acted" | "withdrawn" | "target-removed" | "expired", atSeq: number, elapsedMs: number): void => {
+    const a = attend;
+    if (!a) return;
+    attend = null;
+    a.cancel();
+    o.sink.append({ atSeq, elapsedMs, opportunityId: a.opp, eventId: `${a.opp}.x`, episodeId: `${a.opp}.ep`, payload: { type: "closure", cause } });
+    o.ports.release?.();
   };
 
   const fire = (): void => {
@@ -151,7 +210,52 @@ export function createDeliverer(o: {
       );
       return;
     }
+    // Unit M1: a sign or a triad goes to the family, through the gate. One presenter: if the family cannot show it,
+    // the reservation is released and nothing is shown in its place.
+    const familyMove = realization === null ? null : familyMoveOfMove(realization);
+    if (familyMove !== null) {
+      const show = o.ports.showSigns;
+      if (delivers.family !== true) return release("family-not-delivered-here");
+      if (!show || (o.family ?? []).length === 0) return release("no-family-on-this-page");
+      const signs = signsFor(familyMove, o.family ?? []);
+      if (signs === null) return release("family-too-small");
+      void show(signs).then(
+        (r) => {
+          if (disposed) return;
+          if (!r.ok) return release("family-refused");
+          delivered++;
+          showing.set(r.seq, { opp, siblings: signs.map((x) => x.sibling) });
+          // The words are the product's approved sign words, so the journal names the move by its id and never carries them.
+          o.sink.append({ atSeq: r.seq, elapsedMs: step.elapsedMs, opportunityId: opp, eventId: `${opp}.dl`, episodeId: `${opp}.ep`, payload: { type: "delivery", realization: realization!, presenter: "sibling", target: "family-signs", render: "unknown", step: null, nativeSeq: r.seq } });
+        },
+        () => release("family-refused"),
+      );
+      return;
+    }
     if (!delivers.native) return release("gesture-not-delivered-here");
+    // Unit M1: a reviewed wordless realization whose native move is `attend:hazbot` (Flood's two gestures; Flood has no
+    // ladder): Hazbot goes to the place, points, and lets go after ATTEND_MS.
+    const place = realization === null ? null : attendOf(realization, o.sim);
+    if (realization !== null && place !== null) {
+      const go = o.ports.attend;
+      if (!go) return release("no-native-realization");
+      if (attend !== null) return release("hazbot-already-attending");
+      void go(place.anchor).then(
+        (r) => {
+          if (disposed) return;
+          if (!r.ok) return release(`attend-refused`);
+          delivered++;
+          const cancel = o.ports.schedule(() => {
+            const now = o.step();
+            closeAttend("expired", now.prefix.at(-1)?.seq ?? r.seq, now.elapsedMs);
+          }, o.attendMs ?? ATTEND_MS);
+          attend = { opp, seq: r.seq, cancel };
+          o.sink.append({ atSeq: r.seq, elapsedMs: step.elapsedMs, opportunityId: opp, eventId: `${opp}.dl`, episodeId: `${opp}.ep`, payload: { type: "delivery", realization, presenter: "hazbot", target: place.target, render: "unknown", step: null, nativeSeq: r.seq } });
+        },
+        () => release("attend-refused"),
+      );
+      return;
+    }
     const native = realization === null ? null : nativeOf(realization, o.sim);
     if (realization === null || native === null) return release("no-native-realization");
     const key = `${GUIDANCE_KEY_PREFIX}${opp}`;
@@ -180,7 +284,32 @@ export function createDeliverer(o: {
       return realization === undefined ? null : { opportunityId, realization };
     },
     entry(e, elapsedMs) {
-      if (disposed || asking.size === 0) return;
+      if (disposed) return;
+      // Unit M1: a showing guidance put up. The student picks one of its signs: on target, and the family leaves. A
+      // new run: withdrawn, and the family leaves. Another sign action takes its place, or the page is left: closed.
+      if (showing.size > 0) {
+        if (e.kind === "sign-pick" && e.shownSeq !== null && showing.has(e.shownSeq)) {
+          const sh = showing.get(e.shownSeq)!;
+          o.sink.append({ atSeq: e.seq, elapsedMs, opportunityId: sh.opp, eventId: `${sh.opp}.l-${e.seq}`, payload: { type: "learner", actor: "student", relation: "on-target", seq: e.seq, what: "sign-pick" } });
+          closeShowing(e.shownSeq, "student-acted", e.seq, elapsedMs, true);
+        } else if (e.kind === "student-event" && e.name === "SimulationStarted") {
+          for (const seq of [...showing.keys()]) closeShowing(seq, "withdrawn", e.seq, elapsedMs, true);
+        } else if (e.kind === "action-dispatched" && (e.action.type === "showSigns" || e.action.type === "familyDeliberate" || e.action.type === "familyLeave" || e.action.type === "lowerSigns" || e.action.type === "changeMyMind")) {
+          for (const seq of [...showing.keys()]) if (seq !== e.seq) closeShowing(seq, "withdrawn", e.seq, elapsedMs, false);
+        } else if (e.kind === "rung" && o.page !== undefined && e.enteredRung !== o.page) {
+          for (const seq of [...showing.keys()]) closeShowing(seq, "target-removed", e.seq, elapsedMs, true);
+        }
+      }
+      // Unit M1: Hazbot attending for guidance. The student acts on the thing itself (attaches or detaches a run,
+      // edits the story): on target. A new run: withdrawn. The page is left: the target is gone.
+      if (attend !== null && e.seq > attend.seq) {
+        if (e.kind === "claim-attached" || e.kind === "claim-detached" || e.kind === "attachment" || e.kind === "storyboard") {
+          o.sink.append({ atSeq: e.seq, elapsedMs, opportunityId: attend.opp, eventId: `${attend.opp}.l-${e.seq}`, payload: { type: "learner", actor: "student", relation: "on-target", seq: e.seq, what: e.kind }});
+          closeAttend("student-acted", e.seq, elapsedMs);
+        } else if (e.kind === "student-event" && e.name === "SimulationStarted") closeAttend("withdrawn", e.seq, elapsedMs);
+        else if (e.kind === "rung" && o.page !== undefined && e.enteredRung !== o.page) closeAttend("target-removed", e.seq, elapsedMs);
+      }
+      if (asking.size === 0) return;
       if (e.kind === "owl-response") {
         const q = asking.get(e.askedSeq);
         if (!q) return;
@@ -200,6 +329,8 @@ export function createDeliverer(o: {
     },
     openQuestions: () => [...asking.keys()],
     questionAsked: (askedSeq) => askedIds.get(askedSeq) ?? null,
+    openShowings: () => [...showing.keys()],
+    attending: () => attend !== null,
     waiting: () => cancelTimer !== null,
     delivered: () => delivered,
     refused: () => refused,
@@ -208,6 +339,14 @@ export function createDeliverer(o: {
       cancelTimer?.();
       cancelTimer = null;
       for (const k of keys) o.ports.cancelBounded(k, "guidance switched off");
+      // Unit M1: only what guidance itself put up is taken down.
+      for (const sh of showing.values()) o.ports.dismissSigns?.(sh.siblings);
+      showing.clear();
+      if (attend !== null) {
+        attend.cancel();
+        attend = null;
+        o.ports.release?.();
+      }
     },
   };
 }

@@ -53,6 +53,11 @@ export function needHolds(need: string, inv: Investigation, asked: readonly stri
       return (inv.story?.frames.length ?? 0) > 0;
     case "runs-2":
       return done.length >= 2;
+    // Unit M1 (the family's moves): at least one completed run; no claim committed yet.
+    case "runs-1":
+      return done.length >= 1;
+    case "no-claim":
+      return inv.capabilities.claims && !inv.claims.some((c) => c.committed && !c.removed);
     default:
       return need.startsWith("asked:") ? asked.includes(need.slice(6)) : false;
   }
