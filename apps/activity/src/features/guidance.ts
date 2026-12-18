@@ -190,7 +190,21 @@ export function mountGuidance(
     const end = o.record.entries().at(-1);
     deliverer?.dismissed(askedSeq, end?.seq ?? 0, Math.max(0, (o.delivery?.now() ?? end?.at ?? t0) - t0));
   });
+  // Unit L1 (docs/completion/033-L1.md): a response to a question guidance asked is sent, once, to ForeverLearning
+  // Learn BY THE SERVER, and the tutor's reply is shown in the tutor window, labelled live. Only with the live route.
+  // A refusal or failure shows nothing and asks nothing more. The reply never touches the record or the journal.
+  let turns = 0;
+  const learnerAlias = alias("lrn", stableSessionOf(o.record.entries(), o.record.sessionId));
   const unsubscribe = o.record.subscribe((entry) => {
+    if (entry.kind === "owl-response" && route === "live" && o.server?.client && deliverer) {
+      const questionId = deliverer.questionAsked(entry.askedSeq);
+      if (questionId !== null) {
+        turns++;
+        void o.server.client.turn(learnerAlias, questionId, entry.text).then((reply) => {
+          if (reply !== null) void tutorReady.then((surface) => surface?.show({ text: reply.text, source: "live" }));
+        });
+      }
+    }
     deliverer?.entry(entry, Math.max(0, entry.at - t0));
     if (queued) return;
     queued = true;
@@ -199,7 +213,7 @@ export function mountGuidance(
   o.debug.guidance = {
     session: () => JSON.parse(JSON.stringify(sink.header)) as JournalHeader,
     journal: () => JSON.parse(JSON.stringify(sink.rows())) as JournalRow[],
-    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null }),
+    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null, turns }),
   };
   // Unit T1 (features/tutor-surface.ts): the tutor window, only in a session with a tutor route (a recorded partner
   // transport, or a live Learn route this session may use). Loaded on demand; without a route nothing of it exists.

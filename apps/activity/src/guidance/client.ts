@@ -91,6 +91,20 @@ export function createGuidanceClient(fetchFn: FetchLike, code: string | null) {
         return null;
       }
     },
+    // Unit L1: one governed turn of ForeverLearning Learn, made by the SERVER: the page gives the question's catalog
+    // ID and the answer as typed, and gets the tutor's reply as text. Null on any refusal or failure (the server
+    // says why in its own answer; nothing is shown and nothing is retried).
+    async turn(learner: string, question: string, answer: string): Promise<{ readonly text: string; readonly safety: string | null } | null> {
+      if (code === null) return null;
+      try {
+        const res = await fetchFn(`${BASE}/turns`, { method: "POST", headers: headers(true), body: JSON.stringify({ learner, question, answer }) });
+        if (res.status !== 200) return null;
+        const b = await res.json();
+        return isRecord(b) && typeof b.text === "string" && b.text.trim() !== "" ? { text: b.text, safety: typeof b.safety === "string" ? b.safety : null } : null;
+      } catch {
+        return null;
+      }
+    },
     async append(rows: readonly JournalRow[]): Promise<{ ok: true; length: number } | { ok: false; status: number }> {
       if (code === null) return { ok: false, status: 401 };
       try {

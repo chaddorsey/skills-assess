@@ -68,6 +68,8 @@ export interface Deliverer {
   dismissed(askedSeq: number, atSeq: number, elapsedMs: number): void;
   // Questions asked and still open (their dispatch seqs).
   openQuestions(): number[];
+  // Unit L1: the catalog ID of the question a dispatch seq put up (also after it closed), or null.
+  questionAsked(askedSeq: number): string | null;
   dispose(): void;
 }
 
@@ -99,6 +101,7 @@ export function createDeliverer(o: {
   const delivers = o.delivers ?? { native: true, questions: false };
   // Questions asked and not yet closed: dispatch seq -> the opportunity.
   const asking = new Map<number, { readonly opp: string }>();
+  const askedIds = new Map<number, string>();
   const closeQuestion = (askedSeq: number, cause: "student-acted" | "declined" | "withdrawn" | "target-removed", atSeq: number, elapsedMs: number): void => {
     const q = asking.get(askedSeq);
     if (!q) return;
@@ -140,6 +143,7 @@ export function createDeliverer(o: {
           if (!r.ok) return release("owl-refused");
           delivered++;
           asking.set(r.seq, { opp });
+          askedIds.set(r.seq, question.id);
           // The words are the catalog's, so the journal names the question by its id and never carries its text.
           o.sink.append({ atSeq: r.seq, elapsedMs: step.elapsedMs, opportunityId: opp, eventId: `${opp}.dl`, episodeId: `${opp}.ep`, payload: { type: "delivery", realization: realization!, presenter: "sibling", target: "owl-card", render: "unknown", step: null, nativeSeq: r.seq } });
         },
@@ -193,6 +197,7 @@ export function createDeliverer(o: {
       if (!disposed) closeQuestion(askedSeq, "declined", atSeq, elapsedMs);
     },
     openQuestions: () => [...asking.keys()],
+    questionAsked: (askedSeq) => askedIds.get(askedSeq) ?? null,
     waiting: () => cancelTimer !== null,
     delivered: () => delivered,
     refused: () => refused,

@@ -208,7 +208,7 @@ describe("POST /api/guidance/assignment", () => {
 
 describe("the router", () => {
   it("an unknown guidance path is 404, also with the code, and the namespace root is 404", async () => {
-    for (const p of ["/api/guidance/x", "/api/guidance/config/extra", "/api/guidance/", "/api/guidance", "/api/guidance/turns"]) {
+    for (const p of ["/api/guidance/x", "/api/guidance/config/extra", "/api/guidance/", "/api/guidance", "/api/guidance/turnsx"]) {
       expect((await call("GET", p)).status, p).toBe(404);
       expect((await call("POST", p, {})).status, p).toBe(404);
     }
