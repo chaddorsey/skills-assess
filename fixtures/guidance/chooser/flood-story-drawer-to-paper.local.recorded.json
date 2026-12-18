@@ -1,0 +1,70 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-drawer-to-paper",
+  "synthetic": true,
+  "arm": "local",
+  "steps": [
+    {
+      "label": "all-in-drawer",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        }
+      ],
+      "code": "wait:drawer-only",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "claim-on-paper",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:indicate-evidence-shelf",
+      "move": "indicate-evidence-shelf",
+      "form": "gesture",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "frames-on-paper",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:invite-frame-comparison",
+      "move": "invite-frame-comparison",
+      "form": "gesture",
+      "act": null,
+      "reason": null
+    }
+  ],
+  "reservations": 2
+}

@@ -35,6 +35,8 @@ export interface GuidanceFixture {
   readonly capabilities: Capabilities;
   readonly steps: readonly FixtureStep[];
   readonly entries: readonly EvidenceEntry[];
+  // Unit R1: draft questions may be asked in this scenario (the reviewer build). Absent on every earlier fixture.
+  readonly drafts?: true;
 }
 export interface FixtureExpected {
   readonly id: string;
@@ -405,7 +407,166 @@ function floodFixtures(): [GuidanceFixture, FixtureExpected][] {
   return out;
 }
 
-export function buildFixtures(): [GuidanceFixture, FixtureExpected][] {
-  return [...wildfireFixtures(), ...floodFixtures()];
+// ---- Plan 033, unit R1 (docs/completion/033-R1.md): six investigations in which a claim or a storyboard matters ---------
+// Frozen moments for comparing choosers. Each page has the owl and the family unless it says otherwise, and draft
+// questions may be asked, so the local selector's whole repertoire is in play: a rule's move, then a question, then a
+// family move. Every pick is followed by a recheck at the same cutoff (its reservation), so the next boundary is free.
+const R1_FAMILY = ["chick", "crocodile", "rabbit"] as const;
+const R1_WF_CAPS: Capabilities = { graph: true, graphTelemetry: true, claims: true, savedRuns: true, storyboard: false, owl: true, family: R1_FAMILY };
+const R1_FLOOD_CAPS: Capabilities = { ...FLOOD_CAPS, owl: true, family: R1_FAMILY };
+const SEVERE_ZONE: Zone = ["Plains", "Shrub", "Severe Drought"];
+type R1Step = { label: string; throughSeq: number; pick?: boolean; ui?: UiState };
+// A decide step, and after a pick the recheck that reserves it.
+const r1Steps = (steps: readonly R1Step[], goal: StatedGoal | null): FixtureStep[] =>
+  steps.flatMap((x) => [
+    { label: x.label, throughSeq: x.throughSeq, phase: "decide" as const, ui: x.ui ?? ui(), goal },
+    ...(x.pick ? [{ label: `${x.label}/before-the-move`, throughSeq: x.throughSeq, phase: "recheck" as const, ui: x.ui ?? ui(), goal }] : []),
+  ]);
+const wildfireClaim = (s: Session, version: number, previousSeq: number | null, words: string): number =>
+  s.record.append({ kind: "thinking", box: "think", version, previousSeq, text: words, because: "", frame: null, evidence: [], ideaSource: "student", claim: "claim-1", form: "claim", kept: false } as never).seq;
+
+function r1Fixtures(): [GuidanceFixture, FixtureExpected][] {
+  const out: [GuidanceFixture, FixtureExpected][] = [];
+  const push = (f: GuidanceFixture, codes: readonly string[], reservations: number): void => {
+    const decide = f.steps.filter((x) => x.phase === "decide");
+    if (decide.length !== codes.length) throw new Error(`fixture ${f.id}: ${decide.length} decide steps, ${codes.length} codes`);
+    let i = 0;
+    out.push([f, { id: f.id, steps: f.steps.map((x) => ({ label: x.label, code: x.phase === "decide" ? codes[i++]! : codes[i - 1]! })), reservations }]);
+  };
+  {
+    // Wildfire, with the owl: a drought contrast, the graph looked at, a claim committed, then a second contrast.
+    const s = new Session("guidance-r1-wildfire-claim-then-contrast", "a2p3");
+    s.sparks(SPARKS);
+    s.run({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: SPARKS }, [RESULTS.FLAT_1, RESULTS.MEDIUM]);
+    const run1 = lastSeq(s.entries());
+    const opened = s.ev("ChartTabShown").seq;
+    const claim = wildfireClaim(s, 1, null, "SYNTHETIC CLAIM WORDS (the drier zone burned more)");
+    s.ev("SimulationRestarted");
+    s.run({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: SPARKS }, [RESULTS.FLAT_1, RESULTS.MEDIUM]);
+    const run2 = lastSeq(s.entries());
+    const f: GuidanceFixture = {
+      id: "wildfire-claim-then-contrast",
+      synthetic: true,
+      about: "Wildfire a2p3 with the owl and the family. A drought contrast ends; the student opens the graph; commits a claim; then runs the same contrast again with the graph still open.",
+      sim: "wildfire-model",
+      page: "a2p3",
+      mode: "local",
+      partner: null,
+      capabilities: R1_WF_CAPS,
+      steps: r1Steps([{ label: "first-run-ended", throughSeq: run1, pick: true }, { label: "graph-opened", throughSeq: opened, pick: true }, { label: "claim-committed", throughSeq: claim }, { label: "second-run-ended", throughSeq: run2, pick: true }], DROUGHT),
+      entries: plain(s.entries()),
+      drafts: true,
+    };
+    push(f, ["pick:glance-graph-tab", "pick:ask-owl-q-w-a2p3-difference", "wait:no-opportunity", "pick:ask-owl-q-w-a2p3-moisture"], 3);
+  }
+  {
+    // Wildfire, with the family and no owl: the same start; the graph is shut again; a claim; then a run that changes
+    // the drought AND the wind since the run before.
+    const s = new Session("guidance-r1-wildfire-claim-two-factors", "a2p3");
+    s.sparks(SPARKS);
+    s.run({ zones: [DEFAULT_ZONE, MEDIUM_ZONE], sparks: SPARKS, mph: 0 }, [RESULTS.FLAT_1, RESULTS.MEDIUM]);
+    const run1 = lastSeq(s.entries());
+    const opened = s.ev("ChartTabShown").seq;
+    s.ev("ChartTabHidden");
+    const claim = wildfireClaim(s, 1, null, "SYNTHETIC CLAIM WORDS (drought makes the fire spread faster)");
+    s.ev("SimulationRestarted");
+    s.run({ zones: [DEFAULT_ZONE, SEVERE_ZONE], sparks: SPARKS, mph: 20 }, [RESULTS.FLAT_1, RESULTS.MEDIUM]);
+    const run2 = lastSeq(s.entries());
+    const { owl: _owl, ...noOwl } = R1_WF_CAPS;
+    const f: GuidanceFixture = {
+      id: "wildfire-claim-two-factors",
+      synthetic: true,
+      about: "Wildfire a2p3 with the family and no owl. A drought contrast ends; the student opens the graph and shuts it; commits a claim; then a run that changes both the drought and the wind since the run before.",
+      sim: "wildfire-model",
+      page: "a2p3",
+      mode: "local",
+      partner: null,
+      capabilities: noOwl,
+      steps: r1Steps([{ label: "first-run-ended", throughSeq: run1, pick: true }, { label: "graph-opened", throughSeq: opened, pick: true }, { label: "claim-committed", throughSeq: claim }, { label: "second-run-ended", throughSeq: run2, pick: true }], DROUGHT),
+      entries: plain(s.entries()),
+      drafts: true,
+    };
+    push(f, ["pick:glance-graph-tab", "pick:show-sign-w-a2p3-two-factors", "wait:no-opportunity", "pick:glance-graph-tab"], 3);
+  }
+  const r1Flood = (id: string, about: string, f: Flood, steps: readonly R1Step[]): GuidanceFixture => ({ id, synthetic: true, about, sim: "flooding-model", page: "a2p1", mode: "local", partner: null, capabilities: R1_FLOOD_CAPS, steps: r1Steps(steps, null), entries: plain(f.entries), drafts: true });
+  {
+    // Flood: two runs and no claim yet; then a claim that cites nothing; then the claim put on a new storyboard.
+    const f = new Flood();
+    const claim = f.claim(1, null);
+    f.create().claimFrame(0);
+    push(
+      r1Flood("flood-story-before-claim", "Flood a2p1 with the owl and the family. Two runs are saved and there is no claim yet; then a claim is committed that cites nothing; then the claim is put on a new storyboard.", f, [
+        { label: "second-run-ended", throughSeq: 8, pick: true },
+        { label: "claim-committed", throughSeq: claim, pick: true },
+        { label: "claim-on-story", throughSeq: lastSeq(f.entries) },
+      ]),
+      // The claim on the story is the same claim with the same shelf: the same opportunity, already decided on. The
+      // coordinator writes nothing and gives the same code again; there is no second reservation.
+      ["pick:show-triad-f-a2p1-tr03", "pick:indicate-evidence-shelf", "pick:indicate-evidence-shelf"],
+      2,
+    );
+  }
+  {
+    // Flood: a claim that cites a run; a storyboard with the claim and both runs as frames; then the claim rewritten.
+    const f = new Flood();
+    const claim = f.claim(1, null, [3]);
+    f.create().claimFrame(0);
+    f.select([RUN_1, RUN_2]);
+    f.runFrame("run-card-1", RUN_1, 1).runFrame("run-card-2", RUN_2, 2);
+    const frames = lastSeq(f.entries);
+    const revised = f.claim(2, claim, [3], "SYNTHETIC CLAIM WORDS, REVISED (longer storms flood more)");
+    push(
+      r1Flood("flood-story-cited-frames", "Flood a2p1 with the owl and the family. A claim is committed citing one run; the claim and both runs become frames of a storyboard; then the claim is rewritten, still citing the run.", f, [
+        { label: "claim-committed", throughSeq: claim, pick: true },
+        { label: "frames-on-story", throughSeq: frames, pick: true },
+        { label: "claim-rewritten", throughSeq: revised, pick: true },
+      ]),
+      ["pick:ask-owl-q-f-a2p1-together", "pick:invite-frame-comparison", "pick:show-sign-f-a2p1-heavy-rain"],
+      3,
+    );
+  }
+  {
+    // Flood: everything in the storyboard's drawer; then the claim on the paper; then the runs selected and shown.
+    const f = new Flood();
+    f.claim(1, null);
+    f.create().drawer("run", RUN_1, 0).drawer("run", RUN_2, 1).drawer("claim", "claim-1", 2);
+    const drawer = lastSeq(f.entries);
+    f.claimFrame(0);
+    const onPaper = lastSeq(f.entries);
+    f.select([RUN_1, RUN_2]);
+    f.runFrame("run-card-1", RUN_1, 1).runFrame("run-card-2", RUN_2, 2);
+    push(
+      r1Flood("flood-story-drawer-to-paper", "Flood a2p1 with the owl and the family. A claim and two runs sit in the storyboard's drawer; then the claim is put on the paper; then both runs are selected for it and shown as frames.", f, [
+        { label: "all-in-drawer", throughSeq: drawer },
+        { label: "claim-on-paper", throughSeq: onPaper, pick: true },
+        { label: "frames-on-paper", throughSeq: lastSeq(f.entries), pick: true },
+      ]),
+      ["wait:drawer-only", "pick:indicate-evidence-shelf", "pick:invite-frame-comparison"],
+      2,
+    );
+  }
+  {
+    // Flood: the same linked story, reviewed first with the student's quiet setting on; then, with it off, the claim
+    // is rewritten and its runs selected again (a changed target: an unchanged one is never reconsidered).
+    const f = linkedStory();
+    const first = lastSeq(f.entries);
+    const claimSeq = f.entries.find((e) => e.kind === "thinking")!.seq;
+    f.claim(2, claimSeq, [], "SYNTHETIC CLAIM WORDS, REVISED (the heavy storm flooded more)");
+    f.select([RUN_1, RUN_2]);
+    push(
+      r1Flood("flood-story-quiet-then-not", "Flood a2p1 with the owl and the family. A claim on the story has selected both runs, shown as frames. The story is reviewed with the student's quiet setting on; then, with the setting off, the claim is rewritten and its runs are selected again.", f, [
+        { label: "story-reviewed-quiet", throughSeq: first, ui: ui({ revision: "ui-quiet", quiet: true }) },
+        { label: "claim-rewritten-on-story", throughSeq: lastSeq(f.entries), pick: true },
+      ]),
+      ["wait:quiet", "pick:invite-frame-comparison"],
+      1,
+    );
+  }
+  return out;
 }
+
+export function buildFixtures(): [GuidanceFixture, FixtureExpected][] {
+  return [...wildfireFixtures(), ...floodFixtures(), ...r1Fixtures()];
+}
+export const R1_FIXTURE_IDS = ["wildfire-claim-then-contrast", "wildfire-claim-two-factors", "flood-story-before-claim", "flood-story-cited-frames", "flood-story-drawer-to-paper", "flood-story-quiet-then-not"] as const;
 export const fixtureJson = (x: unknown): string => JSON.stringify(x, null, 2) + "\n";

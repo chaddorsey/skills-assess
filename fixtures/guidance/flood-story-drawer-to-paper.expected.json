@@ -1,0 +1,26 @@
+{
+  "id": "flood-story-drawer-to-paper",
+  "steps": [
+    {
+      "label": "all-in-drawer",
+      "code": "wait:drawer-only"
+    },
+    {
+      "label": "claim-on-paper",
+      "code": "pick:indicate-evidence-shelf"
+    },
+    {
+      "label": "claim-on-paper/before-the-move",
+      "code": "pick:indicate-evidence-shelf"
+    },
+    {
+      "label": "frames-on-paper",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "frames-on-paper/before-the-move",
+      "code": "pick:invite-frame-comparison"
+    }
+  ],
+  "reservations": 2
+}

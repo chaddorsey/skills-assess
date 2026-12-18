@@ -1,0 +1,108 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "wildfire-claim-two-factors",
+  "synthetic": true,
+  "arm": "openai-gpt-5.4-mini-2026-03-17",
+  "steps": [
+    {
+      "label": "first-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_c2d18aa16f454f029777beb2663e47e7",
+      "status": 200
+    },
+    {
+      "label": "graph-opened",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "show-sign-w-a2p3-two-factors",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_b9e76956266c4aef985de2c45e2b3e32",
+      "status": 200
+    },
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        }
+      ],
+      "code": "wait:no-opportunity",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "second-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "identify-extra-difference",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:glance-graph-tab",
+      "move": "glance-graph-tab",
+      "form": "gesture",
+      "act": null,
+      "reason": "direct-attention-to-evidence",
+      "requestId": "req_ed4b878396fb481f96ebff51416d1c43",
+      "status": 200
+    }
+  ],
+  "reservations": 1
+}

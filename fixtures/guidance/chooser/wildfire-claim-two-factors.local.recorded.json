@@ -1,0 +1,92 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "wildfire-claim-two-factors",
+  "synthetic": true,
+  "arm": "local",
+  "steps": [
+    {
+      "label": "first-run-ended",
+      "boundary": "run-end",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:glance-graph-tab",
+      "move": "glance-graph-tab",
+      "form": "gesture",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "graph-opened",
+      "boundary": "run-end",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "show-sign-w-a2p3-two-factors",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:show-sign-w-a2p3-two-factors",
+      "move": "show-sign-w-a2p3-two-factors",
+      "form": "sign",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        }
+      ],
+      "code": "wait:no-opportunity",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "second-run-ended",
+      "boundary": "run-end",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:glance-graph-tab",
+      "move": "glance-graph-tab",
+      "form": "gesture",
+      "act": null,
+      "reason": null
+    }
+  ],
+  "reservations": 3
+}

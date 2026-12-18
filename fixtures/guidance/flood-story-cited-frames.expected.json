@@ -1,0 +1,30 @@
+{
+  "id": "flood-story-cited-frames",
+  "steps": [
+    {
+      "label": "claim-committed",
+      "code": "pick:ask-owl-q-f-a2p1-together"
+    },
+    {
+      "label": "claim-committed/before-the-move",
+      "code": "pick:ask-owl-q-f-a2p1-together"
+    },
+    {
+      "label": "frames-on-story",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "frames-on-story/before-the-move",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "claim-rewritten",
+      "code": "pick:show-sign-f-a2p1-heavy-rain"
+    },
+    {
+      "label": "claim-rewritten/before-the-move",
+      "code": "pick:show-sign-f-a2p1-heavy-rain"
+    }
+  ],
+  "reservations": 3
+}

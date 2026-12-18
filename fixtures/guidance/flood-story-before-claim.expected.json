@@ -1,0 +1,26 @@
+{
+  "id": "flood-story-before-claim",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "pick:show-triad-f-a2p1-tr03"
+    },
+    {
+      "label": "second-run-ended/before-the-move",
+      "code": "pick:show-triad-f-a2p1-tr03"
+    },
+    {
+      "label": "claim-committed",
+      "code": "pick:indicate-evidence-shelf"
+    },
+    {
+      "label": "claim-committed/before-the-move",
+      "code": "pick:indicate-evidence-shelf"
+    },
+    {
+      "label": "claim-on-story",
+      "code": "pick:indicate-evidence-shelf"
+    }
+  ],
+  "reservations": 2
+}

@@ -1,0 +1,34 @@
+{
+  "id": "wildfire-claim-then-contrast",
+  "steps": [
+    {
+      "label": "first-run-ended",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "first-run-ended/before-the-move",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "graph-opened",
+      "code": "pick:ask-owl-q-w-a2p3-difference"
+    },
+    {
+      "label": "graph-opened/before-the-move",
+      "code": "pick:ask-owl-q-w-a2p3-difference"
+    },
+    {
+      "label": "claim-committed",
+      "code": "wait:no-opportunity"
+    },
+    {
+      "label": "second-run-ended",
+      "code": "pick:ask-owl-q-w-a2p3-moisture"
+    },
+    {
+      "label": "second-run-ended/before-the-move",
+      "code": "pick:ask-owl-q-w-a2p3-moisture"
+    }
+  ],
+  "reservations": 3
+}

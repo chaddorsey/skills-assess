@@ -1,0 +1,96 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-before-claim",
+  "synthetic": true,
+  "arm": "openai-gpt-5.4-mini-2026-03-17",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "show-triad-f-a2p1-tr03",
+          "form": "triad",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_68d7a6f12f9f4826bc8b8a6747fdcb44",
+      "status": 200
+    },
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-together",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_5437548db3704437a0d02893cae0d400",
+      "status": 200
+    },
+    {
+      "label": "claim-on-story",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_030b549ba7764c59a5d7c642f0779728",
+      "status": 200
+    }
+  ],
+  "reservations": 0
+}

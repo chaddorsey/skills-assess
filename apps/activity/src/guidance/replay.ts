@@ -25,6 +25,8 @@ export interface ReplayFixture {
   readonly capabilities: Capabilities;
   readonly steps: readonly { readonly label: string; readonly throughSeq: number; readonly phase: "decide" | "recheck"; readonly ui: UiState; readonly goal: StatedGoal | null }[];
   readonly entries: readonly EvidenceEntry[];
+  // Unit R1: draft questions may be asked in this scenario. Absent on every earlier fixture.
+  readonly drafts?: true;
 }
 // A recorded partner's outcomes, by step label (the full exchange is unit F2's; here only its outcome is needed).
 export interface RecordedOutcomes {
@@ -74,7 +76,9 @@ export function replayFixture(f: ReplayFixture, recorded: RecordedOutcomes | nul
   const header: JournalHeader = { schema: INTERACTION_SCHEMA, generation: "gen-replay", visit: "visit-1", build: "replay", sim: f.sim, task: f.page, session, clock: "fake", observation: { renderCallbacks: "none" } };
   const sink = createMemorySink(header);
   const adapter = f.sim === "wildfire-model" ? wildfireReading : floodReading;
-  const coordinator = createCoordinator({ sink, session, adapter, page: f.page, capabilities: f.capabilities });
+  // Unit R1: a fixture may allow draft questions and have the family on the page; the earlier fixtures do neither,
+  // and their coordinator is built exactly as before.
+  const coordinator = createCoordinator({ sink, session, adapter, page: f.page, capabilities: f.capabilities, ...(f.drafts === true ? { drafts: true } : {}), ...((f.capabilities.family ?? []).length > 0 ? { family: true } : {}) });
   const t0 = f.entries[0]?.at ?? 0;
   const steps: TraceStep[] = [];
   for (const s of f.steps) {

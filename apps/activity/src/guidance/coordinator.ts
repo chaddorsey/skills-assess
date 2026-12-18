@@ -23,7 +23,7 @@ import { ownerOf } from "./ownership";
 import { readInvestigation, type Capabilities, type Investigation, type SimAdapterReading, type StatedGoal, type UiState } from "./read";
 import { SHOW_PREFIX } from "./family-moves";
 import { checkAnswer, type ChooseRequest } from "./chooser";
-import { menuFor, type MenuResult } from "./menu";
+import { gestureAbout, menuFor, type MenuResult } from "./menu";
 import { ASK_OWL_PREFIX } from "./questions";
 import { investigationState } from "./state";
 import type { TargetPorts } from "./targets";
@@ -108,8 +108,12 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       const finding = local.finding;
       // A question is its own opportunity: one question at one boundary (unit Q1).
       // Unit C1: a chooser-owned boundary is its own opportunity: one request at one boundary, whatever our rules find.
-      const opp = own.owner === "advisor"
-        ? alias("opp", [sink.header.generation, sink.header.visit, "choose", inv.boundary.seq, inv.goal.revision].join("|"))
+      // The facts of the state packet are part of its identity (all but the help already given, which the hard checks
+      // weigh): the student looking at the graph after a run is a new moment for the chooser, as it is for our rules;
+      // the pointer crossing the simulation is not.
+      const packet = own.owner === "advisor" ? investigationState(inv, history) : null;
+      const opp = packet !== null
+        ? alias("opp", [sink.header.generation, sink.header.visit, "choose", inv.boundary.seq, inv.goal.revision, alias("s", JSON.stringify({ ...packet, priorHelp: [] }))].join("|"))
         : finding
         ? alias("opp", opportunityKey(sink.header.generation, sink.header.visit, inv.goal.revision, finding))
         : local.question
@@ -161,7 +165,7 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
         decisionRow("advisor", "route:advisor", false, offer, null);
         decisionRow("local", local.code, true, local.offer, local.nto);
         token("advisor", "route:advisor", built);
-        return { ...result("route:advisor"), request: { state: investigationState(inv, history), menu: built.menu } };
+        return { ...result("route:advisor"), request: { state: packet!, menu: built.menu } };
       }
       const partnerOffer = offerFor(null, inv.sim, "partner-ap-v1");
       if (own.owner === "local") {
@@ -250,6 +254,9 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
           },
         });
         if (code.startsWith("pick:") && entry) {
+          // A gesture's pick says what it is about, so the unchanged target is not offered again (menu.ts gestureAbout).
+          const about = entry.form === "gesture" ? gestureAbout(entry.move, entry.realization, inv) : null;
+          if (about !== null) put({ ...base, eventId: `${p.opportunityId}.d`, payload: { type: "detected", rule: about.rule, binding: about.binding, shape: about.shape, focus: about.focus, basis: [], confidence: "unknown", competing: null, progressKey: about.progressKey, missing: [] } });
           reserve();
           return { code, reserved: true, realization: entry.realization };
         }

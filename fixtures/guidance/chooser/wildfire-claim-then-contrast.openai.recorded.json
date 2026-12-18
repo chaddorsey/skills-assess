@@ -1,0 +1,128 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "wildfire-claim-then-contrast",
+  "synthetic": true,
+  "arm": "openai-gpt-5.4-mini-2026-03-17",
+  "steps": [
+    {
+      "label": "first-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-w-a2p3-difference",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_34b07e9b9b3446af85fa42d82dc01c9e",
+      "status": 200
+    },
+    {
+      "label": "graph-opened",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-w-a2p3-difference",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        },
+        {
+          "move": "show-sign-w-a2p3-two-factors",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:ask-owl-q-w-a2p3-difference",
+      "move": "ask-owl-q-w-a2p3-difference",
+      "form": "question",
+      "act": "PROMPTING_NEXT_STEP",
+      "reason": "elicit-an-observation",
+      "requestId": "req_72af30ac7f9d46878d9a1fed044d9f2c",
+      "status": 200
+    },
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        }
+      ],
+      "code": "wait:no-opportunity",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "second-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "identify-extra-difference",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-w-a2p3-moisture",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-w-a2p3-two-factors",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_ae14b05a10f6457fa542daacf63e894c",
+      "status": 200
+    }
+  ],
+  "reservations": 1
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-cited-frames",
+  "synthetic": true,
+  "arm": "local",
+  "steps": [
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-together",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        }
+      ],
+      "code": "pick:ask-owl-q-f-a2p1-together",
+      "move": "ask-owl-q-f-a2p1-together",
+      "form": "question",
+      "act": "PROMPTING_SELF_EXPLANATION",
+      "reason": null
+    },
+    {
+      "label": "frames-on-story",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:invite-frame-comparison",
+      "move": "invite-frame-comparison",
+      "form": "gesture",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "claim-rewritten",
+      "boundary": "claim-commit",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:show-sign-f-a2p1-heavy-rain",
+      "move": "show-sign-f-a2p1-heavy-rain",
+      "form": "sign",
+      "act": null,
+      "reason": null
+    }
+  ],
+  "reservations": 3
+}

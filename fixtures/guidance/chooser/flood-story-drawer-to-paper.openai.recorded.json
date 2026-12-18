@@ -1,0 +1,96 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-drawer-to-paper",
+  "synthetic": true,
+  "arm": "openai-gpt-5.4-mini-2026-03-17",
+  "steps": [
+    {
+      "label": "all-in-drawer",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_c5699241d43b4c04ad64f81fdc939784",
+      "status": 200
+    },
+    {
+      "label": "claim-on-paper",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_44798bfe855e466e9494c3ba542112dd",
+      "status": 200
+    },
+    {
+      "label": "frames-on-paper",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "pick:invite-frame-comparison",
+      "move": "invite-frame-comparison",
+      "form": "gesture",
+      "act": null,
+      "reason": "direct-attention-to-evidence",
+      "requestId": "req_a0eb53cd749c43ef8797aaaeb7c6f2d8",
+      "status": 200
+    }
+  ],
+  "reservations": 1
+}

@@ -1,0 +1,34 @@
+{
+  "id": "wildfire-claim-two-factors",
+  "steps": [
+    {
+      "label": "first-run-ended",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "first-run-ended/before-the-move",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "graph-opened",
+      "code": "pick:show-sign-w-a2p3-two-factors"
+    },
+    {
+      "label": "graph-opened/before-the-move",
+      "code": "pick:show-sign-w-a2p3-two-factors"
+    },
+    {
+      "label": "claim-committed",
+      "code": "wait:no-opportunity"
+    },
+    {
+      "label": "second-run-ended",
+      "code": "pick:glance-graph-tab"
+    },
+    {
+      "label": "second-run-ended/before-the-move",
+      "code": "pick:glance-graph-tab"
+    }
+  ],
+  "reservations": 3
+}

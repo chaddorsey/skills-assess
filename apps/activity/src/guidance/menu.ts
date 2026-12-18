@@ -7,7 +7,8 @@
 //     place and the thing it points toward);
 //   - its presenter is on the page (the owl, enough siblings, Hazbot's way of going there);
 //   - its target resolves now (guidance/targets.ts);
-//   - this visit has not already asked that question or shown that sign;
+//   - this visit has not already asked that question or shown that sign, and has not already pointed at that place
+//     while what it shows is unchanged (`gestureAbout`);
 //   - the hard checks pass (selection.ts `hardChecks`: quiet, busy, typing, a run in progress, the allowance, the
 //     quiet interval). When they fail the menu is `wait` alone.
 // What does NOT put a move on or take it off: the local selector's own teaching judgement (a wordless cue before
@@ -90,6 +91,36 @@ const GESTURE_NEEDS: Readonly<Record<string, readonly string[]>> = {
 const holds = (need: string, inv: Investigation, asked: readonly string[]): boolean =>
   need === "saved-run" ? inv.shelf.length > 0 : need === "story-frames-2" ? (inv.story?.frames.length ?? 0) >= 2 : needHolds(need, inv, asked);
 
+// What a gesture is ABOUT now, so the host's own guarantee holds for a chooser too: a target already decided on is
+// never offered again while it is unchanged (selection.ts `unchanged-target`). The key names the move and the state
+// its place shows; it is journalled when a chooser picks the gesture (coordinator.ts) and read back from the history.
+export interface GestureAbout {
+  readonly rule: string;
+  readonly binding: string;
+  readonly shape: string;
+  readonly focus: string;
+  readonly progressKey: string;
+}
+export function gestureAbout(move: string, realization: string, inv: Investigation): GestureAbout | null {
+  const done = inv.runs.filter((r) => r.complete);
+  const claim = inv.claims.filter((c) => c.committed && !c.removed).at(-1) ?? null;
+  const of = claim ? `claim:${claim.id}@${claim.versionSeq}` : "no-claim";
+  const focus =
+    realization === "glance-graph-tab"
+      ? `run:${done.at(-1)?.endedSeq ?? 0}`
+      : realization === "glance-setup-button"
+        ? `runs:${done.at(-2)?.endedSeq ?? 0}+${done.at(-1)?.endedSeq ?? 0}`
+        : realization === "glance-evidence-shelf"
+          ? `${of}/shelf:${inv.shelf.length}`
+          : realization === "glance-story-frames"
+            ? `${of}/frames:${inv.story?.frames.length ?? 0}`
+            : null;
+  const rule = GUIDANCE_CATALOG.bindings.rules.find((r) => r.enabled && (r.moves as readonly string[]).includes(move));
+  const binding = rule ? GUIDANCE_CATALOG.bindings.bindings.find((b) => b.rule === rule.id && b.sim === inv.sim) : undefined;
+  if (focus === null || !rule || !binding) return null;
+  return { rule: rule.id, binding: binding.id, shape: binding.shape, focus, progressKey: `choose/${move}/${focus}` };
+}
+
 interface Candidate {
   readonly entry: MenuEntry;
   readonly presenter: MenuOption["presenter"];
@@ -148,7 +179,9 @@ export function menuFor(inv: Investigation, history: History, session: Pick<Guid
         const c = catalogOption(moveId, inv.sim);
         if (c === null || c.entry.form !== "gesture") continue;
         const missing = (GESTURE_NEEDS[c.entry.realization] ?? ["never"]).filter((n) => !holds(n, inv, asked));
+        const about = gestureAbout(moveId, c.entry.realization, inv);
         if (missing.length > 0) omitted.push({ id: moveId, reason: `missing:${missing.join("+")}` });
+        else if (about !== null && history.decidedKeys.includes(about.progressKey)) omitted.push({ id: moveId, reason: "unchanged-target" });
         else if (ctx.hazbot === false) omitted.push({ id: moveId, reason: "presenter-absent:hazbot" });
         else if (targetOk(moveId, c.target)) candidates.push(c);
       }

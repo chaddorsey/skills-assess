@@ -1,0 +1,117 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "wildfire-claim-then-contrast",
+  "synthetic": true,
+  "arm": "scripted",
+  "steps": [
+    {
+      "label": "first-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-w-a2p3-difference",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "pick:glance-graph-tab",
+      "move": "glance-graph-tab",
+      "form": "gesture",
+      "act": null,
+      "reason": "direct-attention-to-evidence"
+    },
+    {
+      "label": "graph-opened",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-w-a2p3-difference",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        },
+        {
+          "move": "show-sign-w-a2p3-two-factors",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:ask-owl-q-w-a2p3-difference",
+      "move": "ask-owl-q-w-a2p3-difference",
+      "form": "question",
+      "act": "PROMPTING_NEXT_STEP",
+      "reason": "elicit-an-observation"
+    },
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        }
+      ],
+      "code": "wait:no-opportunity",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "second-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "identify-extra-difference",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "glance-graph-tab",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-w-a2p3-moisture",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-w-a2p3-two-factors",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:show-sign-w-a2p3-two-factors",
+      "move": "show-sign-w-a2p3-two-factors",
+      "form": "sign",
+      "act": null,
+      "reason": "offer-a-rival-idea"
+    }
+  ],
+  "reservations": 3
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-cited-frames",
+  "synthetic": true,
+  "arm": "openai-gpt-5.4-mini-2026-03-17",
+  "steps": [
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-together",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_0499447414094d9f9c521ac2b4f851e0",
+      "status": 200
+    },
+    {
+      "label": "frames-on-story",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_31f03b9d6d9b404e849083ecc03cab98",
+      "status": 200
+    },
+    {
+      "label": "claim-rewritten",
+      "boundary": "claim-commit",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-together",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_d00c1e746e77417da5a171512cfb329e",
+      "status": 200
+    }
+  ],
+  "reservations": 0
+}

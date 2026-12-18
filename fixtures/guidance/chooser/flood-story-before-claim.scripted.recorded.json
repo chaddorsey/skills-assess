@@ -1,0 +1,85 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-before-claim",
+  "synthetic": true,
+  "arm": "scripted",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "boundary": "run-end",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "show-triad-f-a2p1-tr03",
+          "form": "triad",
+          "act": null
+        }
+      ],
+      "code": "pick:show-triad-f-a2p1-tr03",
+      "move": "show-triad-f-a2p1-tr03",
+      "form": "triad",
+      "act": null,
+      "reason": "offer-a-rival-idea"
+    },
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-together",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:indicate-evidence-shelf",
+      "move": "indicate-evidence-shelf",
+      "form": "gesture",
+      "act": null,
+      "reason": "direct-attention-to-evidence"
+    },
+    {
+      "label": "claim-on-story",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": "nothing-suitable-on-the-menu"
+    }
+  ],
+  "reservations": 2
+}

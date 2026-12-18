@@ -1,0 +1,60 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-quiet-then-not",
+  "synthetic": true,
+  "arm": "openai-gpt-5.4-mini-2026-03-17",
+  "steps": [
+    {
+      "label": "story-reviewed-quiet",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        }
+      ],
+      "code": "wait:quiet",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "claim-rewritten-on-story",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "pick:invite-frame-comparison",
+      "move": "invite-frame-comparison",
+      "form": "gesture",
+      "act": null,
+      "reason": "direct-attention-to-evidence",
+      "requestId": "req_4acbbfc1fd394814a1c91ef266cac237",
+      "status": 200
+    }
+  ],
+  "reservations": 1
+}

@@ -15,7 +15,8 @@ const run = (id: string) => {
 };
 
 describe("every fixture resolves to exactly its expected codes", () => {
-  it("there are twenty-one fixtures", () => expect(IDS).toHaveLength(21));
+  // (Unit R1, a named edit: six fixtures were added. Was: twenty-one.)
+  it("there are twenty-seven fixtures", () => expect(IDS).toHaveLength(27));
 
   it.each(IDS)("%s", (id) => {
     const want = json<Expected>(`${id}.expected.json`);

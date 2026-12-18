@@ -1,0 +1,100 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-cited-frames",
+  "synthetic": true,
+  "arm": "scripted",
+  "steps": [
+    {
+      "label": "claim-committed",
+      "boundary": "claim-commit",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-together",
+          "form": "question",
+          "act": "PROMPTING_SELF_EXPLANATION"
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:ask-owl-q-f-a2p1-together",
+      "move": "ask-owl-q-f-a2p1-together",
+      "form": "question",
+      "act": "PROMPTING_SELF_EXPLANATION",
+      "reason": "elicit-an-explanation"
+    },
+    {
+      "label": "frames-on-story",
+      "boundary": "story-review",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "ask-owl-q-f-a2p1-combinations",
+          "form": "question",
+          "act": "PROMPTING_NEXT_STEP"
+        }
+      ],
+      "code": "pick:invite-frame-comparison",
+      "move": "invite-frame-comparison",
+      "form": "gesture",
+      "act": null,
+      "reason": "prompt-a-comparison"
+    },
+    {
+      "label": "claim-rewritten",
+      "boundary": "claim-commit",
+      "asked": true,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "indicate-evidence-shelf",
+          "form": "gesture",
+          "act": null
+        },
+        {
+          "move": "show-sign-f-a2p1-heavy-rain",
+          "form": "sign",
+          "act": null
+        }
+      ],
+      "code": "pick:show-sign-f-a2p1-heavy-rain",
+      "move": "show-sign-f-a2p1-heavy-rain",
+      "form": "sign",
+      "act": null,
+      "reason": "elicit-an-explanation"
+    }
+  ],
+  "reservations": 3
+}

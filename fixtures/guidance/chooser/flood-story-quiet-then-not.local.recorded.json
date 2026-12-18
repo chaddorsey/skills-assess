@@ -1,0 +1,53 @@
+{
+  "schema": "chooser.recording.v1",
+  "fixture": "flood-story-quiet-then-not",
+  "synthetic": true,
+  "arm": "local",
+  "steps": [
+    {
+      "label": "story-reviewed-quiet",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "wait:quiet",
+      "move": "wait",
+      "form": "wait",
+      "act": null,
+      "reason": null
+    },
+    {
+      "label": "claim-rewritten-on-story",
+      "boundary": "story-review",
+      "asked": false,
+      "menu": [
+        {
+          "move": "wait",
+          "form": "wait",
+          "act": null
+        },
+        {
+          "move": "invite-frame-comparison",
+          "form": "gesture",
+          "act": null
+        }
+      ],
+      "code": "pick:invite-frame-comparison",
+      "move": "invite-frame-comparison",
+      "form": "gesture",
+      "act": null,
+      "reason": null
+    }
+  ],
+  "reservations": 1
+}

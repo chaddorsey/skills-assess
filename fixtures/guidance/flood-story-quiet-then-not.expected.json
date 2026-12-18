@@ -1,0 +1,18 @@
+{
+  "id": "flood-story-quiet-then-not",
+  "steps": [
+    {
+      "label": "story-reviewed-quiet",
+      "code": "wait:quiet"
+    },
+    {
+      "label": "claim-rewritten-on-story",
+      "code": "pick:invite-frame-comparison"
+    },
+    {
+      "label": "claim-rewritten-on-story/before-the-move",
+      "code": "pick:invite-frame-comparison"
+    }
+  ],
+  "reservations": 1
+}
