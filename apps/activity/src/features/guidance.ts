@@ -22,7 +22,7 @@ import { UI_AT_REST, type StatedGoal } from "../guidance/read";
 import { createMemorySink } from "../guidance/journal";
 import type { ResolvedGuidance } from "../guidance/mode";
 import { createGuidanceClient, createJournalUploader, readReviewCode, writeReviewCode, type FetchLike, type GuidanceClient, type StorageLike } from "../guidance/client";
-import { PILOT_PAGE, PILOT_SIM, pilotExclusivityProblem, type ResolvedGuidance as Resolved } from "../guidance/mode";
+import { PILOT_PAGE, PILOT_SIM, pilotExclusivityProblem, pilotOtherSwitches, type ResolvedGuidance as Resolved } from "../guidance/mode";
 import { tutorRouteOf, type TutorSurface } from "./tutor-surface";
 import { asCode, createObserver, type ObservedRecord, type Observer } from "../guidance/observe";
 
@@ -341,7 +341,11 @@ export async function prepareGuidance(o: {
     else if (journal !== "kept") why = "journal-unavailable";
     else if (o.sim !== PILOT_SIM || o.page !== PILOT_PAGE) why = "outside-the-pilot-page";
     else if (!o.hasBoundedStart) why = "no-engine";
-    else if (pilotExclusivityProblem(o.merged) !== null) why = "other-switches-on";
+    else if (pilotExclusivityProblem(o.merged) !== null) {
+      // The parameters in the way are named (names only), so a reviewer can see what to take off the address.
+      const others = pilotOtherSwitches(o.merged).map((k) => k.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24)).filter(Boolean);
+      why = others.length > 0 ? `other-switches-on:${others.slice(0, 8).join(",")}` : "other-switches-on:engine-missing";
+    }
     if (pilot && why === null) {
       arm = await client.assignment(alias("lrn", stableSessionOf(o.entries, o.sessionId)));
       if (arm === null) why = "no-assignment";

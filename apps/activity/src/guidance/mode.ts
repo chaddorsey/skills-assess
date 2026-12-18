@@ -82,13 +82,17 @@ export function resolveGuidance(search: string, catalogDigest = ""): ResolvedGui
 export const PILOT_SIM = "wildfire-model";
 export const PILOT_PAGE = "a2p3";
 export const pilotScope = (search: string): boolean => new URLSearchParams(search).get(GUIDANCE_PARAM) === "pilot";
-export const PILOT_ALLOWED_PARAMS = ["sim", "page", "engine", "guidance", "guidance-goal", "guidance-replay", "guidance-transport", "inspect", "defaults", "owl", "pictures"] as const;
+export const PILOT_ALLOWED_PARAMS = ["sim", "page", "engine", "guidance", "guidance-goal", "guidance-replay", "guidance-transport", "inspect", "defaults", "owl", "pictures", "user", "users"] as const;
+// (`user` and `users` say WHO is working, on the shared store of the hosted site; they add no helper. Added after the
+// first hosted review, 2026-12-18: a reviewer who came in through the landing page was refused and could not see why.)
 // Why a pilot page may not deliver, or null. `merged` is the page's parameters AFTER the defaults profile was applied
 // (defaults.ts pageSearch()): the profile's switches count, so a reviewer's pilot address carries `defaults=off`.
+// The page parameters outside the allowlist of the pilot, sorted (names only, never values).
+export const pilotOtherSwitches = (merged: string): string[] => [...new Set([...new URLSearchParams(merged).keys()])].filter((k) => !(PILOT_ALLOWED_PARAMS as readonly string[]).includes(k)).sort();
 export function pilotExclusivityProblem(merged: string): string | null {
   const params = new URLSearchParams(merged);
   if (params.get("engine") !== "causal") return "the pilot needs engine=causal (the ladder the glance goes through)";
-  const others = [...new Set([...params.keys()])].filter((k) => !(PILOT_ALLOWED_PARAMS as readonly string[]).includes(k)).sort();
+  const others = pilotOtherSwitches(merged);
   if (others.length > 0) return `other switches are on beside the pilot (${others.join(", ")}): use defaults=off and only the pilot's parameters`;
   return null;
 }

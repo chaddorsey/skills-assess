@@ -43,6 +43,12 @@ describe("prepareGuidance", () => {
     expect(wait.server.status.why).toBe("arm-wait");
   });
 
+  it("a reviewer identity on the address (user, users) does not stop the pilot", async () => {
+    const r = await prepare(server(), { merged: `${MERGED}&user=quiet-otter-lamp-42&users=local` });
+    expect(r.resolved.session.delivery).toBe(true);
+    expect(r.server.status.why).toBeNull();
+  });
+
   it("each missing condition leaves delivery off, with its reason, and asks for no arm it does not need", async () => {
     const cases: [string, ReturnType<typeof server> | null, Partial<Parameters<typeof prepareGuidance>[0]>][] = [
       ["no-server", null, {}],
@@ -54,7 +60,8 @@ describe("prepareGuidance", () => {
       ["outside-the-pilot-page", server(), { page: "a2p4" }],
       ["outside-the-pilot-page", server(), { sim: "flooding-model" }],
       ["no-engine", server(), { hasBoundedStart: false }],
-      ["other-switches-on", server(), { merged: `${MERGED}&tour=1` }],
+      // Named edit (2026-12-18, after the first hosted review): the reason now names the parameters in the way.
+      ["other-switches-on:situations,tour", server(), { merged: `${MERGED}&tour=1&situations=1` }],
       ["mode-does-not-deliver", server(), { resolved: resolveGuidance("?guidance=shadow") }],
       // Unit Q1 (this test is G5's own; was one `guidance=local` case expecting "mode-does-not-deliver"): the reviewer
       // experiment may deliver questions, and needs the owl, the server's permission, a code and a kept journal.
