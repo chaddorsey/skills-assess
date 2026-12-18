@@ -169,14 +169,16 @@ describe("the family's actions (plan 008, unit A2)", () => {
   // dispatcher-change-my-mind.test.ts); ALL itself, used by the tests below, is unchanged.
   // The owl (docs/completion/034-OWL.md; named edit: was "the eleven family actions", length 11): owlAsk and owlLeave
   // join the family queue (their own tests are in dispatcher-owl.test.ts); ALL is still unchanged.
-  it("are the thirteen family actions, none of them a character action", () => {
+  // Plan 033, unit O2 (named edit: was "the thirteen family actions", length 13): owlAskPicture joins the queue.
+  it("are the fourteen family actions, none of them a character action", () => {
     const every = [
       ...ALL,
       { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "idea-4", text: "Slope.", entrance: "walkOn" },
       { type: "owlAsk", presenter: "sibling", text: "What did you notice?" },
       { type: "owlLeave" },
+      { type: "owlAskPicture", presenter: "sibling", text: "What did you notice?", picture: "wildfire-two-forests" },
     ] as const;
-    expect(FAMILY_ACTION_TYPES).toHaveLength(13);
+    expect(FAMILY_ACTION_TYPES).toHaveLength(14);
     expect(new Set(every.map((a) => a.type))).toEqual(new Set(FAMILY_ACTION_TYPES));
     for (const a of every) {
       expect(isFamilyAction(a as never), a.type).toBe(true);

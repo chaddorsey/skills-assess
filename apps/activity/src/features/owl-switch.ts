@@ -5,7 +5,7 @@
 // refused, "this page has no owl".
 //
 // In no defaults profile.
-import type { OwlHandle, OwlPort, SignOrigin } from "../actions/dispatcher";
+import type { OwlHandle, OwlPicture, OwlPort, SignOrigin } from "../actions/dispatcher";
 
 export const OWL_PARAM = "owl";
 export const owlOn = (search: string): boolean => new URLSearchParams(search).get(OWL_PARAM) === "1";
@@ -15,7 +15,7 @@ export const OWL_ABSENT = "this page has no owl";
 
 // What the owl offers once it is on the page (features/owl.ts `mountOwl`).
 export interface OwlOps {
-  ask(text: string, origin: SignOrigin): OwlHandle;
+  ask(text: string, origin: SignOrigin, picture?: OwlPicture): OwlHandle;
   leave(): Promise<void>;
 }
 
@@ -40,14 +40,14 @@ export function createOwlPort(loading: Promise<OwlOps>): OwlPort {
   ready.catch(() => {});
   return {
     blocked: () => (failure !== null ? `this page's owl could not be loaded: ${failure}` : null),
-    ask(text, origin) {
-      if (current) return current.ask(text, origin);
+    ask(text, origin, picture) {
+      if (current) return current.ask(text, origin, picture);
       let cancelled = false;
       let handle: OwlHandle | null = null;
       const done = ready.then(
         (owl) => {
           if (cancelled) return false;
-          handle = owl.ask(text, origin);
+          handle = owl.ask(text, origin, picture);
           return handle.done;
         },
         () => false,

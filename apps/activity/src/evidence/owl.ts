@@ -9,7 +9,7 @@
 //  - in the record: `askedSeq` names an earlier `action-dispatched` entry whose action is an `owlAsk` holding exactly
 //    `question`, and no earlier `owl-response` names it (one question takes one response).
 // Only `owl-response` entries are looked at; every other kind passes untouched.
-import { OWL_RESPONSE_MAX_CHARS, type EvidenceDraft, type EvidenceEntry } from "@hazbot/contracts";
+import { OWL_RESPONSE_MAX_CHARS, type Action, type ActionOf, type EvidenceDraft, type EvidenceEntry } from "@hazbot/contracts";
 
 type OwlResponseDraft = Extract<EvidenceDraft, { kind: "owl-response" }>;
 
@@ -34,12 +34,16 @@ export function owlResponseProblem(x: unknown): string | null {
   return null;
 }
 
+// Plan 033, unit O2: a question is put up by `owlAsk` or by `owlAskPicture` (the same question with a picture).
+const isOwlAsk = (a: Action): a is ActionOf<"owlAsk"> | ActionOf<"owlAskPicture"> => a.type === "owlAsk" || a.type === "owlAskPicture";
+const pictureOf = (a: ActionOf<"owlAsk"> | ActionOf<"owlAskPicture">): string | null => (a.type === "owlAskPicture" ? a.picture : null);
+
 // A response must name an earlier `owlAsk` of the same question that has no response yet. Null when it does (or for
 // another kind).
 export function owlResponseLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "owl-response") return null;
   const asked = earlier.find((e) => e.seq === x.askedSeq);
-  if (asked === undefined || asked.kind !== "action-dispatched" || asked.action.type !== "owlAsk" || asked.action.text.trim() !== x.question) {
+  if (asked === undefined || asked.kind !== "action-dispatched" || !isOwlAsk(asked.action) || asked.action.text.trim() !== x.question) {
     return `askedSeq ${String(x.askedSeq)} is not an owlAsk of this question in the record`;
   }
   if (earlier.some((e) => e.kind === "owl-response" && e.askedSeq === x.askedSeq)) return `the question asked at #${String(x.askedSeq)} already has a response`;
@@ -58,6 +62,8 @@ export interface OwlQuestion {
   readonly askedSeq: number;
   readonly page: string | null;
   readonly question: string;
+  // Plan 033, unit O2: the allowlist ID of the picture shown with it (`owlAskPicture`), or null.
+  readonly picture: string | null;
   // The student's response, or null while there is none.
   readonly response: { readonly seq: number; readonly text: string } | null;
 }
@@ -66,7 +72,7 @@ export interface OwlQuestion {
 export function owlQuestions(entries: readonly EvidenceEntry[]): OwlQuestion[] {
   const out: OwlQuestion[] = [];
   for (const e of entries) {
-    if (e.kind === "action-dispatched" && e.action.type === "owlAsk") out.push({ askedSeq: e.seq, page: e.rung, question: e.action.text.trim(), response: null });
+    if (e.kind === "action-dispatched" && isOwlAsk(e.action)) out.push({ askedSeq: e.seq, page: e.rung, question: e.action.text.trim(), picture: pictureOf(e.action), response: null });
     else if (e.kind === "owl-response") {
       const i = out.findIndex((q) => q.askedSeq === e.askedSeq);
       if (i >= 0) out[i] = { ...out[i]!, response: { seq: e.seq, text: e.text } };
@@ -81,7 +87,7 @@ export function owlQuestions(entries: readonly EvidenceEntry[]): OwlQuestion[] {
 export function owlOpenQuestion(entries: readonly EvidenceEntry[], page: string): OwlQuestion | null {
   let open: OwlQuestion | null = null;
   for (const e of entries) {
-    if (e.kind === "action-dispatched" && e.action.type === "owlAsk") open = e.rung === page ? { askedSeq: e.seq, page: e.rung, question: e.action.text.trim(), response: null } : null;
+    if (e.kind === "action-dispatched" && isOwlAsk(e.action)) open = e.rung === page ? { askedSeq: e.seq, page: e.rung, question: e.action.text.trim(), picture: pictureOf(e.action), response: null } : null;
     else if (open === null) continue;
     else if (e.kind === "owl-response" && e.askedSeq === open.askedSeq) open = null;
     else if (e.kind === "action-dispatched" && e.action.type === "owlLeave") open = null;

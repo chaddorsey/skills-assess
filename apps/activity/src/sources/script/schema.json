@@ -61,7 +61,8 @@
         "siblingPointAt",
         "changeMyMind",
         "owlAsk",
-        "owlLeave"
+        "owlLeave",
+        "owlAskPicture"
       ]
     },
     "predicate": {
@@ -1100,6 +1101,38 @@
           "properties": {
             "type": {
               "const": "owlLeave"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "text",
+            "picture"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "owlAskPicture"
+            },
+            "presenter": {
+              "enum": [
+                "sibling"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            },
+            "picture": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
             }
           }
         }

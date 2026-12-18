@@ -32,6 +32,7 @@ export type {
   FamilyPort,
   GatePort,
   OwlHandle,
+  OwlPicture,
   OwlPort,
   PageChangePort,
   PortResult,
@@ -173,6 +174,8 @@ export const FAMILY_ACTION_TYPES = [
   // The owl (docs/completion/034-OWL.md) is family: its two actions take their turn in the family's queue.
   "owlAsk",
   "owlLeave",
+  // Plan 033, unit O2: the pictured question.
+  "owlAskPicture",
 ] as const satisfies readonly Action["type"][];
 export function isFamilyAction(action: Action): boolean {
   return (FAMILY_ACTION_TYPES as readonly string[]).includes(action.type);

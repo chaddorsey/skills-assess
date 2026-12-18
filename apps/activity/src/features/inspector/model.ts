@@ -65,7 +65,7 @@ const FAMILY_ACTIONS = new Set([
   // Plan 021, unit T2: the table set-up.
   "changeMyMind",
   // The owl (docs/completion/034-OWL.md): a family member's actions.
-  "owlAsk", "owlLeave",
+  "owlAsk", "owlLeave", "owlAskPicture",
 ]);
 
 // Actions the activity (our page) performs in its own name; every other

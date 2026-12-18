@@ -21,8 +21,8 @@ function fakeOwl(blocked: string | null = null) {
   const asks: { text: string; origin: SignOrigin; seqAtCall: number | null; resolve: (ok: boolean) => void; cancelled: boolean }[] = [];
   const port: OwlPort = {
     blocked: () => blocked,
-    ask(text, origin) {
-      calls.push(`ask ${text}`);
+    ask(text, origin, picture) {
+      calls.push(picture ? `ask ${text} [${picture.id}]` : `ask ${text}`);
       let resolve!: (ok: boolean) => void;
       const done = new Promise<boolean>((r) => (resolve = r));
       const a = { text, origin, seqAtCall: origin.seq, resolve, cancelled: false };
@@ -140,5 +140,46 @@ describe("the owl's actions through the dispatcher", () => {
     o.asks[0]!.resolve(true);
     await second.completed;
     expect(o.calls).toEqual([`ask ${ask().text}`, "leave"]);
+  });
+});
+
+// Plan 033, unit O2 (docs/completion/033-O2.md): the same question with a picture of the allowlist.
+describe("owlAskPicture through the dispatcher (plan 033, unit O2)", () => {
+  const pictured = (picture: string, text = "What do you notice in these two photos?") => ({ type: "owlAskPicture", presenter: "sibling", text, picture }) as const;
+
+  it("is a family action; with a known picture it is recorded, then the owl is given the question and the picture", async () => {
+    const owl = fakeOwl();
+    const w = world(owl.port);
+    const action = pictured("wildfire-two-forests");
+    expect(isFamilyAction(action)).toBe(true);
+    const d = w.dispatcher.dispatch({ source: "script", action });
+    await flush();
+    expect(owl.calls).toEqual(["ask What do you notice in these two photos? [wildfire-two-forests]"]);
+    const entry = w.entries().find((e) => e.kind === "action-dispatched")!;
+    expect(entry).toMatchObject({ action });
+    expect(owl.asks[0]!.seqAtCall).toBe(entry.seq);
+    owl.asks[0]!.resolve(true);
+    expect(await d.completed).toMatchObject({ ok: true });
+  });
+
+  it("an ID the allowlist does not hold is refused with the reason, and the owl is never asked", async () => {
+    const owl = fakeOwl();
+    const w = world(owl.port);
+    for (const id of ["no-such-picture", "", "resource-media/wildfire/2typesofforest.jpg", "https://example.org/x.png"]) {
+      const out = w.dispatcher.dispatch({ source: "script", action: pictured(id) }).outcome();
+      expect(out?.ok, id).toBe(false);
+    }
+    expect(w.dispatcher.dispatch({ source: "script", action: pictured("no-such-picture") }).outcome()).toMatchObject({ ok: false, code: "refused", reason: 'owlAskPicture is refused: no picture "no-such-picture" in the allowlist' });
+    await flush();
+    expect(owl.calls).toEqual([]);
+    expect(w.entries().filter((e) => e.kind === "action-dispatched")).toEqual([]);
+  });
+
+  it("is refused without an owl, from source model, and when the question is blank or too long", () => {
+    expect(world().dispatcher.dispatch({ source: "script", action: pictured("wildfire-two-forests") }).outcome()).toMatchObject({ ok: false, code: "refused", reason: NO_OWL });
+    const w = world(fakeOwl().port);
+    expect(w.dispatcher.dispatch({ source: "model", action: pictured("wildfire-two-forests") }).outcome()).toMatchObject({ ok: false, code: "not-permitted" });
+    expect(w.dispatcher.dispatch({ source: "script", action: pictured("wildfire-two-forests", "   ") }).outcome()?.ok).toBe(false);
+    expect(w.dispatcher.dispatch({ source: "script", action: pictured("wildfire-two-forests", "x".repeat(OWL_QUESTION_MAX_CHARS + 1)) }).outcome()).toMatchObject({ ok: false, reason: `owlAskPicture is refused: the question is longer than ${OWL_QUESTION_MAX_CHARS} characters` });
   });
 });

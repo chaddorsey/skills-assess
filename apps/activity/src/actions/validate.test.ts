@@ -89,6 +89,8 @@ const GOOD: Record<string, unknown> = {
   // The owl (docs/completion/034-OWL.md): the question it holds, and the owl sent off (no parameters).
   owlAsk: { type: "owlAsk", presenter: "sibling", text: "What did you notice about where the fire spread fastest?" },
   owlLeave: { type: "owlLeave" },
+  // Plan 033, unit O2: the same question with a picture of the allowlist.
+  owlAskPicture: { type: "owlAskPicture", presenter: "sibling", text: "What do you notice in these two photos?", picture: "wildfire-two-forests" },
 };
 
 const rejected = (input: unknown) => {

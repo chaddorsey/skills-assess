@@ -2149,7 +2149,8 @@
         "action:siblingPointAt",
         "action:changeMyMind",
         "action:owlAsk",
-        "action:owlLeave"
+        "action:owlLeave",
+        "action:owlAskPicture"
       ]
     },
     "claims-item-id": {

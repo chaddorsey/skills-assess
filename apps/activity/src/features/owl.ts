@@ -33,9 +33,11 @@
 // (so they are recorded like any action); `respond(text)` is Send's own path; `status()` is plain data.
 import { FamilyCharacter, type FamilyAssetUrls } from "@hazbot/stage";
 import { CHANGE_MY_MIND_WORDS, OWL_RESPONSE_MAX_CHARS, type ActionRequest } from "@hazbot/contracts";
-import type { OwlHandle, SignOrigin } from "../actions/dispatcher";
+import type { OwlHandle, OwlPicture, SignOrigin } from "../actions/dispatcher";
 import type { EvidenceRecord } from "../evidence/record";
 import { owlOpenQuestion } from "../evidence/owl";
+import { pictureById, pictureUrl } from "../pictures/allowlist";
+import { buildOwlPicture } from "./owl-picture";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import { OWL_CARD_MAX_HEIGHT, OWL_CORD_PX, owlPerchOf, owlPlace, type OwlOps, type OwlPlace } from "./owl-switch";
@@ -60,6 +62,8 @@ export interface OwlStatus {
   readonly phase: OwlPhase;
   // The question held now (its card is showing), or null.
   readonly question: string | null;
+  // Plan 033, unit O2: the allowlist ID of the picture on the card, or null.
+  readonly picture: string | null;
   readonly askedSeq: number | null;
   // The talons' place and the card's box on screen (viewport px); the card's box is null while no card shows.
   readonly perch: { readonly x: number; readonly y: number };
@@ -96,6 +100,9 @@ export function owlSendWord(): string {
 
 // ---- DOM ----------------------------------------------------------------------------------------------------------------
 
+// Plan 033, unit O2: how tall the picture is on the card (the card's own height limit is unchanged).
+export const OWL_PICTURE_PX = 64;
+
 const STYLE_ID = "hazbot-owl-style";
 // Under the stage's canvas (z-index 20, features/hazbot.ts), so the owl is drawn over the card's top edge.
 export const OWL_CSS = `
@@ -105,6 +112,12 @@ export const OWL_CSS = `
 .owl-card[hidden]{display:none}
 .owl-cords{position:absolute;left:50%;bottom:100%;width:96px;height:${OWL_CORD_PX}px;margin-left:-48px;overflow:visible;pointer-events:none}
 .owl-cords line{stroke:#070D28;stroke-width:2.5;stroke-linecap:round}
+.owl-picture{flex:0 0 auto;display:block;padding:0;margin:0;border:2px solid #070D28;border-radius:8px;background:#fff;overflow:hidden;cursor:zoom-in;height:${OWL_PICTURE_PX}px}
+.owl-picture img{display:block;width:100%;height:100%;object-fit:cover}
+.owl-card[data-picture] .owl-response{min-height:40px;flex:1 1 40px}
+.owl-card[data-picture] .owl-question{flex:0 0 auto;max-height:64px}
+.owl-picture-large{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;background:rgba(7,13,40,.72);cursor:zoom-out;border:0;padding:24px;margin:0}
+.owl-picture-large img{max-width:100%;max-height:100%;border-radius:10px;border:3px solid #FFF8EA;background:#fff}
 .owl-question{margin:0;font-weight:650;overflow-wrap:anywhere;overflow:auto;flex:0 1 auto}
 .owl-response{width:100%;box-sizing:border-box;min-height:62px;max-height:110px;resize:none;padding:6px 8px;border-radius:8px;
   border:2px solid #B0703A;background:#fff;color:inherit;font:inherit;flex:1 1 auto}
@@ -132,7 +145,7 @@ interface Card {
   readonly send: HTMLButtonElement;
 }
 
-function buildCard(question: string, onSend: () => void): Card {
+function buildCard(question: string, onSend: () => void, picture: OwlPicture | null = null): Card {
   const root = el("section", { class: "owl-card", role: "group", "aria-labelledby": "owl-question", "data-testid": "owl-card", "data-unroll": "" });
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "owl-cords");
@@ -162,7 +175,10 @@ function buildCard(question: string, onSend: () => void): Card {
   });
   send.addEventListener("click", onSend);
   actions.append(send);
-  root.append(svg, q, field, actions);
+  if (picture) {
+    root.setAttribute("data-picture", picture.id);
+    root.append(svg, buildOwlPicture(picture), q, field, actions);
+  } else root.append(svg, q, field, actions);
   return { root, field, send };
 }
 
@@ -190,7 +206,7 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
   let token = 0;
   let arrival: Promise<boolean> | null = null;
   let departure: Promise<void> | null = null;
-  let held: { readonly question: string; readonly origin: SignOrigin; readonly card: Card } | null = null;
+  let held: { readonly question: string; readonly picture: OwlPicture | null; readonly origin: SignOrigin; readonly card: Card } | null = null;
   let responses = 0;
   const listeners = new Set<(r: OwlResponse) => void>();
 
@@ -203,12 +219,13 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
   };
   const closeCard = (): void => {
     held?.card.root.remove();
+    document.querySelector(".owl-picture-large")?.remove();
     held = null;
   };
-  const openCard = (question: string, origin: SignOrigin): void => {
+  const openCard = (question: string, origin: SignOrigin, picture: OwlPicture | null = null): void => {
     closeCard();
-    const card = buildCard(question, () => void send());
-    held = { question, origin, card };
+    const card = buildCard(question, () => void send(), picture);
+    held = { question, picture, origin, card };
     layoutCard();
     document.body.append(card.root);
   };
@@ -250,7 +267,7 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
     return going;
   };
 
-  const ask = (text: string, origin: SignOrigin): OwlHandle => {
+  const ask = (text: string, origin: SignOrigin, picture?: OwlPicture): OwlHandle => {
     const mine = ++token;
     closeCard();
     let cancelled = false;
@@ -259,7 +276,7 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
       if (mine !== token || cancelled) return false;
       const perched = await arrive();
       if (!perched || mine !== token || cancelled) return false;
-      openCard(text, origin);
+      openCard(text, origin, picture ?? null);
       if (!reduced) void c.play("ask-tilt");
       return true;
     })();
@@ -321,7 +338,9 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
     const p = place();
     await c.enter(p.perch.x, p.perch.y, { clip: "" });
     phase = "perched";
-    openCard(open.question, { seq: open.askedSeq });
+    // Plan 033, unit O2: the picture comes back with it (an ID the allowlist no longer holds: the question alone).
+    const entry = open.picture === null ? null : pictureById(open.picture);
+    openCard(open.question, { seq: open.askedSeq }, entry ? { id: entry.id, src: pictureUrl(entry), alt: entry.alt } : null);
     held!.card.root.removeAttribute("data-unroll");
   }
 
@@ -331,6 +350,7 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
     return {
       phase,
       question: held?.question ?? null,
+      picture: held?.picture?.id ?? null,
       askedSeq: held?.origin.seq ?? null,
       perch: phase === "away" ? p.perch : c.footPoint(),
       card: box ? { x: box.x, y: box.y, width: box.width, height: box.height } : null,
@@ -363,6 +383,8 @@ export async function mountOwl(ctx: FeatureContext, hazbotReady: Promise<Hazbot>
     status: () => JSON.parse(JSON.stringify(status())) as OwlStatus,
     // Through the page's gate, as source script: recorded like any action. Resolves with the dispatch outcome.
     ask: (text: string) => (gate ? gate({ source: "script", action: { type: "owlAsk", presenter: "sibling", text } }).completed : Promise.resolve(cannot)),
+    // Plan 033, unit O2: the same with a picture of the allowlist.
+    askPicture: (text: string, picture: string) => (gate ? gate({ source: "script", action: { type: "owlAskPicture", presenter: "sibling", text, picture } }).completed : Promise.resolve(cannot)),
     leave: () => (gate ? gate({ source: "script", action: { type: "owlLeave" } }).completed : Promise.resolve(cannot)),
     respond: (text: string) => owl.respond(text),
   };

@@ -96,14 +96,15 @@ describe("reading the owl's questions from the record", () => {
     const b = r.append({ kind: "action-dispatched", source: "rules", action: { type: "owlAsk", presenter: "sibling", text: "And the wind?" } });
     const e = r.append(response(a.seq));
     expect(owlQuestions(entries(r))).toEqual([
-      { askedSeq: a.seq, page: "a2p3", question: Q, response: { seq: e.seq, text: "Uphill, where the brush was dry." } },
-      { askedSeq: b.seq, page: "a2p3", question: "And the wind?", response: null },
+      // 033-O2 (a named edit: each question now says its picture, null for a plain `owlAsk`).
+      { askedSeq: a.seq, page: "a2p3", question: Q, picture: null, response: { seq: e.seq, text: "Uphill, where the brush was dry." } },
+      { askedSeq: b.seq, page: "a2p3", question: "And the wind?", picture: null, response: null },
     ]);
   });
 
   it("owlOpenQuestion: the page's last ask while it has no response and was not withdrawn", () => {
     const { r, a } = asked();
-    expect(owlOpenQuestion(entries(r), "a2p3")).toEqual({ askedSeq: a.seq, page: "a2p3", question: Q, response: null });
+    expect(owlOpenQuestion(entries(r), "a2p3")).toEqual({ askedSeq: a.seq, page: "a2p3", question: Q, picture: null, response: null });
     expect(owlOpenQuestion(entries(r), "a2p4")).toBeNull();
     r.append(response(a.seq));
     expect(owlOpenQuestion(entries(r), "a2p3")).toBeNull();
@@ -133,5 +134,25 @@ describe("reading the owl's questions from the record", () => {
     const r = createRecord({ store: createMemoryStore(), now: () => ++t, sessionId: "none" });
     expect(owlQuestions(r.entries())).toEqual([]);
     expect(owlOpenQuestion(r.entries(), "a2p3")).toBeNull();
+  });
+});
+
+// Plan 033, unit O2: a question with a picture (`owlAskPicture`) is a question in every reading.
+describe("a pictured question in the record (plan 033, unit O2)", () => {
+  const pictured = () => {
+    const r = createRecord({ store: createMemoryStore(), now: () => ++t, sessionId: "owl" });
+    r.setRung("a3p3");
+    const a = r.append({ kind: "action-dispatched", source: "script", action: { type: "owlAskPicture", presenter: "sibling", text: Q, picture: "wildfire-two-forests" } });
+    return { r, a };
+  };
+
+  it("is read with its picture's ID, comes back as the open question, and takes a response that names it", () => {
+    const { r, a } = pictured();
+    expect(owlOpenQuestion(r.entries(), "a3p3")).toEqual({ askedSeq: a.seq, page: "a3p3", question: Q, picture: "wildfire-two-forests", response: null });
+    expect(owlResponseLinkProblem(response(a.seq), r.entries())).toBeNull();
+    const e = r.append(response(a.seq));
+    expect(owlQuestions(r.entries())).toEqual([{ askedSeq: a.seq, page: "a3p3", question: Q, picture: "wildfire-two-forests", response: { seq: e.seq, text: "Uphill, where the brush was dry." } }]);
+    expect(owlOpenQuestion(r.entries(), "a3p3")).toBeNull();
+    expect(parseJsonl(exportJsonl(r.entries()))).toEqual(r.entries());
   });
 });

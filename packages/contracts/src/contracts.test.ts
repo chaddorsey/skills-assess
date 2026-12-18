@@ -57,7 +57,9 @@ describe("vocabulary", () => {
     expect(ACTION_TYPES.filter((t) => ACTION_SPECS[t].words).sort()).toEqual([
       // Plan 021, unit T2 adds changeMyMind; plan 020, unit FR2 adds caption (this list names every word-bearing action).
       // The owl (docs/completion/034-OWL.md; a named edit: was the list without "owlAsk") adds owlAsk.
-      "caption", "changeMyMind", "changeSign", "familyDeliberate", "hold", "owlAsk", "say", "setPrompt", "showSigns",
+      "caption", "changeMyMind", "changeSign", "familyDeliberate", "hold", "owlAsk",
+      // Plan 033, unit O2 (a named edit: was the list without "owlAskPicture") adds the pictured question.
+      "owlAskPicture", "say", "setPrompt", "showSigns",
     ]);
   });
 
@@ -80,7 +82,8 @@ describe("vocabulary", () => {
     // Plan 009, unit M5 added nextPage: was 34.
     // Plan 021, unit T2 added changeMyMind and plan 020, unit FR2 added caption: was 35.
     // The owl (docs/completion/034-OWL.md) added owlAsk and owlLeave: was 37.
-    expect(ACTION_TYPES).toHaveLength(39);
+    // Plan 033, unit O2 (a named edit: was 39) added owlAskPicture.
+    expect(ACTION_TYPES).toHaveLength(40);
     expect(ACTION_SPECS.clearPulse).toEqual({ tier: "indicate", words: false, params: {} });
   });
 
@@ -166,13 +169,15 @@ describe("the family's actions (plan 008, unit A1)", () => {
     // Plan 021, unit T2 appends changeMyMind (this list names every family action).
     // The owl (docs/completion/034-OWL.md; a named edit: was `slice(-11)` and the list without the last two) appends
     // owlAsk and owlLeave: the owl is family.
-    expect(ACTION_TYPES.slice(-13)).toEqual([
+    // Plan 033, unit O2 (a named edit: was `slice(-13)` and the list ending "owlAsk", "owlLeave") appends owlAskPicture.
+    expect(ACTION_TYPES.slice(-14)).toEqual([
       "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign",
       "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt", "changeMyMind",
-      "owlAsk", "owlLeave",
+      "owlAsk", "owlLeave", "owlAskPicture",
     ]);
     expect(ACTION_SPECS.owlAsk).toEqual({ tier: "edit", words: true, params: { presenter: PRESENTER, text: { kind: "text" } } });
     expect(ACTION_SPECS.owlLeave).toEqual({ tier: "indicate", words: false, params: {} });
+    expect(ACTION_SPECS.owlAskPicture).toEqual({ tier: "edit", words: true, params: { presenter: PRESENTER, text: { kind: "text" }, picture: { kind: "text" } } });
     // The owl is not a sign-holding sibling: the sibling list is unchanged.
     expect([...contracts.SIBLINGS]).toEqual(["chick", "crocodile", "rabbit"]);
     expect([contracts.OWL, contracts.OWL_QUESTION_MAX_CHARS, contracts.OWL_RESPONSE_MAX_CHARS]).toEqual(["owl", 280, 1000]);
@@ -215,7 +220,8 @@ describe("the family's actions (plan 008, unit A1)", () => {
     expect(contracts.TABLE_ENTRANCES).toEqual(["walkOn", "inPlace"]);
     expect(ACTION_SPECS.changeMyMind.params).toMatchObject(ACTION_SPECS.changeSign.params);
     // The owl (docs/completion/034-OWL.md; a named edit: was `ACTION_TYPES.at(-1)`) appended two actions after it.
-    expect(ACTION_TYPES.at(-3)).toBe("changeMyMind");
+    // Plan 033, unit O2 (a named edit: was `ACTION_TYPES.at(-3)`) appended one more after it.
+    expect(ACTION_TYPES.at(-4)).toBe("changeMyMind");
     expect(DEFAULT_PERMISSIONS.model.edit).toBe(false);
     expect(DEFAULT_PERMISSIONS.script.edit && DEFAULT_PERMISSIONS.rules.edit).toBe(true);
   });

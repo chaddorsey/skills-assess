@@ -1009,7 +1009,7 @@ export function mountActions(
   let owl: OwlPort | null = null;
   const owlPort: OwlPort = {
     blocked: () => (owl ? owl.blocked() : OWL_ABSENT),
-    ask: (text, origin) => owl!.ask(text, origin),
+    ask: (text, origin, picture) => owl!.ask(text, origin, picture),
     leave: () => owl!.leave(),
   };
 

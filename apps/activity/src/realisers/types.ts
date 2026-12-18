@@ -299,9 +299,16 @@ export interface OwlPort {
   // The owl flies down (or, perched, stays) and holds this question, replacing any it held. `origin.seq` is filled in
   // with the `action-dispatched` seq, which the response then names. `done` settles true once the card is showing,
   // false when it was cancelled or replaced first; `cancel` withdraws the question at once.
-  ask(text: string, origin: SignOrigin): OwlHandle;
+  // `picture` (plan 033, unit O2): shown on the card above the question; the realiser has already checked its ID.
+  ask(text: string, origin: SignOrigin, picture?: OwlPicture): OwlHandle;
   // The owl drops any question it holds and flies off. Settles when it is gone (at once when it was not there).
   leave(): Promise<void>;
+}
+// Plan 033, unit O2: a picture of the allowlist (pictures/allowlist.ts), as the card needs it.
+export interface OwlPicture {
+  readonly id: string;
+  readonly src: string;
+  readonly alt: string;
 }
 export interface OwlHandle {
   readonly done: Promise<boolean>;

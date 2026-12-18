@@ -1212,8 +1212,8 @@ export const MOVES: readonly MoveEntry[] = [
     ],
   },
 
-  // ---- The 39 actions of the closed vocabulary, in ACTION_TYPES order (plan 021 T2 added changeMyMind; the owl added
-  // owlAsk and owlLeave, docs/completion/034-OWL.md) ------------------------
+  // ---- The 40 actions of the closed vocabulary, in ACTION_TYPES order (plan 021 T2 added changeMyMind; the owl added
+  // owlAsk and owlLeave, docs/completion/034-OWL.md; plan 033 unit O2 added owlAskPicture) ------------------------
   // (Plan 020, unit FR2: `caption` added after nextPage, was 35. It is not dispatched: a page tour draws it itself, so
   // its entry is its own, below, not the dispatched actions' map.)
   ...(
@@ -1259,6 +1259,8 @@ export const MOVES: readonly MoveEntry[] = [
       // The owl (docs/completion/034-OWL.md): the question the owl holds (words, so tier edit), and the owl sent off.
       ["owlAsk", "sibling", "edit"],
       ["owlLeave", "sibling", "indicate"],
+      // Plan 033, unit O2: the question with a picture.
+      ["owlAskPicture", "sibling", "edit"],
     ] as const
   ).map(([type, who, tier]): MoveEntry => {
     // Plan 020, unit FR2: a tour step's caption (the owner's G-2 B, round 3), played only inside a page tour with tour=1
@@ -1295,7 +1297,7 @@ export const MOVES: readonly MoveEntry[] = [
     const wildfireOnly = ["view", "restoreView", "openGraph", "closeGraph", "setGraphRange", "highlight", "clearHighlight", "highlightGraph", "clearGraphHighlight", "cover", "uncover", "hold", "nextPage"].includes(type);
     // The owl's two actions need `owl=1`, not `family=`. As for `situations=1` and `triads=1` (see FLOOD_RULE_MOVES),
     // the switch is stated in `trigger` and not in `switches`: adding it to PageSwitch would change the reach tables.
-    const owl = type === "owlAsk" || type === "owlLeave";
+    const owl = type === "owlAsk" || type === "owlLeave" || type === "owlAskPicture";
     const family = who === "sibling" && !owl;
     // A proposal (source model) may dispatch indicate, view and annotate actions
     // (DEFAULT_PERMISSIONS), except say, which propose.ts refuses.
@@ -1315,10 +1317,10 @@ export const MOVES: readonly MoveEntry[] = [
           ? "Off for every source (DEFAULT_PERMISSIONS, decision D7); never dispatched."
           : `Dispatched through the single gate by a script, the engine (rules)${proposable ? " or an external proposal (source model)" : ""}, within DEFAULT_PERMISSIONS${family ? "; refused on a page without `family=`" : ""}${owl ? "; refused on a page without `owl=1`" : ""}.`,
       switches: family ? ["family"] : [],
-      writes: type === "owlAsk" ? ["action-dispatched", "action-rejected", "owl-response"] : ["action-dispatched", "action-rejected"],
+      writes: type === "owlAsk" || type === "owlAskPicture" ? ["action-dispatched", "action-rejected", "owl-response"] : ["action-dispatched", "action-rejected"],
       assistance: null,
       assistanceNote: "An action stamps nothing itself; the ladder episode it belongs to, if any, stamps the evidence that follows.",
-      words: type === "say" || type === "setPrompt" || type === "hold" ? "caller-supplied" : type === "familyDeliberate" || type === "showSigns" || type === "changeSign" || type === "changeMyMind" || type === "owlAsk" ? "caller-supplied" : "none",
+      words: type === "say" || type === "setPrompt" || type === "hold" ? "caller-supplied" : type === "familyDeliberate" || type === "showSigns" || type === "changeSign" || type === "changeMyMind" || type === "owlAsk" || type === "owlAskPicture" ? "caller-supplied" : "none",
       where: type === "operate" ? [] : wildfireOnly ? [ALL_WILDFIRE] : [ALL_WILDFIRE, ALL_FLOOD],
       aimsAt: [],
       aimsAtNone: "A single action is a means; the moves made of it name the change of state.",

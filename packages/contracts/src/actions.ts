@@ -299,6 +299,17 @@ export interface OwlAskAction {
   readonly text: string;
 }
 export interface OwlLeaveAction { readonly type: "owlLeave" }
+// Plan 033, unit O2 (docs/completion/033-O2.md): `owlAsk` with a picture shown on the card above the question. The
+// vocabulary has no optional parameters, so a pictured question is its own action; in every other respect it is
+// `owlAsk` (same tier, same queue, the same `owl-response`, which names this action's seq). `picture` is an ID of the
+// page's picture allowlist (apps/activity/src/pictures/allowlist.ts); an ID it does not hold is refused by the
+// realiser with the reason, so no card ever shows a broken picture.
+export interface OwlAskPictureAction {
+  readonly type: "owlAskPicture";
+  readonly presenter: "sibling";
+  readonly text: string;
+  readonly picture: string;
+}
 
 export type Action =
   | MoveToAction
@@ -339,7 +350,8 @@ export type Action =
   | SiblingPointAtAction
   | ChangeMyMindAction
   | OwlAskAction
-  | OwlLeaveAction;
+  | OwlLeaveAction
+  | OwlAskPictureAction;
 
 export type ActionType = Action["type"];
 export type ActionOf<T extends ActionType> = Extract<Action, { type: T }>;
@@ -384,6 +396,7 @@ export const ACTION_TYPES = [
   "changeMyMind",
   "owlAsk",
   "owlLeave",
+  "owlAskPicture",
 ] as const satisfies readonly ActionType[];
 
 // What an action's parameter may hold; enough for a validator and a script
@@ -535,6 +548,8 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   // The owl (docs/completion/034-OWL.md): a question held up (words, so tier edit), and the owl sent off.
   owlAsk: { tier: "edit", words: true, params: { presenter: SIBLING_PRESENTER, text: { kind: "text" } } },
   owlLeave: { tier: "indicate", words: false, params: {} },
+  // Plan 033, unit O2: a question with a picture (the picture is an allowlist ID, checked by the realiser).
+  owlAskPicture: { tier: "edit", words: true, params: { presenter: SIBLING_PRESENTER, text: { kind: "text" }, picture: { kind: "text" } } },
 };
 
 // Plan 020, unit FR2: the form of a wording row id (the `wordingRow` parameter): W, then a section and a name, lower
