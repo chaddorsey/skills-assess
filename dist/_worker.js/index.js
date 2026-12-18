@@ -4882,14 +4882,14 @@ var GUIDANCE_CATALOG = {
         "version": 1,
         "family": "gesture",
         "assistance": 1,
-        "purpose": "Draw the eye to the graph tab once. Does not open the graph.",
+        "purpose": "Draw the eye to the graph tab once: Hazbot goes to the tab and points at it, and the tab pulses (the ladder's rung 2, indicate). Does not open the graph. (The owner, 2026-12-18: rung 2; at rung 1 the glance could not be seen.)",
         "realizations": [
           {
             "id": "glance-graph-tab",
             "presenter": "hazbot",
             "channel": "wordless",
             "native": "ladder:graph-tab",
-            "nativeCeiling": 1,
+            "nativeCeiling": 2,
             "wording": null,
             "nto": null,
             "sims": [
