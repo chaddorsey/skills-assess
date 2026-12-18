@@ -27,5 +27,7 @@ apps/activity/.e2e-warm-*
 .npmrc
 # Plan 032 CF: the owner's copy of apps/activity/wrangler.toml holding the real D1 database id (docs/DEPLOY-CLOUDFLARE.md)
 wrangler.remote.toml
+# Plan 033 D2: the owner's copy naming the experimental (preview) database id (docs/DEPLOY-FOREVERLEARNING.md)
+wrangler.fl.toml
 # Plan 032 CF: the deploy build's scratch output (scripts/build-deploy.mjs)
 .deploy-build/
