@@ -115,6 +115,8 @@ export function check(data, { root = ROOT } = {}) {
       if (z.channel === 'wordless' && z.nto !== null) e(`realization ${z.id}: a wordless realization carries a dialogue code (a gesture has none)`);
       if (z.status === 'reviewed' && z.channel === 'words' && (z.wording === null || z.wording === 'generated')) e(`realization ${z.id}: reviewed with words that are not approved rows`);
       for (const s of z.sims ?? []) if (!SIMS.includes(s)) e(`realization ${z.id}: unknown simulation ${JSON.stringify(s)}`);
+      // Plan 033, unit M2: plain language for a chooser's menu; only a reviewed wordless realization has one.
+      if (z.menuPurpose !== undefined && (typeof z.menuPurpose !== 'string' || z.menuPurpose.trim() === '' || z.menuPurpose.length > 200 || z.status !== 'reviewed' || z.channel !== 'wordless')) e(`realization ${z.id}: menuPurpose is for a reviewed wordless realization, non-empty, at most 200 characters`);
       if (z.native !== null && nativeText !== null && !nativeText.includes(`"${z.native}"`)) e(`realization ${z.id}: dangling reference to native move ${JSON.stringify(z.native)} (not in claim-moves.ts)`);
     }
   }

@@ -1,7 +1,7 @@
 {
   "schema": "guidance.moves.v1",
   "version": 1,
-  "source": "The reviewed repertoire, by instructional purpose. `status` is reviewed only for a realization that exists in the host at 88eb099c and whose words (if any) are approved rows. A wordless realization has nto null: a gesture has no dialogue code.",
+  "source": "The reviewed repertoire, by instructional purpose. `status` is reviewed only for a realization that exists in the host at 88eb099c and whose words (if any) are approved rows. A wordless realization has nto null: a gesture has no dialogue code. Plan 033, unit M2: `menuPurpose` on a reviewed wordless realization is plain language for a chooser's menu and a reviewer (never shown to a learner).",
   "moves": [
     {
       "id": "wait",
@@ -45,7 +45,8 @@
             "wildfire-model"
           ],
           "apV1": "highlight",
-          "status": "reviewed"
+          "status": "reviewed",
+          "menuPurpose": "Hazbot goes to the Graph tab and points at it, without opening it, so the learner may look at the graph of this run."
         }
       ]
     },
@@ -68,7 +69,8 @@
             "wildfire-model"
           ],
           "apV1": "highlight",
-          "status": "reviewed"
+          "status": "reviewed",
+          "menuPurpose": "Hazbot glances at the Setup button, where the settings can be seen and changed, without saying what differs between runs."
         },
         {
           "id": "ask-what-else-changed",
@@ -103,7 +105,8 @@
             "flooding-model"
           ],
           "apV1": "highlight",
-          "status": "reviewed"
+          "status": "reviewed",
+          "menuPurpose": "Hazbot goes to the shelf of saved runs and points at it, without attaching anything, so the learner may find a run that bears on their claim."
         }
       ]
     },
@@ -147,7 +150,8 @@
             "flooding-model"
           ],
           "apV1": "highlight",
-          "status": "reviewed"
+          "status": "reviewed",
+          "menuPurpose": "Hazbot goes to the frames on the storyboard and points at them, without changing anything, so the learner may compare what they show."
         },
         {
           "id": "ask-what-differs-across-frames",
