@@ -239,6 +239,21 @@ describe("Wildfire a2p3, live", () => {
     expect(w.asks.map((a) => a.text)).toEqual([FIRST.text]);
   });
 
+  it("the journal records the intended act of what was offered and of what was chosen, and observes nothing by itself", async () => {
+    const w = world();
+    await w.run();
+    w.ev("ChartTabShown");
+    await w.advance(25_000);
+    const pick = w.rows().find((r) => r.payload.type === "decision" && r.payload.code === `pick:${askOwlMove(FIRST.id)}`)!;
+    expect(pick.payload).toMatchObject({ source: "local", nto: "PROMPTING_NEXT_STEP", offered: ["wait", askOwlMove(FIRST.id)], offeredNto: [null, "PROMPTING_NEXT_STEP"] });
+    // The wordless gesture's decision carries no act and no offered acts (its menu had no worded move).
+    const glance = w.rows().find((r) => r.payload.type === "decision" && r.payload.code === "pick:glance-graph-tab")!;
+    expect(glance.payload).toMatchObject({ nto: null });
+    expect("offeredNto" in glance.payload).toBe(false);
+    // Nothing in the application writes an observed act: that is a coder's row, later.
+    expect(w.rows().some((r) => r.payload.type === "interpretation")).toBe(false);
+  });
+
   it("the question is withheld when the run does not contrast what the student is studying, and without the graph having been looked at", async () => {
     const w = world();
     await w.run(SAME);

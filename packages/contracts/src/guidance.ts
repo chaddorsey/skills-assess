@@ -128,7 +128,12 @@ export type InteractionEvent =
       readonly legal: readonly string[];
       readonly offered: readonly string[];
       readonly omitted: readonly { readonly id: string; readonly reason: string }[];
+      // The tutoring act (an NTO code) the CHOSEN realization is intended to enact; null for a wordless move, a wait,
+      // or a partner's choice we cannot know the intent of.
       readonly nto: string | null;
+      // The intended act of each OFFERED move, in `offered`'s order (null: wordless, or no code). Present only when at
+      // least one offered move has a code, so every journal written before it existed reads as before.
+      readonly offeredNto?: readonly (string | null)[];
       readonly cutoff: Cutoff;
     }
   // What a compact projection kept and lost (sizes and counts only; never the payload).
@@ -157,7 +162,14 @@ export type InteractionEvent =
   // What the learner did afterwards, in relation to the target.
   | { readonly type: "learner"; readonly actor: InteractionActor; readonly relation: (typeof LEARNER_RELATIONS)[number]; readonly seq: number; readonly what: string }
   // A reading added later (provider report, researcher, model coding). Never used by an earlier decision.
-  | { readonly type: "interpretation"; readonly source: string; readonly rubric: string; readonly status: "supported" | "provisional" | "unresolved"; readonly effectiveCutoff: Cutoff; readonly supersedes: string | null };
+  | { readonly type: "interpretation"; readonly source: string; readonly rubric: string; readonly status: "supported" | "provisional" | "unresolved"; readonly effectiveCutoff: Cutoff; readonly supersedes: string | null;
+      // For rubric `nto.v1`: the acts a coder OBSERVED in what was actually said in the episode the row names
+      // (`episodeId`), one code per clause in order. Kept apart from the intended act: an observation never rewrites
+      // an intention. Absent for other rubrics.
+      readonly codes?: readonly string[] };
+
+// The rubric of an observed-act interpretation (apps/activity/src/guidance/acts.ts).
+export const NTO_RUBRIC = "nto.v1";
 
 export type InteractionEventType = InteractionEvent["type"];
 export const INTERACTION_EVENT_TYPES = [

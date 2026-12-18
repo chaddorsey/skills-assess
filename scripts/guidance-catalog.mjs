@@ -19,13 +19,14 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '..');
 export const DATA_DIR = path.join(ROOT, 'docs/pedagogy/guidance');
 export const OUT_FILE = path.join(ROOT, 'apps/activity/src/guidance/catalog.ts');
-export const FILES = ['shapes', 'bindings', 'moves', 'producers', 'probes'];
+export const FILES = ['shapes', 'bindings', 'moves', 'producers', 'probes', 'nto'];
 export const SCHEMAS = {
   shapes: 'guidance.shapes.v1',
   bindings: 'guidance.bindings.v1',
   moves: 'guidance.moves.v1',
   producers: 'guidance.producers.v1',
   probes: 'guidance.probes.v1',
+  nto: 'guidance.nto.v1',
 };
 // The closed decision codes' forms (the governing document lists the exact strings).
 const CODE = /^(pick|wait|defer|cancel|route|partner):[a-z0-9-]+$/;
@@ -147,6 +148,40 @@ export function check(data, { root = ROOT } = {}) {
     if (typeof q.text !== 'string' || q.text.trim() === '' || q.text !== q.text.trim() || q.text.length > 280) e(`draft question ${q.id}: text is empty, untrimmed or over 280 characters`);
     if (q.picture !== null && (typeof q.picture !== 'string' || !/^[a-z0-9-]+$/.test(q.picture))) e(`draft question ${q.id}: picture is neither null nor a picture id`);
   }
+  // The NTO taxonomy and the crosswalk (docs/pedagogy/guidance/nto.json). A code names a tutoring ACT: it describes a
+  // worded move, it is never on a wordless one, and it must be one the crosswalk allows for the native move it rides on.
+  const nto = data.nto;
+  const FITS = ['Close', 'Conditional', 'Proposed'];
+  const codeIds = (nto.codes ?? []).map((c) => c.id);
+  if (!Array.isArray(nto.codes) || nto.codes.length !== 28) e(`nto.json: the taxonomy has 28 codes (found ${Array.isArray(nto.codes) ? nto.codes.length : 'none'})`);
+  for (const id of dupes(codeIds)) e(`nto.json: duplicate code ${JSON.stringify(id)}`);
+  for (const c of nto.codes ?? []) if (typeof c.id !== 'string' || !/^[A-Z_]+$/.test(c.id) || typeof c.meaning !== 'string' || c.meaning.trim() === '' || typeof c.family !== 'string') e(`nto.json: code ${JSON.stringify(c.id)} has no id, meaning or family`);
+  if (!Array.isArray(nto.headings) || nto.headings.length !== 14) e(`nto.json: the crosswalk has Concord's 14 headings (found ${Array.isArray(nto.headings) ? nto.headings.length : 'none'})`);
+  for (const id of dupes((nto.headings ?? []).map((h) => h.id))) e(`nto.json: duplicate heading ${JSON.stringify(id)}`);
+  for (const h of nto.headings ?? []) {
+    for (const l of h.links ?? []) {
+      if (!codeIds.includes(l.code)) e(`nto.json: heading ${JSON.stringify(h.id)} links an unknown code ${JSON.stringify(l.code)}`);
+      if (!FITS.includes(l.fit)) e(`nto.json: heading ${JSON.stringify(h.id)} has an unknown fit ${JSON.stringify(l.fit)}`);
+      if (typeof l.when !== 'string' || l.when.trim() === '') e(`nto.json: heading ${JSON.stringify(h.id)}, code ${l.code}: no condition`);
+    }
+  }
+  for (const r of nto.responder ?? []) if (r.code !== null && !codeIds.includes(r.code)) e(`nto.json: responder move ${JSON.stringify(r.move)} has an unknown code ${JSON.stringify(r.code)}`);
+  // What the crosswalk allows for a native move id: the codes linked from every heading that lists it.
+  const allowedFor = (native) => (nto.headings ?? []).filter((h) => (h.hazbotIds ?? []).includes(native)).flatMap((h) => (h.links ?? []).map((l) => l.code));
+  for (const z of realizations) {
+    if (z.nto === null || z.nto === undefined) continue;
+    if (!codeIds.includes(z.nto)) { e(`realization ${z.id}: unknown NTO code ${JSON.stringify(z.nto)}`); continue; }
+    const listed = typeof z.native === 'string' && (nto.headings ?? []).some((h) => (h.hazbotIds ?? []).includes(z.native));
+    if (listed && !allowedFor(z.native).includes(z.nto)) e(`realization ${z.id}: NTO code ${z.nto} contradicts the crosswalk for ${z.native} (it allows ${[...new Set(allowedFor(z.native))].join(', ')})`);
+  }
+  for (const q of Array.isArray(probes.drafts) ? probes.drafts : []) {
+    if (q.nto === undefined) continue;
+    const heading = (nto.headings ?? []).find((h) => h.id === q.heading);
+    if (q.nto !== null && !codeIds.includes(q.nto)) e(`draft question ${q.id}: unknown NTO code ${JSON.stringify(q.nto)}`);
+    else if (!heading) e(`draft question ${q.id}: dangling reference to heading ${JSON.stringify(q.heading)}`);
+    else if (q.nto !== null && !(heading.links ?? []).some((l) => l.code === q.nto)) e(`draft question ${q.id}: NTO code ${q.nto} contradicts the crosswalk for the heading ${JSON.stringify(q.heading)}`);
+    if (q.ntoReview !== 'proposed' && q.ntoReview !== 'reviewed') e(`draft question ${q.id}: ntoReview must be "proposed" or "reviewed"`);
+  }
   return errs;
 }
 
@@ -159,6 +194,7 @@ export function compile(data) {
     moves: strip(data.moves),
     producers: strip(data.producers),
     probes: strip(data.probes),
+    nto: strip(data.nto),
   };
   const digest = createHash('sha256').update(FILES.map((f) => JSON.stringify(data[f])).join('\n')).digest('hex').slice(0, 16);
   return [

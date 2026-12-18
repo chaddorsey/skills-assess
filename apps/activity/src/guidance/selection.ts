@@ -86,9 +86,9 @@ export function selectLocal(inv: Investigation, detections: readonly Detection[]
     if (question !== null) {
       const hard = check(null);
       const move = askOwlMove(question.id);
-      const asking: Offer = { legal: ["wait", move], offered: [...offer.offered.filter((x) => x.move === "wait"), { move, realization: move, assistance: 3, nto: null, apV1: null }], omitted: [] };
+      const asking: Offer = { legal: ["wait", move], offered: [...offer.offered.filter((x) => x.move === "wait"), { move, realization: move, assistance: 3, nto: question.nto ?? null, apV1: null }], omitted: [] };
       if (!hard.eligible) return { code: `wait:${hard.wait!}`, finding: null, realization: null, nto: null, offer: asking, losing: [], question: null };
-      return { code: `pick:${move}`, finding: null, realization: move, nto: null, offer: asking, losing: [], question };
+      return { code: `pick:${move}`, finding: null, realization: move, nto: question.nto ?? null, offer: asking, losing: [], question };
     }
     // With nothing found the hard checks add nothing: the answer is already silence, and the reason is the teaching one.
     return { code: `wait:${reason}`, finding: null, realization: null, nto: null, offer: { legal: ["wait"], offered: offer.offered.filter((x) => x.move === "wait"), omitted: [] }, losing: [] };

@@ -6,7 +6,7 @@
 // What this is not: a score. No table here rates a learner, a decision or an explanation, and nothing in it feeds the
 // report's ratings. An opportunity with no exposure is a row like any other: the denominator is opportunities, never
 // the assistant's messages.
-import type { EvidenceEntry, JournalRow } from "@hazbot/contracts";
+import { NTO_RUBRIC, type EvidenceEntry, type JournalRow } from "@hazbot/contracts";
 
 export interface OpportunityRow {
   readonly opportunityId: string;
@@ -74,12 +74,26 @@ export interface ArtifactRow {
   readonly ref: string;
   readonly interveningExposures: readonly string[];
 }
+// Plan 033, NTO as measurement: the tutoring acts of one opportunity, in three separate columns. OFFERED: the intended
+// act of each move on the menu. CHOSEN: the move the owner picked, its intended act, and who picked it. OBSERVED: what
+// each independent coder found in the words actually delivered (never filled in from the intention). `enacted` says
+// whether the chosen move's intended act is among the observed ones: null while there is nothing to compare (no
+// intended act, or no reading yet, or the readers have not resolved it).
+export interface ActsRow {
+  readonly opportunityId: string;
+  readonly offered: readonly { readonly move: string; readonly nto: string | null }[];
+  readonly chosen: { readonly move: string; readonly nto: string | null; readonly by: string } | null;
+  readonly observed: readonly { readonly episodeId: string; readonly source: string; readonly status: string; readonly codes: readonly string[] }[];
+  readonly enacted: boolean | null;
+}
 export interface GuidanceTables {
   readonly opportunities: readonly OpportunityRow[];
   readonly decisions: readonly DecisionRow[];
   readonly exchanges: readonly ExchangeRow[];
   readonly exposures: readonly ExposureRow[];
   readonly learner: readonly LearnerRow[];
+  // One row per opportunity that offered, chose or was read for a tutoring act (others have nothing to say here).
+  readonly acts: readonly ActsRow[];
   readonly artifacts: readonly ArtifactRow[];
   // candidates -> eligible -> decided -> routed -> reserved -> exposed, with opportunities as the denominator.
   readonly funnel: { readonly opportunities: number; readonly eligible: number; readonly decidedToAct: number; readonly routed: number; readonly reserved: number; readonly exposed: number; readonly unknownRender: number };
@@ -103,6 +117,7 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
   const exchanges: ExchangeRow[] = [];
   const exposures: ExposureRow[] = [];
   const learner: LearnerRow[] = [];
+  const acts: ActsRow[] = [];
   const opportunities: OpportunityRow[] = ids.map((id) => {
     const rows = by.get(id)!;
     let boundary: string | null = null;
@@ -119,6 +134,9 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
     let decided = false;
     let question: string | null = null;
     let answered = false;
+    let offeredActs: { move: string; nto: string | null }[] = [];
+    let chosenAct: ActsRow["chosen"] = null;
+    const observedActs: { episodeId: string; source: string; status: string; codes: readonly string[] }[] = [];
     const mine: ExposureRow[] = [];
     const ex = new Map<string, ExchangeRow>();
     for (const r of rows) {
@@ -138,6 +156,11 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
       } else if (p.type === "decision") {
         decisions.push({ opportunityId: id, decisionId: r.decisionId ?? "", j: r.j, source: p.source, code: p.code, passive: p.passive, throughSeq: p.cutoff.throughSeq });
         if (!p.passive && p.code.startsWith(ASK_OWL)) question = p.code.slice(ASK_OWL.length);
+        // The owner's decision carries the menu's intended acts and, for a pick, the chosen move's.
+        if (!p.passive) {
+          offeredActs = p.offered.map((move, i) => ({ move, nto: p.offeredNto?.[i] ?? null }));
+          chosenAct = p.code.startsWith("pick:") ? { move: p.code.slice(5), nto: p.nto, by: p.source } : null;
+        }
         if (!p.passive) {
           decided = decided || p.code.startsWith("pick:") || p.code === "route:partner";
           routed = routed || p.code === "route:partner";
@@ -150,10 +173,17 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
       else if (p.type === "closure") {
         for (let i = 0; i < mine.length; i++) if (mine[i]!.episodeId === r.episodeId) mine[i] = { ...mine[i]!, closure: p.cause };
       } else if (p.type === "withdrawal") withdrawn = p.code;
+      else if (p.type === "interpretation" && p.rubric === NTO_RUBRIC && p.codes) observedActs.push({ episodeId: r.episodeId ?? "", source: p.source, status: p.status, codes: p.codes });
       else if (p.type === "learner") {
         learner.push({ opportunityId: id, seq: p.seq, relation: p.relation, what: p.what });
         if (p.what === "owl-response") answered = true;
       }
+    }
+    if (offeredActs.some((x) => x.nto !== null) || (chosenAct !== null && chosenAct.nto !== null) || observedActs.length > 0) {
+      const intended = (chosenAct as ActsRow["chosen"])?.nto ?? null;
+      // Compared only against readings that are not in dispute.
+      const settled = observedActs.filter((x) => x.status !== "unresolved");
+      acts.push({ opportunityId: id, offered: offeredActs, chosen: chosenAct, observed: observedActs, enacted: intended === null || settled.length === 0 ? null : settled.some((x) => x.codes.includes(intended)) });
     }
     exchanges.push(...ex.values());
     exposures.push(...mine);
@@ -173,7 +203,7 @@ export function joinGuidance(journal: readonly JournalRow[], evidence: readonly 
     decisions,
     exchanges,
     exposures,
-    learner,
+    acts, learner,
     artifacts,
     funnel: {
       opportunities: opportunities.length,

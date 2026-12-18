@@ -110,8 +110,11 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       const hard = hardChecks(inv, history, session, step.elapsedMs, own.owner === "partner" ? null : finding);
       put({ ...base, eventId: `${opp}.e`, payload: { type: "eligibility", eligible: hard.eligible, exclusions: hard.exclusions, budgetLeft: hard.budgetLeft } });
       put({ ...base, eventId: `${opp}.o`, payload: { type: "ownership", mode: session.mode, owner: own.owner, displayOwner: own.owner === "partner" || own.owner === "local" ? own.owner : "none", transport: session.transport } });
-      const decisionRow = (source: "local" | "partner", code: DecisionCode, passive: boolean, offer: { legal: readonly string[]; offered: readonly { move: string }[]; omitted: readonly { id: string; reason: string }[] }, nto: string | null) =>
-        put({ ...base, eventId: `${opp}.c-${source}`, decisionId: `${opp}.${source}`, payload: { type: "decision", source, code, passive, legal: offer.legal, offered: offer.offered.map((x) => x.move), omitted: offer.omitted, nto, cutoff: cutoffOf(inv) } });
+      const decisionRow = (source: "local" | "partner", code: DecisionCode, passive: boolean, offer: { legal: readonly string[]; offered: readonly { move: string; nto?: string | null }[]; omitted: readonly { id: string; reason: string }[] }, nto: string | null) => {
+        // The intended act of every offered move, only when one has a code (so older journals and fixtures are unchanged).
+        const offeredNto = offer.offered.map((x) => x.nto ?? null);
+        put({ ...base, eventId: `${opp}.c-${source}`, decisionId: `${opp}.${source}`, payload: { type: "decision", source, code, passive, legal: offer.legal, offered: offer.offered.map((x) => x.move), omitted: offer.omitted, nto, ...(offeredNto.some((x) => x !== null) ? { offeredNto } : {}), cutoff: cutoffOf(inv) } });
+      };
       const token = (owner: "local" | "partner", code: DecisionCode): void => {
         pending = { opportunityId: opp, decisionId: `${opp}.${owner}`, owner, code, finding: owner === "local" ? finding : null, boundarySeq: inv.boundary.seq, throughSeq: inv.throughSeq, claimVersions: claimVersions(inv) };
       };

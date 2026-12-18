@@ -22,6 +22,11 @@ export interface OwlQuestion {
   readonly text: string;
   readonly picture: string | null;
   readonly review: string;
+  // The tutoring act this question is INTENDED to enact (an NTO code of the catalog), the Concord heading it falls
+  // under, and whether that coding is reviewed. Descriptive only: nothing chooses a question because of its code.
+  readonly nto?: string | null;
+  readonly heading?: string;
+  readonly ntoReview?: string;
 }
 
 export const DRAFT_QUESTIONS: readonly OwlQuestion[] = GUIDANCE_CATALOG.probes.drafts;

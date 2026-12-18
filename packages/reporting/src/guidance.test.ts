@@ -138,3 +138,58 @@ describe("questions in the join (plan 033, unit Q1)", () => {
     expect(t.learner.filter((l) => l.what === "owl-response")).toEqual([{ opportunityId: "opp-a", seq: 14, relation: "on-target", what: "owl-response" }]);
   });
 });
+
+// Plan 033, NTO as measurement: offered, chosen and observed acts, kept apart.
+describe("tutoring acts in the join (NTO as measurement)", () => {
+  const picked = (opp: string, atSeq: number, move: string, nto: string | null, offered: [string, string | null][], source: "local" | "partner" = "local"): JournalRow[] => [
+    row(opp, atSeq, { type: "boundary", trigger: "run-end", actor: "student", cutoff: cut(atSeq, j - 1) }),
+    row(opp, atSeq, { type: "decision", source, code: `pick:${move}` as never, passive: false, legal: [], offered: offered.map((o) => o[0]), omitted: [], nto, ...(offered.some((o) => o[1] !== null) ? { offeredNto: offered.map((o) => o[1]) } : {}), cutoff: cut(atSeq, j - 1) }, { decisionId: `${opp}.${source}` }),
+  ];
+  const said = (opp: string, atSeq: number, realization: string): JournalRow => row(opp, atSeq, { type: "delivery", realization, presenter: "sibling", target: "owl-card", render: "unknown", step: null, nativeSeq: atSeq }, { episodeId: `${opp}.ep` });
+  const read = (opp: string, atSeq: number, source: string, codes: string[], status: "supported" | "provisional" | "unresolved"): JournalRow =>
+    row(opp, atSeq, { type: "interpretation", source, rubric: "nto.v1", status, effectiveCutoff: cut(atSeq, j - 1), supersedes: null, codes }, { episodeId: `${opp}.ep` });
+
+  it("lists what was offered, what was chosen and by whom, and what each coder observed; `enacted` compares intention with observation", () => {
+    j = 0;
+    const menu: [string, string | null][] = [["wait", null], ["glance-graph-tab", null], ["ask-owl-q1", "PROMPTING_SELF_EXPLANATION"]];
+    const journal: JournalRow[] = [
+      // Intended and observed agree.
+      ...picked("opp-a", 10, "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", menu),
+      said("opp-a", 11, "ask-owl-q1"),
+      read("opp-a", 12, "human-r1", ["PROMPTING_SELF_EXPLANATION"], "supported"),
+      // A partner's reply read as something else: two clauses, neither the intended act.
+      ...picked("opp-b", 20, "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", menu, "partner"),
+      said("opp-b", 21, "partner-message"),
+      read("opp-b", 22, "human-r1", ["REVOICING", "GIVING_HINT"], "provisional"),
+      // Chosen, with an intended act, not read yet.
+      ...picked("opp-c", 30, "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", menu),
+      // The readers disagree: nothing is concluded.
+      ...picked("opp-d", 40, "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", menu),
+      said("opp-d", 41, "ask-owl-q1"),
+      read("opp-d", 42, "human-r1", ["PROMPTING_NEXT_STEP"], "unresolved"),
+      // A wordless pick from a menu that offered a worded move: the gesture has no act; the offer is still recorded.
+      ...picked("opp-e", 50, "glance-graph-tab", null, menu),
+      // Nothing with a code anywhere: no acts row at all.
+      ...picked("opp-f", 60, "glance-graph-tab", null, [["wait", null], ["glance-graph-tab", null]]),
+    ];
+    const t = joinGuidance(journal, []);
+    expect(t.acts.map((a) => [a.opportunityId, a.chosen?.move ?? null, a.chosen?.nto ?? null, a.chosen?.by ?? null, a.enacted])).toEqual([
+      ["opp-a", "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", "local", true],
+      ["opp-b", "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", "partner", false],
+      ["opp-c", "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", "local", null],
+      ["opp-d", "ask-owl-q1", "PROMPTING_SELF_EXPLANATION", "local", null],
+      ["opp-e", "glance-graph-tab", null, "local", null],
+    ]);
+    expect(t.acts[0]!.offered).toEqual([{ move: "wait", nto: null }, { move: "glance-graph-tab", nto: null }, { move: "ask-owl-q1", nto: "PROMPTING_SELF_EXPLANATION" }]);
+    expect(t.acts[1]!.observed).toEqual([{ episodeId: "opp-b.ep", source: "human-r1", status: "provisional", codes: ["REVOICING", "GIVING_HINT"] }]);
+    expect(t.acts[2]!.observed).toEqual([]);
+    expect(t.acts.some((a) => a.opportunityId === "opp-f")).toBe(false);
+  });
+
+  it("a journal written before acts were recorded joins as before, with no acts rows", () => {
+    j = 0;
+    const t = joinGuidance([row("opp-old", 5, { type: "boundary", trigger: "run-end", actor: "student", cutoff: cut(5, j - 1) }), decision("opp-old", 5, "local", "pick:glance-graph-tab")], []);
+    expect(t.acts).toEqual([]);
+    expect(t.opportunities).toHaveLength(1);
+  });
+});

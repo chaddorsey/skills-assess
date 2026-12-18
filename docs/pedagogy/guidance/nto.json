@@ -1,0 +1,467 @@
+{
+  "schema": "guidance.nto.v1",
+  "version": 1,
+  "source": "The NTO taxonomy's 28 codes (Zhou et al., Table 1, https://arxiv.org/pdf/2603.05778v1#page=4) and the proposed crosswalk from Concord's 14 move headings to those codes, imported 2026-12-18 from the Sandpiper experiment (~/dev/sandpiper-log-experiment/nto-hazbot/crosswalk.json, built from Hazbot commit e67cbb926551). The crosswalk is OUR interpretation of a published taxonomy: 2 links are Close, 15 Conditional, 7 Proposed. No MTM corpus and no student data was used. The illustrative wordings of the source are left out (they are unreviewed). `responder`: the six moves of the Change my mind responder with the code proposed for each. NTO here DESCRIBES acts (intended, and later observed); nothing selects a move because of its code.",
+  "codes": [
+    {
+      "id": "ASKING_TO_CLARIFY_CONTEXT",
+      "meaning": "Clarify the problem the learner is working on.",
+      "family": "Tutoring support"
+    },
+    {
+      "id": "PROBING_PRIOR_KNOWLEDGE",
+      "meaning": "Find out what the learner already knows.",
+      "family": "Tutoring support"
+    },
+    {
+      "id": "PROBING_UNDERSTAND",
+      "meaning": "Check whether an explanation or step made sense.",
+      "family": "Tutoring support"
+    },
+    {
+      "id": "CORRECTING_OWN_ERROR",
+      "meaning": "The tutor acknowledges a mistake in their own work.",
+      "family": "Tutoring support"
+    },
+    {
+      "id": "STRATEGIZING",
+      "meaning": "Develop a plan with the learner.",
+      "family": "Tutoring support"
+    },
+    {
+      "id": "PROMPTING_RELATED_CONCEPTS",
+      "meaning": "Invite a connection to another concept.",
+      "family": "Learning support"
+    },
+    {
+      "id": "PROMPTING_ALTERNATIVE_REPRESENTATION",
+      "meaning": "Ask the learner to express the same idea in another form.",
+      "family": "Learning support"
+    },
+    {
+      "id": "PROMPTING_SELF_EXPLANATION",
+      "meaning": "Invite an account of how or why the learner arrived at an idea or action.",
+      "family": "Learning support"
+    },
+    {
+      "id": "PROMPTING_NEXT_STEP",
+      "meaning": "Invite the learner to supply the next step without giving new information.",
+      "family": "Learning support"
+    },
+    {
+      "id": "PROMPTING_SELF_CORRECTION",
+      "meaning": "Ask the learner to address a mistake without supplying a solution.",
+      "family": "Learning support"
+    },
+    {
+      "id": "FEEDBACK_CORRECT",
+      "meaning": "Explicitly mark a learner answer as correct.",
+      "family": "Learning support"
+    },
+    {
+      "id": "FEEDBACK_INCORRECT",
+      "meaning": "Explicitly mark a learner answer as incorrect.",
+      "family": "Learning support"
+    },
+    {
+      "id": "FEEDBACK_NEUTRAL",
+      "meaning": "Respond without judging correctness.",
+      "family": "Learning support"
+    },
+    {
+      "id": "REVOICING",
+      "meaning": "Paraphrase the learner’s contribution.",
+      "family": "Learning support"
+    },
+    {
+      "id": "RESTATING",
+      "meaning": "Repeat the learner’s contribution exactly.",
+      "family": "Learning support"
+    },
+    {
+      "id": "GIVING_HINT",
+      "meaning": "Offer a clue while leaving the solution open.",
+      "family": "Learning support"
+    },
+    {
+      "id": "GIVING_EXAMPLE",
+      "meaning": "Introduce a different instance to illustrate the idea.",
+      "family": "Learning support"
+    },
+    {
+      "id": "EXPLAINING_CONCEPTUAL",
+      "meaning": "Teach a concept or fact.",
+      "family": "Learning support"
+    },
+    {
+      "id": "EXPLAINING_PROCEDURAL",
+      "meaning": "Teach a procedure for solving the problem.",
+      "family": "Learning support"
+    },
+    {
+      "id": "GIVING_ANSWER",
+      "meaning": "Supply the solution directly.",
+      "family": "Learning support"
+    },
+    {
+      "id": "BUILDING_RAPPORT",
+      "meaning": "Develop the relationship with the learner.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "ENCOURAGING",
+      "meaning": "Encourage continued effort.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "ASKING_FEELING",
+      "meaning": "Invite the learner to describe how they feel.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "VALIDATING_FEELING",
+      "meaning": "Recognize the learner’s expressed feelings.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "PRAISING_PROCESS",
+      "meaning": "Commend a strategy or approach.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "PRAISING_OUTCOME",
+      "meaning": "Commend a result.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "PRAISING_TRAITS",
+      "meaning": "Praise a personal characteristic.",
+      "family": "Social and motivational support"
+    },
+    {
+      "id": "TECHNICAL_ISSUES",
+      "meaning": "Address a technical problem with the interaction.",
+      "family": "Logistical support"
+    }
+  ],
+  "headings": [
+    {
+      "id": "frame",
+      "hazbotIds": [
+        "opening"
+      ],
+      "links": [
+        {
+          "code": "ASKING_TO_CLARIFY_CONTEXT",
+          "fit": "Proposed",
+          "when": "Only when the learner is invited to clarify the problem."
+        },
+        {
+          "code": "STRATEGIZING",
+          "fit": "Proposed",
+          "when": "Discuss how to investigate it together. An introduction alone does not count."
+        }
+      ],
+      "boundary": "The opening presents a scenario. Framing by itself has no dedicated NTO code.",
+      "cannot": null
+    },
+    {
+      "id": "elicit a prediction",
+      "hazbotIds": [
+        "policy:row-1",
+        "ladder:thinking-box",
+        "pose:card",
+        "pose:sibling-sign"
+      ],
+      "links": [
+        {
+          "code": "PROMPTING_NEXT_STEP",
+          "fit": "Conditional",
+          "when": "When making a prediction is the next task and no clue is given."
+        },
+        {
+          "code": "PROBING_PRIOR_KNOWLEDGE",
+          "fit": "Proposed",
+          "when": "Ask what they already know in a separate question. A prediction alone does not show prior knowledge."
+        }
+      ],
+      "boundary": "A prediction is its own science practice. Preserve that distinction.",
+      "cannot": null
+    },
+    {
+      "id": "ask for evidence",
+      "hazbotIds": [
+        "pose:card",
+        "pose:sibling-sign",
+        "pose:flood-card",
+        "policy:row-8"
+      ],
+      "links": [
+        {
+          "code": "PROMPTING_NEXT_STEP",
+          "fit": "Conditional",
+          "when": "Request a run or a specific observation as the next contribution."
+        },
+        {
+          "code": "PROMPTING_SELF_EXPLANATION",
+          "fit": "Conditional",
+          "when": "Require the learner to justify the connection to their claim. Merely asking for an attachment is insufficient."
+        }
+      ],
+      "boundary": "Distinguish fetching a run, locating an observation and explaining its relevance.",
+      "cannot": null
+    },
+    {
+      "id": "redirect to the model",
+      "hazbotIds": [
+        "ladder:setup-button",
+        "ladder:graph-tab",
+        "ladder:burned-region",
+        "attend:hazbot",
+        "attend:sibling"
+      ],
+      "links": [
+        {
+          "code": "GIVING_HINT",
+          "fit": "Conditional",
+          "when": "Only an explicit clue in words has a dialogue counterpart."
+        },
+        {
+          "code": "PROMPTING_ALTERNATIVE_REPRESENTATION",
+          "fit": "Proposed",
+          "when": "Ask the learner to translate a map pattern into a graph or description. Opening a graph is insufficient."
+        }
+      ],
+      "boundary": "Record a gesture as a cue. A silent glance or point has no NTO utterance label.",
+      "cannot": null
+    },
+    {
+      "id": "prompt comparison",
+      "hazbotIds": [
+        "policy:row-3",
+        "policy:row-2"
+      ],
+      "links": [
+        {
+          "code": "PROMPTING_NEXT_STEP",
+          "fit": "Conditional",
+          "when": "Ask for the contrast alone without a hint."
+        },
+        {
+          "code": "PROMPTING_SELF_EXPLANATION",
+          "fit": "Conditional",
+          "when": "Ask how the contrast informed a conclusion."
+        },
+        {
+          "code": "GIVING_HINT",
+          "fit": "Conditional",
+          "when": "A clue identifying an overlooked difference can precede the question."
+        }
+      ],
+      "boundary": "Separate noticing a contrast from explaining what it means.",
+      "cannot": null
+    },
+    {
+      "id": "prompt control of variables",
+      "hazbotIds": [
+        "policy:row-3",
+        "policy:row-2"
+      ],
+      "links": [
+        {
+          "code": "GIVING_HINT",
+          "fit": "Conditional",
+          "when": "Point out that more than one factor changed without giving the fix."
+        },
+        {
+          "code": "STRATEGIZING",
+          "fit": "Conditional",
+          "when": "Work out a comparison plan with the learner."
+        },
+        {
+          "code": "EXPLAINING_CONCEPTUAL",
+          "fit": "Close",
+          "when": "Wildfire row 3 reasonTell explains why changing one factor matters."
+        }
+      ],
+      "boundary": "The same goal can be served by a clue, a planning discussion or a direct explanation.",
+      "cannot": null
+    },
+    {
+      "id": "press for reasoning",
+      "hazbotIds": [
+        "policy:row-5",
+        "ladder:thinking-box"
+      ],
+      "links": [
+        {
+          "code": "PROMPTING_SELF_EXPLANATION",
+          "fit": "Close",
+          "when": "A request for a warrant is a close fit. Check the actual wording of row 5 before assigning it."
+        }
+      ],
+      "boundary": "Ask how an observation supports a conclusion. A yes/no invitation to revise may elicit no reasoning.",
+      "cannot": null
+    },
+    {
+      "id": "surface a rival idea",
+      "hazbotIds": [
+        "policy:statement-row",
+        "pose:card",
+        "pose:sibling-sign"
+      ],
+      "links": [
+        {
+          "code": "PROMPTING_SELF_EXPLANATION",
+          "fit": "Conditional",
+          "when": "Ask why the student prefers one account. A sign alone has no dialogue equivalent."
+        },
+        {
+          "code": "PROMPTING_SELF_CORRECTION",
+          "fit": "Conditional",
+          "when": "Only if the student owns the mistake and is asked to fix it. Challenging a sibling does not qualify."
+        }
+      ],
+      "boundary": "The sibling can hold the rival view. Never presume it is a student misconception.",
+      "cannot": null
+    },
+    {
+      "id": "connect to background",
+      "hazbotIds": [],
+      "links": [
+        {
+          "code": "PROMPTING_RELATED_CONCEPTS",
+          "fit": "Proposed",
+          "when": "Ask the learner to make the connection."
+        },
+        {
+          "code": "GIVING_EXAMPLE",
+          "fit": "Proposed",
+          "when": "Supply a distinct example for the learner to reason from."
+        }
+      ],
+      "boundary": "A useful transfer opportunity outside the mapped avatar moves.",
+      "cannot": "No move brings in outside background (readings, local events); the pages that do are non-simulation pages, out of scope (D8)."
+    },
+    {
+      "id": "discuss as a class",
+      "hazbotIds": [],
+      "links": [],
+      "boundary": "This is a participation structure. Code individual teacher turns separately if available.",
+      "cannot": "Whole-class: the avatar works with one student."
+    },
+    {
+      "id": "check understanding",
+      "hazbotIds": [
+        "pose:card",
+        "pose:sibling-sign"
+      ],
+      "links": [
+        {
+          "code": "PROBING_UNDERSTAND",
+          "fit": "Conditional",
+          "when": "Only a comprehension check qualifies. Agreeing with a claim is not a comprehension check."
+        },
+        {
+          "code": "PROMPTING_SELF_EXPLANATION",
+          "fit": "Conditional",
+          "when": "If the learner is explicitly asked to explain the position."
+        }
+      ],
+      "boundary": "Taking a stance is different from checking whether an explanation made sense.",
+      "cannot": null
+    },
+    {
+      "id": "extend",
+      "hazbotIds": [
+        "page-change"
+      ],
+      "links": [
+        {
+          "code": "PROMPTING_RELATED_CONCEPTS",
+          "fit": "Proposed",
+          "when": "A transfer question would add a substantive connection to the next inquiry."
+        }
+      ],
+      "boundary": "Page navigation itself is not an instructional utterance.",
+      "cannot": null
+    },
+    {
+      "id": "orient to the interface",
+      "hazbotIds": [
+        "tour:a2p3",
+        "tour:a2p4",
+        "tour:a2p5",
+        "script:flood-tour",
+        "ladder:graph-tab",
+        "ladder:setup-button",
+        "tour:affordance"
+      ],
+      "links": [
+        {
+          "code": "TECHNICAL_ISSUES",
+          "fit": "Conditional",
+          "when": "Only for actual technical trouble. Ordinary navigation is outside this code."
+        },
+        {
+          "code": "EXPLAINING_PROCEDURAL",
+          "fit": "Conditional",
+          "when": "Only when teaching a problem-solving procedure, beyond a button tour."
+        }
+      ],
+      "boundary": "Keep tours and interface help distinct from solving a science problem.",
+      "cannot": null
+    },
+    {
+      "id": "teacher background",
+      "hazbotIds": [],
+      "links": [],
+      "boundary": "Teacher-facing notes can inform authoring. They are outside student dialogue.",
+      "cannot": "Teacher-facing: content for the teacher, not a move toward a student."
+    }
+  ],
+  "responder": [
+    {
+      "move": "ask-for-run",
+      "heading": "ask for evidence",
+      "code": "PROMPTING_NEXT_STEP",
+      "fit": "Candidate",
+      "why": "Requests an artifact. It does not demand an explanation."
+    },
+    {
+      "move": "ask-which",
+      "heading": "ask for evidence",
+      "code": "PROMPTING_NEXT_STEP",
+      "fit": "Candidate",
+      "why": "Requests a specific observation. Code self-explanation only if wording asks how that observation supports the claim."
+    },
+    {
+      "move": "not-yet",
+      "heading": "surface a rival idea",
+      "code": "FEEDBACK_NEUTRAL",
+      "fit": "Conditional",
+      "why": "Withholds persuasion. Review possible implicit negative feedback."
+    },
+    {
+      "move": "reconsider",
+      "heading": "surface a rival idea",
+      "code": "FEEDBACK_NEUTRAL",
+      "fit": "Candidate",
+      "why": "Signals a change in the sibling’s stance. No verdict on the student."
+    },
+    {
+      "move": "concede",
+      "heading": "surface a rival idea",
+      "code": null,
+      "fit": "Local only",
+      "why": "Persuasion ends the exchange. This is neither a science grade nor automatic evidence of understanding."
+    },
+    {
+      "move": "close",
+      "heading": null,
+      "code": null,
+      "fit": "Local only",
+      "why": "Ends the exchange. Preserve who chose to close."
+    }
+  ]
+}

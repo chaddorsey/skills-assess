@@ -17,6 +17,7 @@ import {
   type JournalHeader,
   type JournalRow,
   type JournalSink,
+  NTO_RUBRIC,
 } from "@hazbot/contracts";
 import { isDecisionCode } from "./codes";
 
@@ -105,6 +106,12 @@ export function journalRowProblem(row: JournalRow, earlier: readonly JournalRow[
     case "learner":
       return beyond(p.seq, "the learner action's seq");
     case "interpretation":
+      // An observed-act reading (rubric nto.v1) names the episode it read and gives at least one code.
+      if (p.rubric === NTO_RUBRIC) {
+        if (row.episodeId === undefined) return "an observed-act interpretation names no episode";
+        if (!Array.isArray(p.codes) || p.codes.length === 0) return "an observed-act interpretation carries no code";
+        if (!earlier.some((r) => r.episodeId === row.episodeId && r.payload.type === "delivery")) return `episode ${row.episodeId} has no delivery to interpret`;
+      }
       return beyond(p.effectiveCutoff.throughSeq, "the interpretation's throughSeq");
     default:
       return null;

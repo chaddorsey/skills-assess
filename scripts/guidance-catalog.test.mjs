@@ -137,3 +137,29 @@ test('every producer names a file that exists and a symbol in it; each says how 
     assert.equal(typeof p.trigger, 'string', p.id);
   }
 });
+
+// Plan 033, the NTO taxonomy as checked data (docs/completion/033-NTO.md): the 28 codes and the crosswalk from
+// Concord's 14 headings are in the catalog; a move's or a question's intended code must be one the crosswalk allows.
+test('NTO: the catalog holds the 28 codes, the 14 headings with their fits, and the responder mapping; every draft question has a proposed code', () => {
+  const d = load();
+  assert.equal(d.nto.codes.length, 28);
+  assert.equal(d.nto.headings.length, 14);
+  const fits = d.nto.headings.flatMap((h) => h.links.map((l) => l.fit));
+  assert.deepEqual([fits.filter((f) => f === 'Close').length, fits.filter((f) => f === 'Conditional').length, fits.filter((f) => f === 'Proposed').length], [2, 15, 7]);
+  assert.deepEqual(d.nto.responder.map((r) => [r.move, r.code]), [['ask-for-run', 'PROMPTING_NEXT_STEP'], ['ask-which', 'PROMPTING_NEXT_STEP'], ['not-yet', 'FEEDBACK_NEUTRAL'], ['reconsider', 'FEEDBACK_NEUTRAL'], ['concede', null], ['close', null]]);
+  for (const q of d.probes.drafts) {
+    assert.ok(d.nto.codes.some((c) => c.id === q.nto), q.id);
+    assert.equal(q.ntoReview, 'proposed', q.id);
+  }
+  assert.equal(JSON.stringify(d.nto).includes('What question are you trying to answer'), false, 'the illustrative wordings are not imported');
+});
+
+test('NTO: refused: an unknown code, a code the crosswalk does not allow for that move or heading, a missing code in the taxonomy', () => {
+  assert.match(mutated('moves', (d) => { d.moves.find((m) => m.id === 'identify-extra-difference').realizations[1].nto = 'MAKING_IT_UP'; }).stderr, /unknown NTO code/);
+  // `policy:row-3` sits under "prompt comparison" and "prompt control of variables"; PRAISING_OUTCOME is under neither.
+  assert.match(mutated('moves', (d) => { d.moves.find((m) => m.id === 'identify-extra-difference').realizations[1].nto = 'PRAISING_OUTCOME'; }).stderr, /contradicts the crosswalk for policy:row-3/);
+  assert.match(mutated('probes', (d) => { d.drafts[0].nto = 'GIVING_ANSWER'; }).stderr, /contradicts the crosswalk for the heading/);
+  assert.match(mutated('probes', (d) => { d.drafts[0].heading = 'no such heading'; }).stderr, /dangling reference to heading/);
+  assert.match(mutated('nto', (d) => { d.codes.pop(); }).stderr, /28 codes/);
+  assert.match(mutated('nto', (d) => { d.headings[1].links[0].fit = 'Certain'; }).stderr, /unknown fit/);
+});
