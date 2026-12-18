@@ -2,7 +2,7 @@
 // ladder, and a fake clock (the harness of engine/index.test.ts). The page here is Wildfire a2p3 in the pilot's scope:
 // the engine's built-in policy is off, the stated purpose is drought, and one run contrasts drought between its zones.
 //
-//  - the glance: one support at rung 1 on the graph tab, wordless, by the ladder; 180 simulated seconds of inaction
+//  - the gesture: one support at rung 2 (the owner, 2026-12-18; was rung 1) on the graph tab, wordless, by the ladder; 180 simulated seconds of inaction
 //    later nothing has opened the graph, changed its range, pulsed, asked or told, and nothing else was started;
 //  - one per visit: a second eligible run in the same visit delivers nothing;
 //  - a new run before the settle time is up cancels (nothing is shown, nothing is reserved);
@@ -107,7 +107,7 @@ function world(o: { delivery?: boolean; arm?: "glance" | "wait"; givePorts?: boo
 
 describe("the catalog's native realization", () => {
   it("the glance is the ladder's graph tab with a ceiling of 1; anything unknown, worded or for another simulation is not deliverable", () => {
-    expect(nativeOf("glance-graph-tab", "wildfire-model")).toEqual({ target: "graph-tab", ceiling: 1 });
+    expect(nativeOf("glance-graph-tab", "wildfire-model")).toEqual({ target: "graph-tab", ceiling: 2 });
     expect(nativeOf("glance-graph-tab", "flooding-model")).toBeNull();
     expect(nativeOf("no-such-realization", "wildfire-model")).toBeNull();
     expect(PILOT_ALLOWANCE_PER_VISIT).toBe(1);
@@ -131,7 +131,7 @@ describe("the pilot's scope", () => {
 });
 
 describe("the glance, delivered through the real ladder", () => {
-  it("one rung-1 support on the graph tab after the settle time; 180 s of inaction later nothing has opened the graph or shown words", async () => {
+  it("one rung-2 support on the graph tab after the settle time; 180 s of inaction later nothing has opened the graph or shown words", async () => {
     const w = world();
     await w.run();
     expect(w.status().settling).toBe(true);
@@ -141,18 +141,20 @@ describe("the glance, delivered through the real ladder", () => {
     await w.clock.advance(1);
     const supports = w.of("support");
     expect(supports).toHaveLength(1);
-    expect(supports[0]).toMatchObject({ target: "graph-tab", ladderRung: 1, presenter: "hazbot", source: "rules" });
+    expect(supports[0]).toMatchObject({ target: "graph-tab", ladderRung: 2, presenter: "hazbot", source: "rules" });
     expect(supports[0]!.decisionKey).toMatch(new RegExp(`^${GUIDANCE_KEY_PREFIX}`));
     expect(w.status()).toMatchObject({ delivered: 1, settling: false, released: [], reservations: 1 });
 
     await w.clock.advance(180_000);
-    // The ladder never climbed: one support, at rung 1, and the episode ended by itself.
+    // The ladder never climbed: one support, at rung 2 (Hazbot goes to the tab, points, the tab pulses), and the
+    // episode ended by itself.
     expect(w.of("support")).toHaveLength(1);
     expect(w.of("uptake")).toHaveLength(1);
     expect(w.of("uptake")[0]).toMatchObject({ outcome: "timed-out" });
     const done = w.actions().map((a) => a.type);
-    for (const forbidden of ["openGraph", "setGraphRange", "pulse", "highlight", "highlightGraph", "say", "setPrompt", "hold", "nextPage"]) expect(done, forbidden).not.toContain(forbidden);
-    expect(done.every((t) => ["lookAt", "goHome", "moveTo", "stepTo", "emote"].includes(t)), done.join(",")).toBe(true);
+    for (const forbidden of ["openGraph", "setGraphRange", "highlight", "highlightGraph", "say", "setPrompt", "hold", "nextPage"]) expect(done, forbidden).not.toContain(forbidden);
+    expect(done.every((t) => ["lookAt", "goHome", "moveTo", "stepTo", "emote", "pointAt", "pulse", "clearPulse"].includes(t)), done.join(",")).toBe(true);
+    expect(done).toContain("pointAt");
     expect(w.of("elicitation")).toEqual([]);
     expect(w.record.entries().some((e) => e.kind === "student-event" && e.name === "ChartTabShown")).toBe(false);
     expect(w.clock.pendingTimers()).toBe(0);

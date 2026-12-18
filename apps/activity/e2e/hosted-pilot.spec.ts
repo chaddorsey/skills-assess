@@ -7,7 +7,7 @@
 // The runs are posted from the simulation's frame exactly as the simulation logs them (the pattern of
 // wf1-wildfire.spec.ts), so the page's own bridge, record, engine and ladder do the rest.
 //  1. With the code kept in the tab: the server says deliver, the arm is glance; a run that contrasts drought ends;
-//     after the settle time Hazbot glances at the graph tab ONCE (one support, rung 1); the graph stays closed; a
+//     after the settle time Hazbot glances at the graph tab ONCE (one support, rung 2: he goes to the tab and points); the graph stays closed; a
 //     second such run delivers nothing; the journal is on the server; a reload restores it and still delivers nothing.
 //  2. Without a code the same page decides and shows nothing.
 import { readFileSync } from "node:fs";
@@ -75,17 +75,17 @@ test("the pilot delivers one wordless glance at the graph tab, once, and never o
   expect(await supports(page)).toEqual([]);
   await expect.poll(async () => (await supports(page)).length, POLL).toBe(1);
   const [support] = await supports(page);
-  expect(support).toMatchObject({ target: "graph-tab", ladderRung: 1, presenter: "hazbot" });
+  expect(support).toMatchObject({ target: "graph-tab", ladderRung: 2, presenter: "hazbot" });
   expect(String(support.decisionKey)).toMatch(/^guidance:/);
   await page.waitForTimeout(900);
   await page.screenshot({ path: `${SHOTS}/g5-glance.png` });
 
-  // The ladder's wait at rung 1 passes; nothing follows the glance.
+  // The ladder's wait at rung 2 passes; nothing follows the gesture.
   await expect.poll(async () => (await record(page)).filter((e) => e.kind === "uptake").length, { intervals: [1000], timeout: 120_000 }).toBe(1);
   const all = await record(page);
   expect(all.filter((e) => e.kind === "support")).toHaveLength(1);
   const dispatched = all.filter((e) => e.kind === "action-dispatched").map((e) => e.action.type);
-  for (const t of ["openGraph", "setGraphRange", "pulse", "highlight", "say", "setPrompt", "hold"]) expect(dispatched, t).not.toContain(t);
+  for (const t of ["openGraph", "setGraphRange", "highlight", "say", "setPrompt", "hold"]) expect(dispatched, t).not.toContain(t);
   expect(all.some((e) => e.kind === "student-event" && e.name === "ChartTabShown")).toBe(false);
   expect(all.filter((e) => e.kind === "elicitation")).toEqual([]);
 

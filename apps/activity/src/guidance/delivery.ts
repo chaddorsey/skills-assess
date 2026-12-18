@@ -156,7 +156,9 @@ export function createDeliverer(o: {
     if (realization === null || native === null) return release("no-native-realization");
     const key = `${GUIDANCE_KEY_PREFIX}${opp}`;
     keys.add(key);
-    const started = o.ports.startBounded({ name: "notice", target: native.target as Intent["target"], rung: 1 }, { source: "rules", ceiling: native.ceiling, decisionKey: key });
+    // The gesture starts AT the realization's rung and can never climb above it (the owner, 2026-12-18: rung 2, where
+    // Hazbot goes to the tab and points; at rung 1 his glance could not be seen in the browser).
+    const started = o.ports.startBounded({ name: "notice", target: native.target as Intent["target"], rung: native.ceiling }, { source: "rules", ceiling: native.ceiling, decisionKey: key });
     if (!started.ok) return release(`native-refused-${started.reason}`);
     delivered++;
   };

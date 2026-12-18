@@ -49,7 +49,8 @@ describe("Wildfire A2P3", () => {
     for (const id of IDS.filter((x) => x.startsWith("wildfire-a2p3"))) expect(run(id).dispatched.filter((a) => a.type === "openGraph")).toHaveLength(0);
     const { GUIDANCE_CATALOG } = await import("./catalog");
     const glance = GUIDANCE_CATALOG.moves.moves.find((m) => m.id === "glance-graph-tab")!.realizations[0]!;
-    expect(glance).toMatchObject({ channel: "wordless", nto: null, nativeCeiling: 1 });
+    // Named edit (the owner, 2026-12-18: "use rung 2"; was nativeCeiling 1, whose glance could not be seen).
+    expect(glance).toMatchObject({ channel: "wordless", nto: null, nativeCeiling: 2 });
   });
   it("the base case says why one glance could help: the evidence, the option, a single planned reservation", () => {
     const t = run("wildfire-a2p3-base");
