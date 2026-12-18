@@ -17,6 +17,7 @@ export interface DecisionSeen {
 export interface DeliverySeen {
   readonly episodeId: string;
   readonly j: number;
+  readonly atSeq: number;
   readonly realization: string;
   readonly render: RenderState;
   readonly closure: ClosureCause | null;
@@ -79,7 +80,7 @@ interface Draft {
   decisions: DecisionSeen[];
   exchanges: Map<string, { attempts: number; outcome: PartnerOutcome | "pending" }>;
   reserved: boolean;
-  deliveries: { episodeId: string; j: number; realization: string; render: RenderState; closure: ClosureCause | null }[];
+  deliveries: { episodeId: string; j: number; atSeq: number; realization: string; render: RenderState; closure: ClosureCause | null }[];
   withdrawn: string | null;
   learner: { seq: number; relation: string; what: string }[];
 }
@@ -121,7 +122,7 @@ export function foldHistory(journal: readonly JournalRow[], evidence: readonly E
         o.reserved = o.reserved || p.held;
         break;
       case "delivery":
-        o.deliveries.push({ episodeId: r.episodeId!, j: r.j, realization: p.realization, render: p.render, closure: null });
+        o.deliveries.push({ episodeId: r.episodeId!, j: r.j, atSeq: r.atSeq, realization: p.realization, render: p.render, closure: null });
         if (p.render !== "absent") lastSupport = { j: r.j, atSeq: r.atSeq, elapsedMs: r.elapsedMs, opportunityId: o.id };
         break;
       case "closure":
@@ -171,4 +172,15 @@ export function foldHistory(journal: readonly JournalRow[], evidence: readonly E
     lastSupport,
     decidedKeys,
   };
+}
+
+// Every delivery whose render is not known to be absent, written before native seq `seq`, oldest first: the
+// exposures that came between and a later piece of the learner's work. A later explanation is linked to ALL of them;
+// no single one is credited.
+export function interveningExposures(history: History, seq: number): { readonly opportunityId: string; readonly episodeId: string; readonly realization: string; readonly render: RenderState; readonly j: number }[] {
+  return history.opportunities
+    .flatMap((o) => o.deliveries.filter((d) => d.render !== "absent").map((d) => ({ opportunityId: o.id, episodeId: d.episodeId, realization: d.realization, render: d.render, j: d.j, atSeq: d.atSeq })))
+    .filter((d) => d.atSeq < seq)
+    .sort((a, b) => a.j - b.j)
+    .map(({ atSeq: _atSeq, ...d }) => d);
 }

@@ -511,7 +511,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const guidance = resolveGuidance(search);
   if (guidance.problem !== null) debug.guidanceRefused = guidance.problem;
   const guidanceMounted = guidance.mounted
-    ? import("./features/guidance").then((m) => m.mountGuidance({ record: actions.record, sim: key, page: page.id, resolved: guidance, debug }))
+    ? import("./features/guidance").then((m) => m.mountGuidance({ record: actions.record, sim: key, page: page.id, resolved: guidance, debug, search }))
     : null;
   void guidanceMounted?.catch((e: unknown) => console.warn("guidance could not be mounted:", e));
   // The inspector (docs/completion/inspector.md), only when the URL carries

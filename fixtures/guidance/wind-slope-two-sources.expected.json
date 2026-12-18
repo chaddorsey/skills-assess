@@ -7,7 +7,7 @@
     },
     {
       "label": "before-the-move",
-      "code": "route:partner"
+      "code": "partner:reply"
     }
   ],
   "localAtFirstStep": "pick:identify-extra-difference",

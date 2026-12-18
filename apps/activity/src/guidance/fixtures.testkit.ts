@@ -197,7 +197,7 @@ function wildfireFixtures(): [GuidanceFixture, FixtureExpected][] {
         "collaborative",
         "wind-slope-partner.partner.json",
       ),
-      { id: "wind-slope-two-sources", steps: [{ label: "second-run-ended", code: "route:partner" }, { label: "before-the-move", code: "route:partner" }], localAtFirstStep: "pick:identify-extra-difference", reservations: 1 },
+      { id: "wind-slope-two-sources", steps: [{ label: "second-run-ended", code: "route:partner" }, { label: "before-the-move", code: "partner:reply" }], localAtFirstStep: "pick:identify-extra-difference", reservations: 1 },
     ]);
   }
   return out;

@@ -139,8 +139,15 @@ function stamp(header: JournalHeader, j: number, d: JournalDraft): JournalRow {
   };
 }
 
-export function createMemorySink(header: JournalHeader): JournalSink {
-  const kept: JournalRow[] = [];
+// `restored`: rows kept from before (a reload, an import). They must be this journal's own: the same generation and
+// visit as the header, and a valid journal. Another learner's or another visit's rows are refused, never mixed in.
+export function createMemorySink(header: JournalHeader, restored: readonly JournalRow[] = []): JournalSink {
+  for (const r of restored) {
+    if (r.generation !== header.generation || r.visit !== header.visit) throw new Error("journal restore refused: the rows belong to another generation or visit");
+  }
+  const bad = journalProblem(restored);
+  if (bad !== null) throw new Error(`journal restore refused: ${bad}`);
+  const kept: JournalRow[] = restored.slice();
   return {
     header,
     keeps: true,

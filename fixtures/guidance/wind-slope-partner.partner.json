@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "about": "A recorded partner's outcomes for the wind-and-slope boundary, by step label. Invented for replay: no provider produced it. The full exchange (envelope, directives, receipts) is in fixtures/guidance/partner/ (unit F2).",
+  "outcomes": {
+    "second-run-ended": "reply",
+    "before-the-move": "reply"
+  }
+}

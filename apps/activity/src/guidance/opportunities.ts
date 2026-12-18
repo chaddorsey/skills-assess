@@ -9,6 +9,7 @@
 //
 // Nothing here reads a clock, the journal or a learner's words, and nothing is written.
 import type { WaitReason } from "@hazbot/contracts";
+import { alias } from "./alias";
 import { GUIDANCE_CATALOG } from "./catalog";
 import type { ClaimRead, Investigation, RunRead } from "./read";
 
@@ -67,8 +68,8 @@ function inspect(inv: Investigation, b: { id: string; shape: string }): Detectio
     focus: `run:${run.endedSeq}`,
     basis: [run.startedSeq, run.endedSeq!],
     confidence: contrast.changed.length === 1 ? "confirmed" : "plausible",
-    competing: inv.graph.systemRevealed ? "graph-revealed-by-support" : null,
-    progressKey: `inspect|run:${run.endedSeq}|${inv.goal.focal}`,
+    competing: inv.graph.systemRevealed ? "graph-revealed-by-support" : "result-may-have-been-read-on-the-map",
+    progressKey: `inspect/run:${run.endedSeq}/${inv.goal.focal}`,
     missing: [],
   };
 }
@@ -97,7 +98,7 @@ function isolate(inv: Investigation, b: { id: string; shape: string }): Detectio
     basis: [a.startedSeq, a.endedSeq!, z.startedSeq, z.endedSeq!],
     confidence: "plausible",
     competing: "interaction-tested-on-purpose",
-    progressKey: `isolate|runs:${a.endedSeq}+${z.endedSeq}|${inv.goal.focal}|${factors.join("+")}`,
+    progressKey: `isolate/runs:${a.endedSeq}+${z.endedSeq}/${inv.goal.focal}/${factors.join("+")}`,
     missing: [],
   };
 }
@@ -134,7 +135,7 @@ function cite(inv: Investigation, b: { id: string; shape: string }): Detection {
     basis: [claim.versionSeq, ...inv.shelf.map((s) => s.startedSeq)].sort((x, y) => x - y),
     confidence: "plausible",
     competing: "evidence-is-being-gathered",
-    progressKey: `cite|claim:${claim.id}@${claim.versionSeq}|shelf:${inv.shelf.length}`,
+    progressKey: `cite/claim:${claim.id}@${claim.versionSeq}/shelf:${inv.shelf.length}`,
     missing: [],
   };
 }
@@ -166,7 +167,7 @@ function synthesize(inv: Investigation, b: { id: string; shape: string }): Detec
     // Runs with the same settings may still differ in outcome; that is not read here.
     confidence: distinct.size > 1 ? "confirmed" : "plausible",
     competing: "frames-are-a-record-not-yet-an-argument",
-    progressKey: `synthesize|claim:${claim.id}@${claim.versionSeq}|frames:${[...items].sort().join(",")}`,
+    progressKey: `synthesize/claim:${claim.id}@${claim.versionSeq}/frames:${alias("f", [...items].sort().join("+"))}`,
     missing: [],
   };
 }
@@ -198,7 +199,8 @@ export function invalidation(earlier: Finding, now: Investigation): `cancel:${"n
   }
   const still = findings(now).find((f) => f.rule === earlier.rule);
   if (still && still.progressKey === earlier.progressKey) return null;
-  if (earlier.rule === "inspect") return now.graph.studentInspected ? "cancel:student-acted" : "cancel:goal-revised";
+  // inspect: the student looked for themselves (the graph, or the result another way), or the purpose changed.
+  if (earlier.rule === "inspect") return now.graph.studentInspected || now.replayOpenedSeq !== null || now.ui.alternativeView !== null ? "cancel:student-acted" : "cancel:goal-revised";
   if (earlier.rule === "isolate") return "cancel:goal-revised";
   // cite, synthesize: what changed under the claim.
   const m = /claim:([^@|]+)@(\d+)/.exec(earlier.progressKey);
