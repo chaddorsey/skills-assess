@@ -1,0 +1,341 @@
+{
+  "schema": "guidance.moves.v1",
+  "version": 1,
+  "source": "The reviewed repertoire, by instructional purpose. `status` is reviewed only for a realization that exists in the host at 88eb099c and whose words (if any) are approved rows. A wordless realization has nto null: a gesture has no dialogue code.",
+  "moves": [
+    {
+      "id": "wait",
+      "version": 1,
+      "family": "silence",
+      "assistance": 0,
+      "purpose": "Leave the learner to it. Recorded as a decision, never as a failure.",
+      "realizations": [
+        {
+          "id": "wait",
+          "presenter": "none",
+          "channel": "none",
+          "native": null,
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "wildfire-model",
+            "flooding-model"
+          ],
+          "apV1": "no_reply",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "glance-graph-tab",
+      "version": 1,
+      "family": "gesture",
+      "assistance": 1,
+      "purpose": "Draw the eye to the graph tab once. Does not open the graph.",
+      "realizations": [
+        {
+          "id": "glance-graph-tab",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "ladder:graph-tab",
+          "nativeCeiling": 1,
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "wildfire-model"
+          ],
+          "apV1": "highlight",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "identify-extra-difference",
+      "version": 1,
+      "family": "question",
+      "assistance": 3,
+      "purpose": "Ask what else changed between two runs. Does not name the factor.",
+      "realizations": [
+        {
+          "id": "glance-setup-button",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "ladder:setup-button",
+          "nativeCeiling": 1,
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "wildfire-model"
+          ],
+          "apV1": "highlight",
+          "status": "reviewed"
+        },
+        {
+          "id": "ask-what-else-changed",
+          "presenter": "activity",
+          "channel": "words",
+          "native": "policy:row-3",
+          "wording": null,
+          "nto": "PROMPTING_NEXT_STEP",
+          "sims": [
+            "wildfire-model"
+          ],
+          "apV1": null,
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "indicate-evidence-shelf",
+      "version": 1,
+      "family": "gesture",
+      "assistance": 1,
+      "purpose": "Draw the eye to the saved runs once. Does not attach anything.",
+      "realizations": [
+        {
+          "id": "glance-evidence-shelf",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "attend:hazbot",
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "flooding-model"
+          ],
+          "apV1": "highlight",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "ask-which-run",
+      "version": 1,
+      "family": "question",
+      "assistance": 3,
+      "purpose": "Ask which saved result bears on the claim.",
+      "realizations": [
+        {
+          "id": "ask-which-run-card",
+          "presenter": "activity",
+          "channel": "words",
+          "native": "pose:flood-card",
+          "wording": null,
+          "nto": "PROMPTING_NEXT_STEP",
+          "sims": [
+            "flooding-model"
+          ],
+          "apV1": null,
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "invite-frame-comparison",
+      "version": 1,
+      "family": "storyboard",
+      "assistance": 2,
+      "purpose": "Draw the eye to two contrasting frames of the learner's story. Writes nothing into it.",
+      "realizations": [
+        {
+          "id": "glance-story-frames",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "attend:hazbot",
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "flooding-model"
+          ],
+          "apV1": "highlight",
+          "status": "reviewed"
+        },
+        {
+          "id": "ask-what-differs-across-frames",
+          "presenter": "activity",
+          "channel": "words",
+          "native": null,
+          "wording": null,
+          "nto": "PROMPTING_SELF_EXPLANATION",
+          "sims": [
+            "flooding-model"
+          ],
+          "apV1": null,
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "ask-how-it-bears",
+      "version": 1,
+      "family": "question",
+      "assistance": 3,
+      "purpose": "Ask how a cited result bears on the claim.",
+      "realizations": [
+        {
+          "id": "ask-how-it-bears-card",
+          "presenter": "activity",
+          "channel": "words",
+          "native": null,
+          "wording": null,
+          "nto": "PROMPTING_SELF_EXPLANATION",
+          "sims": [
+            "flooding-model",
+            "wildfire-model"
+          ],
+          "apV1": null,
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "surface-a-rival",
+      "version": 1,
+      "family": "family-role",
+      "assistance": 3,
+      "purpose": "A sibling holds a rival idea for the learner to weigh.",
+      "realizations": [
+        {
+          "id": "sibling-sign",
+          "presenter": "sibling",
+          "channel": "sign",
+          "native": "pose:sibling-sign",
+          "wording": "approved-statement",
+          "nto": null,
+          "sims": [
+            "wildfire-model",
+            "flooding-model"
+          ],
+          "apV1": null,
+          "status": "inventoried"
+        }
+      ]
+    },
+    {
+      "id": "debate-a-counterclaim",
+      "version": 1,
+      "family": "debate",
+      "assistance": 4,
+      "purpose": "A sibling defends a counterclaim at the Change my mind table.",
+      "realizations": [
+        {
+          "id": "change-my-mind",
+          "presenter": "sibling",
+          "channel": "words",
+          "native": "script:change-my-mind-demo",
+          "wording": "approved-rows",
+          "nto": "PROMPTING_SELF_EXPLANATION",
+          "sims": [
+            "wildfire-model",
+            "flooding-model"
+          ],
+          "apV1": null,
+          "status": "inventoried"
+        }
+      ]
+    },
+    {
+      "id": "orient-to-a-control",
+      "version": 1,
+      "family": "tour",
+      "assistance": 2,
+      "purpose": "Show where a control is. Direct operational help, appropriate at once on request.",
+      "realizations": [
+        {
+          "id": "page-tour",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "tour:a2p3",
+          "wording": "approved-rows",
+          "nto": null,
+          "sims": [
+            "wildfire-model",
+            "flooding-model"
+          ],
+          "apV1": "tour",
+          "status": "inventoried"
+        },
+        {
+          "id": "focus-control",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "attend:hazbot",
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "wildfire-model",
+            "flooding-model"
+          ],
+          "apV1": "focus",
+          "status": "inventoried"
+        }
+      ]
+    },
+    {
+      "id": "offer-a-resource",
+      "version": 1,
+      "family": "media",
+      "assistance": 1,
+      "purpose": "A resource card is available on the shelf. The stable shelf is separate from drawing attention to it.",
+      "realizations": [
+        {
+          "id": "resource-card-arrival",
+          "presenter": "activity",
+          "channel": "card",
+          "native": null,
+          "wording": "approved-rows",
+          "nto": null,
+          "sims": [
+            "flooding-model"
+          ],
+          "apV1": null,
+          "status": "inventoried"
+        }
+      ]
+    },
+    {
+      "id": "invite-a-question",
+      "version": 1,
+      "family": "question",
+      "assistance": 2,
+      "purpose": "Invite the learner to set a question of their own.",
+      "realizations": [
+        {
+          "id": "point-at-question",
+          "presenter": "hazbot",
+          "channel": "wordless",
+          "native": "attend:hazbot",
+          "wording": null,
+          "nto": null,
+          "sims": [
+            "flooding-model"
+          ],
+          "apV1": "highlight",
+          "status": "inventoried"
+        }
+      ]
+    },
+    {
+      "id": "tutor-conversation",
+      "version": 1,
+      "family": "conversation",
+      "assistance": 5,
+      "purpose": "An identified tutor sustains an optional dialogue. Partner route only; generated words are shown as the tutor's, never as approved Hazbot wording.",
+      "realizations": [
+        {
+          "id": "partner-message",
+          "presenter": "tutor",
+          "channel": "words",
+          "native": null,
+          "wording": "generated",
+          "nto": null,
+          "sims": [
+            "wildfire-model",
+            "flooding-model"
+          ],
+          "apV1": "message",
+          "status": "proposed"
+        }
+      ]
+    }
+  ]
+}

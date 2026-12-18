@@ -1,0 +1,91 @@
+{
+  "schema": "guidance.shapes.v1",
+  "version": 1,
+  "source": "docs/plans/2026-12-17-033-feat-pedagogical-opportunities-plan.md, Initial catalog. Draft authoring material: nothing here is approved student wording.",
+  "shapes": [
+    {
+      "id": "choosing-an-investigation", "version": 1, "practices": ["plan", "predict"],
+      "purpose": "The learner decides what to find out before a trial fixes it.",
+      "studentResponsibility": "Choose the question or prediction; nobody supplies it.",
+      "prerequisites": [],
+      "alternatives": ["learning what the controls do", "free exploration with no question yet"],
+      "evidenceFor": ["the learner elected to plan", "a question surface exists"],
+      "evidenceAgainst": ["a trial has already started", "a prediction already exists"],
+      "validPaths": ["write a question", "choose a suggested question", "explore first and ask later"],
+      "stopOrFade": ["a question or prediction is set", "the learner starts a trial"],
+      "transferQuestion": "On a later investigation, does the learner seek evidence that could tell two answers apart?"
+    },
+    {
+      "id": "competing-explanations", "version": 1, "practices": ["isolate", "reconsider"],
+      "purpose": "Two things changed; the learner works out what would tell the explanations apart.",
+      "studentResponsibility": "Decide which comparison supports the causal claim.",
+      "prerequisites": [],
+      "alternatives": ["deliberate optimization", "illustrating extremes", "testing an interaction on purpose"],
+      "evidenceFor": ["a confirmed causal question", "a focal factor and a second relevant factor changed between compared runs"],
+      "evidenceAgainst": ["a stated design or optimization goal", "a discriminating test already under way", "an unknown setting that prevents comparison"],
+      "validPaths": ["use an existing clean comparison", "run a new test", "narrow the claim"],
+      "stopOrFade": ["the learner starts a discriminating test", "the learner narrows or revises the claim"],
+      "transferQuestion": "Does the control of variables carry from wind and slope to rainfall and ground conditions?"
+    },
+    {
+      "id": "overlooking-available-evidence", "version": 1, "practices": ["inspect", "cite"],
+      "purpose": "Evidence the learner made is available and unused.",
+      "studentResponsibility": "Open, read and cite it; reading it is the learner's.",
+      "prerequisites": [],
+      "alternatives": ["the learner already used another representation", "the learner is still running trials"],
+      "evidenceFor": ["a completed interpretable comparison or a relevant saved run", "no observed use of the available representation"],
+      "evidenceAgainst": ["the representation was already inspected", "another view is in use", "inspection telemetry is missing"],
+      "validPaths": ["open the graph", "compare run cards", "cite a saved run", "use the map view"],
+      "stopOrFade": ["the learner opens or cites the evidence", "a new trial begins"],
+      "transferQuestion": "On a later comparison, does the learner consult the evidence unprompted?"
+    },
+    {
+      "id": "linking-observation-to-inference", "version": 1, "practices": ["connect", "reconsider"],
+      "purpose": "A claim cites an observation; the learner says how it bears on the claim.",
+      "studentResponsibility": "Supply the warrant.",
+      "prerequisites": ["overlooking-available-evidence"],
+      "alternatives": ["the explanation already addresses it", "the learner is still composing"],
+      "evidenceFor": ["a committed claim with a cited observation", "a current, reliable reading that the warrant is absent"],
+      "evidenceAgainst": ["no reliable reading of the claim's words", "an uncommitted draft"],
+      "validPaths": ["revise the justification", "add a second observation", "narrow the claim"],
+      "stopOrFade": ["a revised justification is committed"],
+      "transferQuestion": "On a new claim, does an observation support the inference without a prompt?"
+    },
+    {
+      "id": "reconciling-representations", "version": 1, "practices": ["synthesize"],
+      "purpose": "A story holds a claim and contrasting results; the learner explains the difference between them.",
+      "studentResponsibility": "Explain what the contrast shows, including evidence against.",
+      "prerequisites": ["overlooking-available-evidence"],
+      "alternatives": ["the frames are a record, not yet an argument", "the learner is still assembling"],
+      "evidenceFor": ["a reviewed story with a linked claim", "two or more selected frames with meaningfully different results"],
+      "evidenceAgainst": ["items only in the drawer", "a removed block", "an uncommitted edit"],
+      "validPaths": ["add an explaining frame", "annotate the contrast", "revise the claim"],
+      "stopOrFade": ["the story is revised", "the learner returns to running trials"],
+      "transferQuestion": "Does a later story explain a difference rather than list results?"
+    },
+    {
+      "id": "calibrating-uncertainty", "version": 1, "practices": ["replicate"],
+      "purpose": "A frequency or reliability question rests on too few matched trials.",
+      "studentResponsibility": "Judge how sure the evidence allows them to be.",
+      "prerequisites": [],
+      "alternatives": ["identical outcomes are a legitimate sample", "the learner is already repeating"],
+      "evidenceFor": ["a frequency question", "one matched complete trial"],
+      "evidenceAgainst": ["matched trials already exist", "trials are incomplete"],
+      "validPaths": ["repeat the trial", "qualify the conclusion"],
+      "stopOrFade": ["a matched run exists", "the claim is qualified"],
+      "transferQuestion": "Does a later forecast state warranted uncertainty?"
+    },
+    {
+      "id": "evaluating-a-design", "version": 1, "practices": ["baseline"],
+      "purpose": "A mitigation is judged without an untreated case to compare with.",
+      "studentResponsibility": "Decide whether the design did better than doing nothing.",
+      "prerequisites": [],
+      "alternatives": ["several simultaneous changes are a legitimate design", "a baseline already exists"],
+      "evidenceFor": ["a mitigation objective", "an intervention run with no comparable reference"],
+      "evidenceAgainst": ["a reference case exists", "no comparison is intended"],
+      "validPaths": ["retrieve an untreated run", "create one", "state the tradeoff"],
+      "stopOrFade": ["a reference comparison is made"],
+      "transferQuestion": "Does a later design justify its tradeoffs against a reference?"
+    }
+  ]
+}

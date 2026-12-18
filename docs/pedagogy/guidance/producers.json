@@ -1,0 +1,477 @@
+{
+  "schema": "guidance.producers.v1",
+  "version": 1,
+  "source": "Every automatic source of student attention found at 88eb099c (docs/completion/033-G0.md says how it was found). `cancel` is the existing hook the shared coordinator would call, or 'none found': a producer with none cannot be coordinated yet, and a proactive mode must fail closed while one is active (Plan 033 A1). Limits found: ENGINE_BUDGET (packages/contracts/src/engine.ts): six interventions per page visit, 20 s quiet interval, rung 2 at most during a run. FLOOD_SCAFFOLD_DEFAULTS.d4 (apps/activity/src/curricula/geo-flood-678/situations.ts): quiet 20 s, two moves per run, four per visit.",
+  "producers": [
+    {
+      "id": "engine-ladder",
+      "file": "apps/activity/src/engine/ladder/index.ts",
+      "symbol": "createLadder",
+      "trigger": "engine evaluation after a record entry, within the budget",
+      "sees": "support rungs from a wordless look, point or pulse up to words",
+      "switches": "engine=causal",
+      "delivery": "dispatcher",
+      "cancel": "Ladder.cancel"
+    },
+    {
+      "id": "engine-core",
+      "file": "apps/activity/src/engine/index.ts",
+      "symbol": "createEngine",
+      "trigger": "record entries; elicit timeout",
+      "sees": "elicit question, statement posings, ladder episodes",
+      "switches": "engine=causal",
+      "delivery": "dispatcher",
+      "cancel": "Engine.dispose"
+    },
+    {
+      "id": "engine-elicit-card",
+      "file": "apps/activity/src/features/engine.ts",
+      "symbol": "createCard",
+      "trigger": "engine intent elicit",
+      "sees": "question card in the thinking box",
+      "switches": "engine=causal",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "policy-rows",
+      "file": "apps/activity/src/engine/policy/causal.ts",
+      "symbol": "ROWS",
+      "trigger": "record signals and lapses",
+      "sees": "the intents the ladder carries",
+      "switches": "engine=causal without model=",
+      "delivery": "dispatcher",
+      "cancel": "Engine.dispose"
+    },
+    {
+      "id": "recorded-proposals",
+      "file": "apps/activity/src/engine/external/recorded.ts",
+      "symbol": "createRecordedProposer",
+      "trigger": "trigger entries of a recorded file",
+      "sees": "the file's proposals (sign, point, pose)",
+      "switches": "model=recorded:<name>",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "external-propose",
+      "file": "apps/activity/src/engine/external/propose.ts",
+      "symbol": "createExternal",
+      "trigger": "a proposal from a recorded source or the situations",
+      "sees": "validated actions",
+      "switches": "model= or situations=1",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "flood-external",
+      "file": "apps/activity/src/engine/external/flood.ts",
+      "symbol": "createFloodExternal",
+      "trigger": "a candidate from the flood scheduler or a recorded file",
+      "sees": "card posing, sign moves, rings",
+      "switches": "situations=1 or model= on flood",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "flood-scheduler",
+      "file": "apps/activity/src/engine/external/flood-scheduler.ts",
+      "symbol": "createFloodScheduler",
+      "trigger": "flood trigger entries; quiet 20 s; per-run and per-visit caps",
+      "sees": "decides cards, revisits, resources, counterclaims, the question point",
+      "switches": "situations=1",
+      "delivery": "dispatcher",
+      "cancel": "owner source dispose"
+    },
+    {
+      "id": "flood-situations-source",
+      "file": "apps/activity/src/engine/external/flood-situations-source.ts",
+      "symbol": "createFloodSituationsSource",
+      "trigger": "record entries and scheduled timers",
+      "sees": "delivers the scheduler's decisions",
+      "switches": "situations=1",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "rows-situations",
+      "file": "apps/activity/src/engine/external/rows-situations.ts",
+      "symbol": "createRowsSituationsSource",
+      "trigger": "record entries, timers",
+      "sees": "cards and signs, intro, arc",
+      "switches": "situations=1 (evolution-readiness, lab)",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "wildfire-situations",
+      "file": "apps/activity/src/engine/external/wildfire-situations.ts",
+      "symbol": "createWildfireSituationsSource",
+      "trigger": "seen-enough moments",
+      "sees": "statement posings through the engine",
+      "switches": "situations=1 + engine=causal + claims=1",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "engine-intro",
+      "file": "apps/activity/src/engine/external/engine-intro.ts",
+      "symbol": "createEngineIntroSource",
+      "trigger": "wildfire record, after a settle",
+      "sees": "intro points and intro triad",
+      "switches": "intro=1 + engine=causal",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "engine-arc",
+      "file": "apps/activity/src/engine/external/engine-arc.ts",
+      "symbol": "createEngineArcSource",
+      "trigger": "arc stages",
+      "sees": "wordless point at the words box",
+      "switches": "intro=1 + engine=causal",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "engine-counterclaims",
+      "file": "apps/activity/src/engine/external/engine-counterclaims.ts",
+      "symbol": "createEngineCounterclaimSource",
+      "trigger": "a counterclaim due after the quiet interval",
+      "sees": "Change my mind or Prove me wrong on the engine page",
+      "switches": "engine=causal + cmm=1 or prove=1",
+      "delivery": "direct-dom",
+      "cancel": "dispose"
+    },
+    {
+      "id": "situations-mount",
+      "file": "apps/activity/src/features/engine.ts",
+      "symbol": "mountSituations",
+      "trigger": "page load",
+      "sees": "chooses which situations or recorded source runs",
+      "switches": "situations=1 or claims=1 + model=",
+      "delivery": "dispatcher",
+      "cancel": "FloodChooser.dispose"
+    },
+    {
+      "id": "intro-presenter",
+      "file": "apps/activity/src/features/intro-sequence.ts",
+      "symbol": "createIntroPresenter",
+      "trigger": "an intro row delivered",
+      "sees": "Hazbot looks, points, pulses at Start or Save this run; intro triad",
+      "switches": "intro=1",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "first-flow",
+      "file": "apps/activity/src/features/first-flow.ts",
+      "symbol": "createFirstFlow",
+      "trigger": "claim chosen, qualifying run, first post, storyboard unopened (1 s tick)",
+      "sees": "rings on the attach steps; pill pulse; celebration emotes; storyboard button blinks",
+      "switches": "intro=1",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "arc-presenter",
+      "file": "apps/activity/src/features/arc.ts",
+      "symbol": "createArcPresenter",
+      "trigger": "the author row delivered",
+      "sees": "wordless look and point at the words box",
+      "switches": "intro=1",
+      "delivery": "dispatcher",
+      "cancel": "none found"
+    },
+    {
+      "id": "question-point",
+      "file": "apps/activity/src/features/question-point.ts",
+      "symbol": "createQuestionPoint",
+      "trigger": "a run starts on the open page with no question",
+      "sees": "look and point at the central question",
+      "switches": "question=1 + open-statements=1 + open=1 + situations=1",
+      "delivery": "dispatcher",
+      "cancel": "none found"
+    },
+    {
+      "id": "next-point",
+      "file": "apps/activity/src/features/next-point.ts",
+      "symbol": "createNextPresenter",
+      "trigger": "the page gauge met (5 s check, 12 s quiet), once a visit",
+      "sees": "Hazbot points at Next page; the button glows",
+      "switches": "next=1",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "page-tour",
+      "file": "apps/activity/src/features/tour.ts",
+      "symbol": "createTour",
+      "trigger": "page entry with a tour script, once the page is ready",
+      "sees": "wordless tour: rings and pulses, Hazbot moves and points",
+      "switches": "tour=1",
+      "delivery": "dispatcher",
+      "cancel": "Tour.dispose"
+    },
+    {
+      "id": "tour-captions",
+      "file": "apps/activity/src/features/tour-captions.ts",
+      "symbol": "createCaptionBox",
+      "trigger": "each tour stop with an approved caption",
+      "sees": "a caption box beside the ringed control",
+      "switches": "tour=1",
+      "delivery": "direct-dom",
+      "cancel": "CaptionBox clear"
+    },
+    {
+      "id": "tour-glosses",
+      "file": "apps/activity/src/features/tour-glosses.ts",
+      "symbol": "createTourGlossBox",
+      "trigger": "a tour ring on a control with gloss lines",
+      "sees": "a gloss box at the ring",
+      "switches": "tour=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "affordance-tour",
+      "file": "apps/activity/src/features/affordance-tour.ts",
+      "symbol": "mountAffordanceTour",
+      "trigger": "page load, once ready",
+      "sees": "a wordless tour of one affordance",
+      "switches": "affordance=<id>",
+      "delivery": "dispatcher",
+      "cancel": "Tour.dispose"
+    },
+    {
+      "id": "model-tab-tour",
+      "file": "apps/activity/src/features/companion.ts",
+      "symbol": "prepareCompanion",
+      "trigger": "page load",
+      "sees": "a wordless tour of the companion's tabs",
+      "switches": "tour=model-tab + companion=",
+      "delivery": "dispatcher",
+      "cancel": "Tour.dispose"
+    },
+    {
+      "id": "authored-script",
+      "file": "apps/activity/src/features/script.ts",
+      "symbol": "mountScript",
+      "trigger": "page load; the script waits on events",
+      "sees": "whatever the script dispatches",
+      "switches": "script=<name>",
+      "delivery": "dispatcher",
+      "cancel": "ScriptRun.cancel"
+    },
+    {
+      "id": "opening",
+      "file": "apps/activity/src/features/opening.ts",
+      "symbol": "mountOpening",
+      "trigger": "first page of the first activity, once per record",
+      "sees": "a modal clip with captions, then two questions",
+      "switches": "default with the profile on; opening=",
+      "delivery": "direct-dom",
+      "cancel": "Opening.dismiss"
+    },
+    {
+      "id": "context-slides",
+      "file": "apps/activity/src/features/context.ts",
+      "symbol": "contextChoice",
+      "trigger": "an activity's first page or a page with something new",
+      "sees": "a slide deck or a one-slide card",
+      "switches": "context=1",
+      "delivery": "direct-dom",
+      "cancel": "takeDown"
+    },
+    {
+      "id": "first-use-glosses",
+      "file": "apps/activity/src/features/glosses.ts",
+      "symbol": "mountGlosses",
+      "trigger": "the student's first use of a control; a seen moment",
+      "sees": "a gloss caption beside the control",
+      "switches": "glosses=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "vocabulary-terms",
+      "file": "apps/activity/src/features/vocabulary.ts",
+      "symbol": "mountVocabulary",
+      "trigger": "page render of text surfaces",
+      "sees": "a dotted underline on a term's first occurrence",
+      "switches": "glosses=1 (evolution-readiness)",
+      "delivery": "direct-dom",
+      "cancel": "dispose"
+    },
+    {
+      "id": "display-marks",
+      "file": "apps/activity/src/features/marks.ts",
+      "symbol": "mountMarks",
+      "trigger": "a 250 ms poll: graph peak, map first shown, layer on",
+      "sees": "a wordless ring at the graph peak or the Maps tab",
+      "switches": "glosses=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "statement-card-wildfire",
+      "file": "apps/activity/src/features/statement.ts",
+      "symbol": "mountStatement",
+      "trigger": "an engine or policy statement posing",
+      "sees": "a statement card beside the thinking box",
+      "switches": "engine=causal",
+      "delivery": "direct-dom",
+      "cancel": "card close"
+    },
+    {
+      "id": "statement-signs",
+      "file": "apps/activity/src/features/statement-family.ts",
+      "symbol": "createFamilyPoser",
+      "trigger": "a statement posing with a family on the page",
+      "sees": "a sibling holds a sign with the words",
+      "switches": "family= + statements",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "triads",
+      "file": "apps/activity/src/features/statement-family.ts",
+      "symbol": "createTriadPoser",
+      "trigger": "the engine's triad decision or the flood scheduler's triad row",
+      "sees": "the family deliberates, then three signs",
+      "switches": "triads=1 + family=",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "intro-triad",
+      "file": "apps/activity/src/features/statement-family.ts",
+      "symbol": "createIntroTriadPoser",
+      "trigger": "the intro presenter's triad row",
+      "sees": "the siblings' intro triad",
+      "switches": "intro=1 + triads=1 + family=",
+      "delivery": "dispatcher",
+      "cancel": "dispose"
+    },
+    {
+      "id": "flood-statement-card",
+      "file": "apps/activity/src/features/flood-statement.ts",
+      "symbol": "mountFloodStatement",
+      "trigger": "the scheduler's card or revisit row",
+      "sees": "a flood claim card, or signs by a sibling",
+      "switches": "statements=1 + situations=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "family-deliberate",
+      "file": "apps/activity/src/features/family.ts",
+      "symbol": "mountFamily",
+      "trigger": "a sign or triad action realised",
+      "sees": "siblings enter, huddle, squabble silently, emerge with signs",
+      "switches": "family=",
+      "delivery": "dispatcher",
+      "cancel": "cancelDeliberation"
+    },
+    {
+      "id": "change-my-mind",
+      "file": "apps/activity/src/features/change-my-mind.ts",
+      "symbol": "mountChangeMyMind",
+      "trigger": "the scheduler's counterclaim row or the engine's counterclaim",
+      "sees": "a sibling at a table with a counterclaim, and a chat panel",
+      "switches": "cmm=1",
+      "delivery": "dispatcher",
+      "cancel": "none found"
+    },
+    {
+      "id": "prove-me-wrong",
+      "file": "apps/activity/src/features/prove.ts",
+      "symbol": "mountProve",
+      "trigger": "the scheduler's counterclaim row",
+      "sees": "a Prove me wrong card that pulses for 7 s",
+      "switches": "prove=1 without cmm=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "resources-tray",
+      "file": "apps/activity/src/features/resources.ts",
+      "symbol": "mountResources",
+      "trigger": "a resource offer due (one per visit)",
+      "sees": "the tray marks an arrival; Hazbot walks beside it and points",
+      "switches": "resources=1",
+      "delivery": "dispatcher",
+      "cancel": "none found"
+    },
+    {
+      "id": "evidence-signal",
+      "file": "apps/activity/src/features/evidence-signal.ts",
+      "symbol": "mountEvidenceSignal",
+      "trigger": "the record gains evidence",
+      "sees": "a small card flies to the corner and glows",
+      "switches": "default with the profile on; signal=",
+      "delivery": "direct-dom",
+      "cancel": "EvidenceSignal.dispose"
+    },
+    {
+      "id": "claim-dock-sparkle",
+      "file": "apps/activity/src/features/claim-dock.ts",
+      "symbol": "mountClaimDock",
+      "trigger": "a claim card posed into the dock",
+      "sees": "sparkles, then pulses until taken or dismissed",
+      "switches": "notebook=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "saved-runs-offer",
+      "file": "apps/activity/src/features/saved-runs.ts",
+      "symbol": "mountSavedRuns",
+      "trigger": "a run ends or pauses",
+      "sees": "the Save this run control appears",
+      "switches": "engine=causal or statements=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "page-change-status",
+      "file": "apps/activity/src/features/page-change.ts",
+      "symbol": "mountPageChange",
+      "trigger": "a record update",
+      "sees": "the Next page control's state and status line",
+      "switches": "nextpage=1 or engine=causal",
+      "delivery": "direct-dom",
+      "cancel": "PageChange.dispose"
+    },
+    {
+      "id": "seed-pots",
+      "file": "apps/activity/src/features/seed-pots.ts",
+      "symbol": "mountSeedPots",
+      "trigger": "the first seed-button press of a visit",
+      "sees": "flower boxes ring in turn",
+      "switches": "layout seedPots (evolution-readiness); pots=0 off",
+      "delivery": "direct-dom",
+      "cancel": "dispose"
+    },
+    {
+      "id": "storyboard-pulse",
+      "file": "apps/activity/src/storyboard/shell.ts",
+      "symbol": "mountStoryboard",
+      "trigger": "an item added to the drawer while it is closed",
+      "sees": "the storyboard toggle pulses 1.2 s",
+      "switches": "storyboard=1",
+      "delivery": "direct-dom",
+      "cancel": "none found"
+    },
+    {
+      "id": "action-pulse",
+      "file": "apps/activity/src/features/actions.ts",
+      "symbol": "mountActions",
+      "trigger": "any dispatched pulse",
+      "sees": "the pulse ring",
+      "switches": "any",
+      "delivery": "dispatcher",
+      "cancel": "clearPulse"
+    }
+  ]
+}

@@ -19,6 +19,7 @@
     "@types/node": "^26.6.6",
     "@types/pngjs": "^6.0.5",
     "@types/three": "^0.187.0",
+    "ajv": "^6.15.0",
     "iframe-phone": "^1.4.0",
     "jsdom": "^31.0.1",
     "miniflare": "^5.20261208.1",

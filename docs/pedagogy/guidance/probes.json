@@ -1,0 +1,7 @@
+{
+  "schema": "guidance.probes.v1",
+  "version": 1,
+  "source": "The reviewer library of 147 proposed probes (docs/design/guidance-v1/probes/, untracked: 033-D0.md open question 1) is NOT in the application. This allowlist is the only part compiled in. A probe enters it only with a reviewed binding and approved words (Plan 033 A2). It starts empty.",
+  "libraryTotal": 147,
+  "deliverable": []
+}
