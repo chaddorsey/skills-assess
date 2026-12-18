@@ -14,10 +14,11 @@ test.describe.configure({ timeout: 180_000 });
 
 const ready = (page: Page) => page.waitForFunction(() => typeof (window as any).__hazbot?.record === "function", undefined, { timeout: 120_000, polling: 500 });
 
-test("the landing page and the store answer; no guidance endpoint exists yet", async ({ request }) => {
+test("the landing page, the store and the guidance config answer", async ({ request }) => {
   expect((await request.get(`${BASE}/alpha/sims/`)).status()).toBe(200);
   expect((await request.get(`${BASE}/api/users`)).status()).toBe(200);
-  expect((await request.get(`${BASE}/api/guidance/config`)).status()).toBe(404);
+  // Plan 033, unit D1 (a named edit: was `toBe(404)`, "no guidance endpoint exists yet"): the config endpoint answers.
+  expect((await request.get(`${BASE}/api/guidance/config`)).status()).toBe(200);
   expect((await request.get(`${BASE}/`, { maxRedirects: 0 })).status()).toBe(302);
 });
 
