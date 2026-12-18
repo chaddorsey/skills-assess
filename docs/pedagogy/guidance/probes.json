@@ -1,7 +1,7 @@
 {
   "schema": "guidance.probes.v1",
   "version": 1,
-  "source": "The reviewer library of 147 proposed probes (docs/design/guidance-v1/probes/, untracked: 033-D0.md open question 1) is NOT in the application. Only the two lists below are compiled in. `deliverable`: a probe with a reviewed binding and approved words (Plan 033 A2); it is still empty. `drafts` (plan 033, unit Q1, docs/completion/033-Q1.md): questions copied from the library's `probe` wording for the REVIEWER build only; none has the owner's wording review, each is marked review: draft, and a classroom build must refuse them. A draft's `library` is the library entry it was copied from. Each draft's `nto` is the tutoring act it is INTENDED to enact and `heading` the Concord move heading it falls under (docs/pedagogy/guidance/nto.json); both are proposals (ntoReview: proposed), assigned 2026-12-18 without a second coder.",
+  "source": "The reviewer library of 147 proposed probes (docs/design/guidance-v1/probes/, untracked: 033-D0.md open question 1) is NOT in the application. Only the two lists below are compiled in. `deliverable`: a probe with a reviewed binding and approved words (Plan 033 A2); it is still empty. `drafts` (plan 033, unit Q1, docs/completion/033-Q1.md): questions copied from the library's `probe` wording for the REVIEWER build only; none has the owner's wording review, each is marked review: draft, and a classroom build must refuse them. A draft's `library` is the library entry it was copied from. Each draft's `nto` is the tutoring act it is INTENDED to enact and `heading` the Concord move heading it falls under (docs/pedagogy/guidance/nto.json); both are proposals (ntoReview: proposed), assigned 2026-12-18 without a second coder. A Wildfire draft's `editions` (docs/design/guidance-v1/wildfire/wildfire-sequence-handoff.md): `verified` names the authored question it was drawn from in sequence 830 and its VERIFIED counterpart in 855, as sequence/ref; `related856` names prompts in 856 that are RELATED ONLY (a proposed correspondence, never an equivalence, and never to be used as this question's identity).",
   "libraryTotal": 147,
   "deliverable": [],
   "drafts": [
@@ -20,7 +20,16 @@
       "review": "draft",
       "nto": "PROMPTING_NEXT_STEP",
       "heading": "ask for evidence",
-      "ntoReview": "proposed"
+      "ntoReview": "proposed",
+      "editions": {
+        "verified": {
+          "830": "830/370873-ManagedInteractive",
+          "855": "855/374902-ManagedInteractive"
+        },
+        "related856": [
+          "856/375083-ManagedInteractive"
+        ]
+      }
     },
     {
       "id": "q-w-a2p3-moisture",
@@ -38,7 +47,16 @@
       "review": "draft",
       "nto": "PROMPTING_SELF_EXPLANATION",
       "heading": "press for reasoning",
-      "ntoReview": "proposed"
+      "ntoReview": "proposed",
+      "editions": {
+        "verified": {
+          "830": "830/370874-ManagedInteractive",
+          "855": "855/374901-ManagedInteractive"
+        },
+        "related856": [
+          "856/375086-ManagedInteractive"
+        ]
+      }
     },
     {
       "id": "q-f-a2p1-together",

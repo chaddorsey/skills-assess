@@ -147,6 +147,14 @@ export function check(data, { root = ROOT } = {}) {
     for (const n of Array.isArray(q.needs) ? q.needs : []) if (typeof n === 'string' && n.startsWith('asked:') && !drafts.some((x) => x.id === n.slice(6))) e(`draft question ${q.id}: dangling reference to question ${JSON.stringify(n.slice(6))}`);
     if (typeof q.text !== 'string' || q.text.trim() === '' || q.text !== q.text.trim() || q.text.length > 280) e(`draft question ${q.id}: text is empty, untrimmed or over 280 characters`);
     if (q.picture !== null && (typeof q.picture !== 'string' || !/^[a-z0-9-]+$/.test(q.picture))) e(`draft question ${q.id}: picture is neither null nor a picture id`);
+    // Curriculum editions (docs/design/guidance-v1/wildfire/wildfire-sequence-handoff.md): a Wildfire draft names the
+    // authored question in 830 and its verified 855 counterpart; an 856 prompt may only ever be listed as related.
+    if (q.sim === 'wildfire-model') {
+      const v = q.editions?.verified;
+      if (!v || !/^830\/\d+-ManagedInteractive$/.test(v['830'] ?? '') || !/^855\/\d+-ManagedInteractive$/.test(v['855'] ?? '')) e(`draft question ${q.id}: a Wildfire draft names its 830 question and the verified 855 counterpart`);
+      if (v && Object.keys(v).some((k) => k !== '830' && k !== '855')) e(`draft question ${q.id}: only 830 and 855 are verified equivalents (856 is related, never equivalent)`);
+      for (const r of q.editions?.related856 ?? []) if (!/^856\/\d+-ManagedInteractive$/.test(r)) e(`draft question ${q.id}: related856 holds something that is not an 856 question`);
+    }
   }
   // The NTO taxonomy and the crosswalk (docs/pedagogy/guidance/nto.json). A code names a tutoring ACT: it describes a
   // worded move, it is never on a wordless one, and it must be one the crosswalk allows for the native move it rides on.

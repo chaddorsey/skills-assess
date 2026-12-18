@@ -27,8 +27,10 @@ works with different surfaces (a thinking box, claims, a notebook, a storyboard)
 | A local coordinator decides, at a boundary, whether to act; one gesture (Hazbot goes to the Graph tab and points) and owl questions are delivered; every decision is journalled as codes. | Verified in a browser on the hosted site by the owner, 18 Dec. |
 | ForeverLearning **Learn** answers a typed response to an owl question; the reply is shown in a tutor window. Three local turns and one hosted turn, all HTTP 200. | Verified. `docs/completion/033-L1-trial.md`. |
 | A context packet in the Activity Player shape is built from a Hazbot investigation and validates against the schemas pinned at report-service `a766973b`; replies are parsed, each directive is checked against what is on screen, and receipts are produced. | Verified offline against recorded and synthetic exchanges only. No live Activity Player turn has been made. |
-| ForeverLearning's Wildfire teaching map covers Concord sequences 855 and 856. | From the planning documents; **I have not seen ForeverLearning's catalog.** |
-| How sequence 830 (ours) differs from 855/856, and whether ForeverLearning holds anything for Flood (ours is sequence 678). | **Unknown.** A Concord colleague or ForeverLearning must fill this in. |
+| Sequence **855** is the ForeverLearning copy of our field sequence 830: page titles, visible instructional text, prompts, response types, choices, question positions and simulation URLs match; **the identifiers differ**. | Verified by the curriculum mapping of 18 Dec (`wildfire/wildfire-sequence-handoff.md` and its three CSV files; `scripts/wildfire-editions.test.mjs` runs its test cases). It does not establish that media, answer keys, runtime gates or a provider assignment are identical. |
+| Sequence **856** is a different edition with related investigations. Its prompts correspond to ours only as *proposed* relations, and some similarly named pages differ substantially (Tasks 24, 25, 33, 34, 41, 54). | The same mapping. None of its 56 simulation questions is enabled for automatic use. |
+| ForeverLearning's teaching map of 4 Dec describes 83 pages across 855 and 856, 71 eligible for its support catalog. | From the mapping document; **I have not seen ForeverLearning's catalog**, and a page being in our crosswalk is not evidence that it is eligible or released. |
+| Whether ForeverLearning holds anything for Flood (ours is sequence 678). | **Unknown.** |
 | Whether the owner's key has an Activity Player grant. | **Unknown.** It is confirmed for Learn and for Conversations (a separate key). |
 | Whether ForeverLearning's tutor draws on the NTO taxonomy or MTM findings. | **Unknown.** Nothing we send carries either. |
 
@@ -41,8 +43,10 @@ works with different surfaces (a thinking box, claims, a notebook, a storyboard)
 | Hazbot address | `/?sim=wildfire-model&page=a2p3` |
 | Curriculum source | Concord sequence **830**, activity 14177 "Earth, Wind, and Wildfire", page 162892 "Not all wildfires behave the same way" |
 | Simulation | Wildfire Explorer, served from the experimental site's own copy; in the source page it is interactive `106053-MwInteractive` |
-| Our task code | `W23` (the question library's) |
-| Corresponding 855/856 task | **To be filled in by Concord or ForeverLearning** |
+| Our task code | `W23` (the question library's); the page requests Hazbot rule 23 in 830 and 855 |
+| **Verified counterpart in 855** | Activity 14384, page **164319**, model `106719-MwInteractive`, the same preset (`plainsTwoZone`). Our first question is drawn from 830 `370873-ManagedInteractive` (Q7), whose 855 counterpart is `374902-ManagedInteractive` (Q7); our second from 830 `370874` (Q9), 855 `374901` |
+| Related page in 856 (**not** equivalent) | Activity 14389, page 164362, model `106730-MwInteractive`. 856 asks an explicit **rate** question (Q6 `375083`), takes its snapshot to support that answer, and asks why the fire burned *fastest* (Q8 `375086`). A final burned footprint cannot establish a rate, so an answer about "more area" is not an answer to 856's question |
+| Which to register against | **855.** Its content is the content our field data and our question library come from. 856 identifiers must not be used as this task's identity |
 | Authored aim | Compare how a fire spreads in two zones that differ in drought, and explain the difference by the moisture in the plants |
 
 ### What the learner meets
@@ -97,6 +101,19 @@ Targets the host can truthfully declare on this page: `graph-tab`, `graph-line`,
 
 Which zone burned more and faster, and **why**. A tutor may ask what differs, where the evidence is, or how the
 photos bear on it. It should not state that drier vegetation burns faster.
+
+### Cautions from the curriculum mapping, for when more Wildfire pages are added
+
+`a2p3` is the simple case. The mapping names six that are not, and each has a test in `scripts/wildfire-editions.test.mjs`:
+
+| Task | The trap |
+|---|---|
+| 24 Wind | ForeverLearning's own worked example is **856** (page 164363, question `375087`). 830/855 specify a 20 mph run against still air; 856 is an open speed investigation. Do not enforce 20 mph on it, and do not send its identifiers with a 830/855 page. |
+| 25 Terrain | Same page number, **different preset**: two fixed-terrain zones in 830/855, three shrub zones in 856. A zone ranking and an uphill/downhill comparison need different evidence. |
+| 33 Suppression | In 856 the area comparison comes before the snapshot; do not require a prior snapshot there. |
+| 34 Intensity | 830/855 want a paused red front; 856 wants a graph after a day and a circled zone. Final acreage supports neither. |
+| 41 Risk | The 856 page with the **same title** ("Estimating risk", 164377) has no simulation. The nearest model page (A4P3, 164378) is a forecast, not three repeated trials. A resumed run is not another replicate. |
+| 54 Future risk | 830/855 A5P5 relates to 856 A5P4; pages do not shift by a constant offset, and rule 54 was absent from the audited 830 build. |
 
 ## Crosswalk 2 · Flood `a2p1`
 
@@ -285,8 +302,9 @@ nothing from ForeverLearning at all.
 
 **To conform (before the ask):**
 
-1. **Fill in and review these crosswalks.** A Concord colleague supplies the 855/856 correspondences and the
-   catalog's field values; a curriculum reviewer checks the aims and "what to leave to the learner".
+1. **Review these crosswalks.** The 855 correspondences for Wildfire are now filled in from the curriculum mapping;
+   Flood's are not (no mapping exists for sequence 678). A curriculum reviewer checks the aims and "what to leave to
+   the learner"; the catalog's field values (catalog version, content hash, task ID) come from ForeverLearning.
 2. **Re-pin to the contract as it is now.** Our schemas are pinned at report-service `a766973b` (17 December).
    ForeverLearning is changing this code; re-validate our packets and replies against the current commit and
    record every difference before any live turn.
