@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "kind": "proposed-extension",
+  "about": "NOT Activity Player v1. A partner-selected family action is a PROPOSED extension (docs/design/guidance-v1/foreverlearning-move-proposal.md): the partner would name one reviewed move id, or wait, with explicit attribution. It is exercised only here, against the host's own move catalog, and never through the v1 directive path. Nothing in the pinned schemas carries it and no partner has agreed to it.",
+  "proposal": { "schema_version": "hazbot.move-choice.proposed-1", "choice": "surface-a-rival", "attribution": "partner", "basis": { "state_epoch": "epoch-1", "state_cursor": "11" } },
+  "v1Disguise": {
+    "schema_version": "ap.response_packet.v1",
+    "disposition": "reply",
+    "reason": "useful_intervention",
+    "learner_message": null,
+    "directives": [
+      { "directive_id": "sibling-sign", "tier": "observe", "op": "highlight", "basis": { "state_epoch": "example-state", "state_cursor": "1" }, "evidence_refs": ["capabilities:run-comparison"], "target": { "interactive_id": "synthetic-wind", "target_id": "family:chick:showSigns" }, "label": "Show a sign" }
+    ],
+    "in_reply_to": { "client_request_id": "test-request", "investigation_id": "test-wind", "page_id": "164363", "trigger_kind": "system_event", "trigger": { "kind": "system_event", "origin": "activity_player", "opportunity_id": "opportunity-test-1", "reason": "run_completed" }, "accepted_activity": { "capture_epoch": "example-state", "to_revision": "1" } },
+    "delivery": { "surface": "chat", "page_id": "164363", "interactive_id": null, "fallback": "history_only" }
+  }
+}

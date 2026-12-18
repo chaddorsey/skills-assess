@@ -31,6 +31,8 @@ export function parseResponse(raw: unknown): Parsed {
       for (const s of d.steps) {
         const target = isRecord(s) ? targetOf(s.target) : null;
         if (!isRecord(s) || !str(s.step_id) || target === null) return no("bad-directive");
+        // The learner advances a tour. A step that advances on a timer (or any other way) is refused.
+        if (s.advance !== "learner_next") return no("bad-directive");
         steps.push({ step_id: s.step_id, target, caption: typeof s.caption === "string" ? s.caption : null });
       }
     }
