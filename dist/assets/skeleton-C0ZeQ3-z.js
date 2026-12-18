@@ -1,0 +1,1 @@
+var e=`/assets/skeleton-aOuMbW9P.json`;export{e as t};

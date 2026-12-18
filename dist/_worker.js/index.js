@@ -1,15 +1,11 @@
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-var _a;
+var _a, _b;
 var __defProp2 = Object.defineProperty;
 var __name = (target, value) => __defProp2(target, "name", { value, configurable: true });
-var DEMO_USERS_API = "hazbot-demo-users";
-var DEMO_USERS_API_VERSION = 1;
-var API_BASE = "/api/users";
-var USER_ID_SHAPE = /^[a-z]{2,12}-[a-z]{2,12}-[a-z]{2,12}-[0-9]{2}$/;
-var isUserId = /* @__PURE__ */ __name((s) => typeof s === "string" && USER_ID_SHAPE.test(s), "isUserId");
 var SIBLINGS = ["chick", "crocodile", "rabbit"];
+var OWL_RESPONSE_MAX_CHARS = 1e3;
 var ANCHOR_IDS = [
   "restart-button",
   "clear-all-button",
@@ -25,6 +21,39 @@ var ANCHOR_IDS = [
 var EXTRA_ANCHOR_IDS = ["right-panel-tab", "right-panel", "vegetation-key-switch"];
 var ANY_ANCHOR_IDS = [...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS];
 var PRESENTERS = ["hazbot", "activity", "sibling"];
+var INTERACTION_SCHEMA = "interaction.v1";
+var GUIDANCE_MODES = ["original", "local", "partner", "collaborative", "shadow"];
+var WAIT_REASONS = [
+  "already-inspected",
+  "alternative-representation",
+  "goal-uncertain",
+  "goal-optimization",
+  "no-claim",
+  "drawer-only",
+  "quiet",
+  "busy",
+  "budget",
+  "unchanged-target",
+  "missing-evidence",
+  "no-opportunity"
+];
+var CANCEL_REASONS = ["new-run", "claim-revised", "evidence-detached", "editing", "student-acted", "goal-revised", "target-removed", "superseded"];
+var PARTNER_OUTCOMES = ["reply", "no-reply", "suppressed", "failed", "invalid", "stale"];
+var INTERACTION_EVENT_TYPES = [
+  "boundary",
+  "detected",
+  "eligibility",
+  "ownership",
+  "decision",
+  "projection",
+  "exchange",
+  "reservation",
+  "delivery",
+  "closure",
+  "withdrawal",
+  "learner",
+  "interpretation"
+];
 var MODEL_SHOWN_EVENT = "ModelShown";
 var CLAIM_FORMS = ["think", "claim"];
 var NO_EVIDENCE_REASONS = ["not-seen-yet", "none-of-these", "cannot-show", "attach-later"];
@@ -2774,6 +2803,34 @@ var MOVES = [
     ]
   },
   {
+    id: "script:owl-demo",
+    kind: "script",
+    who: "family",
+    what: "The owl's demo (docs/completion/034-OWL.md): the owl flies down, perches and holds a question with an open response field; the script waits for the student's response; the owl nods and flies off; Hazbot reacts.",
+    tier: "edit",
+    actions: ["owlAsk", "emote"],
+    rung: null,
+    channels: ["script"],
+    trigger: "`?owl=1&script=owl-demo`; waits for owl.answered.",
+    switches: ["script"],
+    writes: ["action-dispatched", "owl-response"],
+    assistance: null,
+    assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+    words: "caller-supplied",
+    where: [ALL_WILDFIRE],
+    aimsAt: [],
+    aimsAtNone: "A demonstration of the owl; its question is a placeholder, not approved wording, and nothing reads the response yet.",
+    scope: "none",
+    reaches: [],
+    reachesBasis: "",
+    menu: { offered: false, why: "A fixed demonstration script; its question is not approved wording." },
+    limits: [],
+    code: [
+      { file: F.wildfireScripts, symbol: "wildfireScripts" },
+      { file: "apps/activity/src/scripts/owl-demo.hazbot", symbol: null }
+    ]
+  },
+  {
     id: "script:change-my-mind-in-place",
     kind: "script",
     who: "family",
@@ -2935,7 +2992,8 @@ var MOVES = [
       { file: F.pageChange, symbol: "WILDFIRE_PAGE_ORDER" }
     ]
   },
-  // ---- The 37 actions of the closed vocabulary, in ACTION_TYPES order (plan 021 T2 added changeMyMind) ------------------------
+  // ---- The 40 actions of the closed vocabulary, in ACTION_TYPES order (plan 021 T2 added changeMyMind; the owl added
+  // owlAsk and owlLeave, docs/completion/034-OWL.md; plan 033 unit O2 added owlAskPicture) ------------------------
   // (Plan 020, unit FR2: `caption` added after nextPage, was 35. It is not dispatched: a page tour draws it itself, so
   // its entry is its own, below, not the dispatched actions' map.)
   ...[
@@ -2976,7 +3034,12 @@ var MOVES = [
     ["siblingLookAt", "sibling", "indicate"],
     ["siblingPointAt", "sibling", "indicate"],
     // Plan 021, unit T2: the table set-up (words on the table's sign, so tier edit).
-    ["changeMyMind", "sibling", "edit"]
+    ["changeMyMind", "sibling", "edit"],
+    // The owl (docs/completion/034-OWL.md): the question the owl holds (words, so tier edit), and the owl sent off.
+    ["owlAsk", "sibling", "edit"],
+    ["owlLeave", "sibling", "indicate"],
+    // Plan 033, unit O2: the question with a picture.
+    ["owlAskPicture", "sibling", "edit"]
   ].map(([type, who, tier]) => {
     if (type === "caption") {
       return {
@@ -3006,7 +3069,8 @@ var MOVES = [
       };
     }
     const wildfireOnly = ["view", "restoreView", "openGraph", "closeGraph", "setGraphRange", "highlight", "clearHighlight", "highlightGraph", "clearGraphHighlight", "cover", "uncover", "hold", "nextPage"].includes(type);
-    const family = who === "sibling";
+    const owl = type === "owlAsk" || type === "owlLeave" || type === "owlAskPicture";
+    const family = who === "sibling" && !owl;
     const proposable = (tier === "indicate" || tier === "view" || tier === "annotate") && type !== "say";
     const channels = type === "operate" ? [] : proposable ? ["script", "rule", "proposal"] : ["script", "rule"];
     return {
@@ -3018,12 +3082,12 @@ var MOVES = [
       actions: [type],
       rung: null,
       channels,
-      trigger: type === "operate" ? "Off for every source (DEFAULT_PERMISSIONS, decision D7); never dispatched." : `Dispatched through the single gate by a script, the engine (rules)${proposable ? " or an external proposal (source model)" : ""}, within DEFAULT_PERMISSIONS${family ? "; refused on a page without `family=`" : ""}.`,
+      trigger: type === "operate" ? "Off for every source (DEFAULT_PERMISSIONS, decision D7); never dispatched." : `Dispatched through the single gate by a script, the engine (rules)${proposable ? " or an external proposal (source model)" : ""}, within DEFAULT_PERMISSIONS${family ? "; refused on a page without `family=`" : ""}${owl ? "; refused on a page without `owl=1`" : ""}.`,
       switches: family ? ["family"] : [],
-      writes: ["action-dispatched", "action-rejected"],
+      writes: type === "owlAsk" || type === "owlAskPicture" ? ["action-dispatched", "action-rejected", "owl-response"] : ["action-dispatched", "action-rejected"],
       assistance: null,
       assistanceNote: "An action stamps nothing itself; the ladder episode it belongs to, if any, stamps the evidence that follows.",
-      words: type === "say" || type === "setPrompt" || type === "hold" ? "caller-supplied" : type === "familyDeliberate" || type === "showSigns" || type === "changeSign" || type === "changeMyMind" ? "caller-supplied" : "none",
+      words: type === "say" || type === "setPrompt" || type === "hold" ? "caller-supplied" : type === "familyDeliberate" || type === "showSigns" || type === "changeSign" || type === "changeMyMind" || type === "owlAsk" || type === "owlAskPicture" ? "caller-supplied" : "none",
       where: type === "operate" ? [] : wildfireOnly ? [ALL_WILDFIRE] : [ALL_WILDFIRE, ALL_FLOOD],
       aimsAt: [],
       aimsAtNone: "A single action is a means; the moves made of it name the change of state.",
@@ -3769,16 +3833,2039 @@ var EVO_PROPOSED_STATEMENTS = [
     responses: ["agree", "disagree", "wonder"]
   }
 ];
+function isDecisionCode(x) {
+  if (typeof x !== "string") return false;
+  const [head, ...rest] = x.split(":");
+  const tail = rest.join(":");
+  if (head === "pick") return /^[a-z0-9-]+$/.test(tail);
+  if (head === "wait") return WAIT_REASONS.includes(tail);
+  if (head === "defer") return tail === "until-boundary";
+  if (head === "cancel") return CANCEL_REASONS.includes(tail);
+  if (head === "route") return tail === "partner";
+  if (head === "partner") return PARTNER_OUTCOMES.includes(tail);
+  return false;
+}
+__name(isDecisionCode, "isDecisionCode");
+var JOURNAL_CODE = /^[A-Za-z0-9:_.#@/+=-]{0,120}$/;
+var isSeq = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 0, "isSeq");
+function nonCodeString(x) {
+  if (typeof x === "string") return JOURNAL_CODE.test(x) ? null : x;
+  if (Array.isArray(x)) {
+    for (const v of x) {
+      const bad = nonCodeString(v);
+      if (bad !== null) return bad;
+    }
+    return null;
+  }
+  if (x !== null && typeof x === "object") {
+    for (const v of Object.values(x)) {
+      const bad = nonCodeString(v);
+      if (bad !== null) return bad;
+    }
+  }
+  return null;
+}
+__name(nonCodeString, "nonCodeString");
+function journalRowProblem(row, earlier) {
+  if (row.schema !== INTERACTION_SCHEMA) return `unknown schema ${JSON.stringify(row.schema)}`;
+  if (row.j !== earlier.length) return `journal index ${row.j} is out of order (the next index is ${earlier.length})`;
+  if (!isSeq(row.atSeq)) return "atSeq is not a seq";
+  const last = earlier.at(-1);
+  if (last && row.atSeq < last.atSeq) return `atSeq ${row.atSeq} goes back before ${last.atSeq}`;
+  if (last && (row.generation !== last.generation || row.visit !== last.visit)) return "the row belongs to another generation or visit";
+  if (typeof row.eventId !== "string" || row.eventId === "") return "eventId is missing";
+  if (typeof row.opportunityId !== "string" || row.opportunityId === "") return "opportunityId is missing";
+  if (earlier.some((r) => r.eventId === row.eventId)) return `eventId ${row.eventId} is already used by a different row`;
+  const p = row.payload;
+  if (p === null || typeof p !== "object" || !INTERACTION_EVENT_TYPES.includes(p.type)) return "payload is not a known interaction event";
+  const bad = nonCodeString(row);
+  if (bad !== null) return `a string in the row is not a code (${bad.length} characters): rows never carry free text`;
+  const mine = earlier.filter((r) => r.opportunityId === row.opportunityId);
+  const beyond = /* @__PURE__ */ __name((seq, what) => seq > row.atSeq ? `${what} ${seq} is beyond the row's cutoff (atSeq ${row.atSeq})` : null, "beyond");
+  switch (p.type) {
+    case "boundary": {
+      const b = beyond(p.cutoff.throughSeq, "the boundary's throughSeq");
+      if (b) return b;
+      if (p.cutoff.throughJournalIndex >= row.j) return "the boundary's journal cutoff is not before the row";
+      return null;
+    }
+    case "detected": {
+      for (const s of p.basis) {
+        const b = beyond(s, "evidence reference");
+        if (b) return b;
+      }
+      return null;
+    }
+    case "decision": {
+      if (!isDecisionCode(p.code)) return `decision code ${JSON.stringify(p.code)} is not one of the closed codes`;
+      if (typeof row.decisionId !== "string") return "a decision has no decisionId";
+      if (!mine.some((r) => r.payload.type === "boundary" || r.payload.type === "detected")) return `orphan decision: opportunity ${row.opportunityId} has no boundary or detection before it`;
+      const b = beyond(p.cutoff.throughSeq, "the decision's throughSeq");
+      if (b) return b;
+      if (p.cutoff.throughJournalIndex >= row.j) return "the decision's journal cutoff is not before the row";
+      return null;
+    }
+    case "exchange":
+      return typeof row.exchangeId === "string" ? null : "an exchange has no exchangeId";
+    case "delivery": {
+      if (typeof row.episodeId !== "string") return "a delivery has no episodeId";
+      if (earlier.some((r) => r.episodeId === row.episodeId && r.payload.type === "closure")) return `episode ${row.episodeId} is already closed`;
+      return p.nativeSeq === null ? null : beyond(p.nativeSeq, "the delivery's native seq");
+    }
+    case "closure": {
+      if (typeof row.episodeId !== "string") return "a closure has no episodeId";
+      const episode = earlier.filter((r) => r.episodeId === row.episodeId);
+      if (episode.some((r) => r.payload.type === "closure")) return `a second terminal event for episode ${row.episodeId}`;
+      if (!episode.some((r) => r.payload.type === "delivery")) return `episode ${row.episodeId} has no delivery to close`;
+      return null;
+    }
+    case "withdrawal":
+      if (!isDecisionCode(p.code)) return `withdrawal code ${JSON.stringify(p.code)} is not one of the closed codes`;
+      return mine.some((r) => r.payload.type === "withdrawal") ? `opportunity ${row.opportunityId} is already withdrawn` : null;
+    case "learner":
+      return beyond(p.seq, "the learner action's seq");
+    case "interpretation":
+      return beyond(p.effectiveCutoff.throughSeq, "the interpretation's throughSeq");
+    default:
+      return null;
+  }
+}
+__name(journalRowProblem, "journalRowProblem");
+var GUIDANCE_API_BASE = "/api/guidance";
+var GUIDANCE_API = "hazbot-guidance";
+var GUIDANCE_API_VERSION = 1;
+var REVIEW_CODE_HEADER = "X-Guidance-Review-Code";
+var ARMS = ["wait", "glance"];
+var DEFAULT_BUDGET_MICRO_USD = 1e7;
+var TURN_PRICE_MICRO_USD = 5e4;
+var GUIDANCE_CAPS = { journalBody: 256 * 1024, journalRows: 200, journalStored: 5e3, smallBody: 4 * 1024 };
+var HttpError = (_a = class extends Error {
+  constructor(status, message, body = {}) {
+    super(message);
+    __publicField(this, "status");
+    __publicField(this, "body");
+    this.status = status;
+    this.body = body;
+  }
+}, __name(_a, "HttpError"), _a);
+var JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+var send = /* @__PURE__ */ __name((status, body) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS }), "send");
+async function readJson(req, cap) {
+  const declared = Number(req.headers.get("content-length") ?? "NaN");
+  if (Number.isFinite(declared) && declared > cap) throw new HttpError(413, `body over ${cap} bytes`);
+  const text = await req.text();
+  if (new TextEncoder().encode(text).byteLength > cap) throw new HttpError(413, `body over ${cap} bytes`);
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new HttpError(400, "the body is not JSON");
+  }
+}
+__name(readJson, "readJson");
+var isRecord = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isAlias = /* @__PURE__ */ __name((x) => typeof x === "string" && x.length >= 1 && x.length <= 80 && JOURNAL_CODE.test(x), "isAlias");
+function sameCode(a, b) {
+  const x = new TextEncoder().encode(a);
+  const y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return diff === 0;
+}
+__name(sameCode, "sameCode");
+var reviewCodeSet = /* @__PURE__ */ __name((env) => typeof env.GUIDANCE_REVIEW_CODE === "string" && env.GUIDANCE_REVIEW_CODE.length >= 8, "reviewCodeSet");
+function requireReviewer(req, env) {
+  const given = req.headers.get(REVIEW_CODE_HEADER);
+  if (!reviewCodeSet(env) || given === null || !sameCode(given, env.GUIDANCE_REVIEW_CODE)) throw new HttpError(401, "the reviewer code is missing or wrong", { error: "review-code" });
+}
+__name(requireReviewer, "requireReviewer");
+var budgetLimit = /* @__PURE__ */ __name((env) => {
+  const n = Number(env.FL_BUDGET_MICRO_USD);
+  return env.FL_BUDGET_MICRO_USD !== void 0 && Number.isInteger(n) && n >= 0 ? n : DEFAULT_BUDGET_MICRO_USD;
+}, "budgetLimit");
+async function spent(db) {
+  const row = await db.prepare("SELECT COALESCE(SUM(micro_usd), 0) AS total FROM guidance_ledger").first();
+  return row?.total ?? 0;
+}
+__name(spent, "spent");
+function createEdgeGuidanceApi(o = {}) {
+  const now = o.now ?? (() => Date.now());
+  const random = o.random ?? (() => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32);
+  async function config(env) {
+    let budget = null;
+    try {
+      const limit = budgetLimit(env);
+      const used = await spent(env.DB);
+      budget = { limitMicroUsd: limit, spentMicroUsd: used, remainingMicroUsd: Math.max(0, limit - used) };
+    } catch {
+      budget = null;
+    }
+    return send(200, {
+      api: GUIDANCE_API,
+      version: GUIDANCE_API_VERSION,
+      modes: GUIDANCE_MODES,
+      delivery: env.GUIDANCE_DELIVERY === "true",
+      reviewCode: reviewCodeSet(env) ? "required" : "unset",
+      arms: ARMS,
+      live: { learn: liveLearnProblem(env) === null },
+      turnPriceMicroUsd: TURN_PRICE_MICRO_USD,
+      budget
+    });
+  }
+  __name(config, "config");
+  async function journal(req, env) {
+    const body = await readJson(req, GUIDANCE_CAPS.journalBody);
+    if (!isRecord(body) || !Array.isArray(body.rows)) throw new HttpError(400, "the body is not { rows: [...] }");
+    const rows = body.rows;
+    if (rows.length === 0 || rows.length > GUIDANCE_CAPS.journalRows) throw new HttpError(400, `1 to ${GUIDANCE_CAPS.journalRows} rows at a time`);
+    const first = rows[0];
+    if (!isRecord(first) || !isAlias(first.generation) || !isAlias(first.visit)) throw new HttpError(400, "a row names no generation or visit");
+    const { generation, visit } = first;
+    for (const r of rows) {
+      if (!isRecord(r) || r.schema !== INTERACTION_SCHEMA || r.generation !== generation || r.visit !== visit || !Number.isInteger(r.j)) throw new HttpError(400, "the rows are not one journal's interaction.v1 rows");
+    }
+    const stored = await env.DB.prepare("SELECT j, line FROM guidance_journal WHERE generation = ? AND visit = ? ORDER BY j").bind(generation, visit).all();
+    const held = stored.results.map((r) => JSON.parse(r.line));
+    const lines = stored.results.map((r) => r.line);
+    const fresh = [];
+    let already = 0;
+    for (const r of rows) {
+      const line = JSON.stringify(r);
+      if (r.j < held.length + fresh.length) {
+        const mine = r.j < held.length ? lines[r.j] : JSON.stringify(fresh[r.j - held.length]);
+        if (mine !== line) throw new HttpError(409, `row ${r.j} differs from the row held at that index`, { error: "diverged", length: held.length });
+        already++;
+        continue;
+      }
+      const problem = journalRowProblem(r, [...held, ...fresh]);
+      if (problem !== null) throw new HttpError(r.j > held.length + fresh.length ? 409 : 400, `row ${r.j} refused: ${problem}`, { error: r.j > held.length + fresh.length ? "gap" : "bad-row", length: held.length });
+      fresh.push(r);
+    }
+    if (held.length + fresh.length > GUIDANCE_CAPS.journalStored) throw new HttpError(413, `a journal holds at most ${GUIDANCE_CAPS.journalStored} rows`);
+    if (fresh.length > 0) {
+      const at = now();
+      try {
+        await env.DB.batch(fresh.map((r) => env.DB.prepare("INSERT INTO guidance_journal (generation, visit, j, line, at) VALUES (?, ?, ?, ?, ?)").bind(generation, visit, r.j, JSON.stringify(r), at)));
+      } catch {
+        throw new HttpError(409, "another writer appended first", { error: "diverged", length: held.length });
+      }
+    }
+    return send(200, { ok: true, appended: fresh.length, already, length: held.length + fresh.length });
+  }
+  __name(journal, "journal");
+  async function assignment(req, env) {
+    const body = await readJson(req, GUIDANCE_CAPS.smallBody);
+    if (!isRecord(body) || !isAlias(body.learner)) throw new HttpError(400, "the body names no learner alias");
+    const learner = body.learner;
+    const forced = ARMS.includes(env.GUIDANCE_ARM ?? "") ? env.GUIDANCE_ARM : null;
+    const drawn = forced ?? (random() < 0.5 ? "wait" : "glance");
+    await env.DB.prepare("INSERT INTO guidance_assignments (learner, arm, at) VALUES (?, ?, ?) ON CONFLICT (learner) DO NOTHING").bind(learner, drawn, now()).run();
+    const row = await env.DB.prepare("SELECT arm, at FROM guidance_assignments WHERE learner = ?").bind(learner).first();
+    if (!row) throw new HttpError(500, "the assignment could not be read back");
+    return send(200, { ok: true, learner, arm: row.arm, at: row.at });
+  }
+  __name(assignment, "assignment");
+  return /* @__PURE__ */ __name(async function edgeGuidanceApi(req, env) {
+    try {
+      const { pathname } = new URL(req.url);
+      if (!pathname.startsWith(`${GUIDANCE_API_BASE}/`)) return send(404, { error: "not-found" });
+      const name = pathname.slice(GUIDANCE_API_BASE.length + 1);
+      if (name === "config") {
+        if (req.method !== "GET") throw new HttpError(405, "config is read with GET");
+        return await config(env);
+      }
+      if (name === "journal" && req.method === "GET") {
+        requireReviewer(req, env);
+        const q = new URL(req.url).searchParams;
+        const [generation, visit] = [q.get("generation"), q.get("visit")];
+        if (!isAlias(generation) || !isAlias(visit)) throw new HttpError(400, "generation and visit are needed, as aliases");
+        const stored = await env.DB.prepare("SELECT line FROM guidance_journal WHERE generation = ? AND visit = ? ORDER BY j").bind(generation, visit).all();
+        return send(200, { ok: true, rows: stored.results.map((r) => JSON.parse(r.line)) });
+      }
+      if (name === "journal" || name === "assignment") {
+        if (req.method !== "POST") throw new HttpError(405, `${name} takes POST`);
+        requireReviewer(req, env);
+        return name === "journal" ? await journal(req, env) : await assignment(req, env);
+      }
+      const other = o.more ? await o.more(name, req, env, { now }) : null;
+      return other ?? send(404, { error: "not-found" });
+    } catch (e) {
+      if (e instanceof HttpError) return send(e.status, { error: "refused", message: e.message, ...e.body });
+      return send(500, { error: "server" });
+    }
+  }, "edgeGuidanceApi");
+}
+__name(createEdgeGuidanceApi, "createEdgeGuidanceApi");
+var FL_ORIGIN = "https://developers-api.foreverlearning.ai";
+function liveLearnProblem(env) {
+  if (env.FL_LIVE_ENABLED !== "true") return "flag";
+  const key = env.FL_API_KEY ?? "";
+  if (key.length < 20 || /your|placeholder|paste|example|xxxx|<|>|\s/i.test(key)) return "key";
+  if ((env.FL_BASE_URL ?? "") !== FL_ORIGIN) return "origin";
+  return null;
+}
+__name(liveLearnProblem, "liveLearnProblem");
+var GUIDANCE_CATALOG = {
+  "shapes": {
+    "schema": "guidance.shapes.v1",
+    "version": 1,
+    "shapes": [
+      {
+        "id": "choosing-an-investigation",
+        "version": 1,
+        "practices": [
+          "plan",
+          "predict"
+        ],
+        "purpose": "The learner decides what to find out before a trial fixes it.",
+        "studentResponsibility": "Choose the question or prediction; nobody supplies it.",
+        "prerequisites": [],
+        "alternatives": [
+          "learning what the controls do",
+          "free exploration with no question yet"
+        ],
+        "evidenceFor": [
+          "the learner elected to plan",
+          "a question surface exists"
+        ],
+        "evidenceAgainst": [
+          "a trial has already started",
+          "a prediction already exists"
+        ],
+        "validPaths": [
+          "write a question",
+          "choose a suggested question",
+          "explore first and ask later"
+        ],
+        "stopOrFade": [
+          "a question or prediction is set",
+          "the learner starts a trial"
+        ],
+        "transferQuestion": "On a later investigation, does the learner seek evidence that could tell two answers apart?"
+      },
+      {
+        "id": "competing-explanations",
+        "version": 1,
+        "practices": [
+          "isolate",
+          "reconsider"
+        ],
+        "purpose": "Two things changed; the learner works out what would tell the explanations apart.",
+        "studentResponsibility": "Decide which comparison supports the causal claim.",
+        "prerequisites": [],
+        "alternatives": [
+          "deliberate optimization",
+          "illustrating extremes",
+          "testing an interaction on purpose"
+        ],
+        "evidenceFor": [
+          "a confirmed causal question",
+          "a focal factor and a second relevant factor changed between compared runs"
+        ],
+        "evidenceAgainst": [
+          "a stated design or optimization goal",
+          "a discriminating test already under way",
+          "an unknown setting that prevents comparison"
+        ],
+        "validPaths": [
+          "use an existing clean comparison",
+          "run a new test",
+          "narrow the claim"
+        ],
+        "stopOrFade": [
+          "the learner starts a discriminating test",
+          "the learner narrows or revises the claim"
+        ],
+        "transferQuestion": "Does the control of variables carry from wind and slope to rainfall and ground conditions?"
+      },
+      {
+        "id": "overlooking-available-evidence",
+        "version": 1,
+        "practices": [
+          "inspect",
+          "cite"
+        ],
+        "purpose": "Evidence the learner made is available and unused.",
+        "studentResponsibility": "Open, read and cite it; reading it is the learner's.",
+        "prerequisites": [],
+        "alternatives": [
+          "the learner already used another representation",
+          "the learner is still running trials"
+        ],
+        "evidenceFor": [
+          "a completed interpretable comparison or a relevant saved run",
+          "no observed use of the available representation"
+        ],
+        "evidenceAgainst": [
+          "the representation was already inspected",
+          "another view is in use",
+          "inspection telemetry is missing"
+        ],
+        "validPaths": [
+          "open the graph",
+          "compare run cards",
+          "cite a saved run",
+          "use the map view"
+        ],
+        "stopOrFade": [
+          "the learner opens or cites the evidence",
+          "a new trial begins"
+        ],
+        "transferQuestion": "On a later comparison, does the learner consult the evidence unprompted?"
+      },
+      {
+        "id": "linking-observation-to-inference",
+        "version": 1,
+        "practices": [
+          "connect",
+          "reconsider"
+        ],
+        "purpose": "A claim cites an observation; the learner says how it bears on the claim.",
+        "studentResponsibility": "Supply the warrant.",
+        "prerequisites": [
+          "overlooking-available-evidence"
+        ],
+        "alternatives": [
+          "the explanation already addresses it",
+          "the learner is still composing"
+        ],
+        "evidenceFor": [
+          "a committed claim with a cited observation",
+          "a current, reliable reading that the warrant is absent"
+        ],
+        "evidenceAgainst": [
+          "no reliable reading of the claim's words",
+          "an uncommitted draft"
+        ],
+        "validPaths": [
+          "revise the justification",
+          "add a second observation",
+          "narrow the claim"
+        ],
+        "stopOrFade": [
+          "a revised justification is committed"
+        ],
+        "transferQuestion": "On a new claim, does an observation support the inference without a prompt?"
+      },
+      {
+        "id": "reconciling-representations",
+        "version": 1,
+        "practices": [
+          "synthesize"
+        ],
+        "purpose": "A story holds a claim and contrasting results; the learner explains the difference between them.",
+        "studentResponsibility": "Explain what the contrast shows, including evidence against.",
+        "prerequisites": [
+          "overlooking-available-evidence"
+        ],
+        "alternatives": [
+          "the frames are a record, not yet an argument",
+          "the learner is still assembling"
+        ],
+        "evidenceFor": [
+          "a reviewed story with a linked claim",
+          "two or more selected frames with meaningfully different results"
+        ],
+        "evidenceAgainst": [
+          "items only in the drawer",
+          "a removed block",
+          "an uncommitted edit"
+        ],
+        "validPaths": [
+          "add an explaining frame",
+          "annotate the contrast",
+          "revise the claim"
+        ],
+        "stopOrFade": [
+          "the story is revised",
+          "the learner returns to running trials"
+        ],
+        "transferQuestion": "Does a later story explain a difference rather than list results?"
+      },
+      {
+        "id": "calibrating-uncertainty",
+        "version": 1,
+        "practices": [
+          "replicate"
+        ],
+        "purpose": "A frequency or reliability question rests on too few matched trials.",
+        "studentResponsibility": "Judge how sure the evidence allows them to be.",
+        "prerequisites": [],
+        "alternatives": [
+          "identical outcomes are a legitimate sample",
+          "the learner is already repeating"
+        ],
+        "evidenceFor": [
+          "a frequency question",
+          "one matched complete trial"
+        ],
+        "evidenceAgainst": [
+          "matched trials already exist",
+          "trials are incomplete"
+        ],
+        "validPaths": [
+          "repeat the trial",
+          "qualify the conclusion"
+        ],
+        "stopOrFade": [
+          "a matched run exists",
+          "the claim is qualified"
+        ],
+        "transferQuestion": "Does a later forecast state warranted uncertainty?"
+      },
+      {
+        "id": "evaluating-a-design",
+        "version": 1,
+        "practices": [
+          "baseline"
+        ],
+        "purpose": "A mitigation is judged without an untreated case to compare with.",
+        "studentResponsibility": "Decide whether the design did better than doing nothing.",
+        "prerequisites": [],
+        "alternatives": [
+          "several simultaneous changes are a legitimate design",
+          "a baseline already exists"
+        ],
+        "evidenceFor": [
+          "a mitigation objective",
+          "an intervention run with no comparable reference"
+        ],
+        "evidenceAgainst": [
+          "a reference case exists",
+          "no comparison is intended"
+        ],
+        "validPaths": [
+          "retrieve an untreated run",
+          "create one",
+          "state the tradeoff"
+        ],
+        "stopOrFade": [
+          "a reference comparison is made"
+        ],
+        "transferQuestion": "Does a later design justify its tradeoffs against a reference?"
+      }
+    ]
+  },
+  "bindings": {
+    "schema": "guidance.bindings.v1",
+    "version": 1,
+    "rules": [
+      {
+        "id": "plan",
+        "version": 1,
+        "practice": "plan",
+        "boundary": "planning-entered",
+        "ct": "1.1",
+        "enabled": false,
+        "requires": [
+          "elected-to-plan",
+          "no-question-set",
+          "question-surface-exists"
+        ],
+        "waitWhen": [
+          "free-exploration",
+          "several-plausible-aims"
+        ],
+        "invalidatedBy": [
+          "question-set",
+          "trial-started"
+        ],
+        "moves": [
+          "wait",
+          "invite-a-question"
+        ],
+        "observe": {
+          "immediate": "question-set-or-refined",
+          "later": null
+        }
+      },
+      {
+        "id": "predict",
+        "version": 1,
+        "practice": "predict",
+        "boundary": "planning-before-trial",
+        "ct": "1.3",
+        "enabled": false,
+        "requires": [
+          "explicit-causal-focus",
+          "prediction-possible"
+        ],
+        "waitWhen": [
+          "trial-started",
+          "prediction-exists"
+        ],
+        "invalidatedBy": [
+          "trial-started",
+          "prediction-saved"
+        ],
+        "moves": [
+          "wait"
+        ],
+        "observe": {
+          "immediate": "prediction-saved-before-start",
+          "later": null
+        }
+      },
+      {
+        "id": "isolate",
+        "version": 1,
+        "practice": "isolate",
+        "boundary": "run-review",
+        "ct": "2.2",
+        "enabled": true,
+        "requires": [
+          "goal-confirmed-causal",
+          "focal-factor-changed",
+          "second-relevant-factor-changed",
+          "runs-comparable"
+        ],
+        "waitWhen": [
+          "goal-optimization",
+          "goal-uncertain",
+          "illustrative-contrast",
+          "uncertain-confound",
+          "self-correction-under-way"
+        ],
+        "invalidatedBy": [
+          "new-run",
+          "goal-revised",
+          "claim-revised"
+        ],
+        "moves": [
+          "wait",
+          "identify-extra-difference"
+        ],
+        "observe": {
+          "immediate": "factor-isolated-by-existing-or-new-comparison",
+          "later": "later-claim-controls-alternatives"
+        }
+      },
+      {
+        "id": "inspect",
+        "version": 1,
+        "practice": "inspect",
+        "boundary": "run-review",
+        "ct": "3.2",
+        "enabled": true,
+        "requires": [
+          "goal-confirmed-aligned",
+          "completed-interpretable-contrast",
+          "graph-available",
+          "graph-not-inspected-for-contrast"
+        ],
+        "waitWhen": [
+          "graph-telemetry-missing",
+          "graph-already-inspected",
+          "alternative-representation-in-use",
+          "goal-uncertain"
+        ],
+        "invalidatedBy": [
+          "new-run",
+          "student-opened-graph",
+          "goal-revised",
+          "editing"
+        ],
+        "moves": [
+          "wait",
+          "glance-graph-tab"
+        ],
+        "observe": {
+          "immediate": "student-opens-graph",
+          "later": "justified-claim-about-comparison"
+        }
+      },
+      {
+        "id": "cite",
+        "version": 1,
+        "practice": "cite",
+        "boundary": "committed-claim-review",
+        "ct": "3.2",
+        "enabled": true,
+        "requires": [
+          "claim-committed",
+          "relevant-saved-result-exists",
+          "no-current-citation"
+        ],
+        "waitWhen": [
+          "claim-draft",
+          "evidence-already-linked",
+          "relevance-uncertain",
+          "drawer-only"
+        ],
+        "invalidatedBy": [
+          "claim-revised",
+          "evidence-detached",
+          "editing",
+          "new-run"
+        ],
+        "moves": [
+          "wait",
+          "indicate-evidence-shelf",
+          "ask-which-run"
+        ],
+        "observe": {
+          "immediate": "relevant-link-added",
+          "later": "citation-is-accurate"
+        }
+      },
+      {
+        "id": "connect",
+        "version": 1,
+        "practice": "connect",
+        "boundary": "claim-review",
+        "ct": "3.2",
+        "enabled": false,
+        "requires": [
+          "claim-committed",
+          "observation-cited",
+          "warrant-reading-absent-and-reliable"
+        ],
+        "waitWhen": [
+          "composing",
+          "unsupported-inference",
+          "explanation-already-addresses"
+        ],
+        "invalidatedBy": [
+          "claim-revised",
+          "editing"
+        ],
+        "moves": [
+          "wait",
+          "ask-how-it-bears"
+        ],
+        "observe": {
+          "immediate": "justification-revised",
+          "later": "unprompted-warrant-on-new-claim"
+        }
+      },
+      {
+        "id": "synthesize",
+        "version": 1,
+        "practice": "synthesize",
+        "boundary": "storyboard-review",
+        "ct": "2.1",
+        "enabled": true,
+        "requires": [
+          "story-has-linked-claim",
+          "two-selected-frames-contrast",
+          "story-reviewed"
+        ],
+        "waitWhen": [
+          "drawer-only",
+          "block-removed",
+          "uncommitted-edit",
+          "need-uncertain"
+        ],
+        "invalidatedBy": [
+          "claim-revised",
+          "evidence-detached",
+          "editing",
+          "frame-removed"
+        ],
+        "moves": [
+          "wait",
+          "invite-frame-comparison"
+        ],
+        "observe": {
+          "immediate": "story-revised",
+          "later": "story-explains-the-difference"
+        }
+      },
+      {
+        "id": "reconsider",
+        "version": 1,
+        "practice": "reconsider",
+        "boundary": "reflection-or-sibling-turn",
+        "ct": "3.1",
+        "enabled": false,
+        "requires": [
+          "claim-stated",
+          "checked-counterexample-bears"
+        ],
+        "waitWhen": [
+          "intentional-contrast",
+          "evidence-unresolved",
+          "sibling-already-asking"
+        ],
+        "invalidatedBy": [
+          "claim-revised",
+          "new-run"
+        ],
+        "moves": [
+          "wait",
+          "surface-a-rival",
+          "debate-a-counterclaim"
+        ],
+        "observe": {
+          "immediate": "claim-explained-narrowed-or-defended",
+          "later": null
+        }
+      },
+      {
+        "id": "replicate",
+        "version": 1,
+        "practice": "replicate",
+        "boundary": "reflection",
+        "ct": "2.2",
+        "enabled": false,
+        "requires": [
+          "frequency-question",
+          "one-matched-trial"
+        ],
+        "waitWhen": [
+          "already-repeating",
+          "matched-trial-unexamined"
+        ],
+        "invalidatedBy": [
+          "new-run",
+          "claim-revised"
+        ],
+        "moves": [
+          "wait"
+        ],
+        "observe": {
+          "immediate": "matched-run-or-qualified-claim",
+          "later": null
+        }
+      },
+      {
+        "id": "baseline",
+        "version": 1,
+        "practice": "baseline",
+        "boundary": "design-review",
+        "ct": "2.2",
+        "enabled": false,
+        "requires": [
+          "mitigation-objective",
+          "intervention-without-baseline"
+        ],
+        "waitWhen": [
+          "baseline-exists",
+          "no-comparison-intended"
+        ],
+        "invalidatedBy": [
+          "new-run",
+          "goal-revised"
+        ],
+        "moves": [
+          "wait"
+        ],
+        "observe": {
+          "immediate": "reference-case-compared",
+          "later": null
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "id": "B-W-inspect-a2p3",
+        "version": 1,
+        "rule": "inspect",
+        "shape": "overlooking-available-evidence",
+        "sim": "wildfire-model",
+        "task": "a2p3",
+        "matrix": {
+          "revision": "wildfire-model@49c90f58",
+          "row": "unreviewed"
+        },
+        "capabilities": [
+          "graph",
+          "graphControl",
+          "runs"
+        ],
+        "sources": [
+          "engine facts: target variable, contrast, run outcome, graph opened"
+        ],
+        "units": "burned acres by zone over model hours",
+        "comparability": "two zones of one run, or two completed runs, differing in the target variable",
+        "missingData": "no graph telemetry: wait:missing-evidence. No confirmed goal: wait:goal-uncertain.",
+        "studentFiguresOut": "What the graph shows about the comparison they set up.",
+        "cases": [
+          {
+            "id": "wildfire-a2p3-base",
+            "kind": "positive",
+            "expect": "pick:glance-graph-tab"
+          },
+          {
+            "id": "wildfire-a2p3-inspected",
+            "kind": "negative",
+            "expect": "wait:already-inspected"
+          },
+          {
+            "id": "wildfire-a2p3-new-run",
+            "kind": "negative",
+            "expect": "cancel:new-run"
+          },
+          {
+            "id": "wildfire-a2p3-alternative",
+            "kind": "silence",
+            "expect": "wait:alternative-representation"
+          },
+          {
+            "id": "wildfire-a2p3-goal-uncertain",
+            "kind": "unknown",
+            "expect": "wait:goal-uncertain"
+          }
+        ]
+      },
+      {
+        "id": "B-W-isolate-a2p3",
+        "version": 1,
+        "rule": "isolate",
+        "shape": "competing-explanations",
+        "sim": "wildfire-model",
+        "task": "a2p3",
+        "matrix": {
+          "revision": "wildfire-model@49c90f58",
+          "row": "unreviewed"
+        },
+        "capabilities": [
+          "runs"
+        ],
+        "sources": [
+          "engine facts: setups of compared runs, stated goal"
+        ],
+        "units": "settings by zone",
+        "comparability": "two completed runs whose setups differ in the focal factor and one other relevant factor",
+        "missingData": "an unknown setting on either run: wait:missing-evidence.",
+        "studentFiguresOut": "Which factor the difference in outcome can be put down to.",
+        "cases": [
+          {
+            "id": "wind-slope-isolation",
+            "kind": "positive",
+            "expect": "pick:identify-extra-difference"
+          },
+          {
+            "id": "wind-slope-optimization",
+            "kind": "silence",
+            "expect": "wait:goal-optimization"
+          },
+          {
+            "id": "wind-slope-goal-uncertain",
+            "kind": "unknown",
+            "expect": "wait:goal-uncertain"
+          },
+          {
+            "id": "wind-slope-new-test",
+            "kind": "negative",
+            "expect": "cancel:new-run"
+          }
+        ]
+      },
+      {
+        "id": "B-F-cite-claim",
+        "version": 1,
+        "rule": "cite",
+        "shape": "overlooking-available-evidence",
+        "sim": "flooding-model",
+        "task": "open",
+        "matrix": {
+          "revision": "unreviewed",
+          "row": "unreviewed"
+        },
+        "capabilities": [
+          "runs",
+          "claims",
+          "savedRuns"
+        ],
+        "sources": [
+          "record: thinking, claim-attached, claim-detached, saved, attachment"
+        ],
+        "units": "run cards and claim versions",
+        "comparability": "a saved run whose page and view the claim's statement can be revealed on",
+        "missingData": "no committed claim: wait:no-claim. Saved items only in the drawer: wait:drawer-only.",
+        "studentFiguresOut": "Which of their runs bears on their claim.",
+        "cases": [
+          {
+            "id": "flood-storyboard-cite",
+            "kind": "positive",
+            "expect": "pick:indicate-evidence-shelf"
+          },
+          {
+            "id": "flood-storyboard-drawer-only",
+            "kind": "silence",
+            "expect": "wait:drawer-only"
+          },
+          {
+            "id": "flood-storyboard-no-claim",
+            "kind": "unknown",
+            "expect": "wait:no-claim"
+          },
+          {
+            "id": "flood-storyboard-claim-revised",
+            "kind": "negative",
+            "expect": "cancel:claim-revised"
+          }
+        ]
+      },
+      {
+        "id": "B-F-synthesize-storyboard",
+        "version": 1,
+        "rule": "synthesize",
+        "shape": "reconciling-representations",
+        "sim": "flooding-model",
+        "task": "open",
+        "matrix": {
+          "revision": "unreviewed",
+          "row": "unreviewed"
+        },
+        "capabilities": [
+          "storyboard",
+          "claims",
+          "savedRuns"
+        ],
+        "sources": [
+          "record: storyboard ops folded to the current document; claim links"
+        ],
+        "units": "storyboard frames and their run references",
+        "comparability": "two frames on the story (not the drawer) whose runs differ in outcome, with a claim linked to at least one",
+        "missingData": "frames only in the drawer: wait:drawer-only. An uncommitted edit: cancel:editing.",
+        "studentFiguresOut": "What the difference between the frames shows about their claim.",
+        "cases": [
+          {
+            "id": "flood-storyboard-synthesize",
+            "kind": "positive",
+            "expect": "pick:invite-frame-comparison"
+          },
+          {
+            "id": "flood-storyboard-drawer-only",
+            "kind": "silence",
+            "expect": "wait:drawer-only"
+          },
+          {
+            "id": "flood-storyboard-evidence-detached",
+            "kind": "negative",
+            "expect": "cancel:evidence-detached"
+          },
+          {
+            "id": "flood-storyboard-editing",
+            "kind": "negative",
+            "expect": "cancel:editing"
+          },
+          {
+            "id": "flood-storyboard-missing-frames",
+            "kind": "unknown",
+            "expect": "wait:missing-evidence"
+          }
+        ]
+      }
+    ]
+  },
+  "moves": {
+    "schema": "guidance.moves.v1",
+    "version": 1,
+    "moves": [
+      {
+        "id": "wait",
+        "version": 1,
+        "family": "silence",
+        "assistance": 0,
+        "purpose": "Leave the learner to it. Recorded as a decision, never as a failure.",
+        "realizations": [
+          {
+            "id": "wait",
+            "presenter": "none",
+            "channel": "none",
+            "native": null,
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "wildfire-model",
+              "flooding-model"
+            ],
+            "apV1": "no_reply",
+            "status": "reviewed"
+          }
+        ]
+      },
+      {
+        "id": "glance-graph-tab",
+        "version": 1,
+        "family": "gesture",
+        "assistance": 1,
+        "purpose": "Draw the eye to the graph tab once. Does not open the graph.",
+        "realizations": [
+          {
+            "id": "glance-graph-tab",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "ladder:graph-tab",
+            "nativeCeiling": 1,
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "wildfire-model"
+            ],
+            "apV1": "highlight",
+            "status": "reviewed"
+          }
+        ]
+      },
+      {
+        "id": "identify-extra-difference",
+        "version": 1,
+        "family": "question",
+        "assistance": 3,
+        "purpose": "Ask what else changed between two runs. Does not name the factor.",
+        "realizations": [
+          {
+            "id": "glance-setup-button",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "ladder:setup-button",
+            "nativeCeiling": 1,
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "wildfire-model"
+            ],
+            "apV1": "highlight",
+            "status": "reviewed"
+          },
+          {
+            "id": "ask-what-else-changed",
+            "presenter": "activity",
+            "channel": "words",
+            "native": "policy:row-3",
+            "wording": null,
+            "nto": "PROMPTING_NEXT_STEP",
+            "sims": [
+              "wildfire-model"
+            ],
+            "apV1": null,
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "id": "indicate-evidence-shelf",
+        "version": 1,
+        "family": "gesture",
+        "assistance": 1,
+        "purpose": "Draw the eye to the saved runs once. Does not attach anything.",
+        "realizations": [
+          {
+            "id": "glance-evidence-shelf",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "attend:hazbot",
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "flooding-model"
+            ],
+            "apV1": "highlight",
+            "status": "reviewed"
+          }
+        ]
+      },
+      {
+        "id": "ask-which-run",
+        "version": 1,
+        "family": "question",
+        "assistance": 3,
+        "purpose": "Ask which saved result bears on the claim.",
+        "realizations": [
+          {
+            "id": "ask-which-run-card",
+            "presenter": "activity",
+            "channel": "words",
+            "native": "pose:flood-card",
+            "wording": null,
+            "nto": "PROMPTING_NEXT_STEP",
+            "sims": [
+              "flooding-model"
+            ],
+            "apV1": null,
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "id": "invite-frame-comparison",
+        "version": 1,
+        "family": "storyboard",
+        "assistance": 2,
+        "purpose": "Draw the eye to two contrasting frames of the learner's story. Writes nothing into it.",
+        "realizations": [
+          {
+            "id": "glance-story-frames",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "attend:hazbot",
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "flooding-model"
+            ],
+            "apV1": "highlight",
+            "status": "reviewed"
+          },
+          {
+            "id": "ask-what-differs-across-frames",
+            "presenter": "activity",
+            "channel": "words",
+            "native": null,
+            "wording": null,
+            "nto": "PROMPTING_SELF_EXPLANATION",
+            "sims": [
+              "flooding-model"
+            ],
+            "apV1": null,
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "id": "ask-how-it-bears",
+        "version": 1,
+        "family": "question",
+        "assistance": 3,
+        "purpose": "Ask how a cited result bears on the claim.",
+        "realizations": [
+          {
+            "id": "ask-how-it-bears-card",
+            "presenter": "activity",
+            "channel": "words",
+            "native": null,
+            "wording": null,
+            "nto": "PROMPTING_SELF_EXPLANATION",
+            "sims": [
+              "flooding-model",
+              "wildfire-model"
+            ],
+            "apV1": null,
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "id": "surface-a-rival",
+        "version": 1,
+        "family": "family-role",
+        "assistance": 3,
+        "purpose": "A sibling holds a rival idea for the learner to weigh.",
+        "realizations": [
+          {
+            "id": "sibling-sign",
+            "presenter": "sibling",
+            "channel": "sign",
+            "native": "pose:sibling-sign",
+            "wording": "approved-statement",
+            "nto": null,
+            "sims": [
+              "wildfire-model",
+              "flooding-model"
+            ],
+            "apV1": null,
+            "status": "inventoried"
+          }
+        ]
+      },
+      {
+        "id": "debate-a-counterclaim",
+        "version": 1,
+        "family": "debate",
+        "assistance": 4,
+        "purpose": "A sibling defends a counterclaim at the Change my mind table.",
+        "realizations": [
+          {
+            "id": "change-my-mind",
+            "presenter": "sibling",
+            "channel": "words",
+            "native": "script:change-my-mind-demo",
+            "wording": "approved-rows",
+            "nto": "PROMPTING_SELF_EXPLANATION",
+            "sims": [
+              "wildfire-model",
+              "flooding-model"
+            ],
+            "apV1": null,
+            "status": "inventoried"
+          }
+        ]
+      },
+      {
+        "id": "orient-to-a-control",
+        "version": 1,
+        "family": "tour",
+        "assistance": 2,
+        "purpose": "Show where a control is. Direct operational help, appropriate at once on request.",
+        "realizations": [
+          {
+            "id": "page-tour",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "tour:a2p3",
+            "wording": "approved-rows",
+            "nto": null,
+            "sims": [
+              "wildfire-model",
+              "flooding-model"
+            ],
+            "apV1": "tour",
+            "status": "inventoried"
+          },
+          {
+            "id": "focus-control",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "attend:hazbot",
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "wildfire-model",
+              "flooding-model"
+            ],
+            "apV1": "focus",
+            "status": "inventoried"
+          }
+        ]
+      },
+      {
+        "id": "offer-a-resource",
+        "version": 1,
+        "family": "media",
+        "assistance": 1,
+        "purpose": "A resource card is available on the shelf. The stable shelf is separate from drawing attention to it.",
+        "realizations": [
+          {
+            "id": "resource-card-arrival",
+            "presenter": "activity",
+            "channel": "card",
+            "native": null,
+            "wording": "approved-rows",
+            "nto": null,
+            "sims": [
+              "flooding-model"
+            ],
+            "apV1": null,
+            "status": "inventoried"
+          }
+        ]
+      },
+      {
+        "id": "invite-a-question",
+        "version": 1,
+        "family": "question",
+        "assistance": 2,
+        "purpose": "Invite the learner to set a question of their own.",
+        "realizations": [
+          {
+            "id": "point-at-question",
+            "presenter": "hazbot",
+            "channel": "wordless",
+            "native": "attend:hazbot",
+            "wording": null,
+            "nto": null,
+            "sims": [
+              "flooding-model"
+            ],
+            "apV1": "highlight",
+            "status": "inventoried"
+          }
+        ]
+      },
+      {
+        "id": "tutor-conversation",
+        "version": 1,
+        "family": "conversation",
+        "assistance": 5,
+        "purpose": "An identified tutor sustains an optional dialogue. Partner route only; generated words are shown as the tutor's, never as approved Hazbot wording.",
+        "realizations": [
+          {
+            "id": "partner-message",
+            "presenter": "tutor",
+            "channel": "words",
+            "native": null,
+            "wording": "generated",
+            "nto": null,
+            "sims": [
+              "wildfire-model",
+              "flooding-model"
+            ],
+            "apV1": "message",
+            "status": "proposed"
+          }
+        ]
+      }
+    ]
+  },
+  "producers": {
+    "schema": "guidance.producers.v1",
+    "version": 1,
+    "producers": [
+      {
+        "id": "engine-ladder",
+        "file": "apps/activity/src/engine/ladder/index.ts",
+        "symbol": "createLadder",
+        "trigger": "engine evaluation after a record entry, within the budget",
+        "sees": "support rungs from a wordless look, point or pulse up to words",
+        "switches": "engine=causal",
+        "delivery": "dispatcher",
+        "cancel": "Ladder.cancel"
+      },
+      {
+        "id": "engine-core",
+        "file": "apps/activity/src/engine/index.ts",
+        "symbol": "createEngine",
+        "trigger": "record entries; elicit timeout",
+        "sees": "elicit question, statement posings, ladder episodes",
+        "switches": "engine=causal",
+        "delivery": "dispatcher",
+        "cancel": "Engine.dispose"
+      },
+      {
+        "id": "engine-elicit-card",
+        "file": "apps/activity/src/features/engine.ts",
+        "symbol": "createCard",
+        "trigger": "engine intent elicit",
+        "sees": "question card in the thinking box",
+        "switches": "engine=causal",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "policy-rows",
+        "file": "apps/activity/src/engine/policy/causal.ts",
+        "symbol": "ROWS",
+        "trigger": "record signals and lapses",
+        "sees": "the intents the ladder carries",
+        "switches": "engine=causal without model=",
+        "delivery": "dispatcher",
+        "cancel": "Engine.dispose"
+      },
+      {
+        "id": "recorded-proposals",
+        "file": "apps/activity/src/engine/external/recorded.ts",
+        "symbol": "createRecordedProposer",
+        "trigger": "trigger entries of a recorded file",
+        "sees": "the file's proposals (sign, point, pose)",
+        "switches": "model=recorded:<name>",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "external-propose",
+        "file": "apps/activity/src/engine/external/propose.ts",
+        "symbol": "createExternal",
+        "trigger": "a proposal from a recorded source or the situations",
+        "sees": "validated actions",
+        "switches": "model= or situations=1",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "flood-external",
+        "file": "apps/activity/src/engine/external/flood.ts",
+        "symbol": "createFloodExternal",
+        "trigger": "a candidate from the flood scheduler or a recorded file",
+        "sees": "card posing, sign moves, rings",
+        "switches": "situations=1 or model= on flood",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "flood-scheduler",
+        "file": "apps/activity/src/engine/external/flood-scheduler.ts",
+        "symbol": "createFloodScheduler",
+        "trigger": "flood trigger entries; quiet 20 s; per-run and per-visit caps",
+        "sees": "decides cards, revisits, resources, counterclaims, the question point",
+        "switches": "situations=1",
+        "delivery": "dispatcher",
+        "cancel": "owner source dispose"
+      },
+      {
+        "id": "flood-situations-source",
+        "file": "apps/activity/src/engine/external/flood-situations-source.ts",
+        "symbol": "createFloodSituationsSource",
+        "trigger": "record entries and scheduled timers",
+        "sees": "delivers the scheduler's decisions",
+        "switches": "situations=1",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "rows-situations",
+        "file": "apps/activity/src/engine/external/rows-situations.ts",
+        "symbol": "createRowsSituationsSource",
+        "trigger": "record entries, timers",
+        "sees": "cards and signs, intro, arc",
+        "switches": "situations=1 (evolution-readiness, lab)",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "wildfire-situations",
+        "file": "apps/activity/src/engine/external/wildfire-situations.ts",
+        "symbol": "createWildfireSituationsSource",
+        "trigger": "seen-enough moments",
+        "sees": "statement posings through the engine",
+        "switches": "situations=1 + engine=causal + claims=1",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "engine-intro",
+        "file": "apps/activity/src/engine/external/engine-intro.ts",
+        "symbol": "createEngineIntroSource",
+        "trigger": "wildfire record, after a settle",
+        "sees": "intro points and intro triad",
+        "switches": "intro=1 + engine=causal",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "engine-arc",
+        "file": "apps/activity/src/engine/external/engine-arc.ts",
+        "symbol": "createEngineArcSource",
+        "trigger": "arc stages",
+        "sees": "wordless point at the words box",
+        "switches": "intro=1 + engine=causal",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "engine-counterclaims",
+        "file": "apps/activity/src/engine/external/engine-counterclaims.ts",
+        "symbol": "createEngineCounterclaimSource",
+        "trigger": "a counterclaim due after the quiet interval",
+        "sees": "Change my mind or Prove me wrong on the engine page",
+        "switches": "engine=causal + cmm=1 or prove=1",
+        "delivery": "direct-dom",
+        "cancel": "dispose"
+      },
+      {
+        "id": "situations-mount",
+        "file": "apps/activity/src/features/engine.ts",
+        "symbol": "mountSituations",
+        "trigger": "page load",
+        "sees": "chooses which situations or recorded source runs",
+        "switches": "situations=1 or claims=1 + model=",
+        "delivery": "dispatcher",
+        "cancel": "FloodChooser.dispose"
+      },
+      {
+        "id": "intro-presenter",
+        "file": "apps/activity/src/features/intro-sequence.ts",
+        "symbol": "createIntroPresenter",
+        "trigger": "an intro row delivered",
+        "sees": "Hazbot looks, points, pulses at Start or Save this run; intro triad",
+        "switches": "intro=1",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "first-flow",
+        "file": "apps/activity/src/features/first-flow.ts",
+        "symbol": "createFirstFlow",
+        "trigger": "claim chosen, qualifying run, first post, storyboard unopened (1 s tick)",
+        "sees": "rings on the attach steps; pill pulse; celebration emotes; storyboard button blinks",
+        "switches": "intro=1",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "arc-presenter",
+        "file": "apps/activity/src/features/arc.ts",
+        "symbol": "createArcPresenter",
+        "trigger": "the author row delivered",
+        "sees": "wordless look and point at the words box",
+        "switches": "intro=1",
+        "delivery": "dispatcher",
+        "cancel": "none found"
+      },
+      {
+        "id": "question-point",
+        "file": "apps/activity/src/features/question-point.ts",
+        "symbol": "createQuestionPoint",
+        "trigger": "a run starts on the open page with no question",
+        "sees": "look and point at the central question",
+        "switches": "question=1 + open-statements=1 + open=1 + situations=1",
+        "delivery": "dispatcher",
+        "cancel": "none found"
+      },
+      {
+        "id": "next-point",
+        "file": "apps/activity/src/features/next-point.ts",
+        "symbol": "createNextPresenter",
+        "trigger": "the page gauge met (5 s check, 12 s quiet), once a visit",
+        "sees": "Hazbot points at Next page; the button glows",
+        "switches": "next=1",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "page-tour",
+        "file": "apps/activity/src/features/tour.ts",
+        "symbol": "createTour",
+        "trigger": "page entry with a tour script, once the page is ready",
+        "sees": "wordless tour: rings and pulses, Hazbot moves and points",
+        "switches": "tour=1",
+        "delivery": "dispatcher",
+        "cancel": "Tour.dispose"
+      },
+      {
+        "id": "tour-captions",
+        "file": "apps/activity/src/features/tour-captions.ts",
+        "symbol": "createCaptionBox",
+        "trigger": "each tour stop with an approved caption",
+        "sees": "a caption box beside the ringed control",
+        "switches": "tour=1",
+        "delivery": "direct-dom",
+        "cancel": "CaptionBox clear"
+      },
+      {
+        "id": "tour-glosses",
+        "file": "apps/activity/src/features/tour-glosses.ts",
+        "symbol": "createTourGlossBox",
+        "trigger": "a tour ring on a control with gloss lines",
+        "sees": "a gloss box at the ring",
+        "switches": "tour=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "affordance-tour",
+        "file": "apps/activity/src/features/affordance-tour.ts",
+        "symbol": "mountAffordanceTour",
+        "trigger": "page load, once ready",
+        "sees": "a wordless tour of one affordance",
+        "switches": "affordance=<id>",
+        "delivery": "dispatcher",
+        "cancel": "Tour.dispose"
+      },
+      {
+        "id": "model-tab-tour",
+        "file": "apps/activity/src/features/companion.ts",
+        "symbol": "prepareCompanion",
+        "trigger": "page load",
+        "sees": "a wordless tour of the companion's tabs",
+        "switches": "tour=model-tab + companion=",
+        "delivery": "dispatcher",
+        "cancel": "Tour.dispose"
+      },
+      {
+        "id": "authored-script",
+        "file": "apps/activity/src/features/script.ts",
+        "symbol": "mountScript",
+        "trigger": "page load; the script waits on events",
+        "sees": "whatever the script dispatches",
+        "switches": "script=<name>",
+        "delivery": "dispatcher",
+        "cancel": "ScriptRun.cancel"
+      },
+      {
+        "id": "opening",
+        "file": "apps/activity/src/features/opening.ts",
+        "symbol": "mountOpening",
+        "trigger": "first page of the first activity, once per record",
+        "sees": "a modal clip with captions, then two questions",
+        "switches": "default with the profile on; opening=",
+        "delivery": "direct-dom",
+        "cancel": "Opening.dismiss"
+      },
+      {
+        "id": "context-slides",
+        "file": "apps/activity/src/features/context.ts",
+        "symbol": "contextChoice",
+        "trigger": "an activity's first page or a page with something new",
+        "sees": "a slide deck or a one-slide card",
+        "switches": "context=1",
+        "delivery": "direct-dom",
+        "cancel": "takeDown"
+      },
+      {
+        "id": "first-use-glosses",
+        "file": "apps/activity/src/features/glosses.ts",
+        "symbol": "mountGlosses",
+        "trigger": "the student's first use of a control; a seen moment",
+        "sees": "a gloss caption beside the control",
+        "switches": "glosses=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "vocabulary-terms",
+        "file": "apps/activity/src/features/vocabulary.ts",
+        "symbol": "mountVocabulary",
+        "trigger": "page render of text surfaces",
+        "sees": "a dotted underline on a term's first occurrence",
+        "switches": "glosses=1 (evolution-readiness)",
+        "delivery": "direct-dom",
+        "cancel": "dispose"
+      },
+      {
+        "id": "display-marks",
+        "file": "apps/activity/src/features/marks.ts",
+        "symbol": "mountMarks",
+        "trigger": "a 250 ms poll: graph peak, map first shown, layer on",
+        "sees": "a wordless ring at the graph peak or the Maps tab",
+        "switches": "glosses=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "statement-card-wildfire",
+        "file": "apps/activity/src/features/statement.ts",
+        "symbol": "mountStatement",
+        "trigger": "an engine or policy statement posing",
+        "sees": "a statement card beside the thinking box",
+        "switches": "engine=causal",
+        "delivery": "direct-dom",
+        "cancel": "card close"
+      },
+      {
+        "id": "statement-signs",
+        "file": "apps/activity/src/features/statement-family.ts",
+        "symbol": "createFamilyPoser",
+        "trigger": "a statement posing with a family on the page",
+        "sees": "a sibling holds a sign with the words",
+        "switches": "family= + statements",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "triads",
+        "file": "apps/activity/src/features/statement-family.ts",
+        "symbol": "createTriadPoser",
+        "trigger": "the engine's triad decision or the flood scheduler's triad row",
+        "sees": "the family deliberates, then three signs",
+        "switches": "triads=1 + family=",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "intro-triad",
+        "file": "apps/activity/src/features/statement-family.ts",
+        "symbol": "createIntroTriadPoser",
+        "trigger": "the intro presenter's triad row",
+        "sees": "the siblings' intro triad",
+        "switches": "intro=1 + triads=1 + family=",
+        "delivery": "dispatcher",
+        "cancel": "dispose"
+      },
+      {
+        "id": "flood-statement-card",
+        "file": "apps/activity/src/features/flood-statement.ts",
+        "symbol": "mountFloodStatement",
+        "trigger": "the scheduler's card or revisit row",
+        "sees": "a flood claim card, or signs by a sibling",
+        "switches": "statements=1 + situations=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "family-deliberate",
+        "file": "apps/activity/src/features/family.ts",
+        "symbol": "mountFamily",
+        "trigger": "a sign or triad action realised",
+        "sees": "siblings enter, huddle, squabble silently, emerge with signs",
+        "switches": "family=",
+        "delivery": "dispatcher",
+        "cancel": "cancelDeliberation"
+      },
+      {
+        "id": "change-my-mind",
+        "file": "apps/activity/src/features/change-my-mind.ts",
+        "symbol": "mountChangeMyMind",
+        "trigger": "the scheduler's counterclaim row or the engine's counterclaim",
+        "sees": "a sibling at a table with a counterclaim, and a chat panel",
+        "switches": "cmm=1",
+        "delivery": "dispatcher",
+        "cancel": "none found"
+      },
+      {
+        "id": "prove-me-wrong",
+        "file": "apps/activity/src/features/prove.ts",
+        "symbol": "mountProve",
+        "trigger": "the scheduler's counterclaim row",
+        "sees": "a Prove me wrong card that pulses for 7 s",
+        "switches": "prove=1 without cmm=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "resources-tray",
+        "file": "apps/activity/src/features/resources.ts",
+        "symbol": "mountResources",
+        "trigger": "a resource offer due (one per visit)",
+        "sees": "the tray marks an arrival; Hazbot walks beside it and points",
+        "switches": "resources=1",
+        "delivery": "dispatcher",
+        "cancel": "none found"
+      },
+      {
+        "id": "evidence-signal",
+        "file": "apps/activity/src/features/evidence-signal.ts",
+        "symbol": "mountEvidenceSignal",
+        "trigger": "the record gains evidence",
+        "sees": "a small card flies to the corner and glows",
+        "switches": "default with the profile on; signal=",
+        "delivery": "direct-dom",
+        "cancel": "EvidenceSignal.dispose"
+      },
+      {
+        "id": "claim-dock-sparkle",
+        "file": "apps/activity/src/features/claim-dock.ts",
+        "symbol": "mountClaimDock",
+        "trigger": "a claim card posed into the dock",
+        "sees": "sparkles, then pulses until taken or dismissed",
+        "switches": "notebook=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "saved-runs-offer",
+        "file": "apps/activity/src/features/saved-runs.ts",
+        "symbol": "mountSavedRuns",
+        "trigger": "a run ends or pauses",
+        "sees": "the Save this run control appears",
+        "switches": "engine=causal or statements=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "page-change-status",
+        "file": "apps/activity/src/features/page-change.ts",
+        "symbol": "mountPageChange",
+        "trigger": "a record update",
+        "sees": "the Next page control's state and status line",
+        "switches": "nextpage=1 or engine=causal",
+        "delivery": "direct-dom",
+        "cancel": "PageChange.dispose"
+      },
+      {
+        "id": "seed-pots",
+        "file": "apps/activity/src/features/seed-pots.ts",
+        "symbol": "mountSeedPots",
+        "trigger": "the first seed-button press of a visit",
+        "sees": "flower boxes ring in turn",
+        "switches": "layout seedPots (evolution-readiness); pots=0 off",
+        "delivery": "direct-dom",
+        "cancel": "dispose"
+      },
+      {
+        "id": "storyboard-pulse",
+        "file": "apps/activity/src/storyboard/shell.ts",
+        "symbol": "mountStoryboard",
+        "trigger": "an item added to the drawer while it is closed",
+        "sees": "the storyboard toggle pulses 1.2 s",
+        "switches": "storyboard=1",
+        "delivery": "direct-dom",
+        "cancel": "none found"
+      },
+      {
+        "id": "action-pulse",
+        "file": "apps/activity/src/features/actions.ts",
+        "symbol": "mountActions",
+        "trigger": "any dispatched pulse",
+        "sees": "the pulse ring",
+        "switches": "any",
+        "delivery": "dispatcher",
+        "cancel": "clearPulse"
+      }
+    ]
+  },
+  "probes": {
+    "schema": "guidance.probes.v1",
+    "version": 1,
+    "libraryTotal": 147,
+    "deliverable": [],
+    "drafts": [
+      {
+        "id": "q-w-a2p3-difference",
+        "library": "W-A2P3-Q07",
+        "sim": "wildfire-model",
+        "page": "a2p3",
+        "boundary": "run-end",
+        "needs": [
+          "focal-contrast",
+          "graph-inspected"
+        ],
+        "text": "What difference between zones can you point to in your evidence?",
+        "picture": null,
+        "review": "draft"
+      },
+      {
+        "id": "q-w-a2p3-moisture",
+        "library": "W-A2P3-Q09",
+        "sim": "wildfire-model",
+        "page": "a2p3",
+        "boundary": "run-end",
+        "needs": [
+          "focal-contrast",
+          "graph-inspected",
+          "asked:q-w-a2p3-difference"
+        ],
+        "text": "How could the moisture in the plants account for the difference you saw?",
+        "picture": "wildfire-drought-and-normal",
+        "review": "draft"
+      },
+      {
+        "id": "q-f-a2p1-together",
+        "library": "F-A2P1-Q04",
+        "sim": "flooding-model",
+        "page": "a2p1",
+        "boundary": "claim-commit",
+        "needs": [
+          "claim-committed",
+          "runs-2"
+        ],
+        "text": "What do your trials suggest about how rainfall and duration work together?",
+        "picture": null,
+        "review": "draft"
+      },
+      {
+        "id": "q-f-a2p1-combinations",
+        "library": "F-A2P1-Q03",
+        "sim": "flooding-model",
+        "page": "a2p1",
+        "boundary": "story-review",
+        "needs": [
+          "story-frame",
+          "runs-2"
+        ],
+        "text": "Which other combinations flooded the town? Which did not?",
+        "picture": "flood-turkey-river-town",
+        "review": "draft"
+      }
+    ]
+  }
+};
+var DRAFT_QUESTIONS = GUIDANCE_CATALOG.probes.drafts;
+var questionById = /* @__PURE__ */ __name((id) => DRAFT_QUESTIONS.find((q) => q.id === id) ?? null, "questionById");
+var ASK_OWL_PREFIX = "ask-owl-";
+var FL_API_VERSION = "2026-12-01";
+var ANSWER_MAX_CHARS = 1e3;
+var UPSTREAM_TIMEOUT_MS = 12e4;
+var isRecord2 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var SUBJECT = { "wildfire-model": "Wildfire science investigation", "flooding-model": "Flood science investigation" };
+function readEventStream(body) {
+  const parts = { display: [], conversation: [] };
+  let safety = null;
+  let done = false;
+  let error = null;
+  let requestId = null;
+  let charge = null;
+  for (const line of body.split(/\r?\n/)) {
+    if (!line.startsWith("data:")) continue;
+    let e;
+    try {
+      e = JSON.parse(line.slice(5).trim());
+    } catch {
+      continue;
+    }
+    if (!isRecord2(e)) continue;
+    if (e.type === "metadata" && typeof e.request_id === "string") requestId = e.request_id;
+    else if (e.type === "content" && typeof e.text === "string" && (e.part === "display" || e.part === "conversation")) parts[e.part].push(e.text);
+    else if ((e.type === "safety_status" || e.type === "safety_update") && typeof e.level === "string") safety = e.level;
+    else if (e.type === "error") error = typeof e.code === "string" ? e.code : "error";
+    else if (e.type === "done") {
+      done = true;
+      const c = isRecord2(e.commercial) && isRecord2(e.commercial.charge) ? e.commercial.charge.amount_micro_usd : null;
+      if (typeof c === "number") charge = c;
+    }
+  }
+  const text = (parts.display.length > 0 ? parts.display : parts.conversation).join("");
+  return { text, safety, done, error, requestId, chargeMicroUsd: charge };
+}
+__name(readEventStream, "readEventStream");
+function createTurns(o = {}) {
+  const upstream = o.fetch ?? ((url, init) => fetch(url, init));
+  const newKey = o.newKey ?? (() => crypto.randomUUID());
+  return /* @__PURE__ */ __name(async function turns(name, req, env, tools) {
+    if (name !== "turns") return null;
+    if (req.method !== "POST") throw new HttpError(405, "turns takes POST");
+    requireReviewer(req, env);
+    const body = await readJson(req, GUIDANCE_CAPS.smallBody * 2);
+    if (!isRecord2(body) || !isAlias(body.learner) || typeof body.question !== "string" || typeof body.answer !== "string") throw new HttpError(400, "the body is not { learner, question, answer }");
+    const extra = Object.keys(body).filter((k) => !["learner", "question", "answer"].includes(k));
+    if (extra.length > 0) throw new HttpError(400, "the body carries a field this endpoint does not take", { error: "unknown-field" });
+    const question = questionById(body.question.startsWith(ASK_OWL_PREFIX) ? body.question.slice(ASK_OWL_PREFIX.length) : body.question);
+    if (question === null) throw new HttpError(400, "unknown question", { error: "unknown-question" });
+    const answer = body.answer.trim();
+    if (answer === "" || answer.length > ANSWER_MAX_CHARS) throw new HttpError(400, `the answer is empty or over ${ANSWER_MAX_CHARS} characters`);
+    const why = liveLearnProblem(env);
+    if (why !== null) throw new HttpError(503, "live turns are disabled on this server", { error: "live-disabled", why });
+    const limit = budgetLimit(env);
+    const used = await spent(env.DB);
+    if (used + TURN_PRICE_MICRO_USD > limit) throw new HttpError(429, "the spending limit is reached", { error: "budget", limitMicroUsd: limit, spentMicroUsd: used });
+    const operation = newKey();
+    await env.DB.prepare("INSERT INTO guidance_ledger (learner, operation, micro_usd, at, status) VALUES (?, ?, ?, ?, 'reserved')").bind(body.learner, operation, TURN_PRICE_MICRO_USD, tools.now()).run();
+    const settle = /* @__PURE__ */ __name((status) => env.DB.prepare("UPDATE guidance_ledger SET status = ? WHERE operation = ?").bind(status, operation).run(), "settle");
+    const headers = /* @__PURE__ */ __name((key) => ({
+      Authorization: `Bearer ${env.FL_API_KEY}`,
+      "FL-API-Version": FL_API_VERSION,
+      "X-User-Id": body.learner,
+      "Content-Type": "application/json",
+      "Idempotency-Key": key,
+      "User-Agent": "hazbot-experimental/1"
+    }), "headers");
+    const call = /* @__PURE__ */ __name(async (path, key, payload) => {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), UPSTREAM_TIMEOUT_MS);
+      try {
+        const res = await upstream(`${FL_ORIGIN}${path}`, { method: "POST", headers: headers(key), body: JSON.stringify(payload), redirect: "manual", signal: ac.signal });
+        if (res.status >= 300 && res.status < 400) throw new HttpError(502, "the provider answered with a redirect, which is refused", { error: "upstream", stage: path === "/v1/chat" ? "turn" : "session", upstreamStatus: res.status });
+        return res;
+      } finally {
+        clearTimeout(t);
+      }
+    }, "call");
+    const refusal = /* @__PURE__ */ __name(async (res, stage) => {
+      let code = null;
+      let requestId = null;
+      try {
+        const j = await res.json();
+        if (isRecord2(j)) {
+          code = typeof j.code === "string" ? j.code : null;
+          requestId = typeof j.request_id === "string" ? j.request_id : null;
+        }
+      } catch {
+      }
+      throw new HttpError(502, "the provider refused", { error: "upstream", stage, upstreamStatus: res.status, upstreamCode: code, requestId });
+    }, "refusal");
+    try {
+      const prepared = await call("/v1/quest/sessions", `${operation}-s`, { setup: { task: { kind: "practice", subject: SUBJECT[question.sim] ?? "Science investigation", assignment: question.text } } });
+      if (prepared.status !== 200 && prepared.status !== 201) await refusal(prepared, "session");
+      const session = await prepared.json();
+      const sessionId = isRecord2(session) && typeof session.session_id === "string" ? session.session_id : null;
+      if (sessionId === null) throw new HttpError(502, "the provider's session had no id", { error: "upstream", stage: "session", upstreamStatus: prepared.status });
+      const turn = await call("/v1/chat", `${operation}-t`, { session_id: sessionId, prompt: answer, posture: "feedback", quest: { operation: "turn", requested_support: "auto", team_dialog: false } });
+      if (turn.status !== 200) await refusal(turn, "turn");
+      const reply = readEventStream(await turn.text());
+      if (reply.error !== null || !reply.done || reply.text.trim() === "") {
+        await settle("failed");
+        throw new HttpError(502, "the provider's reply did not complete", { error: "upstream", stage: "stream", upstreamCode: reply.error, requestId: reply.requestId });
+      }
+      await settle("settled");
+      return send(200, { ok: true, question: question.id, text: reply.text, safety: reply.safety, requestId: reply.requestId, chargeMicroUsd: reply.chargeMicroUsd, spentMicroUsd: used + TURN_PRICE_MICRO_USD, limitMicroUsd: limit });
+    } catch (e) {
+      if (e instanceof HttpError) {
+        if (e.body.stage !== "stream") await settle("failed");
+        throw e;
+      }
+      await settle("failed");
+      throw new HttpError(502, "the provider could not be reached", { error: "upstream", stage: "network" });
+    }
+  }, "turns");
+}
+__name(createTurns, "createTurns");
+var DEMO_USERS_API = "hazbot-demo-users";
+var DEMO_USERS_API_VERSION = 1;
+var API_BASE = "/api/users";
+var USER_ID_SHAPE = /^[a-z]{2,12}-[a-z]{2,12}-[a-z]{2,12}-[0-9]{2}$/;
+var isUserId = /* @__PURE__ */ __name((s) => typeof s === "string" && USER_ID_SHAPE.test(s), "isUserId");
 var SHOWN_KEYS = ["kind", "openingId", "phase", "form"];
 var ANSWER_KEYS = ["kind", "openingId", "phase", "shownSeq", "questionId", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
 var DISMISSED_KEYS = ["kind", "openingId", "phase", "shownSeq"];
 var STAMPS = ["seq", "at", "rung"];
-var isRecord = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var isRecord3 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq2 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function openingProblem(x) {
-  if (!isRecord(x) || x.kind !== "opening") return null;
+  if (!isRecord3(x) || x.kind !== "opening") return null;
   if (!oneOf(OPENING_IDS, x.openingId)) return "openingId is not one of the openings";
   const allowed = x.phase === "shown" ? SHOWN_KEYS : x.phase === "answer" ? ANSWER_KEYS : x.phase === "dismissed" ? DISMISSED_KEYS : void 0;
   if (allowed === void 0) return "phase is not shown, answer or dismissed";
@@ -3787,20 +5874,20 @@ function openingProblem(x) {
   const missing = allowed.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
   if (x.phase === "shown") return oneOf(OPENING_FORMS, x.form) ? null : "form is not modal or beside";
-  if (!isSeq(x.shownSeq)) return "shownSeq is not a seq";
+  if (!isSeq2(x.shownSeq)) return "shownSeq is not a seq";
   if (x.phase === "dismissed") return null;
   if (!oneOf(OPENING_QUESTION_IDS, x.questionId)) return "questionId is not one of the opening questions (know, wonder, connect)";
   if (!isText(x.question)) return "question is missing or empty";
   if (!isText(x.text)) return "text is missing or empty (an empty answer writes nothing)";
   if (!Number.isInteger(x.version) || x.version < 1) return "version is not a whole number from 1";
-  if (x.version === 1 ? x.previousSeq !== null : !isSeq(x.previousSeq)) return "previousSeq is null exactly for version 1, else a seq";
+  if (x.version === 1 ? x.previousSeq !== null : !isSeq2(x.previousSeq)) return "previousSeq is null exactly for version 1, else a seq";
   if (!oneOf(ASSISTANCE_STATES, x.assistance)) return "assistance is not an assistance state";
-  if (x.supportSeq !== null && !isSeq(x.supportSeq)) return "supportSeq is neither null nor a seq";
+  if (x.supportSeq !== null && !isSeq2(x.supportSeq)) return "supportSeq is neither null nor a seq";
   return null;
 }
 __name(openingProblem, "openingProblem");
 function openingLinkProblem(x, earlier) {
-  if (!isRecord(x) || x.kind !== "opening" || x.phase === "shown") return null;
+  if (!isRecord3(x) || x.kind !== "opening" || x.phase === "shown") return null;
   const shown = earlier.find((e) => e.seq === x.shownSeq);
   if (shown === void 0 || shown.kind !== "opening" || shown.phase !== "shown" || shown.openingId !== x.openingId) {
     return `shownSeq ${String(x.shownSeq)} is not a showing of ${String(x.openingId)} in the record`;
@@ -3816,11 +5903,11 @@ __name(openingLinkProblem, "openingLinkProblem");
 var SHOWN_KEYS2 = ["kind", "deckId", "phase", "form", "trigger"];
 var DISMISSED_KEYS2 = ["kind", "deckId", "phase", "shownSeq", "reached", "of"];
 var STAMPS2 = ["seq", "at", "rung"];
-var isRecord2 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq2 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var isRecord4 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq3 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var oneOf2 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function contextProblem(x) {
-  if (!isRecord2(x) || x.kind !== "context") return null;
+  if (!isRecord4(x) || x.kind !== "context") return null;
   if (typeof x.deckId !== "string" || x.deckId.trim() === "") return "deckId is missing or empty";
   const allowed = x.phase === "shown" ? SHOWN_KEYS2 : x.phase === "dismissed" ? DISMISSED_KEYS2 : void 0;
   if (allowed === void 0) return "phase is not shown or dismissed";
@@ -3832,14 +5919,14 @@ function contextProblem(x) {
     if (!oneOf2(OPENING_FORMS, x.form)) return "form is not modal or beside";
     return oneOf2(CONTEXT_TRIGGERS, x.trigger) ? null : "trigger is not entry or reopen";
   }
-  if (!isSeq2(x.shownSeq)) return "shownSeq is not a seq";
+  if (!isSeq3(x.shownSeq)) return "shownSeq is not a seq";
   if (!Number.isInteger(x.of) || x.of < 1) return "of is not a whole number from 1";
   if (!Number.isInteger(x.reached) || x.reached < 1 || x.reached > x.of) return "reached is not a whole number from 1 to of";
   return null;
 }
 __name(contextProblem, "contextProblem");
 function contextLinkProblem(x, earlier) {
-  if (!isRecord2(x) || x.kind !== "context" || x.phase !== "dismissed") return null;
+  if (!isRecord4(x) || x.kind !== "context" || x.phase !== "dismissed") return null;
   const shown = earlier.find((e) => e.seq === x.shownSeq);
   if (shown === void 0 || shown.kind !== "context" || shown.phase !== "shown" || shown.deckId !== x.deckId) {
     return `shownSeq ${String(x.shownSeq)} is not a showing of ${String(x.deckId)} in the record`;
@@ -3858,17 +5945,17 @@ __name(isProvePosing, "isProvePosing");
 var KEYS = ["kind", "posedSeq", "statementId", "who", "move", "text", "cited"];
 var OPTIONAL = ["said"];
 var STAMPS3 = ["seq", "at", "rung"];
-var isRecord3 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq3 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var isRecord5 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq4 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var oneOf3 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function citedProblem(cited) {
   if (!Array.isArray(cited)) return "cited is not a list";
   if (cited.length > CMM_MAX_CITED) return `cited holds more than ${CMM_MAX_CITED} references`;
   const seen = /* @__PURE__ */ new Set();
   for (const r of cited) {
-    if (!isRecord3(r)) return "a cited reference is not an object";
+    if (!isRecord5(r)) return "a cited reference is not an object";
     if (r.kind === "run") {
-      if (Object.keys(r).some((k) => k !== "kind" && k !== "run") || !isSeq3(r.run)) return 'a cited run is not {kind: "run", run: <whole number from 1>}';
+      if (Object.keys(r).some((k) => k !== "kind" && k !== "run") || !isSeq4(r.run)) return 'a cited run is not {kind: "run", run: <whole number from 1>}';
     } else if (r.kind === "item") {
       if (Object.keys(r).some((k) => k !== "kind" && k !== "item") || typeof r.item !== "string" || r.item.trim() === "") return 'a cited item is not {kind: "item", item: <id>}';
     } else return "a cited reference is not a run or a saved item";
@@ -3880,12 +5967,12 @@ function citedProblem(cited) {
 }
 __name(citedProblem, "citedProblem");
 function cmmTurnProblem(x) {
-  if (!isRecord3(x) || x.kind !== "cmm-turn") return null;
+  if (!isRecord5(x) || x.kind !== "cmm-turn") return null;
   const extra = Object.keys(x).find((k) => !KEYS.includes(k) && !OPTIONAL.includes(k) && !STAMPS3.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a cmm-turn`;
   const missing = KEYS.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
-  if (!isSeq3(x.posedSeq)) return "posedSeq is not a seq";
+  if (!isSeq4(x.posedSeq)) return "posedSeq is not a seq";
   if (typeof x.statementId !== "string" || x.statementId.trim() === "") return "statementId is missing or empty";
   if (x.who === "student") {
     if ("said" in x) return "a student turn has no said (the student's words are its text)";
@@ -3909,7 +5996,7 @@ function cmmTurnProblem(x) {
 }
 __name(cmmTurnProblem, "cmmTurnProblem");
 function cmmTurnLinkProblem(x, earlier) {
-  if (!isRecord3(x) || x.kind !== "cmm-turn") return null;
+  if (!isRecord5(x) || x.kind !== "cmm-turn") return null;
   const p = earlier.find((e) => e.seq === x.posedSeq);
   if (p === void 0 || p.kind !== "statement" || p.response !== null || p.statementId !== x.statementId || !isProvePosing(earlier, p)) {
     return `posedSeq ${String(x.posedSeq)} is not a counterclaim posing of ${String(x.statementId)} in the record`;
@@ -3917,12 +6004,42 @@ function cmmTurnLinkProblem(x, earlier) {
   return null;
 }
 __name(cmmTurnLinkProblem, "cmmTurnLinkProblem");
+var KEYS2 = ["kind", "actor", "askedSeq", "question", "text"];
+var STAMPS4 = ["seq", "at", "rung"];
+var isRecord6 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq5 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+function owlResponseProblem(x) {
+  if (!isRecord6(x) || x.kind !== "owl-response") return null;
+  const extra = Object.keys(x).find((k) => !KEYS2.includes(k) && !STAMPS4.includes(k));
+  if (extra !== void 0) return `field "${extra}" is not part of an owl-response`;
+  const missing = KEYS2.find((k) => !(k in x));
+  if (missing !== void 0) return `field "${missing}" is missing`;
+  if (x.actor !== "student") return "actor is not the student";
+  if (!isSeq5(x.askedSeq)) return "askedSeq is not a seq";
+  if (typeof x.question !== "string" || x.question.trim() === "") return "question is missing or empty";
+  if (typeof x.text !== "string" || x.text.trim() === "") return "text is missing or empty";
+  if (x.text !== x.text.trim()) return "text is kept trimmed";
+  if (x.text.length > OWL_RESPONSE_MAX_CHARS) return `text is longer than ${OWL_RESPONSE_MAX_CHARS} characters`;
+  return null;
+}
+__name(owlResponseProblem, "owlResponseProblem");
+var isOwlAsk = /* @__PURE__ */ __name((a) => a.type === "owlAsk" || a.type === "owlAskPicture", "isOwlAsk");
+function owlResponseLinkProblem(x, earlier) {
+  if (!isRecord6(x) || x.kind !== "owl-response") return null;
+  const asked = earlier.find((e) => e.seq === x.askedSeq);
+  if (asked === void 0 || asked.kind !== "action-dispatched" || !isOwlAsk(asked.action) || asked.action.text.trim() !== x.question) {
+    return `askedSeq ${String(x.askedSeq)} is not an owlAsk of this question in the record`;
+  }
+  if (earlier.some((e) => e.kind === "owl-response" && e.askedSeq === x.askedSeq)) return `the question asked at #${String(x.askedSeq)} already has a response`;
+  return null;
+}
+__name(owlResponseLinkProblem, "owlResponseLinkProblem");
 var CURRICULUM = /^[A-Za-z0-9._:-]{1,64}$/;
 var ID_MAX = 200;
 var TITLE_MAX = 200;
 var SHAPE_TEXT_MAX = 500;
 var COLOR_MAX = 64;
-var KEYS2 = {
+var KEYS3 = {
   create: ["doc"],
   "page-add": ["page", "title", "index"],
   "page-rename": ["page", "title"],
@@ -3943,8 +6060,8 @@ var KEYS2 = {
 };
 var OPTIONAL2 = { artifact: ["moment"] };
 var HEAD = ["kind", "curriculum", "op"];
-var STAMPS4 = ["seq", "at", "rung"];
-var isRecord4 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var STAMPS5 = ["seq", "at", "rung"];
+var isRecord7 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isId = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "" && x.length <= ID_MAX, "isId");
 var isIndex = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 0, "isIndex");
 var isTitle = /* @__PURE__ */ __name((x) => typeof x === "string" && x.length <= TITLE_MAX, "isTitle");
@@ -3955,7 +6072,7 @@ var exactly = /* @__PURE__ */ __name((x, keys, optional = []) => {
   return missing !== void 0 ? `field "${missing}" is missing` : null;
 }, "exactly");
 function shapeProblem(s) {
-  if (!isRecord4(s)) return "a shape is not an object";
+  if (!isRecord7(s)) return "a shape is not an object";
   const e = exactly(s, ["id", "tool", "points", "color"], ["text"]);
   if (e !== null) return `a shape: ${e}`;
   if (!isId(s.id)) return "a shape's id is not an id";
@@ -3988,7 +6105,7 @@ var annotationsProblem = /* @__PURE__ */ __name((x) => {
   return null;
 }, "annotationsProblem");
 function blockProblem(b) {
-  if (!isRecord4(b)) return "a block is not an object";
+  if (!isRecord7(b)) return "a block is not an object";
   if (!isId(b.id)) return "a block's id is not an id";
   switch (b.kind) {
     case "text":
@@ -4009,7 +6126,7 @@ function blockProblem(b) {
         if (m !== null) return m;
       }
       if ("drawings" in b) {
-        if (!isRecord4(b.drawings)) return "an artifact block's drawings are not an object";
+        if (!isRecord7(b.drawings)) return "an artifact block's drawings are not an object";
         for (const [view, shapes] of Object.entries(b.drawings)) {
           if (!isId(view)) return "a drawing's view is not an id";
           const p = shapesProblem(shapes);
@@ -4023,9 +6140,9 @@ function blockProblem(b) {
   }
 }
 __name(blockProblem, "blockProblem");
-var itemProblem = /* @__PURE__ */ __name((x) => isRecord4(x) && (exactly(x, ["kind", "ref"]) === null && (x.kind === "run" || x.kind === "claim") || exactly(x, ["kind", "ref", "text"]) === null && x.kind === "question" && typeof x.text === "string" && x.text.trim() !== "" && x.text.length <= ID_MAX) && isId(x.ref) ? null : "item is not {kind: run | claim, ref} or {kind: question, ref, text}", "itemProblem");
+var itemProblem = /* @__PURE__ */ __name((x) => isRecord7(x) && (exactly(x, ["kind", "ref"]) === null && (x.kind === "run" || x.kind === "claim") || exactly(x, ["kind", "ref", "text"]) === null && x.kind === "question" && typeof x.text === "string" && x.text.trim() !== "" && x.text.length <= ID_MAX) && isId(x.ref) ? null : "item is not {kind: run | claim, ref} or {kind: question, ref, text}", "itemProblem");
 function docProblem(d) {
-  if (!isRecord4(d)) return "doc is not an object";
+  if (!isRecord7(d)) return "doc is not an object";
   const e = exactly(d, ["version", "pages", "active", "drawer"]);
   if (e !== null) return `doc: ${e}`;
   if (d.version !== 1) return "doc's version is not 1";
@@ -4033,7 +6150,7 @@ function docProblem(d) {
   const ids = /* @__PURE__ */ new Set();
   const blockIds = /* @__PURE__ */ new Set();
   for (const p of d.pages) {
-    if (!isRecord4(p) || exactly(p, ["id", "title", "blocks"]) !== null || !isId(p.id) || !isTitle(p.title) || !Array.isArray(p.blocks)) return "a page is not {id, title, blocks}";
+    if (!isRecord7(p) || exactly(p, ["id", "title", "blocks"]) !== null || !isId(p.id) || !isTitle(p.title) || !Array.isArray(p.blocks)) return "a page is not {id, title, blocks}";
     if (ids.has(p.id)) return "two pages have one id";
     ids.add(p.id);
     for (const b of p.blocks) {
@@ -4055,15 +6172,15 @@ function docProblem(d) {
 __name(docProblem, "docProblem");
 function storyboardEntryChars(x) {
   const own = {};
-  for (const [k, v] of Object.entries(x)) if (!STAMPS4.includes(k)) own[k] = v;
+  for (const [k, v] of Object.entries(x)) if (!STAMPS5.includes(k)) own[k] = v;
   return JSON.stringify(own).length;
 }
 __name(storyboardEntryChars, "storyboardEntryChars");
 function storyboardProblem(x) {
-  if (!isRecord4(x) || x.kind !== "storyboard") return null;
+  if (!isRecord7(x) || x.kind !== "storyboard") return null;
   if (typeof x.op !== "string" || !STORYBOARD_OPS.includes(x.op)) return "op is not one of the storyboard's ops";
   const op = x.op;
-  const e = exactly(x, [...HEAD, ...KEYS2[op]], [...OPTIONAL2[op] ?? [], ...STAMPS4]);
+  const e = exactly(x, [...HEAD, ...KEYS3[op]], [...OPTIONAL2[op] ?? [], ...STAMPS5]);
   if (e !== null) return `${op}: ${e}`;
   if (typeof x.curriculum !== "string" || !CURRICULUM.test(x.curriculum)) return "curriculum is not a curriculum id";
   const size = storyboardEntryChars(x);
@@ -4109,15 +6226,15 @@ function storyboardProblem(x) {
 }
 __name(storyboardProblem, "storyboardProblem");
 function storyboardLinkProblem(x, earlier) {
-  if (!isRecord4(x) || x.kind !== "storyboard") return null;
+  if (!isRecord7(x) || x.kind !== "storyboard") return null;
   const created = earlier.some((e) => e.kind === "storyboard" && e.op === "create" && e.curriculum === x.curriculum);
   if (x.op === "create") return created ? `the storyboard of ${String(x.curriculum)} was already created in the record` : null;
   return created ? null : `no storyboard of ${String(x.curriculum)} was created in the record before this ${String(x.op)}`;
 }
 __name(storyboardLinkProblem, "storyboardLinkProblem");
-var KEYS3 = ["kind", "item", "text"];
-var STAMPS5 = ["seq", "at", "rung"];
-var isRecord5 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var KEYS4 = ["kind", "item", "text"];
+var STAMPS6 = ["seq", "at", "rung"];
+var isRecord8 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isText2 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var length = /* @__PURE__ */ __name((s) => [...s].length, "length");
 function noteText(raw) {
@@ -4127,11 +6244,11 @@ function noteText(raw) {
 }
 __name(noteText, "noteText");
 function noteProblem(x) {
-  if (!isRecord5(x) || x.kind !== "note") return null;
+  if (!isRecord8(x) || x.kind !== "note") return null;
   if ("field" in x && x.field !== "title") return 'field is "title" or absent';
-  const extra = Object.keys(x).find((k) => !KEYS3.includes(k) && k !== "field" && !STAMPS5.includes(k));
+  const extra = Object.keys(x).find((k) => !KEYS4.includes(k) && k !== "field" && !STAMPS6.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a note entry`;
-  const missing = KEYS3.find((k) => !(k in x));
+  const missing = KEYS4.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
   if (!isText2(x.item)) return "item is missing or empty";
   if (x.text === null) return null;
@@ -4142,7 +6259,7 @@ function noteProblem(x) {
 }
 __name(noteProblem, "noteProblem");
 function noteLinkProblem(x, earlier) {
-  if (!isRecord5(x) || x.kind !== "note") return null;
+  if (!isRecord8(x) || x.kind !== "note") return null;
   if (!earlier.some((e) => e.kind === "saved" && e.item === x.item)) return `item ${String(x.item)} was never saved`;
   const title = x.field === "title";
   const now = title ? titleOf(earlier, x.item) : noteOf(earlier, x.item);
@@ -4162,12 +6279,12 @@ function titleOf(entries, item) {
   return text;
 }
 __name(titleOf, "titleOf");
-var KEYS4 = ["kind", "source", "activity", "text"];
+var KEYS5 = ["kind", "source", "activity", "text"];
 var OPTIONAL3 = ["variables"];
 var VARIABLE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-var STAMPS6 = ["seq", "at", "rung"];
+var STAMPS7 = ["seq", "at", "rung"];
 var ACTIVITY = /^a\d+$/;
-var isRecord6 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord9 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var length2 = /* @__PURE__ */ __name((s) => [...s].length, "length");
 function questionText(raw) {
   const one = raw.replace(/\s+/g, " ").trim();
@@ -4176,10 +6293,10 @@ function questionText(raw) {
 }
 __name(questionText, "questionText");
 function questionProblem(x) {
-  if (!isRecord6(x) || x.kind !== "question-set") return null;
-  const extra = Object.keys(x).find((k) => !KEYS4.includes(k) && !STAMPS6.includes(k) && !OPTIONAL3.includes(k));
+  if (!isRecord9(x) || x.kind !== "question-set") return null;
+  const extra = Object.keys(x).find((k) => !KEYS5.includes(k) && !STAMPS7.includes(k) && !OPTIONAL3.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a question-set entry`;
-  const missing = KEYS4.find((k) => !(k in x));
+  const missing = KEYS5.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
   if (!QUESTION_SOURCES.includes(x.source)) return `source "${String(x.source)}" is not one of ${QUESTION_SOURCES.join(", ")}`;
   if ("variables" in x) {
@@ -4295,41 +6412,41 @@ function itemOf(entries, startedSeq, pausedSeq = null) {
   return { item: itemIdOf(ids), itemKind: pausedSeq === null ? "run" : "moment", ...ids, page: start.rung };
 }
 __name(itemOf, "itemOf");
-var KEYS5 = {
+var KEYS6 = {
   saved: ["kind", "item", "itemKind", "sessionId", "startedSeq", "pausedSeq", "page", "pieces", "reproducible", "reason", "assistance", "supportSeq"],
   unsaved: ["kind", "item", "assistance", "supportSeq"],
   attachment: ["kind", "op", "item", "stance", "thinkingSeq", "assistance", "supportSeq"]
 };
-var STAMPS7 = ["seq", "at", "rung"];
+var STAMPS8 = ["seq", "at", "rung"];
 var OPTIONAL4 = { saved: ["frame"] };
 var FILLED = ["assistance", "supportSeq"];
-var isRecord7 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq4 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var isRecord10 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq6 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText3 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf4 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 var isSavedRunKind = /* @__PURE__ */ __name((x) => x === "saved" || x === "unsaved" || x === "attachment", "isSavedRunKind");
 function savedRunProblem(x) {
-  if (!isRecord7(x) || !isSavedRunKind(x.kind)) return null;
-  const allowed = KEYS5[x.kind];
+  if (!isRecord10(x) || !isSavedRunKind(x.kind)) return null;
+  const allowed = KEYS6[x.kind];
   const optional = OPTIONAL4[x.kind] ?? [];
-  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS7.includes(k) && !optional.includes(k));
+  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS8.includes(k) && !optional.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a ${x.kind} entry`;
   const missing = allowed.find((k) => !(k in x) && !FILLED.includes(k));
   if (missing !== void 0) return `field "${missing}" is missing`;
   if ("assistance" in x && !oneOf4(ASSISTANCE_STATES, x.assistance)) return "assistance is not an assistance state";
-  if ("supportSeq" in x && x.supportSeq !== null && !isSeq4(x.supportSeq)) return "supportSeq is neither null nor a seq";
+  if ("supportSeq" in x && x.supportSeq !== null && !isSeq6(x.supportSeq)) return "supportSeq is neither null nor a seq";
   if (!isText3(x.item)) return "item is missing or empty";
   if (x.kind === "unsaved") return null;
   if (x.kind === "attachment") {
     if (!oneOf4(ATTACHMENT_OPS, x.op)) return "op is not attach, detach or keep";
     if (!oneOf4(ATTACHMENT_STANCES, x.stance)) return "stance is not supports or against";
-    if (!isSeq4(x.thinkingSeq)) return "thinkingSeq is not a seq";
+    if (!isSeq6(x.thinkingSeq)) return "thinkingSeq is not a seq";
     return null;
   }
   if (!oneOf4(SAVED_ITEM_KINDS, x.itemKind)) return "itemKind is not run or moment";
   if (!isText3(x.sessionId)) return "sessionId is missing or empty";
-  if (!isSeq4(x.startedSeq)) return "startedSeq is not a seq";
-  if (x.itemKind === "run" ? x.pausedSeq !== null : !isSeq4(x.pausedSeq)) {
+  if (!isSeq6(x.startedSeq)) return "startedSeq is not a seq";
+  if (x.itemKind === "run" ? x.pausedSeq !== null : !isSeq6(x.pausedSeq)) {
     return x.itemKind === "run" ? "a run has no pausedSeq" : "a moment needs pausedSeq";
   }
   if (x.item !== itemIdOf({ sessionId: x.sessionId, startedSeq: x.startedSeq, pausedSeq: x.pausedSeq })) {
@@ -4347,7 +6464,7 @@ function savedRunProblem(x) {
 }
 __name(savedRunProblem, "savedRunProblem");
 function savedRunLinkProblem(x, earlier) {
-  if (!isRecord7(x) || !isSavedRunKind(x.kind)) return null;
+  if (!isRecord10(x) || !isSavedRunKind(x.kind)) return null;
   if (x.kind === "saved") {
     const id = itemOf(earlier, x.startedSeq, x.pausedSeq);
     if (id === null) return `startedSeq ${String(x.startedSeq)}${x.pausedSeq !== null ? ` / pausedSeq ${String(x.pausedSeq)}` : ""} is not a run${x.pausedSeq !== null ? " paused" : ""} in the record`;
@@ -4407,8 +6524,8 @@ __name(attachmentsOf, "attachmentsOf");
 var CLAIM_ID = /^claim-[1-9]\d*$/;
 var SUB_QUESTION_ID = /^subq-[1-9]\d*$/;
 var QUESTION_TARGET = "question";
-var isRecord8 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq5 = /* @__PURE__ */ __name((x) => typeof x === "number" && Number.isInteger(x) && x > 0, "isSeq");
+var isRecord11 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq7 = /* @__PURE__ */ __name((x) => typeof x === "number" && Number.isInteger(x) && x > 0, "isSeq");
 var same = /* @__PURE__ */ __name((a, b) => JSON.stringify(a) === JSON.stringify(b), "same");
 var isClaimVersion = /* @__PURE__ */ __name((e) => e.kind === "thinking" && typeof e.claim === "string", "isClaimVersion");
 function claimVersions(entries, claim) {
@@ -4467,7 +6584,7 @@ function subQuestionText(raw) {
 }
 __name(subQuestionText, "subQuestionText");
 function thinkingClaimProblem(x) {
-  if (!isRecord8(x) || x.kind !== "thinking") return null;
+  if (!isRecord11(x) || x.kind !== "thinking") return null;
   const has = "claim" in x;
   const hasForm = "form" in x;
   if (!has && !hasForm) return "from" in x ? "from names no claim" : null;
@@ -4491,7 +6608,7 @@ function fromProblem(x) {
 }
 __name(fromProblem, "fromProblem");
 function thinkingClaimLinkProblem(x, earlier) {
-  if (!isRecord8(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
+  if (!isRecord11(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
   const latest = latestOf(earlier, x.claim);
   if (latest === null) {
     if (x.version !== 1 || x.previousSeq !== null) return `${x.claim} has no earlier version`;
@@ -4505,25 +6622,25 @@ function thinkingClaimLinkProblem(x, earlier) {
 __name(thinkingClaimLinkProblem, "thinkingClaimLinkProblem");
 var ATTACH_KEYS = ["kind", "claim", "target", "thinkingSeq", "runs", "items"];
 var SUB_KEYS = ["kind", "subQuestion", "text"];
-var STAMPS8 = ["seq", "at", "rung"];
+var STAMPS9 = ["seq", "at", "rung"];
 var keyProblem = /* @__PURE__ */ __name((x, keys, kind) => {
-  const extra = Object.keys(x).find((k) => !keys.includes(k) && !STAMPS8.includes(k));
+  const extra = Object.keys(x).find((k) => !keys.includes(k) && !STAMPS9.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a ${kind} entry`;
   const missing = keys.find((k) => !(k in x));
   return missing !== void 0 ? `field "${missing}" is missing` : null;
 }, "keyProblem");
 function claimEntryProblem(x) {
-  if (!isRecord8(x)) return null;
+  if (!isRecord11(x)) return null;
   if (x.kind === "claim-attached" || x.kind === "claim-detached") {
     const k = keyProblem(x, ATTACH_KEYS, x.kind);
     if (k !== null) return k;
     if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
     if (typeof x.target !== "string" || x.target !== QUESTION_TARGET && !SUB_QUESTION_ID.test(x.target)) return `target is not "${QUESTION_TARGET}" or subq-<n>`;
-    if (!isSeq5(x.thinkingSeq)) return "thinkingSeq is not a seq";
+    if (!isSeq7(x.thinkingSeq)) return "thinkingSeq is not a seq";
     if (!Array.isArray(x.runs) || !x.runs.every((r) => Number.isInteger(r) && r > 0)) return "runs is not a list of run numbers";
     if (!Array.isArray(x.items)) return "items is not a list";
     for (const i of x.items) {
-      if (!isRecord8(i) || Object.keys(i).length !== 2 || typeof i.item !== "string" || i.item === "" || !ATTACHMENT_STANCES.includes(i.stance)) return "an item is not {item, stance}";
+      if (!isRecord11(i) || Object.keys(i).length !== 2 || typeof i.item !== "string" || i.item === "" || !ATTACHMENT_STANCES.includes(i.stance)) return "an item is not {item, stance}";
     }
     return null;
   }
@@ -4539,7 +6656,7 @@ function claimEntryProblem(x) {
 }
 __name(claimEntryProblem, "claimEntryProblem");
 function claimEntryLinkProblem(x, earlier) {
-  if (!isRecord8(x) || x.kind !== "claim-attached" && x.kind !== "claim-detached") return null;
+  if (!isRecord11(x) || x.kind !== "claim-attached" && x.kind !== "claim-detached") return null;
   const e = x;
   const latest = latestOf(earlier, e.claim);
   if (latest === null) return `${e.claim} is not a statement in the record`;
@@ -4556,29 +6673,29 @@ function claimEntryLinkProblem(x, earlier) {
   return attachedTargets(earlier, e.claim).includes(e.target) ? null : `${e.claim} is not attached to ${e.target}`;
 }
 __name(claimEntryLinkProblem, "claimEntryLinkProblem");
-var KEYS6 = ["kind", "stanceSeq", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
-var STAMPS9 = ["seq", "at", "rung"];
-var isRecord9 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq6 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var KEYS7 = ["kind", "stanceSeq", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
+var STAMPS10 = ["seq", "at", "rung"];
+var isRecord12 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq8 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText4 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 function rationaleProblem(x) {
-  if (!isRecord9(x) || x.kind !== "rationale") return null;
-  const extra = Object.keys(x).find((k) => !KEYS6.includes(k) && !STAMPS9.includes(k));
+  if (!isRecord12(x) || x.kind !== "rationale") return null;
+  const extra = Object.keys(x).find((k) => !KEYS7.includes(k) && !STAMPS10.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a rationale`;
-  const missing = KEYS6.find((k) => !(k in x));
+  const missing = KEYS7.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
-  if (!isSeq6(x.stanceSeq)) return "stanceSeq is not a seq";
+  if (!isSeq8(x.stanceSeq)) return "stanceSeq is not a seq";
   if (!isText4(x.question)) return "question is missing or empty";
   if (!isText4(x.text)) return "text is missing or empty (a skipped Why? writes nothing)";
   if (!Number.isInteger(x.version) || x.version < 1) return "version is not an integer from 1";
-  if (x.version === 1 ? x.previousSeq !== null : !isSeq6(x.previousSeq)) return "previousSeq is null exactly for version 1, else a seq";
+  if (x.version === 1 ? x.previousSeq !== null : !isSeq8(x.previousSeq)) return "previousSeq is null exactly for version 1, else a seq";
   if (typeof x.assistance !== "string" || !ASSISTANCE_STATES.includes(x.assistance)) return "assistance is not an assistance state";
   if (x.assistance !== "prompted-neutral" || x.supportSeq !== null) return "a rationale is stamped prompted-neutral with supportSeq null";
   return null;
 }
 __name(rationaleProblem, "rationaleProblem");
 function rationaleLinkProblem(x, earlier) {
-  if (!isRecord9(x) || x.kind !== "rationale") return null;
+  if (!isRecord12(x) || x.kind !== "rationale") return null;
   const stance = earlier.find((e) => e.seq === x.stanceSeq);
   const isStance = stance !== void 0 && (stance.kind === "statement" && stance.response !== null || stance.kind === "opening" && stance.phase === "answer");
   if (!isStance) return `stanceSeq ${String(x.stanceSeq)} is not a stance (a statement answer) or an opening answer in the record`;
@@ -4627,17 +6744,17 @@ var ANSWER_KEYS2 = ["kind", "statementId", "posedSeq", "response", "evidence", "
 var OPINION_KEYS = ["kind", "statementId", "posedSeq", "response", "assistance", "supportSeq"];
 var UNCITED_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "noEvidence", "prediction", "assistance", "supportSeq"];
 var OPTIONAL_ANSWER_KEYS = ["certainty"];
-var STAMPS10 = ["seq", "at", "rung"];
-var isRecord10 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq7 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var STAMPS11 = ["seq", "at", "rung"];
+var isRecord13 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq9 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText5 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf5 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function refProblem(ref, i) {
-  if (!isRecord10(ref) || !oneOf5(EVIDENCE_REF_KINDS, ref.kind)) return `evidence[${i}] is not an evidence reference`;
-  if (ref.kind === "run" && !isSeq7(ref.run)) return `evidence[${i}] is a run reference without a run number`;
+  if (!isRecord13(ref) || !oneOf5(EVIDENCE_REF_KINDS, ref.kind)) return `evidence[${i}] is not an evidence reference`;
+  if (ref.kind === "run" && !isSeq9(ref.run)) return `evidence[${i}] is a run reference without a run number`;
   if (ref.kind === "item" && !isText5(ref.item)) return `evidence[${i}] is an item reference without an item id`;
   if (ref.kind === "runPoint") {
-    if (!isSeq7(ref.startedSeq) || !isSeq7(ref.atSeq)) return `evidence[${i}] is a run point without startedSeq and atSeq`;
+    if (!isSeq9(ref.startedSeq) || !isSeq9(ref.atSeq)) return `evidence[${i}] is a run point without startedSeq and atSeq`;
     if (ref.atSeq < ref.startedSeq) return `evidence[${i}] is a run point whose atSeq comes before its startedSeq`;
   }
   return null;
@@ -4646,12 +6763,12 @@ __name(refProblem, "refProblem");
 function statementRunPointProblem(x, earlier, lifecycles) {
   if (!Array.isArray(x.evidence)) return null;
   const refs = x.evidence;
-  if (!refs.some((r) => isRecord10(r) && r.kind === "runPoint")) return null;
+  if (!refs.some((r) => isRecord13(r) && r.kind === "runPoint")) return null;
   const lifecycle = lifecycles?.(null);
   const own = earlier.filter((e) => !(e.kind === "student-event" && e.frame !== void 0));
   for (let i = 0; i < refs.length; i++) {
     const r = refs[i];
-    if (!isRecord10(r) || r.kind !== "runPoint") continue;
+    if (!isRecord13(r) || r.kind !== "runPoint") continue;
     const start = own.find((e) => e.seq === r.startedSeq);
     if (start === void 0 || start.kind !== "student-event") return `evidence[${i}] names startedSeq ${String(r.startedSeq)}, which is no event of the page's simulation in the record`;
     if (!earlier.some((e) => e.seq === r.atSeq)) return `evidence[${i}] names atSeq ${String(r.atSeq)}, which is not in the record`;
@@ -4675,11 +6792,11 @@ var CITABLE_ITEM_KINDS = ["run"];
 function statementItemProblem(x, earlier, lifecycles) {
   if (!Array.isArray(x.evidence)) return null;
   const refs = x.evidence;
-  if (!refs.some((r) => isRecord10(r) && r.kind === "item")) return null;
+  if (!refs.some((r) => isRecord13(r) && r.kind === "item")) return null;
   const onShelf = shelf(earlier);
   for (let i = 0; i < refs.length; i++) {
     const r = refs[i];
-    if (!isRecord10(r) || r.kind !== "item") continue;
+    if (!isRecord13(r) || r.kind !== "item") continue;
     const saved = onShelf.find((e) => e.item === r.item);
     if (saved === void 0) return `evidence[${i}] names item ${String(r.item)}, which is not on the shelf`;
     if (!CITABLE_ITEM_KINDS.includes(saved.itemKind)) return `evidence[${i}] names a saved ${saved.itemKind}, which cannot be cited`;
@@ -4694,36 +6811,36 @@ function statementItemProblem(x, earlier, lifecycles) {
 __name(statementItemProblem, "statementItemProblem");
 function frameProblem2(frame) {
   if (frame === null) return null;
-  if (!isRecord10(frame) || !oneOf5(FRAME_VARIABLES, frame.variable) || !oneOf5(FRAME_OUTCOMES, frame.outcome) || !oneOf5(FRAME_DIRECTIONS, frame.direction) || Object.keys(frame).length !== 3) {
+  if (!isRecord13(frame) || !oneOf5(FRAME_VARIABLES, frame.variable) || !oneOf5(FRAME_OUTCOMES, frame.outcome) || !oneOf5(FRAME_DIRECTIONS, frame.direction) || Object.keys(frame).length !== 3) {
     return "prediction.frame is neither null nor a fill-in frame";
   }
   return null;
 }
 __name(frameProblem2, "frameProblem");
 function statementProblem(x) {
-  if (!isRecord10(x) || x.kind !== "statement") return null;
+  if (!isRecord13(x) || x.kind !== "statement") return null;
   if (!isText5(x.statementId)) return "statementId is missing or empty";
   const posed = x.response === null;
   const bySibling = posed && x.presenter === "sibling";
   const uncited = !posed && "noEvidence" in x;
   const allowed = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : x.response === "opinion" ? OPINION_KEYS : uncited ? UNCITED_KEYS : ANSWER_KEYS2;
   const optional = posed ? [] : OPTIONAL_ANSWER_KEYS;
-  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !optional.includes(k) && !STAMPS10.includes(k));
+  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !optional.includes(k) && !STAMPS11.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a statement ${posed ? "posing" : "answer"}`;
   const missing = allowed.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
-  if (x.supportSeq !== null && !isSeq7(x.supportSeq)) return "supportSeq is neither null nor a seq";
+  if (x.supportSeq !== null && !isSeq9(x.supportSeq)) return "supportSeq is neither null nor a seq";
   if (posed) {
     if (!oneOf5(PRESENTERS, x.presenter)) return "presenter is not one of the presenters";
     if (!isText5(x.words)) return "words are missing or empty";
     if (bySibling) {
       if (!oneOf5(SIBLINGS, x.sibling)) return "sibling is not one of the siblings";
-      if (!isSeq7(x.shownSeq)) return "shownSeq is not a seq";
+      if (!isSeq9(x.shownSeq)) return "shownSeq is not a seq";
     }
     return null;
   }
   if (!oneOf5(STATEMENT_RESPONSES, x.response)) return "response is not agree, disagree or wonder (or opinion)";
-  if (!isSeq7(x.posedSeq)) return "posedSeq is not a seq";
+  if (!isSeq9(x.posedSeq)) return "posedSeq is not a seq";
   if (!oneOf5(ASSISTANCE_STATES, x.assistance)) return "assistance is not an assistance state";
   if ("certainty" in x && !oneOf5(CERTAINTIES, x.certainty)) return "certainty is not one of the certainties";
   if (x.response === "opinion") return null;
@@ -4742,7 +6859,7 @@ function statementProblem(x) {
   if (x.response === "wonder") {
     const p = x.prediction;
     if (p === null) return x.evidence.length === 0 ? null : "a wonder with no prediction cites nothing";
-    if (!isRecord10(p)) return "wonder needs a prediction";
+    if (!isRecord13(p)) return "wonder needs a prediction";
     if (!isText5(p.text)) return "wonder needs a prediction with text";
     if (Object.keys(p).some((k) => k !== "text" && k !== "frame") || !("frame" in p)) return "prediction is not {text, frame}";
     return frameProblem2(p.frame);
@@ -4753,7 +6870,7 @@ function statementProblem(x) {
 }
 __name(statementProblem, "statementProblem");
 function statementLinkProblem(x, earlier, lifecycles) {
-  if (!isRecord10(x) || x.kind !== "statement") return null;
+  if (!isRecord13(x) || x.kind !== "statement") return null;
   if (x.response === null) return x.presenter === "sibling" ? signLinkProblem(x, earlier) : null;
   const posing = earlier.find((e) => e.seq === x.posedSeq);
   if (posing === void 0 || posing.kind !== "statement" || posing.response !== null) {
@@ -4772,19 +6889,19 @@ function signLinkProblem(x, earlier) {
     return `shownSeq ${String(x.shownSeq)} is not an action in the record that put up a sign`;
   }
   const signs = Array.isArray(action.signs) ? action.signs : [action];
-  const held = signs.find((s) => isRecord10(s) && s.sibling === x.sibling);
+  const held = signs.find((s) => isRecord13(s) && s.sibling === x.sibling);
   if (!held) return `shownSeq ${String(x.shownSeq)} put up no sign held by ${String(x.sibling)}`;
   if (held.idea !== x.statementId) return `the sign ${String(x.sibling)} held has the idea ${String(held.idea)}, not ${String(x.statementId)}`;
   if (held.text !== x.words) return `the sign ${String(x.sibling)} held does not carry the posing's words`;
   return null;
 }
 __name(signLinkProblem, "signLinkProblem");
-var KEYS7 = ["kind", "sim", "actor", "endedSeq", "points", "holes", "nonFinite", "areaUnit", "areaFactor", "gaugeUnit", "gaugeFactor", "decimals", "area", "gauges"];
+var KEYS8 = ["kind", "sim", "actor", "endedSeq", "points", "holes", "nonFinite", "areaUnit", "areaFactor", "gaugeUnit", "gaugeFactor", "decimals", "area", "gauges"];
 var OPTIONAL5 = ["readAt"];
-var STAMPS11 = ["seq", "at", "rung"];
+var STAMPS12 = ["seq", "at", "rung"];
 var CUT_EVENTS = /* @__PURE__ */ new Set(["SimulationRestarted", "SimulationReloaded", "TopBarReloadButtonClicked"]);
-var isRecord11 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isSeq8 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
+var isRecord14 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isSeq10 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isCount = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 0, "isCount");
 var SCALE = 10 ** FLOOD_TIME_COURSE_FORMAT.decimals;
 var roundValue = /* @__PURE__ */ __name((v) => {
@@ -4804,17 +6921,17 @@ function seriesProblem(name, s, points) {
 }
 __name(seriesProblem, "seriesProblem");
 function timeCourseProblem(x) {
-  if (!isRecord11(x) || x.kind !== "time-course") return null;
+  if (!isRecord14(x) || x.kind !== "time-course") return null;
   if (x.sim === LAB_TIME_COURSE_FORMAT.sim) return labTimeCourseProblem(x);
-  const extra = Object.keys(x).find((k) => !KEYS7.includes(k) && !STAMPS11.includes(k) && !OPTIONAL5.includes(k));
+  const extra = Object.keys(x).find((k) => !KEYS8.includes(k) && !STAMPS12.includes(k) && !OPTIONAL5.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a time-course entry`;
-  const missing = KEYS7.find((k) => !(k in x));
+  const missing = KEYS8.find((k) => !(k in x));
   if (missing !== void 0) return `field "${missing}" is missing`;
   const f = FLOOD_TIME_COURSE_FORMAT;
   if (x.sim !== f.sim) return `sim is not ${f.sim}`;
   if (x.actor !== "activity") return 'actor is not "activity"';
-  if (!isSeq8(x.endedSeq)) return "endedSeq is not a seq";
-  if (!isSeq8(x.points)) return "points is not a whole number from 1";
+  if (!isSeq10(x.endedSeq)) return "endedSeq is not a seq";
+  if (!isSeq10(x.points)) return "points is not a whole number from 1";
   if (!isCount(x.holes)) return "holes is not a whole number from 0";
   if (!isCount(x.nonFinite)) return "nonFinite is not a whole number from 0";
   if (x.areaUnit !== f.areaUnit || x.areaFactor !== f.areaFactor) return `the area is not in ${f.areaUnit} with the dataset's factor ${f.areaFactor}`;
@@ -4837,7 +6954,7 @@ function timeCourseProblem(x) {
 }
 __name(timeCourseProblem, "timeCourseProblem");
 function timeCourseLinkProblem(x, earlier) {
-  if (!isRecord11(x) || x.kind !== "time-course") return null;
+  if (!isRecord14(x) || x.kind !== "time-course") return null;
   if (x.sim === LAB_TIME_COURSE_FORMAT.sim) return labTimeCourseLinkProblem(x, earlier);
   const end = earlier.find((e) => e.seq === x.endedSeq);
   if ("readAt" in x) {
@@ -4863,12 +6980,12 @@ var LAB_LINK = { pause: "StoppedModel", cut: "ReloadedModel", moment: "StartedMo
 var LAB_BANK = ["bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY"];
 var LAB_SURFACE = ["farmStanding", "pavementStanding"];
 function labTimeCourseProblem(x) {
-  const extra = Object.keys(x).find((k) => !LAB_KEYS.includes(k) && !STAMPS11.includes(k));
+  const extra = Object.keys(x).find((k) => !LAB_KEYS.includes(k) && !STAMPS12.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a Lab time-course entry`;
   const missing = LAB_KEYS.find((k) => !(k in x) && k !== "bankRainInRiver");
   if (missing !== void 0) return `field "${missing}" is missing`;
   if (x.actor !== "activity") return 'actor is not "activity"';
-  if (!isSeq8(x.endedSeq)) return "endedSeq is not a seq";
+  if (!isSeq10(x.endedSeq)) return "endedSeq is not a seq";
   if (!LAB_READ_POINTS.includes(x.readAt)) return `readAt is not one of ${LAB_READ_POINTS.join(", ")}`;
   if (!isCount(x.ticks)) return "ticks is not a whole number from 0";
   if (x.template !== null && typeof x.template !== "string") return "template is neither a string nor null";
@@ -4920,8 +7037,8 @@ function upgradeEntry(entry) {
   };
 }
 __name(upgradeEntry, "upgradeEntry");
-var isRecord12 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isContentLine = /* @__PURE__ */ __name((x) => isRecord12(x) && typeof x.content === "string" && !("kind" in x), "isContentLine");
+var isRecord15 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isContentLine = /* @__PURE__ */ __name((x) => isRecord15(x) && typeof x.content === "string" && !("kind" in x), "isContentLine");
 function contentProblem(x) {
   if (x.content === "") return "content names no item";
   if (typeof x.piece !== "string" || !CONTENT_PIECES.includes(x.piece)) return "piece is not a content piece";
@@ -4959,6 +7076,8 @@ function parseExport(text) {
     if (story !== null) throw new Error(`line ${i + 1}: storyboard entry refused: ${story}`);
     const cmm = cmmTurnProblem(entry) ?? cmmTurnLinkProblem(entry, out);
     if (cmm !== null) throw new Error(`line ${i + 1}: cmm-turn entry refused: ${cmm}`);
+    const owl = owlResponseProblem(entry) ?? owlResponseLinkProblem(entry, out);
+    if (owl !== null) throw new Error(`line ${i + 1}: owl-response entry refused: ${owl}`);
     const rationale = rationaleProblem(entry) ?? rationaleLinkProblem(entry, out);
     if (rationale !== null) throw new Error(`line ${i + 1}: rationale entry refused: ${rationale}`);
     const savedProblem = savedRunProblem(entry) ?? savedRunLinkProblem(entry, out);
@@ -5038,7 +7157,7 @@ function entryShapeProblem(body) {
 __name(entryShapeProblem, "entryShapeProblem");
 var isDotSegment = /* @__PURE__ */ __name((seg) => /^(\.|%2e){1,2}$/i.test(seg), "isDotSegment");
 var MARK_INLINE_MAX = 1e6;
-var HttpError = (_a = class extends Error {
+var HttpError2 = (_b = class extends Error {
   constructor(status, message, body = {}) {
     super(message);
     __publicField(this, "status");
@@ -5046,17 +7165,17 @@ var HttpError = (_a = class extends Error {
     this.status = status;
     this.body = body;
   }
-}, __name(_a, "HttpError"), _a);
-var JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
-var send = /* @__PURE__ */ __name((status, body) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS }), "send");
-var sendRaw = /* @__PURE__ */ __name((status, body) => new Response(body, { status, headers: JSON_HEADERS }), "sendRaw");
+}, __name(_b, "HttpError"), _b);
+var JSON_HEADERS2 = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+var send2 = /* @__PURE__ */ __name((status, body) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS2 }), "send");
+var sendRaw = /* @__PURE__ */ __name((status, body) => new Response(body, { status, headers: JSON_HEADERS2 }), "sendRaw");
 var utf8 = new TextEncoder();
 var byteLength = /* @__PURE__ */ __name((s) => utf8.encode(s).byteLength, "byteLength");
 async function readBody(req, cap) {
   const declared = Number(req.headers.get("content-length") ?? "NaN");
   if (Number.isFinite(declared) && declared > cap) {
     await req.body?.cancel().catch(() => void 0);
-    throw new HttpError(413, `body over ${cap} bytes`);
+    throw new HttpError2(413, `body over ${cap} bytes`);
   }
   if (!req.body) return "";
   const reader = req.body.getReader();
@@ -5068,7 +7187,7 @@ async function readBody(req, cap) {
     size += value.byteLength;
     if (size > cap) {
       await reader.cancel().catch(() => void 0);
-      throw new HttpError(413, `body over ${cap} bytes`);
+      throw new HttpError2(413, `body over ${cap} bytes`);
     }
     chunks.push(value);
   }
@@ -5081,21 +7200,21 @@ async function readBody(req, cap) {
   return new TextDecoder().decode(all);
 }
 __name(readBody, "readBody");
-async function readJson(req, cap) {
+async function readJson2(req, cap) {
   const text = await readBody(req, cap);
   try {
     return JSON.parse(text);
   } catch {
-    throw new HttpError(400, "the body is not JSON");
+    throw new HttpError2(400, "the body is not JSON");
   }
 }
-__name(readJson, "readJson");
+__name(readJson2, "readJson");
 var randomKey = /* @__PURE__ */ __name(() => crypto.randomUUID(), "randomKey");
 function createEdgeUsersApi(o = {}) {
   const checks = o.checks ?? { entryProblem };
   const now = o.now ?? (() => Date.now());
   const newKey = o.newObjectKey ?? randomKey;
-  const unknownUser = /* @__PURE__ */ __name(() => new HttpError(404, "unknown user", { error: "unknown-user" }), "unknownUser");
+  const unknownUser = /* @__PURE__ */ __name(() => new HttpError2(404, "unknown user", { error: "unknown-user" }), "unknownUser");
   const userRow = /* @__PURE__ */ __name((db, slot) => db.prepare("SELECT made, place FROM users WHERE slot = ?").bind(slot), "userRow");
   const needUser = /* @__PURE__ */ __name(async (db, id) => {
     const row = await userRow(db, id).first();
@@ -5157,7 +7276,7 @@ function createEdgeUsersApi(o = {}) {
   }, "createUser");
   const append = /* @__PURE__ */ __name(async (env, id, sim, body) => {
     const shape = entryShapeProblem(body);
-    if (shape !== null) throw new HttpError(400, shape);
+    if (shape !== null) throw new HttpError2(400, shape);
     const e = body;
     const line = JSON.stringify(e);
     const [u, stored] = await env.DB.batch([
@@ -5167,13 +7286,13 @@ function createEdgeUsersApi(o = {}) {
     if (!u.results[0]) throw unknownUser();
     const rows = stored.results;
     const last = rows.length > 0 ? rows[rows.length - 1].seq : 0;
-    const refuse = /* @__PURE__ */ __name((held2, lastNow) => e.seq <= lastNow && held2.some((r) => r.line === line) ? send(200, { last: lastNow, already: true }) : send(409, { error: "seq", last: lastNow }), "refuse");
+    const refuse = /* @__PURE__ */ __name((held2, lastNow) => e.seq <= lastNow && held2.some((r) => r.line === line) ? send2(200, { last: lastNow, already: true }) : send2(409, { error: "seq", last: lastNow }), "refuse");
     if (e.seq !== last + 1) return refuse(rows, last);
     const lines = rows.map((r) => r.line);
     const prior = lines.length > 0 ? `${lines.join("\n")}
 ` : "";
     const problem = checks.entryProblem(prior, line);
-    if (problem !== null) throw new HttpError(400, `entry refused: ${problem}`);
+    if (problem !== null) throw new HttpError2(400, `entry refused: ${problem}`);
     const place = { sim, page: pageOfLines([...lines, line]), at: now() };
     const [ins] = await env.DB.batch([
       env.DB.prepare(
@@ -5187,7 +7306,7 @@ function createEdgeUsersApi(o = {}) {
         line
       )
     ]);
-    if ((ins.meta.changes ?? 0) > 0) return send(200, { last: e.seq });
+    if ((ins.meta.changes ?? 0) > 0) return send2(200, { last: e.seq });
     const now2 = await env.DB.prepare("SELECT seq, line FROM entries WHERE slot = ? AND sim = ? ORDER BY seq").bind(id, sim).all();
     if (!await userRow(env.DB, id).first()) throw unknownUser();
     const held = now2.results;
@@ -5217,14 +7336,14 @@ function createEdgeUsersApi(o = {}) {
         env.DB.prepare("DELETE FROM users WHERE slot IN (SELECT value FROM json_each(?))").bind(JSON.stringify(droppedSlots))
       ]);
     } catch (err) {
-      throw new HttpError(409, `the user is being reset elsewhere (${String(err?.message ?? err)})`, { error: "busy" });
+      throw new HttpError2(409, `the user is being reset elsewhere (${String(err?.message ?? err)})`, { error: "busy" });
     }
     await dropUnreferenced(env, objects);
     return n;
   }, "reset");
   const copy = /* @__PURE__ */ __name(async (env, id, to) => {
     await needUser(env.DB, id);
-    if (await userRow(env.DB, to).first()) throw new HttpError(409, "that id is taken", { error: "exists" });
+    if (await userRow(env.DB, to).first()) throw new HttpError2(409, "that id is taken", { error: "exists" });
     try {
       await env.DB.batch([
         env.DB.prepare("INSERT INTO users (slot, made, place) SELECT ?1, ?2, place FROM users WHERE slot = ?3").bind(to, now(), id),
@@ -5233,7 +7352,7 @@ function createEdgeUsersApi(o = {}) {
         env.DB.prepare("INSERT INTO pieces (slot, sim, item, piece, object) SELECT ?1, sim, item, piece, object FROM pieces WHERE slot = ?2").bind(to, id)
       ]);
     } catch {
-      throw new HttpError(409, "that id is taken", { error: "exists" });
+      throw new HttpError2(409, "that id is taken", { error: "exists" });
     }
   }, "copy");
   const putPiece = /* @__PURE__ */ __name(async (env, id, sim, item, piece, text) => {
@@ -5291,45 +7410,45 @@ function createEdgeUsersApi(o = {}) {
   }, "putMark");
   const route = /* @__PURE__ */ __name(async (req, env) => {
     const url = new URL(req.url);
-    if (url.pathname.split("/").some(isDotSegment)) throw new HttpError(400, "a bad path");
-    if (url.pathname !== API_BASE && !url.pathname.startsWith(`${API_BASE}/`)) throw new HttpError(404, "not an API route");
+    if (url.pathname.split("/").some(isDotSegment)) throw new HttpError2(400, "a bad path");
+    if (url.pathname !== API_BASE && !url.pathname.startsWith(`${API_BASE}/`)) throw new HttpError2(404, "not an API route");
     let parts;
     try {
       parts = url.pathname.slice(API_BASE.length).split("/").filter((p) => p !== "").map(decodeURIComponent);
     } catch {
-      throw new HttpError(400, "a bad path");
+      throw new HttpError2(400, "a bad path");
     }
     const method = req.method;
     if (parts.length === 0) {
-      if (method !== "GET") throw new HttpError(405, "method not allowed");
-      return send(200, { api: DEMO_USERS_API, version: DEMO_USERS_API_VERSION });
+      if (method !== "GET") throw new HttpError2(405, "method not allowed");
+      return send2(200, { api: DEMO_USERS_API, version: DEMO_USERS_API_VERSION });
     }
     const id = parts[0];
-    if (!isUserId(id)) throw new HttpError(400, "not a user id", { error: "bad-id" });
+    if (!isUserId(id)) throw new HttpError2(400, "not a user id", { error: "bad-id" });
     const rest = parts.slice(1);
     const key = `${method} ${rest.map((p, i) => i === 0 ? p : "*").join("/")}`;
     if (rest.length === 0) {
       if (method === "GET") return getUser(env, id);
       if (method === "PUT") {
         const made = await createUser(env, id);
-        return send(made ? 201 : 200, { id, made });
+        return send2(made ? 201 : 200, { id, made });
       }
-      throw new HttpError(405, "method not allowed");
+      throw new HttpError2(405, "method not allowed");
     }
     const sim = rest[1];
     const checkSim = /* @__PURE__ */ __name(() => {
-      if (sim === void 0 || !isSimKey(sim)) throw new HttpError(400, "not a simulation key", { error: "bad-sim" });
+      if (sim === void 0 || !isSimKey(sim)) throw new HttpError2(400, "not a simulation key", { error: "bad-sim" });
       return sim;
     }, "checkSim");
     const checkItem = /* @__PURE__ */ __name((s) => {
-      if (s === void 0 || !isItemName(s)) throw new HttpError(400, "not an item name", { error: "bad-item" });
+      if (s === void 0 || !isItemName(s)) throw new HttpError2(400, "not an item name", { error: "bad-item" });
       return s;
     }, "checkItem");
     switch (key) {
       case "POST records/*/*": {
         if (rest.length !== 3 || rest[2] !== "entries") break;
         const s = checkSim();
-        const body = await readJson(req, CAPS.entry);
+        const body = await readJson2(req, CAPS.entry);
         return append(env, id, s, body);
       }
       case "GET content/*/*/*":
@@ -5338,22 +7457,22 @@ function createEdgeUsersApi(o = {}) {
         const s = checkSim();
         const item = checkItem(rest[2]);
         const piece = rest[3];
-        if (!isPiece(piece)) throw new HttpError(400, "not a content piece", { error: "bad-piece" });
+        if (!isPiece(piece)) throw new HttpError2(400, "not a content piece", { error: "bad-piece" });
         await needUser(env.DB, id);
         if (method === "GET") {
           const row = await env.DB.prepare("SELECT object FROM pieces WHERE slot = ? AND sim = ? AND item = ? AND piece = ?").bind(id, s, item, piece).first();
           const obj = row ? await env.PIECES.get(row.object) : null;
-          if (!obj) throw new HttpError(404, "no such piece", { error: "no-piece" });
+          if (!obj) throw new HttpError2(404, "no such piece", { error: "no-piece" });
           return sendRaw(200, obj.body);
         }
         const text = await readBody(req, CAPS.content);
         try {
           JSON.parse(text);
         } catch {
-          throw new HttpError(400, "the body is not JSON");
+          throw new HttpError2(400, "the body is not JSON");
         }
         await putPiece(env, id, s, item, piece, text);
-        return send(200, { ok: true });
+        return send2(200, { ok: true });
       }
       case "DELETE content/*/*":
       case "DELETE content/*": {
@@ -5362,60 +7481,69 @@ function createEdgeUsersApi(o = {}) {
         const item = rest.length === 3 ? checkItem(rest[2]) : null;
         await needUser(env.DB, id);
         const removed = await deletePieces(env, id, s, item);
-        return send(200, item === null ? { removed } : { ok: true });
+        return send2(200, item === null ? { removed } : { ok: true });
       }
       case "PUT marks/*":
       case "DELETE marks/*": {
         if (rest.length !== 2) break;
         const k = rest[1];
-        if (!isMarkKey(k)) throw new HttpError(400, "not a mark key", { error: "bad-mark" });
-        const body = method === "PUT" ? await readJson(req, CAPS.mark) : null;
+        if (!isMarkKey(k)) throw new HttpError2(400, "not a mark key", { error: "bad-mark" });
+        const body = method === "PUT" ? await readJson2(req, CAPS.mark) : null;
         if (method === "PUT" && (typeof body !== "object" || body === null || typeof body.value !== "string")) {
-          throw new HttpError(400, "a mark is { value: <string> }");
+          throw new HttpError2(400, "a mark is { value: <string> }");
         }
         await needUser(env.DB, id);
         await putMark(env, id, k, method === "PUT" ? body.value : null);
-        return send(200, { ok: true });
+        return send2(200, { ok: true });
       }
       case "GET place":
       case "PUT place": {
         if (rest.length !== 1) break;
-        if (method === "GET") return send(200, { place: placeOf((await needUser(env.DB, id)).place) });
-        const body = await readJson(req, CAPS.small);
-        if (!isPlace(body)) throw new HttpError(400, "a place is { sim, page, at }");
+        if (method === "GET") return send2(200, { place: placeOf((await needUser(env.DB, id)).place) });
+        const body = await readJson2(req, CAPS.small);
+        if (!isPlace(body)) throw new HttpError2(400, "a place is { sim, page, at }");
         const r = await env.DB.prepare("UPDATE users SET place = ? WHERE slot = ?").bind(JSON.stringify({ sim: body.sim, page: body.page, at: body.at }), id).run();
         if ((r.meta.changes ?? 0) === 0) throw unknownUser();
-        return send(200, { ok: true });
+        return send2(200, { ok: true });
       }
       case "POST reset":
         if (rest.length !== 1) break;
-        return send(200, { backup: await reset(env, id) });
+        return send2(200, { backup: await reset(env, id) });
       case "POST copy": {
         if (rest.length !== 1) break;
-        const body = await readJson(req, CAPS.small);
+        const body = await readJson2(req, CAPS.small);
         const to = body && typeof body === "object" ? body.to : void 0;
-        if (!isUserId(to) || to === id) throw new HttpError(400, "not a new user id", { error: "bad-id" });
+        if (!isUserId(to) || to === id) throw new HttpError2(400, "not a new user id", { error: "bad-id" });
         await copy(env, id, to);
-        return send(201, { id: to });
+        return send2(201, { id: to });
       }
       default:
         break;
     }
-    throw new HttpError(404, "no such route");
+    throw new HttpError2(404, "no such route");
   }, "route");
   return /* @__PURE__ */ __name(async function edgeUsersApi(req, env) {
     const pathname = new URL(req.url).pathname;
-    if (pathname !== API_BASE && !pathname.startsWith(`${API_BASE}/`)) return send(404, { error: "not-found" });
+    if (pathname !== API_BASE && !pathname.startsWith(`${API_BASE}/`)) return send2(404, { error: "not-found" });
     try {
       return await route(req, env);
     } catch (e) {
-      if (e instanceof HttpError) return send(e.status, { error: e.message, message: e.message, ...e.body });
-      return send(500, { error: String(e?.message ?? e) });
+      if (e instanceof HttpError2) return send2(e.status, { error: e.message, message: e.message, ...e.body });
+      return send2(500, { error: String(e?.message ?? e) });
     }
   }, "edgeUsersApi");
 }
 __name(createEdgeUsersApi, "createEdgeUsersApi");
-var api = createEdgeUsersApi();
+function createApiRouter(o = {}) {
+  const users = createEdgeUsersApi(o.users);
+  const guidance = createEdgeGuidanceApi({ ...o.guidance, more: createTurns(o.upstream ? { fetch: o.upstream } : {}) });
+  return (req, env) => {
+    const { pathname } = new URL(req.url);
+    return pathname === GUIDANCE_API_BASE || pathname.startsWith(`${GUIDANCE_API_BASE}/`) ? guidance(req, env) : users(req, env);
+  };
+}
+__name(createApiRouter, "createApiRouter");
+var api = createApiRouter();
 var onRequest = /* @__PURE__ */ __name((context) => api(context.request, context.env), "onRequest");
 var onRequest2 = /* @__PURE__ */ __name((context) => {
   const url = new URL(context.request.url);
@@ -5527,7 +7655,7 @@ function parse(str, options) {
     options = {};
   }
   var tokens = lexer(str);
-  var _a2 = options.prefixes, prefixes = _a2 === void 0 ? "./" : _a2, _b = options.delimiter, delimiter = _b === void 0 ? "/#?" : _b;
+  var _a2 = options.prefixes, prefixes = _a2 === void 0 ? "./" : _a2, _b2 = options.delimiter, delimiter = _b2 === void 0 ? "/#?" : _b2;
   var result = [];
   var key = 0;
   var i = 0;
@@ -5703,7 +7831,7 @@ function tokensToRegexp(tokens, keys, options) {
   if (options === void 0) {
     options = {};
   }
-  var _a2 = options.strict, strict = _a2 === void 0 ? false : _a2, _b = options.start, start = _b === void 0 ? true : _b, _c = options.end, end = _c === void 0 ? true : _c, _d = options.encode, encode = _d === void 0 ? function(x) {
+  var _a2 = options.strict, strict = _a2 === void 0 ? false : _a2, _b2 = options.start, start = _b2 === void 0 ? true : _b2, _c = options.end, end = _c === void 0 ? true : _c, _d = options.encode, encode = _d === void 0 ? function(x) {
     return x;
   } : _d, _e = options.delimiter, delimiter = _e === void 0 ? "/#?" : _e, _f = options.endsWith, endsWith = _f === void 0 ? "" : _f;
   var endsWithRe = "[".concat(escapeString(endsWith), "]|$");
