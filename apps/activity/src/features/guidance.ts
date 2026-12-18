@@ -31,11 +31,29 @@ export interface GuidanceHandle {
   dispose(): void;
 }
 
+// The record's own identity: the session id of its FIRST `session` entry. Every page load appends a new `session`
+// entry with a new id, so the load's id changes on a reload while the record (and the learner) do not (unit G5; found
+// in the browser). A record that holds no session entry yet falls back to the load's id.
+export function stableSessionOf(entries: readonly EvidenceEntry[], sessionId: string): string {
+  const first = entries.find((e) => e.kind === "session");
+  return first && typeof (first as { sessionId?: unknown }).sessionId === "string" ? (first as { sessionId: string }).sessionId : sessionId;
+}
+
 export function guidanceHeader(entries: readonly EvidenceEntry[], sessionId: string, sim: string, task: string, resolved: ResolvedGuidance, build: string): JournalHeader {
-  const lastRung = entries.filter((e) => e.kind === "rung").at(-1)?.seq ?? 0;
+  // The visit: the seq of the `rung` entry that ENTERED the page the learner is on now. A reload re-enters the same
+  // page with a new `rung` entry (the convention of evidence/owl.ts and change-my-mind's restore); that is the same
+  // visit, so the visit's allowance, and the journal the server keeps for it, survive a reload (unit G5; found in the
+  // browser: a reload began a new visit and would have shown the glance again). Was: the last `rung` entry's seq.
+  let lastRung = 0;
+  let onPage: string | null = null;
+  for (const e of entries) {
+    if (e.kind !== "rung") continue;
+    if (e.enteredRung !== onPage) lastRung = e.seq;
+    onPage = e.enteredRung;
+  }
   return {
     schema: INTERACTION_SCHEMA,
-    generation: alias("gen", sessionId),
+    generation: alias("gen", stableSessionOf(entries, sessionId)),
     visit: `visit-${lastRung}`,
     build: asCode(build),
     sim: asCode(sim),
@@ -236,7 +254,7 @@ export async function prepareGuidance(o: {
     else if (!o.hasBoundedStart) why = "no-engine";
     else if (pilotExclusivityProblem(o.merged) !== null) why = "other-switches-on";
     if (pilot && why === null) {
-      arm = await client.assignment(alias("lrn", o.sessionId));
+      arm = await client.assignment(alias("lrn", stableSessionOf(o.entries, o.sessionId)));
       if (arm === null) why = "no-assignment";
       else if (arm === "wait") why = "arm-wait";
     }

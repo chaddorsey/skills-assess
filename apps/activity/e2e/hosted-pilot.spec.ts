@@ -27,8 +27,9 @@ const recorded = (name: string): any => structuredClone(FIXTURE.find((x) => x.ki
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
 const status = (page: Page): Promise<any> => page.evaluate(() => (window as any).__hazbot.guidance?.status() ?? null);
 const journal = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.guidance.journal());
+// (The Pages runtime serves the frame without `index.html` in its address.)
 const liveFrame = (page: Page): Frame => {
-  const f = page.frames().find((x) => x.url().includes("/sim/wildfire-model/index.html") && !x.url().includes("runSeed="));
+  const f = page.frames().find((x) => x.url().includes("/sim/wildfire-model") && !x.url().includes("runSeed="));
   if (!f) throw new Error("simulation frame not found");
   return f;
 };
