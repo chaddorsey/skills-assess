@@ -194,6 +194,9 @@ export function mountGuidance(
   // Learn BY THE SERVER, and the tutor's reply is shown in the tutor window, labelled live. Only with the live route.
   // A refusal or failure shows nothing and asks nothing more. The reply never touches the record or the journal.
   let turns = 0;
+  // The provider's request ID of each reply shown, so a turn made through the page can be traced (found in the L1
+  // trial: the page kept only the text, and the third turn's ID was lost). IDs only; never the reply's words.
+  const turnRequestIds: string[] = [];
   const learnerAlias = alias("lrn", stableSessionOf(o.record.entries(), o.record.sessionId));
   const unsubscribe = o.record.subscribe((entry) => {
     if (entry.kind === "owl-response" && route === "live" && o.server?.client && deliverer) {
@@ -201,6 +204,7 @@ export function mountGuidance(
       if (questionId !== null) {
         turns++;
         void o.server.client.turn(learnerAlias, questionId, entry.text).then((reply) => {
+          if (reply !== null && reply.requestId !== null) turnRequestIds.push(reply.requestId);
           if (reply !== null) void tutorReady.then((surface) => surface?.show({ text: reply.text, source: "live" }));
         });
       }
@@ -213,7 +217,7 @@ export function mountGuidance(
   o.debug.guidance = {
     session: () => JSON.parse(JSON.stringify(sink.header)) as JournalHeader,
     journal: () => JSON.parse(JSON.stringify(sink.rows())) as JournalRow[],
-    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null, turns }),
+    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null, turns, turnRequestIds: [...turnRequestIds] }),
   };
   // Unit T1 (features/tutor-surface.ts): the tutor window, only in a session with a tutor route (a recorded partner
   // transport, or a live Learn route this session may use). Loaded on demand; without a route nothing of it exists.

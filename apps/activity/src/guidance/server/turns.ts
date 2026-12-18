@@ -91,7 +91,19 @@ export function createTurns(o: { readonly fetch?: UpstreamFetch; readonly newKey
     // Counted BEFORE the call.
     const operation = newKey();
     await env.DB.prepare("INSERT INTO guidance_ledger (learner, operation, micro_usd, at, status) VALUES (?, ?, ?, ?, 'reserved')").bind(body.learner, operation, TURN_PRICE_MICRO_USD, tools.now()).run();
-    const settle = (status: string) => env.DB.prepare("UPDATE guidance_ledger SET status = ? WHERE operation = ?").bind(status, operation).run();
+    // The provider's request ID is kept with the row when there is one (migration 0003). A database that has not had
+    // that migration yet has no such column: the status is then written alone, and the turn still succeeds.
+    const settle = async (status: string, requestId: string | null = null): Promise<void> => {
+      if (requestId !== null) {
+        try {
+          await env.DB.prepare("UPDATE guidance_ledger SET status = ?, request_id = ? WHERE operation = ?").bind(status, requestId, operation).run();
+          return;
+        } catch {
+          /* no request_id column yet */
+        }
+      }
+      await env.DB.prepare("UPDATE guidance_ledger SET status = ? WHERE operation = ?").bind(status, operation).run();
+    };
 
     const headers = (key: string): Record<string, string> => ({
       Authorization: `Bearer ${env.FL_API_KEY!}`,
@@ -136,10 +148,10 @@ export function createTurns(o: { readonly fetch?: UpstreamFetch; readonly newKey
       if (turn.status !== 200) await refusal(turn, "turn");
       const reply = readEventStream(await turn.text());
       if (reply.error !== null || !reply.done || reply.text.trim() === "") {
-        await settle("failed");
+        await settle("failed", reply.requestId);
         throw new HttpError(502, "the provider's reply did not complete", { error: "upstream", stage: "stream", upstreamCode: reply.error, requestId: reply.requestId });
       }
-      await settle("settled");
+      await settle("settled", reply.requestId);
       return send(200, { ok: true, question: question.id, text: reply.text, safety: reply.safety, requestId: reply.requestId, chargeMicroUsd: reply.chargeMicroUsd, spentMicroUsd: used + TURN_PRICE_MICRO_USD, limitMicroUsd: limit });
     } catch (e) {
       if (e instanceof HttpError) {

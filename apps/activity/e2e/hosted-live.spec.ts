@@ -68,6 +68,11 @@ test("LIVE: an answer to the owl's question gets one ForeverLearning Learn reply
   const after = (await (await request.get(`${BASE}/api/guidance/config`)).json()) as any;
   expect(after.budget.spentMicroUsd - before.budget.spentMicroUsd).toBe(50_000);
   expect((await status(page)).turns).toBe(1);
+  // The provider's request ID of the turn is kept by the page (and by the server's ledger).
+  const ids = (await status(page)).turnRequestIds as string[];
+  expect(ids).toHaveLength(1);
+  expect(ids[0]).toMatch(/^req_[0-9a-f]{16,}$/);
+  console.log(`LIVE-REQUEST-ID ${ids[0]}`);
   const probe = reply.trim().slice(0, 30);
   expect(JSON.stringify(await record(page))).not.toContain(probe);
   expect(JSON.stringify(await page.evaluate(() => (window as any).__hazbot.guidance.journal()))).not.toContain(probe);

@@ -81,6 +81,7 @@ function world(respond: (call: Call, n: number) => Response | Promise<Response> 
 }
 const ASK = { learner: "lrn-abc123", question: "q-w-a2p3-difference", answer: ANSWER };
 const ledger = async () => (await base.DB.prepare("SELECT learner, micro_usd, status, at FROM guidance_ledger ORDER BY id").all<{ learner: string; micro_usd: number; status: string; at: number }>()).results;
+const requestIds = async () => (await base.DB.prepare("SELECT request_id FROM guidance_ledger ORDER BY id").all<{ request_id: string | null }>()).results.map((r) => r.request_id);
 
 describe("the five gated cases make zero upstream calls and write no ledger row", () => {
   it("the flag not exactly `true`; a placeholder or missing key; a wrong origin; no reviewer code; the budget exhausted", async () => {
@@ -151,6 +152,28 @@ describe("a live turn, with the fake upstream", () => {
     expect(await ledger()).toEqual([{ learner: "lrn-abc123", micro_usd: TURN_PRICE_MICRO_USD, status: "settled", at: 9000 }]);
     expect(r.text).not.toContain(KEY);
     expect(r.text).not.toContain("Bearer");
+  });
+
+  it("keeps the provider's request ID with the ledger row; a database without that column still settles the turn", async () => {
+    const w = world();
+    expect((await w.post(ASK)).status).toBe(200);
+    expect(await requestIds()).toEqual(["req-turn-1"]);
+    // The same turn against a database that has only migrations 0001 and 0002.
+    const mf2 = new Miniflare(convertV4MiniflareOptions({ modules: true, script: "export default { fetch() { return new Response('') } }", compatibilityDate: "2026-12-01", d1Databases: ["DB"], r2Buckets: ["PIECES"] }));
+    try {
+      const db2 = (await mf2.getD1Database("DB")) as unknown as ApiEnv["DB"];
+      for (const file of readdirSync(MIGRATIONS).sort().filter((f) => f < "0003")) {
+        const sql = readFileSync(path.join(MIGRATIONS, file), "utf8").split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+        for (const stmt of sql.split(";").map((x) => x.trim()).filter(Boolean)) await db2.prepare(stmt).run();
+      }
+      const router = createApiRouter({ upstream: async (url) => (url.endsWith("/v1/quest/sessions") ? new Response(JSON.stringify({ session_id: "sess-1" }), { status: 200 }) : new Response(GOOD, { status: 200 })) });
+      const res = await router(new Request("http://skills-assess.test/api/guidance/turns", { method: "POST", headers: { "Content-Type": "application/json", [REVIEW_CODE_HEADER]: CODE }, body: JSON.stringify(ASK) }), { DB: db2, PIECES: base.PIECES, GUIDANCE_REVIEW_CODE: CODE, ...LIVE } as ApiEnv);
+      expect(res.status).toBe(200);
+      expect((await res.json()).requestId).toBe("req-turn-1");
+      expect(await db2.prepare("SELECT status FROM guidance_ledger").first()).toEqual({ status: "settled" });
+    } finally {
+      await mf2.dispose();
+    }
   });
 
   it("a redirect is refused, never followed; the turn stays counted as failed", async () => {
