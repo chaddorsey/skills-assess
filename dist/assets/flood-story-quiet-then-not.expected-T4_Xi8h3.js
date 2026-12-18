@@ -1,0 +1,1 @@
+var e=`flood-story-quiet-then-not`,t=[{label:`story-reviewed-quiet`,code:`wait:quiet`},{label:`claim-rewritten-on-story`,code:`pick:invite-frame-comparison`},{label:`claim-rewritten-on-story/before-the-move`,code:`pick:invite-frame-comparison`}],n=1,r={id:e,steps:t,reservations:1};export{r as default,e as id,n as reservations,t as steps};

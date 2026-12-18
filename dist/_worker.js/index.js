@@ -22,7 +22,7 @@ var EXTRA_ANCHOR_IDS = ["right-panel-tab", "right-panel", "vegetation-key-switch
 var ANY_ANCHOR_IDS = [...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS];
 var PRESENTERS = ["hazbot", "activity", "sibling"];
 var INTERACTION_SCHEMA = "interaction.v1";
-var GUIDANCE_MODES = ["original", "local", "partner", "collaborative", "shadow"];
+var GUIDANCE_MODES = ["original", "local", "partner", "collaborative", "shadow", "chooser"];
 var WAIT_REASONS = [
   "already-inspected",
   "alternative-representation",
@@ -35,10 +35,14 @@ var WAIT_REASONS = [
   "budget",
   "unchanged-target",
   "missing-evidence",
-  "no-opportunity"
+  "no-opportunity",
+  // Unit C1: the chooser was asked and chose silence (a teaching decision, kept apart from every host reason above).
+  "advisor"
 ];
 var CANCEL_REASONS = ["new-run", "claim-revised", "evidence-detached", "editing", "student-acted", "goal-revised", "target-removed", "superseded"];
 var PARTNER_OUTCOMES = ["reply", "no-reply", "suppressed", "failed", "invalid", "stale"];
+var ADVISOR_OUTCOMES = ["invalid", "failed"];
+var NTO_RUBRIC = "nto.v1";
 var INTERACTION_EVENT_TYPES = [
   "boundary",
   "detected",
@@ -1810,6 +1814,48 @@ var WILDFIRE_PAGE_TABLE = [
     ]
   }
 ];
+var WILDFIRE_SIGN_WORDINGS = {
+  // SW-W-002
+  "ST-W-002": "To compare two zones fairly, you should change only the drought level and keep the terrain and vegetation the same.",
+  // SW-W-003
+  "ST-W-003": "Where the spark is put in a zone does not change how the fire spreads.",
+  // SW-W-004
+  "ST-W-004": "An answer about which zone spread faster has to match the runs actually done, and say why.",
+  // SW-W-005
+  "ST-W-005": "If you change the terrain and the drought together, you can still tell which one made the difference.",
+  // SW-W-009
+  "ST-W-009": "When you change only the wind speed, you should keep the spark in the same spot, because moving the spark can change how the fire spreads.",
+  // SW-W-010
+  "ST-W-010": "Wind helps a fire sometimes and not other times, so no one can say wind makes it spread faster.",
+  // SW-W-030
+  "ST-W-030": "To compare the forests fairly, you need every setting the same except the forest type.",
+  // SW-W-040
+  "ST-W-040": "Finding the steepness of a line on the graph doesn't tell you about the fire.",
+  // SW-W-041
+  "ST-W-041": "Where the firelines and helitacks are put changes which towns the fire reaches.",
+  // SW-W-042
+  "ST-W-042": "If the model shows a town is saved, a real fire would not burn it either.",
+  // SW-W-043
+  "ST-W-043": "You can improve your plan by trying different placements and comparing the runs.",
+  // SW-W-X001
+  "ST-X-001": "You can change several settings at once and still tell which one caused the difference."
+};
+var FLOOD_SIGN_WORDINGS = {
+  // SW-F-002
+  "ST-F-002": "Only one spot on the map will flood; the rest of the map stays dry.",
+  // SW-F-007
+  "ST-F-007": "To see what the rain does, you should change only one setting at a time.",
+  // SW-F-018
+  "ST-F-018": "You can say how sure you are and then explain why using what the model showed.",
+  // SW-F-021
+  "ST-F-021": "Where levees are placed matters, because water can go around the end of them.",
+  // SW-F-024
+  "ST-F-024": "If you can't be completely sure the levees work, it is better to wait than to build them.",
+  // SW-F-025
+  "ST-F-025": "You can be fairly sure about what the model shows and still not sure about a real flood.",
+  // SW-F-029
+  "ST-F-029": "With enough levees in the right places, the city can be kept dry, even in extreme rain."
+};
 var INTRO_STATEMENTS = [
   { id: "ST-FI-001", curriculum: "geo-flood-678", words: "Even in a big storm, most of the land on the map stays dry.", trueInModel: true, reader: { "kind": "peak-below-fraction", "fraction": 0.25, "mapAcres": 15815 }, hold: [{ item: "setting", id: "rain-amount", values: ["heavy"] }] },
   { id: "ST-FI-002", curriculum: "geo-flood-678", words: "In this storm, the water covers only a small part of the map.", trueInModel: true, reader: { "kind": "peak-below-fraction", "fraction": 0.25, "mapAcres": 15815 }, hold: [] },
@@ -3841,7 +3887,8 @@ function isDecisionCode(x) {
   if (head === "wait") return WAIT_REASONS.includes(tail);
   if (head === "defer") return tail === "until-boundary";
   if (head === "cancel") return CANCEL_REASONS.includes(tail);
-  if (head === "route") return tail === "partner";
+  if (head === "route") return tail === "partner" || tail === "advisor";
+  if (head === "advisor") return ADVISOR_OUTCOMES.includes(tail);
   if (head === "partner") return PARTNER_OUTCOMES.includes(tail);
   return false;
 }
@@ -3925,6 +3972,11 @@ function journalRowProblem(row, earlier) {
     case "learner":
       return beyond(p.seq, "the learner action's seq");
     case "interpretation":
+      if (p.rubric === NTO_RUBRIC) {
+        if (row.episodeId === void 0) return "an observed-act interpretation names no episode";
+        if (!Array.isArray(p.codes) || p.codes.length === 0) return "an observed-act interpretation carries no code";
+        if (!earlier.some((r) => r.episodeId === row.episodeId && r.payload.type === "delivery")) return `episode ${row.episodeId} has no delivery to interpret`;
+      }
       return beyond(p.effectiveCutoff.throughSeq, "the interpretation's throughSeq");
     default:
       return null;
@@ -4007,6 +4059,8 @@ function createEdgeGuidanceApi(o = {}) {
       reviewCode: reviewCodeSet(env) ? "required" : "unset",
       arms: ARMS,
       live: { learn: liveLearnProblem(env) === null },
+      // Unit C1: which stand-in answers `POST /api/guidance/choose` and whether it can (GuidanceOptions.chooser).
+      ...o.chooser ? { chooser: o.chooser(env) } : {},
       turnPriceMicroUsd: TURN_PRICE_MICRO_USD,
       budget
     });
@@ -4104,6 +4158,71 @@ function liveLearnProblem(env) {
   return null;
 }
 __name(liveLearnProblem, "liveLearnProblem");
+var CHOOSER_REASONS = [
+  "leave-the-learner-to-it",
+  "help-was-just-given",
+  "direct-attention-to-evidence",
+  "elicit-an-observation",
+  "elicit-an-explanation",
+  "offer-a-rival-idea",
+  "prompt-a-comparison",
+  "nothing-suitable-on-the-menu",
+  "other"
+];
+var isRecord2 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+function checkAnswer(raw, menu) {
+  let x = raw;
+  if (typeof x === "string") {
+    try {
+      x = JSON.parse(x);
+    } catch {
+      return { ok: false, why: "not-json" };
+    }
+  }
+  if (!isRecord2(x)) return { ok: false, why: "not-an-object" };
+  const keys = Object.keys(x).sort();
+  if (keys.length !== 2 || keys[0] !== "choice" || keys[1] !== "reason") return { ok: false, why: "not-exactly-choice-and-reason" };
+  if (typeof x.choice !== "string") return { ok: false, why: "choice-is-not-one-option" };
+  if (!menu.options.some((o) => o.id === x.choice)) return { ok: false, why: "option-not-on-the-menu" };
+  if (typeof x.reason !== "string" || !CHOOSER_REASONS.includes(x.reason)) return { ok: false, why: "reason-not-in-the-closed-list" };
+  return { ok: true, answer: { choice: x.choice, reason: x.reason } };
+}
+__name(checkAnswer, "checkAnswer");
+var looked = /* @__PURE__ */ __name((s) => s.graph.lookedAtSinceLatestRun === "student" || s.graph.lookedAtSinceLatestRun === "student-and-system", "looked");
+var committed = /* @__PURE__ */ __name((s) => s.claims.filter((c) => c.committed), "committed");
+var cites = /* @__PURE__ */ __name((s) => committed(s).some((c) => c.citesRuns.length + c.citesSaved.length > 0) || (s.storyboard?.frames ?? []).some((f) => f.kind === "claim" && f.saved.length > 0), "cites");
+var SCRIPTED_TABLE = [
+  // Help that is still open, or that the learner just put away: say nothing more.
+  { name: "help-open-or-declined", when: /* @__PURE__ */ __name((s) => s.priorHelp.some((h) => h.ended === "still-open") || s.priorHelp.at(-1)?.ended === "declined", "when"), want: [], reason: "help-was-just-given" },
+  // A run has ended and nobody has looked at its graph: point toward it, without words.
+  { name: "run-end/not-looked", when: /* @__PURE__ */ __name((s) => s.moment === "run-end" && s.graph.available && !looked(s), "when"), want: [{ form: "gesture", target: "graph-tab" }], reason: "direct-attention-to-evidence" },
+  // A run has ended, the learner has looked, and there is a claim: a rival idea to weigh, else a question.
+  { name: "run-end/looked/claim", when: /* @__PURE__ */ __name((s) => s.moment === "run-end" && looked(s) && committed(s).length > 0, "when"), want: [{ form: "sign" }, { form: "question" }], reason: "offer-a-rival-idea" },
+  // A run has ended and the learner has looked: ask what they see.
+  { name: "run-end/looked", when: /* @__PURE__ */ __name((s) => s.moment === "run-end" && looked(s), "when"), want: [{ form: "question" }, { form: "sign" }], reason: "elicit-an-observation" },
+  // A run has ended on a page with no graph signal and no claim yet: three ideas to choose among.
+  { name: "run-end/no-graph/no-claim", when: /* @__PURE__ */ __name((s) => s.moment === "run-end" && !s.graph.available && committed(s).length === 0, "when"), want: [{ form: "triad" }], reason: "offer-a-rival-idea" },
+  // A claim was just committed and cites nothing: toward the saved runs, without words.
+  { name: "claim-commit/uncited", when: /* @__PURE__ */ __name((s) => s.moment === "claim-commit" && committed(s).length > 0 && !cites(s), "when"), want: [{ form: "gesture", target: "saved-runs-shelf" }, { form: "question" }], reason: "direct-attention-to-evidence" },
+  // A claim was just committed and cites a run: ask for the reasoning, else a rival idea.
+  { name: "claim-commit/cited", when: /* @__PURE__ */ __name((s) => s.moment === "claim-commit" && cites(s), "when"), want: [{ form: "question" }, { form: "sign" }], reason: "elicit-an-explanation" },
+  // The story was just edited and holds two or more frames: toward the frames; else a question.
+  { name: "story-review/frames", when: /* @__PURE__ */ __name((s) => s.moment === "story-review" && (s.storyboard?.frames.length ?? 0) >= 2, "when"), want: [{ form: "gesture", target: "story-frames" }, { form: "question" }], reason: "prompt-a-comparison" },
+  // The story was just edited and holds a claim that cites nothing: toward the saved runs.
+  { name: "story-review/uncited", when: /* @__PURE__ */ __name((s) => s.moment === "story-review" && committed(s).length > 0 && !cites(s), "when"), want: [{ form: "gesture", target: "saved-runs-shelf" }], reason: "direct-attention-to-evidence" }
+];
+function scriptedChoice(request) {
+  const { state, menu } = request;
+  const row = SCRIPTED_TABLE.find((r) => r.when(state));
+  if (!row) return { choice: "wait", reason: "leave-the-learner-to-it", row: "no-row" };
+  for (const w of row.want) {
+    const option = menu.options.find((o) => o.form === w.form && (w.target === void 0 || o.target === w.target));
+    if (option) return { choice: option.id, reason: row.reason, row: row.name };
+  }
+  return { choice: "wait", reason: row.want.length === 0 ? row.reason : "nothing-suitable-on-the-menu", row: row.name };
+}
+__name(scriptedChoice, "scriptedChoice");
+var SCRIPTED_CHOOSER = "scripted";
 var GUIDANCE_CATALOG = {
   "shapes": {
     "schema": "guidance.shapes.v1",
@@ -4896,7 +5015,8 @@ var GUIDANCE_CATALOG = {
               "wildfire-model"
             ],
             "apV1": "highlight",
-            "status": "reviewed"
+            "status": "reviewed",
+            "menuPurpose": "Hazbot goes to the Graph tab and points at it, without opening it, so the learner may look at the graph of this run."
           }
         ]
       },
@@ -4919,7 +5039,8 @@ var GUIDANCE_CATALOG = {
               "wildfire-model"
             ],
             "apV1": "highlight",
-            "status": "reviewed"
+            "status": "reviewed",
+            "menuPurpose": "Hazbot glances at the Setup button, where the settings can be seen and changed, without saying what differs between runs."
           },
           {
             "id": "ask-what-else-changed",
@@ -4954,7 +5075,8 @@ var GUIDANCE_CATALOG = {
               "flooding-model"
             ],
             "apV1": "highlight",
-            "status": "reviewed"
+            "status": "reviewed",
+            "menuPurpose": "Hazbot goes to the shelf of saved runs and points at it, without attaching anything, so the learner may find a run that bears on their claim."
           }
         ]
       },
@@ -4998,7 +5120,8 @@ var GUIDANCE_CATALOG = {
               "flooding-model"
             ],
             "apV1": "highlight",
-            "status": "reviewed"
+            "status": "reviewed",
+            "menuPurpose": "Hazbot goes to the frames on the storyboard and points at them, without changing anything, so the learner may compare what they show."
           },
           {
             "id": "ask-what-differs-across-frames",
@@ -5684,7 +5807,23 @@ var GUIDANCE_CATALOG = {
         ],
         "text": "What difference between zones can you point to in your evidence?",
         "picture": null,
-        "review": "draft"
+        "review": "draft",
+        "nto": "PROMPTING_NEXT_STEP",
+        "heading": "ask for evidence",
+        "ntoReview": "proposed",
+        "editions": {
+          "verified": {
+            "830": "830/370873-ManagedInteractive",
+            "855": "855/374902-ManagedInteractive"
+          },
+          "related856": [
+            "856/375083-ManagedInteractive"
+          ]
+        },
+        "purpose": "Ask the learner to point to a difference between the zones in their own evidence.",
+        "menuNeeds": [
+          "focal-contrast"
+        ]
       },
       {
         "id": "q-w-a2p3-moisture",
@@ -5699,7 +5838,20 @@ var GUIDANCE_CATALOG = {
         ],
         "text": "How could the moisture in the plants account for the difference you saw?",
         "picture": "wildfire-drought-and-normal",
-        "review": "draft"
+        "review": "draft",
+        "nto": "PROMPTING_SELF_EXPLANATION",
+        "heading": "press for reasoning",
+        "ntoReview": "proposed",
+        "editions": {
+          "verified": {
+            "830": "830/370874-ManagedInteractive",
+            "855": "855/374901-ManagedInteractive"
+          },
+          "related856": [
+            "856/375086-ManagedInteractive"
+          ]
+        },
+        "purpose": "Ask the learner how the moisture in the plants could explain the difference they saw; a photo pair of a drought hillside and a normal one is shown with it."
       },
       {
         "id": "q-f-a2p1-together",
@@ -5713,7 +5865,11 @@ var GUIDANCE_CATALOG = {
         ],
         "text": "What do your trials suggest about how rainfall and duration work together?",
         "picture": null,
-        "review": "draft"
+        "review": "draft",
+        "nto": "PROMPTING_SELF_EXPLANATION",
+        "heading": "press for reasoning",
+        "ntoReview": "proposed",
+        "purpose": "Ask the learner what their trials suggest about how rainfall and duration work together."
       },
       {
         "id": "q-f-a2p1-combinations",
@@ -5727,7 +5883,559 @@ var GUIDANCE_CATALOG = {
         ],
         "text": "Which other combinations flooded the town? Which did not?",
         "picture": "flood-turkey-river-town",
-        "review": "draft"
+        "review": "draft",
+        "nto": "PROMPTING_NEXT_STEP",
+        "heading": "ask for evidence",
+        "ntoReview": "proposed",
+        "purpose": "Ask the learner which other combinations flooded the town and which did not; a photo of the town is shown with it."
+      }
+    ]
+  },
+  "nto": {
+    "schema": "guidance.nto.v1",
+    "version": 1,
+    "codes": [
+      {
+        "id": "ASKING_TO_CLARIFY_CONTEXT",
+        "meaning": "Clarify the problem the learner is working on.",
+        "family": "Tutoring support"
+      },
+      {
+        "id": "PROBING_PRIOR_KNOWLEDGE",
+        "meaning": "Find out what the learner already knows.",
+        "family": "Tutoring support"
+      },
+      {
+        "id": "PROBING_UNDERSTAND",
+        "meaning": "Check whether an explanation or step made sense.",
+        "family": "Tutoring support"
+      },
+      {
+        "id": "CORRECTING_OWN_ERROR",
+        "meaning": "The tutor acknowledges a mistake in their own work.",
+        "family": "Tutoring support"
+      },
+      {
+        "id": "STRATEGIZING",
+        "meaning": "Develop a plan with the learner.",
+        "family": "Tutoring support"
+      },
+      {
+        "id": "PROMPTING_RELATED_CONCEPTS",
+        "meaning": "Invite a connection to another concept.",
+        "family": "Learning support"
+      },
+      {
+        "id": "PROMPTING_ALTERNATIVE_REPRESENTATION",
+        "meaning": "Ask the learner to express the same idea in another form.",
+        "family": "Learning support"
+      },
+      {
+        "id": "PROMPTING_SELF_EXPLANATION",
+        "meaning": "Invite an account of how or why the learner arrived at an idea or action.",
+        "family": "Learning support"
+      },
+      {
+        "id": "PROMPTING_NEXT_STEP",
+        "meaning": "Invite the learner to supply the next step without giving new information.",
+        "family": "Learning support"
+      },
+      {
+        "id": "PROMPTING_SELF_CORRECTION",
+        "meaning": "Ask the learner to address a mistake without supplying a solution.",
+        "family": "Learning support"
+      },
+      {
+        "id": "FEEDBACK_CORRECT",
+        "meaning": "Explicitly mark a learner answer as correct.",
+        "family": "Learning support"
+      },
+      {
+        "id": "FEEDBACK_INCORRECT",
+        "meaning": "Explicitly mark a learner answer as incorrect.",
+        "family": "Learning support"
+      },
+      {
+        "id": "FEEDBACK_NEUTRAL",
+        "meaning": "Respond without judging correctness.",
+        "family": "Learning support"
+      },
+      {
+        "id": "REVOICING",
+        "meaning": "Paraphrase the learner\u2019s contribution.",
+        "family": "Learning support"
+      },
+      {
+        "id": "RESTATING",
+        "meaning": "Repeat the learner\u2019s contribution exactly.",
+        "family": "Learning support"
+      },
+      {
+        "id": "GIVING_HINT",
+        "meaning": "Offer a clue while leaving the solution open.",
+        "family": "Learning support"
+      },
+      {
+        "id": "GIVING_EXAMPLE",
+        "meaning": "Introduce a different instance to illustrate the idea.",
+        "family": "Learning support"
+      },
+      {
+        "id": "EXPLAINING_CONCEPTUAL",
+        "meaning": "Teach a concept or fact.",
+        "family": "Learning support"
+      },
+      {
+        "id": "EXPLAINING_PROCEDURAL",
+        "meaning": "Teach a procedure for solving the problem.",
+        "family": "Learning support"
+      },
+      {
+        "id": "GIVING_ANSWER",
+        "meaning": "Supply the solution directly.",
+        "family": "Learning support"
+      },
+      {
+        "id": "BUILDING_RAPPORT",
+        "meaning": "Develop the relationship with the learner.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "ENCOURAGING",
+        "meaning": "Encourage continued effort.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "ASKING_FEELING",
+        "meaning": "Invite the learner to describe how they feel.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "VALIDATING_FEELING",
+        "meaning": "Recognize the learner\u2019s expressed feelings.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "PRAISING_PROCESS",
+        "meaning": "Commend a strategy or approach.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "PRAISING_OUTCOME",
+        "meaning": "Commend a result.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "PRAISING_TRAITS",
+        "meaning": "Praise a personal characteristic.",
+        "family": "Social and motivational support"
+      },
+      {
+        "id": "TECHNICAL_ISSUES",
+        "meaning": "Address a technical problem with the interaction.",
+        "family": "Logistical support"
+      }
+    ],
+    "headings": [
+      {
+        "id": "frame",
+        "hazbotIds": [
+          "opening"
+        ],
+        "links": [
+          {
+            "code": "ASKING_TO_CLARIFY_CONTEXT",
+            "fit": "Proposed",
+            "when": "Only when the learner is invited to clarify the problem."
+          },
+          {
+            "code": "STRATEGIZING",
+            "fit": "Proposed",
+            "when": "Discuss how to investigate it together. An introduction alone does not count."
+          }
+        ],
+        "boundary": "The opening presents a scenario. Framing by itself has no dedicated NTO code.",
+        "cannot": null
+      },
+      {
+        "id": "elicit a prediction",
+        "hazbotIds": [
+          "policy:row-1",
+          "ladder:thinking-box",
+          "pose:card",
+          "pose:sibling-sign"
+        ],
+        "links": [
+          {
+            "code": "PROMPTING_NEXT_STEP",
+            "fit": "Conditional",
+            "when": "When making a prediction is the next task and no clue is given."
+          },
+          {
+            "code": "PROBING_PRIOR_KNOWLEDGE",
+            "fit": "Proposed",
+            "when": "Ask what they already know in a separate question. A prediction alone does not show prior knowledge."
+          }
+        ],
+        "boundary": "A prediction is its own science practice. Preserve that distinction.",
+        "cannot": null
+      },
+      {
+        "id": "ask for evidence",
+        "hazbotIds": [
+          "pose:card",
+          "pose:sibling-sign",
+          "pose:flood-card",
+          "policy:row-8"
+        ],
+        "links": [
+          {
+            "code": "PROMPTING_NEXT_STEP",
+            "fit": "Conditional",
+            "when": "Request a run or a specific observation as the next contribution."
+          },
+          {
+            "code": "PROMPTING_SELF_EXPLANATION",
+            "fit": "Conditional",
+            "when": "Require the learner to justify the connection to their claim. Merely asking for an attachment is insufficient."
+          }
+        ],
+        "boundary": "Distinguish fetching a run, locating an observation and explaining its relevance.",
+        "cannot": null
+      },
+      {
+        "id": "redirect to the model",
+        "hazbotIds": [
+          "ladder:setup-button",
+          "ladder:graph-tab",
+          "ladder:burned-region",
+          "attend:hazbot",
+          "attend:sibling"
+        ],
+        "links": [
+          {
+            "code": "GIVING_HINT",
+            "fit": "Conditional",
+            "when": "Only an explicit clue in words has a dialogue counterpart."
+          },
+          {
+            "code": "PROMPTING_ALTERNATIVE_REPRESENTATION",
+            "fit": "Proposed",
+            "when": "Ask the learner to translate a map pattern into a graph or description. Opening a graph is insufficient."
+          }
+        ],
+        "boundary": "Record a gesture as a cue. A silent glance or point has no NTO utterance label.",
+        "cannot": null
+      },
+      {
+        "id": "prompt comparison",
+        "hazbotIds": [
+          "policy:row-3",
+          "policy:row-2"
+        ],
+        "links": [
+          {
+            "code": "PROMPTING_NEXT_STEP",
+            "fit": "Conditional",
+            "when": "Ask for the contrast alone without a hint."
+          },
+          {
+            "code": "PROMPTING_SELF_EXPLANATION",
+            "fit": "Conditional",
+            "when": "Ask how the contrast informed a conclusion."
+          },
+          {
+            "code": "GIVING_HINT",
+            "fit": "Conditional",
+            "when": "A clue identifying an overlooked difference can precede the question."
+          }
+        ],
+        "boundary": "Separate noticing a contrast from explaining what it means.",
+        "cannot": null
+      },
+      {
+        "id": "prompt control of variables",
+        "hazbotIds": [
+          "policy:row-3",
+          "policy:row-2"
+        ],
+        "links": [
+          {
+            "code": "GIVING_HINT",
+            "fit": "Conditional",
+            "when": "Point out that more than one factor changed without giving the fix."
+          },
+          {
+            "code": "STRATEGIZING",
+            "fit": "Conditional",
+            "when": "Work out a comparison plan with the learner."
+          },
+          {
+            "code": "EXPLAINING_CONCEPTUAL",
+            "fit": "Close",
+            "when": "Wildfire row 3 reasonTell explains why changing one factor matters."
+          }
+        ],
+        "boundary": "The same goal can be served by a clue, a planning discussion or a direct explanation.",
+        "cannot": null
+      },
+      {
+        "id": "press for reasoning",
+        "hazbotIds": [
+          "policy:row-5",
+          "ladder:thinking-box"
+        ],
+        "links": [
+          {
+            "code": "PROMPTING_SELF_EXPLANATION",
+            "fit": "Close",
+            "when": "A request for a warrant is a close fit. Check the actual wording of row 5 before assigning it."
+          }
+        ],
+        "boundary": "Ask how an observation supports a conclusion. A yes/no invitation to revise may elicit no reasoning.",
+        "cannot": null
+      },
+      {
+        "id": "surface a rival idea",
+        "hazbotIds": [
+          "policy:statement-row",
+          "pose:card",
+          "pose:sibling-sign"
+        ],
+        "links": [
+          {
+            "code": "PROMPTING_SELF_EXPLANATION",
+            "fit": "Conditional",
+            "when": "Ask why the student prefers one account. A sign alone has no dialogue equivalent."
+          },
+          {
+            "code": "PROMPTING_SELF_CORRECTION",
+            "fit": "Conditional",
+            "when": "Only if the student owns the mistake and is asked to fix it. Challenging a sibling does not qualify."
+          }
+        ],
+        "boundary": "The sibling can hold the rival view. Never presume it is a student misconception.",
+        "cannot": null
+      },
+      {
+        "id": "connect to background",
+        "hazbotIds": [],
+        "links": [
+          {
+            "code": "PROMPTING_RELATED_CONCEPTS",
+            "fit": "Proposed",
+            "when": "Ask the learner to make the connection."
+          },
+          {
+            "code": "GIVING_EXAMPLE",
+            "fit": "Proposed",
+            "when": "Supply a distinct example for the learner to reason from."
+          }
+        ],
+        "boundary": "A useful transfer opportunity outside the mapped avatar moves.",
+        "cannot": "No move brings in outside background (readings, local events); the pages that do are non-simulation pages, out of scope (D8)."
+      },
+      {
+        "id": "discuss as a class",
+        "hazbotIds": [],
+        "links": [],
+        "boundary": "This is a participation structure. Code individual teacher turns separately if available.",
+        "cannot": "Whole-class: the avatar works with one student."
+      },
+      {
+        "id": "check understanding",
+        "hazbotIds": [
+          "pose:card",
+          "pose:sibling-sign"
+        ],
+        "links": [
+          {
+            "code": "PROBING_UNDERSTAND",
+            "fit": "Conditional",
+            "when": "Only a comprehension check qualifies. Agreeing with a claim is not a comprehension check."
+          },
+          {
+            "code": "PROMPTING_SELF_EXPLANATION",
+            "fit": "Conditional",
+            "when": "If the learner is explicitly asked to explain the position."
+          }
+        ],
+        "boundary": "Taking a stance is different from checking whether an explanation made sense.",
+        "cannot": null
+      },
+      {
+        "id": "extend",
+        "hazbotIds": [
+          "page-change"
+        ],
+        "links": [
+          {
+            "code": "PROMPTING_RELATED_CONCEPTS",
+            "fit": "Proposed",
+            "when": "A transfer question would add a substantive connection to the next inquiry."
+          }
+        ],
+        "boundary": "Page navigation itself is not an instructional utterance.",
+        "cannot": null
+      },
+      {
+        "id": "orient to the interface",
+        "hazbotIds": [
+          "tour:a2p3",
+          "tour:a2p4",
+          "tour:a2p5",
+          "script:flood-tour",
+          "ladder:graph-tab",
+          "ladder:setup-button",
+          "tour:affordance"
+        ],
+        "links": [
+          {
+            "code": "TECHNICAL_ISSUES",
+            "fit": "Conditional",
+            "when": "Only for actual technical trouble. Ordinary navigation is outside this code."
+          },
+          {
+            "code": "EXPLAINING_PROCEDURAL",
+            "fit": "Conditional",
+            "when": "Only when teaching a problem-solving procedure, beyond a button tour."
+          }
+        ],
+        "boundary": "Keep tours and interface help distinct from solving a science problem.",
+        "cannot": null
+      },
+      {
+        "id": "teacher background",
+        "hazbotIds": [],
+        "links": [],
+        "boundary": "Teacher-facing notes can inform authoring. They are outside student dialogue.",
+        "cannot": "Teacher-facing: content for the teacher, not a move toward a student."
+      }
+    ],
+    "responder": [
+      {
+        "move": "ask-for-run",
+        "heading": "ask for evidence",
+        "code": "PROMPTING_NEXT_STEP",
+        "fit": "Candidate",
+        "why": "Requests an artifact. It does not demand an explanation."
+      },
+      {
+        "move": "ask-which",
+        "heading": "ask for evidence",
+        "code": "PROMPTING_NEXT_STEP",
+        "fit": "Candidate",
+        "why": "Requests a specific observation. Code self-explanation only if wording asks how that observation supports the claim."
+      },
+      {
+        "move": "not-yet",
+        "heading": "surface a rival idea",
+        "code": "FEEDBACK_NEUTRAL",
+        "fit": "Conditional",
+        "why": "Withholds persuasion. Review possible implicit negative feedback."
+      },
+      {
+        "move": "reconsider",
+        "heading": "surface a rival idea",
+        "code": "FEEDBACK_NEUTRAL",
+        "fit": "Candidate",
+        "why": "Signals a change in the sibling\u2019s stance. No verdict on the student."
+      },
+      {
+        "move": "concede",
+        "heading": "surface a rival idea",
+        "code": null,
+        "fit": "Local only",
+        "why": "Persuasion ends the exchange. This is neither a science grade nor automatic evidence of understanding."
+      },
+      {
+        "move": "close",
+        "heading": null,
+        "code": null,
+        "fit": "Local only",
+        "why": "Ends the exchange. Preserve who chose to close."
+      }
+    ]
+  },
+  "family": {
+    "schema": "guidance.family.v1",
+    "version": 1,
+    "moves": [
+      {
+        "id": "sign-w-a2p3-two-factors",
+        "form": "sign",
+        "sim": "wildfire-model",
+        "page": "a2p3",
+        "boundary": "run-end",
+        "needs": [
+          "focal-contrast",
+          "graph-inspected"
+        ],
+        "statements": [
+          "ST-W-005"
+        ],
+        "triad": null,
+        "purpose": "One sibling holds up a rival idea about telling two changed factors apart, for the learner to weigh, test or dismiss.",
+        "nto": null,
+        "review": "binding-unreviewed"
+      },
+      {
+        "id": "triad-w-a2p3-iw6",
+        "form": "triad",
+        "sim": "wildfire-model",
+        "page": "a2p3",
+        "boundary": "run-end",
+        "needs": [
+          "runs-1",
+          "no-claim"
+        ],
+        "statements": [
+          "ST-W-001",
+          "ST-WI-005",
+          "ST-WI-006"
+        ],
+        "triad": "IW-6",
+        "purpose": "Three siblings each hold a different idea about how the fire spreads; the learner may pick one to look into.",
+        "nto": null,
+        "review": "binding-unreviewed"
+      },
+      {
+        "id": "sign-f-a2p1-heavy-rain",
+        "form": "sign",
+        "sim": "flooding-model",
+        "page": "a2p1",
+        "boundary": "claim-commit",
+        "needs": [
+          "claim-committed",
+          "runs-2"
+        ],
+        "statements": [
+          "ST-F-005"
+        ],
+        "triad": null,
+        "purpose": "One sibling holds up a rival idea about heavy rain and short storms, for the learner to weigh against their claim.",
+        "nto": null,
+        "review": "binding-unreviewed"
+      },
+      {
+        "id": "triad-f-a2p1-tr03",
+        "form": "triad",
+        "sim": "flooding-model",
+        "page": "a2p1",
+        "boundary": "run-end",
+        "needs": [
+          "runs-1",
+          "no-claim"
+        ],
+        "statements": [
+          "ST-F-008",
+          "ST-F-005",
+          "ST-F-006"
+        ],
+        "triad": "TR-F-03",
+        "purpose": "Three siblings each hold a different idea about how the amount of rain and the storm's length decide the flood; the learner may pick one to look into.",
+        "nto": null,
+        "review": "binding-unreviewed"
       }
     ]
   }
@@ -5735,10 +6443,272 @@ var GUIDANCE_CATALOG = {
 var DRAFT_QUESTIONS = GUIDANCE_CATALOG.probes.drafts;
 var questionById = /* @__PURE__ */ __name((id) => DRAFT_QUESTIONS.find((q) => q.id === id) ?? null, "questionById");
 var ASK_OWL_PREFIX = "ask-owl-";
+var FAMILY_MOVES = GUIDANCE_CATALOG.family.moves;
+var SHOW_PREFIX = "show-";
+var showMove = /* @__PURE__ */ __name((id) => `${SHOW_PREFIX}${id}`, "showMove");
+var has = /* @__PURE__ */ __name((o, id) => Object.prototype.hasOwnProperty.call(o, id), "has");
+function signWordsOf(id) {
+  const row = WILDFIRE_STATEMENTS.find((r) => r.id === id) ?? FLOOD_TRIAD_STATEMENTS.find((r) => r.id === id) ?? INTRO_STATEMENTS.find((r) => r.id === id);
+  if (!row) return null;
+  return has(WILDFIRE_SIGN_WORDINGS, id) ? WILDFIRE_SIGN_WORDINGS[id] : has(FLOOD_SIGN_WORDINGS, id) ? FLOOD_SIGN_WORDINGS[id] : row.words;
+}
+__name(signWordsOf, "signWordsOf");
+function signsFor(move, siblings) {
+  if (siblings.length < move.statements.length) return null;
+  const out = [];
+  for (const [i, id] of move.statements.entries()) {
+    const text = signWordsOf(id);
+    if (text === null) return null;
+    out.push({ sibling: siblings[i], idea: id, text });
+  }
+  return out;
+}
+__name(signsFor, "signsFor");
+var MOVES2 = GUIDANCE_CATALOG.moves.moves;
+var GUIDANCE_PAGE_ANCHORS = {
+  // The shelf of saved runs (features/saved-runs.ts).
+  "page:saved-runs": { by: "css", selector: '[data-testid="saved-runs-shelf"]' },
+  // The storyboard's paper, where its frames are (storyboard/editor.ts); it has no size while the storyboard is shut.
+  "page:story-paper": { by: "css", selector: '[data-testid="storyboard-paper"]' }
+};
+var css = /* @__PURE__ */ __name((anchor) => GUIDANCE_PAGE_ANCHORS[anchor].selector, "css");
+var STATIC = {
+  "wildfire-model/a2p3": [
+    { id: "graph-tab", what: "the Graph tab", locator: { by: "anchor", id: "right-panel-tab" }, ladder: "graph-tab" },
+    { id: "setup-button", what: "the Setup button", locator: { by: "anchor", id: "terrain-button" }, ladder: "setup-button" },
+    { id: "graph-line-zone1", what: "zone 1's line on the graph", locator: { by: "graph", series: "zone1" } },
+    { id: "graph-line-zone2", what: "zone 2's line on the graph", locator: { by: "graph", series: "zone2" } },
+    { id: "drought-zone1", what: "zone 1's drought control", locator: { by: "none", why: "no-anchor-for-a-zones-drought-control" } },
+    { id: "drought-zone2", what: "zone 2's drought control", locator: { by: "none", why: "no-anchor-for-a-zones-drought-control" } }
+  ],
+  "flooding-model/a2p1": [
+    { id: "saved-runs-shelf", what: "the shelf of saved runs", locator: { by: "css", selector: css("page:saved-runs") }, pageAnchor: "page:saved-runs" },
+    { id: "story-frames", what: "the frames on the storyboard's paper", locator: { by: "css", selector: css("page:story-paper") }, pageAnchor: "page:story-paper" }
+  ]
+};
+var REALIZATION_TARGETS = {
+  "glance-graph-tab": "graph-tab",
+  "glance-setup-button": "setup-button",
+  "glance-evidence-shelf": "saved-runs-shelf",
+  "glance-story-frames": "story-frames"
+};
+var MENU_VERSION = "move-choice.v1";
+function catalogOption(move, sim) {
+  if (move.startsWith(ASK_OWL_PREFIX)) {
+    const q = DRAFT_QUESTIONS.find((x) => x.id === move.slice(ASK_OWL_PREFIX.length) && x.sim === sim);
+    return q && q.purpose !== void 0 ? { entry: { move, realization: move, form: "question", nto: q.nto ?? null }, presenter: "owl", purpose: q.purpose, target: null, words: [q.text] } : null;
+  }
+  if (move.startsWith("show-")) {
+    const m = FAMILY_MOVES.find((x) => showMove(x.id) === move && x.sim === sim);
+    const signs = m ? signsFor(m, ["chick", "crocodile", "rabbit"]) : null;
+    return m && signs ? { entry: { move, realization: move, form: m.form, nto: m.nto }, presenter: m.form === "sign" ? "sibling" : "siblings", purpose: m.purpose, target: null, words: signs.map((x) => x.text) } : null;
+  }
+  const found = GUIDANCE_CATALOG.moves.moves.find((m) => m.id === move);
+  const z = found?.realizations?.find((x) => x.status === "reviewed" && x.channel === "wordless" && x.sims.includes(sim));
+  const target = z ? REALIZATION_TARGETS[z.id] ?? null : null;
+  return z && z.menuPurpose !== void 0 && target !== null && move !== "wait" ? { entry: { move, realization: z.id, form: "gesture", nto: null }, presenter: "hazbot", purpose: z.menuPurpose, target } : null;
+}
+__name(catalogOption, "catalogOption");
+var WAIT_OPTION = { id: "wait", move: "wait", presenter: "none", form: "wait", purpose: "Do nothing now and leave the learner to it.", target: null };
+var STATE_VERSION = "investigation.state.v1";
+var STATE_MAX_BYTES = 6e3;
+var OPENAI_ORIGIN = "https://api.openai.com";
+var OPENAI_MODEL = "gpt-5.4-mini-2026-03-17";
+var OPENAI_CHOOSER = `openai-${OPENAI_MODEL}`;
+var CHOOSER_CALL_CAP_DEFAULT = 20;
+var CHOOSER_CALL_CAP_MAX = 360;
+var MAX_INPUT_TOKENS = 4e3;
+var MAX_OUTPUT_TOKENS = 600;
+var CHOOSE_BODY_CAP = 24 * 1024;
+var MENU_MAX_OPTIONS = 12;
+var CHOOSE_TIMEOUT_MS = 3e4;
+var isRecord3 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var bytes = /* @__PURE__ */ __name((s) => new TextEncoder().encode(s).byteLength, "bytes");
+var standinOf = /* @__PURE__ */ __name((env) => env.CHOOSER_STANDIN === "openai" ? "openai" : "scripted", "standinOf");
+function liveChooserProblem(env) {
+  if (env.CHOOSER_LIVE_ENABLED !== "true") return "flag";
+  const key = env.OPENAI_API_KEY ?? "";
+  if (key.length < 20 || !key.startsWith("sk-") || /your|placeholder|paste|example|xxxx|<|>|\s/i.test(key)) return "key";
+  if ((env.OPENAI_BASE_URL ?? "") !== OPENAI_ORIGIN) return "origin";
+  return null;
+}
+__name(liveChooserProblem, "liveChooserProblem");
+var callCap = /* @__PURE__ */ __name((env) => {
+  const n = Number(env.CHOOSER_CALL_CAP);
+  return env.CHOOSER_CALL_CAP !== void 0 && Number.isInteger(n) && n >= 0 ? Math.min(n, CHOOSER_CALL_CAP_MAX) : CHOOSER_CALL_CAP_DEFAULT;
+}, "callCap");
+var chooserConfig = /* @__PURE__ */ __name((env) => {
+  const standin = standinOf(env);
+  return { standin, available: standin === "scripted" || liveChooserProblem(env) === null, chooser: standin === "scripted" ? SCRIPTED_CHOOSER : OPENAI_CHOOSER };
+}, "chooserConfig");
+var PLAIN = /^[A-Za-z0-9 :_.#@/+=-]{0,80}$/;
+function badString(x) {
+  if (typeof x === "string") return PLAIN.test(x) ? null : x;
+  if (Array.isArray(x)) {
+    for (const v of x) {
+      const b = badString(v);
+      if (b !== null) return b;
+    }
+    return null;
+  }
+  if (isRecord3(x)) {
+    for (const [k, v] of Object.entries(x)) {
+      if (!PLAIN.test(k)) return k;
+      const b = badString(v);
+      if (b !== null) return b;
+    }
+  }
+  return null;
+}
+__name(badString, "badString");
+function checkedState(x) {
+  if (!isRecord3(x) || x.version !== STATE_VERSION || !isRecord3(x.task) || typeof x.task.simulation !== "string") throw new HttpError(400, "the state is not an investigation.state.v1 packet", { error: "state" });
+  if (bytes(JSON.stringify(x)) > STATE_MAX_BYTES) throw new HttpError(413, `the state is over ${STATE_MAX_BYTES} bytes`, { error: "state-size" });
+  if (Array.isArray(x.claims) && x.claims.some((c) => isRecord3(c) && "text" in c)) throw new HttpError(400, "claim text is not accepted by this route", { error: "claim-text" });
+  if (badString(x) !== null) throw new HttpError(400, "the state holds a string that is not a short plain value", { error: "state-text" });
+  return x;
+}
+__name(checkedState, "checkedState");
+function rebuiltMenu(x, sim) {
+  if (!isRecord3(x) || x.version !== MENU_VERSION || !isAlias(x.request) || !Array.isArray(x.options)) throw new HttpError(400, "the menu is not a move-choice.v1 menu", { error: "menu" });
+  if (x.options.length < 1 || x.options.length > MENU_MAX_OPTIONS) throw new HttpError(400, `a menu holds 1 to ${MENU_MAX_OPTIONS} options`, { error: "menu" });
+  const options = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const [i, o] of x.options.entries()) {
+    if (!isRecord3(o) || typeof o.id !== "string" || typeof o.move !== "string") throw new HttpError(400, "a menu option has no id or move", { error: "menu" });
+    if (seen.has(o.id)) throw new HttpError(400, "two options share an id", { error: "menu" });
+    seen.add(o.id);
+    if (i === 0) {
+      if (o.id !== WAIT_OPTION.id || o.move !== "wait") throw new HttpError(400, "the first option is not wait", { error: "menu" });
+      options.push(WAIT_OPTION);
+      continue;
+    }
+    if (!/^o[a-z0-9]{1,16}$/.test(o.id)) throw new HttpError(400, "an option id is not an opaque id", { error: "menu" });
+    const c = catalogOption(o.move, sim);
+    if (c === null || (o.target ?? null) !== c.target) throw new HttpError(400, "a menu option is not a move of the catalog", { error: "unknown-move" });
+    options.push({ id: o.id, move: c.entry.move, presenter: c.presenter, form: c.entry.form, purpose: c.purpose, target: c.target, ...c.words ? { words: c.words } : {} });
+  }
+  return { version: MENU_VERSION, request: x.request, options };
+}
+__name(rebuiltMenu, "rebuiltMenu");
+var CHOOSER_INSTRUCTIONS = [
+  "You are standing in for a tutor beside a middle-school student who is running their own investigation in a science simulation.",
+  "You are given `state`: plain facts about what the student has done so far on this page (runs and their settings, what was looked at, claims by id only, saved runs, a storyboard, help already given, and what could not be read). You are never given the student's own words.",
+  "You are given `menu`: every move that could be put in front of the student right now. Each option has an id, who presents it, its form, a plain purpose, and for a worded move the exact words that would be shown.",
+  "Decide what a good tutor would do at this moment. Choose exactly ONE option, or choose `wait`. Waiting is a full teaching decision, not a failure: the student leads the investigation, and most moments need nothing.",
+  "Do not choose a move only because it is available. Prefer the least help that would serve the student's own purpose. Never try to give the student the answer.",
+  "Reply with one JSON object and nothing else: `choice` is the id of one option exactly as written in the menu (or `wait`), and `reason` is the one category that best fits why."
+].join("\n");
+function openAiBody(state, menu) {
+  return {
+    model: OPENAI_MODEL,
+    store: false,
+    reasoning_effort: "none",
+    max_completion_tokens: MAX_OUTPUT_TOKENS,
+    messages: [
+      { role: "system", content: CHOOSER_INSTRUCTIONS },
+      { role: "user", content: JSON.stringify({ state, menu }) }
+    ],
+    response_format: {
+      type: "json_schema",
+      json_schema: {
+        name: "move_choice",
+        strict: true,
+        schema: {
+          type: "object",
+          additionalProperties: false,
+          required: ["choice", "reason"],
+          properties: { choice: { type: "string", enum: menu.options.map((o) => o.id) }, reason: { type: "string", enum: [...CHOOSER_REASONS] } }
+        }
+      }
+    }
+  };
+}
+__name(openAiBody, "openAiBody");
+var estimatedInputTokens = /* @__PURE__ */ __name((body) => Math.ceil(bytes(JSON.stringify(body.messages ?? [])) / 2), "estimatedInputTokens");
+function createChoose(o = {}) {
+  const upstream = o.fetch ?? ((url, init) => fetch(url, init));
+  const newKey = o.newKey ?? (() => crypto.randomUUID());
+  return /* @__PURE__ */ __name(async function choose(name, req, env, tools) {
+    if (name !== "choose") return null;
+    if (req.method !== "POST") throw new HttpError(405, "choose takes POST");
+    requireReviewer(req, env);
+    const body = await readJson(req, CHOOSE_BODY_CAP);
+    if (!isRecord3(body) || !isAlias(body.learner)) throw new HttpError(400, "the body is not { learner, state, menu }");
+    const extra = Object.keys(body).filter((k) => !["learner", "state", "menu"].includes(k));
+    if (extra.length > 0) throw new HttpError(400, "the body carries a field this endpoint does not take", { error: "unknown-field" });
+    const state = checkedState(body.state);
+    const menu = rebuiltMenu(body.menu, state.task.simulation);
+    if (standinOf(env) === "scripted") {
+      const a = scriptedChoice({ state, menu });
+      return send(200, { ok: true, chooser: SCRIPTED_CHOOSER, outcome: "choice", choice: a.choice, reason: a.reason, requestId: null });
+    }
+    const why = liveChooserProblem(env);
+    if (why !== null) throw new HttpError(503, "the live chooser is disabled on this server", { error: "live-disabled", why });
+    const request = openAiBody(state, menu);
+    if (estimatedInputTokens(request) > MAX_INPUT_TOKENS) throw new HttpError(413, "the request would pass the input token limit", { error: "token-limit", limit: MAX_INPUT_TOKENS });
+    let used;
+    let over;
+    try {
+      used = (await env.DB.prepare("SELECT COUNT(*) AS n FROM guidance_ledger WHERE provider = 'openai'").first())?.n ?? 0;
+      over = (await env.DB.prepare("SELECT COUNT(*) AS n FROM guidance_ledger WHERE provider = 'openai' AND (input_tokens > ? OR output_tokens > ?)").bind(MAX_INPUT_TOKENS, MAX_OUTPUT_TOKENS).first())?.n ?? 0;
+    } catch {
+      throw new HttpError(503, "the ledger cannot count chooser calls", { error: "live-disabled", why: "ledger" });
+    }
+    const cap = callCap(env);
+    if (used >= cap) throw new HttpError(429, "the call limit is reached", { error: "call-cap", cap, used });
+    if (over > 0) throw new HttpError(429, "a token limit was passed; no further call is made", { error: "token-limit" });
+    const operation = `openai:${newKey()}`;
+    await env.DB.prepare("INSERT INTO guidance_ledger (learner, operation, micro_usd, at, status, provider) VALUES (?, ?, 0, ?, 'reserved', 'openai')").bind(body.learner, operation, tools.now()).run();
+    const settle = /* @__PURE__ */ __name((status, http, requestId2, input2, output2) => env.DB.prepare("UPDATE guidance_ledger SET status = ?, http_status = ?, request_id = ?, input_tokens = ?, output_tokens = ? WHERE operation = ?").bind(status, http, requestId2, input2, output2, operation).run(), "settle");
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), CHOOSE_TIMEOUT_MS);
+    let res;
+    try {
+      res = await upstream(`${OPENAI_ORIGIN}/v1/chat/completions`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, "Content-Type": "application/json", "User-Agent": "hazbot-experimental/1" },
+        body: JSON.stringify(request),
+        redirect: "manual",
+        signal: ac.signal
+      });
+    } catch {
+      await settle("failed", null, null, null, null);
+      throw new HttpError(502, "the model provider could not be reached", { error: "upstream", stage: "network" });
+    } finally {
+      clearTimeout(timer);
+    }
+    const requestId = res.headers.get("x-request-id");
+    if (res.status >= 300 && res.status < 400) {
+      await settle("failed", res.status, requestId, null, null);
+      throw new HttpError(502, "the model provider answered with a redirect, which is refused", { error: "upstream", stage: "redirect", upstreamStatus: res.status, requestId });
+    }
+    let json = null;
+    try {
+      json = await res.json();
+    } catch {
+    }
+    if (res.status !== 200) {
+      const code = isRecord3(json) && isRecord3(json.error) && typeof json.error.code === "string" ? json.error.code : null;
+      await settle("failed", res.status, requestId, null, null);
+      throw new HttpError(502, "the model provider refused", { error: "upstream", stage: "call", upstreamStatus: res.status, upstreamCode: code, requestId });
+    }
+    const usage = isRecord3(json) && isRecord3(json.usage) ? json.usage : {};
+    const input = typeof usage.prompt_tokens === "number" ? usage.prompt_tokens : null;
+    const output = typeof usage.completion_tokens === "number" ? usage.completion_tokens : null;
+    const message = isRecord3(json) && Array.isArray(json.choices) && isRecord3(json.choices[0]) && isRecord3(json.choices[0].message) ? json.choices[0].message : null;
+    const content = message && typeof message.content === "string" ? message.content : null;
+    const checked = content === null ? { ok: false, why: message && typeof message.refusal === "string" ? "refused" : "no-content" } : checkAnswer(content, menu);
+    await settle(checked.ok ? "settled" : "invalid", res.status, requestId, input, output);
+    if (!checked.ok) return send(200, { ok: true, chooser: OPENAI_CHOOSER, outcome: "invalid", why: checked.why, requestId });
+    return send(200, { ok: true, chooser: OPENAI_CHOOSER, outcome: "choice", choice: checked.answer.choice, reason: checked.answer.reason, requestId });
+  }, "choose");
+}
+__name(createChoose, "createChoose");
 var FL_API_VERSION = "2026-12-01";
 var ANSWER_MAX_CHARS = 1e3;
 var UPSTREAM_TIMEOUT_MS = 12e4;
-var isRecord2 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord4 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var SUBJECT = { "wildfire-model": "Wildfire science investigation", "flooding-model": "Flood science investigation" };
 function readEventStream(body) {
   const parts = { display: [], conversation: [] };
@@ -5755,14 +6725,14 @@ function readEventStream(body) {
     } catch {
       continue;
     }
-    if (!isRecord2(e)) continue;
+    if (!isRecord4(e)) continue;
     if (e.type === "metadata" && typeof e.request_id === "string") requestId = e.request_id;
     else if (e.type === "content" && typeof e.text === "string" && (e.part === "display" || e.part === "conversation")) parts[e.part].push(e.text);
     else if ((e.type === "safety_status" || e.type === "safety_update") && typeof e.level === "string") safety = e.level;
     else if (e.type === "error") error = typeof e.code === "string" ? e.code : "error";
     else if (e.type === "done") {
       done = true;
-      const c = isRecord2(e.commercial) && isRecord2(e.commercial.charge) ? e.commercial.charge.amount_micro_usd : null;
+      const c = isRecord4(e.commercial) && isRecord4(e.commercial.charge) ? e.commercial.charge.amount_micro_usd : null;
       if (typeof c === "number") charge = c;
     }
   }
@@ -5778,7 +6748,7 @@ function createTurns(o = {}) {
     if (req.method !== "POST") throw new HttpError(405, "turns takes POST");
     requireReviewer(req, env);
     const body = await readJson(req, GUIDANCE_CAPS.smallBody * 2);
-    if (!isRecord2(body) || !isAlias(body.learner) || typeof body.question !== "string" || typeof body.answer !== "string") throw new HttpError(400, "the body is not { learner, question, answer }");
+    if (!isRecord4(body) || !isAlias(body.learner) || typeof body.question !== "string" || typeof body.answer !== "string") throw new HttpError(400, "the body is not { learner, question, answer }");
     const extra = Object.keys(body).filter((k) => !["learner", "question", "answer"].includes(k));
     if (extra.length > 0) throw new HttpError(400, "the body carries a field this endpoint does not take", { error: "unknown-field" });
     const question = questionById(body.question.startsWith(ASK_OWL_PREFIX) ? body.question.slice(ASK_OWL_PREFIX.length) : body.question);
@@ -5792,7 +6762,16 @@ function createTurns(o = {}) {
     if (used + TURN_PRICE_MICRO_USD > limit) throw new HttpError(429, "the spending limit is reached", { error: "budget", limitMicroUsd: limit, spentMicroUsd: used });
     const operation = newKey();
     await env.DB.prepare("INSERT INTO guidance_ledger (learner, operation, micro_usd, at, status) VALUES (?, ?, ?, ?, 'reserved')").bind(body.learner, operation, TURN_PRICE_MICRO_USD, tools.now()).run();
-    const settle = /* @__PURE__ */ __name((status) => env.DB.prepare("UPDATE guidance_ledger SET status = ? WHERE operation = ?").bind(status, operation).run(), "settle");
+    const settle = /* @__PURE__ */ __name(async (status, requestId = null) => {
+      if (requestId !== null) {
+        try {
+          await env.DB.prepare("UPDATE guidance_ledger SET status = ?, request_id = ? WHERE operation = ?").bind(status, requestId, operation).run();
+          return;
+        } catch {
+        }
+      }
+      await env.DB.prepare("UPDATE guidance_ledger SET status = ? WHERE operation = ?").bind(status, operation).run();
+    }, "settle");
     const headers = /* @__PURE__ */ __name((key) => ({
       Authorization: `Bearer ${env.FL_API_KEY}`,
       "FL-API-Version": FL_API_VERSION,
@@ -5817,7 +6796,7 @@ function createTurns(o = {}) {
       let requestId = null;
       try {
         const j = await res.json();
-        if (isRecord2(j)) {
+        if (isRecord4(j)) {
           code = typeof j.code === "string" ? j.code : null;
           requestId = typeof j.request_id === "string" ? j.request_id : null;
         }
@@ -5829,16 +6808,16 @@ function createTurns(o = {}) {
       const prepared = await call("/v1/quest/sessions", `${operation}-s`, { setup: { task: { kind: "practice", subject: SUBJECT[question.sim] ?? "Science investigation", assignment: question.text } } });
       if (prepared.status !== 200 && prepared.status !== 201) await refusal(prepared, "session");
       const session = await prepared.json();
-      const sessionId = isRecord2(session) && typeof session.session_id === "string" ? session.session_id : null;
+      const sessionId = isRecord4(session) && typeof session.session_id === "string" ? session.session_id : null;
       if (sessionId === null) throw new HttpError(502, "the provider's session had no id", { error: "upstream", stage: "session", upstreamStatus: prepared.status });
       const turn = await call("/v1/chat", `${operation}-t`, { session_id: sessionId, prompt: answer, posture: "feedback", quest: { operation: "turn", requested_support: "auto", team_dialog: false } });
       if (turn.status !== 200) await refusal(turn, "turn");
       const reply = readEventStream(await turn.text());
       if (reply.error !== null || !reply.done || reply.text.trim() === "") {
-        await settle("failed");
+        await settle("failed", reply.requestId);
         throw new HttpError(502, "the provider's reply did not complete", { error: "upstream", stage: "stream", upstreamCode: reply.error, requestId: reply.requestId });
       }
-      await settle("settled");
+      await settle("settled", reply.requestId);
       return send(200, { ok: true, question: question.id, text: reply.text, safety: reply.safety, requestId: reply.requestId, chargeMicroUsd: reply.chargeMicroUsd, spentMicroUsd: used + TURN_PRICE_MICRO_USD, limitMicroUsd: limit });
     } catch (e) {
       if (e instanceof HttpError) {
@@ -5860,12 +6839,12 @@ var SHOWN_KEYS = ["kind", "openingId", "phase", "form"];
 var ANSWER_KEYS = ["kind", "openingId", "phase", "shownSeq", "questionId", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
 var DISMISSED_KEYS = ["kind", "openingId", "phase", "shownSeq"];
 var STAMPS = ["seq", "at", "rung"];
-var isRecord3 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord5 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq2 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function openingProblem(x) {
-  if (!isRecord3(x) || x.kind !== "opening") return null;
+  if (!isRecord5(x) || x.kind !== "opening") return null;
   if (!oneOf(OPENING_IDS, x.openingId)) return "openingId is not one of the openings";
   const allowed = x.phase === "shown" ? SHOWN_KEYS : x.phase === "answer" ? ANSWER_KEYS : x.phase === "dismissed" ? DISMISSED_KEYS : void 0;
   if (allowed === void 0) return "phase is not shown, answer or dismissed";
@@ -5887,7 +6866,7 @@ function openingProblem(x) {
 }
 __name(openingProblem, "openingProblem");
 function openingLinkProblem(x, earlier) {
-  if (!isRecord3(x) || x.kind !== "opening" || x.phase === "shown") return null;
+  if (!isRecord5(x) || x.kind !== "opening" || x.phase === "shown") return null;
   const shown = earlier.find((e) => e.seq === x.shownSeq);
   if (shown === void 0 || shown.kind !== "opening" || shown.phase !== "shown" || shown.openingId !== x.openingId) {
     return `shownSeq ${String(x.shownSeq)} is not a showing of ${String(x.openingId)} in the record`;
@@ -5903,11 +6882,11 @@ __name(openingLinkProblem, "openingLinkProblem");
 var SHOWN_KEYS2 = ["kind", "deckId", "phase", "form", "trigger"];
 var DISMISSED_KEYS2 = ["kind", "deckId", "phase", "shownSeq", "reached", "of"];
 var STAMPS2 = ["seq", "at", "rung"];
-var isRecord4 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord6 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq3 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var oneOf2 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function contextProblem(x) {
-  if (!isRecord4(x) || x.kind !== "context") return null;
+  if (!isRecord6(x) || x.kind !== "context") return null;
   if (typeof x.deckId !== "string" || x.deckId.trim() === "") return "deckId is missing or empty";
   const allowed = x.phase === "shown" ? SHOWN_KEYS2 : x.phase === "dismissed" ? DISMISSED_KEYS2 : void 0;
   if (allowed === void 0) return "phase is not shown or dismissed";
@@ -5926,7 +6905,7 @@ function contextProblem(x) {
 }
 __name(contextProblem, "contextProblem");
 function contextLinkProblem(x, earlier) {
-  if (!isRecord4(x) || x.kind !== "context" || x.phase !== "dismissed") return null;
+  if (!isRecord6(x) || x.kind !== "context" || x.phase !== "dismissed") return null;
   const shown = earlier.find((e) => e.seq === x.shownSeq);
   if (shown === void 0 || shown.kind !== "context" || shown.phase !== "shown" || shown.deckId !== x.deckId) {
     return `shownSeq ${String(x.shownSeq)} is not a showing of ${String(x.deckId)} in the record`;
@@ -5945,7 +6924,7 @@ __name(isProvePosing, "isProvePosing");
 var KEYS = ["kind", "posedSeq", "statementId", "who", "move", "text", "cited"];
 var OPTIONAL = ["said"];
 var STAMPS3 = ["seq", "at", "rung"];
-var isRecord5 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord7 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq4 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var oneOf3 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function citedProblem(cited) {
@@ -5953,7 +6932,7 @@ function citedProblem(cited) {
   if (cited.length > CMM_MAX_CITED) return `cited holds more than ${CMM_MAX_CITED} references`;
   const seen = /* @__PURE__ */ new Set();
   for (const r of cited) {
-    if (!isRecord5(r)) return "a cited reference is not an object";
+    if (!isRecord7(r)) return "a cited reference is not an object";
     if (r.kind === "run") {
       if (Object.keys(r).some((k) => k !== "kind" && k !== "run") || !isSeq4(r.run)) return 'a cited run is not {kind: "run", run: <whole number from 1>}';
     } else if (r.kind === "item") {
@@ -5967,7 +6946,7 @@ function citedProblem(cited) {
 }
 __name(citedProblem, "citedProblem");
 function cmmTurnProblem(x) {
-  if (!isRecord5(x) || x.kind !== "cmm-turn") return null;
+  if (!isRecord7(x) || x.kind !== "cmm-turn") return null;
   const extra = Object.keys(x).find((k) => !KEYS.includes(k) && !OPTIONAL.includes(k) && !STAMPS3.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a cmm-turn`;
   const missing = KEYS.find((k) => !(k in x));
@@ -5996,7 +6975,7 @@ function cmmTurnProblem(x) {
 }
 __name(cmmTurnProblem, "cmmTurnProblem");
 function cmmTurnLinkProblem(x, earlier) {
-  if (!isRecord5(x) || x.kind !== "cmm-turn") return null;
+  if (!isRecord7(x) || x.kind !== "cmm-turn") return null;
   const p = earlier.find((e) => e.seq === x.posedSeq);
   if (p === void 0 || p.kind !== "statement" || p.response !== null || p.statementId !== x.statementId || !isProvePosing(earlier, p)) {
     return `posedSeq ${String(x.posedSeq)} is not a counterclaim posing of ${String(x.statementId)} in the record`;
@@ -6006,10 +6985,10 @@ function cmmTurnLinkProblem(x, earlier) {
 __name(cmmTurnLinkProblem, "cmmTurnLinkProblem");
 var KEYS2 = ["kind", "actor", "askedSeq", "question", "text"];
 var STAMPS4 = ["seq", "at", "rung"];
-var isRecord6 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord8 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq5 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 function owlResponseProblem(x) {
-  if (!isRecord6(x) || x.kind !== "owl-response") return null;
+  if (!isRecord8(x) || x.kind !== "owl-response") return null;
   const extra = Object.keys(x).find((k) => !KEYS2.includes(k) && !STAMPS4.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of an owl-response`;
   const missing = KEYS2.find((k) => !(k in x));
@@ -6025,7 +7004,7 @@ function owlResponseProblem(x) {
 __name(owlResponseProblem, "owlResponseProblem");
 var isOwlAsk = /* @__PURE__ */ __name((a) => a.type === "owlAsk" || a.type === "owlAskPicture", "isOwlAsk");
 function owlResponseLinkProblem(x, earlier) {
-  if (!isRecord6(x) || x.kind !== "owl-response") return null;
+  if (!isRecord8(x) || x.kind !== "owl-response") return null;
   const asked = earlier.find((e) => e.seq === x.askedSeq);
   if (asked === void 0 || asked.kind !== "action-dispatched" || !isOwlAsk(asked.action) || asked.action.text.trim() !== x.question) {
     return `askedSeq ${String(x.askedSeq)} is not an owlAsk of this question in the record`;
@@ -6061,7 +7040,7 @@ var KEYS3 = {
 var OPTIONAL2 = { artifact: ["moment"] };
 var HEAD = ["kind", "curriculum", "op"];
 var STAMPS5 = ["seq", "at", "rung"];
-var isRecord7 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord9 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isId = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "" && x.length <= ID_MAX, "isId");
 var isIndex = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 0, "isIndex");
 var isTitle = /* @__PURE__ */ __name((x) => typeof x === "string" && x.length <= TITLE_MAX, "isTitle");
@@ -6072,7 +7051,7 @@ var exactly = /* @__PURE__ */ __name((x, keys, optional = []) => {
   return missing !== void 0 ? `field "${missing}" is missing` : null;
 }, "exactly");
 function shapeProblem(s) {
-  if (!isRecord7(s)) return "a shape is not an object";
+  if (!isRecord9(s)) return "a shape is not an object";
   const e = exactly(s, ["id", "tool", "points", "color"], ["text"]);
   if (e !== null) return `a shape: ${e}`;
   if (!isId(s.id)) return "a shape's id is not an id";
@@ -6105,7 +7084,7 @@ var annotationsProblem = /* @__PURE__ */ __name((x) => {
   return null;
 }, "annotationsProblem");
 function blockProblem(b) {
-  if (!isRecord7(b)) return "a block is not an object";
+  if (!isRecord9(b)) return "a block is not an object";
   if (!isId(b.id)) return "a block's id is not an id";
   switch (b.kind) {
     case "text":
@@ -6126,7 +7105,7 @@ function blockProblem(b) {
         if (m !== null) return m;
       }
       if ("drawings" in b) {
-        if (!isRecord7(b.drawings)) return "an artifact block's drawings are not an object";
+        if (!isRecord9(b.drawings)) return "an artifact block's drawings are not an object";
         for (const [view, shapes] of Object.entries(b.drawings)) {
           if (!isId(view)) return "a drawing's view is not an id";
           const p = shapesProblem(shapes);
@@ -6140,9 +7119,9 @@ function blockProblem(b) {
   }
 }
 __name(blockProblem, "blockProblem");
-var itemProblem = /* @__PURE__ */ __name((x) => isRecord7(x) && (exactly(x, ["kind", "ref"]) === null && (x.kind === "run" || x.kind === "claim") || exactly(x, ["kind", "ref", "text"]) === null && x.kind === "question" && typeof x.text === "string" && x.text.trim() !== "" && x.text.length <= ID_MAX) && isId(x.ref) ? null : "item is not {kind: run | claim, ref} or {kind: question, ref, text}", "itemProblem");
+var itemProblem = /* @__PURE__ */ __name((x) => isRecord9(x) && (exactly(x, ["kind", "ref"]) === null && (x.kind === "run" || x.kind === "claim") || exactly(x, ["kind", "ref", "text"]) === null && x.kind === "question" && typeof x.text === "string" && x.text.trim() !== "" && x.text.length <= ID_MAX) && isId(x.ref) ? null : "item is not {kind: run | claim, ref} or {kind: question, ref, text}", "itemProblem");
 function docProblem(d) {
-  if (!isRecord7(d)) return "doc is not an object";
+  if (!isRecord9(d)) return "doc is not an object";
   const e = exactly(d, ["version", "pages", "active", "drawer"]);
   if (e !== null) return `doc: ${e}`;
   if (d.version !== 1) return "doc's version is not 1";
@@ -6150,7 +7129,7 @@ function docProblem(d) {
   const ids = /* @__PURE__ */ new Set();
   const blockIds = /* @__PURE__ */ new Set();
   for (const p of d.pages) {
-    if (!isRecord7(p) || exactly(p, ["id", "title", "blocks"]) !== null || !isId(p.id) || !isTitle(p.title) || !Array.isArray(p.blocks)) return "a page is not {id, title, blocks}";
+    if (!isRecord9(p) || exactly(p, ["id", "title", "blocks"]) !== null || !isId(p.id) || !isTitle(p.title) || !Array.isArray(p.blocks)) return "a page is not {id, title, blocks}";
     if (ids.has(p.id)) return "two pages have one id";
     ids.add(p.id);
     for (const b of p.blocks) {
@@ -6177,7 +7156,7 @@ function storyboardEntryChars(x) {
 }
 __name(storyboardEntryChars, "storyboardEntryChars");
 function storyboardProblem(x) {
-  if (!isRecord7(x) || x.kind !== "storyboard") return null;
+  if (!isRecord9(x) || x.kind !== "storyboard") return null;
   if (typeof x.op !== "string" || !STORYBOARD_OPS.includes(x.op)) return "op is not one of the storyboard's ops";
   const op = x.op;
   const e = exactly(x, [...HEAD, ...KEYS3[op]], [...OPTIONAL2[op] ?? [], ...STAMPS5]);
@@ -6226,7 +7205,7 @@ function storyboardProblem(x) {
 }
 __name(storyboardProblem, "storyboardProblem");
 function storyboardLinkProblem(x, earlier) {
-  if (!isRecord7(x) || x.kind !== "storyboard") return null;
+  if (!isRecord9(x) || x.kind !== "storyboard") return null;
   const created = earlier.some((e) => e.kind === "storyboard" && e.op === "create" && e.curriculum === x.curriculum);
   if (x.op === "create") return created ? `the storyboard of ${String(x.curriculum)} was already created in the record` : null;
   return created ? null : `no storyboard of ${String(x.curriculum)} was created in the record before this ${String(x.op)}`;
@@ -6234,7 +7213,7 @@ function storyboardLinkProblem(x, earlier) {
 __name(storyboardLinkProblem, "storyboardLinkProblem");
 var KEYS4 = ["kind", "item", "text"];
 var STAMPS6 = ["seq", "at", "rung"];
-var isRecord8 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord10 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isText2 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var length = /* @__PURE__ */ __name((s) => [...s].length, "length");
 function noteText(raw) {
@@ -6244,7 +7223,7 @@ function noteText(raw) {
 }
 __name(noteText, "noteText");
 function noteProblem(x) {
-  if (!isRecord8(x) || x.kind !== "note") return null;
+  if (!isRecord10(x) || x.kind !== "note") return null;
   if ("field" in x && x.field !== "title") return 'field is "title" or absent';
   const extra = Object.keys(x).find((k) => !KEYS4.includes(k) && k !== "field" && !STAMPS6.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a note entry`;
@@ -6259,7 +7238,7 @@ function noteProblem(x) {
 }
 __name(noteProblem, "noteProblem");
 function noteLinkProblem(x, earlier) {
-  if (!isRecord8(x) || x.kind !== "note") return null;
+  if (!isRecord10(x) || x.kind !== "note") return null;
   if (!earlier.some((e) => e.kind === "saved" && e.item === x.item)) return `item ${String(x.item)} was never saved`;
   const title = x.field === "title";
   const now = title ? titleOf(earlier, x.item) : noteOf(earlier, x.item);
@@ -6284,7 +7263,7 @@ var OPTIONAL3 = ["variables"];
 var VARIABLE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 var STAMPS7 = ["seq", "at", "rung"];
 var ACTIVITY = /^a\d+$/;
-var isRecord9 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord11 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var length2 = /* @__PURE__ */ __name((s) => [...s].length, "length");
 function questionText(raw) {
   const one = raw.replace(/\s+/g, " ").trim();
@@ -6293,7 +7272,7 @@ function questionText(raw) {
 }
 __name(questionText, "questionText");
 function questionProblem(x) {
-  if (!isRecord9(x) || x.kind !== "question-set") return null;
+  if (!isRecord11(x) || x.kind !== "question-set") return null;
   const extra = Object.keys(x).find((k) => !KEYS5.includes(k) && !STAMPS7.includes(k) && !OPTIONAL3.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a question-set entry`;
   const missing = KEYS5.find((k) => !(k in x));
@@ -6420,13 +7399,13 @@ var KEYS6 = {
 var STAMPS8 = ["seq", "at", "rung"];
 var OPTIONAL4 = { saved: ["frame"] };
 var FILLED = ["assistance", "supportSeq"];
-var isRecord10 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord12 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq6 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText3 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf4 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 var isSavedRunKind = /* @__PURE__ */ __name((x) => x === "saved" || x === "unsaved" || x === "attachment", "isSavedRunKind");
 function savedRunProblem(x) {
-  if (!isRecord10(x) || !isSavedRunKind(x.kind)) return null;
+  if (!isRecord12(x) || !isSavedRunKind(x.kind)) return null;
   const allowed = KEYS6[x.kind];
   const optional = OPTIONAL4[x.kind] ?? [];
   const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS8.includes(k) && !optional.includes(k));
@@ -6464,7 +7443,7 @@ function savedRunProblem(x) {
 }
 __name(savedRunProblem, "savedRunProblem");
 function savedRunLinkProblem(x, earlier) {
-  if (!isRecord10(x) || !isSavedRunKind(x.kind)) return null;
+  if (!isRecord12(x) || !isSavedRunKind(x.kind)) return null;
   if (x.kind === "saved") {
     const id = itemOf(earlier, x.startedSeq, x.pausedSeq);
     if (id === null) return `startedSeq ${String(x.startedSeq)}${x.pausedSeq !== null ? ` / pausedSeq ${String(x.pausedSeq)}` : ""} is not a run${x.pausedSeq !== null ? " paused" : ""} in the record`;
@@ -6524,7 +7503,7 @@ __name(attachmentsOf, "attachmentsOf");
 var CLAIM_ID = /^claim-[1-9]\d*$/;
 var SUB_QUESTION_ID = /^subq-[1-9]\d*$/;
 var QUESTION_TARGET = "question";
-var isRecord11 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord13 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq7 = /* @__PURE__ */ __name((x) => typeof x === "number" && Number.isInteger(x) && x > 0, "isSeq");
 var same = /* @__PURE__ */ __name((a, b) => JSON.stringify(a) === JSON.stringify(b), "same");
 var isClaimVersion = /* @__PURE__ */ __name((e) => e.kind === "thinking" && typeof e.claim === "string", "isClaimVersion");
@@ -6584,11 +7563,11 @@ function subQuestionText(raw) {
 }
 __name(subQuestionText, "subQuestionText");
 function thinkingClaimProblem(x) {
-  if (!isRecord11(x) || x.kind !== "thinking") return null;
-  const has = "claim" in x;
+  if (!isRecord13(x) || x.kind !== "thinking") return null;
+  const has2 = "claim" in x;
   const hasForm = "form" in x;
-  if (!has && !hasForm) return "from" in x ? "from names no claim" : null;
-  if (!has) return "a form names no claim";
+  if (!has2 && !hasForm) return "from" in x ? "from names no claim" : null;
+  if (!has2) return "a form names no claim";
   if (!hasForm) return "a claim has no form";
   if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
   if (!CLAIM_FORMS.includes(x.form)) return `form "${String(x.form)}" is not one of ${CLAIM_FORMS.join(", ")}`;
@@ -6608,7 +7587,7 @@ function fromProblem(x) {
 }
 __name(fromProblem, "fromProblem");
 function thinkingClaimLinkProblem(x, earlier) {
-  if (!isRecord11(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
+  if (!isRecord13(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
   const latest = latestOf(earlier, x.claim);
   if (latest === null) {
     if (x.version !== 1 || x.previousSeq !== null) return `${x.claim} has no earlier version`;
@@ -6630,7 +7609,7 @@ var keyProblem = /* @__PURE__ */ __name((x, keys, kind) => {
   return missing !== void 0 ? `field "${missing}" is missing` : null;
 }, "keyProblem");
 function claimEntryProblem(x) {
-  if (!isRecord11(x)) return null;
+  if (!isRecord13(x)) return null;
   if (x.kind === "claim-attached" || x.kind === "claim-detached") {
     const k = keyProblem(x, ATTACH_KEYS, x.kind);
     if (k !== null) return k;
@@ -6640,7 +7619,7 @@ function claimEntryProblem(x) {
     if (!Array.isArray(x.runs) || !x.runs.every((r) => Number.isInteger(r) && r > 0)) return "runs is not a list of run numbers";
     if (!Array.isArray(x.items)) return "items is not a list";
     for (const i of x.items) {
-      if (!isRecord11(i) || Object.keys(i).length !== 2 || typeof i.item !== "string" || i.item === "" || !ATTACHMENT_STANCES.includes(i.stance)) return "an item is not {item, stance}";
+      if (!isRecord13(i) || Object.keys(i).length !== 2 || typeof i.item !== "string" || i.item === "" || !ATTACHMENT_STANCES.includes(i.stance)) return "an item is not {item, stance}";
     }
     return null;
   }
@@ -6656,7 +7635,7 @@ function claimEntryProblem(x) {
 }
 __name(claimEntryProblem, "claimEntryProblem");
 function claimEntryLinkProblem(x, earlier) {
-  if (!isRecord11(x) || x.kind !== "claim-attached" && x.kind !== "claim-detached") return null;
+  if (!isRecord13(x) || x.kind !== "claim-attached" && x.kind !== "claim-detached") return null;
   const e = x;
   const latest = latestOf(earlier, e.claim);
   if (latest === null) return `${e.claim} is not a statement in the record`;
@@ -6675,11 +7654,11 @@ function claimEntryLinkProblem(x, earlier) {
 __name(claimEntryLinkProblem, "claimEntryLinkProblem");
 var KEYS7 = ["kind", "stanceSeq", "question", "text", "version", "previousSeq", "assistance", "supportSeq"];
 var STAMPS10 = ["seq", "at", "rung"];
-var isRecord12 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord14 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq8 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText4 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 function rationaleProblem(x) {
-  if (!isRecord12(x) || x.kind !== "rationale") return null;
+  if (!isRecord14(x) || x.kind !== "rationale") return null;
   const extra = Object.keys(x).find((k) => !KEYS7.includes(k) && !STAMPS10.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a rationale`;
   const missing = KEYS7.find((k) => !(k in x));
@@ -6695,7 +7674,7 @@ function rationaleProblem(x) {
 }
 __name(rationaleProblem, "rationaleProblem");
 function rationaleLinkProblem(x, earlier) {
-  if (!isRecord12(x) || x.kind !== "rationale") return null;
+  if (!isRecord14(x) || x.kind !== "rationale") return null;
   const stance = earlier.find((e) => e.seq === x.stanceSeq);
   const isStance = stance !== void 0 && (stance.kind === "statement" && stance.response !== null || stance.kind === "opening" && stance.phase === "answer");
   if (!isStance) return `stanceSeq ${String(x.stanceSeq)} is not a stance (a statement answer) or an opening answer in the record`;
@@ -6745,12 +7724,12 @@ var OPINION_KEYS = ["kind", "statementId", "posedSeq", "response", "assistance",
 var UNCITED_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "noEvidence", "prediction", "assistance", "supportSeq"];
 var OPTIONAL_ANSWER_KEYS = ["certainty"];
 var STAMPS11 = ["seq", "at", "rung"];
-var isRecord13 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord15 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq9 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isText5 = /* @__PURE__ */ __name((x) => typeof x === "string" && x.trim() !== "", "isText");
 var oneOf5 = /* @__PURE__ */ __name((values, x) => typeof x === "string" && values.includes(x), "oneOf");
 function refProblem(ref, i) {
-  if (!isRecord13(ref) || !oneOf5(EVIDENCE_REF_KINDS, ref.kind)) return `evidence[${i}] is not an evidence reference`;
+  if (!isRecord15(ref) || !oneOf5(EVIDENCE_REF_KINDS, ref.kind)) return `evidence[${i}] is not an evidence reference`;
   if (ref.kind === "run" && !isSeq9(ref.run)) return `evidence[${i}] is a run reference without a run number`;
   if (ref.kind === "item" && !isText5(ref.item)) return `evidence[${i}] is an item reference without an item id`;
   if (ref.kind === "runPoint") {
@@ -6763,12 +7742,12 @@ __name(refProblem, "refProblem");
 function statementRunPointProblem(x, earlier, lifecycles) {
   if (!Array.isArray(x.evidence)) return null;
   const refs = x.evidence;
-  if (!refs.some((r) => isRecord13(r) && r.kind === "runPoint")) return null;
+  if (!refs.some((r) => isRecord15(r) && r.kind === "runPoint")) return null;
   const lifecycle = lifecycles?.(null);
   const own = earlier.filter((e) => !(e.kind === "student-event" && e.frame !== void 0));
   for (let i = 0; i < refs.length; i++) {
     const r = refs[i];
-    if (!isRecord13(r) || r.kind !== "runPoint") continue;
+    if (!isRecord15(r) || r.kind !== "runPoint") continue;
     const start = own.find((e) => e.seq === r.startedSeq);
     if (start === void 0 || start.kind !== "student-event") return `evidence[${i}] names startedSeq ${String(r.startedSeq)}, which is no event of the page's simulation in the record`;
     if (!earlier.some((e) => e.seq === r.atSeq)) return `evidence[${i}] names atSeq ${String(r.atSeq)}, which is not in the record`;
@@ -6792,11 +7771,11 @@ var CITABLE_ITEM_KINDS = ["run"];
 function statementItemProblem(x, earlier, lifecycles) {
   if (!Array.isArray(x.evidence)) return null;
   const refs = x.evidence;
-  if (!refs.some((r) => isRecord13(r) && r.kind === "item")) return null;
+  if (!refs.some((r) => isRecord15(r) && r.kind === "item")) return null;
   const onShelf = shelf(earlier);
   for (let i = 0; i < refs.length; i++) {
     const r = refs[i];
-    if (!isRecord13(r) || r.kind !== "item") continue;
+    if (!isRecord15(r) || r.kind !== "item") continue;
     const saved = onShelf.find((e) => e.item === r.item);
     if (saved === void 0) return `evidence[${i}] names item ${String(r.item)}, which is not on the shelf`;
     if (!CITABLE_ITEM_KINDS.includes(saved.itemKind)) return `evidence[${i}] names a saved ${saved.itemKind}, which cannot be cited`;
@@ -6811,14 +7790,14 @@ function statementItemProblem(x, earlier, lifecycles) {
 __name(statementItemProblem, "statementItemProblem");
 function frameProblem2(frame) {
   if (frame === null) return null;
-  if (!isRecord13(frame) || !oneOf5(FRAME_VARIABLES, frame.variable) || !oneOf5(FRAME_OUTCOMES, frame.outcome) || !oneOf5(FRAME_DIRECTIONS, frame.direction) || Object.keys(frame).length !== 3) {
+  if (!isRecord15(frame) || !oneOf5(FRAME_VARIABLES, frame.variable) || !oneOf5(FRAME_OUTCOMES, frame.outcome) || !oneOf5(FRAME_DIRECTIONS, frame.direction) || Object.keys(frame).length !== 3) {
     return "prediction.frame is neither null nor a fill-in frame";
   }
   return null;
 }
 __name(frameProblem2, "frameProblem");
 function statementProblem(x) {
-  if (!isRecord13(x) || x.kind !== "statement") return null;
+  if (!isRecord15(x) || x.kind !== "statement") return null;
   if (!isText5(x.statementId)) return "statementId is missing or empty";
   const posed = x.response === null;
   const bySibling = posed && x.presenter === "sibling";
@@ -6859,7 +7838,7 @@ function statementProblem(x) {
   if (x.response === "wonder") {
     const p = x.prediction;
     if (p === null) return x.evidence.length === 0 ? null : "a wonder with no prediction cites nothing";
-    if (!isRecord13(p)) return "wonder needs a prediction";
+    if (!isRecord15(p)) return "wonder needs a prediction";
     if (!isText5(p.text)) return "wonder needs a prediction with text";
     if (Object.keys(p).some((k) => k !== "text" && k !== "frame") || !("frame" in p)) return "prediction is not {text, frame}";
     return frameProblem2(p.frame);
@@ -6870,7 +7849,7 @@ function statementProblem(x) {
 }
 __name(statementProblem, "statementProblem");
 function statementLinkProblem(x, earlier, lifecycles) {
-  if (!isRecord13(x) || x.kind !== "statement") return null;
+  if (!isRecord15(x) || x.kind !== "statement") return null;
   if (x.response === null) return x.presenter === "sibling" ? signLinkProblem(x, earlier) : null;
   const posing = earlier.find((e) => e.seq === x.posedSeq);
   if (posing === void 0 || posing.kind !== "statement" || posing.response !== null) {
@@ -6889,7 +7868,7 @@ function signLinkProblem(x, earlier) {
     return `shownSeq ${String(x.shownSeq)} is not an action in the record that put up a sign`;
   }
   const signs = Array.isArray(action.signs) ? action.signs : [action];
-  const held = signs.find((s) => isRecord13(s) && s.sibling === x.sibling);
+  const held = signs.find((s) => isRecord15(s) && s.sibling === x.sibling);
   if (!held) return `shownSeq ${String(x.shownSeq)} put up no sign held by ${String(x.sibling)}`;
   if (held.idea !== x.statementId) return `the sign ${String(x.sibling)} held has the idea ${String(held.idea)}, not ${String(x.statementId)}`;
   if (held.text !== x.words) return `the sign ${String(x.sibling)} held does not carry the posing's words`;
@@ -6900,7 +7879,7 @@ var KEYS8 = ["kind", "sim", "actor", "endedSeq", "points", "holes", "nonFinite",
 var OPTIONAL5 = ["readAt"];
 var STAMPS12 = ["seq", "at", "rung"];
 var CUT_EVENTS = /* @__PURE__ */ new Set(["SimulationRestarted", "SimulationReloaded", "TopBarReloadButtonClicked"]);
-var isRecord14 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isRecord16 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
 var isSeq10 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1, "isSeq");
 var isCount = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 0, "isCount");
 var SCALE = 10 ** FLOOD_TIME_COURSE_FORMAT.decimals;
@@ -6921,7 +7900,7 @@ function seriesProblem(name, s, points) {
 }
 __name(seriesProblem, "seriesProblem");
 function timeCourseProblem(x) {
-  if (!isRecord14(x) || x.kind !== "time-course") return null;
+  if (!isRecord16(x) || x.kind !== "time-course") return null;
   if (x.sim === LAB_TIME_COURSE_FORMAT.sim) return labTimeCourseProblem(x);
   const extra = Object.keys(x).find((k) => !KEYS8.includes(k) && !STAMPS12.includes(k) && !OPTIONAL5.includes(k));
   if (extra !== void 0) return `field "${extra}" is not part of a time-course entry`;
@@ -6948,13 +7927,13 @@ function timeCourseProblem(x) {
   }
   const nulls = [x.area, ...x.gauges].reduce((n, s) => n + s.filter((v) => v === null).length, 0);
   if (nulls !== x.holes + x.nonFinite) return `the series hold ${nulls} nulls, not holes + nonFinite (${String(x.holes)} + ${String(x.nonFinite)})`;
-  const bytes = JSON.stringify(x).length;
-  if (bytes > f.maxEntryBytes) return `the entry is ${bytes} bytes as JSON, more than ${f.maxEntryBytes}`;
+  const bytes2 = JSON.stringify(x).length;
+  if (bytes2 > f.maxEntryBytes) return `the entry is ${bytes2} bytes as JSON, more than ${f.maxEntryBytes}`;
   return null;
 }
 __name(timeCourseProblem, "timeCourseProblem");
 function timeCourseLinkProblem(x, earlier) {
-  if (!isRecord14(x) || x.kind !== "time-course") return null;
+  if (!isRecord16(x) || x.kind !== "time-course") return null;
   if (x.sim === LAB_TIME_COURSE_FORMAT.sim) return labTimeCourseLinkProblem(x, earlier);
   const end = earlier.find((e) => e.seq === x.endedSeq);
   if ("readAt" in x) {
@@ -7001,8 +7980,8 @@ function labTimeCourseProblem(x) {
     if (x.bankRainInRiver !== null && !isCount(x.bankRainInRiver)) return "bankRainInRiver is neither null nor a whole number from 0";
     if (x.bankRainInRiver !== null && x.bankColumns === null) return "bankRainInRiver is present but the bank fields are null";
   }
-  const bytes = JSON.stringify(x).length;
-  if (bytes > LAB_TIME_COURSE_FORMAT.maxEntryBytes) return `the entry is ${bytes} bytes as JSON, more than ${LAB_TIME_COURSE_FORMAT.maxEntryBytes}`;
+  const bytes2 = JSON.stringify(x).length;
+  if (bytes2 > LAB_TIME_COURSE_FORMAT.maxEntryBytes) return `the entry is ${bytes2} bytes as JSON, more than ${LAB_TIME_COURSE_FORMAT.maxEntryBytes}`;
   return null;
 }
 __name(labTimeCourseProblem, "labTimeCourseProblem");
@@ -7037,8 +8016,8 @@ function upgradeEntry(entry) {
   };
 }
 __name(upgradeEntry, "upgradeEntry");
-var isRecord15 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
-var isContentLine = /* @__PURE__ */ __name((x) => isRecord15(x) && typeof x.content === "string" && !("kind" in x), "isContentLine");
+var isRecord17 = /* @__PURE__ */ __name((x) => x !== null && typeof x === "object" && !Array.isArray(x), "isRecord");
+var isContentLine = /* @__PURE__ */ __name((x) => isRecord17(x) && typeof x.content === "string" && !("kind" in x), "isContentLine");
 function contentProblem(x) {
   if (x.content === "") return "content names no item";
   if (typeof x.piece !== "string" || !CONTENT_PIECES.includes(x.piece)) return "piece is not a content piece";
@@ -7536,7 +8515,9 @@ function createEdgeUsersApi(o = {}) {
 __name(createEdgeUsersApi, "createEdgeUsersApi");
 function createApiRouter(o = {}) {
   const users = createEdgeUsersApi(o.users);
-  const guidance = createEdgeGuidanceApi({ ...o.guidance, more: createTurns(o.upstream ? { fetch: o.upstream } : {}) });
+  const turns = createTurns(o.upstream ? { fetch: o.upstream } : {});
+  const choose = createChoose(o.chooserUpstream ? { fetch: o.chooserUpstream } : {});
+  const guidance = createEdgeGuidanceApi({ ...o.guidance, chooser: chooserConfig, more: /* @__PURE__ */ __name(async (name, req, env, tools) => await turns(name, req, env, tools) ?? await choose(name, req, env, tools), "more") });
   return (req, env) => {
     const { pathname } = new URL(req.url);
     return pathname === GUIDANCE_API_BASE || pathname.startsWith(`${GUIDANCE_API_BASE}/`) ? guidance(req, env) : users(req, env);
