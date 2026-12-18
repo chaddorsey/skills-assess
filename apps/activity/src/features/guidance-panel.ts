@@ -1,6 +1,6 @@
 // Plan 033, unit G4 (docs/completion/033-G4.md): the guidance inspector. A read-only developer and researcher panel,
 // only when the URL carries BOTH a known `guidance=` mode and `inspect=1`. It is its own small panel at the lower
-// left (the existing inspector's drawer and its tabs are untouched). It reads the journal and the replay; it never
+// right (the existing inspector's drawer and its tabs are untouched). It reads the journal and the replay; it never
 // appends to the native record, dispatches, answers, or sends anything.
 //
 // Two views:
@@ -17,7 +17,7 @@ import { renderTrace, replayFixture, type RecordedOutcomes, type ReplayFixture }
 export const GUIDANCE_REPLAY_PARAM = "guidance-replay";
 const STYLE_ID = "hazbot-guidance-panel-style";
 const CSS = `
-[data-guidance="panel"]{position:fixed;left:8px;bottom:8px;z-index:2147483000;width:min(620px,calc(100vw - 16px));max-height:60vh;overflow:auto;
+[data-guidance="panel"]{position:fixed;right:8px;bottom:8px;z-index:2147483000;width:min(344px,calc(100vw - 16px));max-height:55vh;overflow:auto;
   box-sizing:border-box;padding:6px 10px 8px;border-radius:8px;border:1px solid #1f2a44;background:#f7f9fc;color:#14192b;font:12px/1.4 ui-monospace,Menlo,monospace;
   box-shadow:0 4px 16px rgba(0,0,0,.25)}
 [data-guidance="panel"] summary{cursor:pointer;font-weight:700}
@@ -101,9 +101,11 @@ export function mountGuidancePanel(o: { readonly sink: JournalSink; readonly sea
   }
   const s = o.sink.header.session;
   const panel = el("details", "panel");
-  // Unit G5: a session that DELIVERS starts with the panel folded, because the panel sits where Hazbot stands and
-  // would hide the one thing it is there to show (seen in the first browser picture). Every other session: open.
-  panel.open = !s.delivery;
+  // Found in the first hosted review (2026-12-18): at the lower LEFT, 620 px wide, the open panel lay over the
+  // simulation's Setup and Spark controls and over Hazbot whenever the inspector (the same `inspect=1`) narrowed the
+  // page. It now sits at the lower RIGHT, over the inspector's own column and no wider than it, so it never covers the
+  // simulation, its controls or Hazbot. (Was: lower left; folded at first in a delivering session.)
+  panel.open = true;
   const summary = el("summary", "summary");
   const mode = el("p", "note", `mode ${s.mode} · owner ${s.owner} · transport ${s.transport} · condition ${s.condition} · delivery ${s.delivery ? "ON" : "off (nothing is shown to the learner)"} · catalog ${s.catalogDigest}`);
   const table = el("table", "live");
