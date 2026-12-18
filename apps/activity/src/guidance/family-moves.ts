@@ -10,7 +10,7 @@
 // rule and no question found anything to do. It is shown at most once in a visit, never when any of its statements
 // has already been on a sign on this page (whoever put it up), and only on a page whose family has enough siblings.
 // Pure: no clock, no journal, no learner's words.
-import { FLOOD_SIGN_WORDINGS, FLOOD_TRIAD_STATEMENTS, WILDFIRE_SIGN_WORDINGS, WILDFIRE_STATEMENTS } from "@hazbot/contracts";
+import { FLOOD_SIGN_WORDINGS, FLOOD_TRIAD_STATEMENTS, INTRO_STATEMENTS, WILDFIRE_SIGN_WORDINGS, WILDFIRE_STATEMENTS } from "@hazbot/contracts";
 import { GUIDANCE_CATALOG } from "./catalog";
 import { needHolds } from "./questions";
 import type { Investigation } from "./read";
@@ -37,11 +37,12 @@ export const showMove = (id: string): string => `${SHOW_PREFIX}${id}`;
 export const familyMoveOfMove = (move: string): FamilyMove | null => (move.startsWith(SHOW_PREFIX) ? familyMoveById(move.slice(SHOW_PREFIX.length)) : null);
 
 // The approved words a sign shows for a statement id, or null when no approved table holds it: the statement's
-// approved sign wording if it has one, else the approved statement's own words (wildfire's table, then flood's). The
-// intro-only statements are not looked up: the product keeps them to the intro modules, and the catalog refuses them.
+// approved sign wording if it has one, else the approved statement's own words (wildfire's table, then flood's, then
+// the approved intro statements: the catalog lets an intro-only statement be a sign of its approved intro triad only;
+// the owner, 2026-12-18).
 const has = (o: Readonly<Record<string, string>>, id: string): boolean => Object.prototype.hasOwnProperty.call(o, id);
 export function signWordsOf(id: string): string | null {
-  const row = WILDFIRE_STATEMENTS.find((r) => r.id === id) ?? FLOOD_TRIAD_STATEMENTS.find((r) => r.id === id);
+  const row = WILDFIRE_STATEMENTS.find((r) => r.id === id) ?? FLOOD_TRIAD_STATEMENTS.find((r) => r.id === id) ?? INTRO_STATEMENTS.find((r) => r.id === id);
   if (!row) return null;
   return has(WILDFIRE_SIGN_WORDINGS, id) ? WILDFIRE_SIGN_WORDINGS[id]! : has(FLOOD_SIGN_WORDINGS, id) ? FLOOD_SIGN_WORDINGS[id]! : row.words;
 }

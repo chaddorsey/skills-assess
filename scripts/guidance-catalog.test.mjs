@@ -165,11 +165,12 @@ test('NTO: refused: an unknown code, a code the crosswalk does not allow for tha
 });
 
 // Plan 033, unit M1 (docs/completion/033-M1.md): the family's guidance moves. Only ids that exist and are approved in
-// the product's own statement and dispute-triad tables may be bound; the intro's triads and statements never.
-test('family: a sign on Wildfire a2p3 and on Flood a2p1, a triad on Flood a2p1 (none on Wildfire a2p3), each with a boundary and evidence needs', () => {
+// the product's own tables may be bound. An intro-only statement may appear only as a sign of its approved intro triad.
+test('family: a sign and a triad are bound to Wildfire a2p3 and to Flood a2p1, each with a boundary and evidence needs', () => {
   const d = load();
   assert.deepEqual(d.family.moves.map((m) => [m.id, m.form, m.sim, m.page, m.boundary, m.triad]), [
     ['sign-w-a2p3-two-factors', 'sign', 'wildfire-model', 'a2p3', 'run-end', null],
+    ['triad-w-a2p3-iw6', 'triad', 'wildfire-model', 'a2p3', 'run-end', 'IW-6'],
     ['sign-f-a2p1-heavy-rain', 'sign', 'flooding-model', 'a2p1', 'claim-commit', null],
     ['triad-f-a2p1-tr03', 'triad', 'flooding-model', 'a2p1', 'run-end', 'TR-F-03'],
   ]);
@@ -180,16 +181,20 @@ test('family: a sign on Wildfire a2p3 and on Flood a2p1, a triad on Flood a2p1 (
   }
 });
 
-test('family: refused: an unknown statement, a statement of another page, a proposal triad, a retired triad, an intro triad, an intro-only statement, an unknown need', () => {
+test('family: refused: an unknown statement, a statement of another page, an intro-only statement alone or in a dispute triad, an intro triad of another page, a proposal triad, a retired triad, an unknown need', () => {
   const sign = (d) => d.moves.find((m) => m.id === 'sign-w-a2p3-two-factors');
+  const intro = (d) => d.moves.find((m) => m.id === 'triad-w-a2p3-iw6');
   const triad = (d) => d.moves.find((m) => m.id === 'triad-f-a2p1-tr03');
   assert.match(mutated('family', (d) => { sign(d).statements = ['ST-W-999']; }).stderr, /dangling reference to statement "ST-W-999"/);
   // ST-W-006 is a statement of a2p4.
   assert.match(mutated('family', (d) => { sign(d).statements = ['ST-W-006']; }).stderr, /is not a statement of page a2p3/);
-  // ST-WI-005 is an intro-only statement; IF-8 and IW-6 are intro triads.
+  // ST-WI-005 is an intro-only statement: never a lone sign, never a sign of a dispute triad.
   assert.match(mutated('family', (d) => { sign(d).statements = ['ST-WI-005']; }).stderr, /intro-only statement/);
-  assert.match(mutated('family', (d) => { triad(d).triad = 'IF-8'; }).stderr, /is an intro triad/);
-  assert.match(mutated('family', (d) => { d.moves.push({ ...triad(d), id: 'triad-w-a2p3-iw6', sim: 'wildfire-model', page: 'a2p3', triad: 'IW-6', statements: ['ST-W-001', 'ST-WI-005', 'ST-WI-006'] }); }).stderr, /is an intro triad/);
+  assert.match(mutated('family', (d) => { triad(d).statements = ['ST-F-008', 'ST-F-005', 'ST-FI-002']; }).stderr, /intro-only statement/);
+  // IW-6 is approved for a2p3 only; its signs are its own three.
+  assert.match(mutated('family', (d) => { intro(d).page = 'a2p4'; }).stderr, /is not APPROVED for page a2p4/);
+  assert.match(mutated('family', (d) => { intro(d).statements = ['ST-W-001', 'ST-WI-005', 'ST-WI-004']; }).stderr, /is not a sign of triad IW-6/);
+  assert.match(mutated('family', (d) => { triad(d).triad = 'IF-5'; }).stderr, /is not APPROVED for page a2p1|is not a sign of triad IF-5/);
   // TR-F-01 holds a proposal; TR-W-19 is retired (and holds one).
   assert.match(mutated('family', (d) => { triad(d).triad = 'TR-F-01'; }).stderr, /retired or holds a proposal/);
   assert.match(mutated('family', (d) => { triad(d).triad = 'TR-W-19'; }).stderr, /retired or holds a proposal/);

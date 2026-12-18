@@ -161,7 +161,10 @@ describe("plan 030 R4 Part 2: the intro-only statements are in no ordinary table
     // introOnlyRowsOf, read only with intro=1) and its intro-only statements' readers.
     // Plan 031 iteration 3 (I3-N1; named edit): and the record's check of a pinned statement's `from` (evidence/claims.ts
     // STATEMENT_FROM_IDS), so a claim picked from an intro triad can be pinned; it reads the ids only.
-    expect(users).toEqual(["evidence/claims.ts", "features/flood-statement.ts", "features/statement.ts", "sims/flooding-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
+    // Plan 033, unit M1 (named edit; the owner, 2026-12-18: "Bind IW-6"; docs/completion/033-M1.md): and guidance's
+    // family moves (guidance/family-moves.ts), which look up the approved words of an intro statement only when it is a
+    // sign of an approved intro triad the guidance catalog binds (the catalog's check refuses any other use).
+    expect(users).toEqual(["evidence/claims.ts", "features/flood-statement.ts", "features/statement.ts", "guidance/family-moves.ts", "sims/flooding-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
   });
 });
 

@@ -23,6 +23,11 @@
           "move": "ask-owl-q-w-a2p3-difference",
           "form": "question",
           "act": "PROMPTING_NEXT_STEP"
+        },
+        {
+          "move": "show-triad-w-a2p3-iw6",
+          "form": "triad",
+          "act": null
         }
       ],
       "code": "pick:glance-graph-tab",
@@ -49,6 +54,11 @@
         {
           "move": "show-sign-w-a2p3-two-factors",
           "form": "sign",
+          "act": null
+        },
+        {
+          "move": "show-triad-w-a2p3-iw6",
+          "form": "triad",
           "act": null
         }
       ],

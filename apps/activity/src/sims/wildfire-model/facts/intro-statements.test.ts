@@ -195,6 +195,8 @@ describe("plan 030 WP: the rules agree with intro-triads.json, the intro check a
       }
     };
     walk(path.join(ROOT, "apps/activity/src"));
-    expect(hits.filter((h) => !/\.test\.ts$/.test(h)).sort()).toEqual(["curricula/wildfire-830/index.ts", "sims/wildfire-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
+    // Plan 033, unit M1 (named edit; the owner, 2026-12-18: "Bind IW-6"; docs/completion/033-M1.md): and the generated
+    // guidance catalog (guidance/catalog.ts), which names the signs of the intro triad IW-6 that guidance may show on a2p3.
+    expect(hits.filter((h) => !/\.test\.ts$/.test(h)).sort()).toEqual(["curricula/wildfire-830/index.ts", "guidance/catalog.ts", "sims/wildfire-model/facts/intro-reader.ts", "sims/wildfire-model/facts/intro-statements.ts"]);
   });
 });

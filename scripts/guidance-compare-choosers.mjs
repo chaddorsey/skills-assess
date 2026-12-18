@@ -91,6 +91,23 @@ export function report(recordings, wanted = null) {
       }
     }
   }
+  // A fixture's FIRST decision step has no history, so every chooser arm recorded against the same catalog was given
+  // the same menu there. Where an arm's first menu differs from the scripted arm's, it was recorded against another
+  // catalog (an older or newer set of moves): said here, so its row is read with that in mind.
+  const stale = [];
+  for (const chooser of choosers.filter((a) => a !== 'scripted')) {
+    for (const fixture of fixtures) {
+      const a = of(fixture, 'scripted')?.steps[0];
+      const b = of(fixture, chooser)?.steps[0];
+      if (!a || !b) continue;
+      const [x, y] = [a.menu.map((m) => m.move), b.menu.map((m) => m.move)];
+      if (JSON.stringify(x) !== JSON.stringify(y)) stale.push(`- \`${chooser}\` on ${fixture}: its first menu was ${y.join(', ')}; the scripted arm's is ${x.join(', ')}.`);
+    }
+  }
+  if (arms.includes('scripted') && choosers.some((a) => a !== 'scripted')) {
+    lines.push('## Menus recorded against another catalog', '');
+    lines.push(...(stale.length > 0 ? ['These recordings were made when the catalog held a different set of moves; they were not made again:', '', ...stale] : ['None: at every fixture\'s first step each chooser arm was given the same menu as the scripted arm.']), '');
+  }
   lines.push('## Counts', '');
   lines.push('| Arm | Decision steps | Chooser asked | Chose wait | Chose a wordless move | Chose a worded move | No presentation (invalid or failed) | Agreed with local |');
   lines.push('|---|---:|---:|---:|---:|---:|---:|---|');

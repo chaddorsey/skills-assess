@@ -224,22 +224,24 @@ export function check(data, { root = ROOT } = {}) {
     if (m.form === 'triad' && typeof m.triad !== 'string') e(`family move ${m.id}: a triad names its triad row`);
     if (!haveTables) continue;
     const table = m.sim === 'wildfire-model' ? tables.wildfire : m.sim === 'flooding-model' ? tables.flood : null;
+    const introTriad = m.form === 'triad' && typeof m.triad === 'string' ? rowOf(tables.intro, m.triad) : null;
     for (const s of m.statements) {
-      // The intro-only statements are the intro's own: the product keeps them to the intro modules (two of its tests pin that).
-      if (rowOf(tables.intro, s) !== null && (table === null || rowOf(table, s) === null)) { e(`family move ${m.id}: statement ${s} is an intro-only statement (kept to the intro modules)`); continue; }
-      if (table === null || rowOf(table, s) === null) e(`family move ${m.id}: dangling reference to statement ${JSON.stringify(s)} (in no approved statement table)`);
+      const inTable = table !== null && rowOf(table, s) !== null;
+      // An intro-only statement may appear only as a sign of its own approved intro triad, never alone or in another.
+      if (!inTable && rowOf(tables.intro, s) !== null) { if (introTriad === null) e(`family move ${m.id}: statement ${s} is an intro-only statement (it may only be a sign of its intro triad)`); continue; }
+      if (!inTable) e(`family move ${m.id}: dangling reference to statement ${JSON.stringify(s)} (in no approved statement table)`);
     }
     if (m.form === 'sign') {
       const row = table === null ? null : rowOf(table, m.statements[0]);
       if (row !== null && !row.includes(`"${m.page}"`)) e(`family move ${m.id}: statement ${m.statements[0]} is not a statement of page ${m.page}`);
     }
     if (m.form === 'triad' && typeof m.triad === 'string') {
-      if (rowOf(tables.intro, m.triad) !== null) { e(`family move ${m.id}: ${m.triad} is an intro triad (kept to the intro modules)`); continue; }
-      const row = rowOf(tables.triads, m.triad);
+      const row = introTriad ?? rowOf(tables.triads, m.triad);
       if (row === null) { e(`family move ${m.id}: dangling reference to triad ${JSON.stringify(m.triad)}`); continue; }
-      if (row.includes('retired: true') || row.includes('proposed: true')) e(`family move ${m.id}: triad ${m.triad} is retired or holds a proposal`);
+      if (introTriad !== null && (!introTriad.includes('status: "APPROVED"') || !new RegExp(`pages: \\[[^\\]]*"${m.page}"`).test(introTriad))) e(`family move ${m.id}: intro triad ${m.triad} is not APPROVED for page ${m.page}`);
+      if (introTriad === null && (row.includes('retired: true') || row.includes('proposed: true'))) e(`family move ${m.id}: triad ${m.triad} is retired or holds a proposal`);
       for (const s of m.statements) if (!row.includes(`"${s}"`)) e(`family move ${m.id}: statement ${s} is not a sign of triad ${m.triad}`);
-      if (table !== null) {
+      if (introTriad === null && table !== null) {
         const target = /target: "([^"]+)"/.exec(row)?.[1];
         const targetRow = target ? rowOf(table, target) : null;
         if (targetRow === null || !targetRow.includes(`"${m.page}"`)) e(`family move ${m.id}: the target of triad ${m.triad} is not a statement of page ${m.page}`);

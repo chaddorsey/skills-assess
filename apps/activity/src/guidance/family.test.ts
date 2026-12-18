@@ -9,7 +9,7 @@
 //  - the target registry: what resolves, what is reported absent and why.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FLOOD_TRIADS, INTRO_TRIADS, INTERACTION_SCHEMA, type EvidenceEntry, type GuidanceSession, type JournalHeader, type JournalRow } from "@hazbot/contracts";
+import { FLOOD_TRIADS, INTRO_STATEMENTS, INTRO_TRIADS, INTERACTION_SCHEMA, type EvidenceEntry, type GuidanceSession, type JournalHeader, type JournalRow } from "@hazbot/contracts";
 import { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload } from "../../../../fixtures/wildfire-model/engine/generate";
 import { approvedSignWords } from "../actions/sign-words";
 import { createRecord } from "../evidence/record";
@@ -47,30 +47,32 @@ function at(name: string, n: number, o: { family?: readonly string[]; owl?: bool
   });
 }
 const SIGN_W = familyMoveById("sign-w-a2p3-two-factors")!;
+const TRIAD_W = familyMoveById("triad-w-a2p3-iw6")!;
 const SIGN_F = familyMoveById("sign-f-a2p1-heavy-rain")!;
 const TRIAD_F = familyMoveById("triad-f-a2p1-tr03")!;
 
 describe("the catalog's family moves", () => {
-  it("a sign on Wildfire a2p3 and on Flood a2p1, a triad on Flood a2p1; ids approved in the product; words are the product's approved sign words", () => {
-    expect(FAMILY_MOVES.map((m) => m.id)).toEqual(["sign-w-a2p3-two-factors", "sign-f-a2p1-heavy-rain", "triad-f-a2p1-tr03"]);
+  it("a sign and a triad on each of Wildfire a2p3 and Flood a2p1; ids approved in the product; words are the product's approved sign words", () => {
+    expect(FAMILY_MOVES.map((m) => m.id)).toEqual(["sign-w-a2p3-two-factors", "triad-w-a2p3-iw6", "sign-f-a2p1-heavy-rain", "triad-f-a2p1-tr03"]);
     for (const m of FAMILY_MOVES) {
       expect(m.statements).toHaveLength(m.form === "sign" ? 1 : 3);
       expect(familyMoveOfMove(showMove(m.id))).toBe(m);
       expect(`pick:${showMove(m.id)}`).toMatch(/^pick:[a-z0-9-]+$/);
       // Exactly what the product's own table puts on a sign for that id (actions/sign-words.ts).
-      for (const s of m.statements) expect(signWordsOf(s), s).toBe(approvedSignWords(s));
       for (const s of m.statements) expect(signWordsOf(s), s).not.toBeNull();
+      // A dispute statement's words are exactly what the product's own table puts on a sign (actions/sign-words.ts);
+      // an intro statement's are the approved intro statement's own words.
+      for (const s of m.statements) expect(signWordsOf(s), s).toBe(approvedSignWords(s) ?? INTRO_STATEMENTS.find((r) => r.id === s)!.words);
     }
     // The triad is the product's row, sign for sign, not retired, with no proposal.
     const tr = FLOOD_TRIADS.find((t) => t.id === TRIAD_F.triad)!;
     expect(tr.retired).toBe(false);
     expect(tr.signs.map((s) => [s.ref, s.proposed])).toEqual(TRIAD_F.statements.map((s) => [s, false]));
-    // No triad is bound on Wildfire a2p3 (the note says why), and no intro triad anywhere.
-    expect(FAMILY_MOVES.some((m) => m.form === "triad" && m.sim === "wildfire-model")).toBe(false);
-    expect(FAMILY_MOVES.some((m) => m.triad !== null && INTRO_TRIADS.some((t) => t.id === m.triad))).toBe(false);
+    // Wildfire a2p3's triad is the approved intro triad IW-6 (the owner, 2026-12-18), sign for sign.
+    expect(INTRO_TRIADS.find((t) => t.id === TRIAD_W.triad)).toMatchObject({ status: "APPROVED", pages: ["a2p3"], signs: [...TRIAD_W.statements] });
+    // An intro-only statement is never a lone sign.
+    expect(FAMILY_MOVES.filter((m) => m.form === "sign").every((m) => !INTRO_STATEMENTS.some((r) => r.id === m.statements[0]))).toBe(true);
     expect(signWordsOf("ST-NO-999")).toBeNull();
-    // An intro-only statement has no words here: it is the intro's.
-    expect(signWordsOf(INTRO_TRIADS.find((t) => t.pages.includes("a2p3"))!.signs[1]!)).toBeNull();
     expect(familyMoveOfMove("glance-graph-tab")).toBeNull();
   });
 
@@ -82,7 +84,7 @@ describe("the catalog's family moves", () => {
 });
 
 describe("familyWhyNot: offered only at its boundary, with its evidence, with the family", () => {
-  it("Wildfire a2p3: the sign only at a run's end, once the contrast under study has been looked at on the graph", () => {
+  it("Wildfire a2p3: the triad at a run's end with no claim yet; the sign only once the contrast under study has been looked at on the graph", () => {
     // wildfire-a2p3-base: a drought contrast, run ended, graph not looked at.
     const base = at("wildfire-a2p3-base", 99, { family: FAMILY, goal: true });
     expect(base.boundary.kind).toBe("run-end");
@@ -103,8 +105,14 @@ describe("familyWhyNot: offered only at its boundary, with its evidence, with th
     // Another page, and Flood's moves on Wildfire: never.
     expect(familyWhyNot(SIGN_W, { ...seen, page: "a2p4" }, [])).toBe("another-page");
     expect(familyWhyNot(TRIAD_F, seen, [])).toBe("another-page");
-    expect(familyMovesFor(base, [])).toEqual([]);
-    expect(familyMovesFor(seen, []).map((m) => m.id)).toEqual(["sign-w-a2p3-two-factors"]);
+    expect(familyMovesFor(base, []).map((m) => m.id)).toEqual(["triad-w-a2p3-iw6"]);
+    expect(familyMovesFor(seen, []).map((m) => m.id)).toEqual(["sign-w-a2p3-two-factors", "triad-w-a2p3-iw6"]);
+    // The triad: not while a run is going; not once a claim is committed; not once one of its ideas has been on a sign.
+    expect(familyWhyNot(TRIAD_W, base, [])).toBeNull();
+    expect(familyWhyNot(TRIAD_W, during, [])).toBe("another-boundary");
+    expect(familyWhyNot(TRIAD_W, { ...base, claims: [{ id: "claim-1", versionSeq: 9, versions: 1, committed: true, removed: false, page: "a2p3", citedRuns: [], citedItems: [] }] }, [])).toBe("missing:no-claim");
+    expect(familyWhyNot(TRIAD_W, { ...base, signsShown: ["ST-W-001"] }, [])).toBe("statement-already-on-a-sign");
+    expect(familyWhyNot(TRIAD_W, at("wildfire-a2p3-base", 99, { family: ["chick", "rabbit"], goal: true }), [])).toBe("family-too-small");
   });
 
   it("Flood a2p1: the triad at a run's end before any claim; the sign at a claim commit with two runs", () => {
@@ -288,14 +296,16 @@ describe("Wildfire a2p3, live: the sign through the family", () => {
     expect(w.of("learner").map((r) => r.payload)).toEqual([{ type: "learner", actor: "student", relation: "on-target", seq: p.seq, what: "sign-pick" }]);
     expect(w.of("closure").map((r) => r.payload.cause)).toEqual(["student-acted"]);
     expect(w.left).toEqual([["chick"]]);
-    // Never again in this visit, however many such runs follow.
-    for (let i = 0; i < 2; i++) {
+    // The sign never again in this visit, however many such runs follow. With no claim yet, the next such moment
+    // brings the page's triad (once), and after that nothing.
+    for (let i = 0; i < 3; i++) {
       await w.advance(25_000);
       w.ev("SimulationRestarted");
       await w.contrastLookedAt();
       await w.advance(60_000);
     }
-    expect(w.shows).toHaveLength(1);
+    expect(w.shows.map((s) => s.signs.map((x) => x.idea))).toEqual([["ST-W-005"], ["ST-W-001", "ST-WI-005", "ST-WI-006"]]);
+    expect(w.shows[1]!.signs).toEqual(signsFor(TRIAD_W, FAMILY));
   });
 
   it("refused without the family: a page with no family never picks one; a family whose port is missing releases and shows nothing in its place", async () => {

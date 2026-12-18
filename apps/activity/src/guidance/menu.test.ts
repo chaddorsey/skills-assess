@@ -61,7 +61,9 @@ describe("move-choice.v1", () => {
 
   it("the menu is wider than the local selector's pick: with the family and the contrast looked at, the gesture, the question and the sign are all on it", () => {
     const r = menuFor(at("wildfire-a2p3-inspected", 99, { goal: true, owl: true, family: FAMILY }), EMPTY, SESSION, ctx());
-    expect(moves(r)).toEqual(["wait", "glance-graph-tab", "ask-owl-q-w-a2p3-difference", "show-sign-w-a2p3-two-factors"]);
+    expect(moves(r)).toEqual(["wait", "glance-graph-tab", "ask-owl-q-w-a2p3-difference", "show-sign-w-a2p3-two-factors", "show-triad-w-a2p3-iw6"]);
+    // The triad (no claim yet, a completed run): three siblings, the approved intro triad's three statements.
+    expect(r.menu.options[4]).toMatchObject({ presenter: "siblings", form: "triad", target: null, words: ["ST-W-001", "ST-WI-005", "ST-WI-006"].map((id) => signWordsOf(id)) });
     const sign = r.menu.options[3]!;
     expect(sign).toMatchObject({ presenter: "sibling", form: "sign", target: null, words: [signWordsOf("ST-W-005")] });
     // The second question's words presuppose the first was asked: left off, with the reason.
@@ -146,7 +148,7 @@ describe("move-choice.v1", () => {
     const history = foldHistory(sink.rows(), fixture("wildfire-a2p3-inspected").entries, cut(inv.throughSeq, Number.MAX_SAFE_INTEGER));
     const r = menuFor(inv, history, { allowancePerVisit: 9, mode: "local" }, ctx({ nowElapsedMs: 10_000_000 }));
     // The first question was asked, so the second one's words now have what they presuppose.
-    expect(moves(r)).toEqual(["wait", "glance-graph-tab", "ask-owl-q-w-a2p3-moisture"]);
+    expect(moves(r)).toEqual(["wait", "glance-graph-tab", "ask-owl-q-w-a2p3-moisture", "show-triad-w-a2p3-iw6"]);
     expect(r.omitted).toEqual(expect.arrayContaining([{ id: "ask-owl-q-w-a2p3-difference", reason: "already-asked" }, { id: "show-sign-w-a2p3-two-factors", reason: "already-shown" }]));
   });
 
@@ -171,7 +173,7 @@ describe("move-choice.v1", () => {
       menuFor(at("wildfire-a2p3-inspected", 99, { goal: true, owl: true, family: FAMILY }), EMPTY, SESSION, ctx()),
       menuFor(at("flood-storyboard-cite", 11, { owl: true, family: FAMILY }), EMPTY, SESSION, ctx()),
     ];
-    expect(menus.map((m) => m.menu.options.length)).toEqual([4, 4, 4]);
+    expect(menus.map((m) => m.menu.options.length)).toEqual([4, 5, 4]);
     for (const m of menus) {
       const json = menuJson(m.menu);
       expect(json).not.toContain("CANARY");
@@ -192,8 +194,8 @@ describe("move-choice.v1", () => {
     const b = menuFor(inv, EMPTY, SESSION, ctx({ request: "req-B" }));
     const again = menuFor(inv, EMPTY, SESSION, ctx({ request: "req-A" }));
     const ids = (r: ReturnType<typeof menuFor>) => r.menu.options.slice(1).map((o) => o.id);
-    expect(ids(a)).toHaveLength(3);
-    expect(new Set(ids(a)).size).toBe(3);
+    expect(ids(a)).toHaveLength(4);
+    expect(new Set(ids(a)).size).toBe(4);
     for (const id of ids(a)) expect(ids(b)).not.toContain(id);
     expect(a.menu.request).not.toBe(b.menu.request);
     expect(menuJson(again.menu)).toBe(menuJson(a.menu));
