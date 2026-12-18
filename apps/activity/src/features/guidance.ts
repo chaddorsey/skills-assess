@@ -282,6 +282,10 @@ export interface ServerPart {
   readonly setReviewCode: (code: string | null) => boolean;
 }
 
+// Why this visit's journal could not be had: the code was refused (401), or the request failed with a status (or
+// with none, when it never got an answer).
+const journalWhy = (status: number | null): string => (status === 401 ? "reviewer-code-refused" : `journal-unavailable:${status ?? "no-answer"}`);
+
 /**
  * Asks the page's own server what this session may do, before guidance is mounted. Only `guidance=pilot` can come
  * back able to deliver, and only when ALL of these hold: the server's config says delivery is on; a reviewer code is
@@ -328,7 +332,7 @@ export async function prepareGuidance(o: {
     if (experiment) {
       if (!config.delivery) why = "server-delivery-off";
       else if (code === null) why = "no-reviewer-code";
-      else if (journal !== "kept") why = "journal-unavailable";
+      else if (journal !== "kept") why = journalWhy(client.restoreStatus());
       else if (o.hasOwl !== true) why = "no-owl";
       return {
         resolved: { ...o.resolved, session: { ...o.resolved.session, delivery: why === null } },
@@ -338,7 +342,7 @@ export async function prepareGuidance(o: {
     if (!pilot) why = "mode-does-not-deliver";
     else if (!config.delivery) why = "server-delivery-off";
     else if (code === null) why = "no-reviewer-code";
-    else if (journal !== "kept") why = "journal-unavailable";
+    else if (journal !== "kept") why = journalWhy(client.restoreStatus());
     else if (o.sim !== PILOT_SIM || o.page !== PILOT_PAGE) why = "outside-the-pilot-page";
     else if (!o.hasBoundedStart) why = "no-engine";
     else if (pilotExclusivityProblem(o.merged) !== null) {

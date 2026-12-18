@@ -51,8 +51,12 @@ export function writeReviewCode(storage: StorageLike | null, code: string | null
 
 export function createGuidanceClient(fetchFn: FetchLike, code: string | null) {
   const headers = (json: boolean): Record<string, string> => ({ ...(json ? { "Content-Type": "application/json" } : {}), ...(code !== null ? { [HEADER]: code } : {}) });
+  // The HTTP status of the last `restore`, or null when the request itself failed (so a reviewer can be told whether
+  // the code was refused or something else went wrong; found in the first hosted review).
+  let lastRestoreStatus: number | null = null;
   return {
     hasCode: code !== null,
+    restoreStatus: (): number | null => lastRestoreStatus,
     // What the server allows, or null when it cannot be asked or its answer is not the expected shape.
     async config(): Promise<ServerConfig | null> {
       try {
@@ -82,8 +86,10 @@ export function createGuidanceClient(fetchFn: FetchLike, code: string | null) {
     // This journal's rows as the server holds them (a reloaded page restores from them); null on any failure.
     async restore(generation: string, visit: string): Promise<JournalRow[] | null> {
       if (code === null) return null;
+      lastRestoreStatus = null;
       try {
         const res = await fetchFn(`${BASE}/journal?generation=${encodeURIComponent(generation)}&visit=${encodeURIComponent(visit)}`, { headers: headers(false) });
+        lastRestoreStatus = res.status;
         if (res.status !== 200) return null;
         const b = await res.json();
         return isRecord(b) && Array.isArray(b.rows) ? (b.rows as JournalRow[]) : null;

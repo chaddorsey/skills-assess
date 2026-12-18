@@ -56,7 +56,8 @@ describe("prepareGuidance", () => {
       ["server-unreachable", server({ configStatus: 404 }), {}],
       ["server-delivery-off", server({ delivery: false }), {}],
       ["no-reviewer-code", server(), { storage: storageOf(null) }],
-      ["journal-unavailable", server({ rows: "fail" }), {}],
+      // Named edit (2026-12-18, after the first hosted review): the reason says what the server answered.
+      ["journal-unavailable:500", server({ rows: "fail" }), {}],
       ["outside-the-pilot-page", server(), { page: "a2p4" }],
       ["outside-the-pilot-page", server(), { sim: "flooding-model" }],
       ["no-engine", server(), { hasBoundedStart: false }],
@@ -68,7 +69,7 @@ describe("prepareGuidance", () => {
       ["no-owl", server(), { resolved: resolveGuidance("?guidance=local") }],
       ["server-delivery-off", server({ delivery: false }), { resolved: resolveGuidance("?guidance=local"), hasOwl: true }],
       ["no-reviewer-code", server(), { resolved: resolveGuidance("?guidance=local"), hasOwl: true, storage: storageOf(null) }],
-      ["journal-unavailable", server({ rows: "fail" }), { resolved: resolveGuidance("?guidance=local"), hasOwl: true }],
+      ["journal-unavailable:500", server({ rows: "fail" }), { resolved: resolveGuidance("?guidance=local"), hasOwl: true }],
     ];
     for (const [why, s, over] of cases) {
       const r = await prepare(s, over);
@@ -89,7 +90,7 @@ describe("prepareGuidance", () => {
   it("a wrong code is 401 at the journal: unavailable, no delivery; the code is never put in a URL or a body", async () => {
     const s = server();
     const r = await prepare(s, { storage: storageOf("another-code-9999") });
-    expect(r.server.status).toMatchObject({ why: "journal-unavailable", journal: "unavailable" });
+    expect(r.server.status).toMatchObject({ why: "reviewer-code-refused", journal: "unavailable" });
     const ok = server();
     await prepare(ok);
     for (const c of ok.calls) {
