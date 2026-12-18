@@ -101,7 +101,9 @@ export function mountGuidancePanel(o: { readonly sink: JournalSink; readonly sea
   }
   const s = o.sink.header.session;
   const panel = el("details", "panel");
-  panel.open = true;
+  // Unit G5: a session that DELIVERS starts with the panel folded, because the panel sits where Hazbot stands and
+  // would hide the one thing it is there to show (seen in the first browser picture). Every other session: open.
+  panel.open = !s.delivery;
   const summary = el("summary", "summary");
   const mode = el("p", "note", `mode ${s.mode} · owner ${s.owner} · transport ${s.transport} · condition ${s.condition} · delivery ${s.delivery ? "ON" : "off (nothing is shown to the learner)"} · catalog ${s.catalogDigest}`);
   const table = el("table", "live");
