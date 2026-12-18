@@ -290,6 +290,24 @@ export interface SignPick {
   readonly shownSeq: number | null;
 }
 
+// ---- The owl (docs/completion/034-OWL.md) ----------------------------------------
+// The family member that asks, as the page offers it (features/owl.ts, only with `owl=1`). Plain data in and out (K2).
+// The owl is loaded on demand, so every call works while it is still loading: it acts once the owl is there.
+export interface OwlPort {
+  // Why the owl cannot act now (it could not be loaded), or null. Decided synchronously, before anything is recorded.
+  blocked(): string | null;
+  // The owl flies down (or, perched, stays) and holds this question, replacing any it held. `origin.seq` is filled in
+  // with the `action-dispatched` seq, which the response then names. `done` settles true once the card is showing,
+  // false when it was cancelled or replaced first; `cancel` withdraws the question at once.
+  ask(text: string, origin: SignOrigin): OwlHandle;
+  // The owl drops any question it holds and flies off. Settles when it is gone (at once when it was not there).
+  leave(): Promise<void>;
+}
+export interface OwlHandle {
+  readonly done: Promise<boolean>;
+  cancel(): void;
+}
+
 // ---- Plan 009, unit M5: the page change ------------------------------------------
 // The page's "next page" change (features/page-change.ts), the same change the
 // student's button makes. `blocked` says, now, why the change is refused, or
@@ -353,6 +371,10 @@ export interface RealiserPorts {
 
   // Plan 009, unit M5: the page change. Absent: `nextPage` is refused.
   readonly pageChange?: PageChangePort;
+
+  // The owl (docs/completion/034-OWL.md): the page's owl, only when the URL carries `owl=1`. Absent: `owlAsk` and
+  // `owlLeave` are refused, "this page has no owl".
+  readonly owl?: OwlPort;
 }
 
 // What `pendEcho` returns (record.ts EchoTicket). Both calls are idempotent;

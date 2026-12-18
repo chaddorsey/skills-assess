@@ -221,9 +221,12 @@ describe("the other closed lists", () => {
     // unchanged. Was: [..., "attachment", "replay", "cmm-turn", ...] and length 30.
     // Plan 031, unit Q (Q1; a named edit): + `tour-words` (words a page tour showed beside a control), right after
     // `opening` and before `saved`: 31 -> 32 kinds. Every index above is unchanged. Was: ["saved", ...] and length 31.
-    expect(EVIDENCE_KINDS.slice(18)).toEqual(["tour-words", "saved", "unsaved", "attachment", "storyboard", "replay", "cmm-turn", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
+    // The owl (docs/completion/034-OWL.md, ported in 033-O1; a named edit): + `owl-response` (the student's response to a
+    // question the owl held), right after `tour-words` and before `saved`: 32 -> 33 kinds. Every index above is unchanged.
+    // Was: ["tour-words", "saved", ...] and length 32.
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["tour-words", "owl-response", "saved", "unsaved", "attachment", "storyboard", "replay", "cmm-turn", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
-    expect(EVIDENCE_KINDS).toHaveLength(32);
+    expect(EVIDENCE_KINDS).toHaveLength(33);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

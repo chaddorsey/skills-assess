@@ -1,0 +1,12 @@
+# The owl (docs/completion/034-OWL.md): the family member that asks, driven by a script.
+# Load it on any simulation page that has scripts with
+#   ?owl=1&script=owl-demo
+# The owl flies down from the top of the screen, perches in the air over the model,
+# and a card with the question and an open response field hangs from its talons.
+# The script then waits for the student's response (the page predicate owl.answered);
+# when it is sent the owl nods and flies off by itself, and Hazbot reacts.
+# The question's words here are a placeholder for the demo, not approved wording.
+
+owlAsk sibling "What did you notice about how the fire spread?"
+wait for owl.answered
+emote react-positive

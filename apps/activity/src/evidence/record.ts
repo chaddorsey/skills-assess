@@ -16,6 +16,7 @@ import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { contextLinkProblem, contextProblem, orderedContext } from "./context";
 import { cmmTurnLinkProblem, cmmTurnProblem, orderedCmmTurn } from "./cmm";
+import { orderedOwlResponse, owlResponseLinkProblem, owlResponseProblem } from "./owl";
 import { orderedStoryboard, storyboardLinkProblem, storyboardProblem } from "./storyboard";
 import { orderedTourWords, tourWordsProblem } from "./tour-words";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
@@ -256,6 +257,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = tourWordsProblem(draft);
       if (problem !== null) throw new Error(`tour-words entry refused: ${problem}`);
       return orderedTourWords(draft);
+    }
+    if (draft.kind === "owl-response") {
+      // The owl (docs/completion/034-OWL.md): a response, malformed or naming no unanswered `owlAsk` of its question,
+      // is refused before it takes a seq (owl.ts). No assistance stamp.
+      const problem = owlResponseProblem(draft) ?? owlResponseLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`owl-response entry refused: ${problem}`);
+      return orderedOwlResponse(draft);
     }
     if (draft.kind === "storyboard") {
       // Plan 025, SB-R: a storyboard edit op, malformed, over the size cap, or not following its curriculum's `create`

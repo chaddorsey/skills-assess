@@ -59,8 +59,9 @@ describe("coverage of the code's moves", () => {
     for (const n of MOVES_NOT_BUILT) expect(byId.has(n.id)).toBe(false);
   });
   // Plan 021 T2 (changeMyMind) and plan 020 FR2 (caption) each added one: 37 (merge of fr2 into flood-engine).
-  it("every action type (37) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
-    expect(ACTION_TYPES).toHaveLength(37);
+  // The owl (docs/completion/034-OWL.md; named edit: was 37) added owlAsk and owlLeave: 39.
+  it("every action type (39) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
+    expect(ACTION_TYPES).toHaveLength(39);
     for (const t of ACTION_TYPES) expect(byId.get(`action:${t}`)?.tier).toBe(ACTION_SPECS[t].tier);
     for (const m of MOVES) for (const a of m.actions) expect(ACTION_TYPES as readonly string[]).toContain(a);
   });

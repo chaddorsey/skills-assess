@@ -29,6 +29,7 @@ import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
 import familyDemo from "../../scripts/family-demo.hazbot?raw";
 import changeMyMindDemo from "../../scripts/change-my-mind-demo.hazbot?raw";
 import changeMyMindInPlace from "../../scripts/change-my-mind-in-place.hazbot?raw";
+import owlDemo from "../../scripts/owl-demo.hazbot?raw";
 import nextPage from "../../scripts/next-page.hazbot?raw";
 import tourA2p3 from "../../scripts/tour-a2p3.hazbot?raw";
 import tourA2p4 from "../../scripts/tour-a2p4.hazbot?raw";
@@ -153,6 +154,8 @@ export const wildfireScripts: SimScripts = {
   "change-my-mind-demo": changeMyMindDemo,
   // Plan 021 amendment 1: the set-up from on the stage (`?family=1&script=change-my-mind-in-place`).
   "change-my-mind-in-place": changeMyMindInPlace,
+  // The owl (docs/completion/034-OWL.md): a question held by the owl (`?owl=1&script=owl-demo`).
+  "owl-demo": owlDemo,
   "next-page": nextPage,
   "tour-a2p3": tourA2p3,
   "tour-a2p4": tourA2p4,

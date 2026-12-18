@@ -646,19 +646,19 @@ describe("page predicates (family.signPicked)", () => {
 
   it("an unknown predicate's message lists the simulation's and the page's", () => {
     expect(errorsOf("wait for sim.nope\n")[0]!.message).toBe(
-      `unknown predicate "sim.nope" (known: ${PREDICATE_NAMES.join(", ")}) (the page's: family.signPicked)`,
+      `unknown predicate "sim.nope" (known: ${PREDICATE_NAMES.join(", ")}) (the page's: family.signPicked, owl.answered)`,
     );
     const flood = parseScript("on family.signpicked\n  wait 1s\n", floodAdapter.vocabulary);
     expect(flood.ok).toBe(false);
-    if (!flood.ok) expect(flood.errors[0]!.message).toBe(`unknown predicate "family.signpicked" (known: none) (the page's: family.signPicked)`);
+    if (!flood.ok) expect(flood.errors[0]!.message).toBe(`unknown predicate "family.signpicked" (known: none) (the page's: family.signPicked, owl.answered)`);
     const json = validateScript({ version: 1, steps: [{ kind: "waitFor", line: 4, predicate: "sim.nope" }] });
     expect(json.ok).toBe(false);
-    if (!json.ok) expect(json.errors[0]!.message).toContain("(the page's: family.signPicked)");
+    if (!json.ok) expect(json.errors[0]!.message).toContain("(the page's: family.signPicked, owl.answered)");
   });
 
   it("the schema emits it for wait for and on, and not for hold's until", () => {
     const d = (schema as unknown as { $defs: Record<string, any> }).$defs;
-    expect(d.pagePredicate).toEqual({ enum: ["family.signPicked"] });
+    expect(d.pagePredicate).toEqual({ enum: ["family.signPicked", "owl.answered"] });
     const either = { anyOf: [{ $ref: "#/$defs/predicate" }, { $ref: "#/$defs/pagePredicate" }] };
     expect(d.waitForStep.properties.predicate).toEqual(either);
     expect(d.onStep.properties.predicate).toEqual(either);
@@ -667,7 +667,7 @@ describe("page predicates (family.signPicked)", () => {
     expect(paramsOf("hold").until).toEqual({ enum: [...PREDICATE_NAMES] });
     for (const [, vocabulary] of VOCABS) {
       const dv = (buildScriptSchema(vocabulary) as { $defs: Record<string, any> }).$defs;
-      expect(dv.pagePredicate).toEqual({ enum: ["family.signPicked"] });
+      expect(dv.pagePredicate).toEqual({ enum: ["family.signPicked", "owl.answered"] });
       expect(dv.waitForStep.properties.predicate).toEqual(either);
     }
   });

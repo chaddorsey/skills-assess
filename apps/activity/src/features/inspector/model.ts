@@ -64,6 +64,8 @@ const FAMILY_ACTIONS = new Set([
   "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign", "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt",
   // Plan 021, unit T2: the table set-up.
   "changeMyMind",
+  // The owl (docs/completion/034-OWL.md): a family member's actions.
+  "owlAsk", "owlLeave",
 ]);
 
 // Actions the activity (our page) performs in its own name; every other
@@ -134,6 +136,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
       return e.who === "student" ? "student" : "sibling";
     // Plan 025, SB-R: a storyboard edit is the student's.
     case "storyboard":
+      return "student";
+    // The owl (docs/completion/034-OWL.md): a response to the owl's question is the student's.
+    case "owl-response":
       return "student";
     default:
       return "activity";
@@ -353,6 +358,9 @@ export function summaryOf(e: EvidenceEntry): string {
       return e.who === "student"
         ? `change my mind ${e.statementId} (#${e.posedSeq}) student${e.move !== null ? ` ${e.move}` : ""}${e.text !== null ? `: "${clip(e.text, 50)}"` : ""}${e.cited.length > 0 ? ` (${e.cited.length} cited)` : ""}`
         : `change my mind ${e.statementId} (#${e.posedSeq}) ${e.who}: ${e.move}${e.said !== undefined ? ` (own words): "${clip(e.said, 50)}"` : ""}`;
+    // The owl (docs/completion/034-OWL.md): the student's response to the question the owl held, as written.
+    case "owl-response":
+      return `answered the owl (#${e.askedSeq}) "${clip(e.question, 40)}": "${clip(e.text, 50)}"`;
     // Plan 025, SB-R: a storyboard edit op, one line: the op and what it names (never a whole document or drawing).
     case "storyboard":
       return `storyboard ${e.curriculum}: ${storyboardSummary(e)}`;

@@ -37,6 +37,7 @@ import {
   type Dispatcher,
   type DispatchOutcome,
   type FamilyOps,
+  type OwlPort,
   type PageChangePort,
   type SignPick,
   type Realiser,
@@ -47,6 +48,7 @@ import {
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
 import { recordSignPick } from "../evidence/sign-pick";
 import { createFamilyPort } from "./family-port";
+import { OWL_ABSENT } from "./owl-switch";
 // Plan 029, unit DU1: the record store is the current user's (users/seam.ts); without users=1, openStore as before.
 import { openRecordStore } from "../users/seam";
 import type { FeatureContext } from "../main";
@@ -94,6 +96,9 @@ interface SurfaceLayout extends SimLayout {
   // control, not at it. Takes precedence over `reachControls` for bar
   // controls only. Absent (wildfire, Connected Bio): unchanged.
   readonly standAboveBar?: boolean;
+  // The owl (docs/completion/034-OWL.md): where the owl perches over the frame, as fractions of its width and height
+  // (features/owl-switch.ts `owlPerchOf`). Absent: OWL_PERCH_DEFAULT (upper right).
+  readonly owlPerch?: { readonly x: number; readonly y: number };
   // Plan 008 amendment 16: where the family's feet stand, as a fraction of the
   // frame's height (features/family.ts, `slotsOver`'s `ground`). Absent
   // (wildfire, flood): 0.82. Connected Bio: 0.77, clear of its toolbar.
@@ -289,6 +294,10 @@ export interface Actions {
   // the engine (main.ts). Until it is called — always, without
   // `engine=causal` on wildfire — `nextPage` is refused with PAGE_CHANGE_ABSENT.
   bindPageChange(port: PageChangePort): void;
+  // The owl (docs/completion/034-OWL.md): gives the dispatcher the page's owl, late, because the owl is loaded on
+  // demand after everything else (main.ts, only with `owl=1`). Until it is called (always, without the switch)
+  // `owlAsk` and `owlLeave` are refused with OWL_ABSENT.
+  bindOwl(port: OwlPort): void;
   // Plan 009, unit M2 (2026-12-02): where a target is on screen now, exactly
   // as lookAt/pointAt locate it (null when it does not currently exist, or
   // cannot be located at all), and the simulation frame's box, both in
@@ -996,7 +1005,15 @@ export function mountActions(
     const a = anchorRectOf(id);
     return a.found && a.disabled === true;
   };
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, anchorDisabled, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort };
+  // ---- The owl (docs/completion/034-OWL.md), bound late (bindOwl) -----------------
+  let owl: OwlPort | null = null;
+  const owlPort: OwlPort = {
+    blocked: () => (owl ? owl.blocked() : OWL_ABSENT),
+    ask: (text, origin) => owl!.ask(text, origin),
+    leave: () => owl!.leave(),
+  };
+
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, anchorDisabled, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort, owl: owlPort };
   const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim, rungId), vocabulary: companion?.vocabulary ?? sim.vocabulary, ...(companion ? { inView: (action: Action) => companion.inView(action) } : {}) });
 
   // For tests: issue a request and read the record, as plain data.
@@ -1061,6 +1078,9 @@ export function mountActions(
     },
     bindPageChange(port) {
       pageChange = port;
+    },
+    bindOwl(port) {
+      owl = port;
     },
   };
 }

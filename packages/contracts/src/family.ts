@@ -28,6 +28,15 @@ export type TableEntrance = (typeof TABLE_ENTRANCES)[number];
 export type IdeaId = string;
 export const IDEA_ID_PATTERN = /^(ST-[A-Z]+-\d{3}|PROP-[A-Z]+-[A-Z]\d+|idea-\d+)$/;
 
+// ---- The owl (docs/completion/034-OWL.md) ------------------------------------
+// The family member that asks. It is NOT one of SIBLINGS: it holds no sign, takes no slot in the line-up, is not part
+// of `family=` and never carries a rival idea. It flies down, perches, and a question card with an open response field
+// hangs from its talons (apps/activity/src/features/owl.ts; only with the page switch `owl=1`).
+export const OWL = "owl";
+// The longest question the owl may hold, and the longest response it keeps (characters).
+export const OWL_QUESTION_MAX_CHARS = 280;
+export const OWL_RESPONSE_MAX_CHARS = 1000;
+
 // A sign: which sibling holds it, the idea it holds, and its words.
 export interface Sign {
   readonly sibling: SiblingId;

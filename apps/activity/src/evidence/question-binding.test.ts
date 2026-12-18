@@ -226,8 +226,10 @@ describe("activity pages: nothing changes", () => {
   // edit op of the storyboard, written only under storyboard=1). Was: "has its base length, 30" and `toHaveLength(30)`.
   // Plan 031, unit Q (a named edit): the base length is 32 since unit Q added `tour-words` (words a page tour showed
   // beside a control, written only while a tour plays, tour=1). Was: "has its base length, 31" and `toHaveLength(31)`.
-  it("no new evidence kind (EVIDENCE_KINDS has its base length, 32)", () => {
-    expect(EVIDENCE_KINDS).toHaveLength(32);
+  // The owl (docs/completion/034-OWL.md, ported in 033-O1; a named edit): the base length is 33 since the owl added
+  // `owl-response` (the student's response to the owl's question, written only under owl=1). Was: "has its base length, 32" and `toHaveLength(32)`.
+  it("no new evidence kind (EVIDENCE_KINDS has its base length, 33)", () => {
+    expect(EVIDENCE_KINDS).toHaveLength(33);
   });
 });
 

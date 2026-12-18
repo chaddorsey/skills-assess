@@ -20,7 +20,8 @@ import { mountHazbot } from "./features/hazbot";
 import { mountActions, surfaceTables, type PageFamily } from "./features/actions";
 import { parseFamily } from "./features/family-port";
 import { resolveGuidance } from "./guidance/mode";
-import { mountScript } from "./features/script";
+import { mountScript, type PageOwl } from "./features/script";
+import { createOwlPort, owlOn } from "./features/owl-switch";
 import { mountThinking } from "./features/thinking";
 import { mountWildfireClaimTest, mountWildfireClaims, type WildfireClaims } from "./features/wildfire-claims";
 import { mountStatement, type StatementPoser } from "./features/statement";
@@ -226,7 +227,21 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
   // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
   // whose picks are the page predicate `family.signPicked`.
-  const script = mountScript(actions.dispatcher, host, adapter, search, family);
+  // The owl (docs/completion/034-OWL.md): the family member that asks, only when the URL carries owl=1
+  // (features/owl-switch.ts); loaded on demand below, so without the switch none of it exists and `owlAsk` and
+  // `owlLeave` are refused ("this page has no owl"). The dispatcher and the script are handed a promise of it now.
+  // Debug: __hazbot.owl.
+  type LoadedOwl = Awaited<ReturnType<typeof import("./features/owl").mountOwl>>;
+  let owlLoaded: (loading: Promise<LoadedOwl>) => void = () => {};
+  const owl: (PageOwl & { readonly loading: Promise<LoadedOwl> }) | undefined = owlOn(search)
+    ? {
+        loading: new Promise<LoadedOwl>((resolve, reject) => {
+          owlLoaded = (loading) => loading.then(resolve, reject);
+        }),
+      }
+    : undefined;
+  if (owl) actions.bindOwl(createOwlPort(owl.loading));
+  const script = mountScript(actions.dispatcher, host, adapter, search, family, owl);
   debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
   // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
   // Unit E7: the pedagogical engine, under the same switch. Without it nothing
@@ -514,6 +529,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     ? import("./features/guidance").then((m) => m.mountGuidance({ record: actions.record, sim: key, page: page.id, resolved: guidance, debug, search }))
     : null;
   void guidanceMounted?.catch((e: unknown) => console.warn("guidance could not be mounted:", e));
+  if (owl) owlLoaded(import("./features/owl").then((m) => m.mountOwl(ctx, hazbot, actions.record, page.id, (request) => actions.dispatcher.dispatch(request))));
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
   if (new URLSearchParams(search).get("inspect") === "1") {

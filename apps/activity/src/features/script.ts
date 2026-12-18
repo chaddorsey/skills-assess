@@ -18,6 +18,11 @@
 // fails to load, a running script that names it is cancelled and the reason
 // is added to `errors` (its family actions are refused too, by the
 // dispatcher: "this page's family could not be loaded: …").
+//
+// The owl (docs/completion/034-OWL.md): `owl.answered` comes true each time the student sends a response to the
+// question the owl holds (the owl's `onResponse`, features/owl.ts). A script that names it on a page without `?owl=1`
+// is refused whole, before anything moves, with a reason naming it; an owl that fails to load cancels such a script,
+// as a family that fails to load does.
 import type { PagePredicateName, SimAdapter, StreamEvent } from "@hazbot/contracts";
 import type { Dispatcher } from "../actions/dispatcher";
 import type { PageFamily } from "./actions";
@@ -50,23 +55,37 @@ const predicateUses = (steps: readonly Step[]) => allPredicateUses(steps).filter
 // The lines that need the page's family (`family.signPicked`).
 const familyUses = (steps: readonly Step[]) => allPredicateUses(steps).filter((u) => u.predicate === "family.signPicked");
 
-// `family.signPicked` from the family's pick hook, once it has loaded.
-function familyPredicates(family: Pick<PageFamily, "loading">): PagePredicatePort {
+// The lines that need the page's owl (`owl.answered`).
+const owlUses = (steps: readonly Step[]) => allPredicateUses(steps).filter((u) => u.predicate === "owl.answered");
+
+// The page's owl, as a script needs it: its responses, once it has loaded (main.ts builds it only with `owl=1`).
+export interface PageOwl {
+  readonly loading: Promise<{ onResponse(listener: () => void): () => void }>;
+}
+
+// A page predicate fed by something that is still loading: subscribed once it is there.
+function whenLoaded<T>(loading: Promise<T>, hook: (loaded: T, listener: () => void) => () => void, listener: () => void): () => void {
+  let unsub: (() => void) | null = null;
+  let gone = false;
+  loading.then(
+    (loaded) => {
+      if (!gone) unsub = hook(loaded, listener);
+    },
+    () => {},
+  );
+  return () => {
+    gone = true;
+    unsub?.();
+  };
+}
+
+// `family.signPicked` from the family's pick hook and `owl.answered` from the owl's response hook, each once loaded.
+function pagePredicates(family: Pick<PageFamily, "loading"> | undefined, owl: PageOwl | undefined): PagePredicatePort {
   return {
     subscribe(predicate: PagePredicateName, listener: () => void) {
-      if (predicate !== "family.signPicked") return () => {};
-      let unsub: (() => void) | null = null;
-      let gone = false;
-      family.loading.then(
-        (f) => {
-          if (!gone) unsub = f.onPick(() => listener());
-        },
-        () => {},
-      );
-      return () => {
-        gone = true;
-        unsub?.();
-      };
+      if (predicate === "family.signPicked" && family) return whenLoaded(family.loading, (f, l) => f.onPick(() => l()), listener);
+      if (predicate === "owl.answered" && owl) return whenLoaded(owl.loading, (o, l) => o.onResponse(() => l()), listener);
+      return () => {};
     },
   };
 }
@@ -77,6 +96,7 @@ export function mountScript(
   sim: Pick<SimAdapter, "key" | "scripts" | "predicates">,
   search: string = pageSearch(),
   family?: Pick<PageFamily, "loading">,
+  owl?: PageOwl,
 ): ScriptFeature {
   const name = new URLSearchParams(search).get("script");
   if (name === null) return { run: null, name: null, errors: [] };
@@ -115,13 +135,31 @@ export function mountScript(
     console.warn(`script ${name} needs the page's family; nothing was run`, errors);
     return { run: null, name, errors };
   }
+  const needsOwl = owlUses(parsed.script.steps);
+  if (needsOwl.length > 0 && owl === undefined) {
+    const errors = needsOwl.map((u) => ({
+      line: u.line,
+      message: `the script ${u.what}, and this page has no owl (its URL has no ?owl=1)`,
+    }));
+    console.warn(`script ${name} needs the page's owl; nothing was run`, errors);
+    return { run: null, name, errors };
+  }
   const run = runScript(parsed.script, {
     dispatch: (request) => dispatcher.dispatch(request),
     stream,
     cancelOwner: (owner) => dispatcher.cancelOwner(owner),
-    ...(family ? { page: familyPredicates(family) } : {}),
+    ...(family || owl ? { page: pagePredicates(family, owl) } : {}),
   });
   const errors: { line: number; message: string }[] = [];
+  if (needsOwl.length > 0 && owl) {
+    owl.loading.catch((e: unknown) => {
+      for (const u of needsOwl) {
+        errors.push({ line: u.line, message: `the script ${u.what}, and this page's owl could not be loaded: ${String(e)}` });
+      }
+      console.warn(`script ${name} needs the page's owl, which could not be loaded; the run is cancelled`, errors);
+      run.cancel();
+    });
+  }
   if (needsFamily.length > 0 && family) {
     family.loading.catch((e: unknown) => {
       for (const u of needsFamily) {

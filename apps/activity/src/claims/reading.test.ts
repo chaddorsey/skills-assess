@@ -182,7 +182,9 @@ describe("the system-view question and its record entry", () => {
     // after `attachment`; G16 still adds none, and `opening` stays eighteenth. Was: `expect(EVIDENCE_KINDS.length).toBe(30);`.
     // Plan 031, unit Q (a named edit): 31 -> 32, + `tour-words` (words a page tour showed), right after `opening`; G16
     // still adds none, and `opening` stays eighteenth. Was: `expect(EVIDENCE_KINDS.length).toBe(31);`.
-    expect(EVIDENCE_KINDS.length).toBe(32);
+    // The owl (docs/completion/034-OWL.md, ported in 033-O1; a named edit): 32 -> 33, + `owl-response`, right after
+    // `tour-words`; G16 still adds none, and `opening` stays eighteenth. Was: `expect(EVIDENCE_KINDS.length).toBe(32);`.
+    expect(EVIDENCE_KINDS.length).toBe(33);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);

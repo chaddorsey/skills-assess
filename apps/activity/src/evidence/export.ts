@@ -2,6 +2,7 @@ import { CONTENT_PIECES, type EvidenceEntry } from "@hazbot/contracts";
 import { openingLinkProblem, openingProblem } from "./opening";
 import { contextLinkProblem, contextProblem } from "./context";
 import { cmmTurnLinkProblem, cmmTurnProblem } from "./cmm";
+import { owlResponseLinkProblem, owlResponseProblem } from "./owl";
 import { storyboardLinkProblem, storyboardProblem } from "./storyboard";
 import type { ContentLine } from "./content";
 import { noteLinkProblem, noteProblem } from "./note";
@@ -90,6 +91,10 @@ export function parseExport(text: string): { entries: EvidenceEntry[]; content: 
     // Plan 024, CM1: a "Change my mind" turn (cmm.ts). A record made without cmm=1 holds none and reads as before.
     const cmm = cmmTurnProblem(entry) ?? cmmTurnLinkProblem(entry, out);
     if (cmm !== null) throw new Error(`line ${i + 1}: cmm-turn entry refused: ${cmm}`);
+    // The owl (docs/completion/034-OWL.md): a response to the owl's question (owl.ts). A record made without owl=1
+    // holds none and reads as before.
+    const owl = owlResponseProblem(entry) ?? owlResponseLinkProblem(entry, out);
+    if (owl !== null) throw new Error(`line ${i + 1}: owl-response entry refused: ${owl}`);
     // Plan 018, I1: a reply to "Why?" (rationale.ts).
     const rationale = rationaleProblem(entry) ?? rationaleLinkProblem(entry, out);
     if (rationale !== null) throw new Error(`line ${i + 1}: rationale entry refused: ${rationale}`);

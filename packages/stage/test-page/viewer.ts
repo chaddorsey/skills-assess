@@ -2,13 +2,13 @@
 // any angle, at the stage size students see. Plays the clips straight on the
 // character's AnimationMixer (no conductor, no fades) so playback, speed,
 // scrub and single-frame stepping are exact. `?character=<id>` picks the
-// character (hazbot, mannequin, chick, crocodile, rabbit); `?compare=<id>`
+// character (hazbot, mannequin, chick, crocodile, rabbit, owl); `?compare=<id>`
 // opens a second slot. Exposes `window.__viewer` for e2e/viewer.spec.ts.
 import * as THREE from "three";
 import { Character, Stage } from "../src/index";
 import { FamilyCharacter } from "../src/family-character";
 
-const IDS = ["hazbot", "mannequin", "chick", "crocodile", "rabbit"] as const;
+const IDS = ["hazbot", "mannequin", "chick", "crocodile", "rabbit", "owl"] as const;
 const SPEEDS = [0.25, 0.5, 1, 2];
 const FPS = 24; // the clips are authored at 24 fps
 const GROUND_Y = 700;

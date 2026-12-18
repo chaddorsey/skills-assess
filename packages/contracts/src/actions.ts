@@ -130,7 +130,8 @@ export const PREDICATE_NEEDS: { readonly [P in PredicateName]: readonly AnchorId
 //  - `family.signPicked`: the student picked a sign of the family (each pick
 //    through the family's pick layer; the page needs `?family=`).
 // Plan 007's later page predicates join this table.
-export const PAGE_PREDICATE_NAMES = ["family.signPicked"] as const;
+//  - `owl.answered`: the student sent a response to the question the owl holds (the page needs `owl=1`).
+export const PAGE_PREDICATE_NAMES = ["family.signPicked", "owl.answered"] as const;
 export type PagePredicateName = (typeof PAGE_PREDICATE_NAMES)[number];
 
 // ---- The actions -----------------------------------------------------------
@@ -284,6 +285,21 @@ export interface ChangeMyMindAction {
   readonly entrance: TableEntrance;
 }
 
+// ---- The owl (docs/completion/034-OWL.md) --------------------------------------
+// The family member that asks (contracts family.ts OWL). `owlAsk`: the owl flies down to its perch (or, already
+// perched, stays) and holds this question, with an open response field under it; any question it held is replaced. It
+// puts words in front of the student, so it is a word action, tier edit, presented by a sibling: a model (edit off by
+// default) cannot dispatch it. The words are the caller's, as `say`'s are; at most OWL_QUESTION_MAX_CHARS characters.
+// The student's response is an `owl-response` entry naming this action's `action-dispatched` seq (evidence.ts); after
+// it the owl nods and flies off by itself. `owlLeave`: the owl drops any question it holds and flies off (tier
+// indicate; it shows no words). Both are refused on a page without `owl=1` ("this page has no owl").
+export interface OwlAskAction {
+  readonly type: "owlAsk";
+  readonly presenter: "sibling";
+  readonly text: string;
+}
+export interface OwlLeaveAction { readonly type: "owlLeave" }
+
 export type Action =
   | MoveToAction
   | StepToAction
@@ -321,7 +337,9 @@ export type Action =
   | SiblingReactAction
   | SiblingLookAtAction
   | SiblingPointAtAction
-  | ChangeMyMindAction;
+  | ChangeMyMindAction
+  | OwlAskAction
+  | OwlLeaveAction;
 
 export type ActionType = Action["type"];
 export type ActionOf<T extends ActionType> = Extract<Action, { type: T }>;
@@ -364,6 +382,8 @@ export const ACTION_TYPES = [
   "siblingLookAt",
   "siblingPointAt",
   "changeMyMind",
+  "owlAsk",
+  "owlLeave",
 ] as const satisfies readonly ActionType[];
 
 // What an action's parameter may hold; enough for a validator and a script
@@ -512,6 +532,9 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
       entrance: { kind: "enum", values: TABLE_ENTRANCES },
     },
   },
+  // The owl (docs/completion/034-OWL.md): a question held up (words, so tier edit), and the owl sent off.
+  owlAsk: { tier: "edit", words: true, params: { presenter: SIBLING_PRESENTER, text: { kind: "text" } } },
+  owlLeave: { tier: "indicate", words: false, params: {} },
 };
 
 // Plan 020, unit FR2: the form of a wording row id (the `wordingRow` parameter): W, then a section and a name, lower

@@ -66,6 +66,11 @@ export const EVIDENCE_KINDS = [
   // after `opening` and before `saved`, the one place no test pins as adjacent: `opening` stays eighteenth, the run
   // from `attachment` to `question-set` and from `question-set` to `note` is unbroken, and `rationale` stays last.
   "tour-words",
+  // Added with the owl (docs/completion/034-OWL.md): the student's response to a question the owl held. Placed right
+  // after `tour-words` (twentieth) and before `saved`: every later pin is relative (storyboard after attachment, replay
+  // after storyboard, cmm-turn after replay, question-set after cmm-turn, the run to `note`, `rationale` last), so this
+  // place breaks none of them, and `tour-words` stays right after `opening`.
+  "owl-response",
   // Added by plan 005, unit V1 (K3; owner's answer B1).
   "saved",
   "unsaved",
@@ -642,6 +647,24 @@ export interface TourWordsEntry extends EntryBase {
   readonly rows: readonly string[];
 }
 
+// ---- The owl (docs/completion/034-OWL.md) -----------------------------------
+//
+// The student's response to a question the owl held (features/owl.ts; only with the page switch `owl=1`). The posing is
+// the `owlAsk` action's own `action-dispatched` entry (its `action.text` is the question as shown), so there is no
+// separate posing entry: `askedSeq` names that entry, and `question` repeats its words, frozen as shown, so a reader
+// of this entry alone has both halves. `text` is the student's words as sent, trimmed, never empty, at most
+// OWL_RESPONSE_MAX_CHARS characters. One question takes one response (the card closes when it is sent); the same
+// question asked again is a new `owlAsk` with its own seq.
+// No assistance stamp; no field is a score, a verdict or a rating. The text is kept and never judged here.
+// Written only under `owl=1`: a record made without it holds none, and reads (and replays) exactly as before.
+export interface OwlResponseEntry extends EntryBase {
+  readonly kind: "owl-response";
+  readonly actor: "student";
+  readonly askedSeq: number;
+  readonly question: string;
+  readonly text: string;
+}
+
 // ---- The storyboard (plan 025, unit SB-R; round 5, SB-record) ---------------
 //
 // The owner (verbatim): "Edits, storyboard content, and logging of storyboard creation should be saved in the logs and
@@ -1118,6 +1141,8 @@ export type EvidenceEntry =
   | CmmTurnEntry
   // Plan 031, unit Q.
   | TourWordsEntry
+  // The owl (docs/completion/034-OWL.md).
+  | OwlResponseEntry
   | NoteEntry
   | ContextEntry
   | RationaleEntry;

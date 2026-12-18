@@ -59,7 +59,9 @@
         "siblingReact",
         "siblingLookAt",
         "siblingPointAt",
-        "changeMyMind"
+        "changeMyMind",
+        "owlAsk",
+        "owlLeave"
       ]
     },
     "predicate": {
@@ -74,7 +76,8 @@
     },
     "pagePredicate": {
       "enum": [
-        "family.signPicked"
+        "family.signPicked",
+        "owl.answered"
       ]
     },
     "anchorId": {
@@ -1060,6 +1063,43 @@
                 "walkOn",
                 "inPlace"
               ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "owlAsk"
+            },
+            "presenter": {
+              "enum": [
+                "sibling"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "owlLeave"
             }
           }
         }

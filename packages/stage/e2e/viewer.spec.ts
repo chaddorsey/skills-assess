@@ -15,6 +15,8 @@ const CHARACTERS: Record<string, string> = {
   chick: `${ASSETS}family/chick/clips.json`,
   crocodile: `${ASSETS}family/crocodile/clips.json`,
   rabbit: `${ASSETS}family/rabbit/clips.json`,
+  // The owl (docs/completion/034-OWL.md).
+  owl: `${ASSETS}family/owl/clips.json`,
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1022,6 +1022,34 @@ export const MOVES: readonly MoveEntry[] = [
     ],
   },
   {
+    id: "script:owl-demo",
+    kind: "script",
+    who: "family",
+    what: "The owl's demo (docs/completion/034-OWL.md): the owl flies down, perches and holds a question with an open response field; the script waits for the student's response; the owl nods and flies off; Hazbot reacts.",
+    tier: "edit",
+    actions: ["owlAsk", "emote"],
+    rung: null,
+    channels: ["script"],
+    trigger: "`?owl=1&script=owl-demo`; waits for owl.answered.",
+    switches: ["script"],
+    writes: ["action-dispatched", "owl-response"],
+    assistance: null,
+    assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+    words: "caller-supplied",
+    where: [ALL_WILDFIRE],
+    aimsAt: [],
+    aimsAtNone: "A demonstration of the owl; its question is a placeholder, not approved wording, and nothing reads the response yet.",
+    scope: "none",
+    reaches: [],
+    reachesBasis: "",
+    menu: { offered: false, why: "A fixed demonstration script; its question is not approved wording." },
+    limits: [],
+    code: [
+      { file: F.wildfireScripts, symbol: "wildfireScripts" },
+      { file: "apps/activity/src/scripts/owl-demo.hazbot", symbol: null },
+    ],
+  },
+  {
     id: "script:change-my-mind-in-place",
     kind: "script",
     who: "family",
@@ -1184,7 +1212,8 @@ export const MOVES: readonly MoveEntry[] = [
     ],
   },
 
-  // ---- The 37 actions of the closed vocabulary, in ACTION_TYPES order (plan 021 T2 added changeMyMind) ------------------------
+  // ---- The 39 actions of the closed vocabulary, in ACTION_TYPES order (plan 021 T2 added changeMyMind; the owl added
+  // owlAsk and owlLeave, docs/completion/034-OWL.md) ------------------------
   // (Plan 020, unit FR2: `caption` added after nextPage, was 35. It is not dispatched: a page tour draws it itself, so
   // its entry is its own, below, not the dispatched actions' map.)
   ...(
@@ -1227,6 +1256,9 @@ export const MOVES: readonly MoveEntry[] = [
       ["siblingPointAt", "sibling", "indicate"],
       // Plan 021, unit T2: the table set-up (words on the table's sign, so tier edit).
       ["changeMyMind", "sibling", "edit"],
+      // The owl (docs/completion/034-OWL.md): the question the owl holds (words, so tier edit), and the owl sent off.
+      ["owlAsk", "sibling", "edit"],
+      ["owlLeave", "sibling", "indicate"],
     ] as const
   ).map(([type, who, tier]): MoveEntry => {
     // Plan 020, unit FR2: a tour step's caption (the owner's G-2 B, round 3), played only inside a page tour with tour=1
@@ -1261,7 +1293,10 @@ export const MOVES: readonly MoveEntry[] = [
     // Wildfire-only: the capabilities flood lacks (graphControl, highlight,
     // predicates; its camera is read-only), Concord's gate anchors, and the page change.
     const wildfireOnly = ["view", "restoreView", "openGraph", "closeGraph", "setGraphRange", "highlight", "clearHighlight", "highlightGraph", "clearGraphHighlight", "cover", "uncover", "hold", "nextPage"].includes(type);
-    const family = who === "sibling";
+    // The owl's two actions need `owl=1`, not `family=`. As for `situations=1` and `triads=1` (see FLOOD_RULE_MOVES),
+    // the switch is stated in `trigger` and not in `switches`: adding it to PageSwitch would change the reach tables.
+    const owl = type === "owlAsk" || type === "owlLeave";
+    const family = who === "sibling" && !owl;
     // A proposal (source model) may dispatch indicate, view and annotate actions
     // (DEFAULT_PERMISSIONS), except say, which propose.ts refuses.
     const proposable = (tier === "indicate" || tier === "view" || tier === "annotate") && type !== "say";
@@ -1278,12 +1313,12 @@ export const MOVES: readonly MoveEntry[] = [
       trigger:
         type === "operate"
           ? "Off for every source (DEFAULT_PERMISSIONS, decision D7); never dispatched."
-          : `Dispatched through the single gate by a script, the engine (rules)${proposable ? " or an external proposal (source model)" : ""}, within DEFAULT_PERMISSIONS${family ? "; refused on a page without `family=`" : ""}.`,
+          : `Dispatched through the single gate by a script, the engine (rules)${proposable ? " or an external proposal (source model)" : ""}, within DEFAULT_PERMISSIONS${family ? "; refused on a page without `family=`" : ""}${owl ? "; refused on a page without `owl=1`" : ""}.`,
       switches: family ? ["family"] : [],
-      writes: ["action-dispatched", "action-rejected"],
+      writes: type === "owlAsk" ? ["action-dispatched", "action-rejected", "owl-response"] : ["action-dispatched", "action-rejected"],
       assistance: null,
       assistanceNote: "An action stamps nothing itself; the ladder episode it belongs to, if any, stamps the evidence that follows.",
-      words: type === "say" || type === "setPrompt" || type === "hold" ? "caller-supplied" : type === "familyDeliberate" || type === "showSigns" || type === "changeSign" || type === "changeMyMind" ? "caller-supplied" : "none",
+      words: type === "say" || type === "setPrompt" || type === "hold" ? "caller-supplied" : type === "familyDeliberate" || type === "showSigns" || type === "changeSign" || type === "changeMyMind" || type === "owlAsk" ? "caller-supplied" : "none",
       where: type === "operate" ? [] : wildfireOnly ? [ALL_WILDFIRE] : [ALL_WILDFIRE, ALL_FLOOD],
       aimsAt: [],
       aimsAtNone: "A single action is a means; the moves made of it name the change of state.",

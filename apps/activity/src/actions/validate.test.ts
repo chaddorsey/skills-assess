@@ -86,6 +86,9 @@ const GOOD: Record<string, unknown> = {
   changeMyMind: { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "ST-W-026", text: "A bigger fire is always a hotter fire.", entrance: "walkOn" },
   // Plan 020, unit FR2 (named edit: the new action `caption`; the table had no entry for it): a row id, never text.
   caption: { type: "caption", presenter: "activity", anchor: "spark-button", row: "W-FR-a1p7-aff-2" },
+  // The owl (docs/completion/034-OWL.md): the question it holds, and the owl sent off (no parameters).
+  owlAsk: { type: "owlAsk", presenter: "sibling", text: "What did you notice about where the fire spread fastest?" },
+  owlLeave: { type: "owlLeave" },
 };
 
 const rejected = (input: unknown) => {

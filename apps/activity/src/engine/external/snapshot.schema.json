@@ -886,6 +886,7 @@
         "script:fixture-cross",
         "script:family-demo",
         "script:change-my-mind-demo",
+        "script:owl-demo",
         "script:change-my-mind-in-place",
         "script:next-page",
         "script:flood-tour",
@@ -928,7 +929,9 @@
         "action:siblingReact",
         "action:siblingLookAt",
         "action:siblingPointAt",
-        "action:changeMyMind"
+        "action:changeMyMind",
+        "action:owlAsk",
+        "action:owlLeave"
       ]
     },
     "claims-item-id": {

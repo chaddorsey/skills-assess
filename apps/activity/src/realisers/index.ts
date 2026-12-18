@@ -13,6 +13,7 @@ import {
   setGraphRangeRealiser,
 } from "./graph";
 import { createFamilyRealisers } from "./family";
+import { createOwlRealisers } from "./owl";
 import { createHighlighter } from "./highlight";
 import { restoreViewRealiser } from "./restore-view";
 import { createViewDirector } from "./view";
@@ -149,6 +150,10 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     // refused, "this page has no family" (amendment 9). Pointing and looking
     // locate their target exactly as Hazbot's pointAt does.
     ...createFamilyRealisers(locate),
+
+    // The owl (owl.ts; docs/completion/034-OWL.md): the question it holds, through the page's owl port. Without one
+    // (no `owl=1` in the URL) each is refused, "this page has no owl".
+    ...createOwlRealisers(),
 
     // Plan 009, unit M5: the page change, through the page's own change (the
     // one the student's button makes). Refused now, with the page's reason,
