@@ -1,5 +1,7 @@
 export * from "./actions";
 export * from "./family";
+// Plan 033, unit G1: the guidance contracts (the interaction journal, modes, decision codes).
+export * from "./guidance";
 export * from "./evidence";
 export * from "./opening";
 export * from "./context";
