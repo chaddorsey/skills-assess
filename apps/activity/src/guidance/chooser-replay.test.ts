@@ -95,7 +95,9 @@ describe.runIf(LIVE)("the live trial: the OpenAI stand-in on the frozen moments"
   it("records each fixture's arm, one call per asked step", async () => {
     const base = process.env.HAZBOT_CHOOSER_URL!;
     let calls = 0;
-    for (const id of R1_FIXTURE_IDS) {
+    // HAZBOT_CHOOSER_FIXTURES=<id,id> limits the run to those fixtures (a rerun the owner asked for; 033-C1.md).
+    const only = (process.env.HAZBOT_CHOOSER_FIXTURES ?? "").split(",").filter(Boolean);
+    for (const id of R1_FIXTURE_IDS.filter((x) => only.length === 0 || only.includes(x))) {
       let arm = "openai";
       const rec = await replayArm(load(id), "openai", async (_label, request): Promise<ArmAnswer> => {
         calls++;

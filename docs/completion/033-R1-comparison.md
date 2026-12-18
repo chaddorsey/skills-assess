@@ -48,21 +48,18 @@ An intended act is an NTO code the catalog gives a worded move; it was journalle
 | flood-story-drawer-to-paper | frames-on-paper | story-review | 4 | invite-frame-comparison | — | yes | invite-frame-comparison | — | direct-attention-to-evidence | yes |
 | flood-story-quiet-then-not | story-reviewed-quiet | story-review | 1 | wait (quiet) | — | no | wait (quiet) | — | — | yes |
 | flood-story-quiet-then-not | claim-rewritten-on-story | story-review | 4 | invite-frame-comparison | — | yes | invite-frame-comparison | — | direct-attention-to-evidence | yes |
-| wildfire-claim-then-contrast | first-run-ended | run-end | 3 | glance-graph-tab | — | yes | wait (advisor) | — | leave-the-learner-to-it | no |
-| wildfire-claim-then-contrast | graph-opened | run-end | 4 | ask-owl-q-w-a2p3-difference | PROMPTING_NEXT_STEP | yes | ask-owl-q-w-a2p3-difference | PROMPTING_NEXT_STEP | elicit-an-observation | yes |
+| wildfire-claim-then-contrast | first-run-ended | run-end | 4 | glance-graph-tab | — | yes | ask-owl-q-w-a2p3-difference | PROMPTING_NEXT_STEP | elicit-an-observation | no |
+| wildfire-claim-then-contrast | graph-opened | run-end | 5 | ask-owl-q-w-a2p3-difference | PROMPTING_NEXT_STEP | yes | glance-graph-tab | — | elicit-an-observation | no |
 | wildfire-claim-then-contrast | claim-committed | claim-commit | 1 | wait (no-opportunity) | — | no | wait (no-opportunity) | — | — | yes |
 | wildfire-claim-then-contrast | second-run-ended | run-end | 5 | ask-owl-q-w-a2p3-moisture | PROMPTING_SELF_EXPLANATION | yes | wait (advisor) | — | leave-the-learner-to-it | no |
-| wildfire-claim-two-factors | first-run-ended | run-end | 2 | glance-graph-tab | — | yes | wait (advisor) | — | leave-the-learner-to-it | no |
-| wildfire-claim-two-factors | graph-opened | run-end | 3 | show-sign-w-a2p3-two-factors | — | yes | wait (advisor) | — | leave-the-learner-to-it | no |
+| wildfire-claim-two-factors | first-run-ended | run-end | 3 | glance-graph-tab | — | yes | wait (advisor) | — | leave-the-learner-to-it | no |
+| wildfire-claim-two-factors | graph-opened | run-end | 4 | show-sign-w-a2p3-two-factors | — | yes | wait (advisor) | — | leave-the-learner-to-it | no |
 | wildfire-claim-two-factors | claim-committed | claim-commit | 1 | wait (no-opportunity) | — | no | wait (no-opportunity) | — | — | yes |
-| wildfire-claim-two-factors | second-run-ended | run-end | 3 | glance-graph-tab | — | yes | glance-graph-tab | — | direct-attention-to-evidence | yes |
+| wildfire-claim-two-factors | second-run-ended | run-end | 3 | glance-graph-tab | — | yes | wait (advisor) | — | leave-the-learner-to-it | no |
 
 ## Menus recorded against another catalog
 
-These recordings were made when the catalog held a different set of moves; they were not made again:
-
-- `openai-gpt-5.4-mini-2026-03-17` on wildfire-claim-then-contrast: its first menu was wait, glance-graph-tab, ask-owl-q-w-a2p3-difference; the scripted arm's is wait, glance-graph-tab, ask-owl-q-w-a2p3-difference, show-triad-w-a2p3-iw6.
-- `openai-gpt-5.4-mini-2026-03-17` on wildfire-claim-two-factors: its first menu was wait, glance-graph-tab; the scripted arm's is wait, glance-graph-tab, show-triad-w-a2p3-iw6.
+None: at every fixture's first step each chooser arm was given the same menu as the scripted arm.
 
 ## Counts
 
@@ -70,7 +67,7 @@ These recordings were made when the catalog held a different set of moves; they 
 |---|---:|---:|---:|---:|---:|---:|---|
 | `local` | 19 | — | 4 | 9 | 6 | 0 | — |
 | `scripted` | 19 | 16 | 5 | 8 | 6 | 0 | 15 of 19 |
-| `openai-gpt-5.4-mini-2026-03-17` | 19 | 16 | 15 | 3 | 1 | 0 | 8 of 19 |
+| `openai-gpt-5.4-mini-2026-03-17` | 19 | 16 | 15 | 3 | 1 | 0 | 6 of 19 |
 
 Fixtures: 6 (flood-story-before-claim, flood-story-cited-frames, flood-story-drawer-to-paper, flood-story-quiet-then-not, wildfire-claim-then-contrast, wildfire-claim-two-factors).
 

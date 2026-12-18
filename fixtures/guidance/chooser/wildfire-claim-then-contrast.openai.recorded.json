@@ -23,14 +23,19 @@
           "move": "ask-owl-q-w-a2p3-difference",
           "form": "question",
           "act": "PROMPTING_NEXT_STEP"
+        },
+        {
+          "move": "show-triad-w-a2p3-iw6",
+          "form": "triad",
+          "act": null
         }
       ],
-      "code": "wait:advisor",
-      "move": "wait",
-      "form": "wait",
-      "act": null,
-      "reason": "leave-the-learner-to-it",
-      "requestId": "req_34b07e9b9b3446af85fa42d82dc01c9e",
+      "code": "pick:ask-owl-q-w-a2p3-difference",
+      "move": "ask-owl-q-w-a2p3-difference",
+      "form": "question",
+      "act": "PROMPTING_NEXT_STEP",
+      "reason": "elicit-an-observation",
+      "requestId": "req_b3cbfc474b494d3e9482a6a8b186d2bb",
       "status": 200
     },
     {
@@ -49,22 +54,27 @@
           "act": null
         },
         {
-          "move": "ask-owl-q-w-a2p3-difference",
+          "move": "ask-owl-q-w-a2p3-moisture",
           "form": "question",
-          "act": "PROMPTING_NEXT_STEP"
+          "act": "PROMPTING_SELF_EXPLANATION"
         },
         {
           "move": "show-sign-w-a2p3-two-factors",
           "form": "sign",
           "act": null
+        },
+        {
+          "move": "show-triad-w-a2p3-iw6",
+          "form": "triad",
+          "act": null
         }
       ],
-      "code": "pick:ask-owl-q-w-a2p3-difference",
-      "move": "ask-owl-q-w-a2p3-difference",
-      "form": "question",
-      "act": "PROMPTING_NEXT_STEP",
+      "code": "pick:glance-graph-tab",
+      "move": "glance-graph-tab",
+      "form": "gesture",
+      "act": null,
       "reason": "elicit-an-observation",
-      "requestId": "req_72af30ac7f9d46878d9a1fed044d9f2c",
+      "requestId": "req_0c54062387304c04bc310e1ab6c8971a",
       "status": 200
     },
     {
@@ -120,9 +130,9 @@
       "form": "wait",
       "act": null,
       "reason": "leave-the-learner-to-it",
-      "requestId": "req_ae14b05a10f6457fa542daacf63e894c",
+      "requestId": "req_327137eec93b47d3b980bb51a4a68e42",
       "status": 200
     }
   ],
-  "reservations": 1
+  "reservations": 2
 }

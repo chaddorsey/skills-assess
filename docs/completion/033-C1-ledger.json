@@ -158,5 +158,65 @@
     "input_tokens": 937,
     "output_tokens": 24,
     "micro_usd": 0
+  },
+  {
+    "id": 17,
+    "provider": "openai",
+    "status": "settled",
+    "http_status": 200,
+    "request_id": "req_b3cbfc474b494d3e9482a6a8b186d2bb",
+    "input_tokens": 855,
+    "output_tokens": 26,
+    "micro_usd": 0
+  },
+  {
+    "id": 18,
+    "provider": "openai",
+    "status": "settled",
+    "http_status": 200,
+    "request_id": "req_0c54062387304c04bc310e1ab6c8971a",
+    "input_tokens": 966,
+    "output_tokens": 23,
+    "micro_usd": 0
+  },
+  {
+    "id": 19,
+    "provider": "openai",
+    "status": "settled",
+    "http_status": 200,
+    "request_id": "req_327137eec93b47d3b980bb51a4a68e42",
+    "input_tokens": 1023,
+    "output_tokens": 22,
+    "micro_usd": 0
+  },
+  {
+    "id": 20,
+    "provider": "openai",
+    "status": "settled",
+    "http_status": 200,
+    "request_id": "req_c0566289a61c4dabb0166e27d16313b9",
+    "input_tokens": 782,
+    "output_tokens": 22,
+    "micro_usd": 0
+  },
+  {
+    "id": 21,
+    "provider": "openai",
+    "status": "settled",
+    "http_status": 200,
+    "request_id": "req_ca258add724344c9a4c559839755641f",
+    "input_tokens": 869,
+    "output_tokens": 22,
+    "micro_usd": 0
+  },
+  {
+    "id": 22,
+    "provider": "openai",
+    "status": "settled",
+    "http_status": 200,
+    "request_id": "req_fdc239defcd24fe1a1c3960187bd01cb",
+    "input_tokens": 851,
+    "output_tokens": 22,
+    "micro_usd": 0
   }
 ]

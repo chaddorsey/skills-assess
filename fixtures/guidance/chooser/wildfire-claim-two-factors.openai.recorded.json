@@ -18,6 +18,11 @@
           "move": "glance-graph-tab",
           "form": "gesture",
           "act": null
+        },
+        {
+          "move": "show-triad-w-a2p3-iw6",
+          "form": "triad",
+          "act": null
         }
       ],
       "code": "wait:advisor",
@@ -25,7 +30,7 @@
       "form": "wait",
       "act": null,
       "reason": "leave-the-learner-to-it",
-      "requestId": "req_c2d18aa16f454f029777beb2663e47e7",
+      "requestId": "req_c0566289a61c4dabb0166e27d16313b9",
       "status": 200
     },
     {
@@ -47,6 +52,11 @@
           "move": "show-sign-w-a2p3-two-factors",
           "form": "sign",
           "act": null
+        },
+        {
+          "move": "show-triad-w-a2p3-iw6",
+          "form": "triad",
+          "act": null
         }
       ],
       "code": "wait:advisor",
@@ -54,7 +64,7 @@
       "form": "wait",
       "act": null,
       "reason": "leave-the-learner-to-it",
-      "requestId": "req_b9e76956266c4aef985de2c45e2b3e32",
+      "requestId": "req_ca258add724344c9a4c559839755641f",
       "status": 200
     },
     {
@@ -95,14 +105,14 @@
           "act": null
         }
       ],
-      "code": "pick:glance-graph-tab",
-      "move": "glance-graph-tab",
-      "form": "gesture",
+      "code": "wait:advisor",
+      "move": "wait",
+      "form": "wait",
       "act": null,
-      "reason": "direct-attention-to-evidence",
-      "requestId": "req_ed4b878396fb481f96ebff51416d1c43",
+      "reason": "leave-the-learner-to-it",
+      "requestId": "req_fdc239defcd24fe1a1c3960187bd01cb",
       "status": 200
     }
   ],
-  "reservations": 1
+  "reservations": 0
 }
