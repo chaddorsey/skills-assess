@@ -8,6 +8,8 @@
 //   local          the local selector.
 //   partner        the partner, for the boundaries its contract supports; a boundary it does not support has NO owner
 //                  (recorded as unsupported coverage, never handed to the local selector as a fallback).
+//   chooser        (unit C1) a stand-in chooser owns EVERY boundary's decision; the local selector runs passively
+//                  beside it for comparison, exactly as it does beside the partner. It is not the partner.
 //   collaborative  a fixed responsibility table: the partner interprets a completed comparison (run-end); the local
 //                  selector keeps the boundaries the partner contract does not carry (claims, storyboard).
 import type { DecisionOwner, GuidanceSession } from "@hazbot/contracts";
@@ -35,6 +37,8 @@ export function ownerOf(session: Pick<GuidanceSession, "mode" | "transport">, bo
       return { owner: "local", comparators: [], reason: "local-mode" };
     case "partner":
       return partnerCan ? { owner: "partner", comparators: ["local"], reason: "partner-led" } : { owner: "none", comparators: ["local"], reason: session.transport === "none" ? "no-transport" : "boundary-unsupported-by-partner" };
+    case "chooser":
+      return { owner: "advisor", comparators: ["local"], reason: "chooser-owns-every-boundary" };
     case "collaborative":
       return partnerCan ? { owner: "partner", comparators: ["local"], reason: "collaborative-partner-interprets-run" } : { owner: "local", comparators: [], reason: "collaborative-local-keeps-boundary" };
   }

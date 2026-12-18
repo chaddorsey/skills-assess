@@ -33,7 +33,7 @@ import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type IntroTriadRow, type PageSwitch, type SimAdapter, type SimRunLifecycle, type Target, type TriadRow } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
-import { pilotScope } from "../guidance/mode";
+import { guidanceOwnsEngine } from "../guidance/mode";
 import { acrossRunWordsFor } from "./engine-words";
 import { cardsOn } from "./cards-switch";
 import { predictOn } from "./predict-switch";
@@ -338,7 +338,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // (situations=1) the policy keeps its prompts, hints and questions and only the table's cards pose statements.
     // Plan 033, unit G5: in the pilot's scope (guidance=pilot) the built-in policy is off too, in both arms, so the one
     // reviewed glance never competes with another automatic helper (guidance/mode.ts pilotScope).
-    policy: model.kind === "none" && !pilotScope(pageSearch()),
+    // (Unit C1: and in the chooser mode, where the chooser owns every boundary's decision: guidanceOwnsEngine.)
+    policy: model.kind === "none" && !guidanceOwnsEngine(pageSearch()),
     ...(situationsHere ? { statementPosing: "external" as const } : {}),
     // Plan 020, unit AP2 (WF2's F1): the approved W-EN-W words rows 2, 3 and 4 speak on a page compared across runs.
     acrossRunWords: acrossRunWordsFor(pageSearch()),

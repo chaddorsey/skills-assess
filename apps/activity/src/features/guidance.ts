@@ -16,9 +16,10 @@ import { INTERACTION_SCHEMA, type EvidenceEntry, type JournalHeader, type Journa
 import { GUIDANCE_CATALOG_DIGEST } from "../guidance/catalog";
 import { readingFor } from "../guidance/adapters/index";
 import { alias } from "../guidance/alias";
-import { createCoordinator, type StepInput } from "../guidance/coordinator";
+import { createCoordinator, type AdvisorAnswer, type StepInput, type StepResult } from "../guidance/coordinator";
 import { createDeliverer, type Deliverer, type DeliveryPorts } from "../guidance/delivery";
 import { UI_AT_REST, type StatedGoal } from "../guidance/read";
+import type { TargetPorts } from "../guidance/targets";
 import { createMemorySink } from "../guidance/journal";
 import type { ResolvedGuidance } from "../guidance/mode";
 import { createGuidanceClient, createJournalUploader, readReviewCode, writeReviewCode, type FetchLike, type GuidanceClient, type StorageLike } from "../guidance/client";
@@ -103,7 +104,10 @@ const composing = (): boolean => {
 export function mountGuidance(
   o: { readonly record: ObservedRecord & { readonly sessionId: string }; readonly sim: string; readonly page: string; readonly resolved: ResolvedGuidance; readonly debug: Record<string, unknown>; readonly build?: string; readonly search?: string; readonly delivery?: DeliveryPorts & { readonly now: () => number }; readonly healthy?: () => boolean; readonly server?: ServerPart; readonly tutorAnchor?: () => { readonly x: number; readonly y: number; readonly width: number; readonly height: number }; readonly owl?: boolean; readonly onOwlDismissed?: (listener: (askedSeq: number) => void) => () => void;
     // Unit M1: the siblings of the page's family (`family=`), in its order; absent: the page has no family.
-    readonly family?: readonly string[] },
+    readonly family?: readonly string[];
+    // Unit C1: how the chooser's menu looks at the page (which targets are there now), and whether Hazbot has a way
+    // to carry a gesture out on this page. Absent: nothing can be looked at, so no targeted option is offered.
+    readonly targets?: TargetPorts; readonly hazbotGestures?: boolean },
 ): GuidanceHandle {
   const header = guidanceHeader(o.record.entries(), o.record.sessionId, o.sim, o.page, o.resolved, o.build ?? "dev");
   // Unit G5: a reloaded page continues the journal the server holds for this visit, so what was already decided and
@@ -150,10 +154,14 @@ export function mountGuidance(
   // Unit M1: on a page with the family, a sign or a triad of the catalog may be chosen (last, after the questions).
   const familyIds = o.family ?? [];
   const coordinator = reading
-    ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: { ...reading.capabilities, owl: o.owl === true, ...(familyIds.length > 0 ? { family: familyIds } : {}) }, drafts: DRAFT_QUESTIONS_ALLOWED, family: familyIds.length > 0 })
+    ? createCoordinator({ sink, session: inner.header.session, adapter: reading.adapter, page: o.page, capabilities: { ...reading.capabilities, owl: o.owl === true, ...(familyIds.length > 0 ? { family: familyIds } : {}) }, drafts: DRAFT_QUESTIONS_ALLOWED, family: familyIds.length > 0, ...(inner.header.session.mode === "chooser" ? { chooser: { targets: () => o.targets ?? null, hazbot: o.hazbotGestures !== false } } : {}) })
     : null;
   const t0 = o.record.entries()[0]?.at ?? 0;
   let queued = false;
+  // Unit C1: how many decisions were sent to the chooser, and the provider's request IDs that came back (IDs only).
+  let chooserAsked = 0;
+  const chooserRequestIds: string[] = [];
+  const learnerAlias = alias("lrn", stableSessionOf(o.record.entries(), o.record.sessionId));
   // The reading as it is now. `at`: the page's clock when a timer asks (unit G5); otherwise the last entry's time.
   const stepNow = (at?: number): StepInput => {
     const prefix = o.record.entries();
@@ -170,8 +178,21 @@ export function mountGuidance(
   if (coordinator && ports && inner.header.session.delivery) {
     // The pilot's glance arm delivers the native gesture only; the reviewer experiment delivers questions only.
     // Unit M1: the reviewer experiment also delivers a sign or a triad, on a page with the family.
-    const delivers = inner.header.session.condition === "g5-glance" ? { native: true, questions: false, family: false } : { native: false, questions: true, family: true };
-    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy, page: o.page, delivers, family: familyIds, reconsider: () => consider() });
+    // Unit C1: the chooser mode delivers whatever the chooser picks from its menu: a gesture, a question, a sign or a triad.
+    const chooserMode = inner.header.session.mode === "chooser";
+    const delivers = chooserMode ? { native: true, questions: true, family: true } : inner.header.session.condition === "g5-glance" ? { native: true, questions: false, family: false } : { native: false, questions: true, family: true };
+    // The chooser is asked through the page's own server (guidance/server/choose.ts). Its request IDs are kept (IDs
+    // only) so a decision can be traced; without a client every routed decision fails and nothing is shown.
+    const ask = chooserMode
+      ? async (result: StepResult): Promise<AdvisorAnswer> => {
+          if (!o.server?.client || !result.request) return { outcome: "failed", chooser: null };
+          chooserAsked++;
+          const a = await o.server.client.choose(learnerAlias, result.request);
+          if (a.requestId !== null) chooserRequestIds.push(a.requestId);
+          return a.outcome === "choice" ? { outcome: "choice", choice: a.choice, reason: a.reason, chooser: a.chooser } : { outcome: a.outcome, chooser: a.chooser };
+        }
+      : undefined;
+    deliverer = createDeliverer({ coordinator, sink, sim: o.sim, ports, step: () => stepNow(ports.now()), healthy, page: o.page, delivers, family: familyIds, reconsider: () => consider(), ...(ask ? { ask } : {}) });
   }
   const consider = (): void => {
     queued = false;
@@ -187,7 +208,9 @@ export function mountGuidance(
       // A decision still pending from an earlier entry is rechecked first: the learner may have moved on.
       if (coordinator.pending() !== null) coordinator.recheck(step);
       const r = coordinator.decide(step);
-      if (coordinator.pending() !== null && r.rows > 0) coordinator.recheck(step);
+      // Unit C1: a session that cannot deliver has nobody to ask: a decision routed to the chooser fails, journalled.
+      if (r.code === "route:advisor" && coordinator.pending() !== null) coordinator.recheck(step, undefined, { outcome: "failed", chooser: null });
+      else if (coordinator.pending() !== null && r.rows > 0) coordinator.recheck(step);
     } catch (e) {
       console.warn("guidance: the coordinator could not read this entry:", e);
     }
@@ -203,7 +226,6 @@ export function mountGuidance(
   // The provider's request ID of each reply shown, so a turn made through the page can be traced (found in the L1
   // trial: the page kept only the text, and the third turn's ID was lost). IDs only; never the reply's words.
   const turnRequestIds: string[] = [];
-  const learnerAlias = alias("lrn", stableSessionOf(o.record.entries(), o.record.sessionId));
   const unsubscribe = o.record.subscribe((entry) => {
     if (entry.kind === "owl-response" && route === "live" && o.server?.client && deliverer) {
       const questionId = deliverer.questionAsked(entry.askedSeq);
@@ -223,7 +245,7 @@ export function mountGuidance(
   o.debug.guidance = {
     session: () => JSON.parse(JSON.stringify(sink.header)) as JournalHeader,
     journal: () => JSON.parse(JSON.stringify(sink.rows())) as JournalRow[],
-    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null, turns, turnRequestIds: [...turnRequestIds] }),
+    status: () => ({ mode: sink.header.session.mode, delivery: sink.header.session.delivery, rows: sink.rows().length, open: observer.open(), problem: o.resolved.problem, reservations: coordinator?.reservations() ?? 0, coordinated: coordinator !== null, delivered: deliverer?.delivered() ?? 0, settling: deliverer?.waiting() ?? false, released: [...(deliverer?.refused() ?? [])], server: o.server?.status ?? null, journal: uploader ? { acked: uploader.acked(), failure: uploader.failure() } : null, tutorRoute: route, tutor: tutor?.status() ?? null, turns, turnRequestIds: [...turnRequestIds], chooser: { asked: chooserAsked, requestIds: [...chooserRequestIds] } }),
   };
   // Unit T1 (features/tutor-surface.ts): the tutor window, only in a session with a tutor route (a recorded partner
   // transport, or a live Learn route this session may use). Loaded on demand; without a route nothing of it exists.
@@ -283,6 +305,9 @@ export interface ServerStatus {
   readonly why: string | null;
   readonly journal: "kept" | "unavailable" | "not-kept";
   readonly live: boolean;
+  // Unit C1: the chooser code of the stand-in that answers on this server (`scripted`, `openai-<model>`), in the
+  // chooser mode; absent otherwise.
+  readonly chooser?: string | null;
 }
 export interface ServerPart {
   readonly client: GuidanceClient | null;
@@ -337,6 +362,21 @@ export async function prepareGuidance(o: {
     // needs the server's permission, a reviewer code, a kept journal and the owl. It does not switch other helpers
     // off (the pilot does): it is coordinated with them by the hard checks, which see their supports in the journal.
     const experiment = o.resolved.session.mode === "local" && o.resolved.session.condition === "reviewed-experiment";
+    // Unit C1: the chooser mode delivers what its chooser picks. It needs the server's permission, a reviewer code,
+    // a kept journal, and a chooser route that can answer (the scripted stand-in always can; the model only when the
+    // server's own live gate is open). Like the experiment it does not switch other helpers off.
+    if (o.resolved.session.mode === "chooser") {
+      let whyNot: string | null = null;
+      if (!config.delivery) whyNot = "server-delivery-off";
+      else if (code === null) whyNot = "no-reviewer-code";
+      else if (journal !== "kept") whyNot = journalWhy(client.restoreStatus());
+      else if (config.chooser === null) whyNot = "no-chooser-route";
+      else if (!config.chooser.available) whyNot = "chooser-unavailable";
+      return {
+        resolved: { ...o.resolved, session: { ...o.resolved.session, delivery: whyNot === null } },
+        server: { client: journal === "kept" ? client : null, restored, setReviewCode, status: { reached: true, reviewCode: code === null ? "missing" : "set", serverDelivery: config.delivery, arm: null, why: whyNot, journal, live: config.live.learn, chooser: config.chooser?.chooser ?? null } },
+      };
+    }
     let why: string | null = null;
     let arm: "wait" | "glance" | null = null;
     if (experiment) {

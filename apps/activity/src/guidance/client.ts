@@ -25,6 +25,8 @@ export interface ServerConfig {
   readonly reviewCode: "required" | "unset";
   readonly live: { readonly learn: boolean };
   readonly budget: { readonly limitMicroUsd: number; readonly spentMicroUsd: number; readonly remainingMicroUsd: number } | null;
+  // Unit C1: which stand-in answers the chooser route and whether it can; null when the server says nothing of it.
+  readonly chooser: { readonly standin: string; readonly available: boolean; readonly chooser: string } | null;
 }
 export type Arm = "wait" | "glance";
 
@@ -66,7 +68,8 @@ export function createGuidanceClient(fetchFn: FetchLike, code: string | null) {
         if (!isRecord(b) || b.api !== "hazbot-guidance" || typeof b.delivery !== "boolean") return null;
         const live = isRecord(b.live) && b.live.learn === true;
         const budget = isRecord(b.budget) && typeof b.budget.remainingMicroUsd === "number" ? (b.budget as ServerConfig["budget"]) : null;
-        return { delivery: b.delivery, reviewCode: b.reviewCode === "required" ? "required" : "unset", live: { learn: live }, budget };
+        const chooser = isRecord(b.chooser) && typeof b.chooser.standin === "string" && typeof b.chooser.chooser === "string" ? { standin: b.chooser.standin, available: b.chooser.available === true, chooser: b.chooser.chooser } : null;
+        return { delivery: b.delivery, reviewCode: b.reviewCode === "required" ? "required" : "unset", live: { learn: live }, budget, chooser };
       } catch {
         return null;
       }
@@ -109,6 +112,23 @@ export function createGuidanceClient(fetchFn: FetchLike, code: string | null) {
         return isRecord(b) && typeof b.text === "string" && b.text.trim() !== "" ? { text: b.text, safety: typeof b.safety === "string" ? b.safety : null, requestId: typeof b.requestId === "string" ? b.requestId : null } : null;
       } catch {
         return null;
+      }
+    },
+    // Unit C1: one decision of the chooser, made by the SERVER from `{ state, menu }` (guidance/chooser.ts). The page
+    // sends no prompt, model, URL or header. Never throws: any refusal or failure is the answer `failed`.
+    async choose(learner: string, request: { readonly state: unknown; readonly menu: unknown }): Promise<{ readonly outcome: "choice"; readonly choice: string; readonly reason: string; readonly chooser: string; readonly requestId: string | null } | { readonly outcome: "invalid" | "failed"; readonly chooser: string | null; readonly requestId: string | null }> {
+      const failed = { outcome: "failed" as const, chooser: null, requestId: null };
+      if (code === null) return failed;
+      try {
+        const res = await fetchFn(`${BASE}/choose`, { method: "POST", headers: headers(true), body: JSON.stringify({ learner, state: request.state, menu: request.menu }) });
+        if (res.status !== 200) return failed;
+        const b = await res.json();
+        if (!isRecord(b) || typeof b.chooser !== "string") return failed;
+        const requestId = typeof b.requestId === "string" ? b.requestId : null;
+        if (b.outcome === "choice" && typeof b.choice === "string" && typeof b.reason === "string") return { outcome: "choice", choice: b.choice, reason: b.reason, chooser: b.chooser, requestId };
+        return { outcome: "invalid", chooser: b.chooser, requestId };
+      } catch {
+        return failed;
       }
     },
     async append(rows: readonly JournalRow[]): Promise<{ ok: true; length: number } | { ok: false; status: number }> {

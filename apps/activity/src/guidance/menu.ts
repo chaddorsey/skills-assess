@@ -76,7 +76,6 @@ export interface MenuContext {
 }
 
 export const WAIT_ID = "wait";
-const WAIT: MenuOption = { id: WAIT_ID, move: "wait", presenter: "none", form: "wait", purpose: "Do nothing now and leave the learner to it.", target: null };
 
 // The reviewed wordless gestures: which rule's boundary each belongs to and what it presupposes, as codes of
 // questions.ts `needHolds` plus two of this file. A gesture is about a place, so its needs are that the place has
@@ -98,6 +97,27 @@ interface Candidate {
   readonly target: string | null;
   readonly words?: readonly string[];
 }
+
+// What the CATALOG says a move is on a menu: its form, presenter, purpose, target and words. Null for a move the
+// catalog does not put on a menu. The one source of an option's description: `menuFor` builds its options from it,
+// and the server rebuilds them from it by move id (guidance/server/choose.ts), so no text a page sends is passed on.
+export function catalogOption(move: string, sim: string): Candidate | null {
+  if (move.startsWith(ASK_OWL_PREFIX)) {
+    const q = (DRAFT_QUESTIONS as readonly (typeof DRAFT_QUESTIONS[number] & { purpose?: string })[]).find((x) => x.id === move.slice(ASK_OWL_PREFIX.length) && x.sim === sim);
+    return q && q.purpose !== undefined ? { entry: { move, realization: move, form: "question", nto: q.nto ?? null }, presenter: "owl", purpose: q.purpose, target: null, words: [q.text] } : null;
+  }
+  if (move.startsWith("show-")) {
+    const m = FAMILY_MOVES.find((x) => showMove(x.id) === move && x.sim === sim);
+    // The words do not depend on which sibling holds which sign: three stand-in names give the three texts.
+    const signs = m ? signsFor(m, ["chick", "crocodile", "rabbit"]) : null;
+    return m && signs ? { entry: { move, realization: move, form: m.form, nto: m.nto }, presenter: m.form === "sign" ? "sibling" : "siblings", purpose: m.purpose, target: null, words: signs.map((x) => x.text) } : null;
+  }
+  const found = GUIDANCE_CATALOG.moves.moves.find((m) => m.id === move);
+  const z = (found?.realizations as readonly { id: string; status: string; channel: string; sims: readonly string[]; menuPurpose?: string }[] | undefined)?.find((x) => x.status === "reviewed" && x.channel === "wordless" && x.sims.includes(sim));
+  const target = z ? (REALIZATION_TARGETS[z.id] ?? null) : null;
+  return z && z.menuPurpose !== undefined && target !== null && move !== "wait" ? { entry: { move, realization: z.id, form: "gesture", nto: null }, presenter: "hazbot", purpose: z.menuPurpose, target } : null;
+}
+export const WAIT_OPTION: MenuOption = { id: "wait", move: "wait", presenter: "none", form: "wait", purpose: "Do nothing now and leave the learner to it.", target: null };
 
 // The questions and family moves this visit has already decided on and not withdrawn, from the journal.
 const decided = (history: History, prefix: string): string[] =>
@@ -124,45 +144,41 @@ export function menuFor(inv: Investigation, history: History, session: Pick<Guid
       if (!rule.enabled || !(BOUNDARY_OF[rule.boundary] ?? []).includes(inv.boundary.kind)) continue;
       if (!GUIDANCE_CATALOG.bindings.bindings.some((b) => b.rule === rule.id && b.sim === inv.sim && (b.task === inv.page || b.task === "open"))) continue;
       for (const moveId of rule.moves) {
-        const move = GUIDANCE_CATALOG.moves.moves.find((m) => m.id === moveId);
-        const z = (move?.realizations as readonly { id: string; status: string; channel: string; sims: readonly string[]; presenter: string; menuPurpose?: string }[] | undefined)?.find((x) => x.status === "reviewed" && x.channel === "wordless" && x.sims.includes(inv.sim));
-        if (!move || !z || moveId === "wait" || candidates.some((c) => c.entry.move === moveId)) continue;
-        const target = REALIZATION_TARGETS[z.id] ?? null;
-        const missing = (GESTURE_NEEDS[z.id] ?? ["never"]).filter((n) => !holds(n, inv, asked));
-        if (z.menuPurpose === undefined || target === null) omitted.push({ id: moveId, reason: "no-menu-purpose-or-target" });
-        else if (missing.length > 0) omitted.push({ id: moveId, reason: `missing:${missing.join("+")}` });
+        if (moveId === "wait" || candidates.some((c) => c.entry.move === moveId)) continue;
+        const c = catalogOption(moveId, inv.sim);
+        if (c === null || c.entry.form !== "gesture") continue;
+        const missing = (GESTURE_NEEDS[c.entry.realization] ?? ["never"]).filter((n) => !holds(n, inv, asked));
+        if (missing.length > 0) omitted.push({ id: moveId, reason: `missing:${missing.join("+")}` });
         else if (ctx.hazbot === false) omitted.push({ id: moveId, reason: "presenter-absent:hazbot" });
-        else if (targetOk(moveId, target)) candidates.push({ entry: { move: moveId, realization: z.id, form: "gesture", nto: null }, presenter: "hazbot", purpose: z.menuPurpose, target });
+        else if (targetOk(moveId, c.target)) candidates.push(c);
       }
     }
     // Questions: the draft allowlist, by what each one's words presuppose.
-    for (const q of DRAFT_QUESTIONS as readonly (typeof DRAFT_QUESTIONS[number] & { purpose?: string; menuNeeds?: readonly string[] })[]) {
+    for (const q of DRAFT_QUESTIONS as readonly (typeof DRAFT_QUESTIONS[number] & { menuNeeds?: readonly string[] })[]) {
       if (q.sim !== inv.sim || q.page !== inv.page || q.boundary !== inv.boundary.kind) continue;
       const move = askOwlMove(q.id);
+      const c = catalogOption(move, inv.sim);
       const missing = (q.menuNeeds ?? q.needs).filter((n) => !needHolds(n, inv, asked));
       if (!ctx.drafts) omitted.push({ id: move, reason: "draft-questions-not-allowed" });
       else if (inv.capabilities.owl !== true) omitted.push({ id: move, reason: "presenter-absent:owl" });
       else if (asked.includes(q.id)) omitted.push({ id: move, reason: "already-asked" });
       else if (missing.length > 0) omitted.push({ id: move, reason: `missing:${missing.join("+")}` });
-      else if (q.purpose === undefined) omitted.push({ id: move, reason: "no-menu-purpose" });
-      else candidates.push({ entry: { move, realization: move, form: "question", nto: q.nto ?? null }, presenter: "owl", purpose: q.purpose, target: null, words: [q.text] });
+      else if (c === null) omitted.push({ id: move, reason: "no-menu-purpose" });
+      else candidates.push(c);
     }
     // The family: a sign or a triad, by its own rules (family-moves.ts).
     for (const m of FAMILY_MOVES) {
       if (m.sim !== inv.sim || m.page !== inv.page) continue;
       const move = showMove(m.id);
       const why = familyWhyNot(m, inv, shown);
-      if (why !== null) {
-        omitted.push({ id: move, reason: why === "no-family" || why === "family-too-small" ? `presenter-absent:${why}` : why });
-        continue;
-      }
-      const signs = signsFor(m, inv.capabilities.family ?? [])!;
-      candidates.push({ entry: { move, realization: move, form: m.form, nto: m.nto }, presenter: m.form === "sign" ? "sibling" : "siblings", purpose: m.purpose, target: null, words: signs.map((s) => s.text) });
+      const c = catalogOption(move, inv.sim);
+      if (why !== null) omitted.push({ id: move, reason: why === "no-family" || why === "family-too-small" ? `presenter-absent:${why}` : why });
+      else if (c !== null) candidates.push(c);
     }
   }
 
   const entries = new Map<string, MenuEntry>();
-  const options: MenuOption[] = [WAIT];
+  const options: MenuOption[] = [WAIT_OPTION];
   const intended: (string | null)[] = [null];
   // Hard checks failing is silence whoever chooses: the menu is `wait` alone, and the moves are named as left out.
   if (!hard.eligible) for (const c of candidates) omitted.push({ id: c.entry.move, reason: `hard-check:${hard.exclusions[0] ?? "excluded"}` });

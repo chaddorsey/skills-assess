@@ -20,12 +20,14 @@
 import type { DecisionCode, EvidenceEntry, JournalSink, LadderRung } from "@hazbot/contracts";
 import type { Intent } from "@hazbot/contracts";
 import { GUIDANCE_CATALOG } from "./catalog";
-import type { Coordinator, StepInput, StepResult } from "./coordinator";
+import type { AdvisorAnswer, Coordinator, Pending, StepInput, StepResult } from "./coordinator";
 import { familyMoveOfMove, signsFor, type FamilySign } from "./family-moves";
 import { questionOfMove } from "./questions";
 import { GUIDANCE_PAGE_ANCHORS, REALIZATION_TARGETS } from "./targets";
 
 export const SETTLE_MS = 1500;
+// Unit C1: how long a chooser's answer is waited for, from the request. A later answer is not acted on.
+export const CHOOSER_DEADLINE_MS = 12_000;
 // Unit M1: how long Hazbot stays at a place he attends to outside the ladder before he lets go and goes home (about
 // what the ladder's rung-2 gesture lasts on Wildfire: docs/completion/033-G5.md, "about 19 s later he goes home").
 export const ATTEND_MS = 19_000;
@@ -130,6 +132,10 @@ export function createDeliverer(o: {
   // Unit M1: the siblings of the page's family, in its order (absent or empty: no family).
   readonly family?: readonly string[];
   readonly attendMs?: number;
+  // Unit C1: asks the chooser (the page's server route) for a decision that was routed to it. Never rejects: a
+  // refusal or a failure is the answer `failed`. Absent: every routed decision fails, and nothing is shown.
+  readonly ask?: (result: StepResult) => Promise<AdvisorAnswer>;
+  readonly chooserDeadlineMs?: number;
 }): Deliverer {
   const realizations = new Map<string, string>();
   let cancelTimer: (() => void) | null = null;
@@ -178,6 +184,8 @@ export function createDeliverer(o: {
       o.coordinator.withdraw(step, "cancel:superseded");
       return;
     }
+    // Unit C1: a decision routed to the chooser is staged by `go` (below), when its answer is in.
+    if (pending.owner === "advisor") return void go();
     const checked = o.coordinator.recheck(step);
     if (checked === null || !checked.reserved) {
       // Withdrawn: the learner moved on. What they moved on TO may itself be a boundary that was deferred while this
@@ -185,6 +193,38 @@ export function createDeliverer(o: {
       o.reconsider?.();
       return;
     }
+    stage(pending, step);
+  };
+
+  // Unit C1: a routed decision waits for BOTH the settle time and the chooser's answer; then it is rechecked (a
+  // learner who moved on: withdrawn, and the answer is dropped), reserved and staged like any other. One per request.
+  let routed: { readonly opp: string; settled: boolean; answer: AdvisorAnswer | null; done: boolean } | null = null;
+  const go = (): void => {
+    const r = routed;
+    if (disposed || r === null || r.done) return;
+    if (r.answer === null) {
+      r.settled = true;
+      return;
+    }
+    r.settled = true;
+    r.done = true;
+    const pending = o.coordinator.pending();
+    if (pending === null || pending.opportunityId !== r.opp) return;
+    const step = o.step();
+    if (o.healthy && !o.healthy()) {
+      o.coordinator.withdraw(step, "cancel:superseded");
+      return;
+    }
+    const checked = o.coordinator.recheck(step, undefined, r.answer);
+    if (checked === null || !checked.reserved || checked.realization === undefined) {
+      o.reconsider?.();
+      return;
+    }
+    realizations.set(r.opp, checked.realization);
+    stage(pending, step);
+  };
+
+  const stage = (pending: Pending, step: StepInput): void => {
     const opp = pending.opportunityId;
     const release = (reason: string): void => {
       refused.push(reason);
@@ -271,6 +311,25 @@ export function createDeliverer(o: {
     decided(result) {
       if (disposed) return;
       const code: DecisionCode = result.code;
+      if (code === "route:advisor" && result.opportunityId !== null) {
+        // Unit C1: ask the chooser now; settle meanwhile. A late answer is `failed`.
+        const pending = o.coordinator.pending();
+        if (pending === null || pending.opportunityId !== result.opportunityId || pending.owner !== "advisor") return;
+        if (routed !== null && routed.opp === result.opportunityId) return;
+        const mine: NonNullable<typeof routed> = { opp: result.opportunityId, settled: false, answer: null, done: false };
+        routed = mine;
+        const answered = (a: AdvisorAnswer): void => {
+          if (mine.answer !== null) return;
+          mine.answer = a;
+          cancelLate();
+          if (mine.settled) go();
+        };
+        const cancelLate = o.ports.schedule(() => answered({ outcome: "failed", chooser: null }), o.chooserDeadlineMs ?? CHOOSER_DEADLINE_MS);
+        if (cancelTimer === null) cancelTimer = o.ports.schedule(fire, o.settleMs ?? SETTLE_MS);
+        const asking = o.ask ? o.ask(result) : Promise.resolve<AdvisorAnswer>({ outcome: "failed", chooser: null });
+        void asking.then(answered, () => answered({ outcome: "failed", chooser: null }));
+        return;
+      }
       if (!code.startsWith("pick:") || result.opportunityId === null || result.decision.realization === null) return;
       const pending = o.coordinator.pending();
       if (pending === null || pending.opportunityId !== result.opportunityId) return;

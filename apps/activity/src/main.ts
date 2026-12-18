@@ -563,6 +563,31 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
           // Unit Q1 (docs/completion/033-Q1.md): on a page with the owl, a question of the reviewed allowlist may be
           // asked through the page's single gate (source `rules`), and a "Not now" is heard from the owl's own event.
           owl: owl !== undefined,
+          // Unit C1 (docs/completion/033-C1.md): how the chooser's menu looks at the page. A simulation control is there
+          // when its anchor is found; a place of our page when its element is connected and has a size; a graph line
+          // when the record says the graph is open and that zone was in the latest run.
+          targets: {
+            anchor: (id: string) => (paged.targets?.anchorRect(id) ?? bridge.anchorRect(id as AnyAnchorId)).found,
+            element: (selector: string) => {
+              const el = document.querySelector(selector);
+              const r = el?.getBoundingClientRect();
+              return !!el && el.isConnected && !!r && r.width > 0 && r.height > 0;
+            },
+            graphLine: (series: string) => {
+              let open = false;
+              let zones = 0;
+              for (const e of actions.record.entries()) {
+                if (e.kind !== "student-event") continue;
+                if (e.name === "ChartTabShown") open = true;
+                else if (e.name === "ChartTabHidden") open = false;
+                else if (e.name === "SimulationStarted") zones = Array.isArray((e.data as { zones?: unknown } | null)?.zones) ? (e.data as { zones: unknown[] }).zones.length : 0;
+              }
+              const n = Number(/^zone(\d)$/.exec(series)?.[1] ?? "0");
+              return open && n >= 1 && n <= zones;
+            },
+          },
+          // A gesture on Wildfire rides the engine's ladder; elsewhere Hazbot attends through the gate.
+          hazbotGestures: key === "wildfire-model" ? engine !== null : true,
           // Unit M1 (docs/completion/033-M1.md): the page's family, when it has one (`family=`).
           ...(family ? { family: family.ids } : {}),
           onOwlDismissed: (listener) => {

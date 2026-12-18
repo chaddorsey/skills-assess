@@ -13,6 +13,8 @@
 //   guidance=partner        -> the partner owns decisions; transport `recorded` only (guidance-transport=recorded).
 //   guidance=collaborative  -> one owner per opportunity, assigned before dispatch.
 //   guidance=pilot          -> the first controlled pilot's narrow condition (one wordless glance per visit, or wait).
+//   guidance=chooser        -> (unit C1) a stand-in chooser owns every boundary's decision, from a state packet and a
+//                              menu; the local selector runs passively beside it. Never the partner.
 //   anything else           -> unknown: delivery disabled, nothing mounted.
 //
 // This module never reads the legacy model switch: on the engine page that switch turns the built-in policy off
@@ -58,6 +60,9 @@ export function resolveGuidance(search: string, catalogDigest = ""): ResolvedGui
       // Unit G5: the arm and the permission to deliver come from the server (features/guidance.ts asks it); here, from
       // the URL alone, the session waits and delivers nothing.
       return { session: session("local", "local", "none", "g5-wait", PILOT_ALLOWANCE_PER_VISIT), mounted: true, problem: null };
+    case "chooser":
+      // Unit C1 (docs/completion/033-C1.md): whether it may deliver, and which stand-in answers, come from the server.
+      return { session: session("chooser", "advisor", "none", "reviewed-experiment", EXPERIMENT_ALLOWANCE_PER_VISIT), mounted: true, problem: null };
     case "partner":
     case "collaborative": {
       const owner = value === "partner" ? "partner" : "local";
@@ -82,6 +87,11 @@ export function resolveGuidance(search: string, catalogDigest = ""): ResolvedGui
 export const PILOT_SIM = "wildfire-model";
 export const PILOT_PAGE = "a2p3";
 export const pilotScope = (search: string): boolean => new URLSearchParams(search).get(GUIDANCE_PARAM) === "pilot";
+// Unit C1: the modes in which a guidance decision maker owns the engine page's decisions, so the engine's built-in
+// policy does not act beside it (features/engine.ts): the pilot, and the chooser ("the chooser every boundary's
+// decision"). The chooser has no parameter allowlist: other helpers on the page are coordinated with through the
+// hard checks, which see their supports in the journal, as in the reviewer experiment.
+export const guidanceOwnsEngine = (search: string): boolean => ["pilot", "chooser"].includes(new URLSearchParams(search).get(GUIDANCE_PARAM) ?? "");
 export const PILOT_ALLOWED_PARAMS = ["sim", "page", "engine", "guidance", "guidance-goal", "guidance-replay", "guidance-transport", "inspect", "defaults", "owl", "pictures", "user", "users"] as const;
 // (`user` and `users` say WHO is working, on the shared store of the hosted site; they add no helper. Added after the
 // first hosted review, 2026-12-18: a reviewer who came in through the landing page was refused and could not see why.)

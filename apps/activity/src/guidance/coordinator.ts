@@ -22,7 +22,11 @@ import { detect, invalidation, opportunityKey, type Finding } from "./opportunit
 import { ownerOf } from "./ownership";
 import { readInvestigation, type Capabilities, type Investigation, type SimAdapterReading, type StatedGoal, type UiState } from "./read";
 import { SHOW_PREFIX } from "./family-moves";
+import { checkAnswer, type ChooseRequest } from "./chooser";
+import { menuFor, type MenuResult } from "./menu";
 import { ASK_OWL_PREFIX } from "./questions";
+import { investigationState } from "./state";
+import type { TargetPorts } from "./targets";
 import { hardChecks, selectLocal, type LocalDecision } from "./selection";
 
 export interface StepInput {
@@ -41,12 +45,20 @@ export interface StepResult {
   readonly reading: Investigation;
   readonly decision: LocalDecision;
   readonly rows: number;
+  // Unit C1: when the decision went to the chooser (`route:advisor`), exactly what it is to be asked.
+  readonly request?: ChooseRequest;
 }
+// Unit C1: a chooser's answer, as the page received it. `choice`: one option id of the menu that was sent, or `wait`.
+export type AdvisorAnswer =
+  | { readonly outcome: "choice"; readonly choice: string; readonly reason: string; readonly chooser: string }
+  | { readonly outcome: "invalid" | "failed"; readonly chooser: string | null };
 export interface Pending {
   readonly opportunityId: string;
   readonly decisionId: string;
-  readonly owner: "local" | "partner";
+  readonly owner: "local" | "partner" | "advisor";
   readonly code: DecisionCode;
+  // Unit C1: the menu the chooser was sent (its option ids are good for this request only).
+  readonly menu?: MenuResult;
   readonly finding: Finding | null;
   readonly boundarySeq: number;
   readonly throughSeq: number;
@@ -55,14 +67,18 @@ export interface Pending {
 export interface Coordinator {
   decide(step: StepInput): StepResult;
   // `partner`: the partner's outcome for a pending partner-owned decision, once there is one.
-  recheck(step: StepInput, partner?: { readonly outcome: PartnerOutcome }): { readonly code: DecisionCode; readonly reserved: boolean } | null;
+  // `advisor` (unit C1): the chooser's answer for a pending chooser-owned decision, once there is one. On a choice
+  // that still stands, `realization` is what is to be staged.
+  recheck(step: StepInput, partner?: { readonly outcome: PartnerOutcome }, advisor?: AdvisorAnswer): { readonly code: DecisionCode; readonly reserved: boolean; readonly realization?: string } | null;
   // The learner (or a mode change) ends pending work now: quiet, navigation, an explicit request.
   withdraw(step: StepInput, code: `cancel:${"superseded" | "student-acted" | "target-removed"}`): boolean;
   pending(): Pending | null;
   reservations(): number;
 }
 
-export function createCoordinator(o: { readonly sink: JournalSink; readonly session: GuidanceSession; readonly adapter: SimAdapterReading; readonly page: string; readonly capabilities: Capabilities; readonly drafts?: boolean; readonly family?: boolean }): Coordinator {
+export function createCoordinator(o: { readonly sink: JournalSink; readonly session: GuidanceSession; readonly adapter: SimAdapterReading; readonly page: string; readonly capabilities: Capabilities; readonly drafts?: boolean; readonly family?: boolean;
+  // Unit C1: in the chooser mode, how the menu looks at the page (null: it cannot) and whether Hazbot can gesture here.
+  readonly chooser?: { readonly targets: () => TargetPorts | null; readonly hazbot?: boolean } }): Coordinator {
   const { sink, session } = o;
   let pending: Pending | null = null;
   let reservations = 0;
@@ -81,14 +97,20 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       const history = historyAt(step, inv);
       const detections = detect(inv);
       // Unit Q1: the questions this visit has already decided on and not withdrawn (asked, answered or declined).
-      const asked = history.opportunities.flatMap((x) => (x.withdrawn === null ? x.decisions.flatMap((d) => (d.code.startsWith(`pick:${ASK_OWL_PREFIX}`) ? [d.code.slice(5 + ASK_OWL_PREFIX.length)] : [])) : []));
+      // (Unit C1: beside a chooser the local selector is only a comparator, so what it WOULD have asked or shown is
+      // not what was asked or shown: only the owner's own decisions count there.)
+      const counts = (d: { readonly passive: boolean }): boolean => session.mode !== "chooser" || !d.passive;
+      const asked = history.opportunities.flatMap((x) => (x.withdrawn === null ? x.decisions.flatMap((d) => (counts(d) && d.code.startsWith(`pick:${ASK_OWL_PREFIX}`) ? [d.code.slice(5 + ASK_OWL_PREFIX.length)] : [])) : []));
       // Unit M1: the family moves this visit has already decided on and not withdrawn.
-      const shown = history.opportunities.flatMap((x) => (x.withdrawn === null ? x.decisions.flatMap((d) => (d.code.startsWith(`pick:${SHOW_PREFIX}`) ? [d.code.slice(5 + SHOW_PREFIX.length)] : [])) : []));
+      const shown = history.opportunities.flatMap((x) => (x.withdrawn === null ? x.decisions.flatMap((d) => (counts(d) && d.code.startsWith(`pick:${SHOW_PREFIX}`) ? [d.code.slice(5 + SHOW_PREFIX.length)] : [])) : []));
       const local = selectLocal(inv, detections, (f) => hardChecks(inv, history, session, step.elapsedMs, f), o.drafts === true ? { asked, drafts: true } : undefined, o.family === true ? { shown } : undefined);
       const own = ownerOf(session, inv.boundary.kind);
       const finding = local.finding;
       // A question is its own opportunity: one question at one boundary (unit Q1).
-      const opp = finding
+      // Unit C1: a chooser-owned boundary is its own opportunity: one request at one boundary, whatever our rules find.
+      const opp = own.owner === "advisor"
+        ? alias("opp", [sink.header.generation, sink.header.visit, "choose", inv.boundary.seq, inv.goal.revision].join("|"))
+        : finding
         ? alias("opp", opportunityKey(sink.header.generation, sink.header.visit, inv.goal.revision, finding))
         : local.question
           ? alias("opp", [sink.header.generation, sink.header.visit, "ask", local.question.id, inv.boundary.seq].join("|"))
@@ -108,21 +130,39 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       const base = { atSeq: inv.throughSeq, elapsedMs: step.elapsedMs, opportunityId: opp };
       const cutoff = cutoffOf(inv);
       put({ ...base, eventId: `${opp}.b`, payload: { type: "boundary", trigger: inv.boundary.kind, actor: "student", cutoff } });
-      if (finding) {
+      if (finding && own.owner !== "advisor") {
         put({ ...base, eventId: `${opp}.d`, payload: { type: "detected", rule: finding.rule, binding: finding.binding, shape: finding.shape, focus: finding.focus, basis: finding.basis, confidence: finding.confidence, competing: finding.competing, progressKey: finding.progressKey, missing: finding.missing } });
       }
       // The hard checks as the OWNER is under them: a partner-owned boundary is checked without any local finding.
-      const hard = hardChecks(inv, history, session, step.elapsedMs, own.owner === "partner" ? null : finding);
+      const hard = hardChecks(inv, history, session, step.elapsedMs, own.owner === "partner" || own.owner === "advisor" ? null : finding);
       put({ ...base, eventId: `${opp}.e`, payload: { type: "eligibility", eligible: hard.eligible, exclusions: hard.exclusions, budgetLeft: hard.budgetLeft } });
-      put({ ...base, eventId: `${opp}.o`, payload: { type: "ownership", mode: session.mode, owner: own.owner, displayOwner: own.owner === "partner" || own.owner === "local" ? own.owner : "none", transport: session.transport } });
-      const decisionRow = (source: "local" | "partner", code: DecisionCode, passive: boolean, offer: { legal: readonly string[]; offered: readonly { move: string; nto?: string | null }[]; omitted: readonly { id: string; reason: string }[] }, nto: string | null) => {
+      put({ ...base, eventId: `${opp}.o`, payload: { type: "ownership", mode: session.mode, owner: own.owner, displayOwner: own.owner === "partner" || own.owner === "local" || own.owner === "advisor" ? own.owner : "none", transport: session.transport } });
+      const decisionRow = (source: "local" | "partner" | "advisor", code: DecisionCode, passive: boolean, offer: { legal: readonly string[]; offered: readonly { move: string; nto?: string | null }[]; omitted: readonly { id: string; reason: string }[] }, nto: string | null) => {
         // The intended act of every offered move, only when one has a code (so older journals and fixtures are unchanged).
         const offeredNto = offer.offered.map((x) => x.nto ?? null);
         put({ ...base, eventId: `${opp}.c-${source}`, decisionId: `${opp}.${source}`, payload: { type: "decision", source, code, passive, legal: offer.legal, offered: offer.offered.map((x) => x.move), omitted: offer.omitted, nto, ...(offeredNto.some((x) => x !== null) ? { offeredNto } : {}), cutoff: cutoffOf(inv) } });
       };
-      const token = (owner: "local" | "partner", code: DecisionCode): void => {
-        pending = { opportunityId: opp, decisionId: `${opp}.${owner}`, owner, code, finding: owner === "local" ? finding : null, boundarySeq: inv.boundary.seq, throughSeq: inv.throughSeq, claimVersions: claimVersions(inv) };
+      const token = (owner: "local" | "partner" | "advisor", code: DecisionCode, menu?: MenuResult): void => {
+        pending = { opportunityId: opp, decisionId: `${opp}.${owner}`, owner, code, finding: owner === "local" ? finding : null, boundarySeq: inv.boundary.seq, throughSeq: inv.throughSeq, claimVersions: claimVersions(inv), ...(menu ? { menu } : {}) };
       };
+      if (own.owner === "advisor") {
+        // Unit C1: the chooser owns this boundary. The menu is everything possible and permitted now (menu.ts); the
+        // hard checks are inside it, BEFORE any request. A menu of `wait` alone is silence with the host's reason and
+        // nothing is asked. Otherwise the request is `{ state, menu }`, and nothing is reserved while it is awaited.
+        const built = menuFor(inv, history, session, { request: [sink.header.generation, sink.header.visit, inv.boundary.seq, sink.rows().length].join("|"), nowElapsedMs: step.elapsedMs, targets: o.chooser?.targets() ?? null, drafts: o.drafts === true, ...(o.chooser?.hazbot === false ? { hazbot: false } : {}) });
+        const moves = built.menu.options.map((x) => x.move);
+        const offer = { legal: moves, offered: built.menu.options.map((x, i) => ({ move: x.move, nto: built.intended[i] ?? null })), omitted: built.omitted };
+        if (built.menu.options.length <= 1) {
+          const code: DecisionCode = built.hard.eligible ? "wait:no-opportunity" : `wait:${built.hard.wait!}`;
+          decisionRow("advisor", code, false, offer, null);
+          decisionRow("local", local.code, true, local.offer, local.nto);
+          return result(code);
+        }
+        decisionRow("advisor", "route:advisor", false, offer, null);
+        decisionRow("local", local.code, true, local.offer, local.nto);
+        token("advisor", "route:advisor", built);
+        return { ...result("route:advisor"), request: { state: investigationState(inv, history), menu: built.menu } };
+      }
       const partnerOffer = offerFor(null, inv.sim, "partner-ap-v1");
       if (own.owner === "local") {
         decisionRow("local", local.code, false, local.offer, local.nto);
@@ -144,7 +184,7 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       return result(local.code);
     },
 
-    recheck(step, partner) {
+    recheck(step, partner, advisor) {
       if (pending === null) return null;
       const p = pending;
       const inv = reading(step);
@@ -179,6 +219,42 @@ export function createCoordinator(o: { readonly sink: JournalSink; readonly sess
       if (p.owner === "local") {
         reserve();
         return { code: p.code, reserved: true };
+      }
+      if (p.owner === "advisor") {
+        // Unit C1: nothing is reserved while the chooser's answer is awaited. The answer is checked against the menu
+        // that was sent (an id of any other request means nothing here); anything but one option of it, or `wait`,
+        // is INVALID: no presentation, and nothing takes its place.
+        if (advisor === undefined) return { code: p.code, reserved: false };
+        const menu = p.menu!;
+        const checked = advisor.outcome === "choice" ? checkAnswer({ choice: advisor.choice, reason: advisor.reason }, menu.menu) : null;
+        const entry = checked?.ok ? (menu.entries.get(checked.answer.choice) ?? null) : null;
+        const code: DecisionCode = advisor.outcome === "failed" ? "advisor:failed" : !checked?.ok ? "advisor:invalid" : checked.answer.choice === "wait" ? "wait:advisor" : entry ? `pick:${entry.move}` : "advisor:invalid";
+        const offeredNto = menu.intended;
+        put({
+          ...base,
+          eventId: `${p.opportunityId}.a-advisor`,
+          decisionId: p.decisionId,
+          payload: {
+            type: "decision",
+            source: "advisor",
+            code,
+            passive: false,
+            legal: menu.menu.options.map((x) => x.move),
+            offered: menu.menu.options.map((x) => x.move),
+            omitted: [],
+            nto: entry?.nto ?? null,
+            ...(offeredNto.some((x) => x !== null) ? { offeredNto } : {}),
+            ...(advisor.chooser !== null ? { chooser: advisor.chooser } : {}),
+            ...(checked?.ok ? { reason: checked.answer.reason } : {}),
+            cutoff: cutoffOf(inv),
+          },
+        });
+        if (code.startsWith("pick:") && entry) {
+          reserve();
+          return { code, reserved: true, realization: entry.realization };
+        }
+        pending = null;
+        return { code, reserved: false };
       }
       // Partner-owned: nothing is reserved while its answer is awaited, and nothing replaces a silent or failed answer.
       if (partner === undefined) return { code: p.code, reserved: false };

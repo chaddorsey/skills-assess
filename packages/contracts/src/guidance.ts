@@ -11,7 +11,9 @@ export const INTERACTION_SCHEMA = "interaction.v1";
 export const ADVISOR_WIRE_VERSION = "guidance.v1";
 
 // ---- Who decides (the five operating modes), kept apart from transport and study condition ----------------------------
-export const GUIDANCE_MODES = ["original", "local", "partner", "collaborative", "shadow"] as const;
+// `chooser` (plan 033, unit C1, docs/completion/033-C1.md): a stand-in chooser owns every boundary's decision. It is
+// NOT the partner: its decision rows have source `advisor`, and the source `partner` is never used for it.
+export const GUIDANCE_MODES = ["original", "local", "partner", "collaborative", "shadow", "chooser"] as const;
 export type GuidanceMode = (typeof GUIDANCE_MODES)[number];
 export const GUIDANCE_TRANSPORTS = ["none", "recorded", "live-synthetic"] as const;
 export type GuidanceTransport = (typeof GUIDANCE_TRANSPORTS)[number];
@@ -19,7 +21,7 @@ export type GuidanceTransport = (typeof GUIDANCE_TRANSPORTS)[number];
 // are two values of the condition, not a limit of the machinery.
 export const GUIDANCE_CONDITIONS = ["native", "observe", "g5-wait", "g5-glance", "reviewed-experiment"] as const;
 export type GuidanceCondition = (typeof GUIDANCE_CONDITIONS)[number];
-export const DECISION_OWNERS = ["native", "local", "partner", "none"] as const;
+export const DECISION_OWNERS = ["native", "local", "partner", "none", "advisor"] as const;
 export type DecisionOwner = (typeof DECISION_OWNERS)[number];
 
 export interface GuidanceSession {
@@ -49,19 +51,28 @@ export const WAIT_REASONS = [
   "unchanged-target",
   "missing-evidence",
   "no-opportunity",
+  // Unit C1: the chooser was asked and chose silence (a teaching decision, kept apart from every host reason above).
+  "advisor",
 ] as const;
 export type WaitReason = (typeof WAIT_REASONS)[number];
 export const CANCEL_REASONS = ["new-run", "claim-revised", "evidence-detached", "editing", "student-acted", "goal-revised", "target-removed", "superseded"] as const;
 export type CancelReason = (typeof CANCEL_REASONS)[number];
 export const PARTNER_OUTCOMES = ["reply", "no-reply", "suppressed", "failed", "invalid", "stale"] as const;
 export type PartnerOutcome = (typeof PARTNER_OUTCOMES)[number];
+// Unit C1: how a chooser's answer can fail to be a choice. `invalid`: it named an option not on the menu, more than
+// one, free text, or nothing parseable. `failed`: no answer came (the route refused, the network, a time limit).
+// Either way nothing is presented and nothing takes its place.
+export const ADVISOR_OUTCOMES = ["invalid", "failed"] as const;
+export type AdvisorOutcome = (typeof ADVISOR_OUTCOMES)[number];
 export type DecisionCode =
   | `pick:${string}`
   | `wait:${WaitReason}`
   | "defer:until-boundary"
   | `cancel:${CancelReason}`
   | "route:partner"
-  | `partner:${PartnerOutcome}`;
+  | `partner:${PartnerOutcome}`
+  | "route:advisor"
+  | `advisor:${AdvisorOutcome}`;
 
 // (`isDecisionCode`, the runtime check, is apps/activity/src/guidance/codes.ts: this package exports no function.)
 
@@ -134,6 +145,10 @@ export type InteractionEvent =
       // The intended act of each OFFERED move, in `offered`'s order (null: wordless, or no code). Present only when at
       // least one offered move has a code, so every journal written before it existed reads as before.
       readonly offeredNto?: readonly (string | null)[];
+      // Unit C1, on a chooser's ANSWER row only: which stand-in answered (`scripted`, `openai-<pinned model id>`), and
+      // the closed reason code it gave. Absent on every other decision row, so earlier journals read as before.
+      readonly chooser?: string;
+      readonly reason?: string;
       readonly cutoff: Cutoff;
     }
   // What a compact projection kept and lost (sizes and counts only; never the payload).

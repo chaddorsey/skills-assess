@@ -22,7 +22,8 @@ describe("the guidance server's boundary", () => {
   });
 
   it("no page module names a server secret or the provider's address", () => {
-    const names = /FL_API_KEY|GUIDANCE_REVIEW_CODE|developers-api\.foreverlearning/;
+    // (Unit C1, a named edit: the stand-in's key and origin joined the list.)
+    const names = /FL_API_KEY|GUIDANCE_REVIEW_CODE|developers-api\.foreverlearning|OPENAI_API_KEY|api\.openai\.com/;
     expect(pageFiles.filter((f) => names.test(readFileSync(f, "utf8"))).map((f) => path.relative(SRC, f))).toEqual([]);
   });
 

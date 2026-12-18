@@ -60,6 +60,8 @@ export interface GuidanceOptions {
   // Further routes under the namespace (unit L1's turns), tried after the three above: (name, request, env) -> a
   // response, or null for "not mine".
   readonly more?: (name: string, req: Request, env: GuidanceEnv, tools: GuidanceTools) => Promise<Response | null>;
+  // Unit C1: what the config endpoint says about the chooser (nothing secret); absent, it says nothing.
+  readonly chooser?: (env: GuidanceEnv) => { readonly standin: string; readonly available: boolean; readonly chooser: string };
 }
 
 export class HttpError extends Error {
@@ -142,6 +144,8 @@ export function createEdgeGuidanceApi(o: GuidanceOptions = {}) {
       reviewCode: reviewCodeSet(env) ? "required" : "unset",
       arms: ARMS,
       live: { learn: liveLearnProblem(env) === null },
+      // Unit C1: which stand-in answers `POST /api/guidance/choose` and whether it can (GuidanceOptions.chooser).
+      ...(o.chooser ? { chooser: o.chooser(env) } : {}),
       turnPriceMicroUsd: TURN_PRICE_MICRO_USD,
       budget,
     });
