@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "about": "FAULT: the provider reports a conflicting operation. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 400,
+      "kind": "error",
+      "status": "409"
+    }
+  ],
+  "live": []
+}

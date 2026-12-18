@@ -1,0 +1,15 @@
+{
+  "id": "wind-slope-partner-new-run",
+  "steps": [
+    {
+      "label": "second-run-ended",
+      "code": "route:partner"
+    },
+    {
+      "label": "new-run-started",
+      "code": "cancel:new-run"
+    }
+  ],
+  "localAtFirstStep": "wait:goal-optimization",
+  "reservations": 0
+}

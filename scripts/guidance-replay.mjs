@@ -6,6 +6,8 @@
 //   node scripts/guidance-replay.mjs --list               the fixture ids
 //   node scripts/guidance-replay.mjs <fixture> --json     the trace as JSON (with the journal rows)
 //   node scripts/guidance-replay.mjs <fixture> --compare  unit F1: local full, local compact and partner compact
+//   node scripts/guidance-replay.mjs --exchanges          unit F2: the recorded partner exchanges
+//   node scripts/guidance-replay.mjs --exchange <name>    unit F2: replay one of them on a virtual clock
 //
 // It loads the application's own modules (apps/activity/src/guidance/replay.ts) through Vite's module loader, so what
 // it prints is what the tests assert. It reads the fixture and, when the fixture names one, its recorded partner
@@ -22,6 +24,31 @@ async function main(argv) {
   if (argv.includes('--list')) {
     for (const n of readdirSync(DIR).filter((x) => x.endsWith('.expected.json')).sort()) console.log(n.replace('.expected.json', ''));
     return 0;
+  }
+  if (argv.includes('--exchanges')) {
+    for (const n of readdirSync(path.join(DIR, 'partner')).filter((x) => x.endsWith('.exchange.json')).sort()) console.log(n.replace('.exchange.json', ''));
+    return 0;
+  }
+  if (argv.includes('--exchange')) {
+    // Unit F2: a recorded partner exchange, replayed on a virtual clock against the fixture it names.
+    const which = argv[argv.indexOf('--exchange') + 1];
+    const recFile = path.join(DIR, 'partner', `${which}.exchange.json`);
+    if (!which || !existsSync(recFile)) {
+      console.error(`guidance-replay: no recorded exchange ${which} (try --exchanges)`);
+      return 2;
+    }
+    const rec = JSON.parse(readFileSync(recFile, 'utf8'));
+    const fx = JSON.parse(readFileSync(path.join(DIR, `${rec.fixture}.json`), 'utf8'));
+    const { createServer } = await import(path.join(ROOT, 'node_modules/vite/dist/node/index.js'));
+    const server = await createServer({ root: APP, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true, include: [] } });
+    try {
+      const m = await server.ssrLoadModule('/src/guidance/partner/replay.ts');
+      const trace = m.replayExchange(which, fx, rec);
+      process.stdout.write(argv.includes('--json') ? JSON.stringify(trace, null, 2) + '\n' : m.renderExchange(trace));
+      return 0;
+    } finally {
+      await server.close();
+    }
   }
   const name = argv.find((a) => !a.startsWith('--'));
   if (!name) {

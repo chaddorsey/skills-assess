@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "about": "EXIT DEMONSTRATION 4. The provider declined before generating anything. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 300,
+      "kind": "suppressed",
+      "reason": "opportunity_cadence",
+      "accepted": {
+        "epoch": "epoch-1",
+        "to": 1
+      }
+    }
+  ],
+  "live": []
+}

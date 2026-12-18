@@ -1,0 +1,50 @@
+{
+  "synthetic": true,
+  "about": "EXIT DEMONSTRATION 3. The model's intentional silence. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 700,
+      "kind": "response",
+      "raw": {
+        "schema_version": "ap.response_packet.v1",
+        "disposition": "no_reply",
+        "reason": "no_intervention_needed",
+        "learner_message": null,
+        "directives": [],
+        "in_reply_to": {
+          "client_request_id": "{{client_request_id}}",
+          "investigation_id": "{{investigation_id}}",
+          "page_id": "{{page_id}}",
+          "trigger_kind": "system_event",
+          "trigger": {
+            "kind": "system_event",
+            "origin": "activity_player",
+            "opportunity_id": "{{opportunity_id}}",
+            "reason": "run_completed"
+          },
+          "accepted_activity": {
+            "capture_epoch": "{{epoch}}",
+            "to_revision": "{{to_revision}}"
+          }
+        },
+        "delivery": {
+          "surface": "chat",
+          "page_id": "{{page_id}}",
+          "interactive_id": null,
+          "fallback": "history_only"
+        }
+      }
+    }
+  ],
+  "live": []
+}

@@ -200,6 +200,26 @@ function wildfireFixtures(): [GuidanceFixture, FixtureExpected][] {
     ]);
   }
   {
+    const s = windSlope("wind-slope-partner-new-run");
+    const end = lastSeq(s.entries());
+    s.ev("SimulationRestarted");
+    s.ev("SimulationStarted", startOf({ zones: [MOUNTAIN_ZONE, MOUNTAIN_ZONE], mph: 0 }));
+    out.push([
+      wildfire(
+        "wind-slope-partner-new-run",
+        "The partner-led boundary of wind-slope-partner, and then the student starts another run while the partner's answer is still awaited (the recorded exchanges of unit F2 replay against this).",
+        s,
+        [
+          { label: "second-run-ended", throughSeq: end, phase: "decide", goal: WIND_OPTIMIZE },
+          { label: "new-run-started", throughSeq: lastSeq(s.entries()), phase: "recheck", goal: WIND_OPTIMIZE },
+        ],
+        "partner",
+        null,
+      ),
+      { id: "wind-slope-partner-new-run", steps: [{ label: "second-run-ended", code: "route:partner" }, { label: "new-run-started", code: "cancel:new-run" }], localAtFirstStep: "wait:goal-optimization", reservations: 0 },
+    ]);
+  }
+  {
     const s = windSlope("wind-slope-two-sources");
     const end = lastSeq(s.entries());
     out.push([

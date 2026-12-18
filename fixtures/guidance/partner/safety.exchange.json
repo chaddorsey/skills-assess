@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "about": "FAULT: a safety event. The release's required handling comes first. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 600,
+      "kind": "error",
+      "status": "safety"
+    }
+  ],
+  "live": []
+}

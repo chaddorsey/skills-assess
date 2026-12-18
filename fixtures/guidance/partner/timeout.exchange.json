@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "about": "FAULT: no answer in time. The provider may have committed the turn. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 30000,
+      "kind": "error",
+      "status": "timeout"
+    }
+  ],
+  "live": []
+}

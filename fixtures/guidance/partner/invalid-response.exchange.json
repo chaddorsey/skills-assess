@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "about": "FAULT: a response that is not a response. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 500,
+      "kind": "response",
+      "raw": {
+        "schema_version": "ap.response_packet.v1",
+        "disposition": "maybe",
+        "directives": []
+      }
+    }
+  ],
+  "live": []
+}

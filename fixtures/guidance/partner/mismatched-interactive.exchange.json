@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "about": "FAULT: a highlight aimed at another interactive. Invented for replay: no provider produced it and nothing was sent.",
+  "fixture": "wind-slope-partner",
+  "targets": [
+    "graph-tab",
+    "setup-button"
+  ],
+  "operations": [
+    "highlight",
+    "focus",
+    "tour"
+  ],
+  "wire": [
+    {
+      "afterMs": 900,
+      "kind": "response",
+      "raw": {
+        "schema_version": "ap.response_packet.v1",
+        "disposition": "reply",
+        "reason": "useful_intervention",
+        "learner_message": {
+          "text": "SYNTHETIC TUTOR MESSAGE (a question about what else changed; invented for replay).",
+          "format": "text_bold"
+        },
+        "directives": [
+          {
+            "directive_id": "show-setup",
+            "tier": "observe",
+            "op": "highlight",
+            "basis": {
+              "state_epoch": "{{state_epoch}}",
+              "state_cursor": "{{state_cursor}}"
+            },
+            "evidence_refs": [
+              "capabilities:setup-button"
+            ],
+            "target": {
+              "interactive_id": "another-interactive",
+              "target_id": "setup-button"
+            },
+            "label": "SYNTHETIC LABEL"
+          }
+        ],
+        "in_reply_to": {
+          "client_request_id": "{{client_request_id}}",
+          "investigation_id": "{{investigation_id}}",
+          "page_id": "{{page_id}}",
+          "trigger_kind": "system_event",
+          "trigger": {
+            "kind": "system_event",
+            "origin": "activity_player",
+            "opportunity_id": "{{opportunity_id}}",
+            "reason": "run_completed"
+          },
+          "accepted_activity": {
+            "capture_epoch": "{{epoch}}",
+            "to_revision": "{{to_revision}}"
+          }
+        },
+        "delivery": {
+          "surface": "chat",
+          "page_id": "{{page_id}}",
+          "interactive_id": null,
+          "fallback": "history_only"
+        }
+      }
+    }
+  ],
+  "live": []
+}
